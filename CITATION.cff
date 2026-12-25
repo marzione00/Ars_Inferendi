@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Per citare Ars Inferendi indica autore, titolo, versione, repository e licenza. Segnala le modifiche apportate."
+title: "Ars Inferendi"
+authors:
+  - family-names: "De Corato"
+    given-names: "Marzio"
+version: 1.0.0
+date-released: 2026-12-25
+repository-code: "https://github.com/marzione00/Ars_Inferendi"
+license: CC-BY-NC-SA-4.0
