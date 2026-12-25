@@ -67,6 +67,8 @@
           <a href="#prova">Tomorrow’s sentence</a>
           <a href="#costo">How many bits to read?</a>
           <a href="#verifica">Test the ideas</a>
+          <a href="../mathematica/">Mathematica</a>
+          <a href="../mathematica/#glossario">Glossary</a>
           <a href="#letture">Further reading</a>
         </nav>
       </details>
@@ -204,28 +206,28 @@
         <h2>Test the ideas</h2>
         <p>Explain your reasoning before choosing an answer. If you get stuck, use the hint or open the worked solution.</p>
         <div class="quiz" data-hint="It also counts the word to be predicted.">
-          <h3>The fold in the paper</h3>
+          <h3>Basic · The fold in the paper</h3>
           <p>What is the smallest order of n-gram that includes “cani” when you predict the verb after “i cani del vicino” dogs”?</p>
           <div class="tools js"><button>2</button><button>3</button><button data-ok>4</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Worked solution</summary><p>The group contains “cani”, “del”, “vicino” and the verb. Three context words and one target make a four-gram.</p></details>
         </div>
         <div class="quiz" data-hint="Add two notches to each outcome.">
-          <h3>Pseudocounts</h3>
+          <h3>Intermediate · Pseudocounts</h3>
           <p>Given four observations and five possible outcomes, what probability does “corre” get when α = 2 and it has never appeared?</p>
           <div class="tools js"><button>2/9</button><button data-ok>2/14</button><button>1/5</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Worked solution</summary><p>The four observations and ten pseudocounts give a total of fourteen. The two for “corre” give 2/14 = 1/7.</p></details>
         </div>
         <div class="quiz" data-hint="Conditional probabilities multiply.">
-          <h3>A split text</h3>
+          <h3>Intermediate · A split text</h3>
           <p>Two tokens cost 1 and 3 bits respectively. How much does the sequence cost?</p>
           <div class="tools js"><button>2 bits</button><button>3 bits</button><button data-ok>4 bits</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Worked solution</summary><p>Add the costs to get 4 bits. Dividing by two gives the mean cost of 2 bits per token.</p></details>
         </div>
         <div class="quiz" data-hint="The same word can take up multiple positions.">
-          <h3>Comparison of dictionaries</h3>
+          <h3>Advanced · Comparison of dictionaries</h3>
           <p>Two models divide the same text differently. What measure allows you to compare the ideal cost with equal boundaries and reconstructed text?</p>
           <div class="tools js"><button data-ok>Bits per byte</button><button>Perplexity per token</button><button>Number of tokens</button></div>
           <p class="feedback" role="status"></p>
@@ -236,6 +238,12 @@
       <section id="letture">
         <h2>Further reading</h2>
         <p>The predictor of counts knows how to use a context that he has already encountered in the same form. How could he take advantage of a similar phrase in which “cane” was replaced by ‘puppy’? We will try to learn the coordinates of the table, so that one experience with one word can help with another.</p>
+        <div class="bridge">
+          <h3>Further challenge</h3>
+          <p>On identical tokens mean cost falls from three bits to two. How does perplexity change?</p>
+          <details><summary>Check your reasoning</summary><p>It goes from 2³ to 2², or eight to four. Before comparing papers check how each splits the text.</p></details>
+          <p><a href="../mathematica/#voce-perplessita">Glossary entry</a> · <a href="../mathematica/#logaritmi">Bits and logarithms</a></p>
+        </div>
         <ul class="sources">
           <li><a href="https://www.inference.org.uk/mackay/itila/book.html">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Chapters 2, 3 and 6. Probability, inference and encoding of sequences.</li>
           <li><a href="https://probml.github.io/pml-book/book1.html">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. §§ 6.1.2–6.1.5, 7.2 and 15.7. Cross-entropy, perplexity, matrix products and language models.</li>

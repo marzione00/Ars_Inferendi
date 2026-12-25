@@ -67,6 +67,8 @@
           <a href="#centri">Una scelta alla volta</a>
           <a href="#confronto">Quale struttura hai scoperto?</a>
           <a href="#verifica">Metti alla prova le idee</a>
+          <a href="../mathematica/">Mathematica</a>
+          <a href="../mathematica/#glossario">Glossario</a>
           <a href="#letture">Per approfondire</a>
         </nav>
       </details>
@@ -171,28 +173,28 @@
         <h2>Metti alla prova le idee</h2>
         <p>Prima di scegliere, prova a motivare la risposta. Se sbagli, troverai un indizio. Puoi sempre aprire la soluzione per confrontare i passaggi.</p>
         <div class="quiz" data-hint="Sei incerto sul cartellino di un elemento già nella foglia?">
-          <h3>Una foglia pura</h3>
+          <h3>Base · Una foglia pura</h3>
           <p>Una foglia contiene solo pere. Quanto vale l’entropia della classe osservata nella foglia?</p>
           <div class="tools js"><button data-ok>0 bit</button><button>1 bit</button><button>Dipende dal numero di pere</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Soluzione ragionata</summary><p>Ogni frutto del campione ha la stessa etichetta. La sua probabilità empirica è uno e la sorpresa è zero.</p></details>
         </div>
         <div class="quiz" data-hint="Pesa i rami per quanti frutti contengono.">
-          <h3>Il peso dei rami</h3>
+          <h3>Intermedio · Il peso dei rami</h3>
           <p>Un ramo con tre frutti ha entropia zero. L’altro con cinque ha entropia 0,722. Quanto vale la media?</p>
           <div class="tools js"><button>0,361</button><button data-ok>Circa 0,451</button><button>0,722</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Soluzione ragionata</summary><p>La media è (3 × 0 + 5 × 0,722) / 8. Una media semplice dei due numeri darebbe implicitamente la stessa frequenza ai rami.</p></details>
         </div>
         <div class="quiz" data-hint="Azzera la somma degli scarti con segno.">
-          <h3>Un solo centro</h3>
+          <h3>Intermedio · Un solo centro</h3>
           <p>Dove collochi un banco per le case a 3, 6 e 9 km usando il costo quadratico?</p>
           <div class="tools js"><button>3 km</button><button data-ok>6 km</button><button>9 km</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Soluzione ragionata</summary><p>La media è 18/3 = 6. Il costo è 9 + 0 + 9 = 18 km² e aumenta in entrambe le direzioni.</p></details>
         </div>
         <div class="quiz" data-hint="Basta un esempio con un costo minore.">
-          <h3>Un risultato stabile</h3>
+          <h3>Avanzato · Un risultato stabile</h3>
           <p>Due inizializzazioni terminano con costi 10,67 e 14,5. Che cosa possiamo concludere?</p>
           <div class="tools js"><button>I due costi sono equivalenti</button><button>Entrambi sono minimi globali</button><button data-ok>Il secondo è migliorabile</button></div>
           <p class="feedback" role="status"></p>
@@ -203,6 +205,12 @@
       <section id="letture">
         <h2>Per approfondire</h2>
         <p>Una divisione ha senso rispetto a ciò che vogliamo prevedere o rendere economico. Nelle reti neurali vedremo come imparare rappresentazioni intermedie a partire da un obiettivo finale, senza assegnare direttamente un’etichetta a ogni passaggio.</p>
+        <div class="bridge">
+          <h3>Prova di approfondimento</h3>
+          <p>Due foglie pure contengono una sola osservazione ciascuna. La classificazione futura è certa?</p>
+          <details><summary>Confronta il ragionamento</summary><p>L’entropia empirica è zero, ma un nuovo caso può smentire la regola. Confronta la scelta della soglia con il trattamento degli alberi in Murphy.</p></details>
+          <p><a href="../mathematica/#voce-margine">Termine nel glossario</a> · <a href="../confini/">Foreste e boosting</a></p>
+        </div>
         <ul class="sources">
           <li><a href="https://www.inference.org.uk/mackay/itila/book.html">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Capitoli 8, 20 e 22. Informazione, raggruppamento e massima verosimiglianza.</li>
           <li><a href="https://probml.github.io/pml-book/book1.html">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. §§ 6.3, 18.1 e 21.3. Informazione mutua, alberi e K-means.</li>

@@ -1,3 +1,4 @@
+import { volumes } from '../assets/atlante/indice.js';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
@@ -13,6 +14,12 @@ function edition(language) {
 const it = edition('it'),
   en = edition('en');
 for (const key of ['pages', 'corpus', 'choices']) assert.deepEqual(en[key], it[key], key);
+assert.deepEqual(it.extra, en.extra);
+assert.deepEqual(
+  it.volumes.map(({ path, labs }) => [path, labs]),
+  en.volumes.map(({ path, labs }) => [path, labs]),
+);
+const extraCount = Object.values(en.extra).reduce((total, entry) => total + entry.frames, 0);
 assert.deepEqual(Object.keys(en.labs), Object.keys(it.labs));
 assert.deepEqual(
   en.chapters.map(({ path, labs }) => [path, labs]),
@@ -29,6 +36,7 @@ const expectedRoutes = new Set([
   'inizio',
   'libro',
   'percorso',
+  'quaderni',
   'contenuto',
   ...en.pages,
   ...Object.keys(en.labs),
@@ -67,7 +75,7 @@ function structure(html) {
     equations: collect(html, /<button[^>]+data-term="[^"]+"[^>]*>([^<]*)/g).length,
   };
 }
-for (const { path, title } of [{ path: '' }, ...en.chapters]) {
+for (const { path, title } of [{ path: '' }, ...en.chapters, ...en.volumes]) {
   const dir = path ? path + '/' : '';
   const itURL = new URL(dir, root),
     enURL = new URL('en/' + dir, root);
@@ -103,17 +111,20 @@ for (const folder of ['assets', 'assets/percorso', 'informazione']) {
   )) {
     const source = read(new URL(name, dir));
     if (!source.includes('import { copy }')) continue;
-    const catalog = await import(new URL('assets/i18n/' + name, root));
+    const filename = name === 'player.js' ? 'libro.js' : name;
+    const catalog = await import(new URL('assets/i18n/' + filename, root));
     const requested = new Set(collect(source, /\bcopy\.(\w+)/g));
     assert.deepEqual([...requested].sort(), Object.keys(catalog.copy).sort(), name);
   }
 }
 console.log(
   'IT / EN · ' +
-    (en.chapters.length + 1) * 2 +
+    (en.chapters.length + volumes.length + 1) * 2 +
     ' pagine, ' +
     Object.keys(en.labs).length +
     ' laboratori, ' +
     frames +
-    ' fotogrammi per lingua.',
+    ' fotogrammi di base + ' +
+    extraCount +
+    ' dei percorsi aggiuntivi per lingua.',
 );

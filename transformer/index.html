@@ -67,6 +67,8 @@
           <a href="#blocco">Che cosa rimane della parola iniziale?</a>
           <a href="#famiglie">Leggere, completare, tradurre</a>
           <a href="#verifica">Metti alla prova le idee</a>
+          <a href="../mathematica/">Mathematica</a>
+          <a href="../mathematica/#glossario">Glossario</a>
           <a href="#letture">Per approfondire</a>
         </nav>
       </details>
@@ -218,28 +220,28 @@
         <h2>Metti alla prova le idee</h2>
         <p>Prima di scegliere, prova a motivare la risposta. Se sbagli, troverai un indizio. Puoi sempre aprire la soluzione per confrontare i passaggi.</p>
         <div class="quiz" data-hint="Il divisore è una radice.">
-          <h3>La scala</h3>
+          <h3>Base · La scala</h3>
           <p>Il prodotto scalare vale 6 e la chiave ha 4 coordinate. Quale punteggio entra nella softmax prima della maschera?</p>
           <div class="tools js"><button>1,5</button><button data-ok>3</button><button>6</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Soluzione ragionata</summary><p>La radice di 4 è 2. Il punteggio vale 6/2 = 3.</p></details>
         </div>
         <div class="quiz" data-hint="Somma entrambi i contributi.">
-          <h3>Stesso contenuto</h3>
+          <h3>Intermedio · Stesso contenuto</h3>
           <p>I due valori sono entrambi 7. Quanto vale l’uscita della testa prima della proiezione, con pesi 0,9 e 0,1?</p>
           <div class="tools js"><button>6,3</button><button data-ok>7</button><button>14</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Soluzione ragionata</summary><p>0,9 × 7 + 0,1 × 7 = 7. La ripartizione è irrilevante quando i valori coincidono.</p></details>
         </div>
         <div class="quiz" data-hint="Immagina di riordinare gli addendi di una somma.">
-          <h3>Una prova ambigua</h3>
+          <h3>Intermedio · Una prova ambigua</h3>
           <p>Scambi due token futuri e l’uscita resta uguale. Hai dimostrato la causalità?</p>
           <div class="tools js"><button>Sì, sempre</button><button data-ok>No, lo scambio può conservare la media</button><button>Sì, con due teste</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Soluzione ragionata</summary><p>Anche l’attenzione libera senza informazioni di posizione può dare lo stesso risultato. Verifica gli accessi consentiti e prova a sostituire un token.</p></details>
         </div>
         <div class="quiz" data-hint="Calcola il rapporto tra le probabilità.">
-          <h3>Un verbo più caro</h3>
+          <h3>Avanzato · Un verbo più caro</h3>
           <p>Spegni una testa e la probabilità del verbo osservato scende da 0,6 a 0,3. Come cambia la sorpresa?</p>
           <div class="tools js"><button>Scende di 0,3 bit</button><button>Resta uguale</button><button data-ok>Sale di 1 bit</button></div>
           <p class="feedback" role="status"></p>
@@ -250,6 +252,12 @@
       <section id="letture">
         <h2>Per approfondire</h2>
         <p>Ora puoi seguire l’indizio dall’ingresso fino alla rappresentazione finale di una posizione. Nel prossimo capitolo collegheremo quella rappresentazione a un vocabolario italiano e misureremo cosa succede quando la rete impara davvero dai testi.</p>
+        <div class="bridge">
+          <h3>Prova di approfondimento</h3>
+          <p>Una testa assegna pesi 1/4 e 3/4 ai valori 6 e −2. Quanto produce?</p>
+          <details><summary>Confronta il ragionamento</summary><p>I due contributi sono 1,5 e −1,5 e si cancellano. Leggendo la formula di attenzione segui anche i valori dopo la matrice dei pesi.</p></details>
+          <p><a href="../mathematica/#voce-attenzione">Termine nel glossario</a> · <a href="../macchina/#attenzione">Attenzione causale</a></p>
+        </div>
         <ul class="sources">
           <li><a href="https://www.inference.org.uk/mackay/itila/book.html">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Capitoli 2, 8 e 44. Sorpresa, dipendenza tra variabili e apprendimento multistrato.</li>
           <li><a href="https://probml.github.io/pml-book/book1.html">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. §§ 15.4, 15.5 e 15.7. Attenzione, Transformer e modelli linguistici.</li>

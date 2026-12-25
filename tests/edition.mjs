@@ -18,7 +18,8 @@ assert.equal(
   retrieve(language === 'en' ? 'When does it open on Tuesday?' : 'Quando apre martedì?'),
   1,
 );
-const result = { chapters, choices, corpus, pages: Object.keys(pages), labs: {} };
+const { volumes } = await import('../assets/atlante/indice.js');
+const result = { volumes, chapters, choices, corpus, pages: Object.keys(pages), labs: {} };
 for (const id of units.flatMap((unit) => unit[4])) {
   const { name, question, intro, try: task, quiz } = lessons[id];
   const [prompt, answers, correct, reason] = quiz;
@@ -27,7 +28,19 @@ for (const id of units.flatMap((unit) => unit[4])) {
     assert.doesNotMatch(text, /undefined|NaN|<script\b/, id);
   }
   assert.ok(answers[correct], id);
-  const [, low, high, step, initial] = settings[id];
+  result.labs[id] = {
+    name,
+    question,
+    check: {
+      ...summarize(id, settings[id], (value) => traces[id](value, 1)),
+      correct,
+      answers: answers.length,
+    },
+  };
+}
+
+function summarize(id, control, simulate, extended = false) {
+  const [, low, high, step, initial] = control;
   const values = Array.isArray(low)
     ? low.map((_, i) => i)
     : Array.from({ length: Math.round((high - low) / step) + 1 }, (_, i) =>
@@ -36,8 +49,10 @@ for (const id of units.flatMap((unit) => unit[4])) {
   const geometry = createHash('sha256');
   let frames = 0;
   for (const value of values) {
-    const trace = traces[id](value, 1);
-    const steps = stages(id, trace.length);
+    const trace = simulate(value);
+    const steps = extended
+      ? trace.map(({ icon, name }, pos) => ({ icon, name, pos }))
+      : stages(id, trace.length);
     assert.ok(steps.length >= 2 && steps.every((stage) => stage.name), id);
     geometry.update(JSON.stringify(steps.map(({ pos, icon }) => [pos, icon])));
     for (const frame of trace) {
@@ -51,17 +66,14 @@ for (const id of units.flatMap((unit) => unit[4])) {
       geometry.update(JSON.stringify([frame.code, frame.sequence, frame.measures]));
     }
   }
-  result.labs[id] = {
-    name,
-    question,
-    check: {
-      values,
-      initial,
-      correct,
-      answers: answers.length,
-      frames,
-      geometry: geometry.digest('hex'),
-    },
-  };
+  return { values, initial, frames, geometry: geometry.digest('hex') };
+}
+
+const { network } = await import('../assets/atlante/rete.js');
+const { models } = await import('../assets/atlante/modelli.js');
+const { maths } = await import('../assets/atlante/matematica.js');
+result.extra = {};
+for (const [id, { control, run }] of Object.entries({ neuroni: network, ...models, ...maths })) {
+  result.extra[id] = summarize(id, control, run, true);
 }
 process.stdout.write(JSON.stringify(result));

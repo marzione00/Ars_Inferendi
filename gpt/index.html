@@ -68,6 +68,8 @@
           <a href="#scelta">Chi decide la prossima parola?</a>
           <a href="#limiti">Una frase di troppo</a>
           <a href="#verifica">Metti alla prova le idee</a>
+          <a href="../mathematica/">Mathematica</a>
+          <a href="../mathematica/#glossario">Glossario</a>
           <a href="#letture">Per approfondire</a>
         </nav>
       </details>
@@ -219,28 +221,28 @@
         <h2>Metti alla prova le idee</h2>
         <p>Prima di scegliere, prova a motivare la risposta. Se sbagli, troverai un indizio. Puoi sempre aprire la soluzione per confrontare i passaggi.</p>
         <div class="quiz" data-hint="Confronta le due file sfalsate.">
-          <h3>Il compito nascosto</h3>
+          <h3>Base · Il compito nascosto</h3>
           <p>Nella frase «il cane abbaia .», quale posizione predice «abbaia»?</p>
           <div class="tools js"><button>il</button><button data-ok>cane</button><button>abbaia</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Soluzione ragionata</summary><p>La riga del nome vede la frase fino a «cane» e prepara la distribuzione della posizione seguente.</p></details>
         </div>
         <div class="quiz" data-hint="Da dove viene il denominatore?">
-          <h3>Un peso preciso</h3>
+          <h3>Intermedio · Un peso preciso</h3>
           <p>Hai calcolato il logit di «abbaia». Cos’altro serve per ottenere la sua probabilità?</p>
           <div class="tools js"><button data-ok>Tutti gli altri logit</button><button>Soltanto la lunghezza</button><button>Il numero delle teste</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Soluzione ragionata</summary><p>La softmax normalizza su tutte le colonne del vocabolario. Un punteggio elevato può essere superato da un concorrente.</p></details>
         </div>
         <div class="quiz" data-hint="Guarda i due insiemi separatamente.">
-          <h3>Una copia in addestramento</h3>
+          <h3>Intermedio · Una copia in addestramento</h3>
           <p>Il costo su una frase scende e quello di validazione sale. Cosa possiamo dire?</p>
           <div class="tools js"><button>È migliorato su qualunque frase</button><button>Si è rotto il calcolo</button><button data-ok>Si è adattato alla frase</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Soluzione ragionata</summary><p>Il miglioramento osservato è locale. La divergenza richiede di verificare la generalizzazione su dati esclusi dalle correzioni.</p></details>
         </div>
         <div class="quiz" data-hint="Rileggi il soggetto senza predicato.">
-          <h3>Il verbo scomparso</h3>
+          <h3>Avanzato · Il verbo scomparso</h3>
           <p>Il modello sceglie il punto con probabilità superiore al 96%. Il testo deve essere completo?</p>
           <div class="tools js"><button>Sì, supera il 95%</button><button data-ok>No, il verbo può mancare</button><button>Sì, se usiamo il massimo</button></div>
           <p class="feedback" role="status"></p>
@@ -251,6 +253,12 @@
       <section id="letture">
         <h2>Per approfondire</h2>
         <p>Il tipografo può avere una buona previsione e un dubbio fondato sulla sua affidabilità. Ora allargheremo la rete. Anche quando il calcolo di un singolo token resta riconoscibile, conservare le informazioni di una conversazione lunga richiede spazio.</p>
+        <div class="bridge">
+          <h3>Prova di approfondimento</h3>
+          <p>Il primo token ha probabilità 1/2, il secondo dato il primo 1/8. Quanti bit per la coppia?</p>
+          <details><summary>Confronta il ragionamento</summary><p>La probabilità congiunta è 1/16. Somma uno e tre bit. La media è due bit per token. Tieni distinti il totale e la media leggendo i risultati del decoder.</p></details>
+          <p><a href="../mathematica/#voce-overfitting">Termine nel glossario</a> · <a href="../macchina/#completa">Generazione passo passo</a></p>
+        </div>
         <ul class="sources">
           <li><a href="https://www.inference.org.uk/mackay/itila/book.html">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Capitoli 2, 6 e 44. Informazione, codifica di sequenze e reti multistrato.</li>
           <li><a href="https://probml.github.io/pml-book/book1.html">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. §§ 13.3, 15.5 e 15.7. Retropropagazione, blocchi Transformer e modelli linguistici.</li>

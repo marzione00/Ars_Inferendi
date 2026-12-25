@@ -67,6 +67,8 @@
           <a href="#prova">La frase del giorno dopo</a>
           <a href="#costo">Quanti bit per leggere?</a>
           <a href="#verifica">Metti alla prova le idee</a>
+          <a href="../mathematica/">Mathematica</a>
+          <a href="../mathematica/#glossario">Glossario</a>
           <a href="#letture">Per approfondire</a>
         </nav>
       </details>
@@ -204,28 +206,28 @@
         <h2>Metti alla prova le idee</h2>
         <p>Prima di scegliere, prova a motivare la risposta. Se sbagli, troverai un indizio. Puoi sempre aprire la soluzione per confrontare i passaggi.</p>
         <div class="quiz" data-hint="Conta anche la parola da prevedere.">
-          <h3>La piega del foglio</h3>
+          <h3>Base · La piega del foglio</h3>
           <p>Qual è il più piccolo ordine di n-gramma che include «cani» quando prevedi il verbo dopo «i cani del vicino»?</p>
           <div class="tools js"><button>2</button><button>3</button><button data-ok>4</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Soluzione ragionata</summary><p>Il gruppo contiene «cani», «del», «vicino» e il verbo. Servono tre posizioni di contesto e una per l’esito.</p></details>
         </div>
         <div class="quiz" data-hint="Aggiungi due tacche a ogni esito.">
-          <h3>Tacche virtuali</h3>
+          <h3>Intermedio · Tacche virtuali</h3>
           <p>Con quattro osservazioni e cinque esiti ammessi, quanto riceve «corre» se α = 2 e manca dalle osservazioni?</p>
           <div class="tools js"><button>2/9</button><button data-ok>2/14</button><button>1/5</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Soluzione ragionata</summary><p>Alle quattro osservazioni si sommano dieci tacche. Le due di «corre» valgono 2/14.</p></details>
         </div>
         <div class="quiz" data-hint="Le probabilità condizionate si moltiplicano.">
-          <h3>Un testo spezzato</h3>
+          <h3>Intermedio · Un testo spezzato</h3>
           <p>Due token costano rispettivamente 1 e 3 bit. Quanto costa la sequenza?</p>
           <div class="tools js"><button>2 bit</button><button>3 bit</button><button data-ok>4 bit</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Soluzione ragionata</summary><p>I costi si sommano. Il valore 2 è la media per token.</p></details>
         </div>
         <div class="quiz" data-hint="Una stessa parola può occupare più posizioni.">
-          <h3>Il confronto fra dizionari</h3>
+          <h3>Avanzato · Il confronto fra dizionari</h3>
           <p>Due modelli dividono diversamente lo stesso testo. Quale misura permette di confrontare il costo ideale a parità di confini e testo ricostruito?</p>
           <div class="tools js"><button data-ok>Bit per byte</button><button>Perplessità per token</button><button>Numero di token</button></div>
           <p class="feedback" role="status"></p>
@@ -236,6 +238,12 @@
       <section id="letture">
         <h2>Per approfondire</h2>
         <p>Il predittore a conteggi sa utilizzare un contesto che ha già incontrato nella stessa forma. Come potrebbe approfittare di una frase simile in cui «cane» fosse sostituito da «cucciolo»? Proveremo a imparare le coordinate della tabella, così che un’esperienza con una parola possa aiutare anche con un’altra.</p>
+        <div class="bridge">
+          <h3>Prova di approfondimento</h3>
+          <p>Su token identici il costo medio scende da tre a due bit. Come cambia la perplessità?</p>
+          <details><summary>Confronta il ragionamento</summary><p>Passa da 2³ a 2², cioè da otto a quattro. Prima di confrontare articoli diversi verifica come ciascuno suddivide il testo.</p></details>
+          <p><a href="../mathematica/#voce-perplessita">Termine nel glossario</a> · <a href="../mathematica/#logaritmi">Bit e logaritmi</a></p>
+        </div>
         <ul class="sources">
           <li><a href="https://www.inference.org.uk/mackay/itila/book.html">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Capitoli 2, 3 e 6. Probabilità, inferenza e codifica di sequenze.</li>
           <li><a href="https://probml.github.io/pml-book/book1.html">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. §§ 6.1.2–6.1.5, 7.2 e 15.7. Entropia incrociata, perplessità, prodotti di matrici e modelli linguistici.</li>

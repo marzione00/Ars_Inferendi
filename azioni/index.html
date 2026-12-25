@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <link rel="alternate" hreflang="it" href="../azioni/">
+  <link rel="alternate" hreflang="en" href="../en/azioni/">
+  <script defer src="../assets/common/language.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Imparare a scegliere · Ars Inferendi</title>
+  <meta name="description" content="Una consegna facile oggi vale una deviazione domani?">
+  <meta name="theme-color" content="#0c0b09">
+  <meta name="author" content="Marzio De Corato">
+  <link rel="icon" href="../assets/images/mark.svg" type="image/svg+xml">
+  <link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+  <script src="../assets/common/theme.js"></script>
+  <link rel="stylesheet" href="../assets/common/fonts.css">
+  <link rel="stylesheet" href="../assets/common/theme.css">
+  <link rel="stylesheet" href="../assets/common/signature.css">
+  <link rel="stylesheet" href="../assets/home/home.css">
+  <link rel="stylesheet" href="../assets/ars.css">
+  <link rel="stylesheet" href="../informazione/capitolo.css">
+  <link rel="stylesheet" href="../assets/libro.css">
+  <script defer src="../assets/common/background.js"></script>
+  <script type="module" src="../assets/atlante/studio.js"></script>
+  <link rel="stylesheet" href="../assets/atlante/studio.css">
+</head>
+<body id="inizio">
+<a class="skip" href="#lettura">Vai al testo</a>
+<header class="top">
+  <a class="brand" href="../#inizio"><img src="../assets/images/mark.svg" alt="" width="32" height="32"><span>Ars <strong>Inferendi</strong></span></a>
+  <nav class="languages" aria-label="Laboratori">
+    <a href="../#bit">Fondamenti</a><a href="../#bayes">Inferenza</a><a href="../#canale">Canali</a><a href="../#regressione">Modelli</a><a href="../#gruppi">Strutture</a><a href="../#rete">Reti</a><a href="../#percorso">LLM</a>
+  </nav>
+  <nav class="locale" aria-label="Lingua">
+    <a lang="it" hreflang="it" href="../azioni/" aria-label="Italiano" aria-current="page">IT</a>
+    <a lang="en" hreflang="en" href="../en/azioni/" aria-label="English">EN</a>
+  </nav>
+  <a class="tongue" href="../#guida">Guida</a><button class="quiet js" id="theme">Tema chiaro</button>
+</header>
+<div id="avance" aria-hidden="true"></div>
+<main class="page">
+ <header class="cover">
+ <div>
+ <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> / <a href="../#quaderni">Quaderni</a> / 05</p>
+ <h1>Imparare a scegliere</h1>
+ <p class="ask">Una consegna facile oggi vale una deviazione domani?</p>
+ <p class="lead">Un corriere riceve un premio a ogni consegna. Per scegliere la strada deve tenere conto del futuro. Confronta il valore di un’azione con la probabilità di sceglierla e segui il collegamento fino alle preferenze umane negli LLM.</p>
+ <div class="tools"><a class="button primary" href="#qlearning">Inizia a leggere</a>
+ <a class="button" href="../mathematica/#glossario">Glossario matematico</a></div>
+ </div>
+ <figure class="clima"><img src="tavola.svg" alt="Q-learning · Il valore di una strada · Q(s, a) → π(a | s)" width="640" height="286"><figcaption><div><strong>Q(s, a)</strong></div><div><strong>π(a | s)</strong></div></figcaption></figure>
+ </header>
+ <div class="reading-grid">
+ <aside class="rail" aria-label="Percorso">
+ <details class="index" open>
+ <summary>In questa pagina</summary>
+ <nav><a href="#qlearning">Q-learning · Il valore di una strada</a>
+<a href="#policy">Policy gradient · Cambiare abitudine</a>
+<a href="#verifica">Metti alla prova le idee</a>
+<a href="#letture">Letture guidate</a></nav>
+ </details>
+ <div class="prefs js">
+        <label for="depth">Livello di lettura</label>
+        <select id="depth">
+          <option value="1">Intuitivo</option>
+          <option value="2" selected>Matematico</option>
+          <option value="3">Avanzato</option>
+        </select>
+        <p id="depth-note"></p>
+        <button id="print">Stampa il capitolo</button>
+      </div>
+    </aside>
+ <article id="lettura">
+ <noscript><p>Le figure mostrano il risultato dell’esempio iniziale. Attiva JavaScript per cambiare i dati.</p></noscript>
+ <section id="qlearning">
+ <h2>Q-learning · Il valore di una strada</h2>
+ <p>Un corriere ha due strade. Una consegna vicina dà un punto oggi e lascia il mezzo davanti al prossimo cliente. Per valutarla serve anche il valore delle opzioni future. Q(s,a) stima il ritorno scontato di una scelta nello stato s, proseguendo in modo ottimale.</p>
+ <figure class="panel lab" data-lesson="qlearning">
+ <div class="strip">Esperimento <span class="position"></span></div>
+ <div class="still"><p>Esempio iniziale · ultimo passo</p><svg role="img" aria-label="+3 · Ripeti la transizione con una ricompensa di uno. La migliore azione nello stato successivo ha valore tre, tenuto fisso." viewBox="0 0 520 230"><text x="260" y="30" text-anchor="middle" font-family="var(--sans)" font-size="21" font-weight="600" fill="var(--cyan)">α = ½</text><text x="134" y="93" text-anchor="end" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--ink)">Q</text><rect x="146" y="76" width="225" height="20" stroke="var(--line-2)" stroke-width="1.5" fill="var(--surface)" fill-opacity="1"/><rect x="146" y="77" width="194.25" height="18" stroke="var(--cyan)" stroke-width="1.5" fill="var(--cyan)" fill-opacity="0.56"/><text x="388" y="93" text-anchor="start" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--cyan)">2,188</text><text x="134" y="141" text-anchor="end" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--ink)">Bersaglio</text><rect x="146" y="124" width="225" height="20" stroke="var(--line-2)" stroke-width="1.5" fill="var(--surface)" fill-opacity="1"/><rect x="146" y="125" width="222" height="18" stroke="var(--cyan)" stroke-width="1.5" fill="var(--cyan)" fill-opacity="0.56"/><text x="388" y="141" text-anchor="start" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--cyan)">2,5</text><text x="134" y="189" text-anchor="end" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--gold)">δ</text><rect x="146" y="172" width="225" height="20" stroke="var(--line-2)" stroke-width="1.5" fill="var(--surface)" fill-opacity="1"/><rect x="146" y="173" width="27.75" height="18" stroke="var(--gold)" stroke-width="1.5" fill="var(--gold)" fill-opacity="0.85"/><text x="388" y="189" text-anchor="start" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--gold)">0,313</text></svg><p>Q = 2,188 · δ = 0,313</p></div>
+ <div class="playground js"></div>
+ <figcaption>Azzera lo sconto γ. Quanto conta ora il cliente successivo?</figcaption>
+ </figure>
+ <details data-depth="2" open><summary>Segui il calcolo</summary>
+ <div class="formula-box"><div class="eq">δ = r + γ maxₐ Q(s′, a) − Q(s, a)<br>Q′(s, a) = Q(s, a) + αδ</div><div class="lookup-term js"><button type="button" aria-pressed="false" data-term="Somma dei premi futuri. Ogni passo in più moltiplica il peso del premio per γ.">Ritorno scontato</button> <span class="gloss">Seleziona il termine per leggere la definizione.</span></div></div>
+ <p>Qui r = 1 e il migliore valore successivo resta 3. Con γ = 1/2 il bersaglio è 2,5. Partendo da zero e correggendo metà dello scarto, i primi due valori sono 1,25 e 1,875.</p></details>
+ <details data-depth="3"><summary>Derivazione e limiti</summary>
+ <p>α regola la parte di scarto da correggere, γ il peso del futuro. Con bersaglio fisso lo scarto si moltiplica per 1 − α a ogni visita. Nella pratica anche il valore successivo cambia. Alla fine di un episodio il futuro vale zero. Il massimo usa l’azione migliore stimata anche se durante l’esplorazione si è seguita una strada diversa.</p></details>
+ <p class="concept">Nel glossario · <a href="../mathematica/#voce-ritorno">Ritorno scontato · Gₜ</a></p>
+ </section>
+<section id="policy">
+ <h2>Policy gradient · Cambiare abitudine</h2>
+ <p>Invece di assegnare un valore a ogni strada, puoi imparare direttamente quanto spesso sceglierla. Una politica π associa allo stato una distribuzione sulle azioni. Una consegna buona rispetto alle attese suggerisce di ripetere più spesso la scelta.</p>
+ <figure class="panel lab" data-lesson="policy">
+ <div class="strip">Esperimento <span class="position"></span></div>
+ <div class="still"><p>Esempio iniziale · ultimo passo</p><svg role="img" aria-label="Aggiorna · Il passo di salita usa il logaritmo naturale. Un vantaggio negativo rende meno probabile l’azione scelta." viewBox="0 0 520 230"><text x="260" y="30" text-anchor="middle" font-family="var(--sans)" font-size="21" font-weight="600" fill="var(--cyan)">θ′ = 1</text><text x="134" y="117" text-anchor="end" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--gold)">A</text><rect x="146" y="100" width="225" height="20" stroke="var(--line-2)" stroke-width="1.5" fill="var(--surface)" fill-opacity="1"/><rect x="146" y="101" width="162.2950044558611" height="18" stroke="var(--gold)" stroke-width="1.5" fill="var(--gold)" fill-opacity="0.85"/><text x="388" y="117" text-anchor="start" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--gold)">73,11%</text><text x="134" y="165" text-anchor="end" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--ink)">B</text><rect x="146" y="148" width="225" height="20" stroke="var(--line-2)" stroke-width="1.5" fill="var(--surface)" fill-opacity="1"/><rect x="146" y="149" width="59.70499554413891" height="18" stroke="var(--cyan)" stroke-width="1.5" fill="var(--cyan)" fill-opacity="0.56"/><text x="388" y="165" text-anchor="start" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--cyan)">26,89%</text></svg><p>P′(A) = 73,11% · −log₂ P′(A) = 0,452 bit</p></div>
+ <div class="playground js"></div>
+ <figcaption>Assegna un vantaggio negativo alla strada A. Che cosa succede alla sorpresa di sceglierla di nuovo?</figcaption>
+ </figure>
+ <details data-depth="2" open><summary>Segui il calcolo</summary>
+ <div class="formula-box"><div class="eq">p = σ(θ)<br>∂ ln p / ∂θ = 1 − p<br>θ′ = θ + η Aₜ(1 − p)</div><div class="lookup-term js"><button type="button" aria-pressed="false" data-term="Regola che sceglie un’azione dato lo stato. Una politica stocastica specifica le probabilità delle azioni.">Politica</button> <span class="gloss">Seleziona il termine per leggere la definizione.</span></div></div>
+ <p>Parti da θ = 0 e osserva l’azione A. Con vantaggio 2 e passo 1, il nuovo parametro è 1. La probabilità di A sale da 1/2 a circa 0,731. Il suo costo ideale scende da 1 a circa 0,452 bit.</p></details>
+ <details data-depth="3"><summary>Derivazione e limiti</summary>
+ <p>Per un riferimento b che dipende solo dallo stato, la media di b∇ ln π è b∇Σπ = 0. Sottrarlo al ritorno può ridurre la varianza senza spostare la media del gradiente. Nell’RLHF classico un modello di ricompensa deriva da preferenze umane e una penalità KL può limitare lo scostamento dalla politica iniziale. Il premio non equivale alla verità.</p></details>
+ <p class="concept">Nel glossario · <a href="../mathematica/#voce-policy">Politica · π(a | s)</a></p>
+ </section>
+
+ <section id="verifica"><h2>Metti alla prova le idee</h2>
+ <div class="quiz" data-hint="Cancella il contributo futuro.">
+ <h3>1 · Riconosci</h3>
+ <p>Quale bersaglio Q per γ = 0 e premio 2?</p>
+ <div class="tools js"><button>0</button><button>1</button><button data-ok>2</button></div>
+ <p class="feedback" role="status"></p>
+ <details><summary>Soluzione ragionata</summary><p>Resta solo il premio immediato.</p></details>
+ </div>
+<div class="quiz" data-hint="Applica il passo allo scarto.">
+ <h3>2 · Calcola</h3>
+ <p>Con Q = 2, bersaglio 6 e α = 1/4 quale nuovo Q ottieni?</p>
+ <div class="tools js"><button>1</button><button data-ok>3</button><button>4</button></div>
+ <p class="feedback" role="status"></p>
+ <details><summary>Soluzione ragionata</summary><p>Somma a 2 un quarto di 4.</p></details>
+ </div>
+<div class="quiz" data-hint="Controlla i fattori del prodotto.">
+ <h3>3 · Applica</h3>
+ <p>Con vantaggio nullo e nessun altro termine quale variazione di θ ottieni?</p>
+ <div class="tools js"><button data-ok>0</button><button>1</button><button>−1</button></div>
+ <p class="feedback" role="status"></p>
+ <details><summary>Soluzione ragionata</summary><p>Il contributo al gradiente è nullo perché è moltiplicato per il vantaggio.</p></details>
+ </div>
+<div class="quiz" data-hint="Calcola la differenza dei costi.">
+ <h3>4 · Deduci</h3>
+ <p>Se P(A) scende da 1/2 a 1/8, come cambia la sorpresa di A in bit?</p>
+ <div class="tools js"><button>−2</button><button>+3</button><button data-ok>+2</button></div>
+ <p class="feedback" role="status"></p>
+ <details><summary>Soluzione ragionata</summary><p>Da un bit passi a tre. Il premio potrebbe avere unità del tutto diverse.</p></details>
+ </div>
+ <div class="row js"><output id="score">0 di 4 risolti</output><button id="retry">Ripeti gli esercizi</button></div></section>
+ <section id="letture"><h2>Letture guidate</h2>
+ <ul class="sources"><li><a href="https://www.gatsby.ucl.ac.uk/~dayan/papers/cjch.pdf">Watkins &amp; Dayan · Q-learning</a>. Confronta l’aggiornamento della tabella con le ipotesi necessarie per la convergenza.</li>
+<li><a href="https://spinningup.openai.com/en/latest/spinningup/rl_intro3.html">OpenAI · Policy Optimization</a>. Segui la derivazione del gradiente e la sottrazione di una baseline.</li>
+<li><a href="https://arxiv.org/abs/2203.02155">Ouyang et al. · InstructGPT</a>. Nella prima figura individua dimostrazioni, confronti e aggiornamento della politica.</li></ul>
+ <h3>Nel libro</h3>
+ <p><a href="../assistente/#preferenze">RLHF</a> · <a href="../assistente/#lora">LoRA</a> · <a href="../scala/#esperti">Mixture of Experts</a> · <a href="../scala/#posizione">RoPE</a> · <a href="../scala/#cache">KV cache</a></p>
+ <nav class="step-nav"><a href="../#libro">Indice del libro</a><a class="button primary" href="../macchina/">Continua · La macchina dell’inferenza</a></nav>
+ </section></article></div></main>
+<footer class="signature"><div>
+  <p><strong>Marzio De Corato</strong> · Licenza <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it">CC BY-NC-SA 4.0</a></p>
+  <nav aria-label="Informazioni sul sito"><a href="../#licenza">Licenza e riuso</a><a href="../#fonti">Bibliografia</a><a href="../#dati">Dati e riservatezza</a><a href="https://github.com/marzione00/Ars_Inferendi">Codice del sito</a></nav>
+</div></footer>
+</body>
+</html>

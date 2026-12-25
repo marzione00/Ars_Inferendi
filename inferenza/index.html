@@ -67,6 +67,8 @@
           <a href="#grafo">Un indizio che passa di mano</a>
           <a href="#limiti">Il rischio di usare la tabella sbagliata</a>
           <a href="#verifica">Metti alla prova le idee</a>
+          <a href="../mathematica/">Mathematica</a>
+          <a href="../mathematica/#glossario">Glossario</a>
           <a href="#letture">Per approfondire</a>
         </nav>
       </details>
@@ -202,28 +204,28 @@
         <h2>Metti alla prova le idee</h2>
         <p>Prima di scegliere, prova a motivare la risposta. Se sbagli, troverai un indizio. Puoi sempre aprire la soluzione per confrontare i passaggi.</p>
         <div class="quiz" data-hint="Copri la colonna dei rotti.">
-          <h3>La carta è intatta</h3>
+          <h3>Base · La carta è intatta</h3>
           <p>Quale frazione dei biscotti interi viene dal forno A?</p>
           <div class="tools js"><button>72/80</button><button data-ok>72/86</button><button>80/100</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Soluzione ragionata</summary><p>Gli interi sono 72 + 14 = 86. Quelli di A sono 72. Il denominatore dipende da ciò che sappiamo.</p></details>
         </div>
         <div class="quiz" data-hint="Il danno favorisce davvero uno dei due forni?">
-          <h3>Due forni identici</h3>
+          <h3>Intermedio · Due forni identici</h3>
           <p>Entrambi rompono il 10% della produzione. A produce l’80%. Quanto vale P(A ∣ rotto)?</p>
           <div class="tools js"><button>10%</button><button>50%</button><button data-ok>80%</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Soluzione ragionata</summary><p>Su 100 pezzi i rotti attesi sono 8 e 2. Il rapporto 8/10 riproduce la quota iniziale. La verosimiglianza è uguale sotto le due ipotesi.</p></details>
         </div>
         <div class="quiz" data-hint="Se sai che inverte, cosa significa un sì?">
-          <h3>Un segnale invertito</h3>
+          <h3>Intermedio · Un segnale invertito</h3>
           <p>Una telecamera inverte sempre la presenza dell’ombrello. Puoi risalire alla sua presenza reale?</p>
           <div class="tools js"><button data-ok>Sempre</button><button>Mai</button><button>Solo se piove</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Soluzione ragionata</summary><p>Basta scambiare le due etichette. Resta l’incertezza sul meteo anche quando conosci perfettamente l’ombrello.</p></details>
         </div>
         <div class="quiz" data-hint="La seconda copia può essere diversa dalla prima?">
-          <h3>Due copie dello stesso fotogramma</h3>
+          <h3>Avanzato · Due copie dello stesso fotogramma</h3>
           <p>Il monitor mostra due volte una singola rilevazione positiva. Quanto vale ora la probabilità di pioggia?</p>
           <div class="tools js"><button>30%</button><button data-ok>Circa 64%</button><button>Oltre 90%</button></div>
           <p class="feedback" role="status"></p>
@@ -234,6 +236,12 @@
       <section id="letture">
         <h2>Per approfondire</h2>
         <p>Per fare inferenza devi dichiarare che cosa sapevi prima, come si forma l’indizio e quali alternative restano possibili. Nel prossimo capitolo useremo la previsione del simbolo successivo per inviare un messaggio più breve.</p>
+        <div class="bridge">
+          <h3>Prova di approfondimento</h3>
+          <p>Le ipotesi partono alla pari. Un indizio è tre volte più probabile sotto A. Quanto vale ora P(A)?</p>
+          <details><summary>Confronta il ragionamento</summary><p>I pesi passano da 1 e 1 a 3 e 1. Normalizzando trovi 3/4. Rileggi Bayes in MacKay distinguendo il rapporto di verosimiglianza dalla nuova probabilità.</p></details>
+          <p><a href="../mathematica/#voce-verosimiglianza">Termine nel glossario</a> · <a href="../macchina/#bayes">Macchina di Bayes</a></p>
+        </div>
         <ul class="sources">
           <li><a href="https://www.inference.org.uk/mackay/itila/book.html">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Capitoli 2–3, 16 e 26. Inferenza, messaggi ed eliminazione delle variabili.</li>
           <li><a href="https://probml.github.io/pml-book/book1.html">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. Capitoli 2 e 3, in particolare § 3.6. Distribuzioni e modelli grafici.</li>

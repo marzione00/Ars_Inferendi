@@ -1,3 +1,4 @@
+import { volumes } from '../assets/atlante/indice.js';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync, lstatSync } from 'node:fs';
 import { join, extname } from 'node:path';
@@ -6,7 +7,7 @@ import { createProgress } from '../assets/common/progress.js';
 import { escapeText } from '../assets/common/diagram.js';
 
 const read = (path) => readFileSync(path, 'utf8');
-const chapterDirs = chapters.map((entry) => entry.path);
+const chapterDirs = [...chapters, ...volumes].map((entry) => entry.path);
 const htmlFiles = new Set(['index.html', ...chapterDirs.map((dir) => dir + '/index.html')]);
 for (const page of [...htmlFiles]) htmlFiles.add('en/' + page);
 

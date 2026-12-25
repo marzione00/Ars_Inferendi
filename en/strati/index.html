@@ -67,6 +67,8 @@
           <a href="#ottimizzatore">Four examples, one step</a>
           <a href="#vettori">Neighbours in what sentences?</a>
           <a href="#verifica">Test the ideas</a>
+          <a href="../mathematica/">Mathematica</a>
+          <a href="../mathematica/#glossario">Glossary</a>
           <a href="#letture">Further reading</a>
         </nav>
       </details>
@@ -211,28 +213,28 @@
         <h2>Test the ideas</h2>
         <p>Explain your reasoning before choosing an answer. If you get stuck, use the hint or open the worked solution.</p>
         <div class="quiz" data-hint="What intervention changes the available representations?">
-          <h3>The limit of the line</h3>
+          <h3>Basic · The limit of the line</h3>
           <p>A perceptron misclassifies one of the four XOR inputs. Which change lets the model classify all four correctly?</p>
           <div class="tools js"><button>A smaller step</button><button data-ok>Two comparisons with ReLU</button><button>More copies of the cards</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Worked solution</summary><p>With the two positive differences the sum distinguishes equal and different commands. Repeating the data leaves the geometric limit unchanged.</p></details>
         </div>
         <div class="quiz" data-hint="Eliminate only negative values.">
-          <h3>The deleted signal</h3>
+          <h3>Intermediate · The deleted signal</h3>
           <p>If x = 0 and y = 1, which signals reach the sum after the two ReLU ?</p>
           <div class="tools js"><button>(−1, 1)</button><button>(1, 0)</button><button data-ok>(0, 1)</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Worked solution</summary><p>The differences are −1 and 1. The first signal becomes zero, the second goes unchanged.</p></details>
         </div>
         <div class="quiz" data-hint="Each exponential acquires the same factor.">
-          <h3>The same increase for everyone</h3>
+          <h3>Intermediate · The same increase for everyone</h3>
           <p>I'll add 2 to all the scores before softmax. How does the probability of “abbaia” change?</p>
           <div class="tools js"><button data-ok>It stays the same</button><button>It rises</button><button>It falls</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Worked solution</summary><p>The same factor exp(2) multiplies the numerator and every term in the denominator. It cancels out.</p></details>
         </div>
         <div class="quiz" data-hint="Compare q to the average target.">
-          <h3>A balanced batch</h3>
+          <h3>Advanced · A balanced batch</h3>
           <p>With two yes and two no, what average gradient would we have at the initial zero score?</p>
           <div class="tools js"><button>Positive</button><button data-ok>Zero</button><button>Negative</button></div>
           <p class="feedback" role="status"></p>
@@ -243,6 +245,12 @@
       <section id="letture">
         <h2>Further reading</h2>
         <p>We learned to change the coordinates of a word. However, the fixed window predictor remains bound to the positions we pass on to him. If the subject slips out of the field of vision, he loses all direct track. In the next chapter we will entrust him with a new task, keep a note while he reads.</p>
+        <div class="bridge">
+          <h3>Further challenge</h3>
+          <p>In a block y = x + F(x), branch F has zero derivative. How much gradient passes through?</p>
+          <details><summary>Check your reasoning</summary><p>The derivative of y with respect to x is one. The gradient passes unchanged through the shortcut. Compare with purely sequential layers.</p></details>
+          <p><a href="../mathematica/#voce-jacobiana">Glossary entry</a> · <a href="../visione/#resnet">Residual blocks</a></p>
+        </div>
         <ul class="sources">
           <li><a href="https://www.inference.org.uk/mackay/itila/book.html">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Chapters 39, 40 and 44. The neuron as a classifier, its limitations and learning in multilayer networks.</li>
           <li><a href="https://probml.github.io/pml-book/book1.html">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. §§ 8.4, 10.3, 13.2–13.4 and 20.5. Stochastic descent, multiple classes, backpropagation and word vectors.</li>

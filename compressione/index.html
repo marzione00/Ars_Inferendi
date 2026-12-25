@@ -66,6 +66,8 @@
           <a href="#regola">Anche le istruzioni costano</a>
           <a href="#prova">Ricordare e prevedere</a>
           <a href="#verifica">Metti alla prova le idee</a>
+          <a href="../mathematica/">Mathematica</a>
+          <a href="../mathematica/#glossario">Glossario</a>
           <a href="#letture">Per approfondire</a>
         </nav>
       </details>
@@ -178,28 +180,28 @@
         <h2>Metti alla prova le idee</h2>
         <p>Prima di scegliere, prova a motivare la risposta. Se sbagli, troverai un indizio. Puoi sempre aprire la soluzione per confrontare i passaggi.</p>
         <div class="quiz" data-hint="Conta quante volte compare 00.">
-          <h3>Due sequenze, stessi totali</h3>
+          <h3>Base · Due sequenze, stessi totali</h3>
           <p>Che cosa distingue l’alternanza dai blocchi per un modello con un passo di memoria?</p>
           <div class="tools js"><button>Il numero di zeri</button><button data-ok>Le transizioni</button><button>La lunghezza</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Soluzione ragionata</summary><p>L’alternanza non contiene 00. Il blocco iniziale di sei zeri lo contiene cinque volte. Le probabilità condizionate cambiano.</p></details>
         </div>
         <div class="quiz" data-hint="Aggiungi una tacca a ciascuna casella.">
-          <h3>Un contesto nuovo</h3>
+          <h3>Intermedio · Un contesto nuovo</h3>
           <p>Dopo lo zero abbiamo visto tre uni e nessuno zero. Quanto vale Q(1 ∣ 0) con la regola di Laplace?</p>
           <div class="tools js"><button>3/3</button><button>3/5</button><button data-ok>4/5</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Soluzione ragionata</summary><p>I conteggi diventano 4 per uno e 1 per zero. La somma è 5. Resta possibile anche lo zero.</p></details>
         </div>
         <div class="quiz" data-hint="Conta anche l’inizio e la fine.">
-          <h3>Il prezzo di una lista</h3>
+          <h3>Intermedio · Il prezzo di una lista</h3>
           <p>Quanto costa comunicare tre eccezioni nel secondo contratto?</p>
           <div class="tools js"><button>12 bit</button><button>13 bit</button><button data-ok>17 bit</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Soluzione ragionata</summary><p>Un bit annuncia il metodo, dodici identificano le posizioni e quattro chiudono la lista. In questo caso la memoria costa meno.</p></details>
         </div>
         <div class="quiz" data-hint="Che cosa sa già il ricevitore?">
-          <h3>Un modello troppo preciso</h3>
+          <h3>Avanzato · Un modello troppo preciso</h3>
           <p>Un modello ricorda il diario e assegna probabilità uno a ciascun simbolo corretto. Che cosa manca al conto?</p>
           <div class="tools js"><button data-ok>Il prezzo del modello</button><button>Un bit per ogni zero</button><button>Un’altra estrazione</button></div>
           <p class="feedback" role="status"></p>
@@ -210,6 +212,12 @@
       <section id="letture">
         <h2>Per approfondire</h2>
         <p>Per comprimere conviene prevedere bene e condividere una regola economica. Nel capitolo seguente il percorso si inverte. Aggiungeremo di proposito qualche cifra perché il destinatario possa riconoscere gli errori del canale.</p>
+        <div class="bridge">
+          <h3>Prova di approfondimento</h3>
+          <p>Un messaggio costa 40 bit più 12 di dizionario. Una seconda copia identica riutilizza il dizionario. Quanto costa in media ciascuna copia se invii comunque i due corpi?</p>
+          <details><summary>Confronta il ragionamento</summary><p>Paghi 92 bit per due copie, cioè 46 per copia. Nella lettura di MacKay controlla sempre quali informazioni il destinatario possiede già.</p></details>
+          <p><a href="../mathematica/#voce-incrociata">Termine nel glossario</a> · <a href="../visione/#autoencoder">Compressione con perdita</a></p>
+        </div>
         <ul class="sources">
           <li><a href="https://www.inference.org.uk/mackay/itila/book.html">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Capitoli 4–6 e 28. Codifica della sorgente, codici di flusso e confronto fra modelli.</li>
           <li><a href="https://probml.github.io/pml-book/book1.html">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. §§ 6.1.3–6.1.5. Entropia congiunta, condizionata e perplessità.</li>

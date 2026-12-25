@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <link rel="alternate" hreflang="it" href="../confini/">
+  <link rel="alternate" hreflang="en" href="../en/confini/">
+  <script defer src="../assets/common/language.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Margini, foreste e correzioni · Ars Inferendi</title>
+  <meta name="description" content="Quale frutto rischiamo di classificare male?">
+  <meta name="theme-color" content="#0c0b09">
+  <meta name="author" content="Marzio De Corato">
+  <link rel="icon" href="../assets/images/mark.svg" type="image/svg+xml">
+  <link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+  <script src="../assets/common/theme.js"></script>
+  <link rel="stylesheet" href="../assets/common/fonts.css">
+  <link rel="stylesheet" href="../assets/common/theme.css">
+  <link rel="stylesheet" href="../assets/common/signature.css">
+  <link rel="stylesheet" href="../assets/home/home.css">
+  <link rel="stylesheet" href="../assets/ars.css">
+  <link rel="stylesheet" href="../informazione/capitolo.css">
+  <link rel="stylesheet" href="../assets/libro.css">
+  <script defer src="../assets/common/background.js"></script>
+  <script type="module" src="../assets/atlante/studio.js"></script>
+  <link rel="stylesheet" href="../assets/atlante/studio.css">
+</head>
+<body id="inizio">
+<a class="skip" href="#lettura">Vai al testo</a>
+<header class="top">
+  <a class="brand" href="../#inizio"><img src="../assets/images/mark.svg" alt="" width="32" height="32"><span>Ars <strong>Inferendi</strong></span></a>
+  <nav class="languages" aria-label="Laboratori">
+    <a href="../#bit">Fondamenti</a><a href="../#bayes">Inferenza</a><a href="../#canale">Canali</a><a href="../#regressione">Modelli</a><a href="../#gruppi">Strutture</a><a href="../#rete">Reti</a><a href="../#percorso">LLM</a>
+  </nav>
+  <nav class="locale" aria-label="Lingua">
+    <a lang="it" hreflang="it" href="../confini/" aria-label="Italiano" aria-current="page">IT</a>
+    <a lang="en" hreflang="en" href="../en/confini/" aria-label="English">EN</a>
+  </nav>
+  <a class="tongue" href="../#guida">Guida</a><button class="quiet js" id="theme">Tema chiaro</button>
+</header>
+<div id="avance" aria-hidden="true"></div>
+<main class="page">
+ <header class="cover">
+ <div>
+ <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> / <a href="../#quaderni">Quaderni</a> / 01</p>
+ <h1>Margini, foreste e correzioni</h1>
+ <p class="ask">Quale frutto rischiamo di classificare male?</p>
+ <p class="lead">Torniamo al cesto del capitolo 6. Il righello ha un po’ di gioco. Puoi lasciare più spazio fra le classi, chiedere a più alberi o insegnare a un nuovo albero a correggere i precedenti.</p>
+ <div class="tools"><a class="button primary" href="#svm">Inizia a leggere</a>
+ <a class="button" href="../mathematica/#glossario">Glossario matematico</a></div>
+ </div>
+ <figure class="clima"><img src="tavola.svg" alt="SVM · La zona di sicurezza · SVM · d → F → F + ηr" width="640" height="286"><figcaption><div><strong>SVM · d</strong></div><div><strong>F → F + ηr</strong></div></figcaption></figure>
+ </header>
+ <div class="reading-grid">
+ <aside class="rail" aria-label="Percorso">
+ <details class="index" open>
+ <summary>In questa pagina</summary>
+ <nav><a href="#svm">SVM · La zona di sicurezza</a>
+<a href="#foresta">Random Forest · Tre giudizi</a>
+<a href="#boosting">Gradient boosting · Il prossimo errore</a>
+<a href="#verifica">Metti alla prova le idee</a>
+<a href="#letture">Letture guidate</a></nav>
+ </details>
+ <div class="prefs js">
+        <label for="depth">Livello di lettura</label>
+        <select id="depth">
+          <option value="1">Intuitivo</option>
+          <option value="2" selected>Matematico</option>
+          <option value="3">Avanzato</option>
+        </select>
+        <p id="depth-note"></p>
+        <button id="print">Stampa il capitolo</button>
+      </div>
+    </aside>
+ <article id="lettura">
+ <noscript><p>Le figure mostrano il risultato dell’esempio iniziale. Attiva JavaScript per cambiare i dati.</p></noscript>
+ <section id="svm">
+ <h2>SVM · La zona di sicurezza</h2>
+ <p>Quattro frutti hanno punteggi 0, 2, 4 e 6. I primi due sono mele, gli altri pere. Una soglia a 2,1 separa le classi, ma basta un piccolo errore del sensore per cambiare il verdetto sulla seconda mela. Una macchina a vettori di supporto cerca spazio libero su entrambi i lati.</p>
+ <figure class="panel lab" data-lesson="svm">
+ <div class="strip">Esperimento <span class="position"></span></div>
+ <div class="still"><p>Esempio iniziale · ultimo passo</p><svg role="img" aria-label="Margine · Allontanati dal punto più vicino senza cambiare classe. Il massimo è a metà fra i due supporti." viewBox="0 0 520 230"><path d="M45 133 L475 133" stroke="var(--muted)" stroke-width="2" fill="none"/><circle cx="50" cy="133" r="11" fill="var(--gold)"/><circle cx="190" cy="133" r="11" fill="var(--gold)"/><circle cx="330" cy="133" r="11" fill="var(--cyan)"/><circle cx="470" cy="133" r="11" fill="var(--cyan)"/><text x="50" y="176" text-anchor="middle" font-family="var(--sans)" font-size="16" font-weight="600" fill="var(--muted)">0</text><text x="120" y="176" text-anchor="middle" font-family="var(--sans)" font-size="16" font-weight="600" fill="var(--muted)">1</text><text x="190" y="176" text-anchor="middle" font-family="var(--sans)" font-size="16" font-weight="600" fill="var(--muted)">2</text><text x="260" y="176" text-anchor="middle" font-family="var(--sans)" font-size="16" font-weight="600" fill="var(--muted)">3</text><text x="330" y="176" text-anchor="middle" font-family="var(--sans)" font-size="16" font-weight="600" fill="var(--muted)">4</text><text x="400" y="176" text-anchor="middle" font-family="var(--sans)" font-size="16" font-weight="600" fill="var(--muted)">5</text><text x="470" y="176" text-anchor="middle" font-family="var(--sans)" font-size="16" font-weight="600" fill="var(--muted)">6</text><path d="M260 65 L260 159" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M190 95 L330 95" stroke="var(--gold)" stroke-width="5" fill="none"/><text x="260" y="34" text-anchor="middle" font-family="var(--sans)" font-size="20" font-weight="600" fill="var(--gold)">2d = 2</text></svg><p>d = min(b − 2, 4 − b) = 1</p></div>
+ <div class="playground js"></div>
+ <figcaption>Avvicina il confine a una pera. Quale punto determina ora il margine?</figcaption>
+ </figure>
+ <details data-depth="2" open><summary>Segui il calcolo</summary>
+ <div class="formula-box"><div class="eq">d(b) = min(b − 2, 4 − b) ≤ 1</div><div class="lookup-term js"><button type="button" aria-pressed="false" data-term="Per una separazione corretta, distanza minima dal confine al punto di addestramento più vicino.">Margine</button> <span class="gloss">Seleziona il termine per leggere la definizione.</span></div></div>
+ <p>Le due distanze sommano a due. La minore non può superare la media, uno. Il confine a tre raggiunge il limite. Solo i punti due e quattro toccano i bordi della fascia. Questi sono i vettori di supporto.</p></details>
+ <details data-depth="3"><summary>Derivazione e limiti</summary>
+ <p>In più dimensioni normalizza il classificatore f(x) = wᵀx + c imponendo yᵢ f(xᵢ) ≥ 1 con yᵢ pari a ±1. La distanza minima è allora almeno 1/‖w‖. Minimizzare ‖w‖²/2 massimizza il margine per dati separabili. Per misurare sorpresa serve anche una probabilità calibrata.</p></details>
+ <p class="concept">Nel glossario · <a href="../mathematica/#voce-margine">Margine · d</a></p>
+ </section>
+<section id="foresta">
+ <h2>Random Forest · Tre giudizi</h2>
+ <p>Tre alberi hanno imparato soglie diverse sulla lunghezza. Chiedi a ciascuno di classificare lo stesso frutto e conta i voti. In una foresta casuale la diversità nasce tipicamente da campioni estratti con reinserimento e da sottoinsiemi casuali delle caratteristiche candidate a ogni divisione.</p>
+ <figure class="panel lab" data-lesson="foresta">
+ <div class="strip">Esperimento <span class="position"></span></div>
+ <div class="still"><p>Esempio iniziale · ultimo passo</p><svg role="img" aria-label="Albero 3 · Il ramo destro vota pera. Ogni albero pesa uguale. Prima del terzo voto può esserci parità." viewBox="0 0 520 230"><path d="M97 68 L56 124" stroke="var(--muted)" stroke-width="2" fill="none"/><path d="M97 68 L138 124" stroke="var(--muted)" stroke-width="2" fill="none"/><text x="97" y="49" text-anchor="middle" font-family="var(--sans)" font-size="20" font-weight="600" fill="var(--muted)">x &gt; 5?</text><circle cx="56" cy="124" r="10" fill="var(--muted)"/><text x="56" y="160" text-anchor="middle" font-family="var(--sans)" font-size="20" font-weight="600" fill="var(--ink)">0</text><circle cx="138" cy="124" r="10" fill="var(--cyan)"/><text x="138" y="160" text-anchor="middle" font-family="var(--sans)" font-size="20" font-weight="600" fill="var(--ink)">1</text><path d="M261 68 L220 124" stroke="var(--muted)" stroke-width="2" fill="none"/><path d="M261 68 L302 124" stroke="var(--muted)" stroke-width="2" fill="none"/><text x="261" y="49" text-anchor="middle" font-family="var(--sans)" font-size="20" font-weight="600" fill="var(--muted)">x &gt; 6?</text><circle cx="220" cy="124" r="10" fill="var(--muted)"/><text x="220" y="160" text-anchor="middle" font-family="var(--sans)" font-size="20" font-weight="600" fill="var(--ink)">0</text><circle cx="302" cy="124" r="10" fill="var(--cyan)"/><text x="302" y="160" text-anchor="middle" font-family="var(--sans)" font-size="20" font-weight="600" fill="var(--ink)">1</text><path d="M425 68 L384 124" stroke="var(--muted)" stroke-width="2" fill="none"/><path d="M425 68 L466 124" stroke="var(--muted)" stroke-width="2" fill="none"/><text x="425" y="49" text-anchor="middle" font-family="var(--sans)" font-size="20" font-weight="600" fill="var(--gold)">x &gt; 8?</text><circle cx="384" cy="124" r="10" fill="var(--cyan)"/><text x="384" y="160" text-anchor="middle" font-family="var(--sans)" font-size="20" font-weight="600" fill="var(--ink)">0</text><circle cx="466" cy="124" r="10" fill="var(--muted)"/><text x="466" y="160" text-anchor="middle" font-family="var(--sans)" font-size="20" font-weight="600" fill="var(--ink)">1</text><text x="260" y="206" text-anchor="middle" font-family="var(--sans)" font-size="20" font-weight="600" fill="var(--gold)">Pera · 2/3</text></svg><p>Quota di voti per la pera 66,67%</p></div>
+ <div class="playground js"></div>
+ <figcaption>Confronta 6 e 7 cm. Segui il frutto in ciascun albero a un solo bivio.</figcaption>
+ </figure>
+ <details data-depth="2" open><summary>Segui il calcolo</summary>
+ <div class="formula-box"><div class="eq">v(x) = [𝟙(x &gt; 5) + 𝟙(x &gt; 6) + 𝟙(x &gt; 8)] / 3</div><div class="lookup-term js"><button type="button" aria-pressed="false" data-term="Media dei quadrati degli scarti dalla media. Se misuri lunghezze in metri, la varianza si esprime in metri quadrati.">Varianza</button> <span class="gloss">Seleziona il termine per leggere la definizione.</span></div></div>
+ <p>A 7 cm votano pera i primi due alberi. Il terzo vota mela. Se usassi 2/3 come probabilità, una pera costerebbe circa 0,585 bit e una mela 1,585. Questi costi dipendono da come traduci i voti in previsioni.</p></details>
+ <details data-depth="3"><summary>Derivazione e limiti</summary>
+ <p>Qui osserviamo la previsione con tre soglie fissate. Gli indicatori 𝟙 valgono uno se la condizione è vera, zero altrimenti. Se T stime hanno varianza comune σ² e correlazione a coppie ρ, la varianza della media è σ²[ρ + (1 − ρ)/T]. Lo ottieni sommando T varianze e T(T − 1) covarianze e dividendo per T². Copiare lo stesso albero non riduce la varianza.</p></details>
+ <p class="concept">Nel glossario · <a href="../mathematica/#voce-varianza">Varianza · Var(X)</a></p>
+ </section>
+<section id="boosting">
+ <h2>Gradient boosting · Il prossimo errore</h2>
+ <p>Ora gli alberi entrano uno alla volta. Un primo punteggio F dà la probabilità p tramite la sigmoide. Un altro albero riceve l’incarico di prevedere le correzioni necessarie. Ogni foglia raggruppa esempi che riceveranno la stessa correzione.</p>
+ <figure class="panel lab" data-lesson="boosting">
+ <div class="strip">Esperimento <span class="position"></span></div>
+ <div class="still"><p>Esempio iniziale · ultimo passo</p><svg role="img" aria-label="+3 · Una foglia con un solo caso positivo stima il residuo y − p. Il nuovo albero somma una correzione al punteggio." viewBox="0 0 520 230"><text x="260" y="30" text-anchor="middle" font-family="var(--sans)" font-size="21" font-weight="600" fill="var(--cyan)">F = 1,171</text><text x="134" y="93" text-anchor="end" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--ink)">p</text><rect x="146" y="76" width="225" height="20" stroke="var(--line-2)" stroke-width="1.5" fill="var(--surface)" fill-opacity="1"/><rect x="146" y="77" width="169.46746785105287" height="18" stroke="var(--cyan)" stroke-width="1.5" fill="var(--cyan)" fill-opacity="0.56"/><text x="388" y="93" text-anchor="start" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--cyan)">0,763</text><text x="134" y="141" text-anchor="end" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--gold)">1 − p</text><rect x="146" y="124" width="225" height="20" stroke="var(--line-2)" stroke-width="1.5" fill="var(--surface)" fill-opacity="1"/><rect x="146" y="125" width="52.532532148947126" height="18" stroke="var(--gold)" stroke-width="1.5" fill="var(--gold)" fill-opacity="0.85"/><text x="388" y="141" text-anchor="start" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--gold)">0,237</text><text x="134" y="189" text-anchor="end" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--ink)">L (bit)</text><rect x="146" y="172" width="225" height="20" stroke="var(--line-2)" stroke-width="1.5" fill="var(--surface)" fill-opacity="1"/><rect x="146" y="173" width="86.48039445357666" height="18" stroke="var(--cyan)" stroke-width="1.5" fill="var(--cyan)" fill-opacity="0.56"/><text x="388" y="189" text-anchor="start" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--cyan)">0,39</text></svg><p>F = 1,171 · p = 76,34% · L = 0,39 bit</p></div>
+ <div class="playground js"></div>
+ <figcaption>Segui una foglia con una sola pera, y = 1. Perché la terza correzione è più piccola della prima con η = 1?</figcaption>
+ </figure>
+ <details data-depth="2" open><summary>Segui il calcolo</summary>
+ <div class="formula-box"><div class="eq">F′ = F + η(y − p)<br>p = σ(F)</div><div class="lookup-term js"><button type="button" aria-pressed="false" data-term="La funzione 1/(1 + exp(−z)) porta un punteggio reale tra zero e uno. La sua derivata è σ(z)(1 − σ(z)).">Sigmoide</button> <span class="gloss">Seleziona il termine per leggere la definizione.</span></div></div>
+ <p>A F = 0 la probabilità è 1/2. Con passo uno aggiungi 1/2. Ora σ(0,5) ≈ 0,622 e la sorpresa scende da 1 a circa 0,684 bit. La prossima correzione è circa 0,378.</p></details>
+ <details data-depth="3"><summary>Derivazione e limiti</summary>
+ <p>Derivando la perdita logistica in logaritmi naturali rispetto a F si ottiene p − y. L’albero si adatta al suo opposto. Visualizziamo il costo in bit dividendo per ln 2. Con più esempi la foglia può stimare la media dei residui. L’errore sul campione può scendere mentre quello su nuovi frutti sale.</p></details>
+ <p class="concept">Nel glossario · <a href="../mathematica/#voce-sigmoide">Sigmoide · σ(z)</a></p>
+ </section>
+
+ <section id="verifica"><h2>Metti alla prova le idee</h2>
+ <div class="quiz" data-hint="Cerca distanze uguali.">
+ <h3>1 · Riconosci</h3>
+ <p>I punti di supporto sono 3 e 9. Quale soglia massimizza il margine?</p>
+ <div class="tools js"><button data-ok>6</button><button>4</button><button>8</button></div>
+ <p class="feedback" role="status"></p>
+ <details><summary>Soluzione ragionata</summary><p>A 6 entrambi distano tre. Ogni spostamento accorcia almeno una distanza.</p></details>
+ </div>
+<div class="quiz" data-hint="La disuguaglianza è stretta.">
+ <h3>2 · Calcola</h3>
+ <p>Quanti alberi votano pera a 8 cm?</p>
+ <div class="tools js"><button>1</button><button data-ok>2</button><button>3</button></div>
+ <p class="feedback" role="status"></p>
+ <details><summary>Soluzione ragionata</summary><p>Otto supera cinque e sei, ma è uguale a otto.</p></details>
+ </div>
+<div class="quiz" data-hint="Sottrai la previsione al bersaglio.">
+ <h3>3 · Applica</h3>
+ <p>Con p = 3/4 e y = 0 quale residuo adatti?</p>
+ <div class="tools js"><button>1/4</button><button>3/4</button><button data-ok>−3/4</button></div>
+ <p class="feedback" role="status"></p>
+ <details><summary>Soluzione ragionata</summary><p>Lo zero osservato richiede una correzione negativa di 3/4.</p></details>
+ </div>
+<div class="quiz" data-hint="La correlazione è zero.">
+ <h3>4 · Deduci</h3>
+ <p>Quale frazione della varianza resta con quattro stime indipendenti di uguale varianza mediate?</p>
+ <div class="tools js"><button>1/2</button><button data-ok>1/4</button><button>1</button></div>
+ <p class="feedback" role="status"></p>
+ <details><summary>Soluzione ragionata</summary><p>La somma ha varianza quadrupla. Dividere per quattro riduce la varianza della somma di un fattore sedici.</p></details>
+ </div>
+ <div class="row js"><output id="score">0 di 4 risolti</output><button id="retry">Ripeti gli esercizi</button></div></section>
+ <section id="letture"><h2>Letture guidate</h2>
+ <ul class="sources"><li><a href="https://mml-book.github.io/">Deisenroth, Faisal &amp; Ong · 12</a>. Passa dalla soglia sul righello alla distanza da un iperpiano.</li>
+<li><a href="https://scikit-learn.org/stable/modules/ensemble.html">scikit-learn · Ensembles</a>. Confronta la media delle probabilità nelle foreste con il voto discreto dell’esempio e studia la costruzione sequenziale nel boosting.</li>
+<li><a href="https://scikit-learn.org/stable/modules/svm.html">scikit-learn · SVM</a>. Leggi come si stimano le probabilità a partire dai punteggi.</li></ul>
+ <h3>Nel libro</h3>
+ <p><a href="../strutture/#guadagno">Guadagno di informazione</a> · <a href="../macchina/#alberi">Il primo albero</a> · <a href="../mathematica/#gradiente">Gradienti</a></p>
+ <nav class="step-nav"><a href="../#libro">Indice del libro</a><a class="button primary" href="../proiezioni/">Continua · Proiezioni e miscele</a></nav>
+ </section></article></div></main>
+<footer class="signature"><div>
+  <p><strong>Marzio De Corato</strong> · Licenza <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it">CC BY-NC-SA 4.0</a></p>
+  <nav aria-label="Informazioni sul sito"><a href="../#licenza">Licenza e riuso</a><a href="../#fonti">Bibliografia</a><a href="../#dati">Dati e riservatezza</a><a href="https://github.com/marzione00/Ars_Inferendi">Codice del sito</a></nav>
+</div></footer>
+</body>
+</html>

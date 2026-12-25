@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <link rel="alternate" hreflang="it" href="../../confini/">
+  <link rel="alternate" hreflang="en" href="../../en/confini/">
+  <script defer src="../../assets/common/language.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Margins, forests and corrections · Ars Inferendi</title>
+  <meta name="description" content="Which fruit might we misclassify?">
+  <meta name="theme-color" content="#0c0b09">
+  <meta name="author" content="Marzio De Corato">
+  <link rel="icon" href="../../assets/images/mark.svg" type="image/svg+xml">
+  <link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+  <script src="../../assets/common/theme.js"></script>
+  <link rel="stylesheet" href="../../assets/common/fonts.css">
+  <link rel="stylesheet" href="../../assets/common/theme.css">
+  <link rel="stylesheet" href="../../assets/common/signature.css">
+  <link rel="stylesheet" href="../../assets/home/home.css">
+  <link rel="stylesheet" href="../../assets/ars.css">
+  <link rel="stylesheet" href="../../informazione/capitolo.css">
+  <link rel="stylesheet" href="../../assets/libro.css">
+  <script defer src="../../assets/common/background.js"></script>
+  <script type="module" src="../../assets/atlante/studio.js"></script>
+  <link rel="stylesheet" href="../../assets/atlante/studio.css">
+</head>
+<body id="inizio">
+<a class="skip" href="#lettura">Skip to text</a>
+<header class="top">
+  <a class="brand" href="../#inizio"><img src="../../assets/images/mark.svg" alt="" width="32" height="32"><span>Ars <strong>Inferendi</strong></span></a>
+  <nav class="languages" aria-label="Labs">
+    <a href="../#bit">Foundations</a><a href="../#bayes">Inference</a><a href="../#canale">Channels</a><a href="../#regressione">Models</a><a href="../#gruppi">Structures</a><a href="../#rete">Networks</a><a href="../#percorso">LLM</a>
+  </nav>
+  <nav class="locale" aria-label="Language">
+    <a lang="it" hreflang="it" href="../../confini/" aria-label="Italiano">IT</a>
+    <a lang="en" hreflang="en" href="../../en/confini/" aria-label="English" aria-current="page">EN</a>
+  </nav>
+  <a class="tongue" href="../#guida">Guide</a><button class="quiet js" id="theme">Light theme</button>
+</header>
+<div id="avance" aria-hidden="true"></div>
+<main class="page">
+ <header class="cover">
+ <div>
+ <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> / <a href="../#quaderni">Notebooks</a> / 01</p>
+ <h1>Margins, forests and corrections</h1>
+ <p class="ask">Which fruit might we misclassify?</p>
+ <p class="lead">Return to the fruit basket in chapter 6. The ruler wobbles. You could leave more room between classes, consult several trees or teach a new tree to correct its predecessors.</p>
+ <div class="tools"><a class="button primary" href="#svm">Start reading</a>
+ <a class="button" href="../mathematica/#glossario">Mathematical glossary</a></div>
+ </div>
+ <figure class="clima"><img src="tavola.svg" alt="SVM · A safety margin · SVM · d → F → F + ηr" width="640" height="286"><figcaption><div><strong>SVM · d</strong></div><div><strong>F → F + ηr</strong></div></figcaption></figure>
+ </header>
+ <div class="reading-grid">
+ <aside class="rail" aria-label="Learning path">
+ <details class="index" open>
+ <summary>On this page</summary>
+ <nav><a href="#svm">SVM · A safety margin</a>
+<a href="#foresta">Random forest · Three judgements</a>
+<a href="#boosting">Gradient boosting · The next error</a>
+<a href="#verifica">Test your understanding</a>
+<a href="#letture">Guided reading</a></nav>
+ </details>
+ <div class="prefs js">
+        <label for="depth">Reading level</label>
+        <select id="depth">
+          <option value="1">Intuitive</option>
+          <option value="2" selected>Mathematical</option>
+          <option value="3">Advanced</option>
+        </select>
+        <p id="depth-note"></p>
+        <button id="print">Print chapter</button>
+      </div>
+    </aside>
+ <article id="lettura">
+ <noscript><p>Figures show the result for the default example. Enable JavaScript to change the inputs.</p></noscript>
+ <section id="svm">
+ <h2>SVM · A safety margin</h2>
+ <p>Four pieces of fruit score 0, 2, 4 and 6. The first two are apples and the others pears. A threshold of 2.1 separates the classes, yet a small sensor error can flip the second apple. A support vector machine looks for room on both sides.</p>
+ <figure class="panel lab" data-lesson="svm">
+ <div class="strip">Experiment <span class="position"></span></div>
+ <div class="still"><p>Default example · final step</p><svg role="img" aria-label="Margin · Move away from the closest point without changing class. The maximum is halfway between the support vectors." viewBox="0 0 520 230"><path d="M45 133 L475 133" stroke="var(--muted)" stroke-width="2" fill="none"/><circle cx="50" cy="133" r="11" fill="var(--gold)"/><circle cx="190" cy="133" r="11" fill="var(--gold)"/><circle cx="330" cy="133" r="11" fill="var(--cyan)"/><circle cx="470" cy="133" r="11" fill="var(--cyan)"/><text x="50" y="176" text-anchor="middle" font-family="var(--sans)" font-size="16" font-weight="600" fill="var(--muted)">0</text><text x="120" y="176" text-anchor="middle" font-family="var(--sans)" font-size="16" font-weight="600" fill="var(--muted)">1</text><text x="190" y="176" text-anchor="middle" font-family="var(--sans)" font-size="16" font-weight="600" fill="var(--muted)">2</text><text x="260" y="176" text-anchor="middle" font-family="var(--sans)" font-size="16" font-weight="600" fill="var(--muted)">3</text><text x="330" y="176" text-anchor="middle" font-family="var(--sans)" font-size="16" font-weight="600" fill="var(--muted)">4</text><text x="400" y="176" text-anchor="middle" font-family="var(--sans)" font-size="16" font-weight="600" fill="var(--muted)">5</text><text x="470" y="176" text-anchor="middle" font-family="var(--sans)" font-size="16" font-weight="600" fill="var(--muted)">6</text><path d="M260 65 L260 159" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M190 95 L330 95" stroke="var(--gold)" stroke-width="5" fill="none"/><text x="260" y="34" text-anchor="middle" font-family="var(--sans)" font-size="20" font-weight="600" fill="var(--gold)">2d = 2</text></svg><p>d = min(b − 2, 4 − b) = 1</p></div>
+ <div class="playground js"></div>
+ <figcaption>Move the boundary toward a pear. Which point now sets the margin?</figcaption>
+ </figure>
+ <details data-depth="2" open><summary>Work through the calculation</summary>
+ <div class="formula-box"><div class="eq">d(b) = min(b − 2, 4 − b) ≤ 1</div><div class="lookup-term js"><button type="button" aria-pressed="false" data-term="For a correct separation, the shortest distance from the boundary to a training point.">Margin</button> <span class="gloss">Select the term for its definition.</span></div></div>
+ <p>The distances add to two. The smaller cannot exceed their mean, one. The boundary at three attains this bound. Only points two and four touch the edges of the band. These are the support vectors.</p></details>
+ <details data-depth="3"><summary>Derivation and limits</summary>
+ <p>In higher dimensions normalize f(x) = wᵀx + c by requiring yᵢ f(xᵢ) ≥ 1 with yᵢ equal to ±1. The minimum distance is then at least 1/‖w‖. Minimizing ‖w‖²/2 maximizes the margin on separable data. Measuring surprise also requires a calibrated probability.</p></details>
+ <p class="concept">Glossary · <a href="../mathematica/#voce-margine">Margin · d</a></p>
+ </section>
+<section id="foresta">
+ <h2>Random forest · Three judgements</h2>
+ <p>Three trees learned different length thresholds. Ask each to classify the same fruit and count the votes. In a random forest diversity typically comes from bootstrap samples and random subsets of candidate features at each split.</p>
+ <figure class="panel lab" data-lesson="foresta">
+ <div class="strip">Experiment <span class="position"></span></div>
+ <div class="still"><p>Default example · final step</p><svg role="img" aria-label="Tree 3 · The right branch votes pear. All trees have equal weight. The first two may tie." viewBox="0 0 520 230"><path d="M97 68 L56 124" stroke="var(--muted)" stroke-width="2" fill="none"/><path d="M97 68 L138 124" stroke="var(--muted)" stroke-width="2" fill="none"/><text x="97" y="49" text-anchor="middle" font-family="var(--sans)" font-size="20" font-weight="600" fill="var(--muted)">x &gt; 5?</text><circle cx="56" cy="124" r="10" fill="var(--muted)"/><text x="56" y="160" text-anchor="middle" font-family="var(--sans)" font-size="20" font-weight="600" fill="var(--ink)">0</text><circle cx="138" cy="124" r="10" fill="var(--cyan)"/><text x="138" y="160" text-anchor="middle" font-family="var(--sans)" font-size="20" font-weight="600" fill="var(--ink)">1</text><path d="M261 68 L220 124" stroke="var(--muted)" stroke-width="2" fill="none"/><path d="M261 68 L302 124" stroke="var(--muted)" stroke-width="2" fill="none"/><text x="261" y="49" text-anchor="middle" font-family="var(--sans)" font-size="20" font-weight="600" fill="var(--muted)">x &gt; 6?</text><circle cx="220" cy="124" r="10" fill="var(--muted)"/><text x="220" y="160" text-anchor="middle" font-family="var(--sans)" font-size="20" font-weight="600" fill="var(--ink)">0</text><circle cx="302" cy="124" r="10" fill="var(--cyan)"/><text x="302" y="160" text-anchor="middle" font-family="var(--sans)" font-size="20" font-weight="600" fill="var(--ink)">1</text><path d="M425 68 L384 124" stroke="var(--muted)" stroke-width="2" fill="none"/><path d="M425 68 L466 124" stroke="var(--muted)" stroke-width="2" fill="none"/><text x="425" y="49" text-anchor="middle" font-family="var(--sans)" font-size="20" font-weight="600" fill="var(--gold)">x &gt; 8?</text><circle cx="384" cy="124" r="10" fill="var(--cyan)"/><text x="384" y="160" text-anchor="middle" font-family="var(--sans)" font-size="20" font-weight="600" fill="var(--ink)">0</text><circle cx="466" cy="124" r="10" fill="var(--muted)"/><text x="466" y="160" text-anchor="middle" font-family="var(--sans)" font-size="20" font-weight="600" fill="var(--ink)">1</text><text x="260" y="206" text-anchor="middle" font-family="var(--sans)" font-size="20" font-weight="600" fill="var(--gold)">Pear · 2/3</text></svg><p>Share of votes for pear 66.67%</p></div>
+ <div class="playground js"></div>
+ <figcaption>Compare 6 and 7 cm. Follow the fruit through each single-split tree.</figcaption>
+ </figure>
+ <details data-depth="2" open><summary>Work through the calculation</summary>
+ <div class="formula-box"><div class="eq">v(x) = [𝟙(x &gt; 5) + 𝟙(x &gt; 6) + 𝟙(x &gt; 8)] / 3</div><div class="lookup-term js"><button type="button" aria-pressed="false" data-term="Mean squared deviation from the mean. For lengths in metres, variance has units of square metres.">Variance</button> <span class="gloss">Select the term for its definition.</span></div></div>
+ <p>At 7 cm the first two trees vote pear. The third votes apple. Using 2/3 as a probability would cost about 0.585 bits for a pear and 1.585 for an apple. Those costs depend on how votes become forecasts.</p></details>
+ <details data-depth="3"><summary>Derivation and limits</summary>
+ <p>Here we inspect prediction with three fixed thresholds. Each indicator 𝟙 is one if the condition holds and zero otherwise. For T estimates with equal variance σ² and pairwise correlation ρ, the variance of their mean is σ²[ρ + (1 − ρ)/T]. Sum T variances and T(T − 1) covariances and divide by T². Duplicating the same tree leaves variance unchanged.</p></details>
+ <p class="concept">Glossary · <a href="../mathematica/#voce-varianza">Variance · Var(X)</a></p>
+ </section>
+<section id="boosting">
+ <h2>Gradient boosting · The next error</h2>
+ <p>Now trees enter one at a time. An initial score F gives probability p through a sigmoid. Another tree learns to predict the corrections needed. Each leaf groups examples that will receive the same correction.</p>
+ <figure class="panel lab" data-lesson="boosting">
+ <div class="strip">Experiment <span class="position"></span></div>
+ <div class="still"><p>Default example · final step</p><svg role="img" aria-label="+3 · A leaf with one positive case estimates the residual y − p. The next tree adds a correction to the score." viewBox="0 0 520 230"><text x="260" y="30" text-anchor="middle" font-family="var(--sans)" font-size="21" font-weight="600" fill="var(--cyan)">F = 1.171</text><text x="134" y="93" text-anchor="end" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--ink)">p</text><rect x="146" y="76" width="225" height="20" stroke="var(--line-2)" stroke-width="1.5" fill="var(--surface)" fill-opacity="1"/><rect x="146" y="77" width="169.46746785105287" height="18" stroke="var(--cyan)" stroke-width="1.5" fill="var(--cyan)" fill-opacity="0.56"/><text x="388" y="93" text-anchor="start" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--cyan)">0.763</text><text x="134" y="141" text-anchor="end" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--gold)">1 − p</text><rect x="146" y="124" width="225" height="20" stroke="var(--line-2)" stroke-width="1.5" fill="var(--surface)" fill-opacity="1"/><rect x="146" y="125" width="52.532532148947126" height="18" stroke="var(--gold)" stroke-width="1.5" fill="var(--gold)" fill-opacity="0.85"/><text x="388" y="141" text-anchor="start" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--gold)">0.237</text><text x="134" y="189" text-anchor="end" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--ink)">L (bit)</text><rect x="146" y="172" width="225" height="20" stroke="var(--line-2)" stroke-width="1.5" fill="var(--surface)" fill-opacity="1"/><rect x="146" y="173" width="86.48039445357666" height="18" stroke="var(--cyan)" stroke-width="1.5" fill="var(--cyan)" fill-opacity="0.56"/><text x="388" y="189" text-anchor="start" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--cyan)">0.39</text></svg><p>F = 1.171 · p = 76.34% · L = 0.39 bit</p></div>
+ <div class="playground js"></div>
+ <figcaption>Follow a leaf with a single pear, y = 1. Why is the third correction smaller than the first at η = 1?</figcaption>
+ </figure>
+ <details data-depth="2" open><summary>Work through the calculation</summary>
+ <div class="formula-box"><div class="eq">F′ = F + η(y − p)<br>p = σ(F)</div><div class="lookup-term js"><button type="button" aria-pressed="false" data-term="The function 1/(1 + exp(−z)) maps a real score into the open unit interval. Its derivative is σ(z)(1 − σ(z)).">Sigmoid</button> <span class="gloss">Select the term for its definition.</span></div></div>
+ <p>At F = 0 the probability is 1/2. With step size one add 1/2. Now σ(0.5) ≈ 0.622 and surprise falls from 1 to about 0.684 bits. The next correction is about 0.378.</p></details>
+ <details data-depth="3"><summary>Derivation and limits</summary>
+ <p>Differentiating logistic loss in natural logs with respect to F gives p − y. The tree fits its negative. We report cost in bits by dividing by ln 2. With multiple cases a leaf can estimate their mean residual. Training error may fall while error on new fruit rises.</p></details>
+ <p class="concept">Glossary · <a href="../mathematica/#voce-sigmoide">Sigmoid · σ(z)</a></p>
+ </section>
+
+ <section id="verifica"><h2>Test your understanding</h2>
+ <div class="quiz" data-hint="Look for equal distances.">
+ <h3>1 · Recognize</h3>
+ <p>Support points are 3 and 9. Which threshold maximizes the margin?</p>
+ <div class="tools js"><button data-ok>6</button><button>4</button><button>8</button></div>
+ <p class="feedback" role="status"></p>
+ <details><summary>Worked solution</summary><p>At 6 both distances are three. Any move shortens one.</p></details>
+ </div>
+<div class="quiz" data-hint="The inequality is strict.">
+ <h3>2 · Calculate</h3>
+ <p>How many trees vote pear at 8 cm?</p>
+ <div class="tools js"><button>1</button><button data-ok>2</button><button>3</button></div>
+ <p class="feedback" role="status"></p>
+ <details><summary>Worked solution</summary><p>Eight exceeds five and six but equals eight.</p></details>
+ </div>
+<div class="quiz" data-hint="Subtract prediction from target.">
+ <h3>3 · Apply</h3>
+ <p>With p = 3/4 and y = 0, which residual do you fit?</p>
+ <div class="tools js"><button>1/4</button><button>3/4</button><button data-ok>−3/4</button></div>
+ <p class="feedback" role="status"></p>
+ <details><summary>Worked solution</summary><p>The observed zero calls for a negative correction of 3/4.</p></details>
+ </div>
+<div class="quiz" data-hint="Correlation is zero.">
+ <h3>4 · Deduce</h3>
+ <p>What fraction of variance remains when you average four independent estimates of equal variance?</p>
+ <div class="tools js"><button>1/2</button><button data-ok>1/4</button><button>1</button></div>
+ <p class="feedback" role="status"></p>
+ <details><summary>Worked solution</summary><p>The sum has four times the variance. Dividing by four scales the variance of that sum by one sixteenth.</p></details>
+ </div>
+ <div class="row js"><output id="score">0 of 4 solved</output><button id="retry">Try again</button></div></section>
+ <section id="letture"><h2>Guided reading</h2>
+ <ul class="sources"><li><a href="https://mml-book.github.io/">Deisenroth, Faisal &amp; Ong · 12</a>. Move from a ruler threshold to distance from a hyperplane.</li>
+<li><a href="https://scikit-learn.org/stable/modules/ensemble.html">scikit-learn · Ensembles</a>. Compare probability averaging in forests with our discrete votes and examine sequential fitting in boosting.</li>
+<li><a href="https://scikit-learn.org/stable/modules/svm.html">scikit-learn · SVM</a>. Read how probabilities are estimated from scores.</li></ul>
+ <h3>In the book</h3>
+ <p><a href="../strutture/#guadagno">Information gain</a> · <a href="../macchina/#alberi">The first tree</a> · <a href="../mathematica/#gradiente">Gradients</a></p>
+ <nav class="step-nav"><a href="../#libro">Book contents</a><a class="button primary" href="../proiezioni/">Continue · Projections and mixtures</a></nav>
+ </section></article></div></main>
+<footer class="signature"><div>
+  <p><strong>Marzio De Corato</strong> · Licence <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en">CC BY-NC-SA 4.0</a></p>
+  <nav aria-label="About the site"><a href="../#licenza">Licence and reuse</a><a href="../#fonti">References</a><a href="../#dati">Data and privacy</a><a href="https://github.com/marzione00/Ars_Inferendi">Source code</a></nav>
+</div></footer>
+</body>
+</html>

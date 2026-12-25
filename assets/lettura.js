@@ -15,11 +15,13 @@ export function reader(stop, terms = [], hints = []) {
   const sections = all('article section');
   function follow() {
     const current =
-      sections.filter((s) => s.getBoundingClientRect().top <= 100).at(-1) || sections[0];
+      sections.filter((s) => !s.hidden && s.getBoundingClientRect().top <= 100).at(-1) ||
+      sections[0];
     const end = scrollY + innerHeight >= root.scrollHeight - 3;
     const anchor = end ? sections.at(-1) : current;
     for (const a of nav) {
-      if (a.hash === '#' + anchor.id) a.setAttribute('aria-current', 'location');
+      if (a.hash === '#' + (anchor.dataset.index ?? anchor.id))
+        a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
     }
     $('#avance').style.transform =
@@ -38,7 +40,9 @@ export function reader(stop, terms = [], hints = []) {
   window.addEventListener('resize', follow);
   const depth = $('#depth');
   function adjust() {
-    const current = sections.filter((s) => s.getBoundingClientRect().top <= 100).at(-1);
+    const current = sections
+      .filter((s) => !s.hidden && s.getBoundingClientRect().top <= 100)
+      .at(-1);
     const old = current?.getBoundingClientRect().top;
     for (const box of all('[data-depth]')) box.open = +box.dataset.depth <= +depth.value;
     set(

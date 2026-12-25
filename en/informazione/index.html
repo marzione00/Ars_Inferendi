@@ -68,6 +68,8 @@
           <a href="#macchina">The Inference Machine</a>
           <a href="#parole">The next word</a>
           <a href="#verifica">Test the ideas</a>
+          <a href="../mathematica/">Mathematica</a>
+          <a href="../mathematica/#glossario">Glossary</a>
           <a href="#letture">Further reading</a>
         </nav>
       </details>
@@ -449,28 +451,28 @@
         <h2>Test the ideas</h2>
         <p>Before choosing an answer, try to explain it in your own words. Each solution shows the reasoning and refers to the useful step.</p>
         <div class="quiz">
-          <h3>Increasingly rare news</h3>
+          <h3>Basic · Increasingly rare news</h3>
           <p>An event’s probability falls from 1/8 to 1/32. By how many bits does its surprise increase?</p>
           <div class="tools js"><button>1 bit</button><button data-ok>2 bits</button><button>5 bits</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Worked solution</summary><p>The surprise goes from 3 to 5 bits. The difference is 2 bits, one for each halving from 1/8 to 1/16 and from 1/16 to 1/32. <a href="#sorpresa">Review surprise</a>.</p></details>
         </div>
         <div class="quiz">
-          <h3>Mirror cities</h3>
+          <h3>Intermediate · Mirror cities</h3>
           <p>It rains on 10% of days in the east and 90% in the west. Which weather report has higher entropy?</p>
           <div class="tools js"><button>East</button><button>West</button><button data-ok>They have the same entropy</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Worked solution</summary><p>Swapping the labels “sun” and “rain” reverses the order of the two addends. Their sum remains about 0.469 bits. Rain is more surprising in the east. <a href="#laboratorio">Compare points on the curve</a>.</p></details>
         </div>
         <div class="quiz">
-          <h3>The duplicate message</h3>
+          <h3>Intermediate · The duplicate message</h3>
           <p>Each Porto bulletin is sent twice, identically and error-free. You know that in advance. How much information do you receive in total each morning?</p>
           <div class="tools js"><button>0 bits</button><button data-ok>1 bit</button><button>2 bits</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Worked solution</summary><p>The first report resolves a choice between two equally likely outcomes. Once you know it, the second report is certain and contributes zero additional bits. <a href="#compressione">Review the role of the context</a>.</p></details>
         </div>
         <div class="quiz">
-          <h3>An overconfident prediction</h3>
+          <h3>Advanced · An overconfident prediction</h3>
           <p>It rains one day in four. Two programs always pick sunshine as the most likely outcome. One gives rain a probability of 1%, the other 25%. Which pays fewer bits on average?</p>
           <div class="tools js"><button>The first</button><button data-ok>The second</button><button>They pay the same</button></div>
           <p class="feedback" role="status"></p>
@@ -481,6 +483,12 @@
       <section id="letture">
         <h2>Further reading</h2>
         <p>If you remember a single distinction, go back to the diary. The surprise is the number of bits you write on a page. Entropy is the average you expect if the predictions follow the real odds. Cross-entropy is the expected average when the cost establishes your model.</p>
+        <div class="bridge">
+          <h3>Further challenge</h3>
+          <p>A forecast assigns probability 1/8 to a storm. A storm arrives. How many times would you have to halve the set of possible cases to get the same surprise?</p>
+          <details><summary>Check your reasoning</summary><p>Three times. That is three bits for this event. In Shannon’s paper look for the average over all events, weighted by their probabilities.</p></details>
+          <p><a href="../mathematica/#voce-sorpresa">Glossary entry</a> · <a href="../mathematica/#logaritmi">Logarithms</a></p>
+        </div>
         <ul class="sources">
           <li><a href="https://doi.org/10.1002/j.1538-7305.1948.tb01338.x">Claude E. Shannon, <i>A Mathematical Theory of Communication</i></a> (1948). Part I, §§ 6–7. How uncertainty is characterized and what changes in the sources with memory.</li>
           <li><a href="https://www.inference.org.uk/mackay/itila/book.html">David J. C. MacKay, <i>Information Theory, Inference, and Learning Algorithms</i></a> (2003). Chapters 2, 4 and 5. Self-information, block compression and variable length codes.</li>

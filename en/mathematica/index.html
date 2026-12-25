@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <link rel="alternate" hreflang="it" href="../../mathematica/">
+  <link rel="alternate" hreflang="en" href="../../en/mathematica/">
+  <script defer src="../../assets/common/language.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mathematica · Ars Inferendi</title>
+  <meta name="description" content="How does a measurement become a prediction?">
+  <meta name="theme-color" content="#0c0b09">
+  <meta name="author" content="Marzio De Corato">
+  <link rel="icon" href="../../assets/images/mark.svg" type="image/svg+xml">
+  <link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+  <script src="../../assets/common/theme.js"></script>
+  <link rel="stylesheet" href="../../assets/common/fonts.css">
+  <link rel="stylesheet" href="../../assets/common/theme.css">
+  <link rel="stylesheet" href="../../assets/common/signature.css">
+  <link rel="stylesheet" href="../../assets/home/home.css">
+  <link rel="stylesheet" href="../../assets/ars.css">
+  <link rel="stylesheet" href="../../informazione/capitolo.css">
+  <link rel="stylesheet" href="../../assets/libro.css">
+  <script defer src="../../assets/common/background.js"></script>
+  <script type="module" src="../../assets/atlante/studio.js"></script>
+  <link rel="stylesheet" href="../../assets/atlante/studio.css">
+</head>
+<body id="inizio">
+<a class="skip" href="#lettura">Skip to text</a>
+<header class="top">
+  <a class="brand" href="../#inizio"><img src="../../assets/images/mark.svg" alt="" width="32" height="32"><span>Ars <strong>Inferendi</strong></span></a>
+  <nav class="languages" aria-label="Labs">
+    <a href="../#bit">Foundations</a><a href="../#bayes">Inference</a><a href="../#canale">Channels</a><a href="../#regressione">Models</a><a href="../#gruppi">Structures</a><a href="../#rete">Networks</a><a href="../#percorso">LLM</a>
+  </nav>
+  <nav class="locale" aria-label="Language">
+    <a lang="it" hreflang="it" href="../../mathematica/" aria-label="Italiano">IT</a>
+    <a lang="en" hreflang="en" href="../../en/mathematica/" aria-label="English" aria-current="page">EN</a>
+  </nav>
+  <a class="tongue" href="../#guida">Guide</a><button class="quiet js" id="theme">Light theme</button>
+</header>
+<div id="avance" aria-hidden="true"></div>
+<main class="page">
+ <header class="cover">
+ <div>
+ <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> / Tools</p>
+ <h1>Mathematica</h1>
+ <p class="ask">How does a measurement become a prediction?</p>
+ <p class="lead">Six mathematical tools to use alongside the book. Start with balls in an urn, follow the slope of a curve and return to the rainy days of chapter one.</p>
+ <div class="tools"><a class="button primary" href="#probabilita">Start reading</a>
+ <a class="button" href="#glossario">Mathematical glossary</a></div>
+ </div>
+ <figure class="clima"><img src="tavola.svg" alt="Probability and distributions · p → −log₂ p → w → w − η∇L" width="640" height="286"><figcaption><div><strong>p → −log₂ p</strong></div><div><strong>w → w − η∇L</strong></div></figcaption></figure>
+ </header>
+ <div class="reading-grid">
+ <aside class="rail" aria-label="Learning path">
+ <details class="index" open>
+ <summary>On this page</summary>
+ <nav><a href="#probabilita">Probability and distributions</a>
+<a href="#vettori">Vectors and matrices</a>
+<a href="#gradiente">Derivatives and gradients</a>
+<a href="#ottimizzazione">How far should we step?</a>
+<a href="#logaritmi">Logarithms and information</a>
+<a href="#statistica">From samples to predictions</a>
+<a href="#glossario">Mathematical glossary</a>
+<a href="#verifica">Test your understanding</a>
+<a href="#letture">Guided reading</a></nav>
+ </details>
+ <div class="prefs js">
+        <label for="depth">Reading level</label>
+        <select id="depth">
+          <option value="1">Intuitive</option>
+          <option value="2" selected>Mathematical</option>
+          <option value="3">Advanced</option>
+        </select>
+        <p id="depth-note"></p>
+        <button id="print">Print chapter</button>
+      </div>
+    </aside>
+ <article id="lettura">
+ <noscript><p>Figures show the result for the default example. Enable JavaScript to change the inputs.</p></noscript>
+ <section id="probabilita">
+ <h2>Probability and distributions</h2>
+ <p>Imagine ten balls, all equally easy to draw. Three are blue. A single number, 3/10, describes the chance of drawing blue. To describe the number of blues in two draws we need three probabilities, one for each possible count. Together they form a distribution.</p>
+ <figure class="panel lab" data-lesson="probabilita">
+ <div class="strip">Experiment <span class="position"></span></div>
+ <div class="still"><p>Default example · final step</p><svg role="img" aria-label="Two draws · Replace the first ball and mix. Exactly one blue can occur in two orders." viewBox="0 0 520 230"><text x="260" y="30" text-anchor="middle" font-family="var(--sans)" font-size="21" font-weight="600" fill="var(--cyan)">P(X = k)</text><text x="134" y="93" text-anchor="end" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--ink)">0</text><rect x="146" y="76" width="225" height="20" stroke="var(--line-2)" stroke-width="1.5" fill="var(--surface)" fill-opacity="1"/><rect x="146" y="77" width="108.77999999999999" height="18" stroke="var(--cyan)" stroke-width="1.5" fill="var(--cyan)" fill-opacity="0.56"/><text x="388" y="93" text-anchor="start" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--cyan)">49%</text><text x="134" y="141" text-anchor="end" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--gold)">1</text><rect x="146" y="124" width="225" height="20" stroke="var(--line-2)" stroke-width="1.5" fill="var(--surface)" fill-opacity="1"/><rect x="146" y="125" width="93.24" height="18" stroke="var(--gold)" stroke-width="1.5" fill="var(--gold)" fill-opacity="0.85"/><text x="388" y="141" text-anchor="start" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--gold)">42%</text><text x="134" y="189" text-anchor="end" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--ink)">2</text><rect x="146" y="172" width="225" height="20" stroke="var(--line-2)" stroke-width="1.5" fill="var(--surface)" fill-opacity="1"/><rect x="146" y="173" width="19.98" height="18" stroke="var(--cyan)" stroke-width="1.5" fill="var(--cyan)" fill-opacity="0.56"/><text x="388" y="189" text-anchor="start" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--cyan)">9%</text></svg><p>2p(1 − p) = 42%</p></div>
+ <div class="playground js"></div>
+ <figcaption>Predict the most likely count before stepping forward. Then set the number of blue balls to five.</figcaption>
+ </figure>
+ <details data-depth="2" open><summary>Work through the calculation</summary>
+ <div class="formula-box"><div class="eq">P(X = 1) = p(1 − p) + (1 − p)p</div><div class="lookup-term js"><button type="button" aria-pressed="false" data-term="Weight between zero and one assigned to an event. Mutually exclusive exhaustive outcomes share total mass one.">Probability</button> <span class="gloss">Select the term for its definition.</span></div></div>
+ <p>With replacement and mixing, blue followed by gold has probability 0.3 × 0.7. The reverse order also gives 0.21. The cases are mutually exclusive, so we add them to get 0.42. No blues has probability 0.49 and two blues 0.09.</p></details>
+ <details data-depth="3"><summary>Derivation and limits</summary>
+ <p>Without replacement, after one blue there are two left out of nine. The probability of two blues drops to (3/10)(2/9). This is the product rule with a conditional probability. When predicting the next token we must also specify what we already know.</p></details>
+ <p class="concept">Glossary · <a href="../mathematica/#voce-prob">Probability · P(A)</a></p>
+ </section>
+<section id="vettori">
+ <h2>Vectors and matrices</h2>
+ <p>Two microphones pick up a voice. Adding their signals reinforces what arrives equally at both. Subtracting isolates what differs. Stack the two numbers in a column, a vector. Write the weights of each operation in a row of a matrix.</p>
+ <figure class="panel lab" data-lesson="vettori">
+ <div class="strip">Experiment <span class="position"></span></div>
+ <div class="still"><p>Default example · final step</p><svg role="img" aria-label="Matrix · One row adds, the other subtracts. A negative b increases the second coordinate." viewBox="0 0 520 230"><path d="M40 115 L480 115" stroke="var(--muted)" stroke-width="2" fill="none"/><path d="M260 13 L260 215" stroke="var(--muted)" stroke-width="2" fill="none"/><path d="M260 115 L380 93" stroke="var(--gold)" stroke-width="4" fill="none"/><circle cx="380" cy="93" r="7" fill="var(--cyan)"/><text x="113" y="44" text-anchor="middle" font-family="var(--sans)" font-size="17" font-weight="600" fill="var(--cyan)">Ax = (3, 1)</text></svg><p>Ax = (2 + b, 2 − b) = (3, 1)</p></div>
+ <div class="playground js"></div>
+ <figcaption>Keep the first microphone at 2. When does the difference vanish?</figcaption>
+ </figure>
+ <details data-depth="2" open><summary>Work through the calculation</summary>
+ <div class="formula-box"><div class="eq">A = [[1, 1], [1, −1]]<br>Ax = (2 + b, 2 − b)ᵀ</div><div class="lookup-term js"><button type="button" aria-pressed="false" data-term="Ordered coordinates. A dot product multiplies matching entries and adds the products.">Vector</button> <span class="gloss">Select the term for its definition.</span></div></div>
+ <p>With b = 1, the dot product of the second row with the column is 1 × 2 + (−1) × 1 = 1. The first row gives 3. A dense layer also computes one dot product per neuron.</p></details>
+ <details data-depth="3"><summary>Derivation and limits</summary>
+ <p>Adding the outputs gives twice the first input. Subtracting gives twice the second. Here A² = 2I, so the transformation is invertible. If you send only the sum, (2, 1) and (1, 2) become indistinguishable.</p></details>
+ <p class="concept">Glossary · <a href="../mathematica/#voce-vettore">Vector · x</a></p>
+ </section>
+<section id="gradiente">
+ <h2>Derivatives and gradients</h2>
+ <p>Suppose the right value is three. You pay half the squared difference. The height of the curve tells you how far off you are. The local slope answers another question. How would the cost change if you increased the weight just a little?</p>
+ <figure class="panel lab" data-lesson="gradiente">
+ <div class="strip">Experiment <span class="position"></span></div>
+ <div class="still"><p>Default example · final step</p><svg role="img" aria-label="Tangent · A negative slope means a small increase in weight lowers the loss." viewBox="0 0 520 230"><path d="M40 190 L485 190" stroke="var(--muted)" stroke-width="2" fill="none"/><path d="M50 37 L57 47.03" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M57 47.03 L64 56.72000000000003" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M64 56.72000000000003 L71 66.06999999999998" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M71 66.06999999999998 L78 75.07999999999998" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M78 75.07999999999998 L85 83.75" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M85 83.75 L92 92.08" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M92 92.08 L99 100.07000000000002" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M99 100.07000000000002 L106 107.71999999999998" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M106 107.71999999999998 L113 115.03" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M113 115.03 L120 122" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M120 122 L127 128.63" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M127 128.63 L134 134.92" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M134 134.92 L141 140.87" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M141 140.87 L148 146.48" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M148 146.48 L155 151.75" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M155 151.75 L162 156.68" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M162 156.68 L169 161.26999999999998" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M169 161.26999999999998 L176 165.52" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M176 165.52 L183 169.43" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M183 169.43 L190 173" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M190 173 L197 176.23" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M197 176.23 L204 179.12" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M204 179.12 L211 181.67" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M211 181.67 L218 183.88" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M218 183.88 L225 185.75" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M225 185.75 L232 187.28" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M232 187.28 L239 188.47" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M239 188.47 L246 189.32" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M246 189.32 L253 189.83" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M253 189.83 L260 190" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M260 190 L267 189.83" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M267 189.83 L274 189.32" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M274 189.32 L281 188.47" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M281 188.47 L288 187.28" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M288 187.28 L295 185.75" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M295 185.75 L302 183.88" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M302 183.88 L309 181.67" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M309 181.67 L316 179.12" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M316 179.12 L323 176.23" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M323 176.23 L330 173" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M330 173 L337 169.43" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M337 169.43 L344 165.51999999999998" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M344 165.51999999999998 L351 161.27" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M351 161.27 L358 156.67999999999998" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M358 156.67999999999998 L365 151.75" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M365 151.75 L372 146.48000000000002" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M372 146.48000000000002 L379 140.87" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M379 140.87 L386 134.92000000000002" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M386 134.92000000000002 L393 128.63" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M393 128.63 L400 122" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M400 122 L407 115.03000000000003" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M407 115.03000000000003 L414 107.71999999999998" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M414 107.71999999999998 L421 100.07000000000002" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M421 100.07000000000002 L428 92.07999999999997" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M428 92.07999999999997 L435 83.75" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M435 83.75 L442 75.08000000000004" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M442 75.08000000000004 L449 66.06999999999998" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M449 66.06999999999998 L456 56.72000000000003" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M456 56.72000000000003 L463 47.02999999999997" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M463 47.02999999999997 L470 37" stroke="var(--cyan)" stroke-width="3" fill="none"/><text x="50" y="214" text-anchor="middle" font-family="var(--sans)" font-size="15" font-weight="600" fill="var(--muted)">0</text><text x="120" y="214" text-anchor="middle" font-family="var(--sans)" font-size="15" font-weight="600" fill="var(--muted)">1</text><text x="190" y="214" text-anchor="middle" font-family="var(--sans)" font-size="15" font-weight="600" fill="var(--muted)">2</text><text x="260" y="214" text-anchor="middle" font-family="var(--sans)" font-size="15" font-weight="600" fill="var(--muted)">3</text><text x="330" y="214" text-anchor="middle" font-family="var(--sans)" font-size="15" font-weight="600" fill="var(--muted)">4</text><text x="400" y="214" text-anchor="middle" font-family="var(--sans)" font-size="15" font-weight="600" fill="var(--muted)">5</text><text x="470" y="214" text-anchor="middle" font-family="var(--sans)" font-size="15" font-weight="600" fill="var(--muted)">6</text><path d="M85 88 L155 156" stroke="var(--gold)" stroke-width="3" fill="none"/><circle cx="120" cy="122" r="8" fill="var(--gold)"/><text x="260" y="30" text-anchor="middle" font-family="var(--sans)" font-size="20" font-weight="600" fill="var(--cyan)">L(w) = (w − 3)² / 2</text></svg><p>dL/dw = w − 3 = -2</p></div>
+ <div class="playground js"></div>
+ <figcaption>Compare 1 and 5. They have the same loss. Watch the slope of the tangent.</figcaption>
+ </figure>
+ <details data-depth="2" open><summary>Work through the calculation</summary>
+ <div class="formula-box"><div class="eq">[L(w + ε) − L(w)] / ε = w − 3 + ε/2</div><div class="lookup-term js"><button type="button" aria-pressed="false" data-term="Local rate of change of loss with respect to weight. It can vanish at a maximum too.">Derivative</button> <span class="gloss">Select the term for its definition.</span></div></div>
+ <p>Expand the square and cancel matching terms. As ε approaches zero, w − 3 remains. At one the derivative is −2. At five it is +2. With several weights, collect the partial derivatives into a vector, the gradient.</p></details>
+ <details data-depth="3"><summary>Derivation and limits</summary>
+ <p>If w affects h and h affects L, a small change goes through two conversions. Multiply dL/dh by dh/dw. If multiple paths lead to the same loss, add their contributions. This is the chain rule used in the network.</p></details>
+ <p class="concept">Glossary · <a href="../mathematica/#voce-derivata">Derivative · dL/dw</a></p>
+ </section>
+<section id="ottimizzazione">
+ <h2>How far should we step?</h2>
+ <p>A hiker knows which way the trail descends. Too long a stride may overshoot the bottom and climb the opposite slope. The learning rate η turns a slope into a distance.</p>
+ <figure class="panel lab" data-lesson="ottimizzazione">
+ <div class="strip">Experiment <span class="position"></span></div>
+ <div class="still"><p>Default example · final step</p><svg role="img" aria-label="Move · Compare heights at both ends of the segment. Try a step size greater than two." viewBox="0 0 520 230"><path d="M40 190 L485 190" stroke="var(--muted)" stroke-width="2" fill="none"/><path d="M50 37 L57 47.03" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M57 47.03 L64 56.72000000000003" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M64 56.72000000000003 L71 66.06999999999998" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M71 66.06999999999998 L78 75.07999999999998" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M78 75.07999999999998 L85 83.75" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M85 83.75 L92 92.08" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M92 92.08 L99 100.07000000000002" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M99 100.07000000000002 L106 107.71999999999998" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M106 107.71999999999998 L113 115.03" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M113 115.03 L120 122" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M120 122 L127 128.63" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M127 128.63 L134 134.92" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M134 134.92 L141 140.87" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M141 140.87 L148 146.48" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M148 146.48 L155 151.75" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M155 151.75 L162 156.68" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M162 156.68 L169 161.26999999999998" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M169 161.26999999999998 L176 165.52" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M176 165.52 L183 169.43" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M183 169.43 L190 173" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M190 173 L197 176.23" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M197 176.23 L204 179.12" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M204 179.12 L211 181.67" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M211 181.67 L218 183.88" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M218 183.88 L225 185.75" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M225 185.75 L232 187.28" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M232 187.28 L239 188.47" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M239 188.47 L246 189.32" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M246 189.32 L253 189.83" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M253 189.83 L260 190" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M260 190 L267 189.83" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M267 189.83 L274 189.32" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M274 189.32 L281 188.47" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M281 188.47 L288 187.28" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M288 187.28 L295 185.75" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M295 185.75 L302 183.88" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M302 183.88 L309 181.67" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M309 181.67 L316 179.12" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M316 179.12 L323 176.23" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M323 176.23 L330 173" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M330 173 L337 169.43" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M337 169.43 L344 165.51999999999998" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M344 165.51999999999998 L351 161.27" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M351 161.27 L358 156.67999999999998" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M358 156.67999999999998 L365 151.75" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M365 151.75 L372 146.48000000000002" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M372 146.48000000000002 L379 140.87" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M379 140.87 L386 134.92000000000002" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M386 134.92000000000002 L393 128.63" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M393 128.63 L400 122" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M400 122 L407 115.03000000000003" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M407 115.03000000000003 L414 107.71999999999998" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M414 107.71999999999998 L421 100.07000000000002" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M421 100.07000000000002 L428 92.07999999999997" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M428 92.07999999999997 L435 83.75" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M435 83.75 L442 75.08000000000004" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M442 75.08000000000004 L449 66.06999999999998" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M449 66.06999999999998 L456 56.72000000000003" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M456 56.72000000000003 L463 47.02999999999997" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M463 47.02999999999997 L470 37" stroke="var(--cyan)" stroke-width="3" fill="none"/><text x="50" y="214" text-anchor="middle" font-family="var(--sans)" font-size="15" font-weight="600" fill="var(--muted)">0</text><text x="120" y="214" text-anchor="middle" font-family="var(--sans)" font-size="15" font-weight="600" fill="var(--muted)">1</text><text x="190" y="214" text-anchor="middle" font-family="var(--sans)" font-size="15" font-weight="600" fill="var(--muted)">2</text><text x="260" y="214" text-anchor="middle" font-family="var(--sans)" font-size="15" font-weight="600" fill="var(--muted)">3</text><text x="330" y="214" text-anchor="middle" font-family="var(--sans)" font-size="15" font-weight="600" fill="var(--muted)">4</text><text x="400" y="214" text-anchor="middle" font-family="var(--sans)" font-size="15" font-weight="600" fill="var(--muted)">5</text><text x="470" y="214" text-anchor="middle" font-family="var(--sans)" font-size="15" font-weight="600" fill="var(--muted)">6</text><circle cx="120" cy="122" r="8" fill="var(--gold)"/><path d="M120 122 L190 173" stroke="var(--gold)" stroke-width="2" fill="none"/><circle cx="190" cy="173" r="9" fill="var(--cyan)"/><text x="260" y="30" text-anchor="middle" font-family="var(--sans)" font-size="20" font-weight="600" fill="var(--cyan)">L(w) = (w − 3)² / 2</text></svg><p>w′ = 2 · L′ = 0.5</p></div>
+ <div class="playground js"></div>
+ <figcaption>Try η = 1, then 2 and finally 2.5. Watch where you land.</figcaption>
+ </figure>
+ <details data-depth="2" open><summary>Work through the calculation</summary>
+ <div class="formula-box"><div class="eq">w′ = w − η(w − 3)<br>L(w′) = (1 − η)² L(w)</div><div class="lookup-term js"><button type="button" aria-pressed="false" data-term="Vector of partial derivatives. When nonzero, its negative points along steepest local descent in Euclidean geometry.">Gradient</button> <span class="gloss">Select the term for its definition.</span></div></div>
+ <p>Starting at 1 with η = 1.5 gives 4. You overshoot the minimum but cost falls from 2 to 0.5. The error changes sign and its magnitude halves.</p></details>
+ <details data-depth="3"><summary>Derivation and limits</summary>
+ <p>Subtract 3 from both sides of the rule. The error is multiplied by 1 − η. For this parabola every starting point converges exactly when |1 − η| is less than one. Changing the curvature changes the useful range.</p></details>
+ <p class="concept">Glossary · <a href="../mathematica/#voce-grad">Gradient · ∇L</a></p>
+ </section>
+<section id="logaritmi">
+ <h2>Logarithms and information</h2>
+ <p>Find a key among eight equally likely drawers. Each answer halves the remaining group. Counting halvings is the same as asking what power of two gives eight.</p>
+ <figure class="panel lab" data-lesson="logaritmi">
+ <div class="strip">Experiment <span class="position"></span></div>
+ <div class="still"><p>Default example · final step</p><svg role="img" aria-label="3 · One answer rules out half the candidates. Track how many remain." viewBox="0 0 520 230"><circle cx="81" cy="98" r="11.22" fill="var(--cyan)"/><circle cx="115" cy="98" r="4.42" fill="var(--muted)"/><circle cx="149" cy="98" r="4.42" fill="var(--muted)"/><circle cx="183" cy="98" r="4.42" fill="var(--muted)"/><circle cx="81" cy="132" r="4.42" fill="var(--muted)"/><circle cx="115" cy="132" r="4.42" fill="var(--muted)"/><circle cx="149" cy="132" r="4.42" fill="var(--muted)"/><circle cx="183" cy="132" r="4.42" fill="var(--muted)"/><text x="384" y="75" text-anchor="middle" font-family="var(--sans)" font-size="20" font-weight="600" fill="var(--gold)">p = 1 / 8</text><text x="384" y="118" text-anchor="middle" font-family="var(--sans)" font-size="20" font-weight="600" fill="var(--cyan)">Left 1</text><text x="384" y="159" text-anchor="middle" font-family="var(--sans)" font-size="20" font-weight="600" fill="var(--ink)">k = 3 / 3</text></svg><p>−log₂(1/8) = 3 bit · remaining 1</p></div>
+ <div class="playground js"></div>
+ <figcaption>Add one question. How much does the initial number of drawers grow?</figcaption>
+ </figure>
+ <details data-depth="2" open><summary>Work through the calculation</summary>
+ <div class="formula-box"><div class="eq">I(pq) = −log₂(pq) = I(p) + I(q)</div><div class="lookup-term js"><button type="button" aria-pressed="false" data-term="Ideal bit cost of an outcome given probability p by a model. For p = 1/8 it is three.">Surprise</button> <span class="gloss">Select the term for its definition.</span></div></div>
+ <p>Choosing one of eight costs three bits. A second choice among four costs two. One equiprobable pair among 32 costs five bits. The logarithm turns products into sums.</p></details>
+ <details data-depth="3"><summary>Derivation and limits</summary>
+ <p>For dependent outcomes, q must be the probability of the second given the first. An ideal cost may be fractional. For instance log₂ 3 is about 1.585. No single branch of a binary code uses part of a digit.</p></details>
+ <p class="concept">Glossary · <a href="../mathematica/#voce-sorpresa">Surprise · −log₂ p</a></p>
+ </section>
+<section id="statistica">
+ <h2>From samples to predictions</h2>
+ <p>An eight-day diary records six rainy days. The fraction 6/8 describes the past. To predict tomorrow we assume independent days given one unknown rain parameter. Our uncertainty about that parameter matters.</p>
+ <figure class="panel lab" data-lesson="statistica">
+ <div class="strip">Experiment <span class="position"></span></div>
+ <div class="still"><p>Default example · final step</p><svg role="img" aria-label="Prediction · Under a uniform prior on the parameter, add one count per outcome to predict tomorrow." viewBox="0 0 520 230"><text x="260" y="30" text-anchor="middle" font-family="var(--sans)" font-size="21" font-weight="600" fill="var(--cyan)">Tomorrow</text><text x="134" y="117" text-anchor="end" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--ink)">f</text><rect x="146" y="100" width="225" height="20" stroke="var(--line-2)" stroke-width="1.5" fill="var(--surface)" fill-opacity="1"/><rect x="146" y="101" width="166.5" height="18" stroke="var(--cyan)" stroke-width="1.5" fill="var(--cyan)" fill-opacity="0.56"/><text x="388" y="117" text-anchor="start" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--cyan)">75%</text><text x="134" y="165" text-anchor="end" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--gold)">P</text><rect x="146" y="148" width="225" height="20" stroke="var(--line-2)" stroke-width="1.5" fill="var(--surface)" fill-opacity="1"/><rect x="146" y="149" width="155.39999999999998" height="18" stroke="var(--gold)" stroke-width="1.5" fill="var(--gold)" fill-opacity="0.85"/><text x="388" y="165" text-anchor="start" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--gold)">70%</text></svg><p>P = 7/10 · H₂(P) = 0.881 bit</p></div>
+ <div class="playground js"></div>
+ <figcaption>Set the rain count to zero and compare forecasts for an unexpected shower.</figcaption>
+ </figure>
+ <details data-depth="2" open><summary>Work through the calculation</summary>
+ <div class="formula-box"><div class="eq">(p | k) ∼ Beta(k + 1, 9 − k)<br>E[p | k] = (k + 1)/10</div><div class="lookup-term js"><button type="button" aria-pressed="false" data-term="Update the initial weight of each hypothesis by multiplying by the likelihood and normalizing.">Posterior distribution</button> <span class="gloss">Select the term for its definition.</span></div></div>
+ <p>Start with a uniform density on [0, 1]. With six rainy days the posterior density is proportional to p⁶(1 − p)². Its mean is 7/10. Rain tomorrow would cost about 0.515 bits.</p></details>
+ <details data-depth="3"><summary>Derivation and limits</summary>
+ <p>The predictive probability integrates p against its posterior density. A Beta(a, b) prior gives (k + a)/(8 + a + b). When seasons change, a shared parameter can be a more consequential assumption than the choice among these priors.</p></details>
+ <p class="concept">Glossary · <a href="../mathematica/#voce-posteriore">Posterior distribution · p(θ | d)</a></p>
+ </section>
+<section id="glossario">
+ <h2>Mathematical glossary</h2>
+ <p>Search in either language or by symbol. Every entry links to an example.</p>
+ <div class="lookup js"><label for="cerca">Search</label><input type="search" id="cerca" maxlength="100"><output id="matches" for="cerca"></output></div>
+ <div class="lexicon"><details id="voce-prob" data-alias="Probabilità">
+ <summary>Probability · <code>P(A)</code></summary>
+ <p>Weight between zero and one assigned to an event. Mutually exclusive exhaustive outcomes share total mass one. <a href="../mathematica/#probabilita">See example</a></p></details>
+<details id="voce-sorpresa" data-alias="Sorpresa">
+ <summary>Surprise · <code>−log₂ p</code></summary>
+ <p>Ideal bit cost of an outcome given probability p by a model. For p = 1/8 it is three. <a href="../informazione/">See example</a></p></details>
+<details id="voce-entropia" data-alias="Entropia">
+ <summary>Entropy · <code>H(P)</code></summary>
+ <p>Mean surprise when outcomes follow P and the predictor also uses P. Two equally likely outcomes give one bit. <a href="../informazione/">See example</a></p></details>
+<details id="voce-incrociata" data-alias="Entropia incrociata">
+ <summary>Cross-entropy · <code>H(P,Q)</code></summary>
+ <p>Mean of −log₂ Q(x) when x follows P. You can estimate it by averaging over test data. <a href="../apprendimento/">See example</a></p></details>
+<details id="voce-kl" data-alias="Divergenza di Kullback–Leibler">
+ <summary>Kullback–Leibler divergence · <code>KL₂(P ‖ Q)</code></summary>
+ <p>Extra mean cost from using Q in place of P. For discrete outcomes with finite entropies it is H(P,Q) − H(P). Order matters. <a href="../sintesi/#vae">See example</a></p></details>
+<details id="voce-mutua" data-alias="Informazione mutua">
+ <summary>Mutual information · <code>I(X, Y)</code></summary>
+ <p>Average reduction of uncertainty about X given Y. An individual clue can still increase uncertainty. <a href="../comunicazione/#confronto">See example</a></p></details>
+<details id="voce-verosimiglianza" data-alias="Verosimiglianza">
+ <summary>Likelihood · <code>p(d | θ)</code></summary>
+ <p>With data d fixed, compare the values assigned to d as the parameter varies. A distribution over the parameter also requires a prior. <a href="../inferenza/#confronto">See example</a></p></details>
+<details id="voce-posteriore" data-alias="Distribuzione a posteriori">
+ <summary>Posterior distribution · <code>p(θ | d)</code></summary>
+ <p>Update the initial weight of each hypothesis by multiplying by the likelihood and normalizing. <a href="../macchina/#bayes">See example</a></p></details>
+<details id="voce-vettore" data-alias="Vettore">
+ <summary>Vector · <code>x</code></summary>
+ <p>Ordered coordinates. A dot product multiplies matching entries and adds the products. <a href="../mathematica/#vettori">See example</a></p></details>
+<details id="voce-jacobiana" data-alias="Matrice jacobiana">
+ <summary>Jacobian matrix · <code>Jᵢⱼ</code></summary>
+ <p>Entry i,j gives the derivative of output i with respect to input j. It describes local changes. <a href="../visione/#resnet">See example</a></p></details>
+<details id="voce-derivata" data-alias="Derivata">
+ <summary>Derivative · <code>dL/dw</code></summary>
+ <p>Local rate of change of loss with respect to weight. It can vanish at a maximum too. <a href="../mathematica/#gradiente">See example</a></p></details>
+<details id="voce-grad" data-alias="Gradiente">
+ <summary>Gradient · <code>∇L</code></summary>
+ <p>Vector of partial derivatives. When nonzero, its negative points along steepest local descent in Euclidean geometry. <a href="../mathematica/#ottimizzazione">See example</a></p></details>
+<details id="voce-sigmoide" data-alias="Sigmoide">
+ <summary>Sigmoid · <code>σ(z)</code></summary>
+ <p>The function 1/(1 + exp(−z)) maps a real score into the open unit interval. Its derivative is σ(z)(1 − σ(z)). <a href="../macchina/#neuroni">See example</a></p></details>
+<details id="voce-backprop" data-alias="Retropropagazione">
+ <summary>Backpropagation · <code>∂L/∂W</code></summary>
+ <p>Applies the chain rule from cost to weights. The optimizer then uses those derivatives to update the weights. <a href="../macchina/#neuroni">See example</a></p></details>
+<details id="voce-varianza" data-alias="Varianza">
+ <summary>Variance · <code>Var(X)</code></summary>
+ <p>Mean squared deviation from the mean. For lengths in metres, variance has units of square metres. <a href="../proiezioni/#pca">See example</a></p></details>
+<details id="voce-mse" data-alias="Errore quadratico medio">
+ <summary>Mean squared error · <code>MSE</code></summary>
+ <p>Sum of squared errors divided by observation count. Check whether coordinates are averaged as well. <a href="../visione/#autoencoder">See example</a></p></details>
+<details id="voce-densita" data-alias="Densità">
+ <summary>Density · <code>f(x)</code></summary>
+ <p>Probability over an interval is the area under the curve there. The height itself may exceed one. <a href="../proiezioni/#miscela">See example</a></p></details>
+<details id="voce-margine" data-alias="Margine">
+ <summary>Margin · <code>d</code></summary>
+ <p>For a correct separation, the shortest distance from the boundary to a training point. <a href="../confini/#svm">See example</a></p></details>
+<details id="voce-overfitting" data-alias="Sovradattamento">
+ <summary>Overfitting · <code>L</code></summary>
+ <p>Fitting quirks of the sample in a way that hurts prediction on new data. <a href="../gpt/#confronto">See example</a></p></details>
+<details id="voce-token" data-alias="Token">
+ <summary>Token · <code>xₜ</code></summary>
+ <p>Discrete unit from the model vocabulary. It can represent part of a word. <a href="../testo/">See example</a></p></details>
+<details id="voce-perplessita" data-alias="Perplessità">
+ <summary>Perplexity · <code>2ᴴ</code></summary>
+ <p>Two raised to the mean cost in bits per token. Compare on matching data and tokenization units. <a href="../testo/">See example</a></p></details>
+<details id="voce-softmax" data-alias="Softmax">
+ <summary>Softmax · <code>exp(zᵢ)/Σⱼ exp(zⱼ)</code></summary>
+ <p>Converts real scores to positive probabilities summing to one. Adding the same constant to every score leaves the result unchanged. <a href="../strati/">See example</a></p></details>
+<details id="voce-attenzione" data-alias="Attenzione">
+ <summary>Attention · <code>AV</code></summary>
+ <p>Combines value vectors with weights determined by queries and keys. Contributions also depend on what each vector contains. <a href="../transformer/#riga">See example</a></p></details>
+<details id="voce-stato" data-alias="Stato nascosto">
+ <summary>Hidden state · <code>hₜ</code></summary>
+ <p>Representation updated as a sequence is read. A gate can control how much memory to retain. <a href="../memoria/#lstm">See example</a></p></details>
+<details id="voce-quantizzazione" data-alias="Quantizzazione">
+ <summary>Quantization · <code>b</code></summary>
+ <p>Approximation by a discrete level. With b bits per index one can distinguish at most 2ᵇ levels. <a href="../scala/#confronto">See example</a></p></details>
+<details id="voce-policy" data-alias="Politica">
+ <summary>Policy · <code>π(a | s)</code></summary>
+ <p>Rule for choosing an action given a state. A stochastic policy specifies action probabilities. <a href="../azioni/#policy">See example</a></p></details>
+<details id="voce-ritorno" data-alias="Ritorno scontato">
+ <summary>Discounted return · <code>Gₜ</code></summary>
+ <p>Sum of future rewards. Each additional step multiplies a reward’s weight by γ. <a href="../azioni/#qlearning">See example</a></p></details>
+<details id="voce-rag" data-alias="Generazione con recupero">
+ <summary>Retrieval-augmented generation · <code>RAG</code></summary>
+ <p>Adds selected passages from a collection to the context. The answer still needs checking against relevant evidence. <a href="../assistente/#confronto">See example</a></p></details></div>
+ </section>
+ <section id="verifica"><h2>Test your understanding</h2>
+ <div class="quiz" data-hint="Halve until one remains.">
+ <h3>1 · Recognize</h3>
+ <p>How many bits for one of 16 equally likely outcomes?</p>
+ <div class="tools js"><button>2</button><button>8</button><button data-ok>4</button></div>
+ <p class="feedback" role="status"></p>
+ <details><summary>Worked solution</summary><p>16, 8, 4, 2, 1 takes four answers.</p></details>
+ </div>
+<div class="quiz" data-hint="Sum componentwise products.">
+ <h3>2 · Calculate</h3>
+ <p>What is the dot product of (2, −1) and (3, 4)?</p>
+ <div class="tools js"><button data-ok>2</button><button>6</button><button>10</button></div>
+ <p class="feedback" role="status"></p>
+ <details><summary>Worked solution</summary><p>Multiply 2 by 3 and subtract 4.</p></details>
+ </div>
+<div class="quiz" data-hint="Add one count per outcome.">
+ <h3>3 · Apply</h3>
+ <p>Two rainy days in eight with a uniform prior. What do you predict?</p>
+ <div class="tools js"><button>2/8</button><button data-ok>3/10</button><button>3/9</button></div>
+ <p class="feedback" role="status"></p>
+ <details><summary>Worked solution</summary><p>Three rainy and seven dry days give 3/10.</p></details>
+ </div>
+<div class="quiz" data-hint="The error must change sign only.">
+ <h3>4 · Deduce</h3>
+ <p>Which step makes w alternate between 1 and 5 for L = (w−3)²/2?</p>
+ <div class="tools js"><button data-ok>2</button><button>1</button><button>4</button></div>
+ <p class="feedback" role="status"></p>
+ <details><summary>Worked solution</summary><p>The error is multiplied by 1 − η. Setting that factor to −1 gives η = 2.</p></details>
+ </div>
+ <div class="row js"><output id="score">0 of 4 solved</output><button id="retry">Try again</button></div></section>
+ <section id="letture"><h2>Guided reading</h2>
+ <ul class="sources"><li><a href="https://mml-book.github.io/">Deisenroth, Faisal &amp; Ong · 2, 5–7</a>. Start with matrix products. Then compare derivatives, probability and optimization.</li>
+<li><a href="https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf">Shannon · 1948, §6</a>. Trace the step from equally likely choices to a weighted average of surprises.</li>
+<li><a href="https://www.inference.org.uk/mackay/itila/book.html">MacKay · 2–3</a>. Repeat the predictive calculation with a different prior.</li></ul>
+ <h3>In the book</h3>
+ <p><a href="../informazione/">Surprise</a> · <a href="../inferenza/">Bayes’ bakery</a> · <a href="../macchina/#neuroni">Six weights</a></p>
+ <nav class="step-nav"><a href="../#libro">Book contents</a><a class="button primary" href="../confini/">Continue · Margins, forests and corrections</a></nav>
+ </section></article></div></main>
+<footer class="signature"><div>
+  <p><strong>Marzio De Corato</strong> · Licence <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en">CC BY-NC-SA 4.0</a></p>
+  <nav aria-label="About the site"><a href="../#licenza">Licence and reuse</a><a href="../#fonti">References</a><a href="../#dati">Data and privacy</a><a href="https://github.com/marzione00/Ars_Inferendi">Source code</a></nav>
+</div></footer>
+</body>
+</html>

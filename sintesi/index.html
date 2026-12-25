@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <link rel="alternate" hreflang="it" href="../sintesi/">
+  <link rel="alternate" hreflang="en" href="../en/sintesi/">
+  <script defer src="../assets/common/language.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Imparare a generare · Ars Inferendi</title>
+  <meta name="description" content="Come inventare una foglia che non hai mai visto?">
+  <meta name="theme-color" content="#0c0b09">
+  <meta name="author" content="Marzio De Corato">
+  <link rel="icon" href="../assets/images/mark.svg" type="image/svg+xml">
+  <link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+  <script src="../assets/common/theme.js"></script>
+  <link rel="stylesheet" href="../assets/common/fonts.css">
+  <link rel="stylesheet" href="../assets/common/theme.css">
+  <link rel="stylesheet" href="../assets/common/signature.css">
+  <link rel="stylesheet" href="../assets/home/home.css">
+  <link rel="stylesheet" href="../assets/ars.css">
+  <link rel="stylesheet" href="../informazione/capitolo.css">
+  <link rel="stylesheet" href="../assets/libro.css">
+  <script defer src="../assets/common/background.js"></script>
+  <script type="module" src="../assets/atlante/studio.js"></script>
+  <link rel="stylesheet" href="../assets/atlante/studio.css">
+</head>
+<body id="inizio">
+<a class="skip" href="#lettura">Vai al testo</a>
+<header class="top">
+  <a class="brand" href="../#inizio"><img src="../assets/images/mark.svg" alt="" width="32" height="32"><span>Ars <strong>Inferendi</strong></span></a>
+  <nav class="languages" aria-label="Laboratori">
+    <a href="../#bit">Fondamenti</a><a href="../#bayes">Inferenza</a><a href="../#canale">Canali</a><a href="../#regressione">Modelli</a><a href="../#gruppi">Strutture</a><a href="../#rete">Reti</a><a href="../#percorso">LLM</a>
+  </nav>
+  <nav class="locale" aria-label="Lingua">
+    <a lang="it" hreflang="it" href="../sintesi/" aria-label="Italiano" aria-current="page">IT</a>
+    <a lang="en" hreflang="en" href="../en/sintesi/" aria-label="English">EN</a>
+  </nav>
+  <a class="tongue" href="../#guida">Guida</a><button class="quiet js" id="theme">Tema chiaro</button>
+</header>
+<div id="avance" aria-hidden="true"></div>
+<main class="page">
+ <header class="cover">
+ <div>
+ <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> / <a href="../#quaderni">Quaderni</a> / 04</p>
+ <h1>Imparare a generare</h1>
+ <p class="ask">Come inventare una foglia che non hai mai visto?</p>
+ <p class="lead">Un archivio di foglie suggerisce tre esperimenti. Estrai un codice, prova a convincere un discriminatore o stima il rumore. Isoliamo un calcolo scalare per metodo e chiediamo che cosa misura davvero il costo.</p>
+ <div class="tools"><a class="button primary" href="#vae">Inizia a leggere</a>
+ <a class="button" href="../mathematica/#glossario">Glossario matematico</a></div>
+ </div>
+ <figure class="clima"><img src="tavola.svg" alt="VAE · Un codice con incertezza · q(z | x) → z → xₜ → x̂₀" width="640" height="286"><figcaption><div><strong>q(z | x) → z</strong></div><div><strong>xₜ → x̂₀</strong></div></figcaption></figure>
+ </header>
+ <div class="reading-grid">
+ <aside class="rail" aria-label="Percorso">
+ <details class="index" open>
+ <summary>In questa pagina</summary>
+ <nav><a href="#vae">VAE · Un codice con incertezza</a>
+<a href="#gan">GAN · Due apprendisti</a>
+<a href="#diffusione">Diffusione · Recuperare un segnale</a>
+<a href="#verifica">Metti alla prova le idee</a>
+<a href="#letture">Letture guidate</a></nav>
+ </details>
+ <div class="prefs js">
+        <label for="depth">Livello di lettura</label>
+        <select id="depth">
+          <option value="1">Intuitivo</option>
+          <option value="2" selected>Matematico</option>
+          <option value="3">Avanzato</option>
+        </select>
+        <p id="depth-note"></p>
+        <button id="print">Stampa il capitolo</button>
+      </div>
+    </aside>
+ <article id="lettura">
+ <noscript><p>Le figure mostrano il risultato dell’esempio iniziale. Attiva JavaScript per cambiare i dati.</p></noscript>
+ <section id="vae">
+ <h2>VAE · Un codice con incertezza</h2>
+ <p>Per disegnare una foglia nuova vorresti spostarti fra esempi già visti. Un autoencoder variazionale associa a ciascun esempio una distribuzione di codici q(z|x). Il decodificatore impara a ricostruire da codici estratti da quella distribuzione. Per generare puoi partire dalla distribuzione di riferimento p(z).</p>
+ <figure class="panel lab" data-lesson="vae">
+ <div class="strip">Esperimento <span class="position"></span></div>
+ <div class="still"><p>Esempio iniziale · ultimo passo</p><svg role="img" aria-label="ε = 1 · La linea verticale segue il codice estratto. Cambia la realizzazione del rumore. Il costo KL riguarda l’intera distribuzione e rimane identico nei tre casi." viewBox="0 0 520 230"><path d="M44 180 L476 180" stroke="var(--muted)" stroke-width="2" fill="none"/><path d="M44 180 L44 186" stroke="var(--muted)" stroke-width="2" fill="none"/><text x="44" y="206" text-anchor="middle" font-family="var(--sans)" font-size="15" font-weight="600" fill="var(--muted)">-5</text><path d="M87.2 180 L87.2 186" stroke="var(--muted)" stroke-width="2" fill="none"/><text x="87.2" y="206" text-anchor="middle" font-family="var(--sans)" font-size="15" font-weight="600" fill="var(--muted)">-4</text><path d="M130.4 180 L130.4 186" stroke="var(--muted)" stroke-width="2" fill="none"/><text x="130.4" y="206" text-anchor="middle" font-family="var(--sans)" font-size="15" font-weight="600" fill="var(--muted)">-3</text><path d="M173.6 180 L173.6 186" stroke="var(--muted)" stroke-width="2" fill="none"/><text x="173.6" y="206" text-anchor="middle" font-family="var(--sans)" font-size="15" font-weight="600" fill="var(--muted)">-2</text><path d="M216.8 180 L216.8 186" stroke="var(--muted)" stroke-width="2" fill="none"/><text x="216.8" y="206" text-anchor="middle" font-family="var(--sans)" font-size="15" font-weight="600" fill="var(--muted)">-1</text><path d="M260 180 L260 186" stroke="var(--muted)" stroke-width="2" fill="none"/><text x="260" y="206" text-anchor="middle" font-family="var(--sans)" font-size="15" font-weight="600" fill="var(--muted)">0</text><path d="M303.2 180 L303.2 186" stroke="var(--muted)" stroke-width="2" fill="none"/><text x="303.2" y="206" text-anchor="middle" font-family="var(--sans)" font-size="15" font-weight="600" fill="var(--muted)">1</text><path d="M346.4 180 L346.4 186" stroke="var(--muted)" stroke-width="2" fill="none"/><text x="346.4" y="206" text-anchor="middle" font-family="var(--sans)" font-size="15" font-weight="600" fill="var(--muted)">2</text><path d="M389.6 180 L389.6 186" stroke="var(--muted)" stroke-width="2" fill="none"/><text x="389.6" y="206" text-anchor="middle" font-family="var(--sans)" font-size="15" font-weight="600" fill="var(--muted)">3</text><path d="M432.8 180 L432.8 186" stroke="var(--muted)" stroke-width="2" fill="none"/><text x="432.8" y="206" text-anchor="middle" font-family="var(--sans)" font-size="15" font-weight="600" fill="var(--muted)">4</text><path d="M476 180 L476 186" stroke="var(--muted)" stroke-width="2" fill="none"/><text x="476" y="206" text-anchor="middle" font-family="var(--sans)" font-size="15" font-weight="600" fill="var(--muted)">5</text><path d="M346.4 48 L346.4 180" stroke="var(--muted)" stroke-width="2" fill="none"/><path d="M44.00 180.00L48.32 180.00L52.64 180.00L56.96 180.00L61.28 180.00L65.60 180.00L69.92 179.99L74.24 179.99L78.56 179.98L82.88 179.97L87.20 179.96L91.52 179.94L95.84 179.92L100.16 179.88L104.48 179.82L108.80 179.75L113.12 179.64L117.44 179.50L121.76 179.31L126.08 179.06L130.40 178.72L134.72 178.28L139.04 177.72L143.36 177.00L147.68 176.08L152.00 174.95L156.32 173.54L160.64 171.83L164.96 169.77L169.28 167.32L173.60 164.44L177.92 161.09L182.24 157.24L186.56 152.89L190.88 148.03L195.20 142.66L199.52 136.84L203.84 130.60L208.16 124.02L212.48 117.20L216.80 110.25L221.12 103.30L225.44 96.49L229.76 89.99L234.08 83.94L238.40 78.51L242.72 73.84L247.04 70.06L251.36 67.28L255.68 65.57L260.00 65.00L264.32 65.57L268.64 67.28L272.96 70.06L277.28 73.84L281.60 78.51L285.92 83.94L290.24 89.99L294.56 96.49L298.88 103.30L303.20 110.25L307.52 117.20L311.84 124.02L316.16 130.60L320.48 136.84L324.80 142.66L329.12 148.03L333.44 152.89L337.76 157.24L342.08 161.09L346.40 164.44L350.72 167.32L355.04 169.77L359.36 171.83L363.68 173.54L368.00 174.95L372.32 176.08L376.64 177.00L380.96 177.72L385.28 178.28L389.60 178.72L393.92 179.06L398.24 179.31L402.56 179.50L406.88 179.64L411.20 179.75L415.52 179.82L419.84 179.88L424.16 179.92L428.48 179.94L432.80 179.96L437.12 179.97L441.44 179.98L445.76 179.99L450.08 179.99L454.40 180.00L458.72 180.00L463.04 180.00L467.36 180.00L471.68 180.00L476.00 180.00" stroke="var(--gold)" stroke-width="3" fill="none"/><text x="140" y="31" text-anchor="middle" font-family="var(--sans)" font-size="18" font-weight="600" fill="var(--gold)">p · μ = 0</text><circle cx="346.4" cy="164.43644242778953" r="8" fill="var(--gold)"/><path d="M44.00 180.00L48.32 180.00L52.64 180.00L56.96 180.00L61.28 180.00L65.60 180.00L69.92 180.00L74.24 180.00L78.56 180.00L82.88 180.00L87.20 180.00L91.52 180.00L95.84 180.00L100.16 180.00L104.48 180.00L108.80 180.00L113.12 179.99L117.44 179.99L121.76 179.98L126.08 179.97L130.40 179.96L134.72 179.94L139.04 179.92L143.36 179.88L147.68 179.82L152.00 179.75L156.32 179.64L160.64 179.50L164.96 179.31L169.28 179.06L173.60 178.72L177.92 178.28L182.24 177.72L186.56 177.00L190.88 176.08L195.20 174.95L199.52 173.54L203.84 171.83L208.16 169.77L212.48 167.32L216.80 164.44L221.12 161.09L225.44 157.24L229.76 152.89L234.08 148.03L238.40 142.66L242.72 136.84L247.04 130.60L251.36 124.02L255.68 117.20L260.00 110.25L264.32 103.30L268.64 96.49L272.96 89.99L277.28 83.94L281.60 78.51L285.92 73.84L290.24 70.06L294.56 67.28L298.88 65.57L303.20 65.00L307.52 65.57L311.84 67.28L316.16 70.06L320.48 73.84L324.80 78.51L329.12 83.94L333.44 89.99L337.76 96.49L342.08 103.30L346.40 110.25L350.72 117.20L355.04 124.02L359.36 130.60L363.68 136.84L368.00 142.66L372.32 148.03L376.64 152.89L380.96 157.24L385.28 161.09L389.60 164.44L393.92 167.32L398.24 169.77L402.56 171.83L406.88 173.54L411.20 174.95L415.52 176.08L419.84 177.00L424.16 177.72L428.48 178.28L432.80 178.72L437.12 179.06L441.44 179.31L445.76 179.50L450.08 179.64L454.40 179.75L458.72 179.82L463.04 179.88L467.36 179.92L471.68 179.94L476.00 179.96" stroke="var(--cyan)" stroke-width="3" fill="none" stroke-dasharray="6 4"/><text x="380" y="31" text-anchor="middle" font-family="var(--sans)" font-size="18" font-weight="600" fill="var(--cyan)">q · μ = 1</text><circle cx="346.4" cy="110.24897413304716" r="5" fill="var(--cyan)"/></svg><p>z = 1 + (1) = 2 · KL = 0,721 bit</p></div>
+ <div class="playground js"></div>
+ <figcaption>Cambia la media. Osserva tre possibili valori di ε, scelti per il confronto.</figcaption>
+ </figure>
+ <details data-depth="2" open><summary>Segui il calcolo</summary>
+ <div class="formula-box"><div class="eq">z = μ + σε<br>KL₂(N(μ, 1) ‖ N(0, 1)) = μ² / (2 ln 2)</div><div class="lookup-term js"><button type="button" aria-pressed="false" data-term="Costo medio extra usando Q al posto di P. Per esiti discreti con entropie finite è H(P,Q) − H(P). L’ordine conta.">Divergenza di Kullback–Leibler</button> <span class="gloss">Seleziona il termine per leggere la definizione.</span></div></div>
+ <p>Qui σ = 1 e il riferimento è la normale standard. Se μ = 1 e ε = −1 il codice estratto vale zero. La divergenza resta circa 0,721 bit perché confronta le intere distribuzioni. In addestramento ε viene campionato da una normale standard.</p></details>
+ <details data-depth="3"><summary>Derivazione e limiti</summary>
+ <p>Per dati discreti, il negativo del limite inferiore sull’evidenza (ELBO) in bit somma E_q[−log₂ p(x|z)] e KL₂(q(z|x) ‖ p(z)). Supera o eguaglia −log₂ p(x) perché la differenza è KL₂(q(z|x) ‖ p(z|x)). Il diagramma isola il secondo costo. Ridurlo da solo può rendere il codice indipendente dall’ingresso.</p></details>
+ <p class="concept">Nel glossario · <a href="../mathematica/#voce-kl">Divergenza di Kullback–Leibler · KL₂(P ‖ Q)</a></p>
+ </section>
+<section id="gan">
+ <h2>GAN · Due apprendisti</h2>
+ <p>Un falsario mostra una foglia disegnata a un esperto. L’esperto impara a distinguere esempi reali e prodotti. Il falsario riceve un segnale attraverso il giudizio dell’esperto. In una GAN si alternano gli aggiornamenti di due reti, generatore e discriminatore.</p>
+ <figure class="panel lab" data-lesson="gan">
+ <div class="strip">Esperimento <span class="position"></span></div>
+ <div class="still"><p>Esempio iniziale · ultimo passo</p><svg role="img" aria-label="Correggi · Il generatore cerca di far classificare il punto come reale. Il gradiente negativo spinge θ verso destra." viewBox="0 0 520 230"><text x="260" y="30" text-anchor="middle" font-family="var(--sans)" font-size="21" font-weight="600" fill="var(--cyan)">Generatore</text><text x="134" y="117" text-anchor="end" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--ink)">D</text><rect x="146" y="100" width="225" height="20" stroke="var(--line-2)" stroke-width="1.5" fill="var(--surface)" fill-opacity="1"/><rect x="146" y="101" width="31.51264498164973" height="18" stroke="var(--cyan)" stroke-width="1.5" fill="var(--cyan)" fill-opacity="0.56"/><text x="388" y="117" text-anchor="start" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--cyan)">0,269</text><text x="134" y="165" text-anchor="end" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--gold)">L (bit)</text><rect x="146" y="148" width="225" height="20" stroke="var(--line-2)" stroke-width="1.5" fill="var(--surface)" fill-opacity="1"/><rect x="146" y="149" width="222" height="18" stroke="var(--gold)" stroke-width="1.5" fill="var(--gold)" fill-opacity="0.85"/><text x="388" y="165" text-anchor="start" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--gold)">1,895</text></svg><p>∂L/∂θ = -1,055</p></div>
+ <div class="playground js"></div>
+ <figcaption>Ferma il discriminatore e sposta il solo punto generato. Quale direzione riduce il costo?</figcaption>
+ </figure>
+ <details data-depth="2" open><summary>Segui il calcolo</summary>
+ <div class="formula-box"><div class="eq">D(θ) = σ(θ)<br>L = −log₂ D(θ)<br>dL/dθ = (D − 1)/ln 2</div><div class="lookup-term js"><button type="button" aria-pressed="false" data-term="Media di −log₂ Q(x) con x distribuito secondo P. Puoi stimarla facendo la media su dati di prova.">Entropia incrociata</button> <span class="gloss">Seleziona il termine per leggere la definizione.</span></div></div>
+ <p>Qui il generatore emette θ e il discriminatore applica una sigmoide. Con θ = 0 assegna 1/2 alla classe reale. Il generatore paga un bit con la perdita non saturante. Aumentando θ migliora il giudizio di questo discriminatore.</p></details>
+ <details data-depth="3"><summary>Derivazione e limiti</summary>
+ <p>Con classi bilanciate, massimizzando punto per punto p_dati log D + p_G log(1 − D) si trova D* = p_dati/(p_dati + p_G) dove la somma è positiva. Se le distribuzioni coincidono il giudizio ottimo è 1/2. Anche un giudice incapace potrebbe rispondere così. Questo costo di classificazione non misura la lunghezza di un codice per la foglia.</p></details>
+ <p class="concept">Nel glossario · <a href="../mathematica/#voce-incrociata">Entropia incrociata · H(P,Q)</a></p>
+ </section>
+<section id="diffusione">
+ <h2>Diffusione · Recuperare un segnale</h2>
+ <p>Immagina di aggiungere nebbia a una fotografia in tanti piccoli passi. Durante l’addestramento conosci la fotografia iniziale e il rumore aggiunto. Una rete può imparare a stimare il rumore da un’immagine alterata e dal livello di rumore. In generazione si parte da rumore e si applicano transizioni inverse apprese.</p>
+ <figure class="panel lab" data-lesson="diffusione">
+ <div class="strip">Esperimento <span class="position"></span></div>
+ <div class="still"><p>Esempio iniziale · ultimo passo</p><svg role="img" aria-label="t3 · Confronta livelli di rumore usando lo stesso ε. L’ultima barra usa una stima del rumore con errore controllato." viewBox="0 0 520 230"><text x="260" y="30" text-anchor="middle" font-family="var(--sans)" font-size="21" font-weight="600" fill="var(--cyan)">ᾱ = 0,04</text><text x="134" y="93" text-anchor="end" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--ink)">x₀</text><rect x="147" y="76" width="225" height="20" stroke="var(--line-2)" stroke-width="1.5" fill="var(--surface)" fill-opacity="1"/><rect x="260" y="77" width="112" height="18" stroke="var(--cyan)" stroke-width="1.5" fill="var(--cyan)" fill-opacity="0.56"/><text x="388" y="93" text-anchor="start" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--cyan)">2</text><text x="134" y="141" text-anchor="end" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--ink)">xₜ</text><rect x="147" y="124" width="225" height="20" stroke="var(--line-2)" stroke-width="1.5" fill="var(--surface)" fill-opacity="1"/><rect x="227.53142976165682" y="125" width="32.46857023834318" height="18" stroke="var(--cyan)" stroke-width="1.5" fill="var(--cyan)" fill-opacity="0.56"/><text x="388" y="141" text-anchor="start" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--cyan)">-0,58</text><text x="134" y="189" text-anchor="end" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--gold)">x̂₀</text><rect x="147" y="172" width="225" height="20" stroke="var(--line-2)" stroke-width="1.5" fill="var(--surface)" fill-opacity="1"/><rect x="260" y="173" width="57.13142976165684" height="18" stroke="var(--gold)" stroke-width="1.5" fill="var(--gold)" fill-opacity="0.85"/><text x="388" y="189" text-anchor="start" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--gold)">1,02</text></svg><p>xₜ = -0,58 · x̂₀ − x₀ = -0,98</p></div>
+ <div class="playground js"></div>
+ <figcaption>Confronta l’errore finale con stima esatta e con una piccola imprecisione.</figcaption>
+ </figure>
+ <details data-depth="2" open><summary>Segui il calcolo</summary>
+ <div class="formula-box"><div class="eq">xₜ = √ᾱ x₀ + √(1 − ᾱ) ε<br>x̂₀ = (xₜ − √(1 − ᾱ) ε̂)/√ᾱ</div><div class="lookup-term js"><button type="button" aria-pressed="false" data-term="Somma degli errori al quadrato divisa per il numero di osservazioni. Controlla se si media anche sulle coordinate.">Errore quadratico medio</button> <span class="gloss">Seleziona il termine per leggere la definizione.</span></div></div>
+ <p>Tieni fissi il pixel x₀ = 2 e un rumore ε = −1. Con ᾱ = 0,2 un errore +0,2 sulla stima del rumore diventa −0,4 sul pixel. Il rumore pesa il doppio del segnale.</p></details>
+ <details data-depth="3"><summary>Derivazione e limiti</summary>
+ <p>Sostituendo la prima formula nella seconda si ottiene un errore −√((1 − ᾱ)/ᾱ)(ε̂ − ε). Ogni fotogramma usa la formula marginale con lo stesso rumore per isolare questo effetto. Una traiettoria di diffusione campionerebbe incrementi successivi. La stima del rumore sotto perdita quadratica tende alla media condizionata.</p></details>
+ <p class="concept">Nel glossario · <a href="../mathematica/#voce-mse">Errore quadratico medio · MSE</a></p>
+ </section>
+
+ <section id="verifica"><h2>Metti alla prova le idee</h2>
+ <div class="quiz" data-hint="Considera il rapporto delle densità.">
+ <h3>1 · Riconosci</h3>
+ <p>Quanto vale la KL fra due normali identiche?</p>
+ <div class="tools js"><button>1</button><button data-ok>0</button><button>∞</button></div>
+ <p class="feedback" role="status"></p>
+ <details><summary>Soluzione ragionata</summary><p>Il logaritmo del rapporto unitario è zero ovunque.</p></details>
+ </div>
+<div class="quiz" data-hint="Quanti dimezzamenti?">
+ <h3>2 · Calcola</h3>
+ <p>Quanto paga il generatore con D = 1/4 nella perdita mostrata, in bit?</p>
+ <div class="tools js"><button>4</button><button>1</button><button data-ok>2</button></div>
+ <p class="feedback" role="status"></p>
+ <details><summary>Soluzione ragionata</summary><p>−log₂(1/4) equivale a due bit.</p></details>
+ </div>
+<div class="quiz" data-hint="Guarda l’esponente.">
+ <h3>3 · Applica</h3>
+ <p>Se μ passa da 1 a 2 con σ = 1, di quanto si moltiplica la KL del VAE?</p>
+ <div class="tools js"><button data-ok>4</button><button>2</button><button>1</button></div>
+ <p class="feedback" role="status"></p>
+ <details><summary>Soluzione ragionata</summary><p>Il costo dipende da μ². Il denominatore resta invariato.</p></details>
+ </div>
+<div class="quiz" data-hint="Il rumore viene sottratto.">
+ <h3>4 · Deduci</h3>
+ <p>Con ᾱ = 1/2 e sovrastima del rumore di 1, quale errore ha x̂₀?</p>
+ <div class="tools js"><button>1</button><button data-ok>−1</button><button>0</button></div>
+ <p class="feedback" role="status"></p>
+ <details><summary>Soluzione ragionata</summary><p>I coefficienti sono uguali. Sottrarre uno in più produce un errore di −1.</p></details>
+ </div>
+ <div class="row js"><output id="score">0 di 4 risolti</output><button id="retry">Ripeti gli esercizi</button></div></section>
+ <section id="letture"><h2>Letture guidate</h2>
+ <ul class="sources"><li><a href="https://arxiv.org/abs/1312.6114">Kingma &amp; Welling · Auto-Encoding Variational Bayes</a>. Confronta la riparametrizzazione con la divergenza gaussiana in appendice.</li>
+<li><a href="https://arxiv.org/abs/1406.2661">Goodfellow et al. · Generative Adversarial Networks</a>. Distingui il gioco minimax dall’obiettivo alternativo del generatore.</li>
+<li><a href="https://arxiv.org/abs/2006.11239">Ho, Jain &amp; Abbeel · DDPM</a>. Segui la formula marginale e confronta gli algoritmi di addestramento e campionamento.</li></ul>
+ <h3>Nel libro</h3>
+ <p><a href="../visione/#autoencoder">Autoencoder</a> · <a href="../compressione/">Codici e previsioni</a> · <a href="../gpt/">Generazione di testo</a></p>
+ <nav class="step-nav"><a href="../#libro">Indice del libro</a><a class="button primary" href="../azioni/">Continua · Imparare a scegliere</a></nav>
+ </section></article></div></main>
+<footer class="signature"><div>
+  <p><strong>Marzio De Corato</strong> · Licenza <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it">CC BY-NC-SA 4.0</a></p>
+  <nav aria-label="Informazioni sul sito"><a href="../#licenza">Licenza e riuso</a><a href="../#fonti">Bibliografia</a><a href="../#dati">Dati e riservatezza</a><a href="https://github.com/marzione00/Ars_Inferendi">Codice del sito</a></nav>
+</div></footer>
+</body>
+</html>

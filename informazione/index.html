@@ -68,6 +68,8 @@
           <a href="#macchina">La macchina dell’inferenza</a>
           <a href="#parole">La parola successiva</a>
           <a href="#verifica">Metti alla prova le idee</a>
+          <a href="../mathematica/">Mathematica</a>
+          <a href="../mathematica/#glossario">Glossario</a>
           <a href="#letture">Per approfondire</a>
         </nav>
       </details>
@@ -449,28 +451,28 @@
         <h2>Metti alla prova le idee</h2>
         <p>Prima di scegliere una risposta, prova a spiegarla con parole tue. Ogni soluzione mostra il ragionamento e rimanda al passaggio utile.</p>
         <div class="quiz">
-          <h3>Una notizia sempre più rara</h3>
+          <h3>Base · Una notizia sempre più rara</h3>
           <p>La probabilità di un evento passa da 1/8 a 1/32. Di quanto cresce la sorpresa se l’evento si verifica?</p>
           <div class="tools js"><button>1 bit</button><button data-ok>2 bit</button><button>5 bit</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Soluzione ragionata</summary><p>La sorpresa passa da 3 a 5 bit. La differenza è 2 bit, uno per ciascun dimezzamento da 1/8 a 1/16 e da 1/16 a 1/32. <a href="#sorpresa">Ripassa la sorpresa</a>.</p></details>
         </div>
         <div class="quiz">
-          <h3>Due città speculari</h3>
+          <h3>Intermedio · Due città speculari</h3>
           <p>A Est piove nel 10% dei giorni, a Ovest nel 90%. Quale bollettino ha entropia maggiore?</p>
           <div class="tools js"><button>Est</button><button>Ovest</button><button data-ok>Hanno la stessa entropia</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Soluzione ragionata</summary><p>Scambiare le etichette «sole» e «pioggia» inverte l’ordine dei due addendi. La loro somma resta circa 0,469 bit. La notizia della pioggia sorprende di più a Est. <a href="#laboratorio">Confronta i punti della curva</a>.</p></details>
         </div>
         <div class="quiz">
-          <h3>Il messaggio duplicato</h3>
+          <h3>Intermedio · Il messaggio duplicato</h3>
           <p>Ogni bollettino di Porto viene inviato due volte, identico e senza errori. Lo sai in anticipo. Quanta informazione ricevi in totale ogni mattina?</p>
           <div class="tools js"><button>0 bit</button><button data-ok>1 bit</button><button>2 bit</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Soluzione ragionata</summary><p>Il primo messaggio risolve una scelta fra due esiti equiprobabili. Letto quello, il secondo è certo. L’informazione totale è 1 + 0 = 1 bit. <a href="#compressione">Rivedi il ruolo del contesto</a>.</p></details>
         </div>
         <div class="quiz">
-          <h3>Una previsione troppo sicura</h3>
+          <h3>Avanzato · Una previsione troppo sicura</h3>
           <p>Piove una volta su quattro. Due programmi prevedono sempre «sole» come esito più probabile. Il primo assegna alla pioggia l’1%, il secondo il 25%. Quale paga meno bit in media?</p>
           <div class="tools js"><button>Il primo</button><button data-ok>Il secondo</button><button>Pagano uguale</button></div>
           <p class="feedback" role="status"></p>
@@ -481,6 +483,12 @@
       <section id="letture">
         <h2>Per approfondire</h2>
         <p>Se ricordi una sola distinzione, torna al diario. La sorpresa è il numero di bit che scrivi su una pagina. L’entropia è la media che ti aspetti se le previsioni seguono le probabilità reali. L’entropia incrociata è la media attesa quando il costo lo stabilisce il tuo modello.</p>
+        <div class="bridge">
+          <h3>Prova di approfondimento</h3>
+          <p>Una previsione assegna 1/8 a un temporale. Il temporale arriva. Quante volte avresti dovuto dimezzare il gruppo dei casi possibili per ottenere la stessa sorpresa?</p>
+          <details><summary>Confronta il ragionamento</summary><p>Tre volte. Sono tre bit per questo evento. Nella lettura di Shannon cerca invece la media su tutti gli eventi, pesata per le loro probabilità.</p></details>
+          <p><a href="../mathematica/#voce-sorpresa">Termine nel glossario</a> · <a href="../mathematica/#logaritmi">Logaritmi</a></p>
+        </div>
         <ul class="sources">
           <li><a href="https://doi.org/10.1002/j.1538-7305.1948.tb01338.x">Claude E. Shannon, <i>A Mathematical Theory of Communication</i></a> (1948). Parte I, §§ 6–7. Come si caratterizza l’incertezza e che cosa cambia nelle sorgenti con memoria.</li>
           <li><a href="https://www.inference.org.uk/mackay/itila/book.html">David J. C. MacKay, <i>Information Theory, Inference, and Learning Algorithms</i></a> (2003). Capitoli 2, 4 e 5. Informazione puntuale, compressione a blocchi e codici a lunghezza variabile.</li>

@@ -66,6 +66,8 @@
           <a href="#regola">Instructions also cost bits</a>
           <a href="#prova">Remember and predict</a>
           <a href="#verifica">Test the ideas</a>
+          <a href="../mathematica/">Mathematica</a>
+          <a href="../mathematica/#glossario">Glossary</a>
           <a href="#letture">Further reading</a>
         </nav>
       </details>
@@ -178,28 +180,28 @@
         <h2>Test the ideas</h2>
         <p>Explain your reasoning before choosing an answer. If you get stuck, use the hint or open the worked solution.</p>
         <div class="quiz" data-hint="Count how many times it appears 00.">
-          <h3>Two sequences, same total</h3>
+          <h3>Basic · Two sequences, same total</h3>
           <p>What distinguishes alternation from blocks for a model with one step of memory?</p>
           <div class="tools js"><button>Number of zeros</button><button data-ok>Transitions</button><button>Length</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Worked solution</summary><p>The alternation does not contain 00. The initial block of six zeros contains it five times. Conditional probabilities change.</p></details>
         </div>
         <div class="quiz" data-hint="Add a notch to each box.">
-          <h3>A new context</h3>
+          <h3>Intermediate · A new context</h3>
           <p>We have seen three ones and no zeros after a zero. What is Q(1 ∣ 0) under Laplace’s rule?</p>
           <div class="tools js"><button>3/3</button><button>3/5</button><button data-ok>4/5</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Worked solution</summary><p>The counts become 4 for one and 1 for zero. The sum is 5. Zero remains possible too.</p></details>
         </div>
         <div class="quiz" data-hint="It also counts the beginning and the end.">
-          <h3>The price of a list</h3>
+          <h3>Intermediate · The price of a list</h3>
           <p>How much does it cost to communicate three exceptions in the second contract?</p>
           <div class="tools js"><button>12 bits</button><button>13 bits</button><button data-ok>17 bits</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Worked solution</summary><p>One bit announces the method, twelve identify the positions and four close the list. In this case, memory costs less.</p></details>
         </div>
         <div class="quiz" data-hint="What does the receiver already know?">
-          <h3>A model that is too precise</h3>
+          <h3>Advanced · A model that is too precise</h3>
           <p>A model memorises the diary and assigns probability one to every correct symbol. Which cost is missing?</p>
           <div class="tools js"><button data-ok>The price of the model</button><button>One bit for each zero</button><button>Another sample</button></div>
           <p class="feedback" role="status"></p>
@@ -210,6 +212,12 @@
       <section id="letture">
         <h2>Further reading</h2>
         <p>A good predictor and a compact shared rule can save bits. In the next chapter we deliberately add redundancy so the receiver can correct errors on a noisy channel.</p>
+        <div class="bridge">
+          <h3>Further challenge</h3>
+          <p>A message costs 40 bits plus a 12-bit dictionary. A second identical copy reuses the dictionary. What is the average cost per copy if both bodies are sent?</p>
+          <details><summary>Check your reasoning</summary><p>You pay 92 bits for two copies, hence 46 per copy. When reading MacKay, check what the receiver already knows.</p></details>
+          <p><a href="../mathematica/#voce-incrociata">Glossary entry</a> · <a href="../visione/#autoencoder">Lossy compression</a></p>
+        </div>
         <ul class="sources">
           <li><a href="https://www.inference.org.uk/mackay/itila/book.html">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Chapters 4–6 and 28. Source encoding, stream codes and comparison between models.</li>
           <li><a href="https://probml.github.io/pml-book/book1.html">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. §§ 6.1.3–6.1.5. Joint entropy, conditional entropy and perplexity.</li>

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <link rel="alternate" hreflang="it" href="../../visione/">
+  <link rel="alternate" hreflang="en" href="../../en/visione/">
+  <script defer src="../../assets/common/language.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How a network sees · Ars Inferendi</title>
+  <meta name="description" content="How can you recognize an edge when it moves?">
+  <meta name="theme-color" content="#0c0b09">
+  <meta name="author" content="Marzio De Corato">
+  <link rel="icon" href="../../assets/images/mark.svg" type="image/svg+xml">
+  <link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+  <script src="../../assets/common/theme.js"></script>
+  <link rel="stylesheet" href="../../assets/common/fonts.css">
+  <link rel="stylesheet" href="../../assets/common/theme.css">
+  <link rel="stylesheet" href="../../assets/common/signature.css">
+  <link rel="stylesheet" href="../../assets/home/home.css">
+  <link rel="stylesheet" href="../../assets/ars.css">
+  <link rel="stylesheet" href="../../informazione/capitolo.css">
+  <link rel="stylesheet" href="../../assets/libro.css">
+  <script defer src="../../assets/common/background.js"></script>
+  <script type="module" src="../../assets/atlante/studio.js"></script>
+  <link rel="stylesheet" href="../../assets/atlante/studio.css">
+</head>
+<body id="inizio">
+<a class="skip" href="#lettura">Skip to text</a>
+<header class="top">
+  <a class="brand" href="../#inizio"><img src="../../assets/images/mark.svg" alt="" width="32" height="32"><span>Ars <strong>Inferendi</strong></span></a>
+  <nav class="languages" aria-label="Labs">
+    <a href="../#bit">Foundations</a><a href="../#bayes">Inference</a><a href="../#canale">Channels</a><a href="../#regressione">Models</a><a href="../#gruppi">Structures</a><a href="../#rete">Networks</a><a href="../#percorso">LLM</a>
+  </nav>
+  <nav class="locale" aria-label="Language">
+    <a lang="it" hreflang="it" href="../../visione/" aria-label="Italiano">IT</a>
+    <a lang="en" hreflang="en" href="../../en/visione/" aria-label="English" aria-current="page">EN</a>
+  </nav>
+  <a class="tongue" href="../#guida">Guide</a><button class="quiet js" id="theme">Light theme</button>
+</header>
+<div id="avance" aria-hidden="true"></div>
+<main class="page">
+ <header class="cover">
+ <div>
+ <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> / <a href="../#quaderni">Notebooks</a> / 03</p>
+ <h1>How a network sees</h1>
+ <p class="ask">How can you recognize an edge when it moves?</p>
+ <p class="lead">Look at a backlit window. A filter travels across it, a residual block keeps a direct path and an autoencoder tries to rebuild the scene using fewer coordinates.</p>
+ <div class="tools"><a class="button primary" href="#cnn">Start reading</a>
+ <a class="button" href="../mathematica/#glossario">Mathematical glossary</a></div>
+ </div>
+ <figure class="clima"><img src="tavola.svg" alt="CNN · Where does the shadow end? · [−1, +1] → x → z → x̂" width="640" height="286"><figcaption><div><strong>[−1, +1]</strong></div><div><strong>x → z → x̂</strong></div></figcaption></figure>
+ </header>
+ <div class="reading-grid">
+ <aside class="rail" aria-label="Learning path">
+ <details class="index" open>
+ <summary>On this page</summary>
+ <nav><a href="#cnn">CNN · Where does the shadow end?</a>
+<a href="#resnet">ResNet · A direct path</a>
+<a href="#autoencoder">Autoencoder · A bottleneck</a>
+<a href="#verifica">Test your understanding</a>
+<a href="#letture">Guided reading</a></nav>
+ </details>
+ <div class="prefs js">
+        <label for="depth">Reading level</label>
+        <select id="depth">
+          <option value="1">Intuitive</option>
+          <option value="2" selected>Mathematical</option>
+          <option value="3">Advanced</option>
+        </select>
+        <p id="depth-note"></p>
+        <button id="print">Print chapter</button>
+      </div>
+    </aside>
+ <article id="lettura">
+ <noscript><p>Figures show the result for the default example. Enable JavaScript to change the inputs.</p></noscript>
+ <section id="cnn">
+ <h2>CNN · Where does the shadow end?</h2>
+ <p>A sensor photographs a window edge. The left side is dark and the right side bright. We want to detect a local change even as the window moves. A convolutional network can learn a small filter and reuse it at every location.</p>
+ <figure class="panel lab" data-lesson="cnn">
+ <div class="strip">Experiment <span class="position"></span></div>
+ <div class="still"><p>Default example · final step</p><svg role="img" aria-label="Pair 5 · The same pair of weights reads adjacent columns. A dark-to-light transition activates the output." viewBox="0 0 520 230"><path d="M102.8 57.9L128 72.4L128 77.1L102.8 62.6Z" fill="#100e08" stroke="#715a31" stroke-width="1.2"/><path d="M153.2 57.9L128 72.4L128 77.1L153.2 62.6Z" fill="#18150f" stroke="#715a31" stroke-width="1.2"/><path d="M128 43.3L153.2 57.9L128 72.4L102.8 57.9Z" fill="#231e14" stroke="#715a31" stroke-width="1.2"/><path d="M129.6 73.4L154.9 87.9L154.9 92.7L129.6 78.1Z" fill="#100e08" stroke="#715a31" stroke-width="1.2"/><path d="M180.1 73.4L154.9 87.9L154.9 92.7L180.1 78.1Z" fill="#18150f" stroke="#715a31" stroke-width="1.2"/><path d="M154.9 58.8L180.1 73.4L154.9 87.9L129.6 73.4Z" fill="#231e14" stroke="#715a31" stroke-width="1.2"/><path d="M156.5 88.9L181.7 103.5L181.7 108.2L156.5 93.6Z" fill="#100e08" stroke="#715a31" stroke-width="1.2"/><path d="M207 88.9L181.7 103.5L181.7 108.2L207 93.6Z" fill="#18150f" stroke="#715a31" stroke-width="1.2"/><path d="M181.7 74.3L207 88.9L181.7 103.5L156.5 88.9Z" fill="#231e14" stroke="#715a31" stroke-width="1.2"/><path d="M183.4 92.2L208.6 106.8L208.6 123.7L183.4 109.1Z" fill="#152c2e" stroke="#76c5cc" stroke-width="1.2"/><path d="M233.8 92.2L208.6 106.8L208.6 123.7L233.8 109.1Z" fill="#254749" stroke="#76c5cc" stroke-width="1.2"/><path d="M208.6 77.6L233.8 92.2L208.6 106.8L183.4 92.2Z" fill="#39666b" stroke="#76c5cc" stroke-width="1.2"/><path d="M210.2 107.7L235.5 122.3L235.5 139.2L210.2 124.6Z" fill="#654a1e" stroke="#e0ba72" stroke-width="1.2"/><path d="M260.7 107.7L235.5 122.3L235.5 139.2L260.7 124.6Z" fill="#90703b" stroke="#e0ba72" stroke-width="1.2"/><path d="M235.5 93.1L260.7 107.7L235.5 122.3L210.2 107.7Z" fill="#c69c53" stroke="#e0ba72" stroke-width="1.2"/><path d="M237.1 123.2L262.3 137.8L262.3 154.7L237.1 140.1Z" fill="#654a1e" stroke="#e0ba72" stroke-width="1.2"/><path d="M287.6 123.2L262.3 137.8L262.3 154.7L287.6 140.1Z" fill="#90703b" stroke="#e0ba72" stroke-width="1.2"/><path d="M262.3 108.6L287.6 123.2L262.3 137.8L237.1 123.2Z" fill="#c69c53" stroke="#e0ba72" stroke-width="1.2"/><path d="M75.9 73.4L101.1 87.9L101.1 92.7L75.9 78.1Z" fill="#100e08" stroke="#715a31" stroke-width="1.2"/><path d="M126.4 73.4L101.1 87.9L101.1 92.7L126.4 78.1Z" fill="#18150f" stroke="#715a31" stroke-width="1.2"/><path d="M101.1 58.8L126.4 73.4L101.1 87.9L75.9 73.4Z" fill="#231e14" stroke="#715a31" stroke-width="1.2"/><path d="M102.8 88.9L128 103.5L128 108.2L102.8 93.6Z" fill="#100e08" stroke="#715a31" stroke-width="1.2"/><path d="M153.2 88.9L128 103.5L128 108.2L153.2 93.6Z" fill="#18150f" stroke="#715a31" stroke-width="1.2"/><path d="M128 74.3L153.2 88.9L128 103.5L102.8 88.9Z" fill="#231e14" stroke="#715a31" stroke-width="1.2"/><path d="M129.6 104.4L154.9 119L154.9 123.7L129.6 109.1Z" fill="#100e08" stroke="#715a31" stroke-width="1.2"/><path d="M180.1 104.4L154.9 119L154.9 123.7L180.1 109.1Z" fill="#18150f" stroke="#715a31" stroke-width="1.2"/><path d="M154.9 89.8L180.1 104.4L154.9 119L129.6 104.4Z" fill="#231e14" stroke="#715a31" stroke-width="1.2"/><path d="M156.5 107.7L181.7 122.3L181.7 139.2L156.5 124.6Z" fill="#152c2e" stroke="#76c5cc" stroke-width="1.2"/><path d="M207 107.7L181.7 122.3L181.7 139.2L207 124.6Z" fill="#254749" stroke="#76c5cc" stroke-width="1.2"/><path d="M181.7 93.1L207 107.7L181.7 122.3L156.5 107.7Z" fill="#39666b" stroke="#76c5cc" stroke-width="1.2"/><path d="M183.4 123.2L208.6 137.8L208.6 154.7L183.4 140.1Z" fill="#654a1e" stroke="#e0ba72" stroke-width="1.2"/><path d="M233.8 123.2L208.6 137.8L208.6 154.7L233.8 140.1Z" fill="#90703b" stroke="#e0ba72" stroke-width="1.2"/><path d="M208.6 108.6L233.8 123.2L208.6 137.8L183.4 123.2Z" fill="#c69c53" stroke="#e0ba72" stroke-width="1.2"/><path d="M210.2 138.7L235.5 153.3L235.5 170.2L210.2 155.6Z" fill="#654a1e" stroke="#e0ba72" stroke-width="1.2"/><path d="M260.7 138.7L235.5 153.3L235.5 170.2L260.7 155.6Z" fill="#90703b" stroke="#e0ba72" stroke-width="1.2"/><path d="M235.5 124.1L260.7 138.7L235.5 153.3L210.2 138.7Z" fill="#c69c53" stroke="#e0ba72" stroke-width="1.2"/><path d="M49 88.9L74.3 103.5L74.3 108.2L49 93.6Z" fill="#100e08" stroke="#715a31" stroke-width="1.2"/><path d="M99.5 88.9L74.3 103.5L74.3 108.2L99.5 93.6Z" fill="#18150f" stroke="#715a31" stroke-width="1.2"/><path d="M74.3 74.3L99.5 88.9L74.3 103.5L49 88.9Z" fill="#231e14" stroke="#715a31" stroke-width="1.2"/><path d="M75.9 104.4L101.1 119L101.1 123.7L75.9 109.1Z" fill="#100e08" stroke="#715a31" stroke-width="1.2"/><path d="M126.4 104.4L101.1 119L101.1 123.7L126.4 109.1Z" fill="#18150f" stroke="#715a31" stroke-width="1.2"/><path d="M101.1 89.8L126.4 104.4L101.1 119L75.9 104.4Z" fill="#231e14" stroke="#715a31" stroke-width="1.2"/><path d="M102.8 119.9L128 134.5L128 139.2L102.8 124.6Z" fill="#100e08" stroke="#715a31" stroke-width="1.2"/><path d="M153.2 119.9L128 134.5L128 139.2L153.2 124.6Z" fill="#18150f" stroke="#715a31" stroke-width="1.2"/><path d="M128 105.3L153.2 119.9L128 134.5L102.8 119.9Z" fill="#231e14" stroke="#715a31" stroke-width="1.2"/><path d="M129.6 123.2L154.9 137.8L154.9 154.7L129.6 140.1Z" fill="#152c2e" stroke="#76c5cc" stroke-width="1.2"/><path d="M180.1 123.2L154.9 137.8L154.9 154.7L180.1 140.1Z" fill="#254749" stroke="#76c5cc" stroke-width="1.2"/><path d="M154.9 108.6L180.1 123.2L154.9 137.8L129.6 123.2Z" fill="#39666b" stroke="#76c5cc" stroke-width="1.2"/><path d="M156.5 138.7L181.7 153.3L181.7 170.2L156.5 155.6Z" fill="#654a1e" stroke="#e0ba72" stroke-width="1.2"/><path d="M207 138.7L181.7 153.3L181.7 170.2L207 155.6Z" fill="#90703b" stroke="#e0ba72" stroke-width="1.2"/><path d="M181.7 124.1L207 138.7L181.7 153.3L156.5 138.7Z" fill="#c69c53" stroke="#e0ba72" stroke-width="1.2"/><path d="M183.4 154.2L208.6 168.8L208.6 185.7L183.4 171.1Z" fill="#654a1e" stroke="#e0ba72" stroke-width="1.2"/><path d="M233.8 154.2L208.6 168.8L208.6 185.7L233.8 171.1Z" fill="#90703b" stroke="#e0ba72" stroke-width="1.2"/><path d="M208.6 139.6L233.8 154.2L208.6 168.8L183.4 154.2Z" fill="#c69c53" stroke="#e0ba72" stroke-width="1.2"/><path d="M22.2 104.4L47.4 119L47.4 123.7L22.2 109.1Z" fill="#100e08" stroke="#715a31" stroke-width="1.2"/><path d="M72.6 104.4L47.4 119L47.4 123.7L72.6 109.1Z" fill="#18150f" stroke="#715a31" stroke-width="1.2"/><path d="M47.4 89.8L72.6 104.4L47.4 119L22.2 104.4Z" fill="#231e14" stroke="#715a31" stroke-width="1.2"/><path d="M49 119.9L74.3 134.5L74.3 139.2L49 124.6Z" fill="#100e08" stroke="#715a31" stroke-width="1.2"/><path d="M99.5 119.9L74.3 134.5L74.3 139.2L99.5 124.6Z" fill="#18150f" stroke="#715a31" stroke-width="1.2"/><path d="M74.3 105.3L99.5 119.9L74.3 134.5L49 119.9Z" fill="#231e14" stroke="#715a31" stroke-width="1.2"/><path d="M75.9 135.4L101.1 150L101.1 154.7L75.9 140.1Z" fill="#100e08" stroke="#715a31" stroke-width="1.2"/><path d="M126.4 135.4L101.1 150L101.1 154.7L126.4 140.1Z" fill="#18150f" stroke="#715a31" stroke-width="1.2"/><path d="M101.1 120.9L126.4 135.4L101.1 150L75.9 135.4Z" fill="#231e14" stroke="#715a31" stroke-width="1.2"/><path d="M102.8 138.7L128 153.3L128 170.2L102.8 155.6Z" fill="#152c2e" stroke="#76c5cc" stroke-width="1.2"/><path d="M153.2 138.7L128 153.3L128 170.2L153.2 155.6Z" fill="#254749" stroke="#76c5cc" stroke-width="1.2"/><path d="M128 124.1L153.2 138.7L128 153.3L102.8 138.7Z" fill="#39666b" stroke="#76c5cc" stroke-width="1.2"/><path d="M129.6 154.2L154.9 168.8L154.9 185.7L129.6 171.1Z" fill="#654a1e" stroke="#e0ba72" stroke-width="1.2"/><path d="M180.1 154.2L154.9 168.8L154.9 185.7L180.1 171.1Z" fill="#90703b" stroke="#e0ba72" stroke-width="1.2"/><path d="M154.9 139.6L180.1 154.2L154.9 168.8L129.6 154.2Z" fill="#c69c53" stroke="#e0ba72" stroke-width="1.2"/><path d="M156.5 169.7L181.7 184.3L181.7 201.2L156.5 186.7Z" fill="#654a1e" stroke="#e0ba72" stroke-width="1.2"/><path d="M207 169.7L181.7 184.3L181.7 201.2L207 186.7Z" fill="#90703b" stroke="#e0ba72" stroke-width="1.2"/><path d="M181.7 155.2L207 169.7L181.7 184.3L156.5 169.7Z" fill="#c69c53" stroke="#e0ba72" stroke-width="1.2"/><text x="395" y="57" text-anchor="middle" font-family="var(--sans)" font-size="22" font-weight="600" fill="var(--gold)">[−1, +1]</text><text x="395" y="103" text-anchor="middle" font-family="var(--sans)" font-size="20" font-weight="600" fill="var(--ink)">1 − 1 = 0</text><circle cx="305" cy="152" r="8" fill="var(--gold)"/><text x="305" y="190" text-anchor="middle" font-family="var(--sans)" font-size="20" font-weight="600" fill="var(--cyan)">0</text><circle cx="347" cy="152" r="8" fill="var(--gold)"/><text x="347" y="190" text-anchor="middle" font-family="var(--sans)" font-size="20" font-weight="600" fill="var(--cyan)">0</text><circle cx="389" cy="152" r="8" fill="var(--cyan)"/><text x="389" y="190" text-anchor="middle" font-family="var(--sans)" font-size="20" font-weight="600" fill="var(--cyan)">1</text><circle cx="431" cy="152" r="8" fill="var(--gold)"/><text x="431" y="190" text-anchor="middle" font-family="var(--sans)" font-size="20" font-weight="600" fill="var(--cyan)">0</text><circle cx="473" cy="152" r="8" fill="var(--gold)"/><text x="473" y="190" text-anchor="middle" font-family="var(--sans)" font-size="20" font-weight="600" fill="var(--cyan)">0</text></svg><p>u5 = 1 − 1 = 0</p></div>
+ <div class="playground js"></div>
+ <figcaption>Move the edge by changing the number of dark columns. Predict which output will light up.</figcaption>
+ </figure>
+ <details data-depth="2" open><summary>Work through the calculation</summary>
+ <div class="formula-box"><div class="eq">uⱼ = −xⱼ + xⱼ₊₁</div><div class="lookup-term js"><button type="button" aria-pressed="false" data-term="Ordered coordinates. A dot product multiplies matching entries and adds the products.">Vector</button> <span class="gloss">Select the term for its definition.</span></div></div>
+ <p>Read six pixels per row, for instance 0 0 0 1 1 1. The filter [−1, +1] produces five differences, 0 0 1 0 0. All four rows are identical. The figure shows one output row. The coefficients are hand-picked.</p></details>
+ <details data-depth="3"><summary>Derivation and limits</summary>
+ <p>We use the cross-correlation convention common in neural networks, with no kernel flip. At stride one without padding, shifting an interior edge one column shifts the response. Adding constant brightness to the entire row has no effect on differences. Reconstruction also needs a starting level.</p></details>
+ <p class="concept">Glossary · <a href="../mathematica/#voce-vettore">Vector · x</a></p>
+ </section>
+<section id="resnet">
+ <h2>ResNet · A direct path</h2>
+ <p>A restorer keeps a copy of the photograph and draws corrections on a transparent sheet. A residual block adds a transformation F to a copy of its input. When the correction vanishes, the photograph passes through intact.</p>
+ <figure class="panel lab" data-lesson="resnet">
+ <div class="strip">Experiment <span class="position"></span></div>
+ <div class="still"><p>Default example · final step</p><svg role="img" aria-label="Sum · The shortcut adds the input unchanged. The derivative includes one." viewBox="0 0 520 230"><text x="260" y="42" text-anchor="middle" font-family="var(--sans)" font-size="22" font-weight="600" fill="var(--ink)">F(x) = kx</text><path d="M22 85L28 81.5L170.7 81.5L164.7 85Z" fill="var(--raised)" stroke="var(--cyan)" stroke-width="1.15"/><path d="M164.7 85L170.7 81.5L170.7 179.5L164.7 183Z" fill="var(--deep)" stroke="var(--cyan)" stroke-width="1.15"/><path d="M22 85L164.7 85L164.7 183L22 183Z" fill="var(--surface)" stroke="var(--cyan)" stroke-width="1.45"/><text x="93.33333333333333" y="124" text-anchor="middle" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--cyan)">x</text><text x="93.33333333333333" y="158" text-anchor="middle" font-family="var(--sans)" font-size="24" font-weight="600" fill="var(--ink)">2</text><path d="M164.66666666666666 134 L188.66666666666666 134" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M188.7 85L194.7 81.5L337.3 81.5L331.3 85Z" fill="var(--raised)" stroke="var(--cyan)" stroke-width="1.15"/><path d="M331.3 85L337.3 81.5L337.3 179.5L331.3 183Z" fill="var(--deep)" stroke="var(--cyan)" stroke-width="1.15"/><path d="M188.7 85L331.3 85L331.3 183L188.7 183Z" fill="var(--surface)" stroke="var(--cyan)" stroke-width="1.45"/><text x="260" y="124" text-anchor="middle" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--cyan)">F(x)</text><text x="260" y="158" text-anchor="middle" font-family="var(--sans)" font-size="24" font-weight="600" fill="var(--ink)">0</text><path d="M331.3333333333333 134 L355.3333333333333 134" stroke="var(--gold)" stroke-width="3" fill="none"/><g class="signal" data-dx="24" data-dy="0"><circle cx="331.3333333333333" cy="134" r="6" fill="var(--gold)"/></g><path d="M355.3 85L361.3 81.5L504 81.5L498 85Z" fill="var(--raised)" stroke="var(--gold)" stroke-width="1.15"/><path d="M498 85L504 81.5L504 179.5L498 183Z" fill="var(--deep)" stroke="var(--gold)" stroke-width="1.15"/><path d="M355.3 85L498 85L498 183L355.3 183Z" fill="var(--surface)" stroke="var(--gold)" stroke-width="1.45"/><text x="426.66666666666663" y="124" text-anchor="middle" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--gold)">x + F</text><text x="426.66666666666663" y="158" text-anchor="middle" font-family="var(--sans)" font-size="24" font-weight="600" fill="var(--ink)">2</text></svg><p>dy/dx = 1 + k = 1</p></div>
+ <div class="playground js"></div>
+ <figcaption>Set k to zero and then to −1. Trace the correction branch and then the sum.</figcaption>
+ </figure>
+ <details data-depth="2" open><summary>Work through the calculation</summary>
+ <div class="formula-box"><div class="eq">y = x + F(x)<br>dy/dx = 1 + F′(x)</div><div class="lookup-term js"><button type="button" aria-pressed="false" data-term="Entry i,j gives the derivative of output i with respect to input j. It describes local changes.">Jacobian matrix</button> <span class="gloss">Select the term for its definition.</span></div></div>
+ <p>Here we have one value x = 2 and F(x) = kx. At k = −0.5 the branch returns −1 and the sum is 1. A small input change is halved at the output.</p></details>
+ <details data-depth="3"><summary>Derivation and limits</summary>
+ <p>For vectors of the same size the backward gradient passes through the transpose of I + J(F), where J(F) collects the derivatives of F. The direct path helps flow. At k = −1 the terms cancel exactly. A shortcut alone cannot guarantee preservation of information or gradients.</p></details>
+ <p class="concept">Glossary · <a href="../mathematica/#voce-jacobiana">Jacobian matrix · Jᵢⱼ</a></p>
+ </section>
+<section id="autoencoder">
+ <h2>Autoencoder · A bottleneck</h2>
+ <p>You must send two intensities but the cable carries one value. The encoder transmits their mean and the decoder repeats it twice. A trained autoencoder would learn both transformations by reducing the distance between originals and reconstructions.</p>
+ <figure class="panel lab" data-lesson="autoencoder">
+ <div class="strip">Experiment <span class="position"></span></div>
+ <div class="still"><p>Default example · final step</p><svg role="img" aria-label="Decode · Copy the mean to both pixels. The difference between pixels is lost." viewBox="0 0 520 230"><text x="260" y="42" text-anchor="middle" font-family="var(--sans)" font-size="22" font-weight="600" fill="var(--ink)"></text><path d="M22 64L28 60.5L170.7 60.5L164.7 64Z" fill="var(--raised)" stroke="var(--cyan)" stroke-width="1.15"/><path d="M164.7 64L170.7 60.5L170.7 158.5L164.7 162Z" fill="var(--deep)" stroke="var(--cyan)" stroke-width="1.15"/><path d="M22 64L164.7 64L164.7 162L22 162Z" fill="var(--surface)" stroke="var(--cyan)" stroke-width="1.45"/><text x="93.33333333333333" y="103" text-anchor="middle" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--cyan)">x</text><text x="93.33333333333333" y="137" text-anchor="middle" font-family="var(--sans)" font-size="24" font-weight="600" fill="var(--ink)">2, 6</text><path d="M164.66666666666666 113 L188.66666666666666 113" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M188.7 64L194.7 60.5L337.3 60.5L331.3 64Z" fill="var(--raised)" stroke="var(--cyan)" stroke-width="1.15"/><path d="M331.3 64L337.3 60.5L337.3 158.5L331.3 162Z" fill="var(--deep)" stroke="var(--cyan)" stroke-width="1.15"/><path d="M188.7 64L331.3 64L331.3 162L188.7 162Z" fill="var(--surface)" stroke="var(--cyan)" stroke-width="1.45"/><text x="260" y="103" text-anchor="middle" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--cyan)">z</text><text x="260" y="137" text-anchor="middle" font-family="var(--sans)" font-size="24" font-weight="600" fill="var(--ink)">4</text><path d="M331.3333333333333 113 L355.3333333333333 113" stroke="var(--gold)" stroke-width="3" fill="none"/><g class="signal" data-dx="24" data-dy="0"><circle cx="331.3333333333333" cy="113" r="6" fill="var(--gold)"/></g><path d="M355.3 64L361.3 60.5L504 60.5L498 64Z" fill="var(--raised)" stroke="var(--gold)" stroke-width="1.15"/><path d="M498 64L504 60.5L504 158.5L498 162Z" fill="var(--deep)" stroke="var(--gold)" stroke-width="1.15"/><path d="M355.3 64L498 64L498 162L355.3 162Z" fill="var(--surface)" stroke="var(--gold)" stroke-width="1.45"/><text x="426.66666666666663" y="103" text-anchor="middle" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--gold)">x̂</text><text x="426.66666666666663" y="137" text-anchor="middle" font-family="var(--sans)" font-size="24" font-weight="600" fill="var(--ink)">4, 4</text></svg><p>MSE = 4</p></div>
+ <div class="playground js"></div>
+ <figcaption>Set the second pixel to 2. When is a single number enough?</figcaption>
+ </figure>
+ <details data-depth="2" open><summary>Work through the calculation</summary>
+ <div class="formula-box"><div class="eq">z = (a + b)/2<br>x̂ = (z, z)<br>MSE = (a − b)²/4</div><div class="lookup-term js"><button type="button" aria-pressed="false" data-term="Sum of squared errors divided by observation count. Check whether coordinates are averaged as well.">Mean squared error</button> <span class="gloss">Select the term for its definition.</span></div></div>
+ <p>With (2, 6) you send 4 and recover (4, 4). Both squared errors are 4. Swapping the pixels leaves the code unchanged. No decoder receiving only z can always recover the order.</p></details>
+ <details data-depth="3"><summary>Derivation and limits</summary>
+ <p>On the diagonal, mean loss per pixel is minimized at the mean because its derivative with respect to z is 2z − a − b. To discuss compression in bits you must also quantize the code and specify a distribution to encode it.</p></details>
+ <p class="concept">Glossary · <a href="../mathematica/#voce-mse">Mean squared error · MSE</a></p>
+ </section>
+
+ <section id="verifica"><h2>Test your understanding</h2>
+ <div class="quiz" data-hint="Where can the last pair start?">
+ <h3>1 · Recognize</h3>
+ <p>Eight pixels, width two, stride one and no padding. How many outputs?</p>
+ <div class="tools js"><button>8</button><button>4</button><button data-ok>7</button></div>
+ <p class="feedback" role="status"></p>
+ <details><summary>Worked solution</summary><p>Window seven reads pixels seven and eight.</p></details>
+ </div>
+<div class="quiz" data-hint="Direction matters.">
+ <h3>2 · Calculate</h3>
+ <p>What does [−1, +1] return on (4, 1)?</p>
+ <div class="tools js"><button data-ok>−3</button><button>3</button><button>5</button></div>
+ <p class="feedback" role="status"></p>
+ <details><summary>Worked solution</summary><p>Second minus first gives 1 − 4.</p></details>
+ </div>
+<div class="quiz" data-hint="Include the direct path.">
+ <h3>3 · Apply</h3>
+ <p>For F′ = 2, what is the residual block derivative?</p>
+ <div class="tools js"><button>2</button><button data-ok>3</button><button>1</button></div>
+ <p class="feedback" role="status"></p>
+ <details><summary>Worked solution</summary><p>The derivative of x + F(x) is 1 + 2.</p></details>
+ </div>
+<div class="quiz" data-hint="Divide by pixel count.">
+ <h3>4 · Deduce</h3>
+ <p>What is the MSE for (1, 7) reconstructed from its mean?</p>
+ <div class="tools js"><button data-ok>9</button><button>18</button><button>3</button></div>
+ <p class="feedback" role="status"></p>
+ <details><summary>Worked solution</summary><p>The mean is 4. Both squared differences are 9.</p></details>
+ </div>
+ <div class="row js"><output id="score">0 of 4 solved</output><button id="retry">Try again</button></div></section>
+ <section id="letture"><h2>Guided reading</h2>
+ <ul class="sources"><li><a href="https://www.deeplearningbook.org/contents/convnets.html">Goodfellow, Bengio &amp; Courville · 9</a>. See how weight sharing lets one filter travel across an image.</li>
+<li><a href="https://arxiv.org/abs/1512.03385">He et al. · ResNet, §3</a>. Trace the identity branch in the residual block diagram.</li>
+<li><a href="https://www.deeplearningbook.org/contents/autoencoders.html">Goodfellow, Bengio &amp; Courville · 14</a>. Compare an undercomplete linear code with PCA.</li></ul>
+ <h3>In the book</h3>
+ <p><a href="../strati/">Layers and representations</a> · <a href="../memoria/#lstm">LSTM</a> · <a href="../transformer/#blocco">Residuals in a Transformer</a></p>
+ <nav class="step-nav"><a href="../#libro">Book contents</a><a class="button primary" href="../sintesi/">Continue · Learning to generate</a></nav>
+ </section></article></div></main>
+<footer class="signature"><div>
+  <p><strong>Marzio De Corato</strong> · Licence <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en">CC BY-NC-SA 4.0</a></p>
+  <nav aria-label="About the site"><a href="../#licenza">Licence and reuse</a><a href="../#fonti">References</a><a href="../#dati">Data and privacy</a><a href="https://github.com/marzione00/Ars_Inferendi">Source code</a></nav>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <link rel="alternate" hreflang="it" href="../mathematica/">
+  <link rel="alternate" hreflang="en" href="../en/mathematica/">
+  <script defer src="../assets/common/language.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mathematica · Ars Inferendi</title>
+  <meta name="description" content="Come si passa da un dato a una previsione?">
+  <meta name="theme-color" content="#0c0b09">
+  <meta name="author" content="Marzio De Corato">
+  <link rel="icon" href="../assets/images/mark.svg" type="image/svg+xml">
+  <link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+  <script src="../assets/common/theme.js"></script>
+  <link rel="stylesheet" href="../assets/common/fonts.css">
+  <link rel="stylesheet" href="../assets/common/theme.css">
+  <link rel="stylesheet" href="../assets/common/signature.css">
+  <link rel="stylesheet" href="../assets/home/home.css">
+  <link rel="stylesheet" href="../assets/ars.css">
+  <link rel="stylesheet" href="../informazione/capitolo.css">
+  <link rel="stylesheet" href="../assets/libro.css">
+  <script defer src="../assets/common/background.js"></script>
+  <script type="module" src="../assets/atlante/studio.js"></script>
+  <link rel="stylesheet" href="../assets/atlante/studio.css">
+</head>
+<body id="inizio">
+<a class="skip" href="#lettura">Vai al testo</a>
+<header class="top">
+  <a class="brand" href="../#inizio"><img src="../assets/images/mark.svg" alt="" width="32" height="32"><span>Ars <strong>Inferendi</strong></span></a>
+  <nav class="languages" aria-label="Laboratori">
+    <a href="../#bit">Fondamenti</a><a href="../#bayes">Inferenza</a><a href="../#canale">Canali</a><a href="../#regressione">Modelli</a><a href="../#gruppi">Strutture</a><a href="../#rete">Reti</a><a href="../#percorso">LLM</a>
+  </nav>
+  <nav class="locale" aria-label="Lingua">
+    <a lang="it" hreflang="it" href="../mathematica/" aria-label="Italiano" aria-current="page">IT</a>
+    <a lang="en" hreflang="en" href="../en/mathematica/" aria-label="English">EN</a>
+  </nav>
+  <a class="tongue" href="../#guida">Guida</a><button class="quiet js" id="theme">Tema chiaro</button>
+</header>
+<div id="avance" aria-hidden="true"></div>
+<main class="page">
+ <header class="cover">
+ <div>
+ <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> / Strumenti</p>
+ <h1>Mathematica</h1>
+ <p class="ask">Come si passa da un dato a una previsione?</p>
+ <p class="lead">Sei strumenti matematici da consultare mentre leggi il libro. Parti dalle palline in un’urna, segui la pendenza di una curva e torna alla pioggia del primo capitolo.</p>
+ <div class="tools"><a class="button primary" href="#probabilita">Inizia a leggere</a>
+ <a class="button" href="#glossario">Glossario matematico</a></div>
+ </div>
+ <figure class="clima"><img src="tavola.svg" alt="Probabilità e distribuzioni · p → −log₂ p → w → w − η∇L" width="640" height="286"><figcaption><div><strong>p → −log₂ p</strong></div><div><strong>w → w − η∇L</strong></div></figcaption></figure>
+ </header>
+ <div class="reading-grid">
+ <aside class="rail" aria-label="Percorso">
+ <details class="index" open>
+ <summary>In questa pagina</summary>
+ <nav><a href="#probabilita">Probabilità e distribuzioni</a>
+<a href="#vettori">Vettori e matrici</a>
+<a href="#gradiente">Derivate e gradienti</a>
+<a href="#ottimizzazione">Quanto deve essere lungo un passo?</a>
+<a href="#logaritmi">Logaritmi e quantità di informazione</a>
+<a href="#statistica">Dal campione alla previsione</a>
+<a href="#glossario">Glossario matematico</a>
+<a href="#verifica">Metti alla prova le idee</a>
+<a href="#letture">Letture guidate</a></nav>
+ </details>
+ <div class="prefs js">
+        <label for="depth">Livello di lettura</label>
+        <select id="depth">
+          <option value="1">Intuitivo</option>
+          <option value="2" selected>Matematico</option>
+          <option value="3">Avanzato</option>
+        </select>
+        <p id="depth-note"></p>
+        <button id="print">Stampa il capitolo</button>
+      </div>
+    </aside>
+ <article id="lettura">
+ <noscript><p>Le figure mostrano il risultato dell’esempio iniziale. Attiva JavaScript per cambiare i dati.</p></noscript>
+ <section id="probabilita">
+ <h2>Probabilità e distribuzioni</h2>
+ <p>Pensa a dieci palline ugualmente facili da pescare. Tre sono blu. Un singolo numero, 3/10, basta a descrivere la possibilità di pescare blu. Per contare i blu in due estrazioni ci servono invece tre probabilità, una per ciascun conteggio possibile. Insieme formano una distribuzione.</p>
+ <figure class="panel lab" data-lesson="probabilita">
+ <div class="strip">Esperimento <span class="position"></span></div>
+ <div class="still"><p>Esempio iniziale · ultimo passo</p><svg role="img" aria-label="Due prove · Rimetti la prima pallina e mescola. Ci sono due ordini per ottenere un solo blu." viewBox="0 0 520 230"><text x="260" y="30" text-anchor="middle" font-family="var(--sans)" font-size="21" font-weight="600" fill="var(--cyan)">P(X = k)</text><text x="134" y="93" text-anchor="end" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--ink)">0</text><rect x="146" y="76" width="225" height="20" stroke="var(--line-2)" stroke-width="1.5" fill="var(--surface)" fill-opacity="1"/><rect x="146" y="77" width="108.77999999999999" height="18" stroke="var(--cyan)" stroke-width="1.5" fill="var(--cyan)" fill-opacity="0.56"/><text x="388" y="93" text-anchor="start" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--cyan)">49%</text><text x="134" y="141" text-anchor="end" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--gold)">1</text><rect x="146" y="124" width="225" height="20" stroke="var(--line-2)" stroke-width="1.5" fill="var(--surface)" fill-opacity="1"/><rect x="146" y="125" width="93.24" height="18" stroke="var(--gold)" stroke-width="1.5" fill="var(--gold)" fill-opacity="0.85"/><text x="388" y="141" text-anchor="start" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--gold)">42%</text><text x="134" y="189" text-anchor="end" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--ink)">2</text><rect x="146" y="172" width="225" height="20" stroke="var(--line-2)" stroke-width="1.5" fill="var(--surface)" fill-opacity="1"/><rect x="146" y="173" width="19.98" height="18" stroke="var(--cyan)" stroke-width="1.5" fill="var(--cyan)" fill-opacity="0.56"/><text x="388" y="189" text-anchor="start" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--cyan)">9%</text></svg><p>2p(1 − p) = 42%</p></div>
+ <div class="playground js"></div>
+ <figcaption>Prima di avanzare, scegli il conteggio più probabile. Poi porta le palline blu a cinque.</figcaption>
+ </figure>
+ <details data-depth="2" open><summary>Segui il calcolo</summary>
+ <div class="formula-box"><div class="eq">P(X = 1) = p(1 − p) + (1 − p)p</div><div class="lookup-term js"><button type="button" aria-pressed="false" data-term="Peso tra zero e uno assegnato a un evento. Gli esiti incompatibili ed esaustivi si dividono una massa totale di uno.">Probabilità</button> <span class="gloss">Seleziona il termine per leggere la definizione.</span></div></div>
+ <p>Con reinserimento e mescolamento, blu seguito da oro vale 0,3 × 0,7. Anche l’ordine inverso vale 0,21. I due casi si escludono, quindi sommiamo e otteniamo 0,42. Nessun blu vale 0,49 e due blu 0,09.</p></details>
+ <details data-depth="3"><summary>Derivazione e limiti</summary>
+ <p>Senza reinserimento, dopo un blu ne restano due su nove. La probabilità di due blu si riduce a (3/10)(2/9). È la regola del prodotto con una probabilità condizionata. Anche prevedendo il prossimo token dobbiamo specificare che cosa sappiamo già.</p></details>
+ <p class="concept">Nel glossario · <a href="../mathematica/#voce-prob">Probabilità · P(A)</a></p>
+ </section>
+<section id="vettori">
+ <h2>Vettori e matrici</h2>
+ <p>Due microfoni catturano una voce. La somma dei segnali rafforza ciò che arriva uguale, la differenza isola ciò che cambia fra i due canali. Disponi i due numeri in una colonna, un vettore. Scrivi i pesi di ogni operazione su una riga di una matrice.</p>
+ <figure class="panel lab" data-lesson="vettori">
+ <div class="strip">Esperimento <span class="position"></span></div>
+ <div class="still"><p>Esempio iniziale · ultimo passo</p><svg role="img" aria-label="Matrice · Una riga somma, l’altra sottrae. Con b negativo, la seconda coordinata cresce." viewBox="0 0 520 230"><path d="M40 115 L480 115" stroke="var(--muted)" stroke-width="2" fill="none"/><path d="M260 13 L260 215" stroke="var(--muted)" stroke-width="2" fill="none"/><path d="M260 115 L380 93" stroke="var(--gold)" stroke-width="4" fill="none"/><circle cx="380" cy="93" r="7" fill="var(--cyan)"/><text x="113" y="44" text-anchor="middle" font-family="var(--sans)" font-size="17" font-weight="600" fill="var(--cyan)">Ax = (3, 1)</text></svg><p>Ax = (2 + b, 2 − b) = (3, 1)</p></div>
+ <div class="playground js"></div>
+ <figcaption>Fissa il primo microfono a 2. Quando scompare la differenza?</figcaption>
+ </figure>
+ <details data-depth="2" open><summary>Segui il calcolo</summary>
+ <div class="formula-box"><div class="eq">A = [[1, 1], [1, −1]]<br>Ax = (2 + b, 2 − b)ᵀ</div><div class="lookup-term js"><button type="button" aria-pressed="false" data-term="Sequenza ordinata di coordinate. Il prodotto scalare moltiplica coordinate corrispondenti e somma i risultati.">Vettore</button> <span class="gloss">Seleziona il termine per leggere la definizione.</span></div></div>
+ <p>Con b = 1, il prodotto scalare della seconda riga per la colonna è 1 × 2 + (−1) × 1 = 1. La prima riga dà 3. Anche uno strato denso calcola un prodotto scalare per neurone.</p></details>
+ <details data-depth="3"><summary>Derivazione e limiti</summary>
+ <p>Sommando le due uscite ritrovi due volte il primo ingresso. Sottraendole ritrovi due volte il secondo. Qui A² = 2I, quindi la trasformazione è invertibile. Se invii soltanto la somma, (2, 1) e (1, 2) diventano indistinguibili.</p></details>
+ <p class="concept">Nel glossario · <a href="../mathematica/#voce-vettore">Vettore · x</a></p>
+ </section>
+<section id="gradiente">
+ <h2>Derivate e gradienti</h2>
+ <p>Immagina che il valore giusto sia tre. Paghi metà del quadrato dello scarto. L’altezza della curva indica quanto sbagli. La pendenza locale risponde a un’altra domanda. Di quanto cambierebbe il costo se aumentassi appena il peso?</p>
+ <figure class="panel lab" data-lesson="gradiente">
+ <div class="strip">Esperimento <span class="position"></span></div>
+ <div class="still"><p>Esempio iniziale · ultimo passo</p><svg role="img" aria-label="Tangente · Una pendenza negativa indica che un piccolo aumento del peso riduce la perdita." viewBox="0 0 520 230"><path d="M40 190 L485 190" stroke="var(--muted)" stroke-width="2" fill="none"/><path d="M50 37 L57 47.03" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M57 47.03 L64 56.72000000000003" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M64 56.72000000000003 L71 66.06999999999998" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M71 66.06999999999998 L78 75.07999999999998" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M78 75.07999999999998 L85 83.75" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M85 83.75 L92 92.08" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M92 92.08 L99 100.07000000000002" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M99 100.07000000000002 L106 107.71999999999998" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M106 107.71999999999998 L113 115.03" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M113 115.03 L120 122" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M120 122 L127 128.63" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M127 128.63 L134 134.92" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M134 134.92 L141 140.87" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M141 140.87 L148 146.48" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M148 146.48 L155 151.75" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M155 151.75 L162 156.68" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M162 156.68 L169 161.26999999999998" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M169 161.26999999999998 L176 165.52" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M176 165.52 L183 169.43" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M183 169.43 L190 173" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M190 173 L197 176.23" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M197 176.23 L204 179.12" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M204 179.12 L211 181.67" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M211 181.67 L218 183.88" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M218 183.88 L225 185.75" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M225 185.75 L232 187.28" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M232 187.28 L239 188.47" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M239 188.47 L246 189.32" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M246 189.32 L253 189.83" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M253 189.83 L260 190" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M260 190 L267 189.83" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M267 189.83 L274 189.32" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M274 189.32 L281 188.47" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M281 188.47 L288 187.28" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M288 187.28 L295 185.75" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M295 185.75 L302 183.88" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M302 183.88 L309 181.67" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M309 181.67 L316 179.12" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M316 179.12 L323 176.23" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M323 176.23 L330 173" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M330 173 L337 169.43" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M337 169.43 L344 165.51999999999998" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M344 165.51999999999998 L351 161.27" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M351 161.27 L358 156.67999999999998" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M358 156.67999999999998 L365 151.75" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M365 151.75 L372 146.48000000000002" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M372 146.48000000000002 L379 140.87" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M379 140.87 L386 134.92000000000002" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M386 134.92000000000002 L393 128.63" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M393 128.63 L400 122" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M400 122 L407 115.03000000000003" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M407 115.03000000000003 L414 107.71999999999998" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M414 107.71999999999998 L421 100.07000000000002" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M421 100.07000000000002 L428 92.07999999999997" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M428 92.07999999999997 L435 83.75" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M435 83.75 L442 75.08000000000004" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M442 75.08000000000004 L449 66.06999999999998" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M449 66.06999999999998 L456 56.72000000000003" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M456 56.72000000000003 L463 47.02999999999997" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M463 47.02999999999997 L470 37" stroke="var(--cyan)" stroke-width="3" fill="none"/><text x="50" y="214" text-anchor="middle" font-family="var(--sans)" font-size="15" font-weight="600" fill="var(--muted)">0</text><text x="120" y="214" text-anchor="middle" font-family="var(--sans)" font-size="15" font-weight="600" fill="var(--muted)">1</text><text x="190" y="214" text-anchor="middle" font-family="var(--sans)" font-size="15" font-weight="600" fill="var(--muted)">2</text><text x="260" y="214" text-anchor="middle" font-family="var(--sans)" font-size="15" font-weight="600" fill="var(--muted)">3</text><text x="330" y="214" text-anchor="middle" font-family="var(--sans)" font-size="15" font-weight="600" fill="var(--muted)">4</text><text x="400" y="214" text-anchor="middle" font-family="var(--sans)" font-size="15" font-weight="600" fill="var(--muted)">5</text><text x="470" y="214" text-anchor="middle" font-family="var(--sans)" font-size="15" font-weight="600" fill="var(--muted)">6</text><path d="M85 88 L155 156" stroke="var(--gold)" stroke-width="3" fill="none"/><circle cx="120" cy="122" r="8" fill="var(--gold)"/><text x="260" y="30" text-anchor="middle" font-family="var(--sans)" font-size="20" font-weight="600" fill="var(--cyan)">L(w) = (w − 3)² / 2</text></svg><p>dL/dw = w − 3 = -2</p></div>
+ <div class="playground js"></div>
+ <figcaption>Confronta 1 e 5. Hanno la stessa perdita. Osserva il verso della tangente.</figcaption>
+ </figure>
+ <details data-depth="2" open><summary>Segui il calcolo</summary>
+ <div class="formula-box"><div class="eq">[L(w + ε) − L(w)] / ε = w − 3 + ε/2</div><div class="lookup-term js"><button type="button" aria-pressed="false" data-term="Tasso di cambiamento locale della perdita rispetto al peso. Può annullarsi anche su un massimo.">Derivata</button> <span class="gloss">Seleziona il termine per leggere la definizione.</span></div></div>
+ <p>Espandi il quadrato e cancella i termini uguali. Per ε che tende a zero rimane w − 3. A uno la derivata vale −2. A cinque vale +2. Con più pesi raccogli le derivate parziali in un vettore, il gradiente.</p></details>
+ <details data-depth="3"><summary>Derivazione e limiti</summary>
+ <p>Se w influenza h e h influenza L, una piccola variazione attraversa due conversioni. Moltiplica dL/dh per dh/dw. Se ci sono più percorsi verso la stessa perdita, somma i contributi. È la regola della catena che userai nella rete.</p></details>
+ <p class="concept">Nel glossario · <a href="../mathematica/#voce-derivata">Derivata · dL/dw</a></p>
+ </section>
+<section id="ottimizzazione">
+ <h2>Quanto deve essere lungo un passo?</h2>
+ <p>Un escursionista sa in quale direzione scende il sentiero. Se allunga troppo il passo può superare il fondo della valle e risalire sull’altro versante. Il tasso di apprendimento η traduce la pendenza in una distanza.</p>
+ <figure class="panel lab" data-lesson="ottimizzazione">
+ <div class="strip">Esperimento <span class="position"></span></div>
+ <div class="still"><p>Esempio iniziale · ultimo passo</p><svg role="img" aria-label="Spostamento · Confronta le altezze agli estremi del segmento. Prova un passo superiore a due." viewBox="0 0 520 230"><path d="M40 190 L485 190" stroke="var(--muted)" stroke-width="2" fill="none"/><path d="M50 37 L57 47.03" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M57 47.03 L64 56.72000000000003" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M64 56.72000000000003 L71 66.06999999999998" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M71 66.06999999999998 L78 75.07999999999998" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M78 75.07999999999998 L85 83.75" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M85 83.75 L92 92.08" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M92 92.08 L99 100.07000000000002" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M99 100.07000000000002 L106 107.71999999999998" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M106 107.71999999999998 L113 115.03" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M113 115.03 L120 122" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M120 122 L127 128.63" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M127 128.63 L134 134.92" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M134 134.92 L141 140.87" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M141 140.87 L148 146.48" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M148 146.48 L155 151.75" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M155 151.75 L162 156.68" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M162 156.68 L169 161.26999999999998" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M169 161.26999999999998 L176 165.52" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M176 165.52 L183 169.43" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M183 169.43 L190 173" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M190 173 L197 176.23" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M197 176.23 L204 179.12" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M204 179.12 L211 181.67" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M211 181.67 L218 183.88" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M218 183.88 L225 185.75" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M225 185.75 L232 187.28" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M232 187.28 L239 188.47" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M239 188.47 L246 189.32" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M246 189.32 L253 189.83" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M253 189.83 L260 190" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M260 190 L267 189.83" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M267 189.83 L274 189.32" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M274 189.32 L281 188.47" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M281 188.47 L288 187.28" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M288 187.28 L295 185.75" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M295 185.75 L302 183.88" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M302 183.88 L309 181.67" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M309 181.67 L316 179.12" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M316 179.12 L323 176.23" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M323 176.23 L330 173" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M330 173 L337 169.43" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M337 169.43 L344 165.51999999999998" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M344 165.51999999999998 L351 161.27" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M351 161.27 L358 156.67999999999998" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M358 156.67999999999998 L365 151.75" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M365 151.75 L372 146.48000000000002" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M372 146.48000000000002 L379 140.87" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M379 140.87 L386 134.92000000000002" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M386 134.92000000000002 L393 128.63" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M393 128.63 L400 122" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M400 122 L407 115.03000000000003" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M407 115.03000000000003 L414 107.71999999999998" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M414 107.71999999999998 L421 100.07000000000002" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M421 100.07000000000002 L428 92.07999999999997" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M428 92.07999999999997 L435 83.75" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M435 83.75 L442 75.08000000000004" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M442 75.08000000000004 L449 66.06999999999998" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M449 66.06999999999998 L456 56.72000000000003" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M456 56.72000000000003 L463 47.02999999999997" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M463 47.02999999999997 L470 37" stroke="var(--cyan)" stroke-width="3" fill="none"/><text x="50" y="214" text-anchor="middle" font-family="var(--sans)" font-size="15" font-weight="600" fill="var(--muted)">0</text><text x="120" y="214" text-anchor="middle" font-family="var(--sans)" font-size="15" font-weight="600" fill="var(--muted)">1</text><text x="190" y="214" text-anchor="middle" font-family="var(--sans)" font-size="15" font-weight="600" fill="var(--muted)">2</text><text x="260" y="214" text-anchor="middle" font-family="var(--sans)" font-size="15" font-weight="600" fill="var(--muted)">3</text><text x="330" y="214" text-anchor="middle" font-family="var(--sans)" font-size="15" font-weight="600" fill="var(--muted)">4</text><text x="400" y="214" text-anchor="middle" font-family="var(--sans)" font-size="15" font-weight="600" fill="var(--muted)">5</text><text x="470" y="214" text-anchor="middle" font-family="var(--sans)" font-size="15" font-weight="600" fill="var(--muted)">6</text><circle cx="120" cy="122" r="8" fill="var(--gold)"/><path d="M120 122 L190 173" stroke="var(--gold)" stroke-width="2" fill="none"/><circle cx="190" cy="173" r="9" fill="var(--cyan)"/><text x="260" y="30" text-anchor="middle" font-family="var(--sans)" font-size="20" font-weight="600" fill="var(--cyan)">L(w) = (w − 3)² / 2</text></svg><p>w′ = 2 · L′ = 0,5</p></div>
+ <div class="playground js"></div>
+ <figcaption>Prova η = 1, poi 2 e infine 2,5. Segui il punto di arrivo.</figcaption>
+ </figure>
+ <details data-depth="2" open><summary>Segui il calcolo</summary>
+ <div class="formula-box"><div class="eq">w′ = w − η(w − 3)<br>L(w′) = (1 − η)² L(w)</div><div class="lookup-term js"><button type="button" aria-pressed="false" data-term="Vettore delle derivate parziali. Il suo opposto indica la discesa locale più rapida nella geometria euclidea, quando è diverso da zero.">Gradiente</button> <span class="gloss">Seleziona il termine per leggere la definizione.</span></div></div>
+ <p>Partendo da 1 con η = 1,5 ottieni 4. Superi il minimo ma il costo cala da 2 a 0,5. Il segno dello scarto si inverte e la sua grandezza si dimezza.</p></details>
+ <details data-depth="3"><summary>Derivazione e limiti</summary>
+ <p>Sottrai 3 da entrambi i lati della regola. Lo scarto si moltiplica per 1 − η. Per questa parabola converge da ogni partenza se e solo se |1 − η| è minore di uno. Cambiando curvatura cambia anche l’intervallo utile.</p></details>
+ <p class="concept">Nel glossario · <a href="../mathematica/#voce-grad">Gradiente · ∇L</a></p>
+ </section>
+<section id="logaritmi">
+ <h2>Logaritmi e quantità di informazione</h2>
+ <p>Cerca una chiave tra otto cassetti equiprobabili. Ogni risposta dimezza il gruppo rimasto. Contare i dimezzamenti equivale a chiedere a quale esponente elevare due per ottenere otto.</p>
+ <figure class="panel lab" data-lesson="logaritmi">
+ <div class="strip">Esperimento <span class="position"></span></div>
+ <div class="still"><p>Esempio iniziale · ultimo passo</p><svg role="img" aria-label="3 · Una risposta elimina metà dei candidati. Segui quanti ne restano." viewBox="0 0 520 230"><circle cx="81" cy="98" r="11.22" fill="var(--cyan)"/><circle cx="115" cy="98" r="4.42" fill="var(--muted)"/><circle cx="149" cy="98" r="4.42" fill="var(--muted)"/><circle cx="183" cy="98" r="4.42" fill="var(--muted)"/><circle cx="81" cy="132" r="4.42" fill="var(--muted)"/><circle cx="115" cy="132" r="4.42" fill="var(--muted)"/><circle cx="149" cy="132" r="4.42" fill="var(--muted)"/><circle cx="183" cy="132" r="4.42" fill="var(--muted)"/><text x="384" y="75" text-anchor="middle" font-family="var(--sans)" font-size="20" font-weight="600" fill="var(--gold)">p = 1 / 8</text><text x="384" y="118" text-anchor="middle" font-family="var(--sans)" font-size="20" font-weight="600" fill="var(--cyan)">Rimasti 1</text><text x="384" y="159" text-anchor="middle" font-family="var(--sans)" font-size="20" font-weight="600" fill="var(--ink)">k = 3 / 3</text></svg><p>−log₂(1/8) = 3 bit · rimasti 1</p></div>
+ <div class="playground js"></div>
+ <figcaption>Aggiungi una domanda. Di quanto aumenta il numero iniziale di cassetti?</figcaption>
+ </figure>
+ <details data-depth="2" open><summary>Segui il calcolo</summary>
+ <div class="formula-box"><div class="eq">I(pq) = −log₂(pq) = I(p) + I(q)</div><div class="lookup-term js"><button type="button" aria-pressed="false" data-term="Costo ideale in bit di un esito cui il modello assegnava probabilità p. Per p = 1/8 vale tre.">Sorpresa</button> <span class="gloss">Seleziona il termine per leggere la definizione.</span></div></div>
+ <p>Una prima scelta su otto costa tre bit. Una seconda scelta su quattro ne costa due. Per una coppia equiprobabile fra 32 servono cinque bit. Il logaritmo trasforma prodotti in somme.</p></details>
+ <details data-depth="3"><summary>Derivazione e limiti</summary>
+ <p>Con esiti dipendenti, q deve essere la probabilità del secondo esito dato il primo. Un costo ideale può essere frazionario. Per esempio log₂ 3 vale circa 1,585. Nessun singolo ramo di un codice binario usa una frazione di cifra.</p></details>
+ <p class="concept">Nel glossario · <a href="../mathematica/#voce-sorpresa">Sorpresa · −log₂ p</a></p>
+ </section>
+<section id="statistica">
+ <h2>Dal campione alla previsione</h2>
+ <p>Un diario di otto giorni registra sei piogge. La frazione 6/8 descrive il passato. Per predire domani ipotizziamo giorni indipendenti dato un unico parametro di pioggia sconosciuto. La nostra incertezza sul parametro conta.</p>
+ <figure class="panel lab" data-lesson="statistica">
+ <div class="strip">Esperimento <span class="position"></span></div>
+ <div class="still"><p>Esempio iniziale · ultimo passo</p><svg role="img" aria-label="Previsione · Con una distribuzione iniziale uniforme sul parametro, aggiungi un caso per ciascun esito per prevedere domani." viewBox="0 0 520 230"><text x="260" y="30" text-anchor="middle" font-family="var(--sans)" font-size="21" font-weight="600" fill="var(--cyan)">Domani</text><text x="134" y="117" text-anchor="end" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--ink)">f</text><rect x="146" y="100" width="225" height="20" stroke="var(--line-2)" stroke-width="1.5" fill="var(--surface)" fill-opacity="1"/><rect x="146" y="101" width="166.5" height="18" stroke="var(--cyan)" stroke-width="1.5" fill="var(--cyan)" fill-opacity="0.56"/><text x="388" y="117" text-anchor="start" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--cyan)">75%</text><text x="134" y="165" text-anchor="end" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--gold)">P</text><rect x="146" y="148" width="225" height="20" stroke="var(--line-2)" stroke-width="1.5" fill="var(--surface)" fill-opacity="1"/><rect x="146" y="149" width="155.39999999999998" height="18" stroke="var(--gold)" stroke-width="1.5" fill="var(--gold)" fill-opacity="0.85"/><text x="388" y="165" text-anchor="start" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--gold)">70%</text></svg><p>P = 7/10 · H₂(P) = 0,881 bit</p></div>
+ <div class="playground js"></div>
+ <figcaption>Porta le piogge a zero e confronta le previsioni per una pioggia inattesa.</figcaption>
+ </figure>
+ <details data-depth="2" open><summary>Segui il calcolo</summary>
+ <div class="formula-box"><div class="eq">(p | k) ∼ Beta(k + 1, 9 − k)<br>E[p | k] = (k + 1)/10</div><div class="lookup-term js"><button type="button" aria-pressed="false" data-term="Aggiorna il peso iniziale di ciascuna ipotesi moltiplicandolo per la verosimiglianza e normalizzando.">Distribuzione a posteriori</button> <span class="gloss">Seleziona il termine per leggere la definizione.</span></div></div>
+ <p>Partiamo da una densità uniforme su [0, 1]. Con sei piogge, la densità a posteriori è proporzionale a p⁶(1 − p)². La sua media è 7/10. Una pioggia domani costerebbe circa 0,515 bit.</p></details>
+ <details data-depth="3"><summary>Derivazione e limiti</summary>
+ <p>La probabilità predittiva è l’integrale di p pesato dalla densità a posteriori. Una prior Beta(a, b) darebbe (k + a)/(8 + a + b). Se cambia la stagione, il parametro comune può essere un’ipotesi peggiore di qualunque scelta fra queste prior.</p></details>
+ <p class="concept">Nel glossario · <a href="../mathematica/#voce-posteriore">Distribuzione a posteriori · p(θ | d)</a></p>
+ </section>
+<section id="glossario">
+ <h2>Glossario matematico</h2>
+ <p>Cerca in entrambe le lingue, anche per simbolo. Ogni termine porta a un esempio.</p>
+ <div class="lookup js"><label for="cerca">Cerca</label><input type="search" id="cerca" maxlength="100"><output id="matches" for="cerca"></output></div>
+ <div class="lexicon"><details id="voce-prob" data-alias="Probability">
+ <summary>Probabilità · <code>P(A)</code></summary>
+ <p>Peso tra zero e uno assegnato a un evento. Gli esiti incompatibili ed esaustivi si dividono una massa totale di uno. <a href="../mathematica/#probabilita">Vai all’esempio</a></p></details>
+<details id="voce-sorpresa" data-alias="Surprise">
+ <summary>Sorpresa · <code>−log₂ p</code></summary>
+ <p>Costo ideale in bit di un esito cui il modello assegnava probabilità p. Per p = 1/8 vale tre. <a href="../informazione/">Vai all’esempio</a></p></details>
+<details id="voce-entropia" data-alias="Entropy">
+ <summary>Entropia · <code>H(P)</code></summary>
+ <p>Sorpresa media quando gli esiti seguono P e anche chi prevede usa P. Due esiti equiprobabili danno un bit. <a href="../informazione/">Vai all’esempio</a></p></details>
+<details id="voce-incrociata" data-alias="Cross-entropy">
+ <summary>Entropia incrociata · <code>H(P,Q)</code></summary>
+ <p>Media di −log₂ Q(x) con x distribuito secondo P. Puoi stimarla facendo la media su dati di prova. <a href="../apprendimento/">Vai all’esempio</a></p></details>
+<details id="voce-kl" data-alias="Kullback–Leibler divergence">
+ <summary>Divergenza di Kullback–Leibler · <code>KL₂(P ‖ Q)</code></summary>
+ <p>Costo medio extra usando Q al posto di P. Per esiti discreti con entropie finite è H(P,Q) − H(P). L’ordine conta. <a href="../sintesi/#vae">Vai all’esempio</a></p></details>
+<details id="voce-mutua" data-alias="Mutual information">
+ <summary>Informazione mutua · <code>I(X, Y)</code></summary>
+ <p>Riduzione media dell’incertezza su X conoscendo Y. Un singolo indizio può anche aumentare l’incertezza. <a href="../comunicazione/#confronto">Vai all’esempio</a></p></details>
+<details id="voce-verosimiglianza" data-alias="Likelihood">
+ <summary>Verosimiglianza · <code>p(d | θ)</code></summary>
+ <p>A dati d fissi, confronta i valori che il modello assegna a d al variare del parametro. Per ottenere una distribuzione sul parametro serve anche una prior. <a href="../inferenza/#confronto">Vai all’esempio</a></p></details>
+<details id="voce-posteriore" data-alias="Posterior distribution">
+ <summary>Distribuzione a posteriori · <code>p(θ | d)</code></summary>
+ <p>Aggiorna il peso iniziale di ciascuna ipotesi moltiplicandolo per la verosimiglianza e normalizzando. <a href="../macchina/#bayes">Vai all’esempio</a></p></details>
+<details id="voce-vettore" data-alias="Vector">
+ <summary>Vettore · <code>x</code></summary>
+ <p>Sequenza ordinata di coordinate. Il prodotto scalare moltiplica coordinate corrispondenti e somma i risultati. <a href="../mathematica/#vettori">Vai all’esempio</a></p></details>
+<details id="voce-jacobiana" data-alias="Jacobian matrix">
+ <summary>Matrice jacobiana · <code>Jᵢⱼ</code></summary>
+ <p>La voce nella riga i e colonna j è la derivata dell’uscita i rispetto all’ingresso j. Descrive variazioni locali. <a href="../visione/#resnet">Vai all’esempio</a></p></details>
+<details id="voce-derivata" data-alias="Derivative">
+ <summary>Derivata · <code>dL/dw</code></summary>
+ <p>Tasso di cambiamento locale della perdita rispetto al peso. Può annullarsi anche su un massimo. <a href="../mathematica/#gradiente">Vai all’esempio</a></p></details>
+<details id="voce-grad" data-alias="Gradient">
+ <summary>Gradiente · <code>∇L</code></summary>
+ <p>Vettore delle derivate parziali. Il suo opposto indica la discesa locale più rapida nella geometria euclidea, quando è diverso da zero. <a href="../mathematica/#ottimizzazione">Vai all’esempio</a></p></details>
+<details id="voce-sigmoide" data-alias="Sigmoid">
+ <summary>Sigmoide · <code>σ(z)</code></summary>
+ <p>La funzione 1/(1 + exp(−z)) porta un punteggio reale tra zero e uno. La sua derivata è σ(z)(1 − σ(z)). <a href="../macchina/#neuroni">Vai all’esempio</a></p></details>
+<details id="voce-backprop" data-alias="Backpropagation">
+ <summary>Retropropagazione · <code>∂L/∂W</code></summary>
+ <p>Applica la regola della catena dal costo ai pesi. L’ottimizzatore usa poi le derivate per modificare i pesi. <a href="../macchina/#neuroni">Vai all’esempio</a></p></details>
+<details id="voce-varianza" data-alias="Variance">
+ <summary>Varianza · <code>Var(X)</code></summary>
+ <p>Media dei quadrati degli scarti dalla media. Se misuri lunghezze in metri, la varianza si esprime in metri quadrati. <a href="../proiezioni/#pca">Vai all’esempio</a></p></details>
+<details id="voce-mse" data-alias="Mean squared error">
+ <summary>Errore quadratico medio · <code>MSE</code></summary>
+ <p>Somma degli errori al quadrato divisa per il numero di osservazioni. Controlla se si media anche sulle coordinate. <a href="../visione/#autoencoder">Vai all’esempio</a></p></details>
+<details id="voce-densita" data-alias="Density">
+ <summary>Densità · <code>f(x)</code></summary>
+ <p>La probabilità di un intervallo è l’area sotto la curva in quell’intervallo. L’altezza da sola può superare uno. <a href="../proiezioni/#miscela">Vai all’esempio</a></p></details>
+<details id="voce-margine" data-alias="Margin">
+ <summary>Margine · <code>d</code></summary>
+ <p>Per una separazione corretta, distanza minima dal confine al punto di addestramento più vicino. <a href="../confini/#svm">Vai all’esempio</a></p></details>
+<details id="voce-overfitting" data-alias="Overfitting">
+ <summary>Sovradattamento · <code>L</code></summary>
+ <p>Adattamento a particolarità del campione che peggiora la capacità di prevedere nuovi dati. <a href="../gpt/#confronto">Vai all’esempio</a></p></details>
+<details id="voce-token" data-alias="Token">
+ <summary>Token · <code>xₜ</code></summary>
+ <p>Unità discreta scelta dal vocabolario del modello. Può rappresentare parte di una parola. <a href="../testo/">Vai all’esempio</a></p></details>
+<details id="voce-perplessita" data-alias="Perplexity">
+ <summary>Perplessità · <code>2ᴴ</code></summary>
+ <p>Due elevato al costo medio in bit per token. Confronta risultati solo a parità di dati e unità di tokenizzazione. <a href="../testo/">Vai all’esempio</a></p></details>
+<details id="voce-softmax" data-alias="Softmax">
+ <summary>Softmax · <code>exp(zᵢ)/Σⱼ exp(zⱼ)</code></summary>
+ <p>Converte punteggi reali in probabilità positive che sommano a uno. Aggiungere la stessa costante a tutti lascia il risultato invariato. <a href="../strati/">Vai all’esempio</a></p></details>
+<details id="voce-attenzione" data-alias="Attention">
+ <summary>Attenzione · <code>AV</code></summary>
+ <p>Combina vettori valore con pesi che dipendono da query e chiavi. Il contributo dipende anche da ciò che ogni vettore contiene. <a href="../transformer/#riga">Vai all’esempio</a></p></details>
+<details id="voce-stato" data-alias="Hidden state">
+ <summary>Stato nascosto · <code>hₜ</code></summary>
+ <p>Rappresentazione aggiornata mentre si legge una sequenza. Una porta può decidere quanta memoria conservare. <a href="../memoria/#lstm">Vai all’esempio</a></p></details>
+<details id="voce-quantizzazione" data-alias="Quantization">
+ <summary>Quantizzazione · <code>b</code></summary>
+ <p>Approssimazione di un valore con uno fra livelli discreti. Con b bit per indice si distinguono al massimo 2ᵇ livelli. <a href="../scala/#confronto">Vai all’esempio</a></p></details>
+<details id="voce-policy" data-alias="Policy">
+ <summary>Politica · <code>π(a | s)</code></summary>
+ <p>Regola che sceglie un’azione dato lo stato. Una politica stocastica specifica le probabilità delle azioni. <a href="../azioni/#policy">Vai all’esempio</a></p></details>
+<details id="voce-ritorno" data-alias="Discounted return">
+ <summary>Ritorno scontato · <code>Gₜ</code></summary>
+ <p>Somma dei premi futuri. Ogni passo in più moltiplica il peso del premio per γ. <a href="../azioni/#qlearning">Vai all’esempio</a></p></details>
+<details id="voce-rag" data-alias="Retrieval-augmented generation">
+ <summary>Generazione con recupero · <code>RAG</code></summary>
+ <p>Aggiunge al contesto testi selezionati da un archivio. La risposta va ancora verificata sulle prove pertinenti. <a href="../assistente/#confronto">Vai all’esempio</a></p></details></div>
+ </section>
+ <section id="verifica"><h2>Metti alla prova le idee</h2>
+ <div class="quiz" data-hint="Dimezza fino a uno.">
+ <h3>1 · Riconosci</h3>
+ <p>Quanti bit per uno fra 16 esiti equiprobabili?</p>
+ <div class="tools js"><button>2</button><button>8</button><button data-ok>4</button></div>
+ <p class="feedback" role="status"></p>
+ <details><summary>Soluzione ragionata</summary><p>16, 8, 4, 2, 1 richiede quattro risposte.</p></details>
+ </div>
+<div class="quiz" data-hint="Somma i prodotti elemento per elemento.">
+ <h3>2 · Calcola</h3>
+ <p>Quale prodotto ottieni da (2, −1) e (3, 4)?</p>
+ <div class="tools js"><button data-ok>2</button><button>6</button><button>10</button></div>
+ <p class="feedback" role="status"></p>
+ <details><summary>Soluzione ragionata</summary><p>Moltiplica 2 per 3 e sottrai 4.</p></details>
+ </div>
+<div class="quiz" data-hint="Aggiungi un caso per esito.">
+ <h3>3 · Applica</h3>
+ <p>Con due piogge su otto e prior uniforme, quale previsione ottieni?</p>
+ <div class="tools js"><button>2/8</button><button data-ok>3/10</button><button>3/9</button></div>
+ <p class="feedback" role="status"></p>
+ <details><summary>Soluzione ragionata</summary><p>Tre piogge e sette giorni asciutti danno 3/10.</p></details>
+ </div>
+<div class="quiz" data-hint="Lo scarto deve cambiare solo segno.">
+ <h3>4 · Deduci</h3>
+ <p>Quale passo fa oscillare w fra 1 e 5 per L = (w−3)²/2?</p>
+ <div class="tools js"><button data-ok>2</button><button>1</button><button>4</button></div>
+ <p class="feedback" role="status"></p>
+ <details><summary>Soluzione ragionata</summary><p>Lo scarto si moltiplica per 1 − η. Imporre −1 dà η = 2.</p></details>
+ </div>
+ <div class="row js"><output id="score">0 di 4 risolti</output><button id="retry">Ripeti gli esercizi</button></div></section>
+ <section id="letture"><h2>Letture guidate</h2>
+ <ul class="sources"><li><a href="https://mml-book.github.io/">Deisenroth, Faisal &amp; Ong · 2, 5–7</a>. Parti dai prodotti fra matrici. Poi confronta derivate, probabilità e ottimizzazione.</li>
+<li><a href="https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf">Shannon · 1948, §6</a>. Ritrova il passaggio dalle scelte equiprobabili alla media pesata delle sorprese.</li>
+<li><a href="https://www.inference.org.uk/mackay/itila/book.html">MacKay · 2–3</a>. Ripeti il calcolo predittivo cambiando la distribuzione iniziale.</li></ul>
+ <h3>Nel libro</h3>
+ <p><a href="../informazione/">La sorpresa</a> · <a href="../inferenza/">Il forno di Bayes</a> · <a href="../macchina/#neuroni">I sei pesi</a></p>
+ <nav class="step-nav"><a href="../#libro">Indice del libro</a><a class="button primary" href="../confini/">Continua · Margini, foreste e correzioni</a></nav>
+ </section></article></div></main>
+<footer class="signature"><div>
+  <p><strong>Marzio De Corato</strong> · Licenza <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it">CC BY-NC-SA 4.0</a></p>
+  <nav aria-label="Informazioni sul sito"><a href="../#licenza">Licenza e riuso</a><a href="../#fonti">Bibliografia</a><a href="../#dati">Dati e riservatezza</a><a href="https://github.com/marzione00/Ars_Inferendi">Codice del sito</a></nav>
+</div></footer>
+</body>
+</html>

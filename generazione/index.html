@@ -66,6 +66,8 @@
           <a href="#ritmo">Da una previsione a una scelta</a>
           <a href="#contesto">Quanta memoria serve?</a>
           <a href="#verifica">Metti alla prova le idee</a>
+          <a href="../mathematica/">Mathematica</a>
+          <a href="../mathematica/#glossario">Glossario</a>
           <a href="#letture">Per approfondire</a>
         </nav>
       </details>
@@ -182,28 +184,28 @@
         <h2>Metti alla prova le idee</h2>
         <p>Prima di scegliere, prova a motivare la risposta. Se sbagli, troverai un indizio. Puoi sempre aprire la soluzione per confrontare i passaggi.</p>
         <div class="quiz" data-hint="La sigmoide cresce quando il suo argomento aumenta.">
-          <h3>Il segno del secondo peso</h3>
+          <h3>Base · Il segno del secondo peso</h3>
           <p>Se v è negativo e aumenti h, come cambia σ(vh)?</p>
           <div class="tools js"><button>Sale</button><button data-ok>Scende</button><button>Resta uguale</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Soluzione ragionata</summary><p>Il prodotto vh diventa più negativo. La sigmoide restituisce un numero più basso. È la ragione del primo aggiornamento controintuitivo.</p></details>
         </div>
         <div class="quiz" data-hint="Quale prodotto contiene direttamente x?">
-          <h3>Una fotocellula al buio</h3>
+          <h3>Intermedio · Una fotocellula al buio</h3>
           <p>Con x = 0, quale gradiente è necessariamente nullo nella nostra rete?</p>
           <div class="tools js"><button data-ok>Quello di w</button><button>Quello di v</button><button>Entrambi</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Soluzione ragionata</summary><p>Il gradiente del primo peso contiene il fattore x. Il segnale nascosto vale invece σ(0) = 0,5 e raggiunge il secondo peso.</p></details>
         </div>
         <div class="quiz" data-hint="Confronta 0,20 con 0,125.">
-          <h3>La soglia di campionamento</h3>
+          <h3>Intermedio · La soglia di campionamento</h3>
           <p>Dopo A, la probabilità di A è 1/8. Il numero estratto è 0,20. Quale colpo scegli?</p>
           <div class="tools js"><button>A</button><button data-ok>B</button><button>Un nuovo numero</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Soluzione ragionata</summary><p>Il numero cade nella porzione assegnata a B. Scegliere sempre il massimo produrrebbe lo stesso esito qui, ma non per un’estrazione di 0,10.</p></details>
         </div>
         <div class="quiz" data-hint="Controlla se la registrazione iniziale viene riscritta.">
-          <h3>Il modello cambia idea?</h3>
+          <h3>Avanzato · Il modello cambia idea?</h3>
           <p>Nel generatore, che cosa cambia durante la produzione di una sequenza?</p>
           <div class="tools js"><button>I conteggi appresi</button><button>I pesi della fotocellula</button><button data-ok>Il contesto della previsione</button></div>
           <p class="feedback" role="status"></p>
@@ -214,6 +216,12 @@
       <section id="letture">
         <h2>Per approfondire</h2>
         <p>Abbiamo seguito due movimenti distinti. Nell’apprendimento, l’errore risale il calcolo per modificare i parametri. Nella generazione, il simbolo scelto entra nel contesto per costruire la previsione seguente. Il passaggio ai modelli linguistici comincia dalla domanda su quale parte del passato sia utile conservare.</p>
+        <div class="bridge">
+          <h3>Prova di approfondimento</h3>
+          <p>Due percorsi fra un peso e la perdita contribuiscono +3 e −2 alla derivata. Quanto vale il gradiente di quel peso?</p>
+          <details><summary>Confronta il ragionamento</summary><p>I contributi si sommano e danno +1. Cercherai i prodotti lungo i singoli cammini, poi le somme dove si incontrano.</p></details>
+          <p><a href="../mathematica/#voce-backprop">Termine nel glossario</a> · <a href="../macchina/#neuroni">Registro dei pesi</a></p>
+        </div>
         <ul class="sources">
           <li><a href="https://www.inference.org.uk/mackay/itila/book.html">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Capitoli 6, 38, 41 e 44. Previsione sequenziale e apprendimento nelle reti multistrato.</li>
           <li><a href="https://probml.github.io/pml-book/book1.html">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. § 13.3 e capitolo 15. Propagazione all’indietro, reti ricorrenti e attenzione.</li>

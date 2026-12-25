@@ -89,6 +89,25 @@ Esegui `npm run confronti` e controlla le differenze. Il comando aggiorna solo l
 
 `tests/revisione.mjs` confronta le formule in blocchi `.eq` fra le edizioni. Traduci solo le etichette discorsive e registrale in `labels`. Separa con spazi le coordinate delle coppie, ad esempio `(1, 0)`. Per i decimali usa `0,1` in italiano e `0.1` in inglese. Verifica a parte formule in linea, tabelle, unità e ipotesi del modello.
 
+## Macchina, Mathematica e quaderni
+
+I 14 capitoli numerati e i 56 laboratori conservano gli identificatori di origine. I percorsi complementari si trovano in `assets/atlante/indice.js`. Per inserire un modello nel selettore della macchina, associa un ID presente nei calcoli, il nome nelle due lingue e il rimando al capitolo. La versione per la stampa riporta tutte le schede e il risultato dell’esempio iniziale.
+
+| Modulo | Responsabilità |
+| --- | --- |
+| `assets/player.js` | Riproduzione comune, posizione, arresto, velocità e aggiornamento dei controlli. |
+| `assets/atlante/rete.js` | Passaggio in avanti, derivate e singolo aggiornamento dei sei pesi. I pesi immutabili consentono il riavvolgimento. |
+| `assets/atlante/matematica.js`, `modelli.js` e `curve.js` | Esempi e diagrammi. I metodi ricevono un valore e restituiscono fotogrammi senza leggere il DOM. |
+| `assets/atlante/studio.js` | Selezione della scheda, registro dei pesi e ricerca testuale nel glossario. La ricerca rimane locale. |
+| `scripts/atlante/` | Testi, glossario, esercizi, guide di lettura, tavole e generazione delle pagine. |
+
+Scrivi l’esperimento con `control` e `run(value, params)`. Ogni parametro aggiuntivo ha chiave, etichetta, minimo, massimo, passo e valore iniziale. I fotogrammi espongono anche `icon`, un eventuale titolo breve `short` e i risultati grezzi in `measures`. Le fasi provengono da `assets/fasi.js` se la traccia è condivisa con il libro. Per le nuove simulazioni viene creato un comando per ogni fotogramma. Mantieni almeno due fasi anche nei casi limite. Le traduzioni editoriali delle pagine generate sono affiancate nei relativi moduli e usano `localize`. Le formule comuni si scrivono una volta.
+
+I file HTML e SVG di questi sette percorsi si rigenerano con `npm run atlante`. Il generatore riusa l’intestazione, le preferenze e il piè di pagina di `strutture/index.html` per l’italiano e della pagina corrispondente per l’inglese. Usa soltanto testi editoriali versionati e SVG generati dai moduli locali. Controlla eventuali modifiche a questi elementi comuni. Il comando `node scripts/atlante.mjs --check` confronta il risultato con i file versionati e viene eseguito anche su Pages.
+
+Per ogni nuova lezione includi un esempio a mano, una condizione limite, la grandezza osservata e le sue unità. Spiega quali pesi sono scelti a mano, quali provengono da un modello e quale operazione è isolata. Aggiungi un esempio numerico a `tests/atlante.mjs` e verifica il collegamento al glossario. Per la rete confronta le sei derivate con differenze centrate sulla perdita in bit. Per i modelli generativi separa il termine KL, la perdita di classificazione e l’errore sul rumore. Un test numerico controlla l’implementazione. La revisione indipendente di testi, traduzioni e ipotesi richiede anche un lettore esterno.
+
+
 ## Disegni e accessibilità
 
 Usa le variabili colore e i caratteri locali esistenti. Scegli una vista isometrica per oggetti e relazioni spaziali, un piano per scale, probabilità e confronti. Etichette, forme e testo devono comunicare anche senza colore. Associa una descrizione a ciascuna figura e un’etichetta a ogni controllo. Usa pulsanti nativi con focus visibile, espansioni accessibili e animazioni controllabili. Rispetta `prefers-reduced-motion`.
@@ -108,6 +127,6 @@ Il flusso `Pubblica` esegue `npm test` su `main` prima di distribuire il sito. L
 
 ## English contributor checklist
 
-Use Node.js 24. Run `npm ci --ignore-scripts`, then `npm run check`. The browser has no package dependencies. Edit both HTML editions and the matching modules in `assets/i18n/`. Keep chapter and lab IDs stable, use named fields in the lab registry and keep the answer index separate from translated strings. Use the same numerical model for both languages. The training corpus deliberately stays in Italian.
+Run `npm run atlante` after editing the machine, mathematics or notebook sources. Check both editions and the worked examples with JavaScript disabled. Use Node.js 24. Run `npm ci --ignore-scripts`, then `npm run check`. The browser has no package dependencies. Edit both HTML editions and the matching modules in `assets/i18n/`. Keep chapter and lab IDs stable, use named fields in the lab registry and keep the answer index separate from translated strings. Use the same numerical model for both languages. The training corpus deliberately stays in Italian.
 
 Read the lesson at all three levels. Check the worked example, quiz, references, keyboard controls, motion settings and narrow layout. Regenerate cover art with `npm run tavole` and comparison rows with `npm run confronti` when needed. Test each **Inspect** button against its lab and review any numerical claims in the surrounding text. Preserve the licence and attribution. Follow [SECURITY.md](SECURITY.md) and review all changes before publication. Verify both live editions after deployment.

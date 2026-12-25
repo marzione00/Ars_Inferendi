@@ -67,6 +67,8 @@
           <a href="#riassunto">Due parole in ordine inverso</a>
           <a href="#attenzione">Rileggere al momento giusto</a>
           <a href="#verifica">Metti alla prova le idee</a>
+          <a href="../mathematica/">Mathematica</a>
+          <a href="../mathematica/#glossario">Glossario</a>
           <a href="#letture">Per approfondire</a>
         </nav>
       </details>
@@ -206,28 +208,28 @@
         <h2>Metti alla prova le idee</h2>
         <p>Prima di scegliere, prova a motivare la risposta. Se sbagli, troverai un indizio. Puoi sempre aprire la soluzione per confrontare i passaggi.</p>
         <div class="quiz" data-hint="Entrambe le probabilità superano la metà, ma i logaritmi sono diversi.">
-          <h3>Una previsione meno sicura</h3>
+          <h3>Base · Una previsione meno sicura</h3>
           <p>La probabilità del verbo corretto passa da 0,9 a 0,6. Cosa succede alla sorpresa?</p>
           <div class="tools js"><button>Diminuisce</button><button data-ok>Aumenta</button><button>Resta uguale</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Soluzione ragionata</summary><p>Il costo passa da circa 0,152 a 0,737 bit. Il verbo preferito rimane lo stesso.</p></details>
         </div>
         <div class="quiz" data-hint="Confronta il prodotto con le soglie.">
-          <h3>I sei fattori</h3>
+          <h3>Intermedio · I sei fattori</h3>
           <p>Se ciascun fattore all’indietro vale 0,6, quale misura salva un segnale già attenuato?</p>
           <div class="tools js"><button>Limitare la norma a 1</button><button>Limitare la norma a 2</button><button data-ok>Nessuna delle due</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Soluzione ragionata</summary><p>Il prodotto vale circa 0,047. Un limite superiore non lo aumenta.</p></details>
         </div>
         <div class="quiz" data-hint="Guarda quale porta compare soltanto nella formula di h.">
-          <h3>Una porta chiusa</h3>
+          <h3>Intermedio · Una porta chiusa</h3>
           <p>Quale porta della LSTM puoi chiudere per nascondere la memoria senza modificare direttamente il valore appena scritto?</p>
           <div class="tools js"><button data-ok>Uscita</button><button>Ingresso</button><button>Dimenticanza</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Soluzione ragionata</summary><p>L’uscita regola la lettura. Se vale zero, h è nullo anche con c diverso da zero.</p></details>
         </div>
         <div class="quiz" data-hint="La somma degli esponenziali ora ha un termine in meno.">
-          <h3>Il nuovo denominatore</h3>
+          <h3>Avanzato · Il nuovo denominatore</h3>
           <p>Elimini una posizione con peso positivo senza cambiare i punteggi delle altre. Che succede ai pesi rimasti dopo la softmax?</p>
           <div class="tools js"><button>Diminuiscono</button><button data-ok>Aumentano</button><button>Restano uguali</button></div>
           <p class="feedback" role="status"></p>
@@ -238,6 +240,12 @@
       <section id="letture">
         <h2>Per approfondire</h2>
         <p>Nel prossimo capitolo ogni posizione potrà interrogare direttamente altre posizioni della stessa frase. Ritroveremo i punteggi, la loro trasformazione in pesi e la somma finale. Per prevedere il token successivo dovremo anche decidere con precisione quali parole lasciare visibili.</p>
+        <div class="bridge">
+          <h3>Prova di approfondimento</h3>
+          <p>Una porta conserva metà dello stato a ogni passo senza nuovi contributi. Quanto resta di 8 dopo tre passi?</p>
+          <details><summary>Confronta il ragionamento</summary><p>La sequenza è 8, 4, 2, 1. Una traccia attenuata può ancora distinguere due stati con precisione sufficiente. Nella lettura sulle LSTM individua anche il termine che aggiunge contenuto.</p></details>
+          <p><a href="../mathematica/#voce-stato">Termine nel glossario</a> · <a href="../mathematica/#vettori">Matrici e vettori</a></p>
+        </div>
         <ul class="sources">
           <li><a href="https://www.inference.org.uk/mackay/itila/book.html">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Capitoli 8 e 44. Dipendenze fra variabili e apprendimento multistrato, utili per ragionare sui passaggi nel tempo.</li>
           <li><a href="https://probml.github.io/pml-book/book1.html">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. §§ 15.2.3–15.2.7 e 15.4.3–15.4.4. Encoder e decoder, gradiente nel tempo, porte e attenzione.</li>

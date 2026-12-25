@@ -67,6 +67,8 @@
           <a href="#esperti">Quanti pesi partecipano a un token?</a>
           <a href="#precisione">Risparmiare bit, spendere bit</a>
           <a href="#verifica">Metti alla prova le idee</a>
+          <a href="../mathematica/">Mathematica</a>
+          <a href="../mathematica/#glossario">Glossario</a>
           <a href="#letture">Per approfondire</a>
         </nav>
       </details>
@@ -216,28 +218,28 @@
         <h2>Metti alla prova le idee</h2>
         <p>Prima di scegliere, prova a motivare la risposta. Se sbagli, troverai un indizio. Puoi sempre aprire la soluzione per confrontare i passaggi.</p>
         <div class="quiz" data-hint="Controlla come cambiano righe e colonne.">
-          <h3>Un vettore più largo</h3>
+          <h3>Base · Un vettore più largo</h3>
           <p>Raddoppi il lato di una matrice quadrata. Quante celle contiene rispetto a prima?</p>
           <div class="tools js"><button>Il doppio</button><button data-ok>Il quadruplo</button><button>Otto volte tanto</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Soluzione ragionata</summary><p>Raddoppiano entrambe le dimensioni. Il prodotto passa da d² a 4d².</p></details>
         </div>
         <div class="quiz" data-hint="Confronta gli angoli relativi.">
-          <h3>Due lancette</h3>
+          <h3>Intermedio · Due lancette</h3>
           <p>Entrambe avanzano di due passi. Cosa accade al prodotto scalare se cambia solo la rotazione comune?</p>
           <div class="tools js"><button data-ok>Rimane uguale</button><button>Raddoppia</button><button>Diventa zero</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Soluzione ragionata</summary><p>La rotazione comune conserva lunghezze e angolo fra le due frecce.</p></details>
         </div>
         <div class="quiz" data-hint="Conta quante nuove posizioni si conservano.">
-          <h3>Una cache più lunga</h3>
+          <h3>Intermedio · Una cache più lunga</h3>
           <p>Con 256 byte KV per posizione, quanto spazio aggiungono quattro token?</p>
           <div class="tools js"><button>256 byte</button><button>512 byte</button><button data-ok>1.024 byte</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Soluzione ragionata</summary><p>Ogni token aggiunge 256 byte. La memoria dei pesi resta uguale.</p></details>
         </div>
         <div class="quiz" data-hint="Ricorda la scala di ricostruzione.">
-          <h3>Una piccola matrice</h3>
+          <h3>Avanzato · Una piccola matrice</h3>
           <p>Per otto pesi da 4 bit e una scala da 32 bit quanti bit servono idealmente?</p>
           <div class="tools js"><button>32</button><button data-ok>64</button><button>128</button></div>
           <p class="feedback" role="status"></p>
@@ -248,6 +250,12 @@
       <section id="letture">
         <h2>Per approfondire</h2>
         <p>Per descrivere il costo di un modello sappiamo ormai distinguere i pesi conservati, quelli usati per token e la memoria della conversazione. Resta una domanda sul suo comportamento. Come si insegna a un generatore di testo a rispondere a una richiesta e a riconoscere quando gli mancano i dati?</p>
+        <div class="bridge">
+          <h3>Prova di approfondimento</h3>
+          <p>Un blocco di 128 pesi usa 4 bit per indice e una scala da 16 bit. Quanti byte servono senza allineamento?</p>
+          <details><summary>Confronta il ragionamento</summary><p>Calcola (128 × 4 + 16)/8 = 66. Negli studi sulla quantizzazione controlla se scale e metadati rientrano nella misura.</p></details>
+          <p><a href="../mathematica/#voce-quantizzazione">Termine nel glossario</a> · <a href="../proiezioni/#pca">Riduzione della dimensione</a></p>
+        </div>
         <ul class="sources">
           <li><a href="https://www.inference.org.uk/mackay/itila/book.html">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Capitoli 2, 4 e 5. Informazione, lunghezze di codice e rappresentazione dei simboli.</li>
           <li><a href="https://probml.github.io/pml-book/book1.html">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. §§ 15.5.3 e 15.6. Posizioni ed efficienza nei Transformer.</li>

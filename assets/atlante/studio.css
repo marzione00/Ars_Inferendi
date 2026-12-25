@@ -1,0 +1,183 @@
+[data-machine] {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1px solid var(--line-2);
+  padding: 6px;
+  gap: 4px;
+  background: var(--surface);
+  scroll-margin: 16px;
+}
+[data-machine] a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 6px 4px;
+  line-height: 1.25;
+  color: var(--ink);
+  font: 600 1rem/1.26 var(--title);
+  min-height: 46px;
+  text-decoration: none;
+  border: 1px solid var(--line);
+  background: var(--deep);
+}
+[data-machine] a:hover,
+[data-machine] a:focus-visible {
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+[data-machine] a[aria-current] {
+  background: var(--gold-bg);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+article section.mode {
+  margin-top: 24px;
+  padding-top: 0;
+  border: 0;
+  scroll-margin-top: 155px;
+}
+.mode h2 {
+  color: var(--gold);
+}
+.mode .param {
+  padding-block: 6px;
+}
+.mode .param label {
+  min-width: 9em;
+}
+.mode .param output {
+  min-width: 3em;
+}
+.mode .param select {
+  flex: 1;
+}
+.mode .parts + .param {
+  margin-top: 7px;
+}
+.register {
+  border-top: 1px solid var(--line-2);
+}
+.register .strip {
+  gap: 0.5em;
+  flex-wrap: wrap;
+}
+.register table {
+  table-layout: fixed;
+  font: 500 clamp(0.78rem, 2.1vw, 1rem) / 1.4 var(--mono);
+}
+.register tr th,
+.register tr td,
+.register table tr th:first-child {
+  text-align: center;
+  max-width: none;
+  padding: 0.46em 0.1em;
+  color: var(--ink);
+}
+.register tbody tr td {
+  font-size: inherit;
+}
+.register tbody tr td:nth-child(3) {
+  color: var(--gold);
+}
+.register tbody tr td:last-child {
+  color: var(--cyan);
+}
+.still svg {
+  display: block;
+  width: 100%;
+  margin: auto;
+  max-width: 560px;
+}
+.still .signal {
+  display: none;
+}
+.still p {
+  padding: 10px 14px;
+  font: 500 1rem/1.5 var(--mono);
+  color: var(--cyan);
+}
+.lookup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.lookup input {
+  background: var(--field);
+  border: 1px solid var(--line-2);
+  min-width: 6em;
+  padding: 8px;
+  flex: 1;
+}
+.lookup output,
+.lexicon code {
+  color: var(--cyan);
+  font: 500 1rem var(--mono);
+}
+.lexicon details {
+  margin: 8px 0;
+  scroll-margin-top: 24px;
+}
+@media screen {
+  .ready .still {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  [data-machine] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  article section.mode {
+    scroll-margin-top: 252px;
+  }
+  .mode .param label {
+    min-width: 0;
+  }
+  .mode .param select {
+    flex-basis: 100%;
+  }
+  .mode .param input {
+    flex-basis: 35%;
+  }
+  .mode .register table {
+    font-size: 0.77rem;
+  }
+}
+@media print {
+  [data-machine] {
+    display: none;
+  }
+  .mode[hidden],
+  .lexicon details[hidden] {
+    display: block !important;
+  }
+}
+
+@media (max-width: 600px) {
+  [data-lesson='logaritmi'] .assembly:has(button:nth-child(6)) {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.concept {
+  font-size: 1rem;
+  color: var(--soft);
+}
+
+.lookup-term {
+  border-top: 1px solid var(--cyan-line);
+  padding: 8px 14px;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+.lookup-term .gloss {
+  border: 0;
+  padding: 0;
+}
+.lookup-term button {
+  color: var(--cyan);
+  font-weight: 600;
+  min-height: 40px;
+}

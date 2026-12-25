@@ -67,6 +67,8 @@
           <a href="#esperti">How many weights are active for one token?</a>
           <a href="#precisione">Save bits, spend bits</a>
           <a href="#verifica">Test the ideas</a>
+          <a href="../mathematica/">Mathematica</a>
+          <a href="../mathematica/#glossario">Glossary</a>
           <a href="#letture">Further reading</a>
         </nav>
       </details>
@@ -216,28 +218,28 @@
         <h2>Test the ideas</h2>
         <p>Explain your reasoning before choosing an answer. If you get stuck, use the hint or open the worked solution.</p>
         <div class="quiz" data-hint="Check how rows and columns change.">
-          <h3>A wider vector</h3>
+          <h3>Basic · A wider vector</h3>
           <p>Double the side of a square matrix. How many cells does it contain compared to before?</p>
           <div class="tools js"><button>Twice as much</button><button data-ok>Four times as much</button><button>Eight times as much</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Worked solution</summary><p>They double both dimensions. The product goes from d² to 4d².</p></details>
         </div>
         <div class="quiz" data-hint="Compare the relative angles.">
-          <h3>Two clock hands</h3>
+          <h3>Intermediate · Two clock hands</h3>
           <p>Both are two steps ahead. What happens to the scalar product if only the common rotation changes?</p>
           <div class="tools js"><button data-ok>It stays the same</button><button>It doubles</button><button>It becomes zero</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Worked solution</summary><p>The common rotation retains lengths and angles between the two arrows.</p></details>
         </div>
         <div class="quiz" data-hint="It counts how many new positions are preserved.">
-          <h3>A longer cache</h3>
+          <h3>Intermediate · A longer cache</h3>
           <p>At 256 bytes of KV cache per position, how much space do four extra tokens require?</p>
           <div class="tools js"><button>256 bytes</button><button>512 bytes</button><button data-ok>1,024 bytes</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Worked solution</summary><p>Each token adds 256 bytes. The memory of the weights remains the same.</p></details>
         </div>
         <div class="quiz" data-hint="Remember the reconstruction scale.">
-          <h3>A small matrix</h3>
+          <h3>Advanced · A small matrix</h3>
           <p>For eight 4-bit weights and a 32-bit scale how many bits do you ideally need?</p>
           <div class="tools js"><button>32</button><button data-ok>64</button><button>128</button></div>
           <p class="feedback" role="status"></p>
@@ -248,6 +250,12 @@
       <section id="letture">
         <h2>Further reading</h2>
         <p>To describe the cost of a model we now know how to distinguish the retained weights, those used for token and the memory of the conversation. There remains a question about his behavior. How do you teach a text generator to respond to a request and recognize when it lacks data?</p>
+        <div class="bridge">
+          <h3>Further challenge</h3>
+          <p>A block of 128 weights uses 4 bits per index and a 16-bit scale. How many bytes are needed without padding?</p>
+          <details><summary>Check your reasoning</summary><p>Compute (128 × 4 + 16)/8 = 66. In quantization reports check whether scales and metadata are included.</p></details>
+          <p><a href="../mathematica/#voce-quantizzazione">Glossary entry</a> · <a href="../proiezioni/#pca">Dimension reduction</a></p>
+        </div>
         <ul class="sources">
           <li><a href="https://www.inference.org.uk/mackay/itila/book.html">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Chapters 2, 4 and 5. Information, lengths of code and representation of symbols.</li>
           <li><a href="https://probml.github.io/pml-book/book1.html">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. §§ 15.5.3 and 15.6. Positions and efficiency in Transformers.</li>

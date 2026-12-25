@@ -8,6 +8,25 @@ Laboratori in italiano e inglese per imparare teoria dell’informazione, infere
 
 **English** · Read [the book](https://marzione00.github.io/Ars_Inferendi/en/#libro), follow [the LLM track](https://marzione00.github.io/Ars_Inferendi/en/#percorso) or [try the tiny GPT](https://marzione00.github.io/Ars_Inferendi/en/gpt/#banco). Explanations and controls are available in both languages. The training sentences stay in Italian so that the two editions use the same model. See the [contributor checklist](CONTRIBUTING.md#english-contributor-checklist).
 
+## Strumenti e quaderni
+
+La [macchina dell’inferenza](https://marzione00.github.io/Ars_Inferendi/macchina/#neuroni) confronta otto modelli con comandi comuni. Per la rete neurale scegli l’esito di una giornata e i due segnali meteorologici. Avanza fino al registro, verifica il gradiente di ogni peso e confronta i costi in bit prima e dopo un singolo passo. La rete ha pesi iniziali didattici. La scheda dedicata al piccolo GPT usa il decoder del libro.
+
+[Mathematica](https://marzione00.github.io/Ars_Inferendi/mathematica/) raccoglie sei lezioni, dalle probabilità all’inferenza. Cerca un termine in italiano o in inglese nel [glossario](https://marzione00.github.io/Ars_Inferendi/mathematica/#glossario). Nei 14 capitoli originali trovi anche un problema aperto con soluzione e un rimando al glossario prima delle letture.
+
+I [cinque quaderni](https://marzione00.github.io/Ars_Inferendi/#quaderni) sono percorsi tematici autonomi. Si può passare da una simulazione alla teoria e alle fonti. I 20 nuovi esperimenti sono integrati nelle pagine e separati dal conteggio dei 56 laboratori della pagina iniziale.
+
+| Quaderno | Esperimenti | Legame con il libro |
+| --- | --- | --- |
+| [Margini, foreste e correzioni](https://marzione00.github.io/Ars_Inferendi/confini/) | SVM, Random Forest, gradient boosting | Dai punteggi alle probabilità |
+| [Proiezioni e miscele](https://marzione00.github.io/Ars_Inferendi/proiezioni/) | PCA, miscele gaussiane | Distorsione e incertezza sulla classe |
+| [Come vede una rete](https://marzione00.github.io/Ars_Inferendi/visione/) | CNN, ResNet, autoencoder | Informazione conservata e perduta |
+| [Imparare a generare](https://marzione00.github.io/Ars_Inferendi/sintesi/) | VAE, GAN, diffusione | Costo KL, classificazione e rumore |
+| [Imparare a scegliere](https://marzione00.github.io/Ars_Inferendi/azioni/) | Q-learning, policy gradient | Sorpresa dell’azione e RLHF |
+
+**English** · Explore the [inference machine](https://marzione00.github.io/Ars_Inferendi/en/macchina/), [Mathematica](https://marzione00.github.io/Ars_Inferendi/en/mathematica/), the [glossary](https://marzione00.github.io/Ars_Inferendi/en/mathematica/#glossario) and the [five notebooks](https://marzione00.github.io/Ars_Inferendi/en/#quaderni). The experiments isolate specific operations. The generative examples use scalar calculations for teaching. They do not train image generators.
+
+
 ## Il libro interattivo
 
 L’[indice](https://marzione00.github.io/Ars_Inferendi/#libro) riunisce quattordici capitoli illustrati. Ogni capitolo parte da una domanda, introduce la teoria con esempi numerici e si conclude con quattro esercizi e le relative soluzioni ragionate.
@@ -60,7 +79,7 @@ I capitoli distinguono misure sul decoder, esempi semplificati e stime di memori
 
 ## Tavole e simulazioni
 
-Le 14 tavole sono disegni SVG. Per modificarle, intervieni sulle scene in [scripts/tavole.mjs](scripts/tavole.mjs) e rigenerale con `npm run tavole`. Le tavole e i simboli condividono la proiezione isometrica di [assets/solidi.js](assets/solidi.js). Curve e matrici restano sul piano per facilitare il confronto dei valori.
+Le 14 tavole del libro e le 7 copertine aggiuntive sono disegni SVG. Per le copertine aggiuntive usa `npm run atlante`. Per le 14 tavole del libro intervieni sulle scene in [scripts/tavole.mjs](scripts/tavole.mjs) e rigenerale con `npm run tavole`. Le tavole e i simboli condividono la proiezione isometrica di [assets/solidi.js](assets/solidi.js). Curve e matrici restano sul piano per facilitare il confronto dei valori.
 
 Nei laboratori seleziona un simbolo per passare alla fase corrispondente. La cornice ambra segue il calcolo. [assets/fasi.js](assets/fasi.js) associa ogni simbolo a un passo della simulazione. `npm test` controlla queste associazioni e verifica che le tavole pubblicate corrispondano alle sorgenti.
 

@@ -67,6 +67,8 @@
           <a href="#capacita">How much can the wire carry?</a>
           <a href="#limiti">The missing number</a>
           <a href="#verifica">Test the ideas</a>
+          <a href="../mathematica/">Mathematica</a>
+          <a href="../mathematica/#glossario">Glossary</a>
           <a href="#letture">Further reading</a>
         </nav>
       </details>
@@ -201,28 +203,28 @@
         <h2>Test the ideas</h2>
         <p>Explain your reasoning before choosing an answer. If you get stuck, use the hint or open the worked solution.</p>
         <div class="quiz" data-hint="Compare positions one at a time.">
-          <h3>An ambiguous signal</h3>
+          <h3>Basic · An ambiguous signal</h3>
           <p>With two copies you receive 01. How many bit flips are needed to go from 00 to 01?</p>
           <div class="tools js"><button>Zero</button><button data-ok>One</button><button>Two</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Worked solution</summary><p>Only the last digit changes. Starting from 11 also takes one flip. With equal priors and a symmetric channel, neither explanation wins.</p></details>
         </div>
         <div class="quiz" data-hint="Add up the events with two errors and with three.">
-          <h3>Three independent copies</h3>
+          <h3>Intermediate · Three independent copies</h3>
           <p>With p = 0.1 what risk does the final vote have?</p>
           <div class="tools js"><button>0.1%</button><button data-ok>2.8%</button><button>10%</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Worked solution</summary><p>Three pairs are worth a total of 0.027. Three bit flips together add 0.001. The probability is 0.028.</p></details>
         </div>
         <div class="quiz" data-hint="Can you reconstruct the original state?">
-          <h3>A reversed wire</h3>
+          <h3>Intermediate · A reversed wire</h3>
           <p>For equally likely inputs and a wire that always flips, how much information does the indicator provide?</p>
           <div class="tools js"><button>0 bits</button><button>0.5 bits</button><button data-ok>1 bit</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Worked solution</summary><p>Reverse the reading to recover the input with certainty. The residual uncertainty is zero, so we gain the full bit.</p></details>
         </div>
         <div class="quiz" data-hint="How many independent random decisions did the channel make?">
-          <h3>A single disturbance</h3>
+          <h3>Advanced · A single disturbance</h3>
           <p>A shared fault flips all copies together with probability 10%. How often is the majority wrong?</p>
           <div class="tools js"><button data-ok>10%</button><button>2.8%</button><button>0.1%</button></div>
           <p class="feedback" role="status"></p>
@@ -233,6 +235,12 @@
       <section id="letture">
         <h2>Further reading</h2>
         <p>By compressing, we take away repetitions that the recipient already knows how to predict. To protect the signal, we choose which repetitions to add. The mutual information quantifies how much of the entry remains readable after the passage.</p>
+        <div class="bridge">
+          <h3>Further challenge</h3>
+          <p>A channel always flips the transmitted bit. The input is uniform. How much does the output reveal?</p>
+          <details><summary>Check your reasoning</summary><p>Flipping the output determines the input. Uncertainty drops from one bit to zero. Look in MacKay for the conditional entropy that describes this recovery.</p></details>
+          <p><a href="../mathematica/#voce-mutua">Glossary entry</a> · <a href="../mathematica/#probabilita">Probability</a></p>
+        </div>
         <ul class="sources">
           <li><a href="https://www.inference.org.uk/mackay/itila/book.html">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Chapters 8–11. Mutual information, skills and corrector codes.</li>
           <li><a href="https://probml.github.io/pml-book/book1.html">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. §§ 6.1.4 and 6.3. Entropy conditional and mutual information.</li>

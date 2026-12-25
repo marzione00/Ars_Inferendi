@@ -67,6 +67,8 @@
           <a href="#fonti">Open the archive before answering</a>
           <a href="#controllo">The Sunday test</a>
           <a href="#verifica">Test the ideas</a>
+          <a href="../mathematica/">Mathematica</a>
+          <a href="../mathematica/#glossario">Glossary</a>
           <a href="#letture">Further reading</a>
         </nav>
       </details>
@@ -213,28 +215,28 @@
         <h2>Test the ideas</h2>
         <p>Explain your reasoning before choosing an answer. If you get stuck, use the hint or open the worked solution.</p>
         <div class="quiz" data-hint="Distinguish targets from legible positions.">
-          <h3>Two masks</h3>
+          <h3>Basic · Two masks</h3>
           <p>If you exclude the request from the direct calculation of the loss, can the model still use it to respond?</p>
           <div class="tools js"><button data-ok>Yes</button><button>No</button><button>Only if it is short</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Worked solution</summary><p>The loss mask selects errors. The answer can use the context of the request through attention.</p></details>
         </div>
         <div class="quiz" data-hint="Apply B to the intermediate result.">
-          <h3>The zero update</h3>
+          <h3>Intermediate · The zero update</h3>
           <p>If Ax is zero, how much is LoRA's contribution worth with the factors in the chapter?</p>
           <div class="tools js"><button>One</button><button data-ok>Zero</button><button>It depends on W</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Worked solution</summary><p>Multiplying a zero vector by B gives zero. The output is still Wx.</p></details>
         </div>
         <div class="quiz" data-hint="Subtract the logarithms of two equal ratios.">
-          <h3>Equilibrium</h3>
+          <h3>Intermediate · Equilibrium</h3>
           <p>In DPO, the ratio of the two probabilities remains the same as the reference ratio. What preference does the formula have?</p>
           <div class="tools js"><button>0</button><button data-ok>1/2</button><button>1</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Worked solution</summary><p>The log odds cancel and the sigmoid of zero is 1/2.</p></details>
         </div>
         <div class="quiz" data-hint="What days appear on the ticket?">
-          <h3>The missing day</h3>
+          <h3>Advanced · The missing day</h3>
           <p>What does the notice establish about Sunday?</p>
           <div class="tools js"><button>The library is closed</button><button>Opens at 10</button><button data-ok>Opening time unknown</button></div>
           <p class="feedback" role="status"></p>
@@ -245,6 +247,12 @@
       <section id="letture">
         <h2>Further reading</h2>
         <p>From the first bit to the final answer we have measured how surprising an event is to a model. An assistant raises one more question. What evidence supports its answer, independently of how confidently it is written?</p>
+        <div class="bridge">
+          <h3>Further challenge</h3>
+          <p>A preferred answer scores higher but cites opening hours missing from the source. What check is missing?</p>
+          <details><summary>Check your reasoning</summary><p>The score ranks answers by a learned criterion. Check separately whether the document supports the opening hours. Keep those judgements separate when reading about preferences.</p></details>
+          <p><a href="../mathematica/#voce-rag">Glossary entry</a> · <a href="../azioni/#policy">Rewards and preferences</a></p>
+        </div>
         <ul class="sources">
           <li><a href="https://www.inference.org.uk/mackay/itila/book.html">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Chapters 2, 36 and 44. Inference, decisions and supervised learning.</li>
           <li><a href="https://probml.github.io/pml-book/book1.html">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. §§ 5.1, 6.2 and 15.7. Decisions, KL divergence and language models.</li>

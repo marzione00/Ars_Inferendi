@@ -67,6 +67,8 @@
           <a href="#centri">One choice at a time</a>
           <a href="#confronto">What structure did you discover?</a>
           <a href="#verifica">Test the ideas</a>
+          <a href="../mathematica/">Mathematica</a>
+          <a href="../mathematica/#glossario">Glossary</a>
           <a href="#letture">Further reading</a>
         </nav>
       </details>
@@ -171,28 +173,28 @@
         <h2>Test the ideas</h2>
         <p>Explain your reasoning before choosing an answer. If you get stuck, use the hint or open the worked solution.</p>
         <div class="quiz" data-hint="Are you uncertain about the label of an element already in the leaf?">
-          <h3>A pure leaf</h3>
+          <h3>Basic · A pure leaf</h3>
           <p>One leaf contains only pears. How much is the entropy of the class observed in the leaf worth?</p>
           <div class="tools js"><button data-ok>0 bits</button><button>1 bit</button><button>Depends on the number of pears</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Worked solution</summary><p>Every fruit in the leaf has the same label. Its empirical probability is one and its surprise is zero.</p></details>
         </div>
         <div class="quiz" data-hint="Weigh the branches for how many fruits they contain.">
-          <h3>Branch weights</h3>
+          <h3>Intermediate · Branch weights</h3>
           <p>A branch with three fruits has zero entropy. The other with five has entropy 0.722. How much is the average worth?</p>
           <div class="tools js"><button>0.361</button><button data-ok>About 0.451</button><button>0.722</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Worked solution</summary><p>The average is (3 × 0 + 5 × 0.722) / 8. A simple average of the two numbers would implicitly give the same frequency to the branches.</p></details>
         </div>
         <div class="quiz" data-hint="It zeroes in on the sum of the residuals with sign.">
-          <h3>A single centre</h3>
+          <h3>Intermediate · A single centre</h3>
           <p>Where would you put one pickup point for houses at kilometres 3, 6 and 9 under squared distance?</p>
           <div class="tools js"><button>3 km</button><button data-ok>6 km</button><button>9 km</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Worked solution</summary><p>The average is 18/3 = 6. The cost is 9 + 0 + 9 = 18 km² and increases in both directions.</p></details>
         </div>
         <div class="quiz" data-hint="Just an example with a lower cost.">
-          <h3>A stable result</h3>
+          <h3>Advanced · A stable result</h3>
           <p>Two initializations end with costs 10.67 and 14.5. What can we conclude?</p>
           <div class="tools js"><button>The two costs are equivalent</button><button>Both are global minima</button><button data-ok>The second is suboptimal</button></div>
           <p class="feedback" role="status"></p>
@@ -203,6 +205,12 @@
       <section id="letture">
         <h2>Further reading</h2>
         <p>A useful split depends on what you want to predict or encode. Next we will learn intermediate representations from errors in a neural network.</p>
+        <div class="bridge">
+          <h3>Further challenge</h3>
+          <p>Two pure leaves contain one observation each. Is future classification certain?</p>
+          <details><summary>Check your reasoning</summary><p>Empirical entropy is zero, yet one new case can contradict the rule. Compare the threshold choice with Murphy’s discussion of trees.</p></details>
+          <p><a href="../mathematica/#voce-margine">Glossary entry</a> · <a href="../confini/">Forests and boosting</a></p>
+        </div>
         <ul class="sources">
           <li><a href="https://www.inference.org.uk/mackay/itila/book.html">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Chapters 8, 20 and 22. Information, grouping and maximum likelihood.</li>
           <li><a href="https://probml.github.io/pml-book/book1.html">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. §§ 6.3, 18.1 and 21.3. Mutual information, trees and K-means.</li>

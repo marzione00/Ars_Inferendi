@@ -67,6 +67,8 @@
           <a href="#capacita">Quanto può portare il filo?</a>
           <a href="#limiti">Il numero che manca</a>
           <a href="#verifica">Metti alla prova le idee</a>
+          <a href="../mathematica/">Mathematica</a>
+          <a href="../mathematica/#glossario">Glossario</a>
           <a href="#letture">Per approfondire</a>
         </nav>
       </details>
@@ -201,28 +203,28 @@
         <h2>Metti alla prova le idee</h2>
         <p>Prima di scegliere, prova a motivare la risposta. Se sbagli, troverai un indizio. Puoi sempre aprire la soluzione per confrontare i passaggi.</p>
         <div class="quiz" data-hint="Confronta le posizioni una alla volta.">
-          <h3>Un segnale ambiguo</h3>
+          <h3>Base · Un segnale ambiguo</h3>
           <p>Con due copie ricevi 01. Quante inversioni sono necessarie per passare da 00 a 01?</p>
           <div class="tools js"><button>Zero</button><button data-ok>Una</button><button>Due</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Soluzione ragionata</summary><p>Cambia solo l’ultima cifra. Anche da 11 basta un’inversione. Con la stessa probabilità iniziale e un canale simmetrico manca un criterio per decidere.</p></details>
         </div>
         <div class="quiz" data-hint="Somma gli eventi con due errori e con tre.">
-          <h3>Tre copie indipendenti</h3>
+          <h3>Intermedio · Tre copie indipendenti</h3>
           <p>Con p = 0,1 quale rischio ha il voto finale?</p>
           <div class="tools js"><button>0,1%</button><button data-ok>2,8%</button><button>10%</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Soluzione ragionata</summary><p>Tre coppie valgono in totale 0,027. Tre inversioni insieme aggiungono 0,001. La probabilità è 0,028.</p></details>
         </div>
         <div class="quiz" data-hint="Puoi ricostruire lo stato originale?">
-          <h3>Un filo scambiato</h3>
+          <h3>Intermedio · Un filo scambiato</h3>
           <p>Con stati equiprobabili e inversione certa, quanta informazione porta la spia?</p>
           <div class="tools js"><button>0 bit</button><button>0,5 bit</button><button data-ok>1 bit</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Soluzione ragionata</summary><p>Sì, invertendo la lettura. L’incertezza residua è zero, quindi il guadagno è l’intero bit iniziale.</p></details>
         </div>
         <div class="quiz" data-hint="Quante decisioni casuali indipendenti ha preso il canale?">
-          <h3>Un unico disturbo</h3>
+          <h3>Avanzato · Un unico disturbo</h3>
           <p>Un guasto comune capovolge tutte le copie con probabilità 10%. Quanto spesso sbaglia la maggioranza?</p>
           <div class="tools js"><button data-ok>10%</button><button>2,8%</button><button>0,1%</button></div>
           <p class="feedback" role="status"></p>
@@ -233,6 +235,12 @@
       <section id="letture">
         <h2>Per approfondire</h2>
         <p>Comprimendo, togliamo ripetizioni che il destinatario sa già prevedere. Per proteggere il segnale, scegliamo quali ripetizioni aggiungere. L’informazione mutua quantifica quanto dell’ingresso resta leggibile dopo il passaggio.</p>
+        <div class="bridge">
+          <h3>Prova di approfondimento</h3>
+          <p>Un canale inverte sempre il bit inviato. L’ingresso è uniforme. Quanto rivela l’uscita?</p>
+          <details><summary>Confronta il ragionamento</summary><p>Conosci esattamente il bit originale invertendo l’uscita. Da un bit di incertezza passi a zero. Cerca in MacKay come l’entropia condizionata descrive questo recupero.</p></details>
+          <p><a href="../mathematica/#voce-mutua">Termine nel glossario</a> · <a href="../mathematica/#probabilita">Probabilità</a></p>
+        </div>
         <ul class="sources">
           <li><a href="https://www.inference.org.uk/mackay/itila/book.html">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Capitoli 8–11. Informazione mutua, capacità e codici correttori.</li>
           <li><a href="https://probml.github.io/pml-book/book1.html">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. §§ 6.1.4 e 6.3. Entropia condizionata e informazione mutua.</li>

@@ -68,6 +68,8 @@
           <a href="#scelta">Who decides the next word?</a>
           <a href="#limiti">One sentence too many</a>
           <a href="#verifica">Test the ideas</a>
+          <a href="../mathematica/">Mathematica</a>
+          <a href="../mathematica/#glossario">Glossary</a>
           <a href="#letture">Further reading</a>
         </nav>
       </details>
@@ -219,28 +221,28 @@
         <h2>Test the ideas</h2>
         <p>Explain your reasoning before choosing an answer. If you get stuck, use the hint or open the worked solution.</p>
         <div class="quiz" data-hint="Compare the two staggered files.">
-          <h3>The hidden task</h3>
+          <h3>Basic · The hidden task</h3>
           <p>In “il cane abbaia .”, which position predicts “abbaia”?</p>
           <div class="tools js"><button>il</button><button data-ok>cane</button><button>abbaia</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Worked solution</summary><p>The row for “cane” sees the prefix through that noun and predicts the next token.</p></details>
         </div>
         <div class="quiz" data-hint="Where does the denominator come from?">
-          <h3>A precise weight</h3>
+          <h3>Intermediate · A precise weight</h3>
           <p>You computed the logit for “abbaia”. What else do you need to get its probability?</p>
           <div class="tools js"><button data-ok>All other logit</button><button>Only the length</button><button>The number of heads</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Worked solution</summary><p>softmax normalizes on all vocabulary columns. A high score can be exceeded by a competitor.</p></details>
         </div>
         <div class="quiz" data-hint="Look at the two sets separately.">
-          <h3>A copy in training</h3>
+          <h3>Intermediate · A copy in training</h3>
           <p>The cost on a sentence goes down and the validation one goes up. What can we say?</p>
           <div class="tools js"><button>It has improved on any sentence</button><button>The calculation broke</button><button data-ok>He adapted to the sentence</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Worked solution</summary><p>The observed improvement is local. The divergence requires verification of the generalization on data excluded from the corrections.</p></details>
         </div>
         <div class="quiz" data-hint="Re-read the subject without a predicate.">
-          <h3>The missing verb</h3>
+          <h3>Advanced · The missing verb</h3>
           <p>The model gives a full stop more than 96% probability. Does that guarantee the sentence is complete?</p>
           <div class="tools js"><button>Yes, above 95%</button><button data-ok>No, the verb may be missing</button><button>Yes, if we use the maximum</button></div>
           <p class="feedback" role="status"></p>
@@ -251,6 +253,12 @@
       <section id="letture">
         <h2>Further reading</h2>
         <p>We can now trace a prediction and test its reliability. What happens to the computation when the network and its context grow?</p>
+        <div class="bridge">
+          <h3>Further challenge</h3>
+          <p>The first token has probability 1/2. The second given the first has probability 1/8. How many bits for the pair?</p>
+          <details><summary>Check your reasoning</summary><p>Joint probability is 1/16. Add one and three bits. The mean is two bits per token. Keep total and mean separate when reading decoder results.</p></details>
+          <p><a href="../mathematica/#voce-overfitting">Glossary entry</a> · <a href="../macchina/#completa">Stepwise generation</a></p>
+        </div>
         <ul class="sources">
           <li><a href="https://www.inference.org.uk/mackay/itila/book.html">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Chapters 2, 6 and 44. Information, encoding sequences and multilayer networks.</li>
           <li><a href="https://probml.github.io/pml-book/book1.html">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. §§ 13.3, 15.5 and 15.7. Retropropagation, Transformer blocks and language models.</li>

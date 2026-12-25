@@ -67,6 +67,8 @@
           <a href="#fonti">Aprire l’archivio prima di rispondere</a>
           <a href="#controllo">L’esame della domenica</a>
           <a href="#verifica">Metti alla prova le idee</a>
+          <a href="../mathematica/">Mathematica</a>
+          <a href="../mathematica/#glossario">Glossario</a>
           <a href="#letture">Per approfondire</a>
         </nav>
       </details>
@@ -213,28 +215,28 @@
         <h2>Metti alla prova le idee</h2>
         <p>Prima di scegliere, prova a motivare la risposta. Se sbagli, troverai un indizio. Puoi sempre aprire la soluzione per confrontare i passaggi.</p>
         <div class="quiz" data-hint="Distingui i bersagli dalle posizioni leggibili.">
-          <h3>Due maschere</h3>
+          <h3>Base · Due maschere</h3>
           <p>Se escludi la richiesta dal calcolo diretto della perdita, il modello può ancora usarla per rispondere?</p>
           <div class="tools js"><button data-ok>Sì</button><button>No</button><button>Solo se è breve</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Soluzione ragionata</summary><p>La maschera della perdita seleziona gli errori. La risposta può usare il contesto della richiesta attraverso l’attenzione.</p></details>
         </div>
         <div class="quiz" data-hint="Applica B al risultato intermedio.">
-          <h3>La correzione nulla</h3>
+          <h3>Intermedio · La correzione nulla</h3>
           <p>Se Ax è zero, quanto vale il contributo di LoRA con i fattori del capitolo?</p>
           <div class="tools js"><button>Uno</button><button data-ok>Zero</button><button>Dipende da W</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Soluzione ragionata</summary><p>La matrice B moltiplicata per un vettore nullo restituisce zero. L’uscita rimane Wx.</p></details>
         </div>
         <div class="quiz" data-hint="Sottrai i logaritmi di due rapporti uguali.">
-          <h3>L’equilibrio</h3>
+          <h3>Intermedio · L’equilibrio</h3>
           <p>In DPO il rapporto fra le due probabilità resta uguale a quello di riferimento. Quale preferenza prevede la formula?</p>
           <div class="tools js"><button>0</button><button data-ok>1/2</button><button>1</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Soluzione ragionata</summary><p>La differenza è zero e la sigmoide di zero vale 1/2.</p></details>
         </div>
         <div class="quiz" data-hint="Quali giorni compaiono sul biglietto?">
-          <h3>Il giorno mancante</h3>
+          <h3>Avanzato · Il giorno mancante</h3>
           <p>Che cosa dimostra il biglietto riguardo alla domenica?</p>
           <div class="tools js"><button>La biblioteca è chiusa</button><button>Apre alle 10</button><button data-ok>L’orario è ignoto</button></div>
           <p class="feedback" role="status"></p>
@@ -245,6 +247,12 @@
       <section id="letture">
         <h2>Per approfondire</h2>
         <p>Dal primo bit alla risposta finale abbiamo misurato quanto un evento sorprende un modello. Davanti a un assistente possiamo aggiungere una domanda decisiva. Quale prova, indipendente dalla sicurezza con cui il testo è scritto, ci permette di fidarci di quella risposta?</p>
+        <div class="bridge">
+          <h3>Prova di approfondimento</h3>
+          <p>Una risposta preferita ottiene un punteggio maggiore ma cita un orario assente dalla fonte. Quale verifica manca?</p>
+          <details><summary>Confronta il ragionamento</summary><p>Il punteggio ordina risposte secondo un criterio appreso. Verifica a parte se il documento giustifica l’orario. Leggi gli studi sulle preferenze separando i due giudizi.</p></details>
+          <p><a href="../mathematica/#voce-rag">Termine nel glossario</a> · <a href="../azioni/#policy">Premi e preferenze</a></p>
+        </div>
         <ul class="sources">
           <li><a href="https://www.inference.org.uk/mackay/itila/book.html">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Capitoli 2, 36 e 44. Inferenza, decisioni e apprendimento supervisionato.</li>
           <li><a href="https://probml.github.io/pml-book/book1.html">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. §§ 5.1, 6.2 e 15.7. Decisioni, divergenza KL e modelli linguistici.</li>

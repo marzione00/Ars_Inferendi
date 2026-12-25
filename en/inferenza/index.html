@@ -67,6 +67,8 @@
           <a href="#grafo">Following a clue through a chain</a>
           <a href="#limiti">The risk of using the wrong table</a>
           <a href="#verifica">Test the ideas</a>
+          <a href="../mathematica/">Mathematica</a>
+          <a href="../mathematica/#glossario">Glossary</a>
           <a href="#letture">Further reading</a>
         </nav>
       </details>
@@ -202,28 +204,28 @@
         <h2>Test the ideas</h2>
         <p>Explain your reasoning before choosing an answer. If you get stuck, use the hint or open the worked solution.</p>
         <div class="quiz" data-hint="Cover the column of the broken.">
-          <h3>An intact biscuit</h3>
+          <h3>Basic · An intact biscuit</h3>
           <p>What fraction of the whole biscuits comes from oven A?</p>
           <div class="tools js"><button>72/80</button><button data-ok>72/86</button><button>80/100</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Worked solution</summary><p>Of the 72 + 14 = 86 intact biscuits, 72 came from A. The denominator depends on what we already know.</p></details>
         </div>
         <div class="quiz" data-hint="Does the damage really favor one of the two ovens?">
-          <h3>Two identical ovens</h3>
+          <h3>Intermediate · Two identical ovens</h3>
           <p>Both ovens have a breakage rate of 10%. A produces 80% of the biscuits. What is P(A ∣ broken)?</p>
           <div class="tools js"><button>10%</button><button>50%</button><button data-ok>80%</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Worked solution</summary><p>In a batch of 100 we expect 8 broken biscuits from A and 2 from B. The likelihoods are equal, so the posterior 8/10 is the same as the prior.</p></details>
         </div>
         <div class="quiz" data-hint="If you know what it reverses, what does a yes mean?">
-          <h3>A reversed signal</h3>
+          <h3>Intermediate · A reversed signal</h3>
           <p>A camera always reverses the presence of the umbrella. Can you trace it back to its real presence?</p>
           <div class="tools js"><button data-ok>Always</button><button>Never</button><button>Only if it rains</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Worked solution</summary><p>Just swap the two labels. The uncertainty remains about the weather even when you know the umbrella perfectly.</p></details>
         </div>
         <div class="quiz" data-hint="Can the second copy be different from the first?">
-          <h3>Two copies of the same frame</h3>
+          <h3>Advanced · Two copies of the same frame</h3>
           <p>The monitor shows the same positive detection twice. What is the probability of rain?</p>
           <div class="tools js"><button>30%</button><button data-ok>About 64%</button><button>Over 90%</button></div>
           <p class="feedback" role="status"></p>
@@ -234,6 +236,12 @@
       <section id="letture">
         <h2>Further reading</h2>
         <p>To make inference you have to declare what you knew before, how the clue is formed and what alternatives remain possible. In the next chapter we will use the next symbol prediction to send a shorter message.</p>
+        <div class="bridge">
+          <h3>Further challenge</h3>
+          <p>Two hypotheses start equally likely. A clue is three times as likely under A. What is P(A) now?</p>
+          <details><summary>Check your reasoning</summary><p>Weights change from 1 and 1 to 3 and 1. Normalization gives 3/4. Revisit Bayes in MacKay and distinguish the likelihood ratio from the new probability.</p></details>
+          <p><a href="../mathematica/#voce-verosimiglianza">Glossary entry</a> · <a href="../macchina/#bayes">Bayes machine</a></p>
+        </div>
         <ul class="sources">
           <li><a href="https://www.inference.org.uk/mackay/itila/book.html">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Chapters 2–3, 16 and 26. Inference, messages and variable elimination.</li>
           <li><a href="https://probml.github.io/pml-book/book1.html">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. Chapters 2 and 3, in particular § 3.6. Distributions and graphic templates.</li>

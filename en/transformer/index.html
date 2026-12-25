@@ -67,6 +67,8 @@
           <a href="#blocco">What remains of the initial word?</a>
           <a href="#famiglie">Read, complete, translate</a>
           <a href="#verifica">Test the ideas</a>
+          <a href="../mathematica/">Mathematica</a>
+          <a href="../mathematica/#glossario">Glossary</a>
           <a href="#letture">Further reading</a>
         </nav>
       </details>
@@ -218,28 +220,28 @@
         <h2>Test the ideas</h2>
         <p>Explain your reasoning before choosing an answer. If you get stuck, use the hint or open the worked solution.</p>
         <div class="quiz" data-hint="The divider is a root.">
-          <h3>The scale</h3>
+          <h3>Basic · The scale</h3>
           <p>The scalar product is worth 6 and the key has 4 coordinates. Which score enters the softmax before the mask?</p>
           <div class="tools js"><button>1.5</button><button data-ok>3</button><button>6</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Worked solution</summary><p>The root of 4 is 2. The score is worth 6/2 = 3.</p></details>
         </div>
         <div class="quiz" data-hint="Add up both contributions.">
-          <h3>Same content</h3>
+          <h3>Intermediate · Same content</h3>
           <p>The two values are both 7. How much is the output of the head before the projection, with weights 0.9 and 0.1?</p>
           <div class="tools js"><button>6.3</button><button data-ok>7</button><button>14</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Worked solution</summary><p>0.9 × 7 + 0.1 × 7 = 7. The breakdown is irrelevant when the values coincide.</p></details>
         </div>
         <div class="quiz" data-hint="Imagine tidying the addends of a sum.">
-          <h3>An ambiguous test</h3>
+          <h3>Intermediate · An ambiguous test</h3>
           <p>You swap two future tokens and the output stays the same. Have you proved causality?</p>
           <div class="tools js"><button>Yes, always</button><button data-ok>No, the exchange can retain the average</button><button>Yes, with two heads</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Worked solution</summary><p>Even free attention without position information can give the same result. Check for allowed accesses and try to replace a token.</p></details>
         </div>
         <div class="quiz" data-hint="Calculate the ratio of probabilities.">
-          <h3>A more expensive verb</h3>
+          <h3>Advanced · A more expensive verb</h3>
           <p>Turn off a head and the probability of the observed verb drops from 0.6 to 0.3. How does the surprise change?</p>
           <div class="tools js"><button>It falls by 0.3 bits</button><button>It stays the same</button><button data-ok>It rises by 1 bit</button></div>
           <p class="feedback" role="status"></p>
@@ -250,6 +252,12 @@
       <section id="letture">
         <h2>Further reading</h2>
         <p>Now you can follow the clue from the input to the final representation of a position. In the next chapter we will link that representation to an Italian vocabulary and measure what happens when the network really learns from the texts.</p>
+        <div class="bridge">
+          <h3>Further challenge</h3>
+          <p>One head gives weights 1/4 and 3/4 to values 6 and −2. What is its output?</p>
+          <details><summary>Check your reasoning</summary><p>The contributions are 1.5 and −1.5 and cancel. When reading the attention formula, trace the values after the weight matrix too.</p></details>
+          <p><a href="../mathematica/#voce-attenzione">Glossary entry</a> · <a href="../macchina/#attenzione">Causal attention</a></p>
+        </div>
         <ul class="sources">
           <li><a href="https://www.inference.org.uk/mackay/itila/book.html">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Chapters 2, 8 and 44. Surprise, dependency between variables and multilayer learning.</li>
           <li><a href="https://probml.github.io/pml-book/book1.html">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. §§ 15.4, 15.5 and 15.7. Attention, Transformer and language models.</li>

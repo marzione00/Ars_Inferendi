@@ -67,6 +67,8 @@
           <a href="#riassunto">Two words in reverse order</a>
           <a href="#attenzione">Re-reading at the right time</a>
           <a href="#verifica">Test the ideas</a>
+          <a href="../mathematica/">Mathematica</a>
+          <a href="../mathematica/#glossario">Glossary</a>
           <a href="#letture">Further reading</a>
         </nav>
       </details>
@@ -206,28 +208,28 @@
         <h2>Test the ideas</h2>
         <p>Explain your reasoning before choosing an answer. If you get stuck, use the hint or open the worked solution.</p>
         <div class="quiz" data-hint="Both probabilities exceed one half, but their logarithms differ.">
-          <h3>A less confident prediction</h3>
+          <h3>Basic · A less confident prediction</h3>
           <p>The probability of the correct verb goes from 0.9 to 0.6. What happens to surprise?</p>
           <div class="tools js"><button>It falls</button><button data-ok>It rises</button><button>It stays the same</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Worked solution</summary><p>The cost goes from about 0.152 to 0.737 bits. The favorite verb remains the same.</p></details>
         </div>
         <div class="quiz" data-hint="Compare the product to the thresholds.">
-          <h3>The six factors</h3>
+          <h3>Intermediate · The six factors</h3>
           <p>Each backward step multiplies a unit gradient by 0.6. After six steps, which clipping threshold can restore the weakened signal?</p>
           <div class="tools js"><button>Clip the norm to 1</button><button>Clip the norm to 2</button><button data-ok>Neither</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Worked solution</summary><p>The product is worth about 0.047. An upper limit does not increase it.</p></details>
         </div>
         <div class="quiz" data-hint="Look which gate appears only in the formula of h.">
-          <h3>A closed gate</h3>
+          <h3>Intermediate · A closed gate</h3>
           <p>Which LSTM gate can you close to hide memory without directly changing the value you just wrote?</p>
           <div class="tools js"><button data-ok>Output</button><button>Input</button><button>Forget</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Worked solution</summary><p>The output regulates the reading. If it's worth zero, h is also null and void with c other than zero.</p></details>
         </div>
         <div class="quiz" data-hint="The sum of the exponentials now has one less term.">
-          <h3>The new denominator</h3>
+          <h3>Advanced · The new denominator</h3>
           <p>You remove one position with positive weight, leaving all other scores unchanged. What happens to the remaining weights after softmax?</p>
           <div class="tools js"><button>They decrease</button><button data-ok>They increase</button><button>They stay the same</button></div>
           <p class="feedback" role="status"></p>
@@ -238,6 +240,12 @@
       <section id="letture">
         <h2>Further reading</h2>
         <p>In the next chapter, each position can directly query other positions of the same sentence. We will find the scores, their transformation into weights and the final sum. To predict the next token we will also have to decide precisely which words to leave visible.</p>
+        <div class="bridge">
+          <h3>Further challenge</h3>
+          <p>A gate retains half the state per step with no new input. How much of 8 remains after three steps?</p>
+          <details><summary>Check your reasoning</summary><p>The sequence is 8, 4, 2, 1. An attenuated trace may still distinguish states given enough precision. In the LSTM reading identify the term that adds content too.</p></details>
+          <p><a href="../mathematica/#voce-stato">Glossary entry</a> · <a href="../mathematica/#vettori">Matrices and vectors</a></p>
+        </div>
         <ul class="sources">
           <li><a href="https://www.inference.org.uk/mackay/itila/book.html">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Chapters 8 and 44. Dependencies between variables and multilayer learning, useful for reasoning about passages over time.</li>
           <li><a href="https://probml.github.io/pml-book/book1.html">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. §§ 15.2.3–15.2.7 and 15.4.3–15.4.4. Encoder and decoder, gradient over time, gates and attention.</li>

@@ -342,7 +342,9 @@ export function assembly(container, key, jump) {
   return (frames, pos) => {
     if (frames.length !== count) {
       count = frames.length;
-      steps = stages(key, count);
+      steps = Object.hasOwn(groups, key)
+        ? stages(key, count)
+        : frames.map((f, pos) => ({ pos, icon: f.icon ?? 'readout', name: f.short ?? f.name }));
       nav.replaceChildren(
         ...steps.map(({ pos: target, name, icon }) => {
           const button = document.createElement('button');

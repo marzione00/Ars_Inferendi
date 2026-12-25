@@ -66,6 +66,8 @@
           <a href="#ritmo">From a prediction to a choice</a>
           <a href="#contesto">How much memory do you need?</a>
           <a href="#verifica">Test the ideas</a>
+          <a href="../mathematica/">Mathematica</a>
+          <a href="../mathematica/#glossario">Glossary</a>
           <a href="#letture">Further reading</a>
         </nav>
       </details>
@@ -182,28 +184,28 @@
         <h2>Test the ideas</h2>
         <p>Explain your reasoning before choosing an answer. If you get stuck, use the hint or open the worked solution.</p>
         <div class="quiz" data-hint="The sigmoid grows when its argument increases.">
-          <h3>The sign of the second weight</h3>
+          <h3>Basic · The sign of the second weight</h3>
           <p>If <i>v</i> is negative and <i>h</i> increases, what happens to σ(vh)?</p>
           <div class="tools js"><button>It rises</button><button data-ok>It falls</button><button>It stays the same</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Worked solution</summary><p>The product vh becomes more negative. The sigmoid returns a lower number. That's the reason for the first counterintuitive update.</p></details>
         </div>
         <div class="quiz" data-hint="Which product contains directly x?">
-          <h3>A photocell in the dark</h3>
+          <h3>Intermediate · A photocell in the dark</h3>
           <p>With x = 0, which gradient is necessarily zero in our network?</p>
           <div class="tools js"><button data-ok>The one for w</button><button>The one for v</button><button>Both</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Worked solution</summary><p>The gradient of the first weight contains the factor x. The hidden signal is σ(0) = 0.5 and reaches the second weight.</p></details>
         </div>
         <div class="quiz" data-hint="Compare 0.20 with 0.125.">
-          <h3>The sampling threshold</h3>
+          <h3>Intermediate · The sampling threshold</h3>
           <p>After A, the probability of A is 1/8. The random draw is 0.20. Which beat do you choose?</p>
           <div class="tools js"><button>A</button><button data-ok>B</button><button>A new number</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Worked solution</summary><p>The number falls in the portion assigned to B. Always choosing the maximum would produce the same outcome here, but not for an extraction of 0.10.</p></details>
         </div>
         <div class="quiz" data-hint="Check if the initial registration is rewritten.">
-          <h3>Does the model change its mind?</h3>
+          <h3>Advanced · Does the model change its mind?</h3>
           <p>In the generator, what changes during the production of a sequence?</p>
           <div class="tools js"><button>The learned counts</button><button>The weights of the photocell</button><button data-ok>The context of the prediction</button></div>
           <p class="feedback" role="status"></p>
@@ -214,6 +216,12 @@
       <section id="letture">
         <h2>Further reading</h2>
         <p>During learning, gradients travel backwards through the computation to update parameters. During generation, the chosen symbol becomes part of the next input. We will now follow both processes in a language model.</p>
+        <div class="bridge">
+          <h3>Further challenge</h3>
+          <p>Two paths from one weight to the loss contribute +3 and −2 to the derivative. What is the gradient for that weight?</p>
+          <details><summary>Check your reasoning</summary><p>The contributions add to +1. Look for products along individual paths and sums where the paths meet.</p></details>
+          <p><a href="../mathematica/#voce-backprop">Glossary entry</a> · <a href="../macchina/#neuroni">Weight register</a></p>
+        </div>
         <ul class="sources">
           <li><a href="https://www.inference.org.uk/mackay/itila/book.html">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Chapters 6, 38, 41 and 44. Sequential prediction and learning in multilayer networks.</li>
           <li><a href="https://probml.github.io/pml-book/book1.html">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. § 13.3 and Chapter 15. Backpropagation, recurrent networks and attention.</li>

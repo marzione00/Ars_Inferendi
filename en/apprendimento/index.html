@@ -67,6 +67,8 @@
           <a href="#fiducia">Training confidence</a>
           <a href="#unita">From minutes to bits</a>
           <a href="#verifica">Test the ideas</a>
+          <a href="../mathematica/">Mathematica</a>
+          <a href="../mathematica/#glossario">Glossary</a>
           <a href="#letture">Further reading</a>
         </nav>
       </details>
@@ -184,28 +186,28 @@
         <h2>Test the ideas</h2>
         <p>Explain your reasoning before choosing an answer. If you get stuck, use the hint or open the worked solution.</p>
         <div class="quiz" data-hint="The gap is less measured prediction.">
-          <h3>The Sign of Correction</h3>
+          <h3>Basic · The Sign of Correction</h3>
           <p>With two packages you predict eight minutes and observe six. How should the weight change with a small step?</p>
           <div class="tools js"><button>It rises</button><button data-ok>It falls</button><button>It stays still</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Worked solution</summary><p>The gap is +2, the gradient is +4. Subtracting it multiplied by a positive rate decreases the weight.</p></details>
         </div>
         <div class="quiz" data-hint="The minus sign appears twice.">
-          <h3>The first update</h3>
+          <h3>Intermediate · The first update</h3>
           <p>With weight 1, gradient −8 and rate 0.05, what will be the new weight?</p>
           <div class="tools js"><button>0.6</button><button data-ok>1.4</button><button>1.8</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Worked solution</summary><p>The new weight is 1 − 0.05 × (−8) = 1.4. With two parcels the prediction rises from 2 to 2.8 minutes.</p></details>
         </div>
         <div class="quiz" data-hint="Which part of the bar does not change?">
-          <h3>The limit of the box</h3>
+          <h3>Intermediate · The limit of the box</h3>
           <p>If we learn the exact probability of blue, how much is the average loss worth?</p>
           <div class="tools js"><button>0 bits</button><button>1 bit</button><button data-ok>About 0.722 bits</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Worked solution</summary><p>The KL divergence vanishes. The next marble is still uncertain, so the expected cost is the binary entropy at 0.8.</p></details>
         </div>
         <div class="quiz" data-hint="How many halvings do you need to get to 1/16?">
-          <h3>The cost of a yellow</h3>
+          <h3>Advanced · The cost of a yellow</h3>
           <p>A model assigns the yellow a probability of 1/16. How much does it cost to observe it?</p>
           <div class="tools js"><button data-ok>4 bits</button><button>16 bits</button><button>0.25 bits</button></div>
           <p class="feedback" role="status"></p>
@@ -216,6 +218,12 @@
       <section id="letture">
         <h2>Further reading</h2>
         <p>Learning requires a prediction, error policy, and update rule. In the following chapter we will change the type of decision. Instead of rotating a line, we will look for where to divide a set of examples.</p>
+        <div class="bridge">
+          <h3>Further challenge</h3>
+          <p>Mean test cost falls from 2 to 1.5 bits per outcome. How much do you save on 200 outcomes?</p>
+          <details><summary>Check your reasoning</summary><p>Ideal savings on the sample are 200 × 0.5 = 100 bits. When comparing models in MacKay, ask whether parameters must also be transmitted.</p></details>
+          <p><a href="../mathematica/#voce-grad">Glossary entry</a> · <a href="../mathematica/#ottimizzazione">Optimization</a></p>
+        </div>
         <ul class="sources">
           <li><a href="https://www.inference.org.uk/mackay/itila/book.html">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Chapters 41 and 44. Learning as inference and propagation of derivatives.</li>
           <li><a href="https://probml.github.io/pml-book/book1.html">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. §§ 8.4, 10.2 and 11.2. Stochastic gradient, logistic classification and least squares.</li>

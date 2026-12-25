@@ -67,6 +67,8 @@
           <a href="#ottimizzatore">Quattro esempi, un passo</a>
           <a href="#vettori">Vicine in quali frasi?</a>
           <a href="#verifica">Metti alla prova le idee</a>
+          <a href="../mathematica/">Mathematica</a>
+          <a href="../mathematica/#glossario">Glossario</a>
           <a href="#letture">Per approfondire</a>
         </nav>
       </details>
@@ -211,28 +213,28 @@
         <h2>Metti alla prova le idee</h2>
         <p>Prima di scegliere, prova a motivare la risposta. Se sbagli, troverai un indizio. Puoi sempre aprire la soluzione per confrontare i passaggi.</p>
         <div class="quiz" data-hint="Quale intervento modifica le rappresentazioni disponibili?">
-          <h3>Il limite della retta</h3>
+          <h3>Base · Il limite della retta</h3>
           <p>Un percettrone sbaglia una scheda XOR su quattro. Che cosa permette di risolverle tutte?</p>
           <div class="tools js"><button>Un passo più piccolo</button><button data-ok>Due confronti con ReLU</button><button>Più copie delle schede</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Soluzione ragionata</summary><p>Con le due differenze positive la somma distingue comandi uguali e diversi. Ripetere i dati lascia invariato il limite geometrico.</p></details>
         </div>
         <div class="quiz" data-hint="Elimina soltanto i valori negativi.">
-          <h3>Il segnale cancellato</h3>
+          <h3>Intermedio · Il segnale cancellato</h3>
           <p>Se x = 0 e y = 1, quali segnali arrivano alla somma dopo le due ReLU?</p>
           <div class="tools js"><button>(−1, 1)</button><button>(1, 0)</button><button data-ok>(0, 1)</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Soluzione ragionata</summary><p>Le differenze sono −1 e 1. Il primo segnale diventa zero, il secondo passa invariato.</p></details>
         </div>
         <div class="quiz" data-hint="Ogni esponenziale acquista lo stesso fattore.">
-          <h3>Lo stesso aumento per tutti</h3>
+          <h3>Intermedio · Lo stesso aumento per tutti</h3>
           <p>Aggiungo 2 a tutti i punteggi prima della softmax. Come cambia la probabilità di «abbaia»?</p>
           <div class="tools js"><button data-ok>Resta uguale</button><button>Aumenta</button><button>Diminuisce</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Soluzione ragionata</summary><p>Il fattore exp(2) compare in ogni termine della somma e al numeratore. Si semplifica.</p></details>
         </div>
         <div class="quiz" data-hint="Confronta q con la media dei bersagli.">
-          <h3>Un gruppo bilanciato</h3>
+          <h3>Avanzato · Un gruppo bilanciato</h3>
           <p>Con due sì e due no, quale gradiente medio avremmo al punteggio iniziale zero?</p>
           <div class="tools js"><button>Positivo</button><button data-ok>Nullo</button><button>Negativo</button></div>
           <p class="feedback" role="status"></p>
@@ -243,6 +245,12 @@
       <section id="letture">
         <h2>Per approfondire</h2>
         <p>Abbiamo imparato a cambiare le coordinate di una parola. Il predittore a finestra fissa resta però vincolato alle posizioni che gli passiamo. Se il soggetto scivola fuori dal campo visivo, ne perde ogni traccia diretta. Nel prossimo capitolo gli affideremo un compito nuovo, tenere un appunto mentre legge.</p>
+        <div class="bridge">
+          <h3>Prova di approfondimento</h3>
+          <p>In un blocco y = x + F(x), il ramo F ha derivata nulla. Quanto passa del gradiente?</p>
+          <details><summary>Confronta il ragionamento</summary><p>La derivata di y rispetto a x vale uno. Il gradiente attraversa la scorciatoia senza cambiare. Confronta il risultato con strati in pura sequenza.</p></details>
+          <p><a href="../mathematica/#voce-jacobiana">Termine nel glossario</a> · <a href="../visione/#resnet">Blocchi residui</a></p>
+        </div>
         <ul class="sources">
           <li><a href="https://www.inference.org.uk/mackay/itila/book.html">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Capitoli 39, 40 e 44. Il neurone come classificatore, i suoi limiti e l’apprendimento nelle reti multistrato.</li>
           <li><a href="https://probml.github.io/pml-book/book1.html">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. §§ 8.4, 10.3, 13.2–13.4 e 20.5. Discesa stocastica, più classi, retropropagazione e vettori di parole.</li>

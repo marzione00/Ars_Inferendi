@@ -1,3 +1,4 @@
+import { toolsLink, heading, shelf } from './atlante/mappa.js';
 import { renderDiagram } from './common/diagram.js';
 import { createProgress } from './common/progress.js';
 import { setupTheme } from './common/appearance.js';
@@ -28,7 +29,7 @@ function home() {
   main.innerHTML = `<div class="opening"><div><h1>Ars <em>Inferendi</em></h1>
  <p class="ask">${copy.howDoWeLearnFromData}</p></div>
  <p class="lead">${copy.fromAYesOrNoQuestion}</p></div>
- <div class="book-entry"><div><span class="eyebrow">${copy.theInteractiveBook}</span><strong>${copy.fromShannonToLlms}</strong></div><div class="tools"><a class="button" href="informazione/">${copy.startWithChapter1}</a><a class="button" href="informazione/#macchina">${copy.theInferenceMachine}</a><a class="button" href="gpt/#banco">${copy.tryTheGpt}</a><a class="button primary" href="#libro">${copy.all14Chapters}</a></div></div>
+ <div class="book-entry"><div><span class="eyebrow">${copy.theInteractiveBook}</span><strong>${copy.fromShannonToLlms}</strong></div><div class="tools"><a class="button" href="informazione/">${copy.startWithChapter1}</a><a class="button" href="macchina/">${copy.theInferenceMachine}</a>${toolsLink}<a class="button" href="gpt/#banco">${copy.tryTheGpt}</a><a class="button primary" href="#libro">${copy.all14Chapters}</a></div></div>
  ${ids.includes(last) ? '<div class="again tools"><a class="button primary" href="#' + last + '">' + copy.resume + lessons[last].name + '</a><span>' + progress.size + copy.of + ids.length + ' ' + copy.exercisesSolved + '</span></div>' : ''}
  <ol class="choices">${units
    .slice(0, 6)
@@ -67,7 +68,7 @@ function book(advanced = false) {
   main.innerHTML = `<div class="crumb"><a href="#inizio">${copy.allLabs}</a><span>/</span>${copy.theInteractiveBook}</div>
  <h1>${advanced ? copy.fromWordsToLlms : copy.fromShannonToLlms}</h1>
  <p class="lead">${advanced ? copy.sevenStagesFromLab15To : copy.fourteenIllustratedChapters} ${copy.followTheStoryExploreTheCalculations}</p>
- <div class="tools map-links"><a class="button" href="${advanced ? '#libro' : '#percorso'}">${advanced ? copy.backToAll14Chapters : copy.exploreTheLlmTrack}</a><a class="button primary" href="gpt/#banco">${copy.tryTheTinyGpt}</a></div>
+ <div class="tools map-links">${toolsLink}<a class="button" href="macchina/">${copy.theInferenceMachine}</a><a class="button" href="${advanced ? '#libro' : '#percorso'}">${advanced ? copy.backToAll14Chapters : copy.exploreTheLlmTrack}</a><a class="button primary" href="gpt/#banco">${copy.tryTheTinyGpt}</a></div>
  <ol class="shelf">${chapters
    .map(({ path, title, labs, question }, i) =>
      advanced && i < 7
@@ -293,7 +294,11 @@ function route() {
           : isPage
             ? pages[id][0]
             : copy.chooseALab);
-  if (id === 'percorso') book(true);
+  if (id === 'quaderni') {
+    document.title = 'Ars Inferendi · ' + heading;
+    main.className = 'page book';
+    main.innerHTML = shelf();
+  } else if (id === 'percorso') book(true);
   else if (id === 'libro') book();
   else if (isLesson) lab(id);
   else if (isPage) page(id);

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <link rel="alternate" hreflang="it" href="../../proiezioni/">
+  <link rel="alternate" hreflang="en" href="../../en/proiezioni/">
+  <script defer src="../../assets/common/language.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projections and mixtures · Ars Inferendi</title>
+  <meta name="description" content="What gets lost when two measurements become one?">
+  <meta name="theme-color" content="#0c0b09">
+  <meta name="author" content="Marzio De Corato">
+  <link rel="icon" href="../../assets/images/mark.svg" type="image/svg+xml">
+  <link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+  <script src="../../assets/common/theme.js"></script>
+  <link rel="stylesheet" href="../../assets/common/fonts.css">
+  <link rel="stylesheet" href="../../assets/common/theme.css">
+  <link rel="stylesheet" href="../../assets/common/signature.css">
+  <link rel="stylesheet" href="../../assets/home/home.css">
+  <link rel="stylesheet" href="../../assets/ars.css">
+  <link rel="stylesheet" href="../../informazione/capitolo.css">
+  <link rel="stylesheet" href="../../assets/libro.css">
+  <script defer src="../../assets/common/background.js"></script>
+  <script type="module" src="../../assets/atlante/studio.js"></script>
+  <link rel="stylesheet" href="../../assets/atlante/studio.css">
+</head>
+<body id="inizio">
+<a class="skip" href="#lettura">Skip to text</a>
+<header class="top">
+  <a class="brand" href="../#inizio"><img src="../../assets/images/mark.svg" alt="" width="32" height="32"><span>Ars <strong>Inferendi</strong></span></a>
+  <nav class="languages" aria-label="Labs">
+    <a href="../#bit">Foundations</a><a href="../#bayes">Inference</a><a href="../#canale">Channels</a><a href="../#regressione">Models</a><a href="../#gruppi">Structures</a><a href="../#rete">Networks</a><a href="../#percorso">LLM</a>
+  </nav>
+  <nav class="locale" aria-label="Language">
+    <a lang="it" hreflang="it" href="../../proiezioni/" aria-label="Italiano">IT</a>
+    <a lang="en" hreflang="en" href="../../en/proiezioni/" aria-label="English" aria-current="page">EN</a>
+  </nav>
+  <a class="tongue" href="../#guida">Guide</a><button class="quiet js" id="theme">Light theme</button>
+</header>
+<div id="avance" aria-hidden="true"></div>
+<main class="page">
+ <header class="cover">
+ <div>
+ <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> / <a href="../#quaderni">Notebooks</a> / 02</p>
+ <h1>Projections and mixtures</h1>
+ <p class="ask">What gets lost when two measurements become one?</p>
+ <p class="lead">A courier keeps two records. One describes parcel dimensions. The other records house locations. Reducing the parcel coordinates and estimating each house’s neighbourhood require two different notions of similarity.</p>
+ <div class="tools"><a class="button primary" href="#pca">Start reading</a>
+ <a class="button" href="../mathematica/#glossario">Mathematical glossary</a></div>
+ </div>
+ <figure class="clima"><img src="tavola.svg" alt="PCA · The longest shadow · x → uᵀx → x → P(Z | x)" width="640" height="286"><figcaption><div><strong>x → uᵀx</strong></div><div><strong>x → P(Z | x)</strong></div></figcaption></figure>
+ </header>
+ <div class="reading-grid">
+ <aside class="rail" aria-label="Learning path">
+ <details class="index" open>
+ <summary>On this page</summary>
+ <nav><a href="#pca">PCA · The longest shadow</a>
+<a href="#miscela">A house between neighbourhoods</a>
+<a href="#verifica">Test your understanding</a>
+<a href="#letture">Guided reading</a></nav>
+ </details>
+ <div class="prefs js">
+        <label for="depth">Reading level</label>
+        <select id="depth">
+          <option value="1">Intuitive</option>
+          <option value="2" selected>Mathematical</option>
+          <option value="3">Advanced</option>
+        </select>
+        <p id="depth-note"></p>
+        <button id="print">Print chapter</button>
+      </div>
+    </aside>
+ <article id="lettura">
+ <noscript><p>Figures show the result for the default example. Enable JavaScript to change the inputs.</p></noscript>
+ <section id="pca">
+ <h2>PCA · The longest shadow</h2>
+ <p>Measure the height and width of each parcel and subtract their means. The log has room for one number per parcel. Project the points onto a line. A recipient who knows the line and means can use each shadow as a reconstruction.</p>
+ <figure class="panel lab" data-lesson="pca">
+ <div class="strip">Experiment <span class="position"></span></div>
+ <div class="still"><p>Default example · final step</p><svg role="img" aria-label="Projection · Perpendicular distances measure what is lost. Coincident projections appear as one gold dot." viewBox="0 0 520 230"><path d="M183.63246763185288 191.36753236814712 L336.3675323681471 38.632467631852876" stroke="var(--gold)" stroke-width="2" fill="none"/><circle cx="188" cy="151" r="6" fill="var(--cyan)"/><circle cx="224" cy="187" r="6" fill="var(--cyan)"/><circle cx="296" cy="43" r="6" fill="var(--cyan)"/><circle cx="332" cy="79" r="6" fill="var(--cyan)"/><path d="M188 151 L206 169" stroke="var(--muted)" stroke-width="2" fill="none"/><circle cx="206" cy="169" r="5" fill="var(--gold)"/><path d="M224 187 L206 169" stroke="var(--muted)" stroke-width="2" fill="none"/><circle cx="206" cy="169" r="5" fill="var(--gold)"/><path d="M296 43 L314 61.00000000000001" stroke="var(--muted)" stroke-width="2" fill="none"/><circle cx="314" cy="61.00000000000001" r="5" fill="var(--gold)"/><path d="M332 79 L314 61" stroke="var(--muted)" stroke-width="2" fill="none"/><circle cx="314" cy="61" r="5" fill="var(--gold)"/></svg><p>Variance retained 90% · MSE = 0.5</p></div>
+ <div class="playground js"></div>
+ <figcaption>Switch from 45° to −45°. Watch the distances between points and shadows.</figcaption>
+ </figure>
+ <details data-depth="2" open><summary>Work through the calculation</summary>
+ <div class="formula-box"><div class="eq">z = uᵀx<br>x̂ = zu<br>‖x − x̂‖² = ‖x‖² − z²</div><div class="lookup-term js"><button type="button" aria-pressed="false" data-term="Mean squared deviation from the mean. For lengths in metres, variance has units of square metres.">Variance</button> <span class="gloss">Select the term for its definition.</span></div></div>
+ <p>The points are ±(2, 1) and ±(1, 2). Each has squared norm five. At 45° the axis is u = (1, 1)/√2. Each squared projection is 9/2, so you retain 90% of the total variance. Mean squared distance per parcel is 1/2.</p></details>
+ <details data-depth="3"><summary>Derivation and limits</summary>
+ <p>The residual is perpendicular to the projection. By Pythagoras, maximizing mean z² minimizes reconstruction loss. The covariance matrix has diagonal entries 2.5 and off-diagonal entries 2. The directions at 45° and −45° are its principal axes, with eigenvalues 4.5 and 0.5. These are the maximum and minimum variances. Retaining 90% of variance says nothing about the bits needed to store z.</p></details>
+ <p class="concept">Glossary · <a href="../mathematica/#voce-varianza">Variance · Var(X)</a></p>
+ </section>
+<section id="miscela">
+ <h2>A house between neighbourhoods</h2>
+ <p>Two neighbourhoods lie along a road. Residents’ signed distances from their respective centres follow bell-shaped Gaussian distributions. For a house at kilometre five you would like to know its neighbourhood. A Gaussian mixture keeps both possibilities open.</p>
+ <figure class="panel lab" data-lesson="miscela">
+ <div class="strip">Experiment <span class="position"></span></div>
+ <div class="still"><p>Default example · final step</p><svg role="img" aria-label="Shares · Both groups have equal prior weights. Normalize the two heights to share one observation between them." viewBox="0 0 520 230"><text x="260" y="30" text-anchor="middle" font-family="var(--sans)" font-size="21" font-weight="600" fill="var(--cyan)">P(Z | x)</text><text x="134" y="117" text-anchor="end" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--ink)">A</text><rect x="146" y="100" width="225" height="20" stroke="var(--line-2)" stroke-width="1.5" fill="var(--surface)" fill-opacity="1"/><rect x="146" y="101" width="111" height="18" stroke="var(--cyan)" stroke-width="1.5" fill="var(--cyan)" fill-opacity="0.56"/><text x="388" y="117" text-anchor="start" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--cyan)">50%</text><text x="134" y="165" text-anchor="end" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--gold)">B</text><rect x="146" y="148" width="225" height="20" stroke="var(--line-2)" stroke-width="1.5" fill="var(--surface)" fill-opacity="1"/><rect x="146" y="149" width="111" height="18" stroke="var(--gold)" stroke-width="1.5" fill="var(--gold)" fill-opacity="0.85"/><text x="388" y="165" text-anchor="start" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--gold)">50%</text></svg><p>P(B | x) = 50%</p></div>
+ <div class="playground js"></div>
+ <figcaption>Compare a house halfway between the centres with one at kilometre eight.</figcaption>
+ </figure>
+ <details data-depth="2" open><summary>Work through the calculation</summary>
+ <div class="formula-box"><div class="eq">rᵦ = πᵦ fᵦ(x) / [πₐ fₐ(x) + πᵦ fᵦ(x)]</div><div class="lookup-term js"><button type="button" aria-pressed="false" data-term="Probability over an interval is the area under the curve there. The height itself may exceed one.">Density</button> <span class="gloss">Select the term for its definition.</span></div></div>
+ <p>Centres are at 2 and 8 km, weights π are equal and standard deviation is 2 km. At kilometre five both densities f agree. The responsibility of B is 1/2 and neighbourhood uncertainty is one bit. At eight the A/B ratio falls to exp(−36/8).</p></details>
+ <details data-depth="3"><summary>Derivation and limits</summary>
+ <p>This is the E step of EM. In the M step, the new B centre is the sum of positions weighted by rᵦ divided by the sum of responsibilities. With equal variances shrinking to zero and distinct centres, the nearest centre dominates away from ties. This recovers the K-means assignment.</p></details>
+ <p class="concept">Glossary · <a href="../mathematica/#voce-densita">Density · f(x)</a></p>
+ </section>
+
+ <section id="verifica"><h2>Test your understanding</h2>
+ <div class="quiz" data-hint="The axis is known.">
+ <h3>1 · Recognize</h3>
+ <p>How many coordinates do you send per point on the shared line?</p>
+ <div class="tools js"><button>0</button><button data-ok>1</button><button>2</button></div>
+ <p class="feedback" role="status"></p>
+ <details><summary>Worked solution</summary><p>The signed coordinate along the axis suffices.</p></details>
+ </div>
+<div class="quiz" data-hint="Use Pythagoras.">
+ <h3>2 · Calculate</h3>
+ <p>Total variance is 5, projected variance 2. How much is lost?</p>
+ <div class="tools js"><button>2</button><button>7</button><button data-ok>3</button></div>
+ <p class="feedback" role="status"></p>
+ <details><summary>Worked solution</summary><p>The perpendicular component contributes 5 − 2 = 3.</p></details>
+ </div>
+<div class="quiz" data-hint="Cancel the common factor.">
+ <h3>3 · Apply</h3>
+ <p>Equal densities and prior weight 3/4 for B. What is its responsibility?</p>
+ <div class="tools js"><button data-ok>3/4</button><button>1/2</button><button>1</button></div>
+ <p class="feedback" role="status"></p>
+ <details><summary>Worked solution</summary><p>The observation is equally plausible. The weights stay at their prior values.</p></details>
+ </div>
+<div class="quiz" data-hint="Compute the weighted mean.">
+ <h3>4 · Deduce</h3>
+ <p>Locations 2 and 8, responsibilities 1/4 and 3/4. New centre?</p>
+ <div class="tools js"><button>5</button><button data-ok>13/2</button><button>6</button></div>
+ <p class="feedback" role="status"></p>
+ <details><summary>Worked solution</summary><p>Weights sum to one. The numerator is 2/4 + 24/4.</p></details>
+ </div>
+ <div class="row js"><output id="score">0 of 4 solved</output><button id="retry">Try again</button></div></section>
+ <section id="letture"><h2>Guided reading</h2>
+ <ul class="sources"><li><a href="https://mml-book.github.io/">Deisenroth, Faisal &amp; Ong · 10–11</a>. Compare geometric PCA with the probabilistic mixture model.</li>
+<li><a href="https://scikit-learn.org/stable/modules/decomposition.html">scikit-learn · PCA</a>. Check feature centering and explained variance.</li>
+<li><a href="https://scikit-learn.org/stable/modules/mixture.html">scikit-learn · Gaussian mixtures</a>. Explore how covariance changes component shapes.</li></ul>
+ <h3>In the book</h3>
+ <p><a href="../strutture/#centri">K-means</a> · <a href="../macchina/#gruppi">Move the centres</a> · <a href="../mathematica/#vettori">Vectors</a></p>
+ <nav class="step-nav"><a href="../#libro">Book contents</a><a class="button primary" href="../visione/">Continue · How a network sees</a></nav>
+ </section></article></div></main>
+<footer class="signature"><div>
+  <p><strong>Marzio De Corato</strong> · Licence <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en">CC BY-NC-SA 4.0</a></p>
+  <nav aria-label="About the site"><a href="../#licenza">Licence and reuse</a><a href="../#fonti">References</a><a href="../#dati">Data and privacy</a><a href="https://github.com/marzione00/Ars_Inferendi">Source code</a></nav>
+</div></footer>
+</body>
+</html>
