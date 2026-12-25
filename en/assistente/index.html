@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <link rel="alternate" hreflang="it" href="../../assistente/">
+  <link rel="alternate" hreflang="en" href="../../en/assistente/">
+  <script defer src="../../assets/common/language.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>From text to assistant · Ars Inferendi</title>
+  <meta name="description" content="When should a model say “I don’t know”? A library has posted an incomplete timetable. Can we teach a model to consult a source, answer a question and recognise when the information is missing?">
+  <meta name="theme-color" content="#0c0b09">
+  <meta name="author" content="Marzio De Corato">
+  <link rel="icon" href="../../assets/images/mark.svg" type="image/svg+xml">
+  <link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+  <script src="../../assets/common/theme.js"></script>
+  <link rel="stylesheet" href="../../assets/common/fonts.css">
+  <link rel="stylesheet" href="../../assets/common/theme.css">
+  <link rel="stylesheet" href="../../assets/common/signature.css">
+  <link rel="stylesheet" href="../../assets/home/home.css">
+  <link rel="stylesheet" href="../../assets/ars.css">
+  <link rel="stylesheet" href="../../informazione/capitolo.css">
+  <link rel="stylesheet" href="../../assets/libro.css">
+  <script defer src="../../assets/common/background.js"></script>
+  <script type="module" src="../../assets/libro.js"></script>
+</head>
+<body id="inizio">
+<a class="skip" href="#lettura">Skip to text</a>
+<header class="top">
+  <a class="brand" href="../#inizio"><img src="../../assets/images/mark.svg" alt="" width="32" height="32"><span>Ars <strong>Inferendi</strong></span></a>
+  <nav class="languages" aria-label="Labs">
+    <a href="../#bit">Foundations</a><a href="../#bayes">Inference</a><a href="../#canale">Channels</a><a href="../#regressione">Models</a><a href="../#gruppi">Structures</a><a href="../#rete">Networks</a><a href="../#percorso" aria-current="location">LLM</a>
+  </nav>
+  <nav class="locale" aria-label="Language">
+    <a lang="it" hreflang="it" href="../../assistente/" aria-label="Italiano">IT</a>
+    <a lang="en" hreflang="en" href="../../en/assistente/" aria-label="English" aria-current="page">EN</a>
+  </nav>
+  <a class="tongue" href="../#guida">Guide</a><button class="quiet js" id="theme">Light theme</button>
+</header>
+<div id="avance" aria-hidden="true"></div>
+<main class="page">
+
+<header class="cover">
+    <div>
+      <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; Chapter 14</p>
+      <h1>From text<br><em>to assistant</em></h1>
+      <p class="ask">When should a model say “I don’t know”?</p>
+      <p class="lead">A library has posted an incomplete timetable. Can we teach a model to consult a source, answer a question and recognise when the information is missing?</p>
+      <div class="tools"><a class="button primary" href="#lettura">Start reading</a><a class="button" href="#laboratorio">Open the lab</a></div>
+    </div>
+    <figure class="clima">
+      <img src="tavola.svg" width="640" height="286" alt="From the library shelves to a page. The lens isolates the passage to be compared with the answer.">
+      <figcaption><div><strong>Train</strong><span>Which weights change?</span></div><div><strong>Check</strong><span>What source supports the answer?</span></div></figcaption>
+    </figure>
+  </header>
+  <div class="reading-grid">
+    <aside class="rail" aria-label="Chapter navigation">
+      <details class="index" open>
+        <summary><span class="long-title">In this chapter</span><span class="short-title">Contents</span></summary>
+        <nav aria-label="Contents">
+          <a href="#lettura">A notice on the door</a>
+          <a href="#laboratorio">Learn from a good answer</a>
+          <a href="#lora">Correct a matrix with a few numbers</a>
+          <a href="#preferenze">Two possible answers</a>
+          <a href="#dpo">Learning directly from the couple</a>
+          <a href="#fonti">Open the archive before answering</a>
+          <a href="#controllo">The Sunday exam</a>
+          <a href="#verifica">Test the ideas</a>
+          <a href="#letture">Further reading</a>
+        </nav>
+      </details>
+      <div class="prefs js">
+        <label for="depth">Reading level</label>
+        <select id="depth">
+          <option value="1">Intuitive</option>
+          <option value="2" selected>Mathematical</option>
+          <option value="3">Advanced</option>
+        </select>
+        <p id="depth-note"></p>
+        <button id="print">Print chapter</button>
+      </div>
+    </aside>
+    <article>
+      <noscript><p>You can read the text, formulas and solutions without JavaScript. Enable it in your browser to animate the diagrams and run the experiments.</p></noscript>
+
+      <section id="lettura">
+        <h2>A notice on the door</h2>
+        <p>It's Tuesday morning. In front of the Faro library you will find a ticket with timetables. You transcribe them to a small archive to help those who would like to arrange a visit. For our experiment the library is imaginary and the archive contains only three information.</p>
+        <div class="sheet"><table>
+          <tr><th scope="col">Day</th><th scope="col">Notice</th></tr>
+          <tr><th scope="row">Monday</th><td>Closed</td></tr>
+          <tr><th scope="row">Tuesday</th><td>Opens at 9</td></tr>
+          <tr><th scope="row">Wednesday</th><td>Opens at 10</td></tr>
+        </table></div>
+        <p>A friend asks what time she can come in on Tuesday. “At 9, according to Tuesday’s notice,” you reply. Then she asks about Sunday. You check the notice again. Its silence about Sunday is consistent with the library being either open or closed.</p>
+        <p>A very good model to continue a series of hours could fill the void with a plausible time. To be useful, you should find that the second question requires a different type of answer. He should also know where the first one came from.</p>
+        <p>In this chapter we will reduce some decisions to the choice between ‘9’ and ‘10’. We can see all the calculations. To study the sources and the possibility of abstaining we will then widen the set of responses. They are separate experiments, each built to isolate a mechanism.</p>
+      </section>
+      <section id="laboratorio">
+        <h2>Learn from a good answer</h2>
+        <p>The base model has practised predicting the next token. To teach it how to respond in a conversation, we pair each request with a good example answer. We call this <strong>supervised fine-tuning</strong>, or <em>SFT</em>.</p>
+        <p>Consider the request “When does it open Tuesday?” followed by the answer “9”. The model reads the entire request. In our financial year we only assign a cost to the prediction of the response token. We therefore give zero weight to errors in reconstructing demand, while leaving it available as a context.</p>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="Total cost of the response in bit.">L</button> = −∑ᵢ <button type="button" data-term="Mask of loss. It's worth one on the targets of the answer and zero on the others.">mᵢ</button> · log₂ <button type="button" data-term="Probability assigned to the observed token using only the above.">Q(tᵢ ∣ prefix)</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
+        <p>The loss mask determines <strong>which errors count</strong>. The Transformer’s causal mask determines <strong>which positions are visible</strong>. Through attention, a word in the request can help shape the answer even if predicting that word carries no direct cost.</p>
+        <p class="prompt">Imagine that the model assigns the same probability at the two hours. How much does it cost “9”? After an update in favor of “9”, what other time becomes more expensive?</p>
+        <figure class="panel lab" data-lesson="sft">
+          <div class="strip">Only one parameter to correct <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>Locate the token on which the loss is calculated. Here we update only a constant term that favors one time compared to the other. In a complete network many weights can receive a correction. <a href="../#sft">Open the standalone lab</a></figcaption>
+        </figure>
+        <details data-depth="2" open><summary>The limit of a single global preference</summary>
+        <p>With a <i>b</i> advantage of ‘9’ compared to ‘10’, the probability of ‘9’ is σ(b). If <i>b</i> starts from scratch, each response costs a bit. After various corrections we imagine that the advantage rises to ln 3. The probability of “9” rises to 3/4. That of "10" drops to 1/4.</p>
+        <div class="eq">−log₂(3/4) ≈ 0.415 bits<br>−log₂(1/4) = 2 bits</div>
+        <p>If the model only uses that constant term, it will repeat the preference on Wednesday as well. On a test with a Tuesday and a Wednesday the average cost rises to about 1.208 bits, worse than the starting point. To distinguish the days, you need a signal that depends on the request.</p>
+        </details>
+      </section>
+      <section id="lora">
+        <h2>Correct a matrix with a few numbers</h2>
+        <p>Suppose that part of the network has already produced two signals. The first lights up on Tuesdays, the second on Wednesdays. You would like to change the way these signals affect the schedules, keeping an intact copy of the departure network.</p>
+        <p>With <strong>LoRA</strong>, short for <em>Low-Rank Adaptation</em>, we keep a matrix <i>W</i> fixed and learn an update built from two smaller matrices. One compresses the input to a few coordinates. The other expands those coordinates into a correction to the output.</p>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="New output for column vector x.">y</button> = <button type="button" data-term="Result of frozen matrix.">Wx</button> + <button type="button" data-term="Intensity of correction.">s</button> · <button type="button" data-term="The adapter reads some combinations of the input and uses them to correct the output.">B(Ax)</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
+        <details data-depth="2" open><summary>A single number between two matrices</summary>
+        <p>Take W equal to identity. Let the vector pass without modifying it. Row A = (1, 0) draws the first coordinate. Column B contains 1 and −1. For entry (1, 0) the intermediate number is worth 1. With intensity 1, we start from (1, 0) and add (1, −1). We get (2, −1).</p>
+        <p>For entry (0, 1) the intermediate number is worth zero. The correction disappears. In both cases we used the same matrices. The answer changes because this time the surgery depends on the input.</p>
+        </details>
+        <figure class="panel lab" data-lesson="lora">
+          <div class="strip">An adapter of rank one <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>Starts from the original matrix and varies the intensity of the correction. Factors A and B are already assigned in the lab. Moving the coefficient allows you to study its effect without performing a new training. <a href="../#lora">Open the standalone lab</a></figcaption>
+        </figure>
+        <details data-depth="3"><summary>How many parameters are saved?</summary>
+        <p>A matrix W with <i>m</i> rows and <i>n</i> columns can hold <i>mn</i> trainable weights. With an intermediate width of <i>r</i>, A has <i>rn</i> weights and B has <i>mr</i>. The update BA has rank at most <i>r</i>. Its outputs combine just the <i>r</i> columns of B.</p>
+        <p>In the 2 × 2 example the two factors together contain four numbers, just as many as the original matrix. For a square matrix of width 1,024 and a rank of 4, we train 8,192 numbers instead of 1,048,576. The frozen matrix still occupies memory.</p>
+        </details>
+      </section>
+      <section id="preferenze">
+        <h2>Two possible answers</h2>
+        <p>Sometimes it is easier to choose between two answers than to write an ideal one. We show the question about Tuesday and ask more people to choose between “9” and “10”. From these choices we can estimate a score for each answer. A <strong>reward model</strong> learns to give higher scores to responses that people tend to prefer.</p>
+        <p>In a form of reinforcement learning with human judgments, called <strong>RLHF</strong>, the generator is then updated to get on average better scores. If the judge appreciates very safe answers, it could also reward a false certainty. To limit travel, we introduce a cost to move away from a reference model.</p>
+        <figure class="panel lab" data-lesson="rlhf">
+          <div class="strip">A prize with a constraint <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>Compare the probabilities of the two hours with the reference, which here considers them equally likely. See how the pressure to stay close to the reference changes the result. The lab solves a problem with only two actions. <a href="../#rlhf">Open the standalone lab</a></figcaption>
+        </figure>
+        <details data-depth="3"><summary>The price of moving away from the reference</summary>
+        <p>We indicate with π the distribution of responses after adaptation and with ρ the reference. The KL divergence measures how much it costs on average to use ρ to describe outcomes distributed according to π. In this formula we use natural logarithms and measure divergence in nat. To convert it to bits we divide it by ln 2.</p>
+        <div class="eq">KL(π ∥ ρ) = ∑ᵢ πᵢ ln(πᵢ / ρᵢ)</div>
+        <p>We want to maximise the mean reward minus β times this divergence. With fixed rewards, positive β and positive reference probabilities, we get a simple rule.</p>
+        <div class="eq">πᵢ = ρᵢ exp(rᵢ / β) / Z</div>
+        <p>The constant Z is the sum of the numerators. To verify this, call π° the newly constructed distribution. By expanding the logarithms, the goal for any π becomes β ln Z − β KL(π ∥ π°). Since the divergence is always at least zero, π° it is an excellent solution. With two comparable hours, a prize advantage of β ln 3 brings the chance of the favorite to 3/4.</p>
+        </details>
+      </section>
+      <section id="dpo">
+        <h2>Learning directly from the couple</h2>
+        <p><strong>The DPO</strong>, or direct preference optimization, uses the chosen and discarded pair to build a loss directly on the generator's probabilities. It is thus avoided to train a separate judge first and then question him during optimization.</p>
+        <p>We resume “9” as a preferred response. The reference assigned her the same possibilities as ‘10’. If the new model assigns 0.75 to ‘9’ and 0.25 to ‘10’, their ratio goes from one to three. We can turn the relationship change into a prediction about preference.</p>
+        <details data-depth="2" open><summary>The probability of preference</summary>
+        <p>We use the natural logarithm of the relationship in the new model and subtract that in the reference. We multiply the result by β and apply the sigmoid.</p>
+        <div class="eq">u = ln(π₉ / π₁₀) − ln(ρ₉ / ρ₁₀)<br>P(9 preferred to 10) = σ(βu)</div>
+        <p>With β = 1 and uniform reference we find σ(ln 3) = 3/4. The loss for this choice, expressed in bits, is about 0.415. The numerical coincidence between the probability of producing “9” and the probability of preferring it depends on the special assumptions of this exercise. With multiple token responses we use the probabilities of sequences, adding up the logarithms of individual steps.</p>
+        </details>
+        <figure class="panel lab" data-lesson="dpo">
+          <div class="strip">A relative preference <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>It separately examines the ratio of the responses to that of the reference. If the ratios coincide, the expected preference is in balance. A very clear preference may, however, relate to a wrong time. <a href="../#dpo">Open the standalone lab</a></figcaption>
+        </figure>
+      </section>
+      <section id="fonti">
+        <h2>Open the archive before answering</h2>
+        <p>The library may change the time next Tuesday. We can update the notice and have it read to the model at the time of your request. This is the idea of <strong>the generation with information retrieval</strong>, often abbreviated to RAG.</p>
+        <p>A retriever finds relevant passages. We include the selected passages in the context alongside the question. The generator produces an answer we can check against the documents. The model weights stay fixed throughout this process.</p>
+        <figure class="panel lab" data-lesson="rag">
+          <div class="strip">Which warning has been recovered? <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>Compare three versions of the Tuesday question. Read the retrieved passage before looking at the prediction. <a href="../#rag">Open the standalone lab</a></figcaption>
+        </figure>
+        <p>Suppose the probability assigned to “9” increases from 1/2 to 7/8 when we add the warning. The surprise drops from 1 bit to about 0.193 bits. The document made the answer more predictable for the model. To determine whether it really supports it, we need to read the day and time in the text.</p>
+      </section>
+      <section id="controllo">
+        <h2>The Sunday exam</h2>
+        <p>An answer can be smooth, contain an exact time and even quote the name of the archive. Try to verify “Sunday the library opens at 10 a.m., as the warning on Wednesday indicates.” The source exists and contains that number. The phrase, however, attributes the time to a different day.</p>
+        <figure class="panel lab" data-lesson="verifica">
+          <div class="strip">A record of errors <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>Try both Tuesday and Sunday. Consider separately readability, fairness, source support and abstain opportunities. Check if a prudent answer leaves someone for whom the data was available without help. <a href="../#verifica">Open the standalone lab</a></figcaption>
+        </figure>
+        <p>For Sunday, a useful answer could be “The notice covers only the days from Monday to Wednesday. For Sunday, we need another source.” This phrase identifies the limit of the available information and leaves open the possibility of verifying elsewhere.</p>
+      </section>
+      <section id="verifica">
+        <h2>Test the ideas</h2>
+        <p>Before choosing, try to motivate the answer. If you're wrong, you'll find a clue. You can always open the solution to compare the steps.</p>
+        <div class="quiz" data-hint="Distinguish targets from legible positions.">
+          <h3>Two masks</h3>
+          <p>If you exclude the request from the direct calculation of the loss, can the model still use it to respond?</p>
+          <div class="tools js"><button data-ok>Yes</button><button>No</button><button>Only if it is short</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Worked solution</summary><p>The loss mask selects errors. The answer can use the context of the request through attention.</p></details>
+        </div>
+        <div class="quiz" data-hint="Apply B to the intermediate result.">
+          <h3>The zero update</h3>
+          <p>If Ax is zero, how much is LoRA's contribution worth with the factors in the chapter?</p>
+          <div class="tools js"><button>One</button><button data-ok>Zero</button><button>It depends on W</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Worked solution</summary><p>The matrix B multiplied by a zero vector returns zero. The release remains Wx.</p></details>
+        </div>
+        <div class="quiz" data-hint="Subtract the logarithms of two equal ratios.">
+          <h3>Equilibrium</h3>
+          <p>In DPO, the ratio of the two probabilities remains the same as the reference ratio. What preference does the formula have?</p>
+          <div class="tools js"><button>0</button><button data-ok>1/2</button><button>1</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Worked solution</summary><p>The difference is zero and the zero sigmoid is worth 1/2.</p></details>
+        </div>
+        <div class="quiz" data-hint="What days appear on the ticket?">
+          <h3>The missing day</h3>
+          <p>What does the ticket show about Sunday?</p>
+          <div class="tools js"><button>The library is closed</button><button>Opens at 10</button><button data-ok>Opening time unknown</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Worked solution</summary><p>The document is silent on Sunday. Indicating the limit of the source is more accurate than extending the time of another day.</p></details>
+        </div>
+        <div class="row js"><output id="score">0 of 4 solved</output><button id="retry">Retry exercises</button></div>
+      </section>
+      <section id="letture">
+        <h2>Further reading</h2>
+        <p>From the first bit to the final answer we measured how much an event surprises a model. In front of an assistant we can add a decisive question. What evidence, independent of the security with which the text is written, allows us to trust that answer?</p>
+        <ul class="sources">
+          <li><a href="https://www.inference.org.uk/mackay/itila/book.html">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a> Algorithms. Chapters 2, 36 and 44. Inference, decisions and supervised learning.</li>
+          <li><a href="https://probml.github.io/pml-book/book1.html">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. §§ 5.1, 6.2 and 15.7. Decisions, KL divergence and language models.</li>
+          <li><a href="https://probml.github.io/pml-book/book2.html">K. P. Murphy · <i>Probabilistic Machine Learning, Advanced Topics</i></a>. §§ 5.1, 22.5 and 35.3. KL divergence, great language models and policy optimization.</li>
+          <li><a href="https://arxiv.org/abs/2106.09685">Hu and colleagues · LoRA</a></li>
+          <li><a href="https://arxiv.org/abs/2203.02155">Ouyang and colleagues · Instructions and preferences</a></li>
+          <li><a href="https://arxiv.org/abs/2305.18290">Rafailov and colleagues · DPO</a></li>
+          <li><a href="https://arxiv.org/abs/2005.11401">Lewis and colleagues · RAG</a></li>
+        </ul>
+        <p><a href="#inizio">Back to the top</a> · <a href="../#libro">Book contents</a></p>
+        <nav class="step-nav" aria-label="Chapters"><a href="../scala/">13 · At the scale of LLMs</a><a class="button primary" href="../#libro">All chapters</a></nav>
+      </section>
+    </article>
+  </div>
+</main>
+<footer class="signature"><div>
+  <p><strong>Marzio De Corato</strong> · Licence <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en">CC BY-NC-SA 4.0</a></p>
+  <nav aria-label="About the site"><a href="../#licenza">Licence and reuse</a><a href="../#fonti">References</a><a href="../#dati">Data and privacy</a><a href="https://github.com/marzione00/Ars_Inferendi">Source code</a></nav>
+</div></footer>
+</body>
+</html>

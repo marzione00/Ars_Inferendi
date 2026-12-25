@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <link rel="alternate" hreflang="it" href="../../scala/">
+  <link rel="alternate" hreflang="en" href="../../en/scala/">
+  <script defer src="../../assets/common/language.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>At the scale of LLMs · Ars Inferendi</title>
+  <meta name="description" content="Why does a long conversation take more memory? The model weights stay fixed as the conversation grows. Find out what the model stores at each step and how saving bits of memory can cost extra bits when predicting the next word.">
+  <meta name="theme-color" content="#0c0b09">
+  <meta name="author" content="Marzio De Corato">
+  <link rel="icon" href="../../assets/images/mark.svg" type="image/svg+xml">
+  <link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+  <script src="../../assets/common/theme.js"></script>
+  <link rel="stylesheet" href="../../assets/common/fonts.css">
+  <link rel="stylesheet" href="../../assets/common/theme.css">
+  <link rel="stylesheet" href="../../assets/common/signature.css">
+  <link rel="stylesheet" href="../../assets/home/home.css">
+  <link rel="stylesheet" href="../../assets/ars.css">
+  <link rel="stylesheet" href="../../informazione/capitolo.css">
+  <link rel="stylesheet" href="../../assets/libro.css">
+  <script defer src="../../assets/common/background.js"></script>
+  <script type="module" src="../../assets/libro.js"></script>
+</head>
+<body id="inizio">
+<a class="skip" href="#lettura">Skip to text</a>
+<header class="top">
+  <a class="brand" href="../#inizio"><img src="../../assets/images/mark.svg" alt="" width="32" height="32"><span>Ars <strong>Inferendi</strong></span></a>
+  <nav class="languages" aria-label="Labs">
+    <a href="../#bit">Foundations</a><a href="../#bayes">Inference</a><a href="../#canale">Channels</a><a href="../#regressione">Models</a><a href="../#gruppi">Structures</a><a href="../#rete">Networks</a><a href="../#percorso" aria-current="location">LLM</a>
+  </nav>
+  <nav class="locale" aria-label="Language">
+    <a lang="it" hreflang="it" href="../../scala/" aria-label="Italiano">IT</a>
+    <a lang="en" hreflang="en" href="../../en/scala/" aria-label="English" aria-current="page">EN</a>
+  </nav>
+  <a class="tongue" href="../#guida">Guide</a><button class="quiet js" id="theme">Light theme</button>
+</header>
+<div id="avance" aria-hidden="true"></div>
+<main class="page">
+
+<header class="cover">
+    <div>
+      <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; Chapter 13</p>
+      <h1>At the scale<br><em>of LLMs</em></h1>
+      <p class="ask">Why does a long conversation take more memory?</p>
+      <p class="lead">The model weights stay fixed as the conversation grows. Find out what the model stores at each step and how saving bits of memory can cost extra bits when predicting the next word.</p>
+      <div class="tools"><a class="button primary" href="#lettura">Start reading</a><a class="button" href="#laboratorio">Open the lab</a></div>
+    </div>
+    <figure class="clima">
+      <img src="tavola.svg" width="640" height="286" alt="A processor is connected to two memory banks, K for keys and V for values. The two desks retain keys and values for each position already developed.">
+      <figcaption><div><strong>Weights</strong><span>What the network has learned</span></div><div><strong>Cache</strong><span>What he has already calculated</span></div></figcaption>
+    </figure>
+  </header>
+  <div class="reading-grid">
+    <aside class="rail" aria-label="Chapter navigation">
+      <details class="index" open>
+        <summary><span class="long-title">In this chapter</span><span class="short-title">Contents</span></summary>
+        <nav aria-label="Contents">
+          <a href="#lettura">One model, two conversations</a>
+          <a href="#laboratorio">Counting weights</a>
+          <a href="#posizione">A clock for two words</a>
+          <a href="#cache">Preserve the work already done</a>
+          <a href="#gruppi">More queries, fewer keys</a>
+          <a href="#esperti">How many weights do you participate in a token</a>
+          <a href="#precisione">Save bits, spend bits</a>
+          <a href="#verifica">Test the ideas</a>
+          <a href="#letture">Further reading</a>
+        </nav>
+      </details>
+      <div class="prefs js">
+        <label for="depth">Reading level</label>
+        <select id="depth">
+          <option value="1">Intuitive</option>
+          <option value="2" selected>Mathematical</option>
+          <option value="3">Advanced</option>
+        </select>
+        <p id="depth-note"></p>
+        <button id="print">Print chapter</button>
+      </div>
+    </aside>
+    <article>
+      <noscript><p>You can read the text, formulas and solutions without JavaScript. Enable it in your browser to animate the diagrams and run the experiments.</p></noscript>
+
+      <section id="lettura">
+        <h2>One model, two conversations</h2>
+        <p>Two people use the same language model. The first one asks to complete a sentence. The second pastes a story and asks what the protagonist is called. Before the first word of response arrives, the computer has already done much more work for the second person. Even continuing to write can cost him more.</p>
+        <p>To understand where the space goes, imagine stopping the program and opening two drawers. In the first there are the matrices that the model has learned. You can share between the two conversations. In the second you will find some intermediate results obtained by reading a precise text. The contents of this drawer depend on the request.</p>
+        <p>The abbreviation <strong>LLM</strong> indicates a great language model. There is no size threshold that suddenly turns our little GPT into an assistant. However, we can use the operations we just saw to estimate the resources that would be needed by increasing the number of layers, the width of the vectors and the length of the text.</p>
+      </section>
+      <section id="laboratorio">
+        <h2>Counting weights</h2>
+        <p>Imagine a grid with a row for each vocabulary word and a column for each coordinate. With 4,096 possible tokens and vectors of 256 numbers, the sheet alone contains 1,048,576 cells. If each cell contains a 16-bit weight, each cell takes two bytes. In total there are 2,097,152 bytes, i.e. 2 MiB. A MiB equals 1,024 × 1,024 bytes.</p>
+        <p>Now he's entering a block. Projections that produce queries, keys, and values and the one that recombines the heads occupy four square matrices. The next network widens the vector and brings it back to the initial width. For this account we assume an expansion of four times. In the tiny GPT of the previous chapter it was two. Here we also use a single table for entry and output, while the model of the previous chapter had two distinct matrices.</p>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="Approximate number of parameters of the dense model chosen.">N</button> ≈ <button type="button" data-term="A table with V rows and d columns, shared between input and output.">Vd</button> + <button type="button" data-term="Number of blocks.">L</button> × <button type="button" data-term="Four square matrices for attention and two rectangular for the next network.">12d²</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
+        <p class="prompt">Before changing configuration, predict what happens by doubling the width to the same of everything else. Which part of the account doubles and which quadruples?</p>
+        <figure class="panel lab" data-lesson="dimensioni">
+          <div class="strip">The size of a dense model <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>Compare configurations and separate weight memory from the estimated work to train them. The account also reuses the input table for the output and neglects the small terms of the normalizations and the constant terms. <a href="../#dimensioni">Open the standalone lab</a></figcaption>
+        </figure>
+        <details data-depth="2" open><summary>A quote for eight blocks</summary>
+        <p>Now add eight blocks of width 256. The first feed-forward matrix has 256 rows and 1,024 columns. The second has the transposed shape. Together they contain as many entries as eight square matrices of width 256.</p>
+        <div class="sheet"><table>
+          <tr><th scope="col">Component</th><th scope="col">Parameters</th><th scope="col">Space at 16 bits</th></tr>
+          <tr><th scope="row">Shared table</th><td>1,048,576</td><td>2 MiB</td></tr>
+          <tr><th scope="row">Attention, 8 blocks</th><td>2,097,152</td><td>4 MiB</td></tr>
+          <tr><th scope="row">Internal networks, 8 blocks</th><td>4,194,304</td><td>8 MiB</td></tr>
+          <tr><th scope="row">Estimated total</th><td>7,340,032</td><td>14 MiB</td></tr>
+        </table></div>
+        <p>If we were to train this model, we would also need space for activations, gradients and any data of the optimizer. An estimate of the weights alone can therefore be much lower than the necessary working memory.</p>
+        </details>
+        <details data-depth="3"><summary>Where does factor six come from</summary>
+        <p>For each weight of a large dense matrix, the moving forward requires about a multiplication and an addition per token. On the return, both the weight gradient and the one to pass at the input are calculated. Counting each of the two products of matrices as another step forward, we get to about six trades by weight and by token.</p>
+        <div class="eq">C ≈ 6 N P</div>
+        <p>Here <i>P</i> is the total number of token processed during training, including repetitions. The result is an estimate of floating point operations. It leaves out, among other things, the comparison between positions, which can affect a lot with long texts. To translate it into seconds, you need measurements on the actual device and program.</p>
+        </details>
+      </section>
+      <section id="posizione">
+        <h2>A clock for two words</h2>
+        <p>Imagine drawing a small hand on the query and another on the key. When you move a token, its hand advances a fixed angle. If you move both of the same number of positions, the two hands continue to form the same angle.</p>
+        <p>Rotary position encoding, or <strong>RoPE</strong>, applies this idea to coordinate pairs. For two arrows of length one, the scalar product is the cosine of the angle between them. With a step of 30 degrees, two arrows initially identical and separated by three positions come to form a right angle. The scalar product is worth zero.</p>
+        <figure class="panel lab" data-lesson="rope">
+          <div class="strip">Distance in a pair of coordinates <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>Starts from two vectors (1, 0). Compare the distances of zero, three and six steps. A full tour of this pair requires twelve steps. In models, multiple torques with different rotation speeds are used. <a href="../#rope">Open the standalone lab</a></figcaption>
+        </figure>
+        <details data-depth="3"><summary>The difference of indices in the product</summary>
+        <p>We call R(a) the matrix that rotates a column vector of an angle <i>a</i>. Transposing this matrix is equivalent to inverting rotation. Two rotations in the plane are composed by adding the angles.</p>
+        <div class="eq">(R(iθ)q)ᵀ R(jθ)k<br>= qᵀ R((j − i)θ) k</div>
+        <p>The dot product depends on the signed distance between the indices, provided the initial vectors are fixed. In a network the context can change the vectors too. The formula alone cannot guarantee good predictions at previously unseen distances.</p>
+        </details>
+      </section>
+      <section id="cache">
+        <h2>Preserve the work already done</h2>
+        <p>The model read “Il cane del vicino” and produced “abbaia”. To generate the next token, the new query must also compare with the keys of the previous four words. Should we recalculate them?</p>
+        <p>The causal mask offers us a shortcut. Adding a word at the bottom leaves the previous representations unchanged, if the weights, positions and the prefix remain the same. For each block we keep the old keys and old values in the <strong>KV cache</strong>. The old queries have already done their task.</p>
+        <p>The first reading of the text, called <em>prefill</em>, fills the cache. In the next generation we calculate the new keys and the new values and add them to those already present. With complete attention on the prefix, the new query should still consult a list that grows.</p>
+        <figure class="panel lab" data-lesson="cache">
+          <div class="strip">One more word <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>Compare the scores produced by recalcolating the prefix and reusing the cache. Check how different the numbers differ, in addition to looking at which word wins. The 16-bit memory is an estimate for the chosen format. <a href="../#cache">Open the standalone lab</a></figcaption>
+        </figure>
+        <details data-depth="2" open><summary>The account for a sequence</summary>
+        <p>For each token and for each block you need a key and a value for each KV head. If both have 16 coordinates, there are two heads and two blocks, with two bytes per coordinate we get</p>
+        <div class="eq">2 × 16 × 2 × 2 × 2 = 256 bytes per token</div>
+        <p>For twelve positions it is 3,072 bytes of KV data alone. At the same length, two conversations with separate caches take up twice as much. The account neglects indices, reserved space and other management details.</p>
+        </details>
+      </section>
+      <section id="gruppi">
+        <h2>More queries, fewer keys</h2>
+        <p>We can leave eight different queries and provide two or more of them with the same collection of keys and values. Queries can still choose different attention weights because they look for different things.</p>
+        <p>In standard multi-head attention (<strong>MHA</strong>), each head has its own keys and values. With <strong>GQA</strong>, groups of query heads share keys and values. With <strong>MQA</strong>, all query heads share a single set. We compare twelve blocks, 1,024 positions and 64 coordinates per key or value, stored at 16 bits each.</p>
+        <div class="sheet"><table>
+          <tr><th scope="col">Method</th><th scope="col">Query heads</th><th scope="col">KV heads</th><th scope="col">Cache</th></tr>
+          <tr><th scope="row">MHA</th><td>8</td><td>8</td><td>24 MiB</td></tr>
+          <tr><th scope="row">GQA</th><td>8</td><td>2</td><td>6 MiB</td></tr>
+          <tr><th scope="row">MQA</th><td>8</td><td>1</td><td>3 MiB</td></tr>
+        </table></div>
+        <figure class="panel lab" data-lesson="gqa">
+          <div class="strip">A shared memory <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>Count the KV collections per group and compare the space needed. The table allows employment to be foreseen. To compare quality you need trained and evaluated models in comparable conditions. <a href="../#gqa">Open the standalone lab</a></figcaption>
+        </figure>
+      </section>
+      <section id="esperti">
+        <h2>How many weights do you participate in a token</h2>
+        <p>Until now, each token crossed the same internal network. In a <strong>mixture of experts</strong> we can set up multiple networks and entrust a small selector, the <em>router</em>, with the task of assigning them a score. The system executes the chosen networks and combines the results. The selection may change to the next token.</p>
+        <p>Suppose that three experts have one million parameters each and that the shared parties have another million. The model contains four million. With only one active token expert, we use two million at a time. With two active experts it becomes three million.</p>
+        <figure class="panel lab" data-lesson="esperti">
+          <div class="strip">The work of every expert <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>Follow token assignments per token. It counts how many times each expert is chosen. Even with the same work, an overload expert can keep others waiting if the calculations are distributed between devices. <a href="../#esperti">Open the standalone lab</a></figcaption>
+        </figure>
+        <p>Frequent choice may depend on text or training details. To give expertise to an expert, such as the use of the plural, it is advisable to design targeted evidence and compare outputs when his contribution is removed.</p>
+      </section>
+      <section id="precisione">
+        <h2>Save bits, spend bits</h2>
+        <p>We can also reduce the space each weight occupies. A ruler marked only in tens of centimetres would record a measurement of 23 centimetres as 20. <strong>Quantisation</strong> applies similar rounding to the numbers in a matrix.</p>
+        <details data-depth="2" open><summary>A ruler for the whole matrix</summary>
+        <p>We choose a 4-bit symmetric grid with integer levels from −7 to 7. We leave a code unused to maintain symmetry. If the maximum absolute value is 0.7, the distance between the levels is 0.7/7 = 0.1. A weight of 0.23 becomes the entire 2 and is rebuilt as 0.2.</p>
+        <p>For 100 4-bit weights you ideally need 400 bits plus 32 to store the only scale. A very large weight can make the grill too coarse for everyone else. Using multiple stairs allows you to adapt it to different groups, paying more auxiliary information.</p>
+        </details>
+        <figure class="panel lab" data-lesson="quantizzazione">
+          <div class="strip">Round the final projection <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>Compare the precisions on the same task. Only the final matrix is approximated. The ideal size of the packed data may differ from the memory the browser uses to simulate the calculation. <a href="../#quantizzazione">Open the standalone lab</a></figcaption>
+        </figure>
+        <p>One bit less per weight is memory savings. An extra bit of mean surprise per token means that the geometric average of the probabilities assigned to the token has halved. To decide whether the approximation is convenient, register both variations. Measure apart from the time on the device you will use.</p>
+      </section>
+      <section id="verifica">
+        <h2>Test the ideas</h2>
+        <p>Before choosing, try to motivate the answer. If you're wrong, you'll find a clue. You can always open the solution to compare the steps.</p>
+        <div class="quiz" data-hint="Check how rows and columns change.">
+          <h3>A wider vector</h3>
+          <p>Double the side of a square matrix. How many cells does it contain compared to before?</p>
+          <div class="tools js"><button>Twice as much</button><button data-ok>Four times as much</button><button>Eight times as much</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Worked solution</summary><p>They double both dimensions. The product goes from d² to 4d².</p></details>
+        </div>
+        <div class="quiz" data-hint="Compare the relative angles.">
+          <h3>Two clock hands</h3>
+          <p>Both are two steps ahead. What happens to the scalar product if only the common rotation changes?</p>
+          <div class="tools js"><button data-ok>It stays the same</button><button>It doubles</button><button>It becomes zero</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Worked solution</summary><p>The common rotation retains lengths and angles between the two arrows.</p></details>
+        </div>
+        <div class="quiz" data-hint="It counts how many new positions are preserved.">
+          <h3>A longer cache</h3>
+          <p>With 256 bytes KV per position, how much space do four token add?</p>
+          <div class="tools js"><button>256 bytes</button><button>512 bytes</button><button data-ok>1,024 bytes</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Worked solution</summary><p>Each token adds 256 bytes. The memory of the weights remains the same.</p></details>
+        </div>
+        <div class="quiz" data-hint="Remember the reconstruction scale.">
+          <h3>A small matrix</h3>
+          <p>For eight 4-bit weights and a 32-bit scale how many bits do you ideally need?</p>
+          <div class="tools js"><button>32</button><button data-ok>64</button><button>128</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Worked solution</summary><p>The eight codes cost 32 bits and the scale 32 more. On matrices so small the scale weighs as much as the codes.</p></details>
+        </div>
+        <div class="row js"><output id="score">0 of 4 solved</output><button id="retry">Retry exercises</button></div>
+      </section>
+      <section id="letture">
+        <h2>Further reading</h2>
+        <p>To describe the cost of a model we now know how to distinguish the retained weights, those used for token and the memory of the conversation. There remains a question about his behavior. How do you teach a text generator to respond to a request and recognize when it lacks data?</p>
+        <ul class="sources">
+          <li><a href="https://www.inference.org.uk/mackay/itila/book.html">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a> Algorithms. Chapters 2, 4 and 5. Information, lengths of code and representation of symbols.</li>
+          <li><a href="https://probml.github.io/pml-book/book1.html">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. §§ 15.5.3 and 15.6. Positions and efficiency in Transformers.</li>
+          <li><a href="https://probml.github.io/pml-book/book2.html">K. P. Murphy · <i>Probabilistic Machine Learning, Advanced Topics</i></a>. §§ 5.2.4 and 22.4–22.5. Cross-entropy, perplexity and language models.</li>
+          <li><a href="https://arxiv.org/abs/2104.09864">Su and colleagues · RoPE</a></li>
+          <li><a href="https://arxiv.org/abs/2305.13245">Ainslie and colleagues · GQA</a></li>
+          <li><a href="https://arxiv.org/abs/2401.04088">Jiang and colleagues · Mixtral of Experts</a></li>
+          <li><a href="https://arxiv.org/abs/2001.08361">Kaplan and colleagues · Cost of training estimates</a></li>
+        </ul>
+        <p><a href="#inizio">Back to the top</a> · <a href="../#libro">Book contents</a></p>
+        <nav class="step-nav" aria-label="Chapters"><a href="../gpt/">12 · A tiny GPT in Italian</a><a class="button primary" href="../assistente/">14 · From text to assistant</a></nav>
+      </section>
+    </article>
+  </div>
+</main>
+<footer class="signature"><div>
+  <p><strong>Marzio De Corato</strong> · Licence <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en">CC BY-NC-SA 4.0</a></p>
+  <nav aria-label="About the site"><a href="../#licenza">Licence and reuse</a><a href="../#fonti">References</a><a href="../#dati">Data and privacy</a><a href="https://github.com/marzione00/Ars_Inferendi">Source code</a></nav>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <link rel="alternate" hreflang="it" href="../../testo/">
+  <link rel="alternate" hreflang="en" href="../../en/testo/">
+  <script defer src="../../assets/common/language.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>From text to prediction · Ars Inferendi</title>
+  <meta name="description" content="Who is barking, one dog or several? The last word of a line is missing at the print shop. We have four sentences in the archive to guide our guesses. Each time, we measure how many bits it costs to learn what the author actually wrote.">
+  <meta name="theme-color" content="#0c0b09">
+  <meta name="author" content="Marzio De Corato">
+  <link rel="icon" href="../../assets/images/mark.svg" type="image/svg+xml">
+  <link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+  <script src="../../assets/common/theme.js"></script>
+  <link rel="stylesheet" href="../../assets/common/fonts.css">
+  <link rel="stylesheet" href="../../assets/common/theme.css">
+  <link rel="stylesheet" href="../../assets/common/signature.css">
+  <link rel="stylesheet" href="../../assets/home/home.css">
+  <link rel="stylesheet" href="../../assets/ars.css">
+  <link rel="stylesheet" href="../../informazione/capitolo.css">
+  <link rel="stylesheet" href="../../assets/libro.css">
+  <script defer src="../../assets/common/background.js"></script>
+  <script type="module" src="../../assets/libro.js"></script>
+</head>
+<body id="inizio">
+<a class="skip" href="#lettura">Skip to text</a>
+<header class="top">
+  <a class="brand" href="../#inizio"><img src="../../assets/images/mark.svg" alt="" width="32" height="32"><span>Ars <strong>Inferendi</strong></span></a>
+  <nav class="languages" aria-label="Labs">
+    <a href="../#bit">Foundations</a><a href="../#bayes">Inference</a><a href="../#canale">Channels</a><a href="../#regressione">Models</a><a href="../#gruppi">Structures</a><a href="../#rete">Networks</a><a href="../#percorso" aria-current="location">LLM</a>
+  </nav>
+  <nav class="locale" aria-label="Language">
+    <a lang="it" hreflang="it" href="../../testo/" aria-label="Italiano">IT</a>
+    <a lang="en" hreflang="en" href="../../en/testo/" aria-label="English" aria-current="page">EN</a>
+  </nav>
+  <a class="tongue" href="../#guida">Guide</a><button class="quiet js" id="theme">Light theme</button>
+</header>
+<div id="avance" aria-hidden="true"></div>
+<main class="page">
+
+<header class="cover">
+    <div>
+      <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; Chapter 08</p>
+      <h1>From text<br><em>to prediction</em></h1>
+      <p class="ask">Who is barking, one dog or several?</p>
+      <p class="lead">The last word of a line is missing at the print shop. We have four sentences in the archive to guide our guesses. Each time, we measure how many bits it costs to learn what the author actually wrote.</p>
+      <div class="tools"><a class="button primary" href="#lettura">Start reading</a><a class="button" href="#laboratorio">Open the lab</a></div>
+    </div>
+    <figure class="clima">
+      <img src="tavola.svg" width="640" height="286" alt="Next to the press, the forms “abbaia” and “abbaiano” compete for space after “Il cane del vicino”">
+      <figcaption><div><strong>Context</strong><span>The words you can read</span></div><div><strong>Surprise</strong><span>The cost of the hidden</span></div></figcaption>
+    </figure>
+  </header>
+  <div class="reading-grid">
+    <aside class="rail" aria-label="Chapter navigation">
+      <details class="index" open>
+        <summary><span class="long-title">In this chapter</span><span class="short-title">Contents</span></summary>
+        <nav aria-label="Contents">
+          <a href="#lettura">A folded note</a>
+          <a href="#laboratorio">Count the continuations</a>
+          <a href="#ignoto">An unseen verb</a>
+          <a href="#token">The typography of the model</a>
+          <a href="#tabella">From boxes to vectors</a>
+          <a href="#prova">The phrase of the next day</a>
+          <a href="#costo">How many bits to read?</a>
+          <a href="#verifica">Test the ideas</a>
+          <a href="#letture">Further reading</a>
+        </nav>
+      </details>
+      <div class="prefs js">
+        <label for="depth">Reading level</label>
+        <select id="depth">
+          <option value="1">Intuitive</option>
+          <option value="2" selected>Mathematical</option>
+          <option value="3">Advanced</option>
+        </select>
+        <p id="depth-note"></p>
+        <button id="print">Print chapter</button>
+      </div>
+    </aside>
+    <article>
+      <noscript><p>You can read the text, formulas and solutions without JavaScript. Enable it in your browser to animate the diagrams and run the experiments.</p></noscript>
+
+      <section id="lettura">
+        <h2>A folded note</h2>
+        <p>Bending a sheet leaves only the words “del vicino” visible. Does the line continue with “abbaia” or “abbaiano”? Now move the fold of a word to the left. If you read “cani del vicino” dogs”, the choice becomes easy. But it remains a doubt. Who said the dogs are barking? They might as well sleep.</p>
+        <p>These two uncertainties can be separated. One concerns the grammatical, singular or plural number. The other concerns the action. In the typography archive there are just four sentences. We put them in lowercase and removed the punctuation.</p>
+        <div class="sheet"><table>
+          <tr><th scope="col">Start</th><th scope="col">Shared part</th><th scope="col">Last word</th></tr>
+          <tr><th scope="row">il cane</th><td>del vicino</td><td>abbaia</td></tr>
+          <tr><th scope="row">i cani</th><td>del vicino</td><td>abbaiano</td></tr>
+          <tr><th scope="row">il cane</th><td>del vicino</td><td>dorme</td></tr>
+          <tr><th scope="row">i cani</th><td>del vicino</td><td>dormono</td></tr>
+        </table></div>
+        <p>A set of texts collected to study the language is called <strong>corpus</strong>. Ours is small enough to control it by hand. In all it contains twenty occurrences of words. If you only count each different word once, you find ten entries. These form the <strong>vocabulary</strong>.</p>
+        <p>A probabilistic language model must distribute the probability among the possible continuations. We can therefore judge him even when no one can guess with certainty the missing word. For now we know the answer on the sheet and we cover it specifically to do the experiment.</p>
+      </section>
+      <section id="laboratorio">
+        <h2>Count the continuations</h2>
+        <p>Let’s start with a model that draws a word at random from all the twenty occurrences. “Abbaria” appears only once. His probability is 1/20. This model is called <strong>a unigram</strong>. For him the same word has the same probability at any point in the sentence.</p>
+        <p>Now we read “vicino” and count only the words that follow it. There are four different continuations and among these appears once “abbaia”. The probability rises to 1/4. We also look at “del.” In our archive each “vicino” is preceded by “del”, so the list does not change.</p>
+        <p>A group of <i>n</i> consecutive words is an <strong>n-gram</strong>. With a word of context and one to predict we have a bigram. In a trigram model, the group of three includes the two visible words and the one to be predicted. The third remains covered until the model has assigned the odds.</p>
+        <p class="prompt">Before continuing, count the examples that remain if you make “cane” visible. How many endings do you still have to distinguish?</p>
+        <figure class="panel lab" data-lesson="ngrammi">
+          <div class="strip">The window on the text <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>It broadens the context from zero to three words. Look for the first passage in which “abbaiano” disappears among the possible continuations “il cane del vicino”. <a href="../#ngrammi">Open the standalone lab</a></figcaption>
+        </figure>
+        <details data-depth="2" open><summary>When an extra word is worth a bit</summary>
+        <p>Here are the ideal costs for “abbaia”. The base-two logarithm tells us how many bits each prediction costs.</p>
+        <div class="sheet"><table>
+          <tr><th scope="col">Visible words</th><th scope="col">Probability</th><th scope="col">Bit</th></tr>
+          <tr><th scope="row">None</th><td>1/20</td><td>4.322</td></tr>
+          <tr><th scope="row">vicino</th><td>1/4</td><td>2</td></tr>
+          <tr><th scope="row">del vicino</th><td>1/4</td><td>2</td></tr>
+          <tr><th scope="row">cane del vicino</th><td>1/2</td><td>1</td></tr>
+        </table></div>
+        <p>The third word saves us one bit. Two possibilities remain, “abbaia” and “dorme”, each with probability ½. In a different collection of sentences dogs might almost always sleep, giving the remaining prediction a different average cost.</p>
+        </details>
+        <details data-depth="3"><summary>From saving on a line to mutual information</summary>
+        <p>Choose one of four equally likely rows. Call the verb <i>V</i> and the subject noun <i>S</i>. The ending “del vicino” is fixed. Before reading the subject, four verbs are equally likely. Afterwards, two remain, whichever subject you read.</p>
+        <div class="eq">H(V) = 2 bits<br>H(V ∣ S) = 1 bit<br>I(V,S) = H(V) − H(V ∣ S) = 1 bit</div>
+        <p>Here the individual gain coincides with the average gain for the symmetry of the archive. In general, the first can also be negative. The non-negativeness of mutual information concerns the average calculated with the actual distribution. An estimated pattern on little data can even get worse on average on new phrases when we widen the window.</p>
+        </details>
+      </section>
+      <section id="ignoto">
+        <h2>An unseen verb</h2>
+        <p>A fifth line ends with “corre” (runs). This verb is missing from our four examples. A pure counting model gives it probability zero, which makes the surprise infinite.</p>
+        <p>We can reserve a bit of probability for the unexpected by adding the same virtual <i>α</i> count to each outcome. It is a form of <strong>smoothing</strong>. We find the virtual notches used for the two drum strokes, this time with five possibilities.</p>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="Estimated probability of the word w after context c.">Q(w ∣ c)</button> = <button type="button" data-term="How many times has w followed c, plus the virtual count.">[N(c,w) + α]</button> / <button type="button" data-term="Number of continued following c, plus α for each of the V entries admitted.">[N(c) + αV]</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
+        <figure class="panel lab" data-lesson="smoothing">
+          <div class="strip">A share for “corre” <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>Start with no pseudocounts. Add one to each entry. Does the gain for “corre” make up for the extra cost of familiar words? <a href="../#smoothing">Open the standalone lab</a></figcaption>
+        </figure>
+        <details data-depth="2" open><summary>Where does the probability come from?</summary>
+        <p>With α = 1 we have nine notches in all. Each verb already present receives two, “corre”“corre” one. Each of the four verbs drops from 1/4 to 2/9 and yields 1/36. The four odds add up to 1/9, the very share of the new verb.</p>
+        <p>A very large virtual count would make the five possibilities almost equal. To choose how much to attenuate the differences we can compare multiple values on a set of validation sentences, reserving other sentences for the final test.</p>
+        </details>
+      </section>
+      <section id="token">
+        <h2>The typography of the model</h2>
+        <p>The typesetter could set “cane” with four separate letters or with a single block. A third option is a block for “can” and a separate final vowel. The same block would also work for “cani”.</p>
+        <p>In BPE method, from the English <em>byte pair encoding</em>, you count pairs of adjacent symbols and merge the non-overlapping occurrences of a very frequent couple. The new symbol may participate in the next merger. In the variant of the lab we start from the characters and we also count the spaces.</p>
+        <figure class="panel lab" data-lesson="bpe">
+          <div class="strip">Characters become blocks <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>In “cane cani cane”, couples ‘c a’ and ‘a n’ appear three times each. We choose the one we met first. Follow the first two mergers, then reassemble the sentence without inserting additional spaces. <a href="../#bpe">Open the standalone lab</a></figcaption>
+        </figure>
+        <p>The first two mergers produce “ca” and then “can”. The method found a common part without knowing the grammar. It could also combine a space with a word. To use the method on new texts, the order of the fusions learned on the training texts is preserved.</p>
+        <p>If the verb is divided into pieces, how much does it cost to predict? Suppose you assign odds 1/2 to the first piece and then 1/4 to the second, given the first. To get to the same final boundary the probability of the route is 1/8 and the cost is 1 + 2 = 3 bits.</p>
+      </section>
+      <section id="tabella">
+        <h2>From boxes to vectors</h2>
+        <p>To switch from token to numbers, we assign an address to each item. Address 2 may indicate “cani”. It would be strange to assume that “cani” is worth twice as much “cane” just because the latter has address 1.</p>
+        <p>Prepare three boxes, one for “cane”, one for “cani” and one for “vicino”. Put a 1 in the chosen box and a 0 in the others. This is a <em>one-hot</em> vector.</p>
+        <figure class="panel lab" data-lesson="matrici">
+          <div class="strip">Choose a row <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>Select “cani” and see which rows are multiplied by zero. Change the word and follow the sum. <a href="../#matrici">Open the standalone lab</a></figcaption>
+        </figure>
+        <details data-depth="2" open><summary>A product of hand matrix</summary>
+        <p>A matrix is a table of numbers. We assign to the three entries the lines (1, 0), (1, 1) and (0, 1). To multiply the row vector of “cani”‘dogs’ by the matrix, we weigh each row with the corresponding box number and add by column.</p>
+        <div class="eq">(0, 1, 0) E<br>= 0 × (1, 0) + 1 × (1, 1) + 0 × (0, 1)<br>= (1, 1)</div>
+        <p>Basically, just read the second line. We chose the coordinates to show the mechanism. A network can learn them during training.</p>
+        </details>
+      </section>
+      <section id="prova">
+        <h2>The phrase of the next day</h2>
+        <p>The editor-in-chief wants to know how the system will go tomorrow. If the folded sheet is already in the archive from which we have obtained the counts, its verb has contributed to its own prediction. Covering it at the time of reading leaves that trace intact.</p>
+        <p>We separate the documents <strong>before</strong> counting and check if there are copies straddling the two groups. To isolate the effect we keep the dictionary of ten words fixed and add a notch per voice. We only measure “abbaia” after “del vicino”.</p>
+        <figure class="panel lab" data-lesson="duplicati">
+          <div class="strip">The duplicate in the archive <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>Compare the cost of the verb when the test sentence is also present among the examples and when it is excluded. The model uses the same rule in both cases. <a href="../#duplicati">Open the standalone lab</a></figcaption>
+        </figure>
+        <p>Without the test line the count is (0 + 1)/(3 + 10) = 1/13. With the copy becomes (1 + 1)/(4 + 10) = 1/7. The cost drops from 3.700 to 2.807 bits. We made it easier to examine by providing some of the answer.</p>
+      </section>
+      <section id="costo">
+        <h2>How many bits to read?</h2>
+        <p>Let’s now pick up all four sentences to describe how the model treats a text already seen. We read “il cane del vicino abbaia” from left to right, stopping before every word. We add up the five surprises and divide by five. We get the average cost per token, an empirical measure of <strong>tails-entropy</strong> between the data and the model. By elevating two to that number you get the <strong>perplexity</strong>.</p>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="Average cost in bits per token.">L</button> = <button type="button" data-term="The minus sign makes the cost positive. N is the number of token valued.">−(1/N)</button> <button type="button" data-term="Each qᵢ is the probability assigned to the token that we then read.">∑ log₂ qᵢ</button> <br> <button type="button" data-term="Perplexity, the equivalent number of equivalent alternatives.">PPL</button> = <button type="button" data-term="Two high at average cost in bit.">2<sup>L</sup></button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
+        <figure class="panel lab" data-lesson="perplessita">
+          <div class="strip">The whole line account <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>Compare predictions with and without context. Look at how much the first token costs, then look for the word the context helps the most. <a href="../#perplessita">Open the standalone lab</a></figcaption>
+        </figure>
+        <details data-depth="2" open><summary>The same line in two units of measurement</summary>
+        <p>With an added notch for each of the ten words, the initial probability of “il” is 3/30. The trigram then uses a past word and, as soon as possible, two. Subsequent probabilities are 3/12, 3/12, 3/12 and 2/14.</p>
+        <div class="sheet"><table>
+          <tr><th scope="col">Model</th><th scope="col">Total bits</th><th scope="col">Bits per token</th><th scope="col">Perplexity</th></tr>
+          <tr><th scope="row">Unigram</th><td>15.721</td><td>3.144</td><td>8.84</td></tr>
+          <tr><th scope="row">Trigram</th><td>12.129</td><td>2.426</td><td>5.37</td></tr>
+        </table></div>
+        <p>For example, a misgiving of four corresponds to the average cost of choosing between four uniform possibilities. The model can have many other voices with different probabilities.</p>
+        </details>
+        <p>To compare different segmentations we use the same text, including spaces, and the same end criterion. Here we know the number of words in advance and we do not charge a final symbol. The line occupies 25 bytes in UTF-8. The trigram spends about 12.129/25 = 0.485 bits per byte versus 0.629 of the unigram. These are ideal costs with dictionary and model already shared. A compressed file must also allow the recipient to reconstruct the text.</p>
+      </section>
+      <section id="verifica">
+        <h2>Test the ideas</h2>
+        <p>Before choosing, try to motivate the answer. If you're wrong, you'll find a clue. You can always open the solution to compare the steps.</p>
+        <div class="quiz" data-hint="It also counts the word to be predicted.">
+          <h3>The fold in the paper</h3>
+          <p>What is the smallest order of n-gram that includes “cani” when you predict the verb after “i cani del vicino” dogs”?</p>
+          <div class="tools js"><button>2</button><button>3</button><button data-ok>4</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Worked solution</summary><p>The group contains “cani”, “del”, “vicino” and the verb. Three context words and one target make a four-gram.</p></details>
+        </div>
+        <div class="quiz" data-hint="Add two notches to each outcome.">
+          <h3>Pseudocounts</h3>
+          <p>Given four observations and five possible outcomes, what probability does “corre” get when α = 2 and it has never appeared?</p>
+          <div class="tools js"><button>2/9</button><button data-ok>2/14</button><button>1/5</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Worked solution</summary><p>The four observations and ten pseudocounts give a total of fourteen. The two for “corre” give 2/14 = 1/7.</p></details>
+        </div>
+        <div class="quiz" data-hint="Conditional probabilities multiply.">
+          <h3>A split text</h3>
+          <p>Two token cost 1 and 3 bits respectively. How much does the sequence cost?</p>
+          <div class="tools js"><button>2 bits</button><button>3 bits</button><button data-ok>4 bits</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Worked solution</summary><p>The costs are added. Value 2 is the average for token.</p></details>
+        </div>
+        <div class="quiz" data-hint="The same word can take up multiple positions.">
+          <h3>Comparison of dictionaries</h3>
+          <p>Two models divide the same text differently. What measure allows you to compare the ideal cost with equal boundaries and reconstructed text?</p>
+          <div class="tools js"><button data-ok>Bits per byte</button><button>Perplexity for token</button><button>Number of tokens</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Worked solution</summary><p>By dividing the total cost by bytes of the same original, the denominator is common to the two models.</p></details>
+        </div>
+        <div class="row js"><output id="score">0 of 4 solved</output><button id="retry">Retry exercises</button></div>
+      </section>
+      <section id="letture">
+        <h2>Further reading</h2>
+        <p>The predictor of counts knows how to use a context that he has already encountered in the same form. How could he take advantage of a similar phrase in which “cane” was replaced by ‘puppy’? We will try to learn the coordinates of the table, so that one experience with one word can help with another.</p>
+        <ul class="sources">
+          <li><a href="https://www.inference.org.uk/mackay/itila/book.html">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a> Algorithms. Chapters 2, 3 and 6. Probability, inference and encoding of sequences.</li>
+          <li><a href="https://probml.github.io/pml-book/book1.html">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. §§ 6.1.2–6.1.5, 7.2 and 15.7. Cross-entropy, perplexity, matrix products and language models.</li>
+          <li><a href="https://probml.github.io/pml-book/book2.html">K. P. Murphy · <i>Probabilistic Machine Learning, Advanced Topics</i></a>. §§ 5.2.4, 5.4.1 and 22.4.1. Perplexity, lossless compression and text generation.</li>
+          <li><a href="https://arxiv.org/abs/1508.07909">Sennrich, Haddow and Birch · Rare word segmentation with BPE</a></li>
+        </ul>
+        <p><a href="#inizio">Back to the top</a> · <a href="../#libro">Book contents</a></p>
+        <nav class="step-nav" aria-label="Chapters"><a href="../generazione/">07 · From neurons to sequences</a><a class="button primary" href="../strati/">09 · Layers and representations</a></nav>
+      </section>
+    </article>
+  </div>
+</main>
+<footer class="signature"><div>
+  <p><strong>Marzio De Corato</strong> · Licence <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en">CC BY-NC-SA 4.0</a></p>
+  <nav aria-label="About the site"><a href="../#licenza">Licence and reuse</a><a href="../#fonti">References</a><a href="../#dati">Data and privacy</a><a href="https://github.com/marzione00/Ars_Inferendi">Source code</a></nav>
+</div></footer>
+</body>
+</html>

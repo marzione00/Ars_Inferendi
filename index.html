@@ -2,6 +2,11 @@
 <html lang="it">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <link rel="alternate" hreflang="it" href="./">
+  <link rel="alternate" hreflang="en" href="en/">
+  <script defer src="assets/common/language.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Impara la teoria dell’informazione e il machine learning con esperimenti, diagrammi ed esercizi nel browser.">
   <title>Ars Inferendi · Scegli il laboratorio</title>
@@ -23,7 +28,11 @@
   <header class="top">
     <a class="brand" href="#inizio"><img src="assets/images/mark.svg" alt="" width="32" height="32"><span>Ars <strong>Inferendi</strong></span></a>
     <nav class="languages" aria-label="Laboratori"></nav>
-    <a class="tongue" href="#guida">Guida</a>
+    <nav class="locale" aria-label="Lingua">
+    <a lang="it" hreflang="it" href="./" aria-label="Italiano" aria-current="page">IT</a>
+    <a lang="en" hreflang="en" href="en/" aria-label="English">EN</a>
+  </nav>
+  <a class="tongue" href="#guida">Guida</a>
     <button class="quiet" id="theme">Tema chiaro</button>
   </header>
   <main id="contenuto" tabindex="-1">

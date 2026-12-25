@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <link rel="alternate" hreflang="it" href="../../apprendimento/">
+  <link rel="alternate" hreflang="en" href="../../en/apprendimento/">
+  <script defer src="../../assets/common/language.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Learning from mistakes · Ars Inferendi</title>
+  <meta name="description" content="How does a number learn from its mistakes? At a dispatch desk we predict how many minutes an order will take to prepare. With a box of marbles we predict a colour. Follow the same update through two problems with different units.">
+  <meta name="theme-color" content="#0c0b09">
+  <meta name="author" content="Marzio De Corato">
+  <link rel="icon" href="../../assets/images/mark.svg" type="image/svg+xml">
+  <link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+  <script src="../../assets/common/theme.js"></script>
+  <link rel="stylesheet" href="../../assets/common/fonts.css">
+  <link rel="stylesheet" href="../../assets/common/theme.css">
+  <link rel="stylesheet" href="../../assets/common/signature.css">
+  <link rel="stylesheet" href="../../assets/home/home.css">
+  <link rel="stylesheet" href="../../assets/ars.css">
+  <link rel="stylesheet" href="../../informazione/capitolo.css">
+  <link rel="stylesheet" href="../../assets/libro.css">
+  <script defer src="../../assets/common/background.js"></script>
+  <script type="module" src="../../assets/libro.js"></script>
+</head>
+<body id="inizio">
+<a class="skip" href="#lettura">Skip to text</a>
+<header class="top">
+  <a class="brand" href="../#inizio"><img src="../../assets/images/mark.svg" alt="" width="32" height="32"><span>Ars <strong>Inferendi</strong></span></a>
+  <nav class="languages" aria-label="Labs">
+    <a href="../#bit">Foundations</a><a href="../#bayes">Inference</a><a href="../#canale">Channels</a><a href="../#regressione" aria-current="location">Models</a><a href="../#gruppi">Structures</a><a href="../#rete">Networks</a><a href="../#percorso">LLM</a>
+  </nav>
+  <nav class="locale" aria-label="Language">
+    <a lang="it" hreflang="it" href="../../apprendimento/" aria-label="Italiano">IT</a>
+    <a lang="en" hreflang="en" href="../../en/apprendimento/" aria-label="English" aria-current="page">EN</a>
+  </nav>
+  <a class="tongue" href="../#guida">Guide</a><button class="quiet js" id="theme">Light theme</button>
+</header>
+<div id="avance" aria-hidden="true"></div>
+<main class="page">
+
+<header class="cover">
+    <div>
+      <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; Chapter 05</p>
+      <h1>Learning<br><em>from mistakes</em></h1>
+      <p class="ask">How does a number learn from its mistakes?</p>
+      <p class="lead">At a dispatch desk we predict how many minutes an order will take to prepare. With a box of marbles we predict a colour. Follow the same update through two problems with different units.</p>
+      <div class="tools"><a class="button primary" href="#lettura">Start reading</a><a class="button" href="#laboratorio">Open the lab</a></div>
+    </div>
+    <figure class="clima">
+      <img src="tavola.svg" width="640" height="286" alt="A counter with parcels and clock to measure the times. Next to it, one box contains eight blue and two yellow marbles.">
+      <figcaption><div><strong>Regression</strong><span>Time in minutes</span></div><div><strong>Classification</strong><span>A probability for each colour</span></div></figcaption>
+    </figure>
+  </header>
+  <div class="reading-grid">
+    <aside class="rail" aria-label="Chapter navigation">
+      <details class="index" open>
+        <summary><span class="long-title">In this chapter</span><span class="short-title">Contents</span></summary>
+        <nav aria-label="Contents">
+          <a href="#lettura">A delay of four minutes</a>
+          <a href="#perdita">How much does it cost us to be wrong?</a>
+          <a href="#pendenza">In what direction to move the line?</a>
+          <a href="#laboratorio">One order at a time</a>
+          <a href="#colore">When the answer is a colour</a>
+          <a href="#fiducia">Training confidence</a>
+          <a href="#unita">From minutes to bits</a>
+          <a href="#verifica">Test the ideas</a>
+          <a href="#letture">Further reading</a>
+        </nav>
+      </details>
+      <div class="prefs js">
+        <label for="depth">Reading level</label>
+        <select id="depth">
+          <option value="1">Intuitive</option>
+          <option value="2" selected>Mathematical</option>
+          <option value="3">Advanced</option>
+        </select>
+        <p id="depth-note"></p>
+        <button id="print">Print chapter</button>
+      </div>
+    </aside>
+    <article>
+      <noscript><p>You can read the text, formulas and solutions without JavaScript. Enable it in your browser to animate the diagrams and run the experiments.</p></noscript>
+
+      <section id="lettura">
+        <h2>A delay of four minutes</h2>
+        <p>The first day of work at the warehouse ask you when an order will be ready. You got two boxes to close. Calcute one minute per box and promise to deliver them in two minutes. The courier is back on time, but you are still looking for the second label. At the end of the minutes, six were needed.</p>
+        <p>For the next order you can change the estimate of time per package. You could also add a fixed time to turn on the printer or distinguish fragile packaging. They are decisions about the <strong>model</strong>, that is, about the relationships you allow them to represent. Let's start with a single adjustable quantity.</p>
+        <p>We call <i>x</i> the number of parcels and <i>w</i> the minutes we think we will take for each. The prediction is their product. The value of <i>w</i> will be our <strong>parameter</strong>. We can go wrong and then correct it without rewriting the program.</p>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="The y with the hat indicates the expected duration. The y without hat will be the measured duration.">ŷ</button> = <button type="button" data-term="The parameter to be learned, measured in minutes per package.">w</button> × <button type="button" data-term="The entry data, here is the number of parcels of the order.">x</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
+        <p>The formula draws a line that passes through the origin. The zero-packs point always has zero duration. You can rotate the line by changing <i>w</i>, but you can't raise it all by two minutes. It is worth remembering this limitation before attributing every error to the training method.</p>
+      </section>
+      <section id="perdita">
+        <h2>How much does it cost us to be wrong?</h2>
+        <p>To measure the gap we make prediction less observation. Two minutes minus you give −4 minutes. The sign indicates that we underestimated the work. If the second order had a gap of +4, a naive average of the residuals would give zero even if no order was ready at the promised time.</p>
+        <p>Let us then define a <strong>loss</strong>, a number that penalizes inaccurate predictions. We choose half the square of the residual. It's always positive or nothing. A four-minute error costs four times an error of two minutes. The half factor will spare us a two when we calculate the derivative.</p>
+        <div class="sheet"><table>
+          <tr><th scope="col">Prediction</th><th scope="col">Measurement</th><th scope="col">Residual</th><th scope="col">Loss</th></tr>
+          <tr><th scope="row">2 min</th><td>6 min</td><td>−4 min</td><td>8 min²</td></tr>
+          <tr><th scope="row">4 min</th><td>6 min</td><td>−2 min</td><td>2 min²</td></tr>
+          <tr><th scope="row">6 min</th><td>6 min</td><td>0 min</td><td>0 min²</td></tr>
+          <tr><th scope="row">8 min</th><td>6 min</td><td>+2 min</td><td>2 min²</td></tr>
+        </table></div>
+        <p>If delaying a courier was much more serious than making him wait ahead of the next lap, we may wish for different penalties in the two verses. Choosing how to measure the error is part of the problem we want to solve.</p>
+      </section>
+      <section id="pendenza">
+        <h2>In what direction to move the line?</h2>
+        <p>Try different values of <i>w</i> for the same order. Plot weight on the horizontal axis and loss on the vertical axis. The result is a valley. Its lowest point is at 3 because two parcels at three minutes each take exactly six minutes.</p>
+        <p>Now put yourself in the point corresponding to one minute per package. Taking a small step to the right you go down. The slope is negative. If I started from four, another step to the right would go up. The slope is positive. In both cases, to get down, it is advisable to move in the opposite direction of the slope.</p>
+        <figure class="panel compare" data-demo="apprendimento">
+          <div class="strip">The Valley of a Single Order</div>
+          <div class="interactive js"></div>
+          <figcaption>Move the weight along the horizontal axis. The point indicates the loss for two parcels and six minutes. The tangent line shows how quickly the loss in the surroundings of the chosen weight changes.</figcaption>
+        </figure>
+        <details data-depth="2" open><summary>From the graph to the gradient</summary>
+        <p>With a single parameter the gradient is the derivative of the loss with respect to the parameter. The chain rule makes us go through two steps. If we change the prediction, the slope of the loss is the gap. If we change the weight, the prediction varies by a factor <i>x</i>.</p>
+        <div class="eq">L(w) = (wx − y)² / 2<br>dL/dw = (wx − y) x</div>
+        <p>Let's start with <i>w</i> = 1. The gap is −4 and the number of parcels is 2. The gradient is worth −8. An independent verification consists of comparing losses to 1.01 and 0.99. That's 7.9202 and 8.0802. The difference divided by 0.02 gives −8.</p>
+        </details>
+      </section>
+      <section id="laboratorio">
+        <h2>One order at a time</h2>
+        <p>To choose how much we move, we multiply the gradient by a small number, the <strong>learning rate</strong>. We indicate this with the Greek letter eta. With a rate of 0.1 we subtract −0.8 to the initial weight. We get 1.8 minutes per package. The prediction on the first order goes to 3.6 minutes and the loss drops from 8 to 2.88.</p>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="The weight we will use after correction.">w′</button> = <button type="button" data-term="The weight before you see this example.">w</button> − <button type="button" data-term="Learning rate. It decides how much the parameter moves with the same gradient.">η</button> · <button type="button" data-term="The gradient calculated with the previous weight. A negative value increases the weight.">g</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
+        <figure class="panel lab" data-lesson="regressione">
+          <div class="strip">Four orders on the bench <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>It advances six frames to enter the second order. With rate 0.1 the weights after each order are 1.8, 2.12, 1.712 and 1.8408. In the graph the old line remains dotted during correction. <a href="../#regressione">Open the standalone lab</a></figcaption>
+        </figure>
+        <p>The second order contains four parcels and takes eight minutes. The new 1.8 weight is 7.2 minutes. The gap is −0.8 and the gradient −3.2. Adding 0.32 to the weight we get to 2.12. We have passed the perfect solution for this order, which would be 2, but the prediction is still improved.</p>
+        <p class="prompt">Repeat with a rate of 0.01. Which of the two routes passes closest to the first measure after an update? To decide which one to use in the future you will also need orders never met.</p>
+        <details data-depth="3"><summary>How much is the solution worth on all four orders?</summary>
+        <p>If we wanted to minimize the sum of the losses at the same time, we would add up the four gradients and look for the value that cancels them out. With couples (2.6), (4.8), (3.5) and (1.3) we get</p>
+        <div class="eq">∑ xᵢ (w xᵢ − yᵢ) = 0<br>w = ∑ xᵢ yᵢ / ∑ xᵢ² = 62 / 30 ≈ 2.067</div>
+        <p>The curvature is positive because the sum of the squares of the inputs is positive. The minimum is unique. Upgrading after each example is a form of stochastic gradient descent. A single pass with a constant rate can end elsewhere and the order of examples counts.</p>
+        <p>For one example with nonzero <i>x</i>, the update multiplies the residual by <i>1 − ηx²</i>. To shrink a nonzero residual in absolute value we need 0 &lt; η &lt; 2/x². The right step size depends on the scale of the data.</p>
+        </details>
+      </section>
+      <section id="colore">
+        <h2>When the answer is a colour</h2>
+        <p>Let's move on to the department that verifies the materials. One box contains eight blue and two yellow marbles. After each draw we put the marble back in the box and mix. Having to guess the colour should be answered blue. But the manager also wants to know how likely it is to receive the wrong colour.</p>
+        <p>Two programs always choose blue. The first declares a 60% confidence, the second of 99%. If we only count how many times they guess, both would have on average 80% of the right answers. By the time the yellow came, though, the first had left him 40% of the chances and the second just 1%.</p>
+        <p>In the first chapter we gave a price to the surprise. A yellow costs about 1.322 bits to the first and 6.644 to the second. To compare them on many draws we must also include the eight out of ten occasions when blue arrives.</p>
+        <div class="sheet"><table>
+          <tr><th scope="col">Confidence in blue</th><th scope="col">Blue cost</th><th scope="col">Yellow cost</th><th scope="col">Mean in bits</th></tr>
+          <tr><th scope="row">60%</th><td>0.737</td><td>1.322</td><td>0.854</td></tr>
+          <tr><th scope="row">80%</th><td>0.322</td><td>2.322</td><td>0.722</td></tr>
+          <tr><th scope="row">99%</th><td>0.014</td><td>6.644</td><td>1.340</td></tr>
+        </table></div>
+        <details data-depth="2" open><summary>What can still be improved?</summary>
+        <p>If <i>q</i> is the predicted probability of blue, yellow receives 1 − <i>q</i>. The average cost is the cross-entropy of the true distribution <i>P</i> relative to the prediction <i>Q</i>.</p>
+        <div class="eq">L(q) = −0.8 log₂ q − 0.2 log₂(1 − q)</div>
+        <p>Subtracting the cost obtained with the real prediction, we find the overcost of the estimate, the KL divergence. With 99% confidence it is about 1.340 − 0.722 = 0.618 bits per draw. We can reduce this extra cost while the uncertainty of the box remains.</p>
+        </details>
+      </section>
+      <section id="fiducia">
+        <h2>Training confidence</h2>
+        <p>If we directly upgrade a probability, too long a step could take it beyond one. Instead, we use a free number <i>z</i> and transform it with the <strong>sigmoid</strong>. For a zero value it produces ½. For positive values it produces a probability greater than ½. For negative values the probability drops below ½.</p>
+        <figure class="panel lab" data-lesson="classificazione">
+          <div class="strip">The marble box <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>Starts from 50% and then from 99%. The amber portion represents the entropy of the box. The blue part is the overcost. Try starting from 80% and look at the gradient. <a href="../#classificazione">Open the standalone lab</a></figcaption>
+        </figure>
+        <details data-depth="3"><summary>Why is the gradient so simple?</summary>
+        <p>Let <i>q = 1/(1 + e<sup>−z</sup>)</i>. The derivative of the sigmoid is <i>q(1 − q)</i>. Differentiating the loss in bits with respect to <i>q</i> gives the same product in the denominator. The two factors cancel when we apply the chain rule.</p>
+        <div class="eq">dL/dz = (q − 0.8) / ln 2</div>
+        <p>Initially <i>z</i> = 0. The probability is 0.5 and the gradient is about −0.433. With a step size of 1.7 the new value of <i>z</i> is about 0.736. The probability rises to about 67.6%. The factor ln 2 appears because we measure loss in bits.</p>
+        </details>
+      </section>
+      <section id="unita">
+        <h2>From minutes to bits</h2>
+        <p>The loss of the warehouse was measured in square minutes. The box is measured in bits. To interpret the first as a surprise, you need a probabilistic hypothesis. Imagine that times close to the prediction are common and that large scraps follow the tails of a Gaussian bell of fixed width.</p>
+        <p>With the same accuracy of the watch, ask the model to make the observed times probable, in the approximation of small measurement intervals, to penalize the square of the residuals. This is the link between the two problems. The number of minutes alone does not determine a number of bits.</p>
+        <details data-depth="3"><summary>The density and precision of the watch</summary>
+        <p>With standard σ deviation Gaussian noise set, the logarithm negative based on two of the conditioned density is</p>
+        <div class="eq">−log₂ f(y ∣ x) = (y − wx)² / (2σ² ln 2) + log₂(σ√(2π))</div>
+        <p>To get the probability of a discrete reading, the density on the rounding range is integrated. If the width Δ is small relative to the scale on which the density changes, the mass is about <i>f(y ∣ x) Δ</i>. The cost also appears −log₂ Δ. At fixed precision and variance, the term that changes with weight is proportional to quadratic loss.</p>
+        </details>
+      </section>
+      <section id="verifica">
+        <h2>Test the ideas</h2>
+        <p>Before choosing, try to motivate the answer. If you're wrong, you'll find a clue. You can always open the solution to compare the steps.</p>
+        <div class="quiz" data-hint="The gap is less measured prediction.">
+          <h3>The Sign of Correction</h3>
+          <p>With two packages you predict eight minutes and observe six. How should the weight change with a small step?</p>
+          <div class="tools js"><button>It rises</button><button data-ok>It falls</button><button>It stays still</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Worked solution</summary><p>The gap is +2, the gradient is +4. Subtracting it multiplied by a positive rate decreases the weight.</p></details>
+        </div>
+        <div class="quiz" data-hint="The minus sign appears twice.">
+          <h3>The first update</h3>
+          <p>With weight 1, gradient −8 and rate 0.05, what will be the new weight?</p>
+          <div class="tools js"><button>0.6</button><button data-ok>1.4</button><button>1.8</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Worked solution</summary><p>The new weight is 1 − 0.05 × (−8) = 1.4. With two parcels the prediction rises from 2 to 2.8 minutes.</p></details>
+        </div>
+        <div class="quiz" data-hint="Which part of the bar does not change?">
+          <h3>The limit of the box</h3>
+          <p>If we learn the exact probability of blue, how much is the average loss worth?</p>
+          <div class="tools js"><button>0 bits</button><button>1 bit</button><button data-ok>About 0.722 bits</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Worked solution</summary><p>Disappear the divergence KL. The next marble is still uncertain and its average cost is binary entropy of 0.8.</p></details>
+        </div>
+        <div class="quiz" data-hint="How many halvings do you need to get to 1/16?">
+          <h3>The cost of a yellow</h3>
+          <p>A model assigns the yellow a probability of 1/16. How much does it cost to observe it?</p>
+          <div class="tools js"><button data-ok>4 bits</button><button>16 bits</button><button>0.25 bits</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Worked solution</summary><p>Four. Knowing the probability of the observed outcome is enough to calculate the surprise, but the average loss also requires the other probabilities.</p></details>
+        </div>
+        <div class="row js"><output id="score">0 of 4 solved</output><button id="retry">Retry exercises</button></div>
+      </section>
+      <section id="letture">
+        <h2>Further reading</h2>
+        <p>Learning requires a prediction, error policy, and update rule. In the following chapter we will change the type of decision. Instead of rotating a line, we will look for where to divide a set of examples.</p>
+        <ul class="sources">
+          <li><a href="https://www.inference.org.uk/mackay/itila/book.html">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a> Algorithms. Chapters 41 and 44. Learning as inference and propagation of derivatives.</li>
+          <li><a href="https://probml.github.io/pml-book/book1.html">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. §§ 8.4, 10.2 and 11.2. Stochastic gradient, logistic classification and least squares.</li>
+          <li><a href="https://probml.github.io/pml-book/book2.html">K. P. Murphy · <i>Probabilistic Machine Learning, Advanced Topics</i></a>. § 6.3 and Chapter 15. Stochastic optimization and generalized linear models.</li>
+        </ul>
+        <p><a href="#inizio">Back to the top</a> · <a href="../#libro">Book contents</a></p>
+        <nav class="step-nav" aria-label="Chapters"><a href="../comunicazione/">04 · Signal and noise</a><a class="button primary" href="../strutture/">06 · Splitting and clustering</a></nav>
+      </section>
+    </article>
+  </div>
+</main>
+<footer class="signature"><div>
+  <p><strong>Marzio De Corato</strong> · Licence <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en">CC BY-NC-SA 4.0</a></p>
+  <nav aria-label="About the site"><a href="../#licenza">Licence and reuse</a><a href="../#fonti">References</a><a href="../#dati">Data and privacy</a><a href="https://github.com/marzione00/Ars_Inferendi">Source code</a></nav>
+</div></footer>
+</body>
+</html>

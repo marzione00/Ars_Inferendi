@@ -1,0 +1,585 @@
+import { localize } from './locale.js';
+
+export const copy = {
+  generazioneReferences: localize(
+    'MacKay § 6.3 · Murphy I cap. 15 · Murphy II cap. 22',
+    'MacKay § 6.3 · Murphy I ch. 15 · Murphy II ch. 22',
+  ),
+  mutuaReferences: localize(
+    'MacKay capp. 8–9 · Murphy I § 6.3 · Murphy II § 5.3',
+    'MacKay chs. 8–9 · Murphy I § 6.3 · Murphy II § 5.3',
+  ),
+  bayesReferences: localize(
+    'MacKay capp. 2–3 · Murphy I cap. 2 · Murphy II cap. 2',
+    'MacKay chs. 2–3 · Murphy I ch. 2 · Murphy II ch. 2',
+  ),
+  theModelSpecifiesProbabilityDifferentExtractions: localize(
+    'Il modello specifica probabilità. Estrazioni differenti possono dare esiti differenti anche a parità di modello.',
+    'The model specifies probability. Different extractions can also give different results for the same model.',
+  ),
+  theRandomDrawsChange: localize('Cambiano le estrazioni casuali', 'The random draws change'),
+  allCountsAreForgotten: localize('Dimentica tutti i conteggi', 'All counts are forgotten'),
+  theRecordingChanges: localize('Cambia il testo registrato', 'The recording changes'),
+  whyCanTheSameModelProduce: localize(
+    'Perché lo stesso modello può produrre due sequenze diverse?',
+    'Why can the same model produce two different sequences?',
+  ),
+  theCompressorUsesThePredictionTo: localize(
+    'Il compressore usa la previsione per descrivere il simbolo osservato. Il generatore usa la stessa idea per estrarne uno nuovo. I modelli linguistici moderni possono condizionarsi su contesti molto più lunghi.',
+    'The compressor uses the prediction to describe the observed symbol. The generator uses the same idea to extract a new one. Modern language models can be conditioned on much longer contexts.',
+  ),
+  theChainRuleBreaksDownThe: localize(
+    'La regola della catena scompone la probabilità di una sequenza. Qui approssimiamo il passato con il solo simbolo precedente. Aggiungiamo un conteggio virtuale per suono, così anche una transizione mai vista rimane possibile.',
+    'The chain rule breaks down the probability of a sequence. Here we approach the past with the only previous symbol. We add a virtual count for sound, so even a never-before-seen transition remains possible.',
+  ),
+  changeTheStartingPaceAndThen: localize(
+    'Cambia il ritmo di partenza e poi la serie di estrazioni. I numeri casuali sono ripetibili per permetterti di confrontare due modelli con le stesse estrazioni.',
+    'Change the starting pace and then the series of draws. Random numbers are repeatable to allow you to compare two models with the same draws.',
+  ),
+  aDrummerAlternatesTwoSoundsA: localize(
+    'Un batterista alterna due suoni, A e B. Dalla registrazione contiamo quale suono tende a seguire ciascun colpo. Per produrre un nuovo ritmo estraiamo il prossimo suono secondo quelle probabilità.',
+    'A drummer alternates two sounds, A and B. From the recording we count which sound tends to follow each shot. To produce a new rhythm we extract the next sound according to those probabilities.',
+  ),
+  howDoYouInventANew: localize(
+    'Come si inventa un nuovo ritmo?',
+    'How do you invent a new rhythm?',
+  ),
+  generatingASequence: localize('Generare una sequenza', 'Generating a sequence'),
+  mackayChs41And44Murphy: localize(
+    'MacKay capp. 41 e 44 · Murphy I § 13.3 · Murphy II cap. 16',
+    'MacKay chs. 41 and 44 · Murphy I § 13.3 · Murphy II ch. 16',
+  ),
+  theDerivativeWithRespectToW: localize(
+    'La derivata rispetto a w contiene il fattore x. Il secondo peso può ancora cambiare.',
+    'The derivative with respect to w contains the factor x. The second weight can still change.',
+  ),
+  itBecomesZero: localize('Diventa zero', 'It becomes zero'),
+  itDoubles: localize('Raddoppia', 'It doubles'),
+  itStaysTheSame: localize('Non cambia', 'It stays the same'),
+  withLightX0AndWithout: localize(
+    'Con luce x = 0 e senza termini costanti, come cambia il primo peso w?',
+    'With light x = 0 and without constant terms, how does the first weight change w?',
+  ),
+  theBackpropagationCalculatesTheDerivativesThe: localize(
+    'La propagazione all’indietro calcola le derivate. L’ottimizzatore le usa per aggiornare i pesi. Qui facciamo un solo passo su un esempio positivo e ricalcoliamo la sorpresa.',
+    'The backpropagation calculates the derivatives. The optimizer uses them to update the weights. Here we take a single step on a positive example and recalculate the surprise.',
+  ),
+  theSigmoidTransformsANumberInto: localize(
+    'La sigmoide σ trasforma un numero in un valore fra zero e uno. h è l’attivazione interna. Il segnale di errore in uscita vale (q−1)/ln 2. Per il primo peso va moltiplicato per v, per la derivata h(1−h) e per x. È la regola della catena.',
+    "The sigmoid σ transforms a number into a value between zero and one. h is the internal activation. The output error signal is (q−1)/ln 2. For the first weight it must be multiplied by v, by the derivative h(1−h) and by x. It's the chain rule.",
+  ),
+  followTheValuesFromLeftTo: localize(
+    'Segui i valori da sinistra a destra, poi osserva le derivate che tornano verso i pesi. Cambia l’intensità e ripeti.',
+    'Follow the values from left to right, then look at the derivatives that return to the weights. Change the intensity and repeat.',
+  ),
+  aPhotocellSendsTheIntensityOf: localize(
+    'Una fotocellula invia l’intensità della luce. La rete deve stimare la probabilità che sia giorno. Un neurone nascosto sintetizza il segnale, un secondo neurone produce la probabilità. Per questo esempio sappiamo che è giorno.',
+    "A photocell sends the intensity of the light. The network must estimate the probability that it is day. A hidden neuron synthesizes the signal, a second neuron produces the probability. For this example we know it's day.",
+  ),
+  howDoesAnErrorReachThe: localize(
+    'Come arriva un errore al primo neurone?',
+    'How does an error reach the first neuron?',
+  ),
+  insideANeuralNetwork: localize('Dentro una rete neurale', 'Inside a neural network'),
+  mackayCh28MurphyIChs: localize(
+    'MacKay cap. 28 · Murphy I capp. 1 e 4 · Murphy II cap. 3',
+    'MacKay ch. 28 · Murphy I chs. 1 and 4 · Murphy II ch. 3',
+  ),
+  oneChoiceBitFourBitsFor: localize(
+    'Un bit di scelta, quattro bit per la posizione e quattro per chiudere la lista.',
+    'One choice bit, four bits for the location, and four to close the list.',
+  ),
+  ifThereIsOnlyOneException: localize(
+    'Se c’è una sola eccezione, quanti bit usa la regola compreso il terminatore?',
+    'If there is only one exception, how many bits does the rule use including the terminator?',
+  ),
+  theTwoPartDescriptionIsAn: localize(
+    'La descrizione a due parti è un esempio di MDL. Per giudicare le previsioni future misuriamo separatamente gli errori su dati nuovi. Nel confronto bayesiano si pesa la verosimiglianza su tutti i parametri usando la distribuzione iniziale.',
+    'The two-part description is an example of MDL. To judge future predictions we separately measure errors on new data. In the Bayesian comparison, the likelihood is weighed on all parameters using the initial distribution.',
+  ),
+  weUseAPreciseTeachingCode: localize(
+    'Usiamo un codice didattico preciso. Un bit identifica il metodo. La memoria aggiunge i dodici stati. La regola elenca le posizioni spente con quattro bit per posizione e termina con 0000. La lunghezza del blocco è nota a entrambi. Altri codici darebbero costi differenti.',
+    'We use a precise teaching code. One bit identifies the method. The memory adds the twelve states. The rule lists the positions turned off with four bits per position and ends with 0000. The block length is known to both. Other codes would give different costs.',
+  ),
+  totalDescriptionLengthModelBitsMessage: localize(
+    'Descrizione totale = bit del modello + bit del messaggio dato il modello',
+    'Total description length = model bits + message bits given the model',
+  ),
+  changeTheNumberOfLightsOff: localize(
+    'Cambia il numero di luci spente. Confronta la regola e la memoria sul primo blocco e su quello di prova, con le eccezioni spostate.',
+    'Change the number of lights off. Compare the rule and memory on the first and test blocks, with the exceptions moved.',
+  ),
+  twoDevicesDescribeAStripOf: localize(
+    'Due dispositivi descrivono una striscia di dodici lampadine. Il primo prevede sempre acceso. Il secondo può salvare l’intera striscia in memoria. Sul primo esempio la memoria è perfetta. Quanto costa inviare anche le istruzioni?',
+    'Two devices describe a strip of twelve bulbs. The first always involves on. The second can save the entire strip in memory. On the first example, the memory is perfect. How much does it cost to send instructions?',
+  ),
+  isItWorthMemorisingEveryException: localize(
+    'Vale la pena memorizzare ogni eccezione?',
+    'Is it worth memorising every exception?',
+  ),
+  learningOrMemorising: localize('Imparare o ricordare?', 'Learning or memorising?'),
+  mackayChs16And26Murphy: localize(
+    'MacKay capp. 16 e 26 · Murphy II §§ 9.2–9.3',
+    'MacKay chs. 16 and 26 · Murphy II §§ 9.2–9.3',
+  ),
+  theSignalIsTimeIndependentIt: localize(
+    'Il segnale è indipendente dal tempo. Rimane il 30% di partenza.',
+    'The signal is time independent. It remains 30% of departure.',
+  ),
+  ifTheCameraRespondsRandomlyHow: localize(
+    'Se la telecamera risponde a caso, quanto vale la probabilità di pioggia dopo il segnale?',
+    'If the camera responds randomly, how much is the probability of rain after the signal worth?',
+  ),
+  theModelArrowGoesFromRain: localize(
+    'La freccia del modello va dalla pioggia al segnale. Per inferire la causa, il messaggio viaggia nella direzione opposta. Su catene e alberi il metodo somma-prodotto permette di calcolare probabilità esatte.',
+    'The model arrow goes from rain to signal. To infer the cause, the message travels in the opposite direction. On chains and trees the sum-product method allows you to calculate exact probabilities.',
+  ),
+  theLetterOrIndicatesTheTwo: localize(
+    'La lettera o indica i due casi, ombrello presente o assente. Moltiplica le probabilità lungo ogni percorso e somma i percorsi compatibili. Infine applica Bayes con i pesi iniziali di pioggia e sole.',
+    'The letter or indicates the two cases, umbrella present or absent. Multiply the odds along each route and add up the compatible routes. Finally apply Bayes with the initial weights of rain and sun.',
+  ),
+  pSignalRainSumOverO: localize(
+    'P(segnale | pioggia) = somma su o di P(segnale | o) P(o | pioggia)',
+    'P(signal ∣ rain) = sum over o of P(signal ∣ o) P(o ∣ rain)',
+  ),
+  followTheSignalFromTheCamera: localize(
+    'Segui il segnale dalla telecamera fino alla pioggia. Prova a rendere la telecamera inaffidabile e osserva quanto cambia la conclusione.',
+    'Follow the signal from the camera to the rain. Try to make the camera unreliable and observe how much the conclusion changes.',
+  ),
+  inOneCityItRainsThree: localize(
+    'In una città piove tre giorni su dieci. Quando piove, otto passanti su dieci portano l’ombrello. Con il sole lo porta uno su dieci. Una telecamera prova a rilevare l’ombrello, con qualche errore.',
+    'In one city it rains three days a week. When it rains, eight out of ten passers-by wear the umbrella. With the sun he brings it one in ten. A camera tries to detect the umbrella, with some error.',
+  ),
+  whatCanAnUmbrellaTellYou: localize(
+    'Cosa sai del tempo se vedi un ombrello?',
+    'What can an umbrella tell you about the weather?',
+  ),
+  messagesOnAGraph: localize('Messaggi su un grafo', 'Messages on a graph'),
+  mackayChs20And22Murphy: localize(
+    'MacKay capp. 20 e 22 · Murphy I cap. 21 · Murphy II cap. 28',
+    'MacKay chs. 20 and 22 · Murphy I ch. 21 · Murphy II ch. 28',
+  ),
+  theAverageIs249: localize(
+    'La media è (2 + 4 + 9) / 3 = 5. Con distanze assolute, invece, sceglieresti la mediana.',
+    'The average is (2 + 4 + 9) / 3 = 5. With absolute distances, however, you would choose the median.',
+  ),
+  whichPositionMinimisesTheSumOf: localize(
+    'Quale posizione minimizza la somma delle distanze al quadrato da 2, 4 e 9?',
+    'Which position minimises the sum of squared distances to 2, 4 and 9?',
+  ),
+  clusterMembershipIsHiddenInA: localize(
+    'L’appartenenza a un gruppo è nascosta. In una miscela probabilistica, una casa vicina al confine può avere una probabilità per ciascun gruppo. Qui la scelta è netta.',
+    'Cluster membership is hidden. In a probabilistic mixture, a house near a boundary can have a probability for each cluster. Here it gets just one assignment.',
+  ),
+  theMeanMinimisesTheSumOf: localize(
+    'Il centro che minimizza la somma dei quadrati è la media. K-means alterna la scelta del centro più vicino e il ricalcolo delle medie. Il costo non aumenta, ma punti iniziali diversi possono portare a soluzioni diverse.',
+    'The mean minimises the sum of squared distances. K-means alternates between assigning each house to its nearest centre and recalculating the means. Cost never increases, although different starting points can lead to different solutions.',
+  ),
+  costSumOfSquaredDistancesTo: localize(
+    'Costo = somma delle distanze al quadrato dal centro assegnato',
+    'Cost = sum of squared distances to the assigned centre',
+  ),
+  chooseTwoStartingPositionsPressStep: localize(
+    'Scegli due posizioni iniziali. Con Passo alterna assegnazione e spostamento. Controlla se una casa cambia gruppo.',
+    'Choose two starting positions. Press Step to alternate between assigning houses and moving centres. Watch for a house that switches clusters.',
+  ),
+  sixHousesLieAlongAStreet: localize(
+    'Sei case sono allineate lungo un viale. Ogni famiglia sceglie il ritiro più vicino. I due gestori si spostano alla posizione media delle case servite. Le assegnazioni possono cambiare dopo ogni spostamento.',
+    'Six houses lie along a street. Each family uses the nearest pickup point. Each operator moves to the mean position of the houses served. Assignments may change after the move.',
+  ),
+  whereWouldYouPutTwoPickup: localize(
+    'Dove metteresti due punti di ritiro?',
+    'Where would you put two pickup points?',
+  ),
+  kMeansAndHiddenClusters: localize('K-means e gruppi nascosti', 'K-means and hidden clusters'),
+  mackayCh8MurphyI6: localize(
+    'MacKay cap. 8 · Murphy I §§ 6.3 e 18.1',
+    'MacKay ch. 8 · Murphy I §§ 6.3 and 18.1',
+  ),
+  ifTheGroupContainsOnlyApples: localize(
+    'Se il gruppo contiene solo mele, il tipo è già noto.',
+    'If the group contains only apples, the type is already known.',
+  ),
+  oneAppleAndThreePears: localize('Una mela e tre pere', 'One apple and three pears'),
+  twoApplesAndTwoPears: localize('Due mele e due pere', 'Two apples and two pears'),
+  fourApples: localize('Quattro mele', 'Four apples'),
+  whichGroupHasZeroEntropyCompared: localize(
+    'Quale gruppo ha entropia zero rispetto al tipo di frutto?',
+    'Which group has zero entropy compared to the type of fruit?',
+  ),
+  aTreeCanRepeatTheSearch: localize(
+    'Un albero può ripetere la ricerca su ciascun ramo. Le soglie scelte sui dati di addestramento vanno poi verificate su frutti nuovi.',
+    'A tree can repeat the search on each branch. The thresholds chosen on the training data must then be verified on new fruits.',
+  ),
+  forEachGroupCalculatesTheEntropy: localize(
+    'Per ogni gruppo calcola l’entropia delle proporzioni di mele e pere. Poi pesa ciascuna entropia con la frazione di frutti che finisce in quel gruppo. Il guadagno è l’informazione mutua empirica fra risposta alla domanda e tipo di frutto.',
+    'For each group calculates the entropy of the proportions of apples and pears. Then it weighs each entropy with the fraction of fruits that ends up in that group. Gain is mutually empirical information between demand response and fruit type.',
+  ),
+  gainHBeforeWeightedAverageOf: localize(
+    'Guadagno = H(prima) − media pesata delle entropie dopo',
+    'Gain = H(before) − weighted average of entropies after',
+  ),
+  moveTheThresholdAndCompareThe: localize(
+    'Sposta la soglia e confronta le due parti. Il cerchio rappresenta una mela e il triangolo una pera. Guarda il guadagno prima di scegliere.',
+    'Move the threshold and compare the two parts. The circle represents an apple and the triangle a pear. Look at the gain before choosing.',
+  ),
+  youHaveToRecognizeApplesAnd: localize(
+    'Devi riconoscere mele e pere da una fotografia. Puoi misurare soltanto la lunghezza in centimetri. Una domanda divide in due il cesto. Nei nuovi gruppi è più facile indovinare il frutto?',
+    'You have to recognize apples and pears from a photograph. You can only measure the length in centimeters. One question divides the basket in two. In the new groups, is it easier to guess the fruit?',
+  ),
+  whichQuestionBestSeparatesTheFruit: localize(
+    'Quale domanda separa meglio i frutti?',
+    'Which question best separates the fruit?',
+  ),
+  theDecisionTree: localize('L’albero di decisione', 'The decision tree'),
+  mackay26And411: localize(
+    'MacKay §§ 2.6 e 41.1 · Murphy I §§ 6.1–6.2 e 10.2 · Murphy II §§ 5.1–5.2',
+    'MacKay §§ 2.6 and 41.1 · Murphy I §§ 6.1–6.2 and 10.2 · Murphy II §§ 5.1–5.2',
+  ),
+  withQPTheDivergenceKl: localize(
+    'Con q = p la divergenza KL è zero. Rimane l’incertezza della prossima estrazione.',
+    'With q = p the divergence KL is zero. The uncertainty of the next draw remains.',
+  ),
+  whatProbabilityMinimizesTheAverageCost: localize(
+    'Quale probabilità minimizza il costo medio della scatola?',
+    'What probability minimizes the average cost of the box?',
+  ),
+  theModelLearnsOnlyOneParameter: localize(
+    'Il modello impara un solo parametro z. La sigmoide 1/(1+exp(−z)) lo trasforma in probabilità q. Il gradiente della perdita in bit è (q−p)/ln 2. Su dati reali, P di solito è ignota e stimiamo la perdita su nuovi esempi.',
+    'The model learns only one parameter z. The sigmoid 1/(1+exp(−z)) turns it into probability q. The gradient of the loss in bits is (q−p)/ln 2. On real data, P is usually unknown and we estimate the loss on new examples.',
+  ),
+  pIsTheDistributionOfThe: localize(
+    'P è la distribuzione della scatola, nota in questo esempio. Q è quella proposta dal modello. La cross-entropy è la sorpresa media calcolata con Q sugli esiti di P. La divergenza KL misura l’eccesso rispetto all’entropia di P. Con logaritmi in base due si misura in bit.',
+    'P is the distribution of the box, known in this example. Q is the one proposed by the model. Cross-entropy is the mean surprise calculated with Q on P outcomes. The KL divergence measures excess with respect to P entropy. With logarithms in base two is measured in bits.',
+  ),
+  changeTheInitialConfidenceAndStart: localize(
+    'Cambia la fiducia iniziale e avvia l’apprendimento. Guarda quale parte del costo rimane anche se il modello trova la probabilità giusta.',
+    'Change the initial confidence and start learning. See what part of the cost remains even if the model finds the right probability.',
+  ),
+  inOneBoxEightOutOf: localize(
+    'In una scatola, otto biglie su dieci sono blu. Un modello sceglie sempre il blu, ma deve anche dichiarare quanto ne è convinto. Il 60% e il 99% danno la stessa scelta. Quando esce una biglia gialla, la seconda previsione costa molto di più.',
+    'In one box, eight out of ten marbles are blue. A model always chooses blue, but must also declare how convinced he is. 60% and 99% give the same choice. When a yellow marble comes out, the second prediction costs much more.',
+  ),
+  areTwoCorrectPredictionsEquallyGood: localize(
+    'Due previsioni giuste valgono lo stesso?',
+    'Are two correct predictions equally good?',
+  ),
+  learningInBits: localize('Imparare in bit', 'Learning in bits'),
+  mackayCh44MurphyI8: localize(
+    'MacKay cap. 44 · Murphy I §§ 8.4 e 11.2 · Murphy II § 15.2',
+    'MacKay ch. 44 · Murphy I §§ 8.4 and 11.2 · Murphy II § 15.2',
+  ),
+  theGapIsNegativeSoThe: localize(
+    'Lo scarto è negativo, quindi il gradiente è negativo. Sottraendolo aumenti il peso.',
+    'The gap is negative, so the gradient is negative. Subtracting it increases weight.',
+  ),
+  itRises: localize('Aumenta', 'It rises'),
+  itStaysTheSame2: localize('Resta identico', 'It stays the same'),
+  itFalls: localize('Diminuisce', 'It falls'),
+  theEstimateIsTooLowAnd: localize(
+    'La stima è troppo bassa e x è positivo. Con un piccolo passo come cambia w?',
+    'The estimate is too low and x is positive. With a small step how does it change w?',
+  ),
+  thisLossIsInSquareMinutes: localize(
+    'Questa perdita è in minuti quadrati. Per interpretarla come costo informativo dovremmo scegliere un modello del rumore e una precisione di misura. La prossima lezione parte direttamente dalle probabilità.',
+    'This loss is in square minutes. To interpret it as an information cost we should choose a noise model and measurement accuracy. The next lesson starts directly from the odds.',
+  ),
+  isThePredictionAndYThe: localize(
+    'ŷ è la stima e y la misura. Il quadrato rende costosi gli scarti grandi. Il gradiente è la pendenza della perdita rispetto al peso. η, il tasso di apprendimento, decide la lunghezza del passo. Qui usiamo un esempio alla volta.',
+    'ŷ is the prediction and y the measurement. Squaring makes large errors expensive. The gradient measures the slope of the loss with respect to the weight. The learning rate η controls the step size.',
+  ),
+  wxLY2WW: localize(
+    'ŷ = wx     L = (ŷ − y)² / 2     w nuovo = w − η(ŷ − y)x',
+    'ŷ = wx     L = (ŷ − y)² / 2     w′ = w − η(ŷ − y)x',
+  ),
+  followTheFirstExampleUntilThe: localize(
+    'Segui il primo esempio fino alla correzione del peso. Poi confronta due velocità di apprendimento sullo stesso esempio.',
+    'Follow the first example until the weight changes. Then compare two learning rates on the same example.',
+  ),
+  aLabEstimatesTheMinutesIt: localize(
+    'Un laboratorio stima i minuti necessari per confezionare x pacchi. Assume che ogni pacco richieda w minuti e che a zero pacchi corrisponda zero tempo. Per due pacchi osserva un tempo di sei minuti. Con w uguale a uno ne aveva previsti due.',
+    'A lab estimates the minutes it takes to pack x parcels. Assumes that each package takes minutes and that zero packs corresponds zero time. For two packages, observe a time of six minutes. With w equal to one he had two.',
+  ),
+  howDoYouCorrectANumerical: localize(
+    'Come si corregge una previsione numerica?',
+    'How do you correct a numerical prediction?',
+  ),
+  aLineThatLearns: localize('La retta che impara', 'A line that learns'),
+  with50RandomBitFlipsBoth: localize(
+    'Con inversioni casuali al 50% entrambe le letture sono ugualmente probabili per ciascuno stato del motore.',
+    'With 50% random bit flips, both readings are equally likely for each engine state.',
+  ),
+  whenItAlwaysWorks: localize('Quando funziona sempre', 'When it always works'),
+  whenItFlipsAtRandomHalf: localize(
+    'Quando inverte una volta su due a caso',
+    'When it flips at random half the time',
+  ),
+  whenItAlwaysFlips: localize('Quando inverte sempre', 'When it always flips'),
+  whenDoesTheIndicatorGiveNo: localize(
+    'Quando la spia non dà alcuna informazione?',
+    'When does the indicator give no information?',
+  ),
+  aVariableCanBeUsefulEven: localize(
+    'Una variabile può essere utile anche se indica una relazione inversa. In un albero possiamo misurare in bit quanto ci aiuta una domanda.',
+    'A variable can be useful even if it indicates an inverse relationship. In a tree we can measure in bits how much a question helps us.',
+  ),
+  xIsTheEngineAndY: localize(
+    'X è il motore e Y la spia. H(X | Y) è l’incertezza che rimane in media quando conosci Y. La differenza è l’informazione mutua. Qui i due stati sono equiprobabili e le inversioni sono simmetriche, quindi I = 1 − H₂(p).',
+    'X is the engine and Y is the indicator. H(X ∣ Y) is the uncertainty left about X once you have seen Y.',
+  ),
+  try1050And100Reversals: localize(
+    'Prova il 10%, il 50% e il 100% di inversioni. Confronta quanto sai prima e dopo aver guardato la spia.',
+    'Try 10%, 50% and 100% reversals. Compare how much you know before and after watching the indicator.',
+  ),
+  anEngineRunsHalfTheTime: localize(
+    'Un motore è acceso per metà del tempo. Una spia segnala il suo stato, ma a volte lo inverte. Se la spia sbaglia sempre, puoi comunque usarla. Basta leggere il significato opposto.',
+    'An engine runs half the time. An indicator reports its state, but it sometimes shows the opposite. How much does seeing it light up tell you?',
+  ),
+  whatDoesAMachineSIndicator: localize(
+    'Quanto rivela la spia di un macchinario?',
+    'What does a machine’s indicator light reveal?',
+  ),
+  mutualInformation: localize('Informazione mutua', 'Mutual information'),
+  mackayChs19And11: localize(
+    'MacKay capp. 1, 9 e 11 · Murphy II § 5.3',
+    'MacKay chs. 1, 9 and 11 · Murphy II § 5.3',
+  ),
+  twoOutOfThreeCorrectCopies: localize(
+    'Due copie corrette su tre bastano. Se due sono invertite, il voto è sbagliato.',
+    'Two out of three correct copies are enough. If two are reversed, the vote is wrong.',
+  ),
+  three: localize('Tre', 'Three'),
+  two: localize('Due', 'Two'),
+  one: localize('Una', 'One'),
+  withThreeCopiesHowManyBit: localize(
+    'Con tre copie, quante inversioni puoi sempre correggere a maggioranza?',
+    'With three copies, how many bit flips can you always correct?',
+  ),
+  toProtectABitYouSent: localize(
+    'Per proteggere un bit hai inviato tre bit. La compressione elimina ridondanza prevedibile, la protezione del canale ne introduce di controllata.',
+    'To protect a bit you sent three bits. The compression eliminates predictable redundancy, the protection of the channel introduces it of controll.',
+  ),
+  ifTheThreeBitFlipsAre: localize(
+    'Se le tre inversioni sono indipendenti e ciascuna ha probabilità p, gli errori decisivi sono due oppure tre. Due inversioni possono colpire tre coppie diverse. Tutte e tre insieme hanno probabilità p³.',
+    'If the three bit flips are independent and each has probability p, the decisive errors are two or three. Two bit flips can affect three different pairs. All three together have p³ odds.',
+  ),
+  pFinalError3p1P: localize('P(errore finale) = 3p²(1−p) + p³', 'P(final error) = 3p²(1−p) + p³'),
+  changeWhichCopiesGetCorruptedFollow: localize(
+    'Cambia le copie disturbate. Segui prima un errore, poi due. Cerca il punto in cui la maggioranza diventa ingannevole.',
+    'Change which copies get corrupted. Follow one error, then two. When does a majority vote become misleading?',
+  ),
+  aSensorSends1ToSay: localize(
+    'Un sensore invia 1 per dire che una porta è aperta. Un disturbo può trasformarlo in 0. Se lo stesso segnale viaggia tre volte, il destinatario può scegliere la risposta più frequente.',
+    'A sensor sends 1 to say that a door is open. A disorder can turn it into 0. If the same signal travels three times, the recipient can choose the most frequent response.',
+  ),
+  canYouRecoverASignalAfter: localize(
+    'Come recuperi un segnale che si è capovolto?',
+    'Can you recover a signal after a bit flip?',
+  ),
+  aNoisyChannel: localize('Il canale rumoroso', 'A noisy channel'),
+  mackay32And62: localize(
+    'MacKay §§ 3.2 e 6.2 · Murphy I § 6.1.4 · Murphy II § 5.2.4',
+    'MacKay §§ 3.2 and 6.2 · Murphy I § 6.1.4 · Murphy II § 5.2.4',
+  ),
+  theEntropyOfTheSingleFrequencies: localize(
+    'L’entropia delle frequenze singole è uguale. Cambiano le transizioni, quindi le previsioni del modello con memoria.',
+    'The entropy of the single frequencies is the same. Change the transitions, then the predictions of the model with memory.',
+  ),
+  theModelUsesThePreviousSymbol: localize(
+    'Il modello usa il simbolo precedente',
+    'The model uses the previous symbol',
+  ),
+  zeroCostsLess: localize('Lo zero pesa meno', 'Zero costs less'),
+  theSymbolCountChanges: localize('Cambia il numero di simboli', 'The symbol count changes'),
+  whyDoesTheOrderCountEven: localize(
+    'Perché l’ordine conta, anche con lo stesso numero di zeri e di uni?',
+    'Why does the order count, even with the same number of zeros and uni?',
+  ),
+  theRecipientKnowsTheLengthAnd: localize(
+    'Il destinatario conosce la lunghezza e la regola. Per ogni prefisso mostriamo il codice che lo chiude in quel momento. Il numero intero di bit può superare il costo ideale, e una previsione inadatta può allungare il messaggio.',
+    'The recipient knows the length and the rule. For each prefix we show the code that closes it at that time. The whole number of bits can exceed the ideal cost, and an unsuitable prediction can lengthen the message.',
+  ),
+  qIsThePredictionMadeBefore: localize(
+    'q è la previsione fatta prima di leggere il simbolo. Dopo ciascun 0 o 1 contiamo separatamente gli esiti successivi. Partiamo con un conteggio virtuale per esito, la regola di Laplace. La codifica aritmetica restringe un intervallo in proporzione alla probabilità osservata. Un codice binario individua un intervallo ancora più piccolo al suo interno.',
+    'q is the prediction made before reading the symbol. After each 0 or 1 we count the subsequent results separately. We start with a virtual count by outcome, the Laplace rule. Arithmetic encoding narrows a range in proportion to the probability observed. A binary code detects an even smaller range within it.',
+  ),
+  idealCostSumOfLogQ: localize(
+    'Costo ideale = somma di −log₂ q(simbolo | passato)',
+    'Ideal cost = sum of −log₂ q(symbol ∣ past)',
+  ),
+  compareAlternatingAndShuffledAtThe: localize(
+    'Confronta Alternata e Mescolata alla fine della sequenza. Entrambe contengono sei zeri e sei uni. Premi Decodifica per controllare che ogni simbolo sia tornato al suo posto.',
+    'Compare Alternating and Shuffled at the end of the sequence. Each contains six zeros and six ones. Press Decode to check that each symbol returns to its original position.',
+  ),
+  aLampTurnsOnAndOff: localize(
+    'Una lampada si accende e si spegne. Scrivi 1 quando è accesa e 0 quando è spenta. Se l’alternanza è regolare puoi prevedere il prossimo segnale osservando l’ultimo. Anche un ricevitore lontano può imparare la stessa regola.',
+    'A lamp turns on and off. Write 1 when it is on and 0 when it is turned off. If the alternation is regular you can predict the next signal by looking at the last. Even a distant receiver can learn the same rule.',
+  ),
+  doTwelveSymbolsAlwaysRequireTwelve: localize(
+    'Dodici simboli richiedono sempre dodici bit?',
+    'Do twelve symbols always require twelve bits?',
+  ),
+  predictionAndCompression: localize('Prevedere per comprimere', 'Prediction and compression'),
+  aProduces8BrokenAndB: localize(
+    'A produce 8 rotti e B ne produce 6. Sapendo che il biscotto è rotto, restano 14 candidati.',
+    'A produces 8 broken and B produces 6. Knowing that the biscuit is broken, 14 candidates remain.',
+  ),
+  value6OutOf14: localize('6 su 14', '6 out of 14'),
+  value8OutOf14: localize('8 su 14', '8 out of 14'),
+  value8OutOf80: localize('8 su 80', '8 out of 80'),
+  withTheInitialProduction8020: localize(
+    'Con la produzione iniziale 80/20, quanti biscotti rotti provengono da A sul totale dei rotti?',
+    'With the initial production 80/20, how many broken biscuits come from A on the total of the broken?',
+  ),
+  aProbabilisticClassifierUsesObservedClues: localize(
+    'Un classificatore probabilistico usa gli indizi osservati per aggiornare il peso delle possibili classi.',
+    'A probabilistic classifier uses observed clues to update the probability of each possible class.',
+  ),
+  theBarReadsKnowingThatBefore: localize(
+    'La barra si legge “sapendo che”. Prima dell’indizio, la probabilità di A coincide con la sua quota di produzione. La verosimiglianza è la probabilità del danno se conosci il forno. Dopo l’indizio confronti soltanto i biscotti rotti. Il risultato è la probabilità a posteriori.',
+    'The bar reads “knowing that”. Before the clue, the probability of A coincides with its production share. The likelihood is the probability of the damage if you know the oven. After the clue, compare only the broken biscuits. The result is the probability in retrospect.',
+  ),
+  pABrokenPBrokenA: localize(
+    'P(A | rotto) = P(rotto | A) P(A) / P(rotto)',
+    'P(A ∣ broken) = P(broken ∣ A) P(A) / P(broken)',
+  ),
+  followTheTwoBranchesCountBroken: localize(
+    'Segui i due rami. Conta i biscotti rotti prima di guardare le percentuali finali. Poi distribuisci la produzione in parti uguali.',
+    'Follow the two branches. Count broken biscuits before you look at the final percentages. Then distribute the production in equal parts.',
+  ),
+  twoOvensProduceTogether100Biscuits: localize(
+    'Due forni producono insieme 100 biscotti. A ne prepara 80 e ne rompe uno su dieci. B ne prepara 20 e ne rompe tre su dieci. Hai pescato a caso un biscotto rotto. Il forno più maldestro è anche il colpevole più probabile?',
+    'Two ovens produce together 100 biscuits. A prepares 80 and breaks one in ten. B prepares 20 and breaks three out of ten. You randomly caught a broken biscuit. Is the most clumsy oven also the most likely culprit?',
+  ),
+  whichOvenBakedTheBrokenBiscuit: localize(
+    'Da quale forno viene il biscotto rotto?',
+    'Which oven baked the broken biscuit?',
+  ),
+  bayesRule: localize('La regola di Bayes', 'Bayes’ rule'),
+  youAlreadyKnowTheNextOutcome: localize(
+    'Conosci già il prossimo esito. Nessuna domanda è necessaria.',
+    'You already know the next outcome. No question is required.',
+  ),
+  infinite: localize('Infinita', 'Infinite'),
+  aCoinAlwaysLandsHeadsWhat: localize(
+    'Una moneta mostra sempre testa. Qual è la sua entropia?',
+    'A coin always lands heads. What is its entropy?',
+  ),
+  theProbabilityDescribesWhatMightHappen: localize(
+    'La probabilità descrive ciò che potrebbe accadere. L’entropia riassume quanto resta da indovinare. In un classificatore con due classi vale lo stesso ragionamento.',
+    'The probability describes what might happen. Entropy summarizes what remains to be guessed. In a classister with two classes the same reasoning applies.',
+  ),
+  hIsEntropyMultiplyTheSurprise: localize(
+    'H è l’entropia. Moltiplica la sorpresa di ciascun esito per la sua probabilità e somma. Un esito impossibile contribuisce zero alla media. La curva raggiunge 1 bit quando testa e croce sono equiprobabili.',
+    'H is entropy. Multiply the surprise of each outcome by its probability, then add. An impossible outcome contributes zero to the average.',
+  ),
+  setTheProbabilityOfHeadsTo: localize(
+    'Sposta la probabilità di testa al 50%, poi al 95%. Confronta la sorpresa della singola croce con la media su molti lanci.',
+    'Set the probability of heads to 50%, then to 95%. Compare the surprise of tails with the average over many tosses.',
+  ),
+  oneCoinAlmostAlwaysLandsHeads: localize(
+    'Una moneta dà quasi sempre testa. La croce ti sorprende molto, ma la vedi raramente. Per misurare l’incertezza prima del lancio bisogna tenere conto di entrambi gli esiti e di quanto spesso si presentano.',
+    'One coin almost always lands heads. Tails may be a huge surprise, yet on most tosses you learn very little. How do you weigh the two outcomes?',
+  ),
+  whichCoinIsHarderToPredict: localize(
+    'Quale moneta è più difficile da prevedere?',
+    'Which coin is harder to predict?',
+  ),
+  surpriseAndEntropy: localize('Sorpresa ed entropia', 'Surprise and entropy'),
+  fourHalvingsTakeYouFrom16: localize(
+    'Con quattro dimezzamenti si passa da 16 a 8, poi a 4, a 2 e infine a 1.',
+    'Four halvings take you from 16 to 8, then 4, then 2 and finally 1.',
+  ),
+  howManyBalancedQuestionsSufficeFor: localize(
+    'Se i cassetti equiprobabili fossero 16, quante domande bilanciate basterebbero?',
+    'How many balanced questions suffice for 16 equally likely drawers?',
+  ),
+  aDecisionTreeWorksInMuch: localize(
+    'Un albero di decisione fa qualcosa di simile. Cerca una domanda che riduca molto l’incertezza sulle risposte.',
+    'A decision tree works in much the same way. It looks for a question that removes as much uncertainty as possible.',
+  ),
+  theLetterPIsTheProbability: localize(
+    'La lettera p indica la probabilità assegnata all’esito prima di osservarlo. Il logaritmo in base due conta quanti dimezzamenti servono per passare da 1 a p. Un esito con probabilità 1/8 vale 3 bit. Ogni risposta qui vale un bit perché elimina esattamente metà delle alternative equiprobabili.',
+    'The letter p is the probability assigned to the outcome before you observe it. The base-two logarithm counts the halvings needed to get from 1 to p. A certain outcome costs zero bits.',
+  ),
+  surpriseLogP: localize('Sorpresa = −log₂ p', 'Surprise = −log₂ p'),
+  chooseADrawerAndPressStep: localize(
+    'Scegli un cassetto e premi Passo. Prima di ogni risposta prova a dire quanti cassetti resteranno. Poi cambia nascondiglio.',
+    'Choose a drawer and press Step. Before each answer, predict how many drawers will remain. Then hide the key somewhere else.',
+  ),
+  youHaveEightIdenticalDrawersAnd: localize(
+    'Hai otto cassetti identici e una sola chiave. Una persona sa dov’è e può rispondere solo sì o no. Chiedi se la chiave è in un cassetto con numero maggiore di quattro. Dopo la risposta restano quattro possibilità.',
+    'You have eight identical drawers and one key. A person knows where he is and can only answer yes or no. Ask if the key is in a drawer with more than four. After the answer, there are four possibilities left.',
+  ),
+  whichDrawerHoldsTheKey: localize(
+    'Quale cassetto contiene la chiave?',
+    'Which drawer holds the key?',
+  ),
+  theFirstBit: localize('Il primo bit', 'The first bit'),
+  followTheSignalAndTheGradient: localize(
+    'Segui il segnale e il gradiente in una rete. Genera una sequenza a partire dalle probabilità apprese.',
+    'Follow the signal and the gradient through a network. Generate a new rhythm from a recording.',
+  ),
+  whereDoesTheNextPredictionCome: localize(
+    'Come nasce la previsione successiva?',
+    'Where does the next prediction come from?',
+  ),
+  neuralNetworksAndGeneration: localize(
+    'Reti neurali e generazione',
+    'Neural networks and generation',
+  ),
+  networks: localize('Reti', 'Networks'),
+  formGroupsCombineCluesAlongA: localize(
+    'Forma gruppi, combina indizi lungo un grafo e scopri quando un modello impara a memoria.',
+    'Form groups, combine clues along a graph, and find out when a model learns by heart.',
+  ),
+  whatStructureLiesHiddenInThe: localize(
+    'Quale struttura si nasconde nei dati?',
+    'What structure lies hidden in the data?',
+  ),
+  clustersGraphsAndComplexity: localize(
+    'Gruppi, grafi e complessità',
+    'Clusters, graphs and complexity',
+  ),
+  structures: localize('Strutture', 'Structures'),
+  moveALineComparePredictionsAnd: localize(
+    'Muovi una retta, confronta due previsioni e scegli come dividere i dati in un albero.',
+    'Move a line, compare predictions and decide how to split a basket of fruit.',
+  ),
+  howDoesAMachineLearnFrom: localize(
+    'Come impara una macchina dai suoi errori?',
+    'How does a machine learn from its mistakes?',
+  ),
+  modelsAndPredictions: localize('Modelli e previsioni', 'Models and predictions'),
+  models: localize('Modelli', 'Models'),
+  flipBitsInTransitMeasureHow: localize(
+    'Altera i bit durante il viaggio. Misura quanto il segnale ricevuto rivela di quello originale.',
+    'Flip bits in transit. Measure how much the receiver can still learn.',
+  ),
+  canYouTrustANoisyMessage: localize(
+    'Puoi fidarti di un messaggio disturbato?',
+    'Can you trust a noisy message?',
+  ),
+  communicationAndNoise: localize('Comunicazione e rumore', 'Communication and noise'),
+  channels: localize('Canali', 'Channels'),
+  updateAPredictionUsingBayesRule: localize(
+    'Aggiorna una previsione con Bayes. Usa ciò che hai imparato per inviare un messaggio più corto.',
+    'Update a prediction using Bayes’ rule. Use what you learn to send a shorter message.',
+  ),
+  whatCanYouLearnFromA: localize(
+    'Quanto puoi imparare da un indizio?',
+    'What can you learn from a clue?',
+  ),
+  inferenceAndCompression: localize('Inferenza e compressione', 'Inference and compression'),
+  inference: localize('Inferenza', 'Inference'),
+  countTheChoicesThenTryA: localize(
+    'Conta le scelte, poi prova una moneta sbilanciata. Scoprirai che cosa misura un bit.',
+    'Count the choices, then try a biased coin. See how the probability of an outcome determines its surprise.',
+  ),
+  howManyQuestionsDoYouNeed: localize(
+    'Quante domande servono per trovare una chiave?',
+    'How many questions do you need to find a key?',
+  ),
+  informationAndProbability: localize('Informazione e probabilità', 'Information and probability'),
+  foundations: localize('Fondamenti', 'Foundations'),
+};

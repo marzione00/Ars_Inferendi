@@ -2,6 +2,11 @@
 <html lang="it">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <link rel="alternate" hreflang="it" href="../assistente/">
+  <link rel="alternate" hreflang="en" href="../en/assistente/">
+  <script defer src="../assets/common/language.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dal testo all’assistente · Ars Inferendi</title>
   <meta name="description" content="Quando è giusto rispondere «Non lo so»? Una biblioteca ha pubblicato orari incompleti. Proviamo a insegnare a un modello a rispondere, a leggere una fonte e a fermarsi quando la risposta manca.">
@@ -26,6 +31,10 @@
   <a class="brand" href="../#inizio"><img src="../assets/images/mark.svg" alt="" width="32" height="32"><span>Ars <strong>Inferendi</strong></span></a>
   <nav class="languages" aria-label="Laboratori">
     <a href="../#bit">Fondamenti</a><a href="../#bayes">Inferenza</a><a href="../#canale">Canali</a><a href="../#regressione">Modelli</a><a href="../#gruppi">Strutture</a><a href="../#rete">Reti</a><a href="../#percorso" aria-current="location">LLM</a>
+  </nav>
+  <nav class="locale" aria-label="Lingua">
+    <a lang="it" hreflang="it" href="../assistente/" aria-label="Italiano" aria-current="page">IT</a>
+    <a lang="en" hreflang="en" href="../en/assistente/" aria-label="English">EN</a>
   </nav>
   <a class="tongue" href="../#guida">Guida</a><button class="quiet js" id="theme">Tema chiaro</button>
 </header>

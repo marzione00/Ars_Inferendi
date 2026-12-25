@@ -1,0 +1,67 @@
+// Ogni processo carica i moduli una sola volta nella lingua specificata.
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+
+const language = process.argv[2];
+assert.ok(['it', 'en'].includes(language));
+globalThis.document = { documentElement: { lang: language } };
+const { chapters } = await import('../assets/indice.js');
+const { lessons, units } = await import('../assets/lessons.js');
+const { settings, traces } = await import('../assets/experiments.js');
+const { stages } = await import('../assets/fasi.js');
+const { pages } = await import('../assets/pages.js');
+const { choices } = await import('../assets/percorso/modello.js');
+const { corpus } = await import('../assets/percorso/testo.js');
+const { retrieve } = await import('../assets/percorso/assistente.js');
+
+assert.equal(
+  retrieve(language === 'en' ? 'When does it open on Tuesday?' : 'Quando apre martedì?'),
+  1,
+);
+const result = { chapters, choices, corpus, pages: Object.keys(pages), labs: {} };
+for (const id of units.flatMap((unit) => unit[4])) {
+  const { name, question, intro, try: task, quiz } = lessons[id];
+  const [prompt, answers, correct, reason] = quiz;
+  for (const text of [name, question, intro, task, prompt, reason, ...answers]) {
+    assert.ok(typeof text === 'string' && text.trim(), id);
+    assert.doesNotMatch(text, /undefined|NaN|<script\b/, id);
+  }
+  assert.ok(answers[correct], id);
+  const [, low, high, step, initial] = settings[id];
+  const values = Array.isArray(low)
+    ? low.map((_, i) => i)
+    : Array.from({ length: Math.round((high - low) / step) + 1 }, (_, i) =>
+        Number((low + i * step).toFixed(4)),
+      );
+  const geometry = createHash('sha256');
+  let frames = 0;
+  for (const value of values) {
+    const trace = traces[id](value, 1);
+    const steps = stages(id, trace.length);
+    assert.ok(steps.length >= 2 && steps.every((stage) => stage.name), id);
+    geometry.update(JSON.stringify(steps.map(({ pos, icon }) => [pos, icon])));
+    for (const frame of trace) {
+      frames++;
+      for (const field of ['name', 'body', 'diagram', 'calc']) {
+        assert.ok(frame[field]?.length, id + ' ' + field);
+        assert.doesNotMatch(frame[field], /NaN|undefined|Infinity|<script\b|style\s*=/, id);
+      }
+      // Le dimensioni tipografiche dipendono dalla lingua. Le geometrie dei dati no.
+      geometry.update(frame.diagram.replace(/<text\b[^>]*>[\s\S]*?<\/text>/g, ''));
+      geometry.update(JSON.stringify([frame.code, frame.sequence]));
+    }
+  }
+  result.labs[id] = {
+    name,
+    question,
+    check: {
+      values,
+      initial,
+      correct,
+      answers: answers.length,
+      frames,
+      geometry: geometry.digest('hex'),
+    },
+  };
+}
+process.stdout.write(JSON.stringify(result));

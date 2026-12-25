@@ -1,86 +1,105 @@
-import {entropy} from '../assets/experiments.js';
+import { copy } from '../assets/i18n/calcoli.js';
+import { entropy } from '../assets/experiments.js';
 
-export const surprise = p => p === 0 ? Infinity : Math.log2(1 / p);
+export const surprise = (p) => (p === 0 ? Infinity : Math.log2(1 / p));
 export function parts(p) {
-  return [p, 1-p].map(probability => ({
-    probability, cost: surprise(probability),
-    contribution: probability === 0 ? 0 : probability * surprise(probability)
+  return [p, 1 - p].map((probability) => ({
+    probability,
+    cost: surprise(probability),
+    contribution: probability === 0 ? 0 : probability * surprise(probability),
   }));
 }
 export function lookup(secret) {
-  let lo=1, hi=8, code='';
-  const frames=[{lo, hi, code}];
-  while (lo<hi) {
-    const mid=(lo+hi-1)/2;
-    const right=secret>mid;
-    code+=right?'1':'0';
-    if (right) lo=mid+1;
-    else hi=mid;
-    frames.push({lo,hi,mid,right,code});
+  let lo = 1,
+    hi = 8,
+    code = '';
+  const frames = [{ lo, hi, code }];
+  while (lo < hi) {
+    const mid = (lo + hi - 1) / 2;
+    const right = secret > mid;
+    code += right ? '1' : '0';
+    if (right) lo = mid + 1;
+    else hi = mid;
+    frames.push({ lo, hi, mid, right, code });
   }
   return frames;
 }
 
 // Una serie riproducibile permette il confronto a parità di estrazioni.
 export function draws(seed, n) {
-  return Array.from({length:n},()=>{
-    seed=(Math.imul(seed,1664525)+1013904223)>>>0;
-    return seed / 2**32;
+  return Array.from({ length: n }, () => {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return seed / 2 ** 32;
   });
 }
 export function diary(samples, p) {
-  const sums=[0], rain=[0], news=[];
-  const two=parts(p);
+  const sums = [0],
+    rain = [0],
+    news = [];
+  const two = parts(p);
   for (const u of samples) {
-    const wet=u<p;
-    const cost=two[wet?0:1].cost;
-    news.push({wet,cost,u});
-    sums.push(sums.at(-1)+cost);
-    rain.push(rain.at(-1)+Number(wet));
+    const wet = u < p;
+    const cost = two[wet ? 0 : 1].cost;
+    news.push({ wet, cost, u });
+    sums.push(sums.at(-1) + cost);
+    rain.push(rain.at(-1) + Number(wet));
   }
-  return {sums, rain, news, h:entropy(p)};
+  return { sums, rain, news, h: entropy(p) };
 }
 export function month(wet) {
-  const raw='0'.repeat(11)+(wet?'1':'0')+'0'.repeat(18);
-  return {raw,code:wet?'1'+raw:'0'};
+  const raw = '0'.repeat(11) + (wet ? '1' : '0') + '0'.repeat(18);
+  return { raw, code: wet ? '1' + raw : '0' };
 }
 
 // r è la frequenza nel campione, p è il clima e q è la previsione.
 // Non sostituire p a r nel gradiente: all'algoritmo è noto solo il campione.
-export const rate=.25;
-export const logit=q=>Math.log(q/(1-q));
-export const sigmoid=w=>1/(1+Math.exp(-w));
-export const cross=(p,q)=>(p===0?0:p*surprise(q))+(p===1?0:(1-p)*surprise(1-q));
-export function model(w,r=rate) {
-  const q=sigmoid(w);
-  const loss=cross(r,q);
-  const grad=(q-r)/Math.LN2;
-  return {q,loss,extra:Math.max(0,loss-entropy(r)),grad,next:w-grad};
+export const rate = 0.25;
+export const logit = (q) => Math.log(q / (1 - q));
+export const sigmoid = (w) => 1 / (1 + Math.exp(-w));
+export const cross = (p, q) =>
+  (p === 0 ? 0 : p * surprise(q)) + (p === 1 ? 0 : (1 - p) * surprise(1 - q));
+export function model(w, r = rate) {
+  const q = sigmoid(w);
+  const loss = cross(r, q);
+  const grad = (q - r) / Math.LN2;
+  return { q, loss, extra: Math.max(0, loss - entropy(r)), grad, next: w - grad };
 }
 
-export const examples={
-  rocca:{name:'Rocca',p:.01,rain:1,n:100,wet:true},
-  porto:{name:'Porto',p:.5,rain:50,n:100,wet:true},
-  quattro:{name:'Quattro giorni',p:.25,rain:1,n:4,wet:true},
-  insolito:{name:'Rocca in dieci giorni',p:.01,rain:1,n:10,wet:true}
+export const examples = {
+  rocca: { name: 'Rocca', p: 0.01, rain: 1, n: 100, wet: true },
+  porto: { name: 'Porto', p: 0.5, rain: 50, n: 100, wet: true },
+  quattro: { name: copy.fourDays, p: 0.25, rain: 1, n: 4, wet: true },
+  insolito: { name: copy.tenDaysInRocca, p: 0.01, rain: 1, n: 10, wet: true },
 };
-export function observation(data,p,n){
-  if(!n)return null;
-  return {name:'Il tuo diario',p,n,rain:data.rain[n],wet:data.news[n-1].wet};
+export function observation(data, p, n) {
+  if (!n) return null;
+  return { name: copy.yourDiary, p, n, rain: data.rain[n], wet: data.news[n - 1].wet };
 }
-export function machine(sample,w){
-  const {p,n,rain,wet}=sample;
-  const r=rain/n;
-  const current=model(w,r);
-  const {q,next}=current;
-  const proposed=sigmoid(next);
-  const h=entropy(p),expected=cross(p,q);
-  return {...sample,...current,r,w,proposed,h,expected,
-    gap:Math.max(0,expected-h),estimated:cross(r,proposed),
-    future:cross(p,proposed),chance:wet?q:1-q,cost:surprise(wet?q:1-q)};
+export function machine(sample, w) {
+  const { p, n, rain, wet } = sample;
+  const r = rain / n;
+  const current = model(w, r);
+  const { q, next } = current;
+  const proposed = sigmoid(next);
+  const h = entropy(p),
+    expected = cross(p, q);
+  return {
+    ...sample,
+    ...current,
+    r,
+    w,
+    proposed,
+    h,
+    expected,
+    gap: Math.max(0, expected - h),
+    estimated: cross(r, proposed),
+    future: cross(p, proposed),
+    chance: wet ? q : 1 - q,
+    cost: surprise(wet ? q : 1 - q),
+  };
 }
 
 // Il primo giorno è piovoso, tutti i successivi sono di sole.
-export function contest(n){
-  return [.5,.01].map(q=>surprise(q)+(n-1)*surprise(1-q));
+export function contest(n) {
+  return [0.5, 0.01].map((q) => surprise(q) + (n - 1) * surprise(1 - q));
 }

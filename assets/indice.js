@@ -1,149 +1,80 @@
+import { copy } from './i18n/indice.js';
 export const chapters = [
   {
-    "path": "informazione",
-    "title": "Informazione, sorpresa ed entropia",
-    "labs": [
-      "bit",
-      "entropia"
-    ]
+    path: 'informazione',
+    title: copy.informationSurpriseAndEntropy,
+    labs: ['bit', 'entropia'],
   },
   {
-    "path": "inferenza",
-    "title": "Indizi, cause e probabilità",
-    "labs": [
-      "bayes",
-      "grafi"
-    ]
+    path: 'inferenza',
+    title: copy.cluesCausesAndProbability,
+    labs: ['bayes', 'grafi'],
   },
   {
-    "path": "compressione",
-    "title": "Prevedere per comprimere",
-    "labs": [
-      "compressione",
-      "complessita"
-    ]
+    path: 'compressione',
+    title: copy.predictionAndCompression,
+    labs: ['compressione', 'complessita'],
   },
   {
-    "path": "comunicazione",
-    "title": "Il segnale e il rumore",
-    "labs": [
-      "canale",
-      "mutua"
-    ]
+    path: 'comunicazione',
+    title: copy.signalAndNoise,
+    labs: ['canale', 'mutua'],
   },
   {
-    "path": "apprendimento",
-    "title": "Imparare dagli errori",
-    "labs": [
-      "regressione",
-      "classificazione"
-    ]
+    path: 'apprendimento',
+    title: copy.learningFromMistakes,
+    labs: ['regressione', 'classificazione'],
   },
   {
-    "path": "strutture",
-    "title": "Dividere e raggruppare",
-    "labs": [
-      "alberi",
-      "gruppi"
-    ]
+    path: 'strutture',
+    title: copy.splittingAndClustering,
+    labs: ['alberi', 'gruppi'],
   },
   {
-    "path": "generazione",
-    "title": "Dai neuroni alle sequenze",
-    "labs": [
-      "rete",
-      "generazione"
-    ]
+    path: 'generazione',
+    title: copy.fromNeuronsToSequences,
+    labs: ['rete', 'generazione'],
   },
   {
-    "path": "testo",
-    "title": "Dal testo alla previsione",
-    "labs": [
-      "ngrammi",
-      "smoothing",
-      "bpe",
-      "matrici",
-      "duplicati",
-      "perplessita"
-    ],
-    "question": "Chi abbaia, il cane o i cani?"
+    path: 'testo',
+    title: copy.fromTextToPrediction,
+    labs: ['ngrammi', 'smoothing', 'bpe', 'matrici', 'duplicati', 'perplessita'],
+    question: copy.whoIsBarkingOneDogOr,
   },
   {
-    "path": "strati",
-    "title": "Strati e rappresentazioni",
-    "labs": [
-      "derivata",
-      "xor",
-      "mlp",
-      "softmax",
-      "ottimizzatori",
-      "vettori"
-    ],
-    "question": "Che cosa impara una rete fra l’ingresso e la risposta?"
+    path: 'strati',
+    title: copy.layersAndRepresentations,
+    labs: ['derivata', 'xor', 'mlp', 'softmax', 'ottimizzatori', 'vettori'],
+    question: copy.whatDoesANetworkLearnBetween,
   },
   {
-    "path": "memoria",
-    "title": "La memoria di una sequenza",
-    "labs": [
-      "rnn",
-      "bptt",
-      "lstm",
-      "gru",
-      "encoder",
-      "additiva"
-    ],
-    "question": "Come arriva il plurale dai cani fino al verbo?"
+    path: 'memoria',
+    title: copy.memoryInASequence,
+    labs: ['rnn', 'bptt', 'lstm', 'gru', 'encoder', 'additiva'],
+    question: copy.howDoesThePluralInDogs,
   },
   {
-    "path": "transformer",
-    "title": "Dentro il Transformer",
-    "labs": [
-      "qkv",
-      "attenzione",
-      "causalita",
-      "teste",
-      "blocco",
-      "famiglie"
-    ],
-    "question": "Da «vicino» come si risale a «cane»?"
+    path: 'transformer',
+    title: copy.insideTheTransformer,
+    labs: ['qkv', 'attenzione', 'causalita', 'teste', 'blocco', 'famiglie'],
+    question: copy.howDoWeTraceVicinoBack,
   },
   {
-    "path": "gpt",
-    "title": "Un piccolo GPT in italiano",
-    "labs": [
-      "lessico",
-      "bersagli",
-      "forward",
-      "addestramento",
-      "campionamento",
-      "completa"
-    ],
-    "question": "Riuscirà a scegliere il verbo senza aver mai letto la frase?"
+    path: 'gpt',
+    title: copy.aTinyGptInItalian,
+    labs: ['lessico', 'bersagli', 'forward', 'addestramento', 'campionamento', 'completa'],
+    question: copy.canItChooseTheVerbWithout,
   },
   {
-    "path": "scala",
-    "title": "Alla scala degli LLM",
-    "labs": [
-      "dimensioni",
-      "rope",
-      "cache",
-      "gqa",
-      "esperti",
-      "quantizzazione"
-    ],
-    "question": "Perché una conversazione lunga occupa più memoria?"
+    path: 'scala',
+    title: copy.atTheScaleOfLlms,
+    labs: ['dimensioni', 'rope', 'cache', 'gqa', 'esperti', 'quantizzazione'],
+    question: copy.whyDoesALongConversationTake,
   },
   {
-    "path": "assistente",
-    "title": "Dal testo all’assistente",
-    "labs": [
-      "sft",
-      "lora",
-      "rlhf",
-      "dpo",
-      "rag",
-      "verifica"
-    ],
-    "question": "Quando è giusto rispondere «Non lo so»?"
-  }
+    path: 'assistente',
+    title: copy.fromTextToAssistant,
+    labs: ['sft', 'lora', 'rlhf', 'dpo', 'rag', 'verifica'],
+    question: copy.whenShouldAModelSayI,
+  },
 ];

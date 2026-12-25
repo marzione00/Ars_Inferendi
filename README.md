@@ -1,8 +1,12 @@
 # Ars Inferendi
 
-[Apri Ars Inferendi](https://marzione00.github.io/Ars_Inferendi/) · [Indice dei capitoli](https://marzione00.github.io/Ars_Inferendi/#libro) · [Percorso LLM](https://marzione00.github.io/Ars_Inferendi/#percorso)
+[Italiano](https://marzione00.github.io/Ars_Inferendi/) · [English](https://marzione00.github.io/Ars_Inferendi/en/) · [Indice dei capitoli](https://marzione00.github.io/Ars_Inferendi/#libro) · [Percorso LLM](https://marzione00.github.io/Ars_Inferendi/#percorso)
 
-Laboratori in italiano per imparare teoria dell’informazione, inferenza e apprendimento automatico. Ogni esperimento parte da un problema quotidiano. Cambia i dati, ferma il diagramma, esplora la formula e metti alla prova la tua intuizione.
+Laboratori in italiano e inglese per imparare teoria dell’informazione, inferenza e apprendimento automatico. Ogni esperimento parte da un problema quotidiano. Cambia i dati, ferma il diagramma, esplora la formula e metti alla prova la tua intuizione.
+
+[Standard di sviluppo e revisione](CONTRIBUTING.md) · [Sicurezza e segnalazioni](SECURITY.md)
+
+**English** · Read [the book](https://marzione00.github.io/Ars_Inferendi/en/#libro), follow [the LLM track](https://marzione00.github.io/Ars_Inferendi/en/#percorso) or [try the tiny GPT](https://marzione00.github.io/Ars_Inferendi/en/gpt/#banco). Explanations and controls are available in both languages. The training sentences stay in Italian so that the two editions use the same model. See the [contributor checklist](CONTRIBUTING.md#english-contributor-checklist).
 
 ## Il libro interattivo
 
@@ -69,6 +73,8 @@ Ogni aggiornamento di `main` avvia il flusso [Pubblica](https://github.com/marzi
 Le simulazioni usano JavaScript nel browser. In tre lezioni il codice Python equivalente segue il passo selezionato. Gli esempi Python si eseguono separatamente con Python 3. Nessun servizio esterno è necessario per i calcoli. Tema, ultima lezione ed esercizi risolti nei laboratori autonomi sono salvati nella memoria del browser.
 
 ## Verifiche
+
+Per riprodurre le verifiche di sviluppo usa Node.js 24, esegui `npm ci --ignore-scripts` e poi `npm run check`. Il formatter è l’unica dipendenza di sviluppo. Le verifiche eseguite prima della pubblicazione con `npm test` comprendono la parità fra le edizioni, i collegamenti, le risposte corrette, le geometrie di ogni fotogramma, le risorse distribuite e la politica di sicurezza.
 
 Con Node.js 20 o successivo esegui `npm test`. Il test percorre le impostazioni delle 56 lezioni e verifica la codifica e la ricostruzione di ogni sequenza binaria di lunghezza fra 1 e 12. Controlla inoltre il diario, i codici, la curva di entropia e il gradiente del predittore del capitolo 01. Il test della macchina confronta le stime su 2.020 configurazioni e verifica le probabilità di sei esempi linguistici contro il decoder. Le verifiche del libro coprono i collegamenti interni, gli esercizi e tutte le impostazioni delle sei animazioni supplementari, incluse le derivate numeriche dei due pesi.
 

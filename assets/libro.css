@@ -1,74 +1,278 @@
-.sheet{margin:22px 0 26px;border-top:1px solid var(--line-2);background:var(--surface)}
-.sheet table{width:100%;border-collapse:collapse;font-size:1.04rem;line-height:1.4}
-.sheet th,.sheet td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left}
-.sheet th[scope=col]{color:var(--gold);background:var(--raised)}
-.sheet td{color:var(--soft);font-variant-numeric:tabular-nums}
-.sheet tr:hover{background:var(--raised)}
-.prompt{padding:12px 18px;font-size:1.04rem;color:var(--on-cyan);border-left:3px solid var(--cyan);background:var(--cyan-bg)}
-.explain h3{margin:0 0 8px;font-size:1.24rem}
-.explain p{margin-top:0}
-.explain .number{font:500 1rem/1.6 var(--mono);color:var(--cyan);border-left:3px solid var(--cyan);background:var(--deep);padding:10px 14px;margin-top:12px}
-.lab .seek{padding-bottom:4px}
-.panel .bar{padding-bottom:9px}
-.panel .speed{margin-left:auto}
-.panel .param{gap:4px 8px}
-.panel .param input{margin:1px 0;min-width:100px}
-.panel .modes{padding:0 16px 16px}
-.panel details.source{margin:0 16px 16px;font-size:1rem}
-.source pre{background:var(--deep);padding:12px 10px;margin:12px 0;font:400 .9rem/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
-.source .running{background:var(--gold-bg);color:var(--gold)}
-.clima figcaption span{display:block}
-.formula-box .eq{font-size:clamp(1rem,2.1vw,1.32rem)}
-.formula-box .eq button{min-height:44px}
-@media (max-width:570px){
- .sheet table{font-size:.92rem}
- .sheet th,.sheet td{padding:9px 5px}
- .sheet th[scope=row]{max-width:7rem}
- .panel .param select{max-width:100%}
- .panel .speed{width:100%;text-align:center}
- .panel .bar{padding-bottom:12px}
- .panel .param input{flex-basis:100%}
- .explain .number{font-size:.93rem;padding:9px}
- .panel .modes{padding:0 10px 10px}
- .panel .modes button{flex:1}
- .clima figcaption span{max-width:100%}
- .gridpaper,.board{overflow:hidden}
+.sheet {
+  margin: 22px 0 26px;
+  border-top: 1px solid var(--line-2);
+  background: var(--surface);
 }
-@media print{
- .ready .playground.js,.ready .interactive.js{display:block!important}
- .panel .param,.panel .seek,.panel .source,.panel figcaption a{display:none!important}
- .panel .board svg{width:80%;max-width:400px}
- .sheet, .prompt{break-inside:avoid}
- .sheet table{font-size:10pt}
- .explain{padding:10px}
- .explain .number{font-size:10pt}
- .explain h3{font-size:12pt}
+.sheet table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1.04rem;
+  line-height: 1.4;
+}
+.sheet th,
+.sheet td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+.sheet th[scope='col'] {
+  color: var(--gold);
+  background: var(--raised);
+}
+.sheet td {
+  color: var(--soft);
+  font-variant-numeric: tabular-nums;
+}
+.sheet tr:hover {
+  background: var(--raised);
+}
+.prompt {
+  padding: 12px 18px;
+  font-size: 1.04rem;
+  color: var(--on-cyan);
+  border-left: 3px solid var(--cyan);
+  background: var(--cyan-bg);
+}
+.explain h3 {
+  margin: 0 0 8px;
+  font-size: 1.24rem;
+}
+.explain p {
+  margin-top: 0;
+}
+.explain .number {
+  font: 500 1rem/1.6 var(--mono);
+  color: var(--cyan);
+  border-left: 3px solid var(--cyan);
+  background: var(--deep);
+  padding: 10px 14px;
+  margin-top: 12px;
+}
+.lab .seek {
+  padding-bottom: 4px;
+}
+.panel .bar {
+  padding-bottom: 9px;
+}
+.panel .speed {
+  margin-left: auto;
+}
+.panel .param {
+  gap: 4px 8px;
+}
+.panel .param input {
+  margin: 1px 0;
+  min-width: 100px;
+}
+.panel .modes {
+  padding: 0 16px 16px;
+}
+.panel details.source {
+  margin: 0 16px 16px;
+  font-size: 1rem;
+}
+.source pre {
+  background: var(--deep);
+  padding: 12px 10px;
+  margin: 12px 0;
+  font: 400 0.9rem/1.6 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.source .running {
+  background: var(--gold-bg);
+  color: var(--gold);
+}
+.clima figcaption span {
+  display: block;
+}
+.formula-box .eq {
+  font-size: clamp(1rem, 2.1vw, 1.32rem);
+}
+.formula-box .eq button {
+  min-height: 44px;
+}
+@media (max-width: 570px) {
+  .sheet table {
+    font-size: 0.92rem;
+  }
+  .sheet th,
+  .sheet td {
+    padding: 9px 5px;
+  }
+  .sheet th[scope='row'] {
+    max-width: 7rem;
+  }
+  .panel .param select {
+    max-width: 100%;
+  }
+  .panel .speed {
+    width: 100%;
+    text-align: center;
+  }
+  .panel .bar {
+    padding-bottom: 12px;
+  }
+  .panel .param input {
+    flex-basis: 100%;
+  }
+  .explain .number {
+    font-size: 0.93rem;
+    padding: 9px;
+  }
+  .panel .modes {
+    padding: 0 10px 10px;
+  }
+  .panel .modes button {
+    flex: 1;
+  }
+  .clima figcaption span {
+    max-width: 100%;
+  }
+  .gridpaper,
+  .board {
+    overflow: hidden;
+  }
+}
+@media print {
+  .ready .playground.js,
+  .ready .interactive.js {
+    display: block !important;
+  }
+  .panel .param,
+  .panel .seek,
+  .panel .source,
+  .panel figcaption a {
+    display: none !important;
+  }
+  .panel .board svg {
+    width: 80%;
+    max-width: 400px;
+  }
+  .sheet,
+  .prompt {
+    break-inside: avoid;
+  }
+  .sheet table {
+    font-size: 10pt;
+  }
+  .explain {
+    padding: 10px;
+  }
+  .explain .number {
+    font-size: 10pt;
+  }
+  .explain h3 {
+    font-size: 12pt;
+  }
 }
 
-.cpu-controls{padding:16px}
-.cpu-controls label{font-weight:600;display:block;font-size:1rem}
-#prefisso,.cpu-controls select{display:block;width:100%;margin:6px 0 10px}
-#prefisso{border:1px solid var(--line-2);background:var(--field);color:var(--ink);font:500 1.24rem/1.45 var(--sans);padding:10px 12px}
-.cpu-settings{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 0}
-.cpu-settings label{min-width:0}
-.cpu-settings input{display:block;width:100%;margin:10px 0 0}
-.cpu-settings output{color:var(--cyan)}
-#ribbon{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-#ribbon span{border:1px solid var(--cyan-line);color:var(--cyan);font:500 .92rem/1.5 var(--mono);padding:5px 9px;background:var(--cyan-bg)}
-#avviso:empty{display:none}
-.cpu-controls .number{padding:12px 14px;font:500 1rem/1.6 var(--mono);color:var(--cyan);border-left:3px solid var(--cyan);margin:14px 0;background:var(--deep)}
-.inspect{font-size:1rem}
-.inspect .sheet{font-size:1rem;overflow:auto}
-.inspect .long{max-height:21rem}
-.inspect table{font-variant-numeric:tabular-nums}
-.inspect thead th{position:sticky;top:0;z-index:1}
-.weight{display:block;background:linear-gradient(90deg,var(--cyan-bg) var(--pct),transparent var(--pct))}
-#docs ol{margin:8px 0 12px;padding-left:28px}
-@media(max-width:540px){
- .cpu-controls{padding:10px}
- .cpu-settings{grid-template-columns:1fr;gap:5px}
- .cpu-controls .tools button{flex:auto}
- .inspect table{min-width:305px}
- .cpu-controls .number{font-size:.92rem}
- .sheet{overflow-x:auto}
+.cpu-controls {
+  padding: 16px;
+}
+.cpu-controls label {
+  font-weight: 600;
+  display: block;
+  font-size: 1rem;
+}
+#prefisso,
+.cpu-controls select {
+  display: block;
+  width: 100%;
+  margin: 6px 0 10px;
+}
+#prefisso {
+  border: 1px solid var(--line-2);
+  background: var(--field);
+  color: var(--ink);
+  font: 500 1.24rem/1.45 var(--sans);
+  padding: 10px 12px;
+}
+.cpu-settings {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 16px 0 0;
+}
+.cpu-settings label {
+  min-width: 0;
+}
+.cpu-settings input {
+  display: block;
+  width: 100%;
+  margin: 10px 0 0;
+}
+.cpu-settings output {
+  color: var(--cyan);
+}
+#ribbon {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+#ribbon span {
+  border: 1px solid var(--cyan-line);
+  color: var(--cyan);
+  font: 500 0.92rem/1.5 var(--mono);
+  padding: 5px 9px;
+  background: var(--cyan-bg);
+}
+#avviso:empty {
+  display: none;
+}
+.cpu-controls .number {
+  padding: 12px 14px;
+  font: 500 1rem/1.6 var(--mono);
+  color: var(--cyan);
+  border-left: 3px solid var(--cyan);
+  margin: 14px 0;
+  background: var(--deep);
+}
+.inspect {
+  font-size: 1rem;
+}
+.inspect .sheet {
+  font-size: 1rem;
+  overflow: auto;
+}
+.inspect .long {
+  max-height: 21rem;
+}
+.inspect table {
+  font-variant-numeric: tabular-nums;
+}
+.inspect thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.weight {
+  display: block;
+  background: linear-gradient(90deg, var(--cyan-bg) var(--pct), transparent var(--pct));
+}
+#docs ol {
+  margin: 8px 0 12px;
+  padding-left: 28px;
+}
+@media (max-width: 540px) {
+  .cpu-controls {
+    padding: 10px;
+  }
+  .cpu-settings {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+  .cpu-controls .tools button {
+    flex: auto;
+  }
+  .inspect table {
+    min-width: 305px;
+  }
+  .cpu-controls .number {
+    font-size: 0.92rem;
+  }
+  .sheet {
+    overflow-x: auto;
+  }
 }

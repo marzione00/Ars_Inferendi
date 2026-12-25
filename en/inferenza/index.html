@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <link rel="alternate" hreflang="it" href="../../inferenza/">
+  <link rel="alternate" hreflang="en" href="../../en/inferenza/">
+  <script defer src="../../assets/common/language.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clues, causes and probability · Ars Inferendi</title>
+  <meta name="description" content="Can a broken biscuit tell you which oven baked it? A biscuit from oven B is three times as likely to break as one from oven A. Yet more of the broken biscuits come from A. The puzzle hinges on which biscuits you count.">
+  <meta name="theme-color" content="#0c0b09">
+  <meta name="author" content="Marzio De Corato">
+  <link rel="icon" href="../../assets/images/mark.svg" type="image/svg+xml">
+  <link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+  <script src="../../assets/common/theme.js"></script>
+  <link rel="stylesheet" href="../../assets/common/fonts.css">
+  <link rel="stylesheet" href="../../assets/common/theme.css">
+  <link rel="stylesheet" href="../../assets/common/signature.css">
+  <link rel="stylesheet" href="../../assets/home/home.css">
+  <link rel="stylesheet" href="../../assets/ars.css">
+  <link rel="stylesheet" href="../../informazione/capitolo.css">
+  <link rel="stylesheet" href="../../assets/libro.css">
+  <script defer src="../../assets/common/background.js"></script>
+  <script type="module" src="../../assets/libro.js"></script>
+</head>
+<body id="inizio">
+<a class="skip" href="#lettura">Skip to text</a>
+<header class="top">
+  <a class="brand" href="../#inizio"><img src="../../assets/images/mark.svg" alt="" width="32" height="32"><span>Ars <strong>Inferendi</strong></span></a>
+  <nav class="languages" aria-label="Labs">
+    <a href="../#bit">Foundations</a><a href="../#bayes" aria-current="location">Inference</a><a href="../#canale">Channels</a><a href="../#regressione">Models</a><a href="../#gruppi">Structures</a><a href="../#rete">Networks</a><a href="../#percorso">LLM</a>
+  </nav>
+  <nav class="locale" aria-label="Language">
+    <a lang="it" hreflang="it" href="../../inferenza/" aria-label="Italiano">IT</a>
+    <a lang="en" hreflang="en" href="../../en/inferenza/" aria-label="English" aria-current="page">EN</a>
+  </nav>
+  <a class="tongue" href="../#guida">Guide</a><button class="quiet js" id="theme">Light theme</button>
+</header>
+<div id="avance" aria-hidden="true"></div>
+<main class="page">
+
+<header class="cover">
+    <div>
+      <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; Chapter 02</p>
+      <h1>Clues, causes<br><em>and probability</em></h1>
+      <p class="ask">Can a broken biscuit tell you which oven baked it?</p>
+      <p class="lead">A biscuit from oven B is three times as likely to break as one from oven A. Yet more of the broken biscuits come from A. The puzzle hinges on which biscuits you count.</p>
+      <div class="tools"><a class="button primary" href="#lettura">Start reading</a><a class="button" href="#laboratorio">Open the lab</a></div>
+    </div>
+    <figure class="clima">
+      <img src="tavola.svg" width="640" height="286" alt="Two ovens of a biscuit factory. Eight broken biscuits come from the first oven and six from the second.">
+      <figcaption><div><strong>Oven A</strong><span>80 biscuits · 8 broken</span></div><div><strong>Oven B</strong><span>20 biscuits · 6 broken</span></div></figcaption>
+    </figure>
+  </header>
+  <div class="reading-grid">
+    <aside class="rail" aria-label="Chapter navigation">
+      <details class="index" open>
+        <summary><span class="long-title">In this chapter</span><span class="short-title">Contents</span></summary>
+        <nav aria-label="Contents">
+          <a href="#lettura">A tray without labels</a>
+          <a href="#condizione">Which group are you watching?</a>
+          <a href="#regola">Rebuilding the Bayes rule</a>
+          <a href="#laboratorio">When does the verdict change?</a>
+          <a href="#bit">How much does the clue in bit weigh?</a>
+          <a href="#grafo">A clue that passes by</a>
+          <a href="#limiti">The risk of using the wrong table</a>
+          <a href="#verifica">Test the ideas</a>
+          <a href="#letture">Further reading</a>
+        </nav>
+      </details>
+      <div class="prefs js">
+        <label for="depth">Reading level</label>
+        <select id="depth">
+          <option value="1">Intuitive</option>
+          <option value="2" selected>Mathematical</option>
+          <option value="3">Advanced</option>
+        </select>
+        <p id="depth-note"></p>
+        <button id="print">Print chapter</button>
+      </div>
+    </aside>
+    <article>
+      <noscript><p>You can read the text, formulas and solutions without JavaScript. Enable it in your browser to animate the diagrams and run the experiments.</p></noscript>
+
+      <section id="lettura">
+        <h2>A tray without labels</h2>
+        <p>At the biscuit factory, the morning shift closes. There are a hundred biscuits left on the counter, all of the same shape. The head of shift mixed them before realizing that some broke. You pick up one at random, still covered by paper. Which oven will it come out of?</p>
+        <p>The register says that the oven A produced eighty biscuits and the oven B twenty. If you need to risk an answer, choose A. You have eighty in a hundred chances of guessing. Now open the paper. The biscuit's broken.</p>
+        <p>A colleague immediately indicates the oven B. He's right about an important fact. Among the biscuits of A breaks 10%, among those of B 30%. The damage is three times more frequent in B. But before you call the technician, there is still an account to do.</p>
+        <p>Imagine that you can rewind the conveyor belt and bring each biscuit back to its oven. Here is the full log of this batch.</p>
+        <div class="sheet"><table>
+          <tr><th scope="col">Origin</th><th scope="col">Broken</th><th scope="col">Integers</th><th scope="col">Total</th></tr>
+          <tr><th scope="row">Oven A</th><td>8</td><td>72</td><td>80</td></tr>
+          <tr><th scope="row">Oven B</th><td>6</td><td>14</td><td>20</td></tr>
+          <tr><th scope="row">Total</th><td>14</td><td>86</td><td>100</td></tr>
+        </table></div>
+        <p>Cover the column of intact biscuits. Fourteen candidates remain, eight from A and six from B. The new probability of A is 8/14, just over 57%. The evidence favours B, yet <strong>A is still the more likely source</strong>.</p>
+      </section>
+      <section id="condizione">
+        <h2>Which group are you watching?</h2>
+        <p>Start from the box containing 8. Divide it first by 80 and then by 14. The numerator remains the same. It is the denominator that decides which question you are solving.</p>
+        <p>If you know the biscuit comes from A, you're choosing from eighty pieces. If you know it's broken, you're choosing in fourteen. We will call this restriction of gaze <strong>conditioning</strong>. The vertical bar in the formula reads “knowing that”.</p>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="Likely to be broken, knowing it's from A. Look at the 80 pieces of A.">P(R ∣ A)</button> = 8/80 ≠ <button type="button" data-term="It's likely to come from A, knowing it's broken. Look at the 14 broken pieces.">P(A ∣ R)</button> = 8/14</div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
+        <p>One way to check the verse of the bar is to complete the phrase “among all the...” with what you find on your right. Of all the broken biscuits, how many are A's? It's a sensible question even though the oven left no visible mark.</p>
+        <figure class="panel compare" data-demo="inferenza">
+          <div class="strip">Select the population</div>
+          <div class="interactive js"></div>
+          <figcaption>Each disk represents a biscuit. A slit indicates the damage. Change the reference group and see which pieces remain on. The same box in the table can answer different questions.</figcaption>
+        </figure>
+        <details data-depth="2" open><summary>The Joint Probability</summary>
+        <p>Pick one biscuit from all one hundred. The probability that it comes from A <em>and</em> is broken is 8/100. This is the joint probability.</p>
+        <div class="eq">P(A ∩ R) = P(A) P(R ∣ A)<br>= 0.80 × 0.10 = 0.08</div>
+        <div class="eq">P(A ∩ R) = P(R) P(A ∣ R)<br>= 0.14 × (8/14) = 0.08</div>
+        <p>The symbol ∩ indicates that the two conditions are valid together. Both roads must have the same point of arrival. Equalizing the products and dividing by the probability of the clue you get the Bayes rule, as long as the clue has positive probability.</p>
+        </details>
+      </section>
+      <section id="regola">
+        <h2>Rebuilding the Bayes rule</h2>
+        <p>Another turn has just begun to produce. You can't count broken pieces yet, but you know the production proportions and images that break rates remain stable. How to reconstruct the table without having it in front?</p>
+        <p>Assign to each source an initial weight. It's called <strong>a priori probability</strong> and it indicates what you know before you open the card. Multiply all weight by the probability of the damage if that was the origin. This second quantity, seen as a function of the fixed clue hypothesis, is called <strong>verisimilitude</strong>.</p>
+        <p>For A you get 0.08. For B you get 0.20 × 0.30 = 0.06. The two weights add up to 0.14, the probability of encountering a broken biscuit in the entire production. To turn them into odds among the broken only, divide each by 0.14. This operation is <strong>normalization</strong>.</p>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="Probability in retrospect. It's the share of A after observing the damage.">P(A ∣ R)</button> = <button type="button" data-term="Verisimilitude. If the biscuit comes from A, the damage has a probability of 0.10.">P(R ∣ A)</button> · <button type="button" data-term="Probability a priori. The quota of A before opening the card is 0.80.">P(A)</button> / <button type="button" data-term="Evidence. The contributions of all the origins compatible with the damage are added.">P(R)</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
+        <p>The updated probability is called <strong>in retrospect</strong>. The sum of the two posters is one. It's a good check to perform every time you use Bayes.</p>
+      </section>
+      <section id="laboratorio">
+        <h2>When does the verdict change?</h2>
+        <p class="prompt">Reduce the production of A from 80 to 70 biscuits. Before starting the diagram, try to tell if the most likely oven will change. Breaking rates remain fixed.</p>
+        <figure class="panel lab" data-lesson="bayes">
+          <div class="strip">The path of biscuits <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>With 70 pieces of A you get 7 broken against 9 of B. The majority switch to B. With equal productions, B provides three-quarters of the broken pieces. <a href="../#bayes">Open the standalone lab</a></figcaption>
+        </figure>
+        <details data-depth="2" open><summary>The threshold of the draw</summary>
+        <p>We call <i>a</i> the quota produced by A. The tie occurs when the two contributions are equal. You don't need to calculate the denominator, because it's common.</p>
+        <div class="eq">0.10 a = 0.30 (1 − a)<br>0.40 a = 0.30<br>a = 0.75</div>
+        <p>The threshold falls between two cursor positions. With 75% of production, A makes up for exactly the fact that B breaks biscuits three times more often. On 200 pieces we would be 15 broken from each oven.</p>
+        </details>
+      </section>
+      <section id="bit">
+        <h2>How much does the clue in bit weigh?</h2>
+        <p>In the first chapter we used the logarithm to add up surprises. Here it allows us to add up evidence in favor of a hypothesis. Before the damage, for each B biscuit there are four of A. After the damage the ratio goes from 4 to 8/6, i.e. 4/3.</p>
+        <p>The clue divided by three the advantage of A. This division becomes a subtraction on the scale of the bits. If a second independent clue, once the oven was fixed, favors A of a factor of three, we would return to the initial situation.</p>
+        <details data-depth="3"><summary>Probability reports and subsequent tests</summary>
+        <p>By dividing the two Bayes formulas we get an upgrade of <em>odds</em>, the ratio of the probabilities of the hypotheses.</p>
+        <div class="eq">P(A ∣ R) / P(B ∣ R)<br>= [P(A) / P(B)] · [P(R ∣ A) / P(R ∣ B)]</div>
+        <p>Under two the initial advantage of A is log₂ 4 = 2 bits. The clue adds log₂(1/3) ≈ −1.585 bits. There remain about 0.415 bits in favor of A. The sign indicates the direction of the clue. It is a variation of the hypothesis ratio, distinct from the surprise of the ‘rotta’ event, which is worth −log₂ 0.14 ≈ 2.84 bits.</p>
+        <p>For a second observation you have to use its conditional probability even at the first, unless of conditional independence. Counting twice the same photograph of the biscuit would artificially swollen the trust.</p>
+        </details>
+      </section>
+      <section id="grafo">
+        <h2>A clue that passes by</h2>
+        <p>Let's get back to the weather. In a third city it rains 30% of the days. A camera frames a passerby and signals the presence of an umbrella. Those who look at the monitor want to know if it's raining outside. Between time and signal there is a hidden variable, the choice of the passer-by.</p>
+        <p>With the rain eight out of ten passers-by have an umbrella. With the sun he brings it one in ten. The camera is wrong in 10% of cases in both directions. Suppose, having fixed the presence of the umbrella, the accuracy of the detector is the same at any time.</p>
+        <p>Here is the meaning of the arrows in the <strong>graph</strong>. Time determines the chances of seeing an umbrella. The presence of the umbrella determines the probability of the signal. To rebuild the time, we walk this chain backwards.</p>
+        <details data-depth="2" open><summary>Two ways to a positive sign</summary>
+        <p>With the rain the passer-by can have the umbrella and be recognized, or not have it and cause a false alarm. The two possibilities are mutually exclusive. For this reason we add the products of the individual routes.</p>
+        <div class="eq">P(yes ∣ rain) = 0.8 × 0.9 + 0.2 × 0.1 = 0.74<br>P(yes ∣ sun) = 0.1 × 0.9 + 0.9 × 0.1 = 0.18</div>
+        <p>Out of a thousand representative steps we expect 222 positive signs in the 300 passes in the rain and 126 in the other 700. After the signal the probability of rain is 222/348, about 63.8%.</p>
+        </details>
+        <figure class="panel lab" data-lesson="grafi">
+          <div class="strip">From signal to rain <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>First follow the arrows of the model, then the inference arrows. Turn up the error to 50%. A random signal leaves the initial 30% intact. A perfect camera still leaves uncertainty about the rain. <a href="../#grafi">Open the standalone lab</a></figcaption>
+        </figure>
+        <details data-depth="3"><summary>Delete a hidden variable</summary>
+        <p>We call <i>T</i> the weather, <i>O</i> the umbrella and <i>S</i> the signal. The graph assumptions allow you to write the joint probability as a product of three factors.</p>
+        <div class="eq">P(t,o,s) = P(t) P(o ∣ t) P(s ∣ o)</div>
+        <p>For each value of <i>t</i> compute a message <i>m(t) = ∑ₒ P(o ∣ t) P(s ∣ o)</i>. Summing over the umbrella variable eliminates it. Multiply the message by P(t) and normalise. This sum-product calculation works on chains and trees without listing every global configuration.</p>
+        </details>
+      </section>
+      <section id="limiti">
+        <h2>The risk of using the wrong table</h2>
+        <p>If the camera fogs up when it rains, the signal depends on the weather even for the same umbrella. The multiplication we have made then requires a richer table. A correct calculation can lead astray when the design of the links overlooks an addiction.</p>
+        <p>The same happens in the oven if someone has chosen the most damaged biscuit on purpose. The selection mechanism has changed. Before you believe an updated probability, ask yourself how the data you’re using came up to you.</p>
+      </section>
+      <section id="verifica">
+        <h2>Test the ideas</h2>
+        <p>Before choosing, try to motivate the answer. If you're wrong, you'll find a clue. You can always open the solution to compare the steps.</p>
+        <div class="quiz" data-hint="Cover the column of the broken.">
+          <h3>The paper is intact</h3>
+          <p>What fraction of the whole biscuits comes from oven A?</p>
+          <div class="tools js"><button>72/80</button><button data-ok>72/86</button><button>80/100</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Worked solution</summary><p>The integers are 72 + 14 = 86. The A's are 72. The denominator depends on what we know.</p></details>
+        </div>
+        <div class="quiz" data-hint="Does the damage really favor one of the two ovens?">
+          <h3>Two identical ovens</h3>
+          <p>Both break 10% of production. A produces 80%. How much is P(A ∣ broken) worth?</p>
+          <div class="tools js"><button>10%</button><button>50%</button><button data-ok>80%</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Worked solution</summary><p>On 100 pieces the expected broken are 8 and 2. The 8/10 ratio reproduces the initial quota. The likelihood is equal under the two assumptions.</p></details>
+        </div>
+        <div class="quiz" data-hint="If you know what it reverses, what does a yes mean?">
+          <h3>A reversed signal</h3>
+          <p>A camera always reverses the presence of the umbrella. Can you trace it back to its real presence?</p>
+          <div class="tools js"><button data-ok>Always</button><button>Never</button><button>Only if it rains</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Worked solution</summary><p>Just swap the two labels. The uncertainty remains about the weather even when you know the umbrella perfectly.</p></details>
+        </div>
+        <div class="quiz" data-hint="Can the second copy be different from the first?">
+          <h3>Two copies of the same frame</h3>
+          <p>The monitor shows twice a single positive detection. How much is the probability of rain now worth?</p>
+          <div class="tools js"><button>30%</button><button data-ok>About 64%</button><button>Over 90%</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Worked solution</summary><p>A certain copy does not add a second independent observation. There remain the 222 cases of rain out of 348 positive signs.</p></details>
+        </div>
+        <div class="row js"><output id="score">0 of 4 solved</output><button id="retry">Retry exercises</button></div>
+      </section>
+      <section id="letture">
+        <h2>Further reading</h2>
+        <p>To make inference you have to declare what you knew before, how the clue is formed and what alternatives remain possible. In the next chapter we will use the next symbol prediction to send a shorter message.</p>
+        <ul class="sources">
+          <li><a href="https://www.inference.org.uk/mackay/itila/book.html">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a> Algorithms. Chapters 2–3, 16 and 26. Inference, messages and deletion of variables.</li>
+          <li><a href="https://probml.github.io/pml-book/book1.html">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. Chapters 2 and 3, in particular § 3.6. Distributions and graphic templates.</li>
+          <li><a href="https://probml.github.io/pml-book/book2.html">K. P. Murphy · <i>Probabilistic Machine Learning, Advanced Topics</i></a>. §§ 9.2–9.3. Propagation of beliefs on chains and trees.</li>
+        </ul>
+        <p><a href="#inizio">Back to the top</a> · <a href="../#libro">Book contents</a></p>
+        <nav class="step-nav" aria-label="Chapters"><a href="../informazione/">01 · Information, surprise and entropy</a><a class="button primary" href="../compressione/">03 · Prediction and compression</a></nav>
+      </section>
+    </article>
+  </div>
+</main>
+<footer class="signature"><div>
+  <p><strong>Marzio De Corato</strong> · Licence <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en">CC BY-NC-SA 4.0</a></p>
+  <nav aria-label="About the site"><a href="../#licenza">Licence and reuse</a><a href="../#fonti">References</a><a href="../#dati">Data and privacy</a><a href="https://github.com/marzione00/Ars_Inferendi">Source code</a></nav>
+</div></footer>
+</body>
+</html>

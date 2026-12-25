@@ -1,0 +1,317 @@
+import { localize } from './locale.js';
+
+export const copy = {
+  aAndBRepresentTheSource: localize(
+    'A e B rappresentano la sorgente. C e D sono ingressi della risposta sfalsata. Riuniamo in uno schema i permessi di tre attenzioni distinte.',
+    'A and B represent the source. C and D are staggered response inputs. We bring together in a scheme the permissions of three separate attentions.',
+  ),
+  aCausalDecoderSeesThePrefix: localize(
+    'Un decoder causale vede il prefisso incluso il token corrente e predice quello successivo.',
+    'A causal decoder sees the prefix including the current token and predicts the next one.',
+  ),
+  activeHeads: localize('Teste attive', 'Active heads'),
+  addTheResultToTheInitial: localize(
+    'Somma il risultato al vettore iniziale.',
+    'Add the result to the initial vector.',
+  ),
+  addTheSavedVectorAfterThe: localize(
+    'Aggiungi il vettore salvato dopo il primo residuo.',
+    'Add the saved vector after the first residue.',
+  ),
+  adjustTheScale: localize('Regola la scala', 'Adjust the scale'),
+  allowedConnections: localize('Accessi consentiti', 'Allowed connections'),
+  and: localize(' e ', ' and '),
+  attention: localize('Attenzione', 'Attention'),
+  attenzioneAnswers: ['0', '1', '1/4'],
+  attenzioneExplanation: localize(
+    'Una sola chiave accessibile riceve tutta la massa. Con più chiavi si normalizza ogni riga separatamente.',
+    'A single accessible key receives the entire mass. With multiple keys you normalize each line separately.',
+  ),
+  attenzioneFormula: localize('A = softmax(QKᵀ / √d + maschera)', 'A = softmax(QKᵀ / √d + mask)'),
+  attenzioneInstructions: localize(
+    'Cambia riga e osserva anche le colonne escluse.',
+    'Change the row and look at the excluded columns too.',
+  ),
+  attenzioneIntro: localize(
+    'La self-attention usa una riga di pesi per ciascuna posizione. Una maschera triangolare protegge il futuro.',
+    'Self-attention uses a row of weights for each position. A triangular mask protects the future.',
+  ),
+  attenzioneMath: localize(
+    'Ogni uscita è una riga di AV. Uno zero sotto maschera è esatto.',
+    'Each output is a line of AV. A zero under mask is correct.',
+  ),
+  attenzionePrompt: localize(
+    'Alla prima posizione causale il peso del primo token vale…',
+    'At the first causal position the weight of the first token is...',
+  ),
+  attenzioneQuestion: localize(
+    'Qual è la parola più pesante?',
+    'Which word carries the most weight?',
+  ),
+  attenzioneTitle: localize('Una riga di self-attention', 'A line of self-attention'),
+  aTwoWayEncoderAlsoReads: localize(
+    'Un encoder bidirezionale legge anche a destra. Nel compito di ricostruzione il token da trovare è sostituito da una maschera.',
+    'A two-way encoder also reads on the right. In the task of rebuilding the token to be found is replaced by a mask.',
+  ),
+  back64To32Coordinates: localize('Torna da 64 a 32 coordinate.', 'Back 64 to 32 coordinates.'),
+  bitsPerToken: localize('Bit per token', 'Bits per token'),
+  bloccoAnswers: ['16', '32', '64'],
+  bloccoExplanation: localize(
+    'L’addizione è coordinata per coordinata. La proiezione finale riporta l’uscita alla dimensione richiesta.',
+    'The addition is coordinated by coordinate. The final projection shows the output to the required size.',
+  ),
+  bloccoInstructions: localize(
+    'Segui il vettore nei due rami e verifica le somme sulla prima coordinata.',
+    'Follow the vector through both branches and check the sums for the first coordinate.',
+  ),
+  bloccoIntro: localize(
+    'Qui i numeri provengono dai pesi addestrati. I due collegamenti residui fanno passare direttamente il vettore di partenza.',
+    'These numbers come from trained weights. Both residual connections provide a direct path for the original vector.',
+  ),
+  bloccoMath: localize(
+    'Il secondo sottoblocco applica ancora una normalizzazione, una trasformazione e una somma.',
+    'The second sublock still applies a normalization, a transformation and a sum.',
+  ),
+  bloccoPrompt: localize(
+    'Quale dimensione deve avere il termine aggiunto al residuo di 32 numeri?',
+    'How many components can we add element by element to a 32-dimensional residual stream?',
+  ),
+  bloccoQuestion: localize('Dove cambia la dimensione?', 'Where does the dimension change?'),
+  bloccoTitle: localize('Anatomia del blocco', 'Anatomy of a block'),
+  block: localize('Blocco', 'Block'),
+  both: localize('Entrambe', 'Both'),
+  causalAccess: localize('Accesso causale', 'Causal access'),
+  causalitaAnswers: localize(
+    ['Scambiare le ultime parole', 'Cambiare l’ultimo vettore'],
+    ['Swap the last words', 'Change the last vector'],
+  ),
+  causalitaExplanation: localize(
+    'Una permutazione può lasciare intatta la media persino con accesso libero. Una sostituzione è più informativa.',
+    'A permutation can leave the average intact even with free access. A replacement is more informative.',
+  ),
+  causalitaFormula: localize(
+    'Scarto = norma delle differenze',
+    'Difference = norm of the differences',
+  ),
+  causalitaInstructions: localize(
+    'Prova a scambiare e poi a sostituire i token futuri.',
+    'First swap future tokens, then replace them.',
+  ),
+  causalitaIntro: localize(
+    'Una previsione corretta può derivare da una fuga di informazione, se il modello legge anche la risposta.',
+    'A correct prediction can result from an information leak, if the model also reads the answer.',
+  ),
+  causalitaMath: localize(
+    'Confrontiamo il vettore alla posizione due prima e dopo l’intervento.',
+    'We compare the vector to the position two before and after the surgery.',
+  ),
+  causalitaPrompt: localize(
+    'Quale prova distingue i due casi qui?',
+    'What evidence distinguishes the two cases here?',
+  ),
+  causalitaQuestion: localize('Come controllare la causalità?', 'How can we check causality?'),
+  causalitaTitle: localize('Il futuro invisibile', 'The invisible future'),
+  causalReplace: localize('Causale · sostituisci', 'Causal · replace'),
+  causalRow: localize('Riga causale', 'Causal row'),
+  causalSwap: localize('Causale · scambia', 'Causal · swap'),
+  causalWeights: localize('Pesi causali', 'Causal weights'),
+  centreAndNormalizeThe32Coordinates: localize(
+    'Centra e normalizza le 32 coordinate.',
+    'Centre and normalize the 32 coordinates.',
+  ),
+  change: localize('Variazione ', 'Change '),
+  changeTheFuture: localize('Modifica il futuro', 'Change the future'),
+  columnsToTheRightOfThe: localize(
+    'Le colonne a destra della diagonale sono escluse prima della softmax. La massa si ripartisce solo sulle posizioni consentite.',
+    'Columns to the right of the diagonal are excluded before softmax. The mass is divided only on the permitted positions.',
+  ),
+  component: localize('Componente ', 'Component '),
+  concatenateAndProject: localize('Concatena e proietta', 'Concatenate and project'),
+  concatenateAndProjectTheTwoHeads: localize(
+    'Concatena e proietta le due teste.',
+    'Concatenate and project the two heads.',
+  ),
+  conditionalCost: localize('Costo condizionato ', 'Conditional cost '),
+  contraction: localize('Contrazione', 'Contraction'),
+  contributionsToTheAverage: localize('Contributi alla media', 'Contributions to the average'),
+  coordinates: localize(' coordinate', ' coordinates'),
+  difference: localize(' · scarto ', ' · difference '),
+  dotProducts: localize('Prodotti scalari', 'Dot products'),
+  eachRowIsAQueryEach: localize(
+    'Ogni riga è una query, ogni colonna una chiave. Dividi i prodotti per la radice di due.',
+    'Each row is a query, each column is a key. Divide the products by the root of two.',
+  ),
+  eachWordHasTwoHandAssigned: localize(
+    'Ogni parola ha due coordinate assegnate a mano. Applica le stesse tre operazioni in ogni posizione.',
+    'Each word has two hand-assigned coordinates. Apply the same three operations in each position.',
+  ),
+  effectiveMeasurementOfTheSmallGpt: localize(
+    'Misura effettiva del piccolo GPT su tutte le posizioni di quattro frasi di prova, con vocabolario completo. I pesi rimangono fermi.',
+    'Effective measurement of the small GPT on all positions of four test sentences, with full vocabulary. The weights remain still.',
+  ),
+  expansion: localize('Espansione', 'Expansion'),
+  famiglieAnswers: localize(['Sì', 'No'], ['Yes', 'No']),
+  famiglieExplanation: localize(
+    'L’attenzione incrociata usa l’intero ingresso, mentre il decoder protegge il futuro della risposta.',
+    'Cross-attention uses the entire entrance, while the decoder protects the future of the response.',
+  ),
+  famiglieFormula: localize('Accesso causale · j ≤ i', 'Causal access · j ≤ i'),
+  famiglieInstructions: localize(
+    'Confronta la prima riga nelle tre famiglie.',
+    'Compare the first line in the three families.',
+  ),
+  famiglieIntro: localize(
+    'L’architettura dipende da quale informazione è disponibile durante il compito. La matrice sintetizza gli accessi, senza mostrare i pesi.',
+    'The architecture depends on what information is available during the task. The matrix synthesizes accesses, without showing the weights.',
+  ),
+  famiglieMath: localize(
+    'Le posizioni successive al token corrente sono escluse nella parte autoregressiva.',
+    'Positions after the current token are excluded in the self-regressive part.',
+  ),
+  famigliePrompt: localize(
+    'T5 può leggere tutta la sorgente durante la generazione?',
+    'Can T5 read the entire source during generation?',
+  ),
+  famiglieQuestion: localize('Chi vede la fine della sorgente?', 'Who sees the end of the source?'),
+  famiglieTitle: localize('Tre famiglie di Transformer', 'Three Families of Transformer'),
+  finalVector: localize('Vettore finale ', 'Final vector '),
+  first: localize('Primo', 'First'),
+  firstCoordinate: localize(' · prima coordinata ', ' · first coordinate '),
+  firstCoordinate2: localize('Prima coordinata ', 'First coordinate '),
+  firstFour: localize('Prime quattro   ', 'First four   '),
+  firstOnly: localize('Solo prima', 'First only'),
+  firstReadingHead: localize('Prima lettura · testa ', 'First reading · head '),
+  firstResidual: localize('Primo residuo', 'First residual'),
+  forEachTokenMultiplyTheWeight: localize(
+    'Per ciascun token moltiplica il peso per la coordinata corrispondente del valore e somma le barre con il loro segno.',
+    'For each token, multiply the weight by the corresponding coordinate of the value and sum the bars with their sign.',
+  ),
+  fullAccess: localize('Accesso libero', 'Full access'),
+  fullReplace: localize('Libera · sostituisci', 'Full · replace'),
+  fullSwap: localize('Libera · scambia', 'Full · swap'),
+  headContributions: localize('Contributi della testa ', 'Head contributions '),
+  hideTheFuture: localize('Nascondi il futuro', 'Hide the future'),
+  input: localize('Ingresso', 'Input'),
+  keepACopyOfTheInput: localize(
+    'Conserva una copia del vettore.',
+    'Keep a copy of the input vector.',
+  ),
+  keepTheDogQueryComparisonDoes: localize(
+    'Mantieni la query di cane. Il confronto non usa codifiche di posizione.',
+    'Keep the dog query. Comparison does not use position encodings.',
+  ),
+  key: localize('Chiave', 'Key'),
+  lastPositionOfBlock1We: localize(
+    'Ultima posizione del blocco 1. Mostriamo i pesi effettivi dopo l’intervento. Una testa spenta invia un vettore nullo in ciascuno dei due blocchi.',
+    'Last position of block 1. We show the actual weights after the surgery. An off head sends a zero vector in each of the two blocks.',
+  ),
+  lastPositionOfIlCaneDel: localize(
+    ' Ultima posizione di «il cane del vicino». Azzurro positivo, ambra negativo. Intensità relativa al massimo di ciascuna mappa.',
+    ' Last position of “il cane del vicino”. Positive values appear in blue, negative values in amber. Intensity is relative to each map’s maximum.',
+  ),
+  lookUpTheKeys: localize('Consulta le chiavi', 'Look up the keys'),
+  measureOnTheTestSet: localize('Misura sul test', 'Measure on the test set'),
+  multiplyTheChosenQueryForEach: localize(
+    'Moltiplica la query scelta per ciascuna chiave e somma i prodotti. Qui mostriamo ancora i punteggi non scalati.',
+    'Multiply the chosen query for each key and add up the products. Here we still show the unscaled scores.',
+  ),
+  norm: localize('Norma ', 'Norm '),
+  normalizeAgainExpandTo64Coordinates: localize(
+    'Normalizza di nuovo, espandi a 64 coordinate e applica GELU.',
+    'Normalize again, expand to 64 coordinates and apply GELU.',
+  ),
+  onlyTheTwoVerbs: localize('Solo i due verbi', 'Only the two verbs'),
+  output2: localize('Uscita 2 = ', 'Output 2 = '),
+  path: localize('Via', 'Path'),
+  position: localize('Posizione ', 'Position '),
+  productDividedBy2: localize('Prodotto diviso per √2', 'Product divided by √2'),
+  qkvAnswers: ['Query', 'Key', 'Value'],
+  qkvExplanation: localize(
+    'I prodotti fra query e chiavi regolano la media. I valori forniscono gli addendi.',
+    'Products between queries and keys regulate the average. Values provide the addends.',
+  ),
+  qkvInstructions: localize(
+    'Parti dall’ultima parola e confronta le proiezioni.',
+    'Start at the last word and compare the projections.',
+  ),
+  qkvIntro: localize(
+    'Una posizione chiede qualcosa con la query, offre una chiave per essere trovata e un valore da leggere.',
+    'A location asks for something with the query, offers a key to be found and a value to read.',
+  ),
+  qkvMath: localize(
+    'Q e K determinano il peso. V è il contenuto trasmesso. In questo esempio i pesi sono scelti a mano.',
+    'Q and K determine the weight. V is the content transmitted. In this example, the weights are chosen by hand.',
+  ),
+  qkvPrompt: localize(
+    'Quale vettore viene mediato?',
+    'Which vector goes into the weighted average?',
+  ),
+  qkvQuestion: localize(
+    'Quanto è compatibile vicino con cane?',
+    'How well does “vicino” match “cane”?',
+  ),
+  qkvTitle: localize('Query, chiave e valore', 'Query, key and value'),
+  readAndEdit: localize('Lettura e modifica', 'Read and edit'),
+  recordTheSecondRelease: localize('Registra la seconda uscita', 'Record the second release'),
+  rowSum: localize('Somma della riga = ', 'Row sum = '),
+  second: localize('Secondo', 'Second'),
+  secondOnly: localize('Solo seconda', 'Second only'),
+  secondResidual: localize('Secondo residuo', 'Second residual'),
+  selectAToken: localize('Seleziona un token', 'Select a token'),
+  selection: localize('Selezione', 'Selection'),
+  startingToken: localize('Token di partenza', 'Starting token'),
+  sum: localize('Somma ', 'Sum '),
+  testeAnswers: localize(['Sì', 'Non si può dedurre'], ['Yes', 'Cannot tell']),
+  testeExplanation: localize(
+    'L’attenzione ripartisce il peso fra posizioni. Le probabilità lessicali riguardano il vocabolario dopo le altre trasformazioni.',
+    'Attention distributes the weight between positions. Lexical probabilities concern vocabulary after other transformations.',
+  ),
+  testeFormula: localize('Uscita = [testa₁, testa₂] Wₒ', 'Output = [head₁, head₂] Wₒ'),
+  testeInstructions: localize(
+    'Disattivane una e confronta sia il verbo sia il costo complessivo.',
+    'Turn one off and compare both the verb and the overall cost.',
+  ),
+  testeIntro: localize(
+    'Le teste elaborano lo stesso contesto con proiezioni diverse. Usiamo il decoder addestrato nel capitolo seguente.',
+    'The heads develop the same context with different projections. We use the trained decoder in the next chapter.',
+  ),
+  testeMath: localize(
+    'La concatenazione conserva entrambe le rappresentazioni prima della proiezione.',
+    'The concatenation retains both representations before the projection.',
+  ),
+  testePrompt: localize(
+    'Una testa riceve il 70% su cane. Il verbo ha probabilità 70%?',
+    'A head assigns 70% of its attention to “cane”. Must the probability of the verb also be 70%?',
+  ),
+  testeQuestion: localize('Quale testa aiuta sul test?', 'Which head helps on the test set?'),
+  testeTitle: localize('Spegnere una testa', 'Switching off a head'),
+  theFirstProjectionCopiesTheTwo: localize(
+    'La prima proiezione copia le due componenti.',
+    'The first projection copies the two components.',
+  ),
+  theNewLastWordHasVector: localize(
+    'La nuova ultima parola ha vettore (−2, 1). La seconda posizione può usarla solo in modalità libera.',
+    'The new last word has vector (−2, 1). The second position can only be used in free mode.',
+  ),
+  theSecondExchangesTheComponents: localize(
+    'La seconda scambia le componenti.',
+    'The second exchanges the components.',
+  ),
+  theThirdDoublesTheSecondCoordinate: localize(
+    'La terza raddoppia la seconda coordinata.',
+    'The third doubles the second coordinate.',
+  ),
+  theTwoSideBySideOutputs: localize(
+    'Le due uscite affiancate vengono moltiplicate per la matrice di uscita. Ripeti il calcolo nel secondo blocco. Qui rinormalizziamo su due soli verbi.',
+    'The two side-by-side outputs are multiplied by the output matrix. Repeat the calculation in the second block. Here we renormalize on only two verbs.',
+  ),
+  type: localize('Tipo', 'Type'),
+  value: localize('Valore', 'Value'),
+  value16Coordinates: localize(' · 16 coordinate', ' · 16 coordinates'),
+  visiblePositions: localize('Posizioni leggibili · ', 'Visible positions · '),
+  withCane: localize('Con cane · ', 'With cane · '),
+  withoutPositionsPermutingTogetherKeysAnd: localize(
+    'Senza posizioni, permutare insieme chiavi e valori lascia invariata la somma.',
+    'Without positions, permuting together keys and values leaves the sum unchanged.',
+  ),
+};

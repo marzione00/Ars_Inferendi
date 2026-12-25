@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <link rel="alternate" hreflang="it" href="../../strati/">
+  <link rel="alternate" hreflang="en" href="../../en/strati/">
+  <script defer src="../../assets/common/language.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Layers and representations · Ars Inferendi</title>
+  <meta name="description" content="What does a network learn between input and output? The print shop has two switches and an indicator that lights up only when their settings differ. Understanding why a single neuron fails will help us build a word predictor.">
+  <meta name="theme-color" content="#0c0b09">
+  <meta name="author" content="Marzio De Corato">
+  <link rel="icon" href="../../assets/images/mark.svg" type="image/svg+xml">
+  <link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+  <script src="../../assets/common/theme.js"></script>
+  <link rel="stylesheet" href="../../assets/common/fonts.css">
+  <link rel="stylesheet" href="../../assets/common/theme.css">
+  <link rel="stylesheet" href="../../assets/common/signature.css">
+  <link rel="stylesheet" href="../../assets/home/home.css">
+  <link rel="stylesheet" href="../../assets/ars.css">
+  <link rel="stylesheet" href="../../informazione/capitolo.css">
+  <link rel="stylesheet" href="../../assets/libro.css">
+  <script defer src="../../assets/common/background.js"></script>
+  <script type="module" src="../../assets/libro.js"></script>
+</head>
+<body id="inizio">
+<a class="skip" href="#lettura">Skip to text</a>
+<header class="top">
+  <a class="brand" href="../#inizio"><img src="../../assets/images/mark.svg" alt="" width="32" height="32"><span>Ars <strong>Inferendi</strong></span></a>
+  <nav class="languages" aria-label="Labs">
+    <a href="../#bit">Foundations</a><a href="../#bayes">Inference</a><a href="../#canale">Channels</a><a href="../#regressione">Models</a><a href="../#gruppi">Structures</a><a href="../#rete">Networks</a><a href="../#percorso" aria-current="location">LLM</a>
+  </nav>
+  <nav class="locale" aria-label="Language">
+    <a lang="it" hreflang="it" href="../../strati/" aria-label="Italiano">IT</a>
+    <a lang="en" hreflang="en" href="../../en/strati/" aria-label="English" aria-current="page">EN</a>
+  </nav>
+  <a class="tongue" href="../#guida">Guide</a><button class="quiet js" id="theme">Light theme</button>
+</header>
+<div id="avance" aria-hidden="true"></div>
+<main class="page">
+
+<header class="cover">
+    <div>
+      <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; Chapter 09</p>
+      <h1>Layers and<br><em>representations</em></h1>
+      <p class="ask">What does a network learn between input and output?</p>
+      <p class="lead">The print shop has two switches and an indicator that lights up only when their settings differ. Understanding why a single neuron fails will help us build a word predictor.</p>
+      <div class="tools"><a class="button primary" href="#lettura">Start reading</a><a class="button" href="#laboratorio">Open the lab</a></div>
+    </div>
+    <figure class="clima">
+      <img src="tavola.svg" width="640" height="286" alt="Two switches power ReLU units that calculate the positive parts of x minus y and y minus x. Their sum turns on the XOR indicator.">
+      <figcaption><div><strong>Layers</strong><span>They transform the clues</span></div><div><strong>Weights</strong><span>They change with examples</span></div></figcaption>
+    </figure>
+  </header>
+  <div class="reading-grid">
+    <aside class="rail" aria-label="Chapter navigation">
+      <details class="index" open>
+        <summary><span class="long-title">In this chapter</span><span class="short-title">Contents</span></summary>
+        <nav aria-label="Contents">
+          <a href="#lettura">The printer's indicator</a>
+          <a href="#laboratorio">A weight to correct</a>
+          <a href="#xor">The indicator and the line</a>
+          <a href="#strati">Two simpler questions</a>
+          <a href="#softmax">Three verbs for a single line</a>
+          <a href="#ottimizzatore">Four examples, one step</a>
+          <a href="#vettori">Neighbours in what sentences?</a>
+          <a href="#verifica">Test the ideas</a>
+          <a href="#letture">Further reading</a>
+        </nav>
+      </details>
+      <div class="prefs js">
+        <label for="depth">Reading level</label>
+        <select id="depth">
+          <option value="1">Intuitive</option>
+          <option value="2" selected>Mathematical</option>
+          <option value="3">Advanced</option>
+        </select>
+        <p id="depth-note"></p>
+        <button id="print">Print chapter</button>
+      </div>
+    </aside>
+    <article>
+      <noscript><p>You can read the text, formulas and solutions without JavaScript. Enable it in your browser to animate the diagrams and run the experiments.</p></noscript>
+
+      <section id="lettura">
+        <h2>The printer's indicator</h2>
+        <p>The printer has a switch by the door and another next to the press. If both are lowered, the light is off. Raise the one next to the door and the indicator lights up. He raises the other one and the indicator goes off again.</p>
+        <p>“Can we teach this to a machine?” asks the apprentice. He has prepared four cards covering every combination of switch settings.</p>
+        <p>If the indicator always behaved this way, knowing the two switch positions would remove all uncertainty. A model can still fail when all the information it needs is present. We have to distinguish <strong>how we find the weights</strong> from <strong>which rules the machine can express</strong>.</p>
+      </section>
+      <section id="laboratorio">
+        <h2>A weight to correct</h2>
+        <p>Let's start from the simplest case. A dispenser must release three grams of ink at each pressure. The knob adjusts the quantity <i>w</i>. To measure the error we use half the square of the difference between the dose and the target. At one gram the loss is worth (1 − 3)²/2 = 2 square grams.</p>
+        <p>Before turning the knob, let’s ask ourselves how much the loss would change if we went a little to the right or to the left. With a wheelbase of 0.1 we find 1.805 on the right and 2.205 on the left. The loss decreases when we increase the dose.</p>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="Slope measured between the two points.">D</button> = <button type="button" data-term="Difference between the losses on the right and left of the initial value.">[L(w + ε) − L(w − ε)]</button> / <button type="button" data-term="Total distance between points. Every move from the centre is long ε.">2ε</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
+        <figure class="panel lab" data-lesson="derivata">
+          <div class="strip">Control of the derivative <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>Change the distance between the evidence. Divide the difference in losses for the total distance and see if the measured slope deviates from −2. <a href="../#derivata">Open the standalone lab</a></figcaption>
+        </figure>
+        <p>The <strong>derivative</strong> is the local slope that we try to measure by narrowing the range. If we have many knobs, we can test by moving one at a time. The vector of partial derivatives, in the same order of weights, is called <strong>gradient</strong>.</p>
+        <details data-depth="3"><summary>Why does a big step work in this case?</summary>
+        <p>By developing squares, terms containing ε² are deleted. The same happens with terms that only contain weight.</p>
+        <div class="eq">L(w + ε) − L(w − ε) = 2ε(w − 3)<br>D = w − 3</div>
+        <p>For this parable the result is exact in ideal arithmetic for every ε other than zero. With a different curve the pitch may be too large to approximate the local slope. If it is too small, the machine is likely to round the two losses to the same number. The numerical control is useful precisely because it follows a different path from the calculation of the derivative.</p>
+        </details>
+      </section>
+      <section id="xor">
+        <h2>The indicator and the line</h2>
+        <p>We indicate the two switches with <i>x</i> and <i>y</i>. The zero indicates the lowered position, the one the raised one. The indicator rule is called <strong>XOR</strong>, or “exclusive OR”. The answer is one when exactly a switch is turned up.</p>
+        <div class="sheet"><table>
+          <tr><th scope="col">x</th><th scope="col">y</th><th scope="col">Sum</th><th scope="col">Indicator</th></tr>
+          <tr><th scope="row">0</th><td>0</td><td>0</td><td>Off</td></tr>
+          <tr><th scope="row">1</th><td>0</td><td>1</td><td>On</td></tr>
+          <tr><th scope="row">0</th><td>1</td><td>1</td><td>On</td></tr>
+          <tr><th scope="row">1</th><td>1</td><td>2</td><td>Off</td></tr>
+        </table></div>
+        <p>A perceptron assigns an ax score + by + c. Weights <i>a</i> and <i>b</i> decide how much each input counts, the constant <i>c</i> shifts the threshold. We turn the light on for scores greater than or equal to zero. On the level of the switches the boundary is a line.</p>
+        <p class="prompt">Imagine the four points at the corners of a square. The two angles are opposite. Try to separate them from the other two by tracing a single line.</p>
+        <figure class="panel lab" data-lesson="xor">
+          <div class="strip">A threshold or two hidden units? <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>Try the rule “at least one” and then “both.” Write down the wrong ballots. Switch to the two internal units and check if errors remain on the four tabs. <a href="../#xor">Open the standalone lab</a></figcaption>
+        </figure>
+        <details data-depth="3"><summary>A test that applies to any line</summary>
+        <p>We call <i>s</i> score. The sum of the scores on one diagonal is always worth as much as the one on the other.</p>
+        <div class="eq">s(1.0) + s(0.1) = a + b + 2c<br>s(0.0) + s(1.1) = a + b + 2c</div>
+        <p>On the first diagonal the two scores should both be greater than or equal to zero. On the other they should be both negative. Two equal sums cannot meet these demands. We can therefore stop looking for a more fortunate choice than the three numbers.</p>
+        </details>
+      </section>
+      <section id="strati">
+        <h2>Two simpler questions</h2>
+        <p>We ask the first neuron if the first switch exceeds the second. We ask the second neuron for the same comparison in the opposite direction. Each calculates a difference and retains only the positive part. This operation is called <strong>ReLU</strong> and is written ReLU(t) = max(0,t).</p>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="How much the first entry exceeds the second.">h₁</button> = <button type="button" data-term="The difference if positive, zero otherwise.">ReLU(x − y)</button> <br> <button type="button" data-term="How much the second entrance exceeds the first.">h₂</button> = <button type="button" data-term="The opposite comparison eliminates negative values.">ReLU(y − x)</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
+        <p>The two units form a <strong>hidden layer</strong>. Their outputs are a new representation of the initial pair. With (1, 0) we get (1, 0), with (0, 1) we get (0, 1). Both pairs of equal switches become (0, 0). To the final layer just add the outputs.</p>
+        <figure class="panel lab" data-lesson="mlp">
+          <div class="strip">The coordinates that reach the last neuron <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>Choose a card with different commands. Repeat the calculation by skipping ReLU. Observe the negative contribution that now reaches the final sum. <a href="../#mlp">Open the standalone lab</a></figcaption>
+        </figure>
+        <details data-depth="2" open><summary>Why adding a matrix alone is not enough</summary>
+        <p>Without ReLU we get (x − y) + (y − x) = 0 for all tabs. There is a more general fact. A transformation that multiplies a vector by a matrix and adds constants is called akin. We use column vectors here. If the first layer returns <i>h = Ax + b</i> and the second <i>z = Bh + d</i>, replacing we get</p>
+        <div class="eq">z = B(Ax + b) + d<br>= (BA)x + (Bb + d)</div>
+        <p>Only one matrix and one vector of constants would be sufficient. Enter a function like the ReLU changes the calculation because it decides which signals to let pass according to the input. In a trained network, the weights that determine these comparisons can be learned from the examples.</p>
+        </details>
+      </section>
+      <section id="softmax">
+        <h2>Three verbs for a single line</h2>
+        <p>Let’s go back to the paper “il cane del vicino…”. We can have the network read the coordinates of the last words, arranged one after the other in a vector. The hidden layer combines them. At this point we ask the final layer for three scores, one for each of the three continuations admitted in the test.</p>
+        <p>A crude score, or <em>logit</em>, can be negative and two scores can pass both one. To get probability we calculate the exponential of each score and divide each result by the sum of all exponentials. This transformation is <strong>softmax</strong>.</p>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="Probability of continuation i.">qᵢ</button> = <button type="button" data-term="Positive weight obtained from the zᵢ score.">exp(zᵢ)</button> / <button type="button" data-term="Sum of the weights of all continuations, including that choice.">∑ⱼ exp(zⱼ)</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
+        <figure class="panel lab" data-lesson="softmax">
+          <div class="strip">The surprise of “abbaia” <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>Set the score for “abbaia” to zero. Then raise it, keeping the other two scores at zero. Even the probabilities of the two verbs you left alone change. <a href="../#softmax">Open the standalone lab</a></figcaption>
+        </figure>
+        <details data-depth="2" open><summary>Does doubling weight double the probability?</summary>
+        <p>With equal scores each probability is 1/3. Seeing “abbaia” costs about 1.585 bits. If its score rises to ln 2 while the other two stay at zero, its probability becomes</p>
+        <div class="eq">q(abbaia) = 2/(2 + 1 + 1) = 1/2</div>
+        <p>The surprise drops to a bit. Doubled the weight doubled the relationship with each rival. The probability increased by a factor of 1.5 because the denominator also grew.</p>
+        </details>
+      </section>
+      <section id="ottimizzatore">
+        <h2>Four examples, one step</h2>
+        <p>Narrow the question to “Is the word abbaia?” In a separate exercise we present three yeses and one no. To isolate the effect of an update we use the same score <i>w</i> for all four examples. The probability of yes is the sigmoid of <i>w</i>. Starting at zero, we assign half to each answer and spend one bit per example.</p>
+        <p>As in the chapter on the greenhouse, retropropagation rises from weight loss. With the first yes the model underestimated the target by half a point. On the whole group, called <em>batch</em>, the yes frequency is 3/4. This time there is only a quarter of a point left.</p>
+        <figure class="panel lab" data-lesson="ottimizzatori">
+          <div class="strip">What examples guide the step? <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>Compare the first update of the stochastic descent, called SGD, using an example or the group average. Then compare SGD and Adam on the same four examples. Measure the result on the same data. <a href="../#ottimizzatori">Open the standalone lab</a></figcaption>
+        </figure>
+        <details data-depth="2" open><summary>From the error signal to the new prediction</summary>
+        <p>For a <i>y</i> response of zero or one, the derivative of the loss in bits with respect to the score is valid (q − y)/ln 2. With a group you can replace <i>y</i> with the average of the targets. SGD subtracts from the weight the gradient multiplied by the learning rate, here 0.2.</p>
+        <div class="sheet"><table>
+          <tr><th scope="col">Try it</th><th scope="col">Gradient</th><th scope="col">New weight</th></tr>
+          <tr><th scope="row">First yes</th><td>−0.7213</td><td>0.1443</td></tr>
+          <tr><th scope="row">Batch</th><td>−0.3607</td><td>0.0721</td></tr>
+        </table></div>
+        <p>The first step on the group brings the probability of yes to about 0.518. For a yes we spend 0.949 bits, for a no about 1.053. The weighted average drops to about 0.975 bits. Average progress is compatible with a worsening on one of the examples.</p>
+        </details>
+        <details data-depth="3"><summary>Why does Adam take a different step</summary>
+        <p>Adam retains, for each weight, a moving average of the gradients and one of their squares. Older contributions weigh less. After a correction for starting from scratch, it divides the first grade by the root of the second, with a small positive term added to the denominator.</p>
+        <p>At the first step the two correct averages are <i>g</i> and <i>g²</i>. If <i>g</i> is far from zero, the ratio is close to +1 or −1. Here the new weight is about 0.2. A one-step comparison is not enough to choose the optimizer for a new task.</p>
+        </details>
+      </section>
+      <section id="vettori">
+        <h2>Neighbours in what sentences?</h2>
+        <p>In the table of the previous chapter we had chosen by hand two coordinates for each word. Let’s try to correct those too. We take three tabs of an illustrated dictionary. The first two combine “cane”“cane” “cani” “cani” “abbaia” The third combines “gatto”“gatto” “miagola” “miagola”. We are associating an animal with the dictionary entry that describes the verse. The task of choosing the correct ending will come later.</p>
+        <p>In the <em>skip-gram</em> model of the Word2Vec family, from a word we try to predict a word of its context. The row in the table representing the word is its <strong>embedding</strong>. We multiply its coordinates for those of each possible context and add up the products. These scores feed the softmax.</p>
+        <figure class="panel lab" data-lesson="vettori">
+          <div class="strip">A map built with examples <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>Follow the coordinates of “cane”, “cani” and “gatto” as the model learns. Compare predictions before and after training. Find two words used in the same context. <a href="../#vettori">Open the standalone lab</a></figcaption>
+        </figure>
+        <p>The error on the observed context can now also change the input line. Words with similar uses receive similar corrections, but their distance depends on the initial data and weights. With only two contexts it would be risky to attribute to a coordinate the general meaning of “animal” or “plural”.</p>
+      </section>
+      <section id="verifica">
+        <h2>Test the ideas</h2>
+        <p>Before choosing, try to motivate the answer. If you're wrong, you'll find a clue. You can always open the solution to compare the steps.</p>
+        <div class="quiz" data-hint="What intervention changes the available representations?">
+          <h3>The limit of the line</h3>
+          <p>One perceptron is wrong one in four XOR cards. What allows you to solve them all?</p>
+          <div class="tools js"><button>A smaller step</button><button data-ok>Two comparisons with ReLU</button><button>More copies of the cards</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Worked solution</summary><p>With the two positive differences the sum distinguishes equal and different commands. Repeating the data leaves the geometric limit unchanged.</p></details>
+        </div>
+        <div class="quiz" data-hint="Eliminate only negative values.">
+          <h3>The deleted signal</h3>
+          <p>If x = 0 and y = 1, which signals reach the sum after the two ReLU ?</p>
+          <div class="tools js"><button>(−1, 1)</button><button>(1, 0)</button><button data-ok>(0, 1)</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Worked solution</summary><p>The differences are −1 and 1. The first signal becomes zero, the second goes unchanged.</p></details>
+        </div>
+        <div class="quiz" data-hint="Each exponential acquires the same factor.">
+          <h3>The same increase for everyone</h3>
+          <p>I'll add 2 to all the scores before softmax. How does the probability of “abbaia” change?</p>
+          <div class="tools js"><button data-ok>It stays the same</button><button>It rises</button><button>It falls</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Worked solution</summary><p>The exp(2) factor appears in each term of the sum and to the numerator. It simplifies.</p></details>
+        </div>
+        <div class="quiz" data-hint="Compare q to the average target.">
+          <h3>A balanced batch</h3>
+          <p>With two yes and two no, what average gradient would we have at the initial zero score?</p>
+          <div class="tools js"><button>Positive</button><button data-ok>Zero</button><button>Negative</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Worked solution</summary><p>The derivatives of yes and no are compensated. Individual examples still have a loss of one bit each.</p></details>
+        </div>
+        <div class="row js"><output id="score">0 of 4 solved</output><button id="retry">Retry exercises</button></div>
+      </section>
+      <section id="letture">
+        <h2>Further reading</h2>
+        <p>We learned to change the coordinates of a word. However, the fixed window predictor remains bound to the positions we pass on to him. If the subject slips out of the field of vision, he loses all direct track. In the next chapter we will entrust him with a new task, keep a note while he reads.</p>
+        <ul class="sources">
+          <li><a href="https://www.inference.org.uk/mackay/itila/book.html">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a> Algorithms. Chapters 39, 40 and 44. The neuron as a classifier, its limitations and learning in multilayer networks.</li>
+          <li><a href="https://probml.github.io/pml-book/book1.html">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. §§ 8.4, 10.3, 13.2–13.4 and 20.5. Stochastic descent, multiple classes, retropropagation and word vectors.</li>
+          <li><a href="https://probml.github.io/pml-book/book2.html">K. P. Murphy · <i>Probabilistic Machine Learning, Advanced Topics</i></a>. §§ 16.2.1–16.2.2 and 16.3.1. Linear layers, activation functions and multilayer networks.</li>
+          <li><a href="https://arxiv.org/abs/1301.3781">Mikolov and colleagues · Word2Vec</a></li>
+          <li><a href="https://arxiv.org/abs/1412.6980">Kingma and Ba · Adam</a></li>
+        </ul>
+        <p><a href="#inizio">Back to the top</a> · <a href="../#libro">Book contents</a></p>
+        <nav class="step-nav" aria-label="Chapters"><a href="../testo/">08 · From text to prediction</a><a class="button primary" href="../memoria/">10 · Memory in a sequence</a></nav>
+      </section>
+    </article>
+  </div>
+</main>
+<footer class="signature"><div>
+  <p><strong>Marzio De Corato</strong> · Licence <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en">CC BY-NC-SA 4.0</a></p>
+  <nav aria-label="About the site"><a href="../#licenza">Licence and reuse</a><a href="../#fonti">References</a><a href="../#dati">Data and privacy</a><a href="https://github.com/marzione00/Ars_Inferendi">Source code</a></nav>
+</div></footer>
+</body>
+</html>

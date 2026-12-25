@@ -1,0 +1,110 @@
+import { localize } from './locale.js';
+
+export const copy = {
+  derivative: localize(' · Derivata ', ' · Derivative '),
+  measuredSlope: localize('Pendenza misurata ', 'Measured slope '),
+  theSlopeIsPositiveDecreasingAnd: localize(
+    'La pendenza è positiva. Diminuire w aiuta.',
+    'The slope is positive. Decreasing and helping.',
+  ),
+  theSlopeIsNegativeIncreasingV: localize(
+    'La pendenza è negativa. Aumentare v aiuta.',
+    'The slope is negative. Increasing v helps.',
+  ),
+  horizontallyTheChangeInWeightVertically: localize(
+    'In orizzontale la variazione del peso, in verticale la perdita in bit. Sottrai la perdita a sinistra da quella a destra e dividi per ',
+    'Horizontally the change in weight, vertically the loss in bits. Subtract the loss to the left from the one to the right and divide for ',
+  ),
+  start: localize('Inizio', 'Start'),
+  secondWeightV: localize('Secondo peso v', 'Second weight v'),
+  firstWeightW: localize('Primo peso w', 'First weight w'),
+  stepSize: localize('Dimensione della variazione', 'Step size'),
+  onTheNewOne: localize(' · Sul nuovo ', ' · On the new one '),
+  errorsOnTheFirstBasket: localize('Errori sul primo cesto ', 'Errors on the first basket '),
+  theNumbersIndicateTheLengthIn: localize(
+    'I numeri indicano la lunghezza in centimetri. La regola prevede mela fino alla soglia inclusa e pera oltre la soglia. Il tratto rosso segnala una previsione sbagliata. Entrambi i cesti hanno otto frutti.',
+    'The numbers indicate the length in centimetres. The rule includes apple up to the threshold included and pear over the threshold. The red stroke signals a wrong prediction. Both baskets have eight fruits.',
+  ),
+  initial: localize('Iniziale', 'Initial'),
+  tryIt: localize('Prova', 'Try it'),
+  rightP: localize('a destra · P', 'right · P'),
+  leftPredictionM: localize('Previsione a sinistra · M', 'Left prediction · M'),
+  lengthThreshold: localize('Soglia di lunghezza', 'Length threshold'),
+  minSlope: localize(' min² · Pendenza ', ' min² · Slope '),
+  minLoss: localize(' min · Perdita ', ' min · Loss '),
+  prediction: localize('Previsione ', 'Prediction '),
+  theAmberStraightRisesToThe: localize(
+    'La retta ambra sale verso destra. Per ridurre la perdita diminuisci il peso.',
+    'The amber straight rises to the right. To reduce the loss decrease the weight.',
+  ),
+  theAmberStraightDownToThe: localize(
+    'La retta ambra scende verso destra. Per ridurre la perdita aumenta il peso.',
+    'The amber straight down to the right. To reduce the loss increases the weight.',
+  ),
+  theTangentIsHorizontalThisOrder: localize(
+    'La tangente è orizzontale. Questo ordine è previsto esattamente.',
+    'The tangent is horizontal. This order is expected exactly.',
+  ),
+  onTheHorizontalAxisTheWeight: localize(
+    'Sull’asse orizzontale il peso in minuti per pacco. ',
+    'On the horizontal axis the weight in minutes per package. ',
+  ),
+  lossInMin: localize('Perdita in min²', 'Loss in min²'),
+  minutesPerParcel: localize('Minuti per pacco', 'Minutes per parcel'),
+  vote: localize('% · Voto ', '% · Vote '),
+  oneCopy: localize('Una copia ', 'One copy '),
+  directVotingAmplifiesErrors: localize(
+    'Il voto diretto amplifica gli errori.',
+    'Direct voting amplifies errors.',
+  ),
+  votingReducesErrors: localize('Il voto riduce gli errori.', 'Voting reduces errors.'),
+  theTwoRisksAreEqualHere: localize(
+    'Qui i due rischi coincidono.',
+    'The two risks are equal here.',
+  ),
+  theFaultHitsAllCopiesTogether: localize(
+    'Il guasto colpisce tutte le copie insieme. I due grafici coincidono.',
+    'The fault hits all copies together. The two graphs coincide.',
+  ),
+  horizontallyTheRiskOfACopy: localize(
+    'In orizzontale il rischio di una copia, in verticale quello della decisione finale. Ambra per una copia e azzurro per il voto. ',
+    'Horizontally, the risk of a copy, vertically that of the final decision. Amber for a copy and blue for the vote. ',
+  ),
+  sharedFault: localize('Guasto comune', 'Shared fault'),
+  independentErrors: localize('Errori indipendenti', 'Independent errors'),
+  bitFlipRisk: localize('Rischio di inversione', 'Bit flip risk'),
+  totalCost: localize(' · Costo totale ', ' · Total cost '),
+  width: localize('Ampiezza ', 'Width '),
+  bits: localize(' bit.', ' bits.'),
+  belowIsAMagnifiedViewOf: localize(
+    '. In basso vedi ingrandito il tratto conservato. Il suo costo aggiuntivo è ',
+    '. Below is a magnified view of the remaining interval. Its additional cost is ',
+  ),
+  withProbability: localize(' con probabilità ', ' with probability '),
+  nextComes: localize('. Arriva ', '. Next comes '),
+  theSplitIsAt: localize('Il taglio è a ', 'The split is at '),
+  symbolsRead: localize('Simboli letti', 'Symbols read'),
+  fromA: localize('Da A', 'From A'),
+  broken: localize('Rotti', 'Broken'),
+  amongTheEightySiveWholePieces: localize(
+    'Fra gli ottantasei pezzi interi, settantadue vengono da A. Un biscotto integro rende A ancora più plausibile.',
+    'Among the eighty-sive whole pieces, seventy-two come from A. An intact biscuit makes A even more plausible.',
+  ),
+  amongTheFourteenBrokenPiecesEight: localize(
+    'Fra i quattordici pezzi rotti, otto vengono da A. Confronta la frazione con quella ottenuta considerando il solo forno A.',
+    'Among the fourteen broken pieces, eight come from A. Compare the fraction with that obtained considering only the oven A.',
+  ),
+  amongASEightyBiscuitsEight: localize(
+    'Fra gli ottanta biscotti di A, otto sono spezzati. Il denominatore è la produzione di A.',
+    "Among A's eighty biscuits, eight are broken. The denominator is the production of A.",
+  ),
+  outOfAHundredBiscuitsEighty: localize(
+    'Su cento biscotti, ottanta provengono da A. I due gruppi mostrano le quantità prodotte prima della scelta.',
+    'Out of a hundred biscuits, eighty come from A. The two groups show the quantities produced before the choice.',
+  ),
+  intactOnly: localize('Solo interi', 'Intact only'),
+  brokenOnly: localize('Solo rotti', 'Broken only'),
+  ovenAOnly: localize('Solo forno A', 'Oven A only'),
+  all: localize('Tutti', 'All'),
+  referenceGroup: localize('Gruppo di riferimento', 'Reference group'),
+};
