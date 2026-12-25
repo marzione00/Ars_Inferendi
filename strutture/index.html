@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dividere e raggruppare · Ars Inferendi</title>
+  <meta name="description" content="Due gruppi ben separati sono anche due buone classi? Un fruttivendolo conosce il nome di ogni frutto. Un corriere conosce soltanto la posizione delle case. Entrambi cercano una divisione, ma hanno ragioni diverse per preferirne una.">
+  <meta name="theme-color" content="#0c0b09">
+  <meta name="author" content="Marzio De Corato">
+  <link rel="icon" href="../assets/images/mark.svg" type="image/svg+xml">
+  <link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+  <script src="../assets/common/theme.js"></script>
+  <link rel="stylesheet" href="../assets/common/fonts.css">
+  <link rel="stylesheet" href="../assets/common/theme.css">
+  <link rel="stylesheet" href="../assets/common/signature.css">
+  <link rel="stylesheet" href="../assets/home/home.css">
+  <link rel="stylesheet" href="../assets/ars.css">
+  <link rel="stylesheet" href="../informazione/capitolo.css">
+  <link rel="stylesheet" href="../assets/libro.css">
+  <script defer src="../assets/common/background.js"></script>
+  <script type="module" src="../assets/libro.js"></script>
+</head>
+<body id="inizio">
+<a class="skip" href="#lettura">Vai al testo</a>
+<header class="top">
+  <a class="brand" href="../#inizio"><img src="../assets/images/mark.svg" alt="" width="32" height="32"><span>Ars <strong>Inferendi</strong></span></a>
+  <nav class="languages" aria-label="Laboratori">
+    <a href="../#bit">Fondamenti</a><a href="../#bayes">Inferenza</a><a href="../#canale">Canali</a><a href="../#regressione">Modelli</a><a href="../#gruppi" aria-current="location">Strutture</a><a href="../#rete">Reti</a>
+  </nav>
+  <a class="tongue" href="../#guida">Guida</a><button class="quiet js" id="theme">Tema chiaro</button>
+</header>
+<div id="avance" aria-hidden="true"></div>
+<main class="page">
+  
+<header class="cover">
+    <div>
+      <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; Capitolo 06</p>
+      <h1>Dividere<br><em>e raggruppare</em></h1>
+      <p class="ask">Due gruppi ben separati sono anche due buone classi?</p>
+      <p class="lead">Un fruttivendolo conosce il nome di ogni frutto. Un corriere conosce soltanto la posizione delle case. Entrambi cercano una divisione, ma hanno ragioni diverse per preferirne una.</p>
+      <div class="tools"><a class="button primary" href="#lettura">Inizia a leggere</a><a class="button" href="#laboratorio">Vai al laboratorio</a></div>
+    </div>
+    <figure class="clima">
+      <img src="tavola.svg" width="640" height="286" alt="Mele e pere su un nastro graduato si separano a una soglia. Un viale di case collega due punti di ritiro.">
+      <figcaption><div><strong>Albero</strong><span>Quanto rivela una domanda?</span></div><div><strong>K-means</strong><span>Quanto distano i centri?</span></div></figcaption>
+    </figure>
+  </header>
+  <div class="reading-grid">
+    <aside class="rail" aria-label="Navigazione del capitolo">
+      <details class="index" open>
+        <summary><span class="long-title">In questo capitolo</span><span class="short-title">Indice</span></summary>
+        <nav aria-label="Indice">
+          <a href="#lettura">Il cesto e il viale</a>
+          <a href="#domanda">Quale domanda vale di più?</a>
+          <a href="#guadagno">Il guadagno di informazione</a>
+          <a href="#laboratorio">Un albero con due foglie</a>
+          <a href="#gruppi">Se scompaiono i cartellini</a>
+          <a href="#centri">Una scelta alla volta</a>
+          <a href="#confronto">Quale struttura hai scoperto?</a>
+          <a href="#verifica">Metti alla prova le idee</a>
+          <a href="#letture">Per approfondire</a>
+        </nav>
+      </details>
+      <div class="prefs js">
+        <label for="depth">Livello di lettura</label>
+        <select id="depth">
+          <option value="1">Intuitivo</option>
+          <option value="2" selected>Matematico</option>
+          <option value="3">Avanzato</option>
+        </select>
+        <p id="depth-note"></p>
+        <button id="print">Stampa il capitolo</button>
+      </div>
+    </aside>
+    <article>
+      <noscript><p>Puoi leggere il testo, le formule e le soluzioni anche senza JavaScript. Per muovere i diagrammi e avviare gli esperimenti, attivalo nel browser.</p></noscript>
+
+      <section id="lettura">
+        <h2>Il cesto e il viale</h2>
+        <p>Su un nastro scorrono otto frutti. Per ciascuno hai misurato la lunghezza e qualcuno ha scritto su un cartellino «mela» oppure «pera». Domani dovrai classificare frutti senza cartellino usando soltanto il righello. Oggi puoi ancora controllare se le tue decisioni sarebbero corrette.</p>
+        <p>Nel pomeriggio il problema cambia. Devi servire sei case lungo una strada e hai spazio per due punti di ritiro. Conosci la posizione delle famiglie, ma nessuno ha stabilito quali dovrebbero appartenere al primo gruppo e quali al secondo. Sarai tu a proporre una suddivisione.</p>
+        <p>Nel cesto abbiamo un esempio di <strong>apprendimento supervisionato</strong>. C’è una risposta nota, detta etichetta, che guida la scelta della regola. Sul viale abbiamo un problema di <strong>apprendimento non supervisionato</strong>. Per decidere se una soluzione è buona dobbiamo esplicitare che cosa intendiamo per vicinanza.</p>
+        <p>Cominciamo dal nastro. In ordine di lunghezza, i frutti sono tre mele, una pera, una mela e tre pere. Le lunghezze crescono di un centimetro alla volta, da quattro a undici. C’è un piccolo intruso in ciascuna delle due metà.</p>
+      </section>
+      <section id="domanda">
+        <h2>Quale domanda vale di più?</h2>
+        <p>Pesca un frutto a caso fra gli otto. Prima di misurarlo, mela e pera sono equiprobabili. Ti manca un bit per conoscere la classe. Ora hai il permesso di porre una sola domanda a risposta sì o no.</p>
+        <p>Una proposta naturale è «misura al massimo sette centimetri?». La domanda taglia il nastro a metà. Se la risposta è sì, fra i quattro frutti corti trovi tre mele e una pera. Se la risposta è no, fra i quattro lunghi trovi una mela e tre pere.</p>
+        <p>Prova ora «misura al massimo sei centimetri?». La domanda divide i frutti in modo meno equilibrato, ma quando la risposta è sì sai con certezza di avere una mela. In caso contrario restano quattro pere e una mela.</p>
+        <div class="sheet"><table>
+          <tr><th scope="col">Soglia</th><th scope="col">Fino alla soglia</th><th scope="col">Oltre la soglia</th></tr>
+          <tr><th scope="row">6 cm</th><td>3 mele, 0 pere</td><td>1 mela, 4 pere</td></tr>
+          <tr><th scope="row">7 cm</th><td>3 mele, 1 pera</td><td>1 mela, 3 pere</td></tr>
+          <tr><th scope="row">8 cm</th><td>4 mele, 1 pera</td><td>0 mele, 3 pere</td></tr>
+        </table></div>
+        <p>La prima domanda era perfettamente bilanciata rispetto al numero di oggetti. La seconda può dirti di più sul loro nome. Per confrontarle dobbiamo capire quanta incertezza sulla <strong>classe</strong> rimane in media dopo la risposta.</p>
+      </section>
+      <section id="guadagno">
+        <h2>Il guadagno di informazione</h2>
+        <p>Immagina che ogni risposta apra un cassetto. Dentro il primo ci sono tre mele. La sorpresa del cartellino è zero. Dentro il secondo trovi una mela ogni cinque frutti e quattro pere. Per quanto un ramo sia facile, conta anche quante volte lo visiterai.</p>
+        <p>Il <strong>guadagno di informazione</strong> è l’entropia iniziale delle classi meno la media delle entropie nei due rami. I pesi di questa media sono le frazioni di frutti che seguono ciascun percorso.</p>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="Riduzione media dell’incertezza sul cartellino, in bit per frutto.">G</button> = <button type="button" data-term="Entropia della classe prima della misura. Qui ci sono quattro mele e quattro pere.">H(Y)</button> − <button type="button" data-term="Incertezza media sulla classe dopo aver conosciuto la risposta R alla domanda.">H(Y ∣ R)</button></div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
+        <p>È la stessa informazione mutua che abbiamo usato per la spia del motore. Qui stimiamo la distribuzione contando gli esempi disponibili. Il numero che otteniamo misura quanto la domanda ci aiuta su questi otto frutti.</p>
+        <details data-depth="2" open><summary>Confronto fra sei e sette centimetri</summary>
+        <p>Alla soglia di sei centimetri il ramo sinistro ha entropia zero. In quello destro la quota di mele è 1/5. La sua entropia è circa 0,722 bit. Usiamo il ramo destro in cinque casi su otto.</p>
+        <div class="eq">H(dopo) = (3/8) × 0 + (5/8) × 0,722 ≈ 0,451<br>G(6) ≈ 1 − 0,451 = 0,549 bit</div>
+        <p>Alla soglia di sette centimetri i due rami hanno proporzioni speculari, un quarto e tre quarti. L’entropia di ciascuno è circa 0,811 bit. La media resta 0,811 e il guadagno si ferma a 0,189 bit.</p>
+        </details>
+      </section>
+      <section id="laboratorio">
+        <h2>Un albero con due foglie</h2>
+        <p class="prompt">Fai avanzare il diagramma fino al guadagno. Muovi la soglia di un centimetro per volta. Cerca due tagli diversi con lo stesso guadagno massimo e verifica se commettono lo stesso errore.</p>
+        <figure class="panel lab" data-lesson="alberi">
+          <div class="strip">La domanda sul nastro <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>Le soglie di 6 e 8 cm danno entrambe circa 0,549 bit. Se ogni ramo sceglie la classe più comune, a 6 cm sbagli la mela lunga 8. A 8 cm sbagli la pera lunga 7. <a href="../#alberi">Apri il laboratorio separato</a></figcaption>
+        </figure>
+        <p>La domanda iniziale è la <strong>radice</strong> di un albero. Le sue risposte aprono due rami. Se ci fermiamo subito, le due estremità sono le <strong>foglie</strong> e contengono le previsioni. Possiamo anche porre una seconda domanda soltanto ai frutti che superano sei centimetri.</p>
+        <p>Per esempio, dividi quel ramo a otto centimetri. Oltre otto trovi solo pere. Fra sette e otto rimangono una pera e una mela. Con un ultimo taglio puoi classificare perfettamente il cesto di oggi. Prima di installare la macchina sul nastro, però, vorrai vederla lavorare sui frutti di domani.</p>
+        <figure class="panel compare" data-demo="strutture">
+          <div class="strip">La seconda consegna</div>
+          <div class="interactive js"></div>
+          <figcaption>Scegli una soglia sui dati del primo cesto e confrontala con un nuovo cesto illustrativo, nel quale il frutto di 7 cm è una mela e quello di 8 cm una pera. Il modello mantiene le decisioni apprese sul primo cesto.</figcaption>
+        </figure>
+        <details data-depth="3"><summary>Dalla riduzione dell’entropia alla perdita del classificatore</summary>
+        <p>Supponiamo che ciascuna foglia restituisca come probabilità la frazione di mele osservate al suo interno. La perdita logaritmica media degli esempi di quella foglia coincide con la sua entropia empirica. Pesando per il numero di esempi otteniamo esattamente il costo dopo la divisione.</p>
+        <p>Il guadagno è quindi il risparmio medio in bit sul campione usato per scegliere il taglio. Se una foglia composta solo da mele ricevesse una pera nuova, il modello le assegnerebbe probabilità zero. Aggiungere conteggi virtuali è un modo per evitare una perdita infinita. Dopo questa modifica la perdita di addestramento non coincide più esattamente con l’entropia empirica.</p>
+        </details>
+      </section>
+      <section id="gruppi">
+        <h2>Se scompaiono i cartellini</h2>
+        <p>Sul viale ci sono case ai chilometri 1, 2, 3, 6, 9 e 10. Ciascuna famiglia userà il punto di ritiro più vicino. I due gestori possono spostare i banchi lungo il viale. Per scegliere dove fermarsi decidono di penalizzare maggiormente i tragitti lunghi, sommando le distanze al quadrato.</p>
+        <p>Questo criterio è una scelta. Se ci interessasse la distanza totale percorsa a piedi, useremmo distanze semplici. Se volessimo proteggere soprattutto la famiglia più lontana, guarderemmo il massimo. Con i quadrati otteniamo il problema che risolve, per approssimazioni successive, <strong>K-means</strong>.</p>
+        <p>La lettera <i>K</i> indica quanti centri vogliamo. Per noi sono due. La parola <i>means</i> indica le medie. Il motivo per cui compaiono le medie diventa evidente se congeliamo per un momento la scelta delle famiglie.</p>
+        <details data-depth="2" open><summary>Un banco per tre case</summary>
+        <p>Le case ai chilometri 1, 2 e 3 usano lo stesso banco. Se lo collochi al chilometro 1, il costo è 0² + 1² + 2² = 5. Al chilometro 2 scende a 1² + 0² + 1² = 2. Questa posizione è la media delle tre coordinate.</p>
+        <p>In generale, con centro <i>c</i> e posizioni <i>xᵢ</i> assegnate, il costo è la somma di (xᵢ − c)². La sua derivata rispetto a <i>c</i> è due volte la somma di (c − xᵢ). Si annulla quando il centro coincide con la media.</p>
+        </details>
+      </section>
+      <section id="centri">
+        <h2>Una scelta alla volta</h2>
+        <p>Se conosci già la posizione dei banchi, ogni famiglia può scegliere quello più vicino. Se conosci le famiglie di ogni banco, puoi ricalcolarne la media. K-means alterna queste due operazioni finché le assegnazioni restano ferme.</p>
+        <p>Inizia dai chilometri 1 e 4. Il confine è a 2,5. Le prime due case vanno a sinistra e tutte le altre a destra. Il primo banco raggiunge la media 1,5. Il secondo si sposta alla media di 3, 6, 9 e 10, cioè 7. Il confine si trasferisce a 4,25. La casa al chilometro 3 ha cambiato convenienza.</p>
+        <figure class="panel lab" data-lesson="gruppi">
+          <div class="strip">I due punti di ritiro <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>Parti da 1 e 4 km, poi da 6 e 10. Nel primo caso il costo finale è circa 10,67 km². Nel secondo è 14,5 km². Entrambe le configurazioni sono stabili. In caso di parità il simulatore sceglie il banco a sinistra. <a href="../#gruppi">Apri il laboratorio separato</a></figcaption>
+        </figure>
+        <details data-depth="3"><summary>Perché il costo scende e dove può fermarsi</summary>
+        <p>Tenendo fermi i centri, assegnare ogni punto al più vicino minimizza separatamente ciascun termine della somma. Tenendo fisse le assegnazioni, scegliere le medie minimizza il costo di ciascun gruppo non vuoto. Nessuna delle due operazioni aumenta il costo.</p>
+        <p>Con i centri iniziali 6 e 10, le prime quattro case formano un gruppo di media 3. Le altre due hanno media 9,5. La nuova frontiera è 6,25. Nessuna casa cambia gruppo. Per migliorare davvero dovremmo consentire a un centro e alle assegnazioni di cambiare insieme.</p>
+        <p>Questa è la differenza tra un punto stabile per le due operazioni e il minimo globale. In pratica si provano più inizializzazioni. Se un centro rimane senza punti, occorre una regola esplicita per riposizionarlo.</p>
+        </details>
+      </section>
+      <section id="confronto">
+        <h2>Quale struttura hai scoperto?</h2>
+        <p>La soglia dell’albero è stata scelta usando i cartellini. La frontiera fra i banchi nasce dalle posizioni delle case e dalla misura di distanza. Puoi calcolare in entrambi i casi quante persone o quanti oggetti finiscono in ciascun gruppo. Quel numero da solo non ti dice se hai risposto alla domanda giusta.</p>
+        <p>Per descrivere una casa puoi inviare prima l’identità del banco e poi lo scarto dalla sua posizione. Se gli scarti piccoli sono frequenti, un codice adatto può spendere poco per descriverli. Devi però pagare anche le coordinate dei banchi e specificare la precisione delle misure. Una somma di chilometri quadrati non è ancora una lunghezza in bit.</p>
+      </section>
+      <section id="verifica">
+        <h2>Metti alla prova le idee</h2>
+        <p>Prima di scegliere, prova a motivare la risposta. Se sbagli, troverai un indizio. Puoi sempre aprire la soluzione per confrontare i passaggi.</p>
+        <div class="quiz" data-hint="Sei incerto sul cartellino di un elemento già nella foglia?">
+          <h3>Una foglia pura</h3>
+          <p>Una foglia contiene solo pere. Quanto vale l’entropia della classe osservata nella foglia?</p>
+          <div class="tools js"><button data-ok>0 bit</button><button>1 bit</button><button>Dipende dal numero di pere</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Soluzione ragionata</summary><p>Ogni frutto del campione ha la stessa etichetta. La sua probabilità empirica è uno e la sorpresa è zero.</p></details>
+        </div>
+        <div class="quiz" data-hint="Pesa i rami per quanti frutti contengono.">
+          <h3>Il peso dei rami</h3>
+          <p>Un ramo con tre frutti ha entropia zero. L’altro con cinque ha entropia 0,722. Quanto vale la media?</p>
+          <div class="tools js"><button>0,361</button><button data-ok>Circa 0,451</button><button>0,722</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Soluzione ragionata</summary><p>La media è (3 × 0 + 5 × 0,722) / 8. Una media semplice dei due numeri darebbe implicitamente la stessa frequenza ai rami.</p></details>
+        </div>
+        <div class="quiz" data-hint="Azzera la somma degli scarti con segno.">
+          <h3>Un solo centro</h3>
+          <p>Dove collochi un banco per le case a 3, 6 e 9 km usando il costo quadratico?</p>
+          <div class="tools js"><button>3 km</button><button data-ok>6 km</button><button>9 km</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Soluzione ragionata</summary><p>La media è 18/3 = 6. Il costo è 9 + 0 + 9 = 18 km² e aumenta in entrambe le direzioni.</p></details>
+        </div>
+        <div class="quiz" data-hint="Basta un esempio con un costo minore.">
+          <h3>Un risultato stabile</h3>
+          <p>Due inizializzazioni terminano con costi 10,67 e 14,5. Che cosa possiamo concludere?</p>
+          <div class="tools js"><button>I due costi sono equivalenti</button><button>Entrambi sono minimi globali</button><button data-ok>Il secondo è migliorabile</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Soluzione ragionata</summary><p>La prima soluzione è una prova concreta che la seconda non è ottima sullo stesso problema. Per dimostrare l’ottimalità della prima servirebbe un argomento ulteriore.</p></details>
+        </div>
+        <div class="row js"><output id="score">0 di 4 risolti</output><button id="retry">Ripeti gli esercizi</button></div>
+      </section>
+      <section id="letture">
+        <h2>Per approfondire</h2>
+        <p>Una divisione ha senso rispetto a ciò che vogliamo prevedere o rendere economico. Nelle reti neurali vedremo come imparare rappresentazioni intermedie a partire da un obiettivo finale, senza assegnare direttamente un’etichetta a ogni passaggio.</p>
+        <ul class="sources">
+          <li><a href="https://www.inference.org.uk/mackay/itila/book.html">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Capitoli 8, 20 e 22. Informazione, raggruppamento e massima verosimiglianza.</li>
+          <li><a href="https://probml.github.io/pml-book/book1.html">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. §§ 6.3, 18.1 e 21.3. Informazione mutua, alberi e K-means.</li>
+          <li><a href="https://probml.github.io/pml-book/book2.html">K. P. Murphy · <i>Probabilistic Machine Learning, Advanced Topics</i></a>. §§ 5.3 e 28.2. Dipendenza statistica e modelli a miscela.</li>
+        </ul>
+        <p><a href="#inizio">Torna all’inizio</a> · <a href="../#libro">Indice del libro</a></p>
+        <nav class="step-nav" aria-label="Capitoli"><a href="../apprendimento/">05 · Imparare dagli errori</a><a class="button primary" href="../generazione/">07 · Dai neuroni alle sequenze</a></nav>
+      </section>
+    </article>
+  </div>
+</main>
+<footer class="signature"><div>
+  <p><strong>Marzio De Corato</strong> · Licenza <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it">CC BY-NC-SA 4.0</a></p>
+  <nav aria-label="Informazioni sul sito"><a href="../#licenza">Licenza e riuso</a><a href="../#fonti">Bibliografia</a><a href="../#dati">Dati e riservatezza</a><a href="https://github.com/marzione00/Ars_Inferendi">Codice del sito</a></nav>
+</div></footer>
+</body>
+</html>

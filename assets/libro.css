@@ -1,0 +1,46 @@
+.sheet{margin:22px 0 26px;border-top:1px solid var(--line-2);background:var(--surface)}
+.sheet table{width:100%;border-collapse:collapse;font-size:1.04rem;line-height:1.4}
+.sheet th,.sheet td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left}
+.sheet th[scope=col]{color:var(--gold);background:var(--raised)}
+.sheet td{color:var(--soft);font-variant-numeric:tabular-nums}
+.sheet tr:hover{background:var(--raised)}
+.prompt{padding:12px 18px;font-size:1.04rem;color:var(--on-cyan);border-left:3px solid var(--cyan);background:var(--cyan-bg)}
+.explain h3{margin:0 0 8px;font-size:1.24rem}
+.explain p{margin-top:0}
+.explain .number{font:500 1rem/1.6 var(--mono);color:var(--cyan);border-left:3px solid var(--cyan);background:var(--deep);padding:10px 14px;margin-top:12px}
+.lab .seek{padding-bottom:4px}
+.panel .bar{padding-bottom:9px}
+.panel .speed{margin-left:auto}
+.panel .param{gap:4px 8px}
+.panel .param input{margin:1px 0;min-width:100px}
+.panel .modes{padding:0 16px 16px}
+.panel details.source{margin:0 16px 16px;font-size:1rem}
+.source pre{background:var(--deep);padding:12px 10px;margin:12px 0;font:400 .9rem/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.source .running{background:var(--gold-bg);color:var(--gold)}
+.clima figcaption span{display:block}
+.formula-box .eq{font-size:clamp(1rem,2.1vw,1.32rem)}
+.formula-box .eq button{min-height:44px}
+@media (max-width:570px){
+ .sheet table{font-size:.92rem}
+ .sheet th,.sheet td{padding:9px 5px}
+ .sheet th[scope=row]{max-width:7rem}
+ .panel .param select{max-width:100%}
+ .panel .speed{width:100%;text-align:center}
+ .panel .bar{padding-bottom:12px}
+ .panel .param input{flex-basis:100%}
+ .explain .number{font-size:.93rem;padding:9px}
+ .panel .modes{padding:0 10px 10px}
+ .panel .modes button{flex:1}
+ .clima figcaption span{max-width:100%}
+ .gridpaper,.board{overflow:hidden}
+}
+@media print{
+ .ready .playground.js,.ready .interactive.js{display:block!important}
+ .panel .param,.panel .seek,.panel .source,.panel figcaption a{display:none!important}
+ .panel .board svg{width:80%;max-width:400px}
+ .sheet, .prompt{break-inside:avoid}
+ .sheet table{font-size:10pt}
+ .explain{padding:10px}
+ .explain .number{font-size:10pt}
+ .explain h3{font-size:12pt}
+}

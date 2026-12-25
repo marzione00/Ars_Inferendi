@@ -1,5 +1,8 @@
 export const pages={
  guida:['Come studiare',`<p>Puoi cominciare senza conoscere formule o linguaggi di programmazione. Comincia dal capitolo <a href="informazione/">Informazione, sorpresa ed entropia</a>. Per una prova rapida, apri <a href="#bit">Il primo bit</a>. Scegli un cassetto e prova a prevedere la risposta prima di premere <strong>Passo</strong>.</p>
+ <h2>Il libro interattivo</h2>
+ <p>Apri <a href="#libro">l’indice dei sette capitoli</a>. Scegli <strong>Intuitivo</strong> per cominciare dal racconto, <strong>Matematico</strong> per includere i calcoli o <strong>Avanzato</strong> per leggere anche le dimostrazioni. Puoi sempre aprire una singola sezione. Seleziona un simbolo nelle formule sottolineate per scoprirne il significato.</p>
+ <p>Ogni capitolo contiene quattro esercizi con un suggerimento e la soluzione. Le risposte del libro rimangono nella pagina durante la lettura. Nei laboratori autonomi puoi invece conservare i progressi nel browser.</p>
  <h2>Tre modi di esplorare</h2>
  <ul><li><strong>Passo</strong> mostra una sola operazione. Con <strong>Indietro</strong> rivedi lo stato precedente.</li><li><strong>Avvia</strong> riproduce le operazioni in sequenza. Puoi cambiare velocità, mettere in pausa e spostarti con il cursore.</li><li><strong>Prova</strong> suggerisce un esperimento. Modifica i dati per confrontare lo stesso passaggio in due situazioni. Se il nuovo esperimento è più breve, il cursore si ferma al suo ultimo passo.</li></ul>
  <h2>Una strada per cominciare</h2>

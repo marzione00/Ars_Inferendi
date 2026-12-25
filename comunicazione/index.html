@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Il segnale e il rumore · Ars Inferendi</title>
+  <meta name="description" content="Puoi fidarti di una spia che sbaglia sempre? Una porta manda un segnale attraverso un filo disturbato. Prima proveremo a proteggerlo con tre copie. Poi vedremo perché una spia che inverte tutto può essere più utile di una che indovina metà delle volte.">
+  <meta name="theme-color" content="#0c0b09">
+  <meta name="author" content="Marzio De Corato">
+  <link rel="icon" href="../assets/images/mark.svg" type="image/svg+xml">
+  <link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+  <script src="../assets/common/theme.js"></script>
+  <link rel="stylesheet" href="../assets/common/fonts.css">
+  <link rel="stylesheet" href="../assets/common/theme.css">
+  <link rel="stylesheet" href="../assets/common/signature.css">
+  <link rel="stylesheet" href="../assets/home/home.css">
+  <link rel="stylesheet" href="../assets/ars.css">
+  <link rel="stylesheet" href="../informazione/capitolo.css">
+  <link rel="stylesheet" href="../assets/libro.css">
+  <script defer src="../assets/common/background.js"></script>
+  <script type="module" src="../assets/libro.js"></script>
+</head>
+<body id="inizio">
+<a class="skip" href="#lettura">Vai al testo</a>
+<header class="top">
+  <a class="brand" href="../#inizio"><img src="../assets/images/mark.svg" alt="" width="32" height="32"><span>Ars <strong>Inferendi</strong></span></a>
+  <nav class="languages" aria-label="Laboratori">
+    <a href="../#bit">Fondamenti</a><a href="../#bayes">Inferenza</a><a href="../#canale" aria-current="location">Canali</a><a href="../#regressione">Modelli</a><a href="../#gruppi">Strutture</a><a href="../#rete">Reti</a>
+  </nav>
+  <a class="tongue" href="../#guida">Guida</a><button class="quiet js" id="theme">Tema chiaro</button>
+</header>
+<div id="avance" aria-hidden="true"></div>
+<main class="page">
+  
+<header class="cover">
+    <div>
+      <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; Capitolo 04</p>
+      <h1>Il segnale<br><em>e il rumore</em></h1>
+      <p class="ask">Puoi fidarti di una spia che sbaglia sempre?</p>
+      <p class="lead">Una porta manda un segnale attraverso un filo disturbato. Prima proveremo a proteggerlo con tre copie. Poi vedremo perché una spia che inverte tutto può essere più utile di una che indovina metà delle volte.</p>
+      <div class="tools"><a class="button primary" href="#lettura">Inizia a leggere</a><a class="button" href="#laboratorio">Vai al laboratorio</a></div>
+    </div>
+    <figure class="clima">
+      <img src="tavola.svg" width="640" height="286" alt="Due stazioni radio si scambiano tre impulsi fra i monti. Il segnale centrale viene invertito durante il viaggio.">
+      <figcaption><div><strong>In partenza</strong><span>Tre copie · 111</span></div><div><strong>All’arrivo</strong><span>Un errore · 101</span></div></figcaption>
+    </figure>
+  </header>
+  <div class="reading-grid">
+    <aside class="rail" aria-label="Navigazione del capitolo">
+      <details class="index" open>
+        <summary><span class="long-title">In questo capitolo</span><span class="short-title">Indice</span></summary>
+        <nav aria-label="Indice">
+          <a href="#lettura">Un impulso nel buio</a>
+          <a href="#copie">Cosa si guadagna ripetendo?</a>
+          <a href="#laboratorio">Un errore sotto controllo</a>
+          <a href="#rischio">Dal singolo errore al rischio medio</a>
+          <a href="#spia">Una spia al contrario</a>
+          <a href="#capacita">Quanto può portare il filo?</a>
+          <a href="#limiti">Il numero che manca</a>
+          <a href="#verifica">Metti alla prova le idee</a>
+          <a href="#letture">Per approfondire</a>
+        </nav>
+      </details>
+      <div class="prefs js">
+        <label for="depth">Livello di lettura</label>
+        <select id="depth">
+          <option value="1">Intuitivo</option>
+          <option value="2" selected>Matematico</option>
+          <option value="3">Avanzato</option>
+        </select>
+        <p id="depth-note"></p>
+        <button id="print">Stampa il capitolo</button>
+      </div>
+    </aside>
+    <article>
+      <noscript><p>Puoi leggere il testo, le formule e le soluzioni anche senza JavaScript. Per muovere i diagrammi e avviare gli esperimenti, attivalo nel browser.</p></noscript>
+
+      <section id="lettura">
+        <h2>Un impulso nel buio</h2>
+        <p>Chiudi il magazzino e raggiungi la guardiola. Sul pannello la spia della porta è accesa. Sei quasi certo di aver chiuso a chiave. È rimasta aperta la porta oppure il filo ha trasmesso il segnale sbagliato?</p>
+        <p>Separiamo tre cose che sarebbe facile confondere. Lo <strong>stato</strong> è ciò che accade nel magazzino. Il <strong>simbolo inviato</strong> è la cifra scelta dal sensore per descriverlo. Il <strong>simbolo ricevuto</strong> è quello che arriva al pannello. Per ora il sensore funziona perfettamente. Il filo è il solo punto in cui può entrare un errore.</p>
+        <p>Usiamo 1 per la porta aperta e 0 per la porta chiusa. Il filo può lasciare intatta la cifra oppure invertirla. Questa regola probabilistica che collega ingresso e uscita è un <strong>canale</strong>. Per descriverlo occorrono le probabilità di ciascuna uscita per ogni ingresso possibile.</p>
+        <div class="sheet"><table>
+          <tr><th scope="col">Ingresso</th><th scope="col">Ricevi 0</th><th scope="col">Ricevi 1</th></tr>
+          <tr><th scope="row">Invii 0</th><td>90%</td><td>10%</td></tr>
+          <tr><th scope="row">Invii 1</th><td>10%</td><td>90%</td></tr>
+        </table></div>
+        <p>Ogni riga somma al 100%. Abbiamo scelto lo stesso rischio di errore nei due versi. Per questo parliamo di canale binario simmetrico. Se conosci il simbolo inviato, la tabella ti dice cosa aspettarti in guardiola. Per risalire dalla spia alla porta servirà anche sapere quanto spesso la porta è aperta.</p>
+      </section>
+      <section id="copie">
+        <h2>Cosa si guadagna ripetendo?</h2>
+        <p>Il tecnico propone di trasmettere due volte. Se leggi 00 oppure 11 hai due indicazioni concordi. Se leggi 01 ti accorgi che qualcosa è andato storto, ma quale copia scegli? E se entrambe si sono capovolte, il guasto è sfuggito del tutto.</p>
+        <p>Aggiungiamo una terza copia. I due messaggi possibili ora sono 000 e 111. Guarda la parola 101. Per trasformarla in 111 basta correggere il centro. Per trasformarla in 000 dovresti cambiare due estremi. Quando gli errori sono indipendenti e abbastanza rari, la prima spiegazione è più plausibile a parità di probabilità iniziali.</p>
+        <p>Questa procedura è il <strong>voto a maggioranza</strong>. Il ricevitore decide quale cifra ricorre almeno due volte. Se al massimo una delle tre copie cambia, la risposta è sicuramente corretta.</p>
+      </section>
+      <section id="laboratorio">
+        <h2>Un errore sotto controllo</h2>
+        <p class="prompt">Il sensore invia 1. Scegli «Prima» e prova a scrivere su carta ciò che leggerà il pannello. Poi disturba la prima e la terza copia. A quale messaggio valido assomiglia di più la parola ricevuta?</p>
+        <figure class="panel lab" data-lesson="canale">
+          <div class="strip">Tre copie sul filo <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>Con una sola inversione arriva 011 e il voto restituisce 1. Con due inversioni arriva 010 e il voto restituisce 0. Qui scegli gli errori a mano per studiare che cosa può accadere. <a href="../#canale">Apri il laboratorio separato</a></figcaption>
+        </figure>
+        <details data-depth="2" open><summary>Distanza fra parole binarie</summary>
+        <p>Conta le posizioni in cui due parole della stessa lunghezza differiscono. Questo numero è la distanza di Hamming. La distanza fra 000 e 111 è tre. Ciascuna parola ha tre vicine a distanza uno.</p>
+        <div class="sheet"><table>
+          <tr><th scope="col">Originale</th><th scope="col">Parole con un solo errore</th></tr>
+          <tr><th scope="row">000</th><td>100 · 010 · 001</td></tr>
+          <tr><th scope="row">111</th><td>011 · 101 · 110</td></tr>
+        </table></div>
+        <p>Le due liste non si sovrappongono. Più in generale, se la distanza minima fra due parole valide è <i>d</i>, puoi correggere con certezza fino a <i>t</i> errori quando 2<i>t</i> &lt; <i>d</i>. Altrimenti una parola ricevuta potrebbe essere compatibile con due origini alla stessa distanza.</p>
+        </details>
+      </section>
+      <section id="rischio">
+        <h2>Dal singolo errore al rischio medio</h2>
+        <p>Il laboratorio precedente risponde a una domanda precisa. Se sai quali copie sono state alterate, puoi prevedere il verdetto. A chi deve progettare l’impianto serve anche un’altra risposta. Quanto spesso sbaglierà il pannello durante un anno di servizio?</p>
+        <p>Supponiamo che ciascuna copia venga invertita con probabilità <i>p</i>, indipendentemente dalle altre. Per perdere la votazione servono esattamente due errori oppure tre. Nel primo caso la copia intatta può essere la prima, la seconda o la terza. Nel secondo c’è un solo modo di sbagliare tutto.</p>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="Probabilità che il voto finale ricostruisca la cifra opposta.">P(errore)</button> = <button type="button" data-term="Tre possibili collocazioni per la copia intatta. Le altre due sono capovolte.">3p²(1−p)</button> + <button type="button" data-term="Tutte le copie si capovolgono. È il caso che passa inosservato anche confrontandole.">p³</button></div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
+        <p>Con il 10% di errori per copia, la probabilità di due errori è 3 × 0,1 × 0,1 × 0,9 = 0,027. Quella di tre è 0,001. In totale 0,028, cioè il 2,8%. Su mille letture ci aspettiamo circa 28 decisioni errate anziché 100. Per ottenere il miglioramento abbiamo occupato il filo per tremila trasmissioni.</p>
+        <figure class="panel compare" data-demo="comunicazione">
+          <div class="strip">Una copia oppure tre?</div>
+          <div class="interactive js"></div>
+          <figcaption>Il grafico confronta il rischio di una copia con quello del voto. Sposta il cursore dal 10% al 50%. Attiva poi il guasto comune, nel quale le tre copie si invertono insieme. La protezione dipende dal tipo di errore.</figcaption>
+        </figure>
+        <details data-depth="3"><summary>Perché l’indipendenza fa la differenza</summary>
+        <p>Sottraiamo il rischio della singola copia dal rischio della maggioranza. Il risultato si può fattorizzare.</p>
+        <div class="eq">3p² − 2p³ − p = p(1 − p)(2p − 1)</div>
+        <p>Se <i>p</i> è compreso fra zero e un mezzo, il segno è negativo. Per <i>p</i> maggiore di un mezzo il voto diretto amplifica l’errore. Se il comportamento del canale è noto, conviene prima invertire l’interpretazione della lettura.</p>
+        <p>In un guasto comune un solo evento decide il destino di tutte le copie. Ci sono soltanto due possibilità, tutte giuste o tutte sbagliate. Il rischio di errore del voto è allora <i>p</i>. Distanziare le trasmissioni nel tempo può essere utile se il disturbo dura poco rispetto alla distanza fra le copie.</p>
+        </details>
+      </section>
+      <section id="spia">
+        <h2>Una spia al contrario</h2>
+        <p>Il tecnico ha finito il turno. Ora stai guardando la spia di un motore che passa metà del tempo acceso e metà spento. Scopri che i fili sono stati scambiati. Quando il motore gira, la spia è sempre spenta. Quando il motore è fermo, la spia è sempre accesa.</p>
+        <p>L’etichetta è disastrosa. L’osservazione, invece, è preziosa. Sapendo come funziona il collegamento puoi ricostruire lo stato del motore senza incertezza. Una spia collegata a una moneta equa indipendente funzionerebbe molto peggio, anche se indovinerebbe metà delle volte.</p>
+        <p>Possiamo misurare l’utilità della lettura in bit. Prima di guardare, i due stati del motore sono equiprobabili. Ti manca un bit. Dopo la lettura, quanta incertezza rimane? La riduzione media si chiama <strong>informazione mutua</strong>.</p>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="Bit che osservare la spia Y rivela in media sul motore X.">I(X,Y)</button> = <button type="button" data-term="Incertezza iniziale sul motore, pari a un bit se i due stati sono equiprobabili.">H(X)</button> − <button type="button" data-term="Media delle incertezze residue, una per ciascuna lettura della spia, pesata per quanto spesso compare.">H(X ∣ Y)</button></div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
+        <figure class="panel lab" data-lesson="mutua">
+          <div class="strip">Il motore e la spia <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>Scegli 10%, poi 50%, infine 100%. Con il 10% di inversioni, fra venti letture positive rappresentative trovi diciotto motori accesi e due spenti. All’altro estremo la lettura si interpreta al contrario. <a href="../#mutua">Apri il laboratorio separato</a></figcaption>
+        </figure>
+        <details data-depth="2" open><summary>L’incertezza dopo la lettura</summary>
+        <p>Con inversioni al 10% e ingressi equiprobabili, dopo aver visto la spia accesa assegni 90% ad acceso e 10% a spento. Se la spia è spenta le proporzioni si scambiano. Le due entropie sono uguali. La loro media è quindi la stessa entropia binaria.</p>
+        <div class="eq">H(X ∣ Y) = H₂(0,1) ≈ 0,469 bit<br>I(X,Y) = 1 − 0,469 ≈ 0,531 bit</div>
+        <p>Se il motore fosse quasi sempre spento partiresti da un’incertezza minore. L’informazione ricavabile dalla spia non potrebbe superare quel valore iniziale. Per questo è importante specificare anche la distribuzione degli ingressi.</p>
+        </details>
+      </section>
+      <section id="capacita">
+        <h2>Quanto può portare il filo?</h2>
+        <p>Finora abbiamo fissato sia il canale sia il modo di usarlo. Un ingegnere può invece chiedere quanti bit di informazione si possono trasmettere per ogni uso del filo, scegliendo nel modo migliore le frequenze d’ingresso. La massima informazione mutua fra ingresso e uscita si chiama <strong>capacità</strong> del canale discreto senza memoria.</p>
+        <p>Per il filo simmetrico al 10% il valore è circa 0,531 bit per uso. Il codice a tre copie invia un bit di partenza ogni tre usi, un tasso di 0,333. È sotto la capacità, eppure commette ancora errori. Il tasso da solo non descrive la qualità di uno specifico codice.</p>
+        <details data-depth="3"><summary>Il passaggio chiave nel teorema di Shannon</summary>
+        <p>L’informazione mutua è simmetrica. Per un canale binario simmetrico, fissata la cifra inviata, la sola incertezza in uscita riguarda l’inversione. Vale quindi H(Y ∣ X) = H₂(p).</p>
+        <div class="eq">I(X,Y) = H(Y) − H₂(p) ≤ 1 − H₂(p)</div>
+        <p>Un ingresso uniforme rende uniforme anche l’uscita, quindi il limite è raggiunto. Il teorema di codifica del canale afferma che, per tassi inferiori alla capacità, esistono codici su blocchi sufficientemente lunghi con probabilità di errore arbitrariamente piccola. La garanzia riguarda una famiglia di codici e un limite, non l’assenza di errori in un singolo invio.</p>
+        </details>
+      </section>
+      <section id="limiti">
+        <h2>Il numero che manca</h2>
+        <p>Immagina che il motore sia acceso soltanto un giorno su cento. La spia sbaglia nel 10% dei casi. Su mille osservazioni ci aspettiamo nove accensioni corrette della spia per i dieci casi reali, ma anche novantanove falsi allarmi fra i 990 casi di motore spento.</p>
+        <p>Fra le 108 letture positive solo nove indicano un motore davvero acceso. La probabilità cercata è circa l’8,3%. È lo stesso cambio di denominatore visto al biscottificio. Per valutare una previsione dovremo considerare insieme gli esiti reali, la frequenza e la fiducia che il modello assegna a ciascun esito.</p>
+      </section>
+      <section id="verifica">
+        <h2>Metti alla prova le idee</h2>
+        <p>Prima di scegliere, prova a motivare la risposta. Se sbagli, troverai un indizio. Puoi sempre aprire la soluzione per confrontare i passaggi.</p>
+        <div class="quiz" data-hint="Confronta le posizioni una alla volta.">
+          <h3>Un segnale ambiguo</h3>
+          <p>Con due copie ricevi 01. Quante inversioni sono necessarie per passare da 00 a 01?</p>
+          <div class="tools js"><button>Zero</button><button data-ok>Una</button><button>Due</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Soluzione ragionata</summary><p>Cambia solo l’ultima cifra. Anche da 11 basta un’inversione. Con la stessa probabilità iniziale e un canale simmetrico manca un criterio per decidere.</p></details>
+        </div>
+        <div class="quiz" data-hint="Somma gli eventi con due errori e con tre.">
+          <h3>Tre copie indipendenti</h3>
+          <p>Con p = 0,1 quale rischio ha il voto finale?</p>
+          <div class="tools js"><button>0,1%</button><button data-ok>2,8%</button><button>10%</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Soluzione ragionata</summary><p>Tre coppie valgono in totale 0,027. Tre inversioni insieme aggiungono 0,001. La probabilità è 0,028.</p></details>
+        </div>
+        <div class="quiz" data-hint="Puoi ricostruire lo stato originale?">
+          <h3>Un filo scambiato</h3>
+          <p>Con stati equiprobabili e inversione certa, quanta informazione porta la spia?</p>
+          <div class="tools js"><button>0 bit</button><button>0,5 bit</button><button data-ok>1 bit</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Soluzione ragionata</summary><p>Sì, invertendo la lettura. L’incertezza residua è zero, quindi il guadagno è l’intero bit iniziale.</p></details>
+        </div>
+        <div class="quiz" data-hint="Quante decisioni casuali indipendenti ha preso il canale?">
+          <h3>Un unico disturbo</h3>
+          <p>Un guasto comune capovolge tutte le copie con probabilità 10%. Quanto spesso sbaglia la maggioranza?</p>
+          <div class="tools js"><button data-ok>10%</button><button>2,8%</button><button>0,1%</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Soluzione ragionata</summary><p>C’è una sola decisione. Se arriva il disturbo, il voto è sbagliato. La probabilità resta 10%.</p></details>
+        </div>
+        <div class="row js"><output id="score">0 di 4 risolti</output><button id="retry">Ripeti gli esercizi</button></div>
+      </section>
+      <section id="letture">
+        <h2>Per approfondire</h2>
+        <p>Comprimendo, togliamo ripetizioni che il destinatario sa già prevedere. Per proteggere il segnale, scegliamo quali ripetizioni aggiungere. L’informazione mutua quantifica quanto dell’ingresso resta leggibile dopo il passaggio.</p>
+        <ul class="sources">
+          <li><a href="https://www.inference.org.uk/mackay/itila/book.html">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Capitoli 8–11. Informazione mutua, capacità e codici correttori.</li>
+          <li><a href="https://probml.github.io/pml-book/book1.html">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. §§ 6.1.4 e 6.3. Entropia condizionata e informazione mutua.</li>
+          <li><a href="https://probml.github.io/pml-book/book2.html">K. P. Murphy · <i>Probabilistic Machine Learning, Advanced Topics</i></a>. § 5.3. Definizioni e proprietà dell’informazione mutua.</li>
+        </ul>
+        <p><a href="#inizio">Torna all’inizio</a> · <a href="../#libro">Indice del libro</a></p>
+        <nav class="step-nav" aria-label="Capitoli"><a href="../compressione/">03 · Prevedere per comprimere</a><a class="button primary" href="../apprendimento/">05 · Imparare dagli errori</a></nav>
+      </section>
+    </article>
+  </div>
+</main>
+<footer class="signature"><div>
+  <p><strong>Marzio De Corato</strong> · Licenza <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it">CC BY-NC-SA 4.0</a></p>
+  <nav aria-label="Informazioni sul sito"><a href="../#licenza">Licenza e riuso</a><a href="../#fonti">Bibliografia</a><a href="../#dati">Dati e riservatezza</a><a href="https://github.com/marzione00/Ars_Inferendi">Codice del sito</a></nav>
+</div></footer>
+</body>
+</html>
