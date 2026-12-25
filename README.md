@@ -2,6 +2,12 @@
 
 Laboratori in italiano per imparare teoria dell’informazione, inferenza e apprendimento automatico. Ogni esperimento parte da un problema quotidiano. Cambia i dati, ferma il diagramma, esplora la formula e metti alla prova la tua intuizione.
 
+## Capitolo 01 · Informazione, sorpresa ed entropia
+
+[Il capitolo illustrato](informazione/index.html) unisce il racconto, i calcoli e le dimostrazioni. Contiene esperimenti riproducibili, un esempio di compressione, l’addestramento di un predittore e quattro esercizi con soluzioni. I livelli di lettura modificano l’apertura degli approfondimenti. Il testo e le formule sono disponibili anche senza JavaScript. Le risposte agli esercizi del capitolo restano nella pagina fino a quando la si chiude o ricarica.
+
+## Laboratori
+
 | Area | Esperimenti |
 | --- | --- |
 | Informazione e probabilità | Scelta binaria, sorpresa ed entropia |
@@ -19,7 +25,7 @@ Le simulazioni usano JavaScript nel browser. In tre lezioni il codice Python equ
 
 ## Verifiche
 
-Con Node.js 20 o successivo esegui `node tests/esperimenti.mjs`. Il test percorre le impostazioni delle 14 lezioni e verifica la codifica e la ricostruzione di ogni sequenza binaria di lunghezza fra 1 e 12.
+Con Node.js 20 o successivo esegui `npm test`. Il test percorre le impostazioni delle 14 lezioni e verifica la codifica e la ricostruzione di ogni sequenza binaria di lunghezza fra 1 e 12. Controlla inoltre il diario, i codici, la curva di entropia e il gradiente del predittore del capitolo 01.
 
 ## Letture
 

@@ -5,6 +5,6 @@
   "type": "module",
   "license": "CC-BY-NC-SA-4.0",
   "scripts": {
-    "test": "node tests/esperimenti.mjs"
+    "test": "node tests/esperimenti.mjs && node tests/capitolo.mjs"
   }
 }

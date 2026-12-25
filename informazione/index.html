@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Informazione, sorpresa ed entropia · Ars Inferendi</title>
+  <meta name="description" content="Quanti bit vale un giorno di pioggia? Un capitolo illustrato sulla teoria di Shannon, dalle scelte binarie alla perdita di un modello predittivo.">
+  <meta name="theme-color" content="#0c0b09">
+  <meta name="author" content="Marzio De Corato">
+  <link rel="icon" href="../assets/images/mark.svg" type="image/svg+xml">
+  <link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+  <script src="../assets/common/theme.js"></script>
+  <link rel="stylesheet" href="../assets/common/fonts.css">
+  <link rel="stylesheet" href="../assets/common/theme.css">
+  <link rel="stylesheet" href="../assets/common/signature.css">
+  <link rel="stylesheet" href="../assets/home/home.css">
+  <link rel="stylesheet" href="../assets/ars.css">
+  <link rel="stylesheet" href="capitolo.css">
+  <script defer src="../assets/common/background.js"></script>
+  <script type="module" src="capitolo.js"></script>
+</head>
+<body id="inizio">
+<a class="skip" href="#lettura">Vai al testo</a>
+<header class="top">
+  <a class="brand" href="../#inizio"><img src="../assets/images/mark.svg" alt="" width="32" height="32"><span>Ars <strong>Inferendi</strong></span></a>
+  <nav class="languages" aria-label="Laboratori">
+    <a href="../#bit" aria-current="location">Fondamenti</a><a href="../#bayes">Inferenza</a><a href="../#canale">Canali</a><a href="../#regressione">Modelli</a><a href="../#gruppi">Strutture</a><a href="../#rete">Reti</a>
+  </nav>
+  <a class="tongue" href="../#guida">Guida</a><button class="quiet js" id="theme">Tema chiaro</button>
+</header>
+<div id="avance" aria-hidden="true"></div>
+<main class="page">
+  <header class="cover">
+    <div>
+      <p class="eyebrow"><a href="../">Ars Inferendi</a> &nbsp; / &nbsp; Capitolo 01</p>
+      <h1>Informazione,<br><em>sorpresa ed entropia</em></h1>
+      <p class="ask">Quanti bit vale un giorno di pioggia?</p>
+      <p class="lead">Due amici ti scrivono «oggi piove». A Porto piove in media un giorno su due. A Rocca, appena uno su cento. Quale dei due messaggi ti dice di più?</p>
+      <div class="tools"><a class="button primary" href="#lettura">Inizia a leggere</a><a class="button" href="#laboratorio">Vai al laboratorio</a></div>
+    </div>
+    <figure class="clima">
+      <img src="paesaggio.svg" width="640" height="286" alt="Il faro e le barche di Porto sotto la pioggia. Oltre le montagne, il borgo di Rocca al sole.">
+      <figcaption><div><strong>Porto</strong><span>Pioggia nel <b>50%</b> dei giorni</span></div><div><strong>Rocca</strong><span>Pioggia nell’<b>1%</b> dei giorni</span></div></figcaption>
+    </figure>
+  </header>
+  <div class="reading-grid">
+    <aside class="rail" aria-label="Navigazione del capitolo">
+      <details class="index" open>
+        <summary><span class="long-title">In questo capitolo</span><span class="short-title">Indice</span></summary>
+        <nav aria-label="Indice">
+          <a href="#lettura">Due messaggi identici</a>
+          <a href="#bit">Il primo bit</a>
+          <a href="#sorpresa">Misurare la sorpresa</a>
+          <a href="#entropia">L’entropia di Shannon</a>
+          <a href="#laboratorio">Il laboratorio del meteo</a>
+          <a href="#compressione">Una frazione di bit</a>
+          <a href="#modelli">Come impara un modello</a>
+          <a href="#verifica">Metti alla prova le idee</a>
+          <a href="#letture">Per approfondire</a>
+        </nav>
+      </details>
+      <div class="prefs js">
+        <label for="depth">Livello di lettura</label>
+        <select id="depth">
+          <option value="1">Intuitivo</option>
+          <option value="2" selected>Matematico</option>
+          <option value="3">Avanzato</option>
+        </select>
+        <p id="depth-note"></p>
+        <button id="print">Stampa il capitolo</button>
+      </div>
+    </aside>
+    <article>
+      <noscript><p>Puoi leggere il testo, le formule e le soluzioni anche senza JavaScript. Per muovere i diagrammi e simulare il diario, attivalo nel browser.</p></noscript>
+      <section id="lettura">
+        <h2>Due messaggi identici</h2>
+        <p>Alle otto del mattino arrivano due notifiche. Leggi la prima, da Porto, e continui a fare colazione. Poi apri quella da Rocca. Piove davvero? Ti viene voglia di chiedere una foto.</p>
+        <p>Le parole sono le stesse. A cambiare è quello che ti aspettavi <strong>prima</strong> di leggerle. A Porto il messaggio ha risolto un dubbio fra due esiti ugualmente plausibili. A Rocca ha smentito una previsione sulla quale avresti scommesso quasi a occhi chiusi.</p>
+        <p>Nel 1948 Claude Shannon si pose un problema molto concreto. Se una sorgente produce una serie di messaggi, quanta informazione deve trasmettere, in media, chi vuole farli arrivare a destinazione senza errori? Per rispondere mise da parte il loro significato e studiò le probabilità con cui venivano scelti.</p>
+        <p>Qui la <strong>sorgente</strong> è il bollettino di una città immaginaria. Ogni mattina può dire soltanto «pioggia» o «sole». A Porto la probabilità di pioggia è ½, a Rocca è 1 su 100. Immagineremo che i giorni siano indipendenti fra loro, cioè che conoscere il tempo di ieri non cambi le probabilità di oggi. Nella realtà, naturalmente, sapere che ieri pioveva potrebbe aiutarti.</p>
+        <figure class="panel" id="climi">
+          <div class="strip">La probabilità in 100 posti <span class="position">Ogni posto vale l’1%</span></div>
+          <div class="atlas">
+            <div><h3>Porto</h3><div class="hundred" aria-hidden="true"></div><p>50 pioggia · 50 sole</p><output id="port-cost"></output></div>
+            <div><h3>Rocca</h3><div class="hundred" aria-hidden="true"></div><p>1 pioggia · 99 sole</p><output id="rock-cost"></output></div>
+          </div>
+          <div class="tools pad js" aria-label="Messaggio ricevuto" role="group"><button data-weather="rain" aria-pressed="true">Oggi piove</button><button data-weather="sun" aria-pressed="false">Oggi c’è il sole</button></div>
+          <figcaption id="atlas-text" aria-live="polite">In azzurro i casi di pioggia, in ambra quelli di sole. A Rocca la pioggia occupa un solo posto su cento. I quadrati rappresentano probabilità, non un calendario.</figcaption>
+        </figure>
+        <p>Se il tuo orto è a Porto, forse il primo messaggio è quello che ti interessa di più. <strong>Utilità e sorpresa sono due domande diverse.</strong> In questo capitolo impareremo a misurare la seconda per un singolo esito e poi per l’intera sorgente.</p>
+      </section>
+      <section id="bit">
+        <h2>Il primo bit</h2>
+        <p>Lasciamo il meteo per un momento. Hai otto cassetti identici e una chiave nascosta a caso in uno di essi. Puoi fare domande a chi l’ha nascosta, ma riceverai solo risposte «sì» o «no». Quanto ti conviene chiedere subito se la chiave è nel primo cassetto?</p>
+        <p>Se indovini hai finito. Sette volte su otto, però, resterai con sette possibilità. Una domanda più equilibrata è «si trova nella metà di destra?». Qualunque sia la risposta, elimini quattro cassetti. Ripeti il procedimento fra i superstiti. Dopo tre risposte saprai esattamente dove guardare.</p>
+        <figure class="panel" id="drawer">
+          <div class="strip">La ricerca della chiave <span id="drawer-count" class="position">Tre domande</span></div>
+          <div class="pad js"><label for="secret">Nascondi la chiave nel cassetto</label> <select id="secret" aria-label="Cassetto con la chiave"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option selected>6</option><option>7</option><option>8</option></select></div>
+          <div class="shelves gridpaper" aria-hidden="true"></div>
+          <p class="frame js" id="drawer-note" role="status"></p>
+          <div class="bar tools js"></div>
+          <figcaption>Otto possibilità diventano quattro, poi due, poi una. Ogni risposta dimezza le alternative equiprobabili e fornisce un bit. Il percorso fino al cassetto 6 è «sì, no, sì», scritto 101.</figcaption>
+        </figure>
+        <p>Un <strong>bit</strong> è l’informazione che ottieni scoprendo quale fra due alternative equiprobabili si è verificata. La stessa unità si usa per le cifre binarie 0 e 1. Una cifra che sai essere sempre zero occupa ancora un posto in un file, ma leggerla non ti insegna nulla.</p>
+        <details data-depth="2" open>
+          <summary>Dal dimezzamento al logaritmo</summary>
+          <p>Con una risposta puoi distinguere due casi. Con due risposte puoi distinguere quattro coppie, 00, 01, 10 e 11. Con tre risposte puoi distinguere otto sequenze. In generale, con <i>k</i> risposte puoi distinguere al massimo 2<sup>k</sup> casi.</p>
+          <p>Il logaritmo in base due fa il cammino inverso. Chiede a quale esponente devi elevare 2 per ottenere un dato numero.</p>
+          <div class="eq">2³ = 8 &nbsp; ⇔ &nbsp; log₂ 8 = 3</div>
+          <p>Per sei cassetti equiprobabili log₂ 6 vale circa 2,585 bit. Per essere sicuri di trovare la chiave possono servire tre domande intere. La misura continua dell’informazione e il numero intero di domande coincidono esattamente nel nostro esempio con otto cassetti.</p>
+        </details>
+        <p>Fin qui abbiamo diviso insiemi in parti uguali. Come trattare una situazione in cui un esito occupa un posto su cento e l’altro ne occupa novantanove?</p>
+      </section>
+      <section id="sorpresa">
+        <h2>Misurare la sorpresa</h2>
+        <p>Rovesciamo il ragionamento. Per arrivare a un cassetto su otto abbiamo dovuto dimezzare tre volte il campo di ricerca. La probabilità del cassetto giusto, prima di cominciare, era 1/8. Per risalire al numero di alternative partendo dalla probabilità, basta prenderne il reciproco. Per ottenere i bit, ne calcoliamo il logaritmo.</p>
+        <p>Chiamiamo <strong>sorpresa</strong>, o informazione puntuale, il costo ideale in bit associato a un esito. Se la probabilità si dimezza, la sorpresa cresce sempre di un bit. Passare da ½ a ¼ aggiunge un bit, proprio come passare da 1/50 a 1/100.</p>
+        <div class="formula-box">
+          <div class="eq" aria-label="I di x è uguale a meno il logaritmo in base due di P di x">
+            <button type="button" data-term="0">I(x)</button> = <button type="button" data-term="1">−log₂</button> <button type="button" data-term="2">P(x)</button>
+          </div>
+          <p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p>
+        </div>
+        <p>La lettera minuscola <i>x</i> indica l’esito osservato, per esempio «pioggia». La probabilità <i>P(x)</i> è quella assegnata prima di ricevere il messaggio. Il segno meno trasforma il logaritmo di una probabilità, che è negativo o nullo, in un numero positivo o nullo.</p>
+        <h3>Quanto vale la seconda notifica?</h3>
+        <p>A Porto sostituiamo ½ nella formula. Otteniamo log₂ 2, cioè un bit. A Rocca facciamo lo stesso calcolo con 1/100. Poiché 2⁶ = 64 e 2⁷ = 128, il risultato cadrà fra sei e sette bit.</p>
+        <div class="eq">I(pioggia a Rocca) = log₂ 100 ≈ 6,644 bit</div>
+        <p>Il sole a Rocca, invece, ha probabilità 99/100. Il rapporto 100/99 è appena superiore a uno, quindi il suo logaritmo è piccolissimo, circa 0,0145 bit. Puoi confrontare i due messaggi nel <a href="#climi">diagramma dei cento esiti</a>.</p>
+        <details data-depth="2" open>
+          <summary>Perché proprio un logaritmo?</summary>
+          <p>Se due eventi sono indipendenti, conoscere il primo lascia inalterata la probabilità del secondo. Sarebbe naturale poter sommare la sorpresa del primo e quella del secondo anche quando riceviamo le due notizie in un unico messaggio.</p>
+          <div class="eq">P(A e B) = P(A) · P(B)<br>−log₂ [P(A) · P(B)] = I(A) + I(B)</div>
+          <p>Il logaritmo trasforma il prodotto in una somma. Per esempio, con due lanci indipendenti di una moneta equa, la sequenza «testa, testa» ha probabilità ¼. La sorpresa è 2 bit, esattamente 1 + 1. Se invece il secondo messaggio è una copia certa del primo, il secondo aggiunge zero bit.</p>
+        </details>
+        <details data-depth="3">
+          <summary>Dimostrazione · Perché la scelta è unica</summary>
+          <p>Sia <i>f(p)</i> la sorpresa di un esito di probabilità positiva <i>p</i>. Richiediamo che sia continua, che <i>f(pq) = f(p) + f(q)</i> per eventi indipendenti e che <i>f(½) = 1</i>. Definiamo <i>g(t) = f(2<sup>−t</sup>)</i> per <i>t ≥ 0</i>. Allora <i>g(s + t) = g(s) + g(t)</i> e <i>g(1) = 1</i>.</p>
+          <p>Per addizione ripetuta <i>g(n) = n</i>. Per ogni razionale non negativo <i>m/n</i>, abbiamo <i>n g(m/n) = g(m) = m</i>. Per continuità l’identità <i>g(t) = t</i> si estende ai reali non negativi. Sostituendo <i>t = −log₂ p</i> otteniamo <i>f(p) = −log₂ p</i>. Questa è una derivazione della sorpresa puntuale. Shannon nel suo articolo caratterizzò direttamente la misura media tramite il raggruppamento delle scelte.</p>
+        </details>
+      </section>
+      <section id="entropia">
+        <h2>L’entropia di Shannon</h2>
+        <p>Un temporale a Rocca vale più di sei bit. Vuol dire che chi abita a Rocca riceve in media più informazione? Prova a tenere un diario. Ogni mattina annota la sorpresa della notizia ricevuta. A Porto scriverai sempre 1. A Rocca quasi tutte le pagine conterranno un numero vicino a zero.</p>
+        <p>Prendiamo cento mattine in cui a Rocca ha piovuto una sola volta. La sorpresa totale è di circa 6,644 bit per l’unico giorno di pioggia, più 99 volte 0,0145 bit per gli altri giorni. Dividendo per cento otteniamo circa <strong>0,081 bit per giorno</strong>. In un altro diario potresti trovare due acquazzoni, o nessuno. Come calcolare la media prevista prima di cominciare?</p>
+        <p>Usiamo le probabilità come pesi. Ogni esito contribuisce in proporzione alla frequenza con cui ci aspettiamo di incontrarlo. Il risultato si chiama <strong>entropia</strong>. Misura l’incertezza sul prossimo bollettino prima di leggerlo, attraverso la sorpresa che ci aspettiamo in media dopo averlo letto.</p>
+        <div class="formula-box">
+          <div class="eq" aria-label="H di X è la somma su tutti gli esiti x di P di x per I di x">
+            <button type="button" data-term="3">H(X)</button> = <button type="button" data-term="4">∑<sub>x</sub></button> <button type="button" data-term="2">P(x)</button> · <button type="button" data-term="0">I(x)</button>
+          </div>
+          <p class="gloss" aria-live="polite">Seleziona un termine per esplorare la media.</p>
+        </div>
+        <figure class="panel" id="weights">
+          <div class="strip">Dentro il calcolo <span class="position" id="weight-count">Rocca</span></div>
+          <div class="pad js"><label for="where">Probabilità di pioggia</label> <select id="where"><option value="1">Rocca · 1%</option><option value="50">Porto · 50%</option><option value="25">Terza città · 25%</option></select></div>
+          <table>
+            <thead><tr><th>Esito</th><th>Peso<br>P(x)</th><th>Sorpresa<br>in bit</th><th>Prodotto<br>in bit</th></tr></thead>
+            <tbody><tr><th>Pioggia</th><td>0,01</td><td>6,644</td><td>0,0664</td></tr><tr><th>Sole</th><td>0,99</td><td>0,0145</td><td>0,0144</td></tr></tbody>
+            <tfoot><tr><th colspan="3">Entropia in bit per giorno</th><td>0,0808</td></tr></tfoot>
+          </table>
+          <div class="weight-strip" aria-hidden="true"><div></div><div></div></div>
+          <p class="frame js" id="weight-note" role="status"></p>
+          <div class="bar tools js"></div>
+          <figcaption>La barra divide la media fra il contributo della pioggia, in azzurro, e quello del sole, in ambra. A Rocca la pioggia rappresenta l’1% dei casi e circa l’82% dell’entropia. I calcoli usano i valori prima dell’arrotondamento.</figcaption>
+        </figure>
+        <details data-depth="2" open>
+          <summary>Dalla media alla formula generale</summary>
+          <p>Scriviamo <i>X</i> maiuscola per la variabile casuale «tempo di oggi». La <i>x</i> minuscola indica uno dei valori che può assumere. La somma percorre tutti gli esiti possibili. Sostituendo la formula della sorpresa troviamo</p>
+          <div class="eq">H(X) = −∑<sub>x</sub> P(x) log₂ P(x)</div>
+          <p>Se ci sono solo due esiti, basta conoscere la probabilità <i>p</i> di pioggia. La probabilità del sole è il suo complemento, <i>1 − p</i>. La somma ha due termini.</p>
+          <div class="eq">H₂(p) = −p log₂ p − (1 − p) log₂(1 − p)</div>
+          <p>Quando <i>p = 1</i> la pioggia è certa e vale zero bit. Il sole, di probabilità zero, non compare mai. Per convenzione il suo contributo è zero, poiché <i>p log₂ p</i> tende a zero quando <i>p</i> si avvicina a zero da destra. La sorpresa di un evento a probabilità zero sarebbe invece infinita se l’evento si verificasse contro le previsioni del modello.</p>
+        </details>
+        <details data-depth="3">
+          <summary>Dimostrazione · Dove cade il massimo?</summary>
+          <p>Per <i>0 &lt; p &lt; 1</i>, deriviamo l’entropia binaria. Usando log₂ <i>p</i> = ln <i>p</i> / ln 2, i termini costanti delle due derivate si cancellano.</p>
+          <div class="eq">H₂′(p) = log₂ [(1 − p) / p]<br>H₂″(p) = −1 / [p(1 − p) ln 2]</div>
+          <p>La prima derivata si annulla a ½. La seconda è negativa in tutto l’intervallo, quindi il massimo è unico. Vale 1 bit. Più in generale, per <i>n</i> esiti, <i>0 ≤ H(X) ≤ log₂ n</i>. Il limite superiore si raggiunge con la distribuzione uniforme. Infatti, indicando con <i>U</i> questa distribuzione, <i>log₂ n − H(X) = D<sub>KL</sub>(P ‖ U) ≥ 0</i>. Ritroverai questa differenza in bit, detta divergenza KL, nella sezione sui modelli.</p>
+        </details>
+      </section>
+      <section id="laboratorio">
+        <h2>Il laboratorio del meteo</h2>
+        <p>Costruisci una terza città. Prima di muovere il cursore, prova a prevedere la forma della curva. Se la pioggia diventa sempre più probabile, l’incertezza continua a salire? E che cosa succede se scambi le probabilità della pioggia e del sole?</p>
+        <figure class="panel" id="weather">
+          <div class="strip">L’incertezza prima del messaggio</div>
+          <div class="pad js">
+            <div class="row"><label for="chance">Probabilità di pioggia</label><output id="chance-out" for="chance">25%</output></div>
+            <input id="chance" type="range" min="0" max="100" value="25" step="1">
+            <div class="tools presets"><button data-p="1">Rocca · 1%</button><button data-p="25">25%</button><button data-p="50">Porto · 50%</button><button data-p="99">99%</button></div>
+          </div>
+          <div class="gridpaper">
+            <svg id="entropy-chart" viewBox="0 0 480 210" role="img" aria-label="Entropia binaria in funzione della probabilità di pioggia, massima al 50 per cento">
+              <g class="axis"><path d="M47 24H453M47 98H453M47 172H453M47 24V172M250 24V172M453 24V172"/></g>
+              <g class="labels"><text x="4" y="29">1 bit</text><text x="9" y="103">0,5</text><text x="26" y="177">0</text><text x="47" y="198" text-anchor="middle">0%</text><text x="250" y="198" text-anchor="middle">50%</text><text x="453" y="198" text-anchor="middle">100%</text></g>
+              <path class="trace" id="curve" d="M47.00 172.00L51.06 160.04L55.12 151.07L59.18 143.23L63.24 136.14L67.30 129.61L71.36 123.54L75.42 117.84L79.48 112.48L83.54 107.40L87.60 102.59L91.66 98.01L95.72 93.65L99.78 89.50L103.84 85.53L107.90 81.74L111.96 78.12L116.02 74.66L120.08 71.35L124.14 68.18L128.20 65.15L132.26 62.26L136.32 59.50L140.38 56.85L144.44 54.33L148.50 51.93L152.56 49.64L156.62 47.46L160.68 45.39L164.74 43.43L168.80 41.57L172.86 39.81L176.92 38.15L180.98 36.59L185.04 35.13L189.10 33.76L193.16 32.48L197.22 31.30L201.28 30.21L205.34 29.21L209.40 28.30L213.46 27.48L217.52 26.74L221.58 26.10L225.64 25.54L229.70 25.07L233.76 24.68L237.82 24.38L241.88 24.17L245.94 24.04L250.00 24.00L254.06 24.04L258.12 24.17L262.18 24.38L266.24 24.68L270.30 25.07L274.36 25.54L278.42 26.10L282.48 26.74L286.54 27.48L290.60 28.30L294.66 29.21L298.72 30.21L302.78 31.30L306.84 32.48L310.90 33.76L314.96 35.13L319.02 36.59L323.08 38.15L327.14 39.81L331.20 41.57L335.26 43.43L339.32 45.39L343.38 47.46L347.44 49.64L351.50 51.93L355.56 54.33L359.62 56.85L363.68 59.50L367.74 62.26L371.80 65.15L375.86 68.18L379.92 71.35L383.98 74.66L388.04 78.12L392.10 81.74L396.16 85.53L400.22 89.50L404.28 93.65L408.34 98.01L412.40 102.59L416.46 107.40L420.52 112.48L424.58 117.84L428.64 123.54L432.70 129.61L436.76 136.14L440.82 143.23L444.88 151.07L448.94 160.04L453.00 172.00"/>
+              <path id="guides" class="guide" d="M47 51.93H148.5V172"/><circle cx="148.5" cy="51.93" r="6" class="marker"/>
+            </svg>
+          </div>
+          <div class="metrics">
+            <div><span>Se piove</span><strong id="rain-cost">2 bit</strong></div>
+            <div><span>Se c’è il sole</span><strong id="sun-cost">0,415 bit</strong></div>
+            <div><span>Entropia</span><strong id="h-cost">0,811 bit</strong></div>
+          </div>
+          <figcaption id="chance-note">L’asse orizzontale indica la probabilità di pioggia. L’altezza è la sorpresa media in bit per giorno. Scambiando 25% e 75% si scambiano le sorprese dei due esiti. La media resta identica.</figcaption>
+        </figure>
+        <p>Ora lascia ferma la probabilità e osserva le notizie, un giorno alla volta. Per ogni giorno il simulatore estrae un numero fra zero incluso e uno escluso. Se è minore della probabilità di pioggia, piove. Somma la sorpresa dell’esito al totale e divide per il numero di giorni trascorsi.</p>
+        <figure class="panel js" id="diary">
+          <div class="strip">Il diario delle osservazioni <span class="position" id="n-day"></span></div>
+          <div class="pad">
+            <div id="days" aria-hidden="true"></div>
+            <p id="today"></p>
+          </div>
+          <div class="gridpaper">
+            <svg viewBox="0 0 480 202" id="running" role="img" aria-label="Andamento della sorpresa media osservata rispetto all’entropia teorica">
+              <path class="axis" d="M51 24V164H450M51 24H450M51 94H450"/>
+              <g class="labels"><text x="42" y="29" text-anchor="end" id="max-bit"></text><text x="42" y="169" text-anchor="end">0</text><text x="51" y="189" text-anchor="middle">1</text><text x="251" y="189" text-anchor="middle">Giorni</text><text x="450" y="189" text-anchor="middle" id="max-day"></text></g>
+              <path class="guide" id="target"/><path class="trace" id="observed"/><circle id="last" class="marker" r="4"/>
+            </svg>
+          </div>
+          <div class="row keys"><span>Media osservata <b id="average"></b></span><span>Entropia <b id="target-h"></b></span></div>
+          <div class="tools bar">
+            <button class="primary" id="run">Avvia</button><button id="prev">Indietro</button><button id="next">Un giorno</button><button id="many">+100 giorni</button><button id="rewind">Ricomincia</button><button id="draw">Altra serie</button>
+          </div>
+          <figcaption id="daily">Gli ultimi 30 esiti usano P per la pioggia e S per il sole. La linea azzurra mostra i bit medi per giorno, quella tratteggiata il valore atteso. Cambiando la probabilità si ricalcola lo stesso diario con le stesse estrazioni.</figcaption>
+        </figure>
+        <h3>Tre esperimenti da fare</h3>
+        <ol class="steps">
+          <li><strong>Porto.</strong> Scegli 50%. Anche se per dieci giorni di fila dovesse piovere, ciascun esito costerebbe un bit. La media osservata coincide subito con quella teorica. Le due linee si sovrappongono.</li>
+          <li><strong>Rocca.</strong> Scegli 1% e avanza di cento giorni. Se vedi un salto improvviso, torna indietro di un giorno alla volta fino a trovare il messaggio che lo ha causato. Prova un’altra serie. Cento giorni non garantiscono esattamente un temporale.</li>
+          <li><strong>Una città senza incertezza.</strong> Sposta il cursore a 0% o 100%. L’unico esito osservabile è certo. Il diario continua ad allungarsi, ma il totale della sorpresa resta zero.</li>
+        </ol>
+        <details data-depth="2" open>
+          <summary>La media del diario e la legge dei grandi numeri</summary>
+          <p>Indichiamo con <i>x₁, …, xₙ</i> le notizie osservate. Calcoliamo la loro sorpresa usando le probabilità della sorgente, che nel simulatore conosciamo.</p>
+          <div class="eq">Media su n giorni = [I(x₁) + … + I(xₙ)] / n</div>
+          <p>Per esempio, con pioggia al 25%, due giorni di sole e uno di pioggia danno circa (0,415 + 0,415 + 2) / 3 = 0,943 bit al giorno. L’entropia è circa 0,811. Con giornate indipendenti e la stessa distribuzione, la legge dei grandi numeri ci dice che la media osservata tende all’entropia al crescere del campione. Può anche allontanarsene lungo il percorso.</p>
+        </details>
+      </section>
+      <section id="compressione">
+        <h2>Una frazione di bit</h2>
+        <p>Un apparecchio che invia solo zeri e uni non può trasmettere 0,081 di una cifra. Come può allora essere utile un’entropia così bassa? Il trucco è cambiare unità di lavoro. Invece di inviare ogni bollettino separatamente, proviamo a spedire un intero diario.</p>
+        <p>A Rocca un diario di trenta giorni di sole ha probabilità 0,99<sup>30</sup>, circa il 74%. Assegniamogli il codice <strong>0</strong>. Per ogni altro diario scriviamo <strong>1</strong> seguito dai trenta esiti, usando un bit per giorno. Il destinatario sa già che il blocco dura trenta giorni. Se legge zero può ricostruire subito tutte le pagine.</p>
+        <figure class="panel" id="codebook">
+          <div class="strip">Due modi di spedire un mese</div>
+          <div class="pad">
+            <div class="code-row"><span>Diario originale</span><strong>30 bit</strong></div>
+            <div class="tape plain" aria-hidden="true"></div>
+            <div class="code-row"><span>Diario codificato</span><strong id="length">1 bit</strong></div>
+            <div class="tape encoded" aria-hidden="true"></div>
+            <div class="tools js"><button id="rainy-day" aria-pressed="false">Aggiungi pioggia al giorno 12</button></div>
+          </div>
+          <figcaption id="sent">Se c’è sempre sole basta un bit. Un solo giorno di pioggia porta il costo a 31 bit. La prima cifra comunica al destinatario quale regola applicare.</figcaption>
+        </figure>
+        <p>In media questo codice usa circa 0,74 × 1 + 0,26 × 31 = 8,8 bit al mese, invece di 30. Dividendo per trenta otteniamo circa 0,29 bit al giorno. Abbiamo risparmiato spazio e siamo ancora lontani dal limite di 0,081.</p>
+        <details data-depth="3">
+          <summary>Il limite della compressione senza perdita</summary>
+          <p>Per una sorgente discreta con simboli indipendenti e identicamente distribuiti, i blocchi di <i>n</i> simboli hanno entropia <i>nH(X)</i>. Se <i>Lₙ</i> è la lunghezza media del miglior codice binario a prefisso per un blocco, vale</p>
+          <div class="eq">H(X) ≤ Lₙ / n &lt; H(X) + 1/n</div>
+          <p>In un codice a prefisso nessuna parola di codice è l’inizio di un’altra. Arrotondare per eccesso la sorpresa di ogni blocco possibile dà lunghezze compatibili con un codice di questo tipo e aggiunge meno di un bit per blocco. Dividendo per <i>n</i> il sovraccosto diventa sempre più piccolo. Si considera la media, con il codice noto a chi invia e a chi riceve. Nessuna garanzia impone che ogni singolo diario si accorci.</p>
+        </details>
+        <h3>E se i giorni si assomigliano?</h3>
+        <p>Immagina che a Porto il primo giorno si lanci una moneta e da quel momento si alternino sempre sole e pioggia. Considerato da solo, ogni giorno ha ancora due esiti equiprobabili. Eppure dopo aver ricevuto la prima notizia sapresti ricostruire tutto il mese. Basterebbe un bit per l’intero diario.</p>
+        <p>La differenza sta nel <strong>contesto</strong>. L’incertezza del prossimo messaggio quando conosci quelli precedenti si studia con l’entropia condizionata. Anche un modello linguistico può sfruttare quello che è già stato scritto per prevedere meglio ciò che verrà.</p>
+      </section>
+      <section id="modelli">
+        <h2>Come impara un modello</h2>
+        <p>Finora conoscevamo le regole del meteo. Adesso ricevi soltanto vecchi bollettini e devi progettare un programma che assegni una probabilità alla pioggia di domani. Come distingui un buon programma da uno mediocre?</p>
+        <p>Nella terza città piove il 25% delle volte. Chiamiamo <i>P</i> la distribuzione vera. Il programma usa una propria stima <i>Q</i>. Se prevede pioggia al 50% assegna un bit a ogni messaggio. Se invece prevede il 25%, un giorno di pioggia costa due bit e un giorno di sole appena 0,415. Conviene pagare di più per gli eventi rari se risparmiamo abbastanza sui più frequenti.</p>
+        <p>Nel simulatore puoi regolare la stima a mano o premere <strong>Addestra</strong>. Il programma ha una sola manopola interna, il <strong>peso</strong>. Aumentandolo alzi la probabilità di pioggia. Il <strong>gradiente</strong> descrive la pendenza del costo rispetto al peso. A ogni passo il programma si muove in discesa, finché la previsione è vicina alla frequenza osservata.</p>
+        <figure class="panel" id="predictor">
+          <div class="strip">Confronta le previsioni <span class="position">Pioggia reale · 25%</span></div>
+          <div class="pad">
+            <div class="row"><label for="guess">Pioggia secondo il modello</label><output id="guess-out" for="guess">50%</output></div>
+            <input id="guess" type="range" min="1" max="99" value="50" class="js">
+            <div class="cost-row"><span>Costo minimo</span><b>0,8113 bit</b></div>
+            <div class="meter"><div></div></div>
+            <div class="cost-row"><span>Costo del modello</span><b id="model-cost">1 bit</b></div>
+            <div class="meter"><div></div><div></div></div>
+            <p id="penalty" aria-live="polite">Il modello spende in media 0,189 bit in più al giorno.</p>
+            <div class="tools js"><button id="fit" class="primary">Addestra</button><button id="fit-step">Un passo</button><button id="fit-reset">Ricomincia</button></div>
+            <p id="fit-note" class="js"></p>
+          </div>
+          <figcaption>L’azzurro indica l’incertezza della sorgente, l’ambra il costo aggiuntivo della previsione. Il modello si esercita su un diario di quattro giorni con un giorno di pioggia e tre di sole. In questo esempio le frequenze coincidono esattamente con le probabilità reali.</figcaption>
+        </figure>
+        <p>Il costo medio che otteniamo usando le probabilità del modello si chiama <strong>entropia incrociata</strong>, o <i>cross-entropy</i>. Lo stimiamo facendo la media delle sorprese sui messaggi che arrivano davvero. Se un modello esclude del tutto la pioggia e poi piove, la sua perdita logaritmica è infinita. Per questo il cursore si ferma all’1% e al 99%.</p>
+        <details data-depth="2" open>
+          <summary>Chi pesa e chi prevede?</summary>
+          <div class="eq">H(P,Q) = −∑<sub>x</sub> P(x) log₂ Q(x)</div>
+          <p><i>P</i> assegna i pesi della media, <i>Q</i> assegna il costo di ogni previsione. Se <i>Q = P</i>, ritroviamo l’entropia. Il sovraccosto è la divergenza di Kullback–Leibler, abbreviata KL.</p>
+          <div class="eq">H(P,Q) = H(P) + D<sub>KL</sub>(P ‖ Q)</div>
+          <p>La divergenza è sempre non negativa. Invertire le due distribuzioni può cambiarne il valore. La KL non è una distanza simmetrica. Per la previsione al 50%, il sovraccosto è 1 − 0,811 ≈ 0,189 bit al giorno.</p>
+        </details>
+        <details data-depth="3">
+          <summary>Dentro l’addestramento · Un peso e un gradiente</summary>
+          <p>Il programma tiene in memoria un peso reale <i>w</i>. Per trasformarlo in probabilità usa la sigmoide <i>q = 1/(1 + e<sup>−w</sup>)</i>. La frequenza di pioggia nel diario è <i>r = ¼</i>. La perdita media è <i>L = −r log₂ q − (1 − r) log₂ (1 − q)</i>.</p>
+          <p>Poiché <i>dq/dw = q(1 − q)</i>, derivando otteniamo <i>dL/dw = (q − r)/ln 2</i>. A ogni passo sottraiamo al peso il gradiente moltiplicato per un tasso di apprendimento pari a uno.</p>
+          <div class="eq">w<sub>nuovo</sub> = w − (q − 0,25) / ln 2</div>
+          <p>Se il modello sovrastima la pioggia, il gradiente è positivo e il peso diminuisce. Si riduce così anche <i>q</i>. In un campione reale il valore di <i>r</i> può discostarsi da quello vero. Ridurre la perdita sul diario di ieri non garantisce previsioni migliori domani. Serviranno dati separati per la verifica.</p>
+        </details>
+        <h3>Dalla pioggia alla parola successiva</h3>
+        <p>Scrivi «Il cane del vicino…». Un modello linguistico distribuisce la probabilità fra migliaia di possibili continuazioni. Chiamiamo <strong>token</strong> ogni unità in cui il programma spezza il testo, per esempio una parola o una sua parte. Se il token osservato è «abbaia» e la previsione gli assegnava il 25%, il costo è ancora due bit. Se grazie al contesto la probabilità sale all’80%, scende a circa 0,322 bit. Se il verbo è diviso in più token, sommiamo la sorpresa delle sue parti, una alla volta.</p>
+        <p>Un solo verbo non basta a giudicare il modello. La domanda che ci accompagnerà è quanto costa, in media, prevedere testi nuovi e quali indizi riducono quel costo. Il prossimo passo sarà capire <a href="../#bayes">come rivedere una probabilità quando arriva un indizio</a>.</p>
+      </section>
+      <section id="verifica">
+        <h2>Metti alla prova le idee</h2>
+        <p>Prima di scegliere una risposta, prova a spiegarla con parole tue. Ogni soluzione mostra il ragionamento e rimanda al passaggio utile.</p>
+        <div class="quiz">
+          <h3>Una notizia sempre più rara</h3>
+          <p>La probabilità di un evento passa da 1/8 a 1/32. Di quanto cresce la sorpresa se l’evento si verifica?</p>
+          <div class="tools js"><button>1 bit</button><button data-ok>2 bit</button><button>5 bit</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Soluzione ragionata</summary><p>La sorpresa passa da 3 a 5 bit. La differenza è 2 bit, uno per ciascun dimezzamento da 1/8 a 1/16 e da 1/16 a 1/32. <a href="#sorpresa">Ripassa la sorpresa</a>.</p></details>
+        </div>
+        <div class="quiz">
+          <h3>Due città speculari</h3>
+          <p>A Est piove nel 10% dei giorni, a Ovest nel 90%. Quale bollettino ha entropia maggiore?</p>
+          <div class="tools js"><button>Est</button><button>Ovest</button><button data-ok>Hanno la stessa entropia</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Soluzione ragionata</summary><p>Scambiare le etichette «sole» e «pioggia» inverte l’ordine dei due addendi. La loro somma resta circa 0,469 bit. La notizia della pioggia sorprende di più a Est. <a href="#laboratorio">Confronta i punti della curva</a>.</p></details>
+        </div>
+        <div class="quiz">
+          <h3>Il messaggio duplicato</h3>
+          <p>Ogni bollettino di Porto viene inviato due volte, identico e senza errori. Lo sai in anticipo. Quanta informazione ricevi in totale ogni mattina?</p>
+          <div class="tools js"><button>0 bit</button><button data-ok>1 bit</button><button>2 bit</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Soluzione ragionata</summary><p>Il primo messaggio risolve una scelta fra due esiti equiprobabili. Letto quello, il secondo è certo. L’informazione totale è 1 + 0 = 1 bit. <a href="#compressione">Rivedi il ruolo del contesto</a>.</p></details>
+        </div>
+        <div class="quiz">
+          <h3>Una previsione troppo sicura</h3>
+          <p>Piove una volta su quattro. Due programmi prevedono sempre «sole» come esito più probabile. Il primo assegna alla pioggia l’1%, il secondo il 25%. Quale paga meno bit in media?</p>
+          <div class="tools js"><button>Il primo</button><button data-ok>Il secondo</button><button>Pagano uguale</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Soluzione ragionata</summary><p>Entrambi indovinano l’esito più frequente nel 75% dei casi. Il primo spende però circa 0,25 × 6,644 + 0,75 × 0,0145 = 1,672 bit al giorno. Al secondo bastano 0,811 bit. La perdita logaritmica tiene conto anche della sicurezza delle previsioni. <a href="#modelli">Verificalo nel simulatore</a>.</p></details>
+        </div>
+        <div class="row js"><output id="score">0 di 4 risolti</output><button id="retry">Ripeti gli esercizi</button></div>
+      </section>
+      <section id="letture">
+        <h2>Per approfondire</h2>
+        <p>Se ricordi una sola distinzione, torna al diario. La sorpresa è il numero che scrivi su una pagina. L’entropia è la media che ti aspetti se le previsioni seguono le probabilità reali. L’entropia incrociata è la media attesa quando il costo lo stabilisce il tuo modello.</p>
+        <ul class="sources">
+          <li><a href="https://doi.org/10.1002/j.1538-7305.1948.tb01338.x">Claude E. Shannon, <i>A Mathematical Theory of Communication</i></a> (1948). Parte I, §§ 6–7. Come si caratterizza l’incertezza e che cosa cambia nelle sorgenti con memoria.</li>
+          <li><a href="https://www.inference.org.uk/mackay/itila/book.html">David J. C. MacKay, <i>Information Theory, Inference, and Learning Algorithms</i></a> (2003). Capitoli 2, 4 e 5. Informazione puntuale, compressione a blocchi e codici a lunghezza variabile.</li>
+          <li><a href="https://probml.github.io/pml-book/book1.html">Kevin P. Murphy, <i>Probabilistic Machine Learning · An Introduction</i></a> (2022). §§ 6.1.1–6.1.5 e 6.2. Dal caso discreto alla perplessità e alla divergenza KL.</li>
+          <li><a href="https://probml.github.io/pml-book/book2.html">Kevin P. Murphy, <i>Probabilistic Machine Learning · Advanced Topics</i></a> (2023). §§ 5.1, 5.2.1, 5.2.3–5.2.4. Divergenza, insiemi tipici e costo della previsione.</li>
+        </ul>
+        <h3>Continua a sperimentare</h3>
+        <nav class="tools" aria-label="Esperimenti collegati">
+          <a class="button" href="../#bit">La chiave</a><a class="button" href="../#entropia">La moneta</a><a class="button" href="../#compressione">Codifica aritmetica</a><a class="button" href="../#classificazione">Classificazione</a>
+        </nav>
+        <nav class="step-nav" aria-label="Fine del capitolo"><a href="#inizio">Torna all’inizio</a><a class="button primary" href="../#bayes">Prosegui con Bayes</a></nav>
+      </section>
+    </article>
+  </div>
+</main>
+<footer class="signature"><div>
+  <p><strong>Marzio De Corato</strong> · Licenza <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it">CC BY-NC-SA 4.0</a></p>
+  <nav aria-label="Informazioni sul sito"><a href="../#licenza">Licenza e riuso</a><a href="../#fonti">Bibliografia</a><a href="../#dati">Dati e riservatezza</a><a href="https://github.com/marzione00/Ars_Inferendi">Codice del sito</a></nav>
+</div></footer>
+</body>
+</html>

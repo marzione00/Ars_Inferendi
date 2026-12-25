@@ -1,5 +1,5 @@
 export const pages={
- guida:['Come studiare',`<p>Puoi cominciare senza conoscere formule o linguaggi di programmazione. Apri <a href="#bit">Il primo bit</a>. Scegli un cassetto e prova a prevedere la risposta prima di premere <strong>Passo</strong>.</p>
+ guida:['Come studiare',`<p>Puoi cominciare senza conoscere formule o linguaggi di programmazione. Comincia dal capitolo <a href="informazione/">Informazione, sorpresa ed entropia</a>. Per una prova rapida, apri <a href="#bit">Il primo bit</a>. Scegli un cassetto e prova a prevedere la risposta prima di premere <strong>Passo</strong>.</p>
  <h2>Tre modi di esplorare</h2>
  <ul><li><strong>Passo</strong> mostra una sola operazione. Con <strong>Indietro</strong> rivedi lo stato precedente.</li><li><strong>Avvia</strong> riproduce le operazioni in sequenza. Puoi cambiare velocità, mettere in pausa e spostarti con il cursore.</li><li><strong>Prova</strong> suggerisce un esperimento. Modifica i dati per confrontare lo stesso passaggio in due situazioni. Se il nuovo esperimento è più breve, il cursore si ferma al suo ultimo passo.</li></ul>
  <h2>Una strada per cominciare</h2>

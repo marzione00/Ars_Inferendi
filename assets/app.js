@@ -36,6 +36,7 @@ function home(){
  main.innerHTML=`<div class="opening"><div><h1>Ars <em>Inferendi</em></h1>
  <p class="ask">Come si impara dai dati?</p></div>
  <p class="lead">Dalla prima domanda sì o no a una rete neurale. Scegli un laboratorio di teoria dell’informazione e machine learning. Puoi cambiare i dati, osservare ogni calcolo al rallentatore e mettere alla prova quello che hai capito. Tutto nel browser, senza installare nulla.</p></div>
+ <a class="book-entry" href="informazione/"><span class="eyebrow">Capitolo 01</span><strong>Informazione, sorpresa ed entropia</strong><span>Leggi il capitolo</span></a>
  ${ids.includes(last)?'<div class="again tools"><a class="button primary" href="#'+last+'">Riprendi · '+lessons[last].name+'</a><span>'+done.size+' di '+ids.length+' esercizi risolti</span></div>':''}
  <ol class="choices">${units.map((u,i)=>`<li>${icon(i)}<div><h2><a href="#${u[4][0]}">${u[1]}</a></h2><p class="use">${u[2]}</p><p>${u[3]}</p></div>${preview(i)}</li>`).join('')}</ol>
  <section class="machine-path">${icon(0)}<div><h2><a href="#guida">Percorso completo</a></h2><p>Quattordici esperimenti, ciascuno con un diagramma, una spiegazione matematica e un esercizio. Puoi iniziare dalla chiave o aprire una singola lezione.</p>
@@ -63,7 +64,7 @@ function lab(id){
  const controls=select?`<select id="param">${options}</select>`:`<output for="param" id="value"></output><input type="range" id="param" min="${choices}" max="${minmax}" step="${inc}" value="${value}">`;
  main.innerHTML=`<div class="crumb"><a href="#inizio">Laboratori</a><span>/</span>${unit[1]}<span class="count">Lezione ${idx+1} di ${ids.length}</span></div>
  <h1>${lesson.name}</h1>
- <div class="local-nav">${unit[4].map(key=>`<a href="#${key}" ${key===id?'aria-current="page"':''}>${lessons[key].name}</a>`).join('')}</div>
+ <div class="local-nav">${ui===0?'<a href="informazione/">Capitolo 01 · Teoria</a>':''}${unit[4].map(key=>`<a href="#${key}" ${key===id?'aria-current="page"':''}>${lessons[key].name}</a>`).join('')}</div>
  <div class="desk">
  <article class="study box"><div class="strip">Lezione</div><div class="prose">
  <h2>${lesson.question}</h2><p>${lesson.intro}</p>
