@@ -1,27 +1,29 @@
 # Ars Inferendi
 
+[Apri Ars Inferendi](https://marzione00.github.io/Ars_Inferendi/) · [Indice dei capitoli](https://marzione00.github.io/Ars_Inferendi/#libro) · [Percorso LLM](https://marzione00.github.io/Ars_Inferendi/#percorso)
+
 Laboratori in italiano per imparare teoria dell’informazione, inferenza e apprendimento automatico. Ogni esperimento parte da un problema quotidiano. Cambia i dati, ferma il diagramma, esplora la formula e metti alla prova la tua intuizione.
 
 ## Il libro interattivo
 
-L’[indice](index.html#libro) riunisce quattordici capitoli illustrati. Ogni capitolo parte da una domanda, introduce la teoria con esempi numerici e si conclude con quattro esercizi e le relative soluzioni ragionate.
+L’[indice](https://marzione00.github.io/Ars_Inferendi/#libro) riunisce quattordici capitoli illustrati. Ogni capitolo parte da una domanda, introduce la teoria con esempi numerici e si conclude con quattro esercizi e le relative soluzioni ragionate.
 
 | Capitolo | Una prova da fare |
 | --- | --- |
-| [01 · Informazione, sorpresa ed entropia](informazione/index.html) | Confronta la sorpresa di un temporale con la media di migliaia di giorni. |
-| [02 · Indizi, cause e probabilità](inferenza/index.html) | Restringi il campione ai biscotti rotti e risali al forno. |
-| [03 · Prevedere per comprimere](compressione/index.html) | Osserva come cambia l’intervallo di codifica a ogni simbolo. |
-| [04 · Il segnale e il rumore](comunicazione/index.html) | Confronta i guasti indipendenti con un guasto comune alle tre copie. |
-| [05 · Imparare dagli errori](apprendimento/index.html) | Muovi un peso e controlla la pendenza della curva di perdita. |
-| [06 · Dividere e raggruppare](strutture/index.html) | Sposta una soglia e conta gli errori su due cesti di frutta. |
-| [07 · Dai neuroni alle sequenze](generazione/index.html) | Verifica i gradienti di due pesi e genera una sequenza con un modello di Markov. |
-| [08 · Dal testo alla previsione](testo/index.html) | Conta le parole che seguono una coda comune, unisci sottoparole e misura i bit per byte. |
-| [09 · Strati e rappresentazioni](strati/index.html) | Risolvi XOR, controlla il gradiente e addestra vettori di parole. |
-| [10 · La memoria di una sequenza](memoria/index.html) | Segui la traccia del soggetto attraverso RNN, LSTM, GRU e attenzione additiva. |
-| [11 · Dentro il Transformer](transformer/index.html) | Ricostruisci i pesi di attenzione e verifica quali token possono leggere il futuro. |
-| [12 · Un piccolo GPT in italiano](gpt/index.html#banco) | Completa una frase con il decoder locale e ricostruisci il logit di un token. |
-| [13 · Alla scala degli LLM](scala/index.html) | Confronta la cache KV con un ricalcolo completo e misura gli effetti della quantizzazione. |
-| [14 · Dal testo all’assistente](assistente/index.html) | Esamina preferenze e istruzioni, poi controlla le prove in una biblioteca immaginaria. |
+| [01 · Informazione, sorpresa ed entropia](https://marzione00.github.io/Ars_Inferendi/informazione/) | Confronta la sorpresa di un temporale con la media di migliaia di giorni. |
+| [02 · Indizi, cause e probabilità](https://marzione00.github.io/Ars_Inferendi/inferenza/) | Restringi il campione ai biscotti rotti e risali al forno. |
+| [03 · Prevedere per comprimere](https://marzione00.github.io/Ars_Inferendi/compressione/) | Osserva come cambia l’intervallo di codifica a ogni simbolo. |
+| [04 · Il segnale e il rumore](https://marzione00.github.io/Ars_Inferendi/comunicazione/) | Confronta i guasti indipendenti con un guasto comune alle tre copie. |
+| [05 · Imparare dagli errori](https://marzione00.github.io/Ars_Inferendi/apprendimento/) | Muovi un peso e controlla la pendenza della curva di perdita. |
+| [06 · Dividere e raggruppare](https://marzione00.github.io/Ars_Inferendi/strutture/) | Sposta una soglia e conta gli errori su due cesti di frutta. |
+| [07 · Dai neuroni alle sequenze](https://marzione00.github.io/Ars_Inferendi/generazione/) | Verifica i gradienti di due pesi e genera una sequenza con un modello di Markov. |
+| [08 · Dal testo alla previsione](https://marzione00.github.io/Ars_Inferendi/testo/) | Conta le parole che seguono una coda comune, unisci sottoparole e misura i bit per byte. |
+| [09 · Strati e rappresentazioni](https://marzione00.github.io/Ars_Inferendi/strati/) | Risolvi XOR, controlla il gradiente e addestra vettori di parole. |
+| [10 · La memoria di una sequenza](https://marzione00.github.io/Ars_Inferendi/memoria/) | Segui la traccia del soggetto attraverso RNN, LSTM, GRU e attenzione additiva. |
+| [11 · Dentro il Transformer](https://marzione00.github.io/Ars_Inferendi/transformer/) | Ricostruisci i pesi di attenzione e verifica quali token possono leggere il futuro. |
+| [12 · Un piccolo GPT in italiano](https://marzione00.github.io/Ars_Inferendi/gpt/#banco) | Completa una frase con il decoder locale e ricostruisci il logit di un token. |
+| [13 · Alla scala degli LLM](https://marzione00.github.io/Ars_Inferendi/scala/) | Confronta la cache KV con un ricalcolo completo e misura gli effetti della quantizzazione. |
+| [14 · Dal testo all’assistente](https://marzione00.github.io/Ars_Inferendi/assistente/) | Esamina preferenze e istruzioni, poi controlla le prove in una biblioteca immaginaria. |
 
 Il selettore del livello di lettura regola l’apertura dei calcoli e delle dimostrazioni. Il testo, le formule e le soluzioni sono disponibili anche senza JavaScript. Le risposte ai 56 esercizi del libro restano nella pagina fino a quando la si chiude o ricarica. I 56 esercizi dei laboratori autonomi hanno un conteggio separato.
 
@@ -38,7 +40,7 @@ Il selettore del livello di lettura regola l’apertura dei calcoli e delle dimo
 
 ## Il percorso LLM
 
-La [mappa](index.html#percorso) collega i laboratori 15–56, sei per capitolo. Il [piccolo GPT](gpt/index.html#banco) è un decoder causale con 18.560 pesi, due blocchi da due teste, 32 coordinate, 16 posizioni e 26 token. Le sequenze sono create dal progetto e sono visibili per intero nel banco. Le 28 frasi di addestramento, le 4 di validazione e le 4 di test condividono una grammatica molto limitata. I risultati riguardano soltanto questo compito. Il testo inserito resta nella pagina.
+La [mappa](https://marzione00.github.io/Ars_Inferendi/#percorso) collega i laboratori 15–56, sei per capitolo. Il [piccolo GPT](https://marzione00.github.io/Ars_Inferendi/gpt/#banco) è un decoder causale con 18.560 pesi, due blocchi da due teste, 32 coordinate, 16 posizioni e 26 token. Le sequenze sono create dal progetto e sono visibili per intero nel banco. Le 28 frasi di addestramento, le 4 di validazione e le 4 di test condividono una grammatica molto limitata. I risultati riguardano soltanto questo compito. Il testo inserito resta nella pagina.
 
 La cartella [assets/percorso](assets/percorso) contiene il decoder con la retropropagazione, i dati, il vocabolario, i pesi e le tracce interattive. Il comando `npm run addestra` rigenera `assets/percorso/pesi.js` con 120 passi di Adam da otto frasi, passo 0,006 e semi fissati. La lezione 42 esegue invece cinque aggiornamenti SGD su copie temporanee. Ricaricando la pagina si ritrova il modello salvato.
 
@@ -46,7 +48,11 @@ I capitoli distinguono misure sul decoder, esempi semplificati e stime di memori
 
 ## Esecuzione
 
-Il sito è statico. Per provarlo dalla cartella del progetto, esegui `python3 -m http.server 8000` e apri [localhost](http://localhost:8000/). Usa un server HTTP per caricare i moduli. Per GitHub Pages la cartella di pubblicazione è la radice del ramo `main`.
+Il sito è statico. Per provarlo dalla cartella del progetto, esegui `python3 -m http.server 8000` e apri [localhost](http://localhost:8000/). Usa un server HTTP per caricare i moduli.
+
+## Pubblicazione su GitHub Pages
+
+Ogni aggiornamento di `main` avvia il flusso [Pubblica](https://github.com/marzione00/Ars_Inferendi/actions/workflows/pubblica.yml). GitHub Actions esegue `npm test` e, se tutti i controlli passano, pubblica la pagina iniziale, i capitoli, le risorse e le licenze. Puoi anche avviare il flusso manualmente dalla scheda Actions.
 
 Le simulazioni usano JavaScript nel browser. In tre lezioni il codice Python equivalente segue il passo selezionato. Gli esempi Python si eseguono separatamente con Python 3. Nessun servizio esterno è necessario per i calcoli. Tema, ultima lezione ed esercizi risolti nei laboratori autonomi sono salvati nella memoria del browser.
 
