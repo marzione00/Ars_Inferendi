@@ -68,7 +68,7 @@ export const copy = {
   ),
   dimensioniMath: localize(
     'La memoria considera i pesi a 16 bit. Aggiungi a parte attivazioni, gradienti, cache e stato dell’ottimizzatore.',
-    'Memory considers 16-bit weights. Add to part activations, gradients, cache and optimizer status.',
+    'The estimate covers 16-bit weights. Account for activations, gradients, cache and optimiser state separately.',
   ),
   dimensioniPrompt: localize(
     'Se d raddoppia, il termine quadratico…',

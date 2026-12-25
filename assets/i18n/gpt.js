@@ -21,7 +21,7 @@ export const copy = {
   ),
   addestramentoMath: localize(
     'SGD usa la media delle perdite per frase. Le curve riportano il costo totale diviso per il numero dei token bersaglio.',
-    'SGD uses the average of losses per sentence. The curves report the total cost divided by the number of target token.',
+    'SGD uses the average of losses per sentence. The curves report the total cost divided by the number of target tokens.',
   ),
   addestramentoPrompt: localize(
     'Quali frasi entrano nel gradiente?',
@@ -223,7 +223,7 @@ export const copy = {
   normalisation: localize('Normalizzazione', 'Normalisation'),
   normalizationGoesToTheTinySpace: localize(
     'La normalizzazione passa alle minuscole. Lo spazio separa le parole. Il punto finale è un token distinto.',
-    'Normalization goes to the tiny. Space separates words. The end point is a distinct token.',
+    'Convert the input to lowercase and split it at spaces. A full stop is a separate token.',
   ),
   oneLostWord: localize('Una parola persa · ', 'One lost word · '),
   predictTheWordBelow: localize('Prevedi la parola sotto', 'Predict the word below'),
@@ -234,14 +234,11 @@ export const copy = {
   reconstructedSequence: localize('Sequenza ricostruita', 'Reconstructed sequence'),
   result: localize('Esce «', 'Result «'),
   rule: localize('Regola', 'Rule'),
-  sentencesInBlueTheOneOn: localize(
-    ' frasi, in azzurro quello su quattro frasi di validazione escluse dalle correzioni.',
-    ' sentences, in blue the one on four validation sentences excluded from the corrections.',
-  ),
+
   separateDocuments: localize('Documenti separati', 'Separate documents'),
   severalFollowUpsArePossibleAfter: localize(
     'Dopo il cane sono possibili diversi seguiti. Le barre rappresentano le prime cinque voci.',
-    'Several follow-ups are possible after the dog. The bars represent the top five voices.',
+    'Several continuations are possible after “il cane”. The bars show the five most likely tokens.',
   ),
   sgdStep: localize('Passo SGD ', 'SGD step '),
   split: localize('Separazione', 'Split'),
@@ -260,11 +257,11 @@ export const copy = {
   ),
   theLexiconIsBuiltOnlyOn: localize(
     'Il lessico è costruito solo sul training. Aggiungiamo un indice di inizio e uno per gli sconosciuti.',
-    'The lexicon is built only on training. We add a start index and one for strangers.',
+    'Build the vocabulary from training sentences only. Add indices for the start symbol and for unknown words.',
   ),
   theMaximumEliminatesEveryChoiceThe: localize(
     'Il massimo elimina ogni scelta. La temperatura ridimensiona i logit. Top-k conserva k voci e top-p il prefisso che raggiunge p. Poi si normalizza.',
-    'The maximum eliminates every choice. The temperature scales back the logit. Top-k retains k voices and top-p the prefix that reaches p. Then it normalizes.',
+    'Greedy decoding picks the maximum. Temperature rescales the logits. Top-k keeps k tokens, while top-p keeps the shortest ranked prefix reaching mass p. Renormalise the remaining probabilities.',
   ),
   theTrigramReceivesTheSameDocuments: localize(
     '». Il trigramma riceve gli stessi documenti, gli stessi 26 simboli e un conteggio virtuale per simbolo.',
@@ -280,7 +277,7 @@ export const copy = {
   trigram2: localize('Trigramma', 'Trigram'),
   upTheEntrancesBlueTokenAre: localize(
     'In alto gli ingressi. I token azzurri sono visibili. In basso il bersaglio ambra, una posizione più avanti. La rete calcola le righe in parallelo.',
-    'Up the entrances. Blue token are visible. At the bottom the amber target, one position further ahead. The network calculates the rows in parallel.',
+    'The visible input tokens are blue. The amber target below is shifted one position ahead. The network computes the rows in parallel.',
   ),
   validation: localize(' · validazione ', ' · validation '),
   validation2: localize('Validazione', 'Validation'),
@@ -288,15 +285,17 @@ export const copy = {
   verbTest: localize('Prova sul verbo', 'Verb test'),
   voicesSpecialSignsIncluded: localize(
     ' voci, segni speciali inclusi',
-    ' Voices, special signs included',
+    ' entries, including special tokens',
   ),
   walkTheEntriesInDescendingProbability: localize(
     'Percorri le voci in ordine di probabilità decrescente fino a superare 0,42. Il costo sotto usa la probabilità originale.',
     'Walk the entries in descending probability order to exceed 0.42. The cost below uses the original probability.',
   ),
-  weUpdateAllTheWeightsOf: localize(
-    'Aggiorniamo tutti i pesi di una copia temporanea. In ambra il costo sul gruppo di ',
-    'We update all the weights of a temporary copy. In amber the cost on the group of ',
+  trainingCurves: localize(
+    (count) =>
+      `Aggiorniamo i pesi di una copia temporanea. In ambra il costo su ${count === 1 ? 'una frase' : count + ' frasi'} di addestramento. In azzurro quello sulle quattro frasi di validazione escluse dalle correzioni.`,
+    (count) =>
+      `We update the weights of a temporary copy. Amber shows the cost on ${count === 1 ? 'one training sentence' : count + ' training sentences'}. Blue shows the cost on the four validation sentences held out of training.`,
   ),
   withStartToken: localize('Con inizio · ', 'With start token · '),
   write: localize('Scrivi «', 'Write «'),

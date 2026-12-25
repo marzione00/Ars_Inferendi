@@ -96,8 +96,8 @@
         <h2>Write a sentence</h2>
         <p>Start with “il cane del vicino”. Watch the bar for “abbaia”. Switch to the plural, then try “Long sentence”. The chart shows the five most likely tokens. Open the tables to inspect the others.</p>
         <div class="panel js" id="mini-gpt"></div>
-        <p>The <strong>generative</strong> adjective describes a precise gesture. After choosing a token, we add it to the phrase and ask for a new prediction. The abbreviation GPT stands for <em>Generative Pre-trained Transformer</em>. Here we use a tiny network of that type, already trained on a circumscribed exercise. He can't have a conversation and doesn't consult the internet.</p>
-        <p>The calculation is in the browser. You can replace the words with others of the corpus. An unknown symbol is explicitly reported. Over sixteen positions, the test retains the last sixteen and recalculates the position from scratch. Such long sentences are already well out of the learning examples.</p>
+        <p>GPT stands for <em>Generative Pre-trained Transformer</em>. The model is <strong>generative</strong> because each chosen token becomes part of the input for the next prediction. Our tiny network has been trained on a deliberately narrow task. It runs locally, with no internet access or conversational abilities.</p>
+        <p>Try replacing a word with another from the corpus. The lab flags unknown symbols. Beyond sixteen positions it keeps the last sixteen and renumbers them from the start. Such long sentences are far outside the training examples.</p>
       </section>
       <section id="laboratorio">
         <h2>A world of thirty-six sentences</h2>
@@ -108,8 +108,8 @@
           <tr><th scope="row">Validation</th><td>4</td><td>Track progress</td></tr>
           <tr><th scope="row">Try it</th><td>4</td><td>Evaluate at the end</td></tr>
         </table></div>
-        <p>The sentences of the same set are not exact copies. But they share the same mold. If the network guesses the verbs of the four test sentences, we have a proof of generalization to some new combinations of known words. The ability to read a novel remains an open question.</p>
-        <p>In order to read, you have to agree on the units. We convert to tiny, we separate the words and we pull the point. We reserve index 0 at the beginning and index 1 to unknown symbols. Then we number the voices in the order of the first appearance in the twenty-eight training sentences.</p>
+        <p>These sentences share a template. Success on four held-out sentences is evidence that the network can handle a few unseen combinations of familiar words. It tells us little about reading a novel.</p>
+        <p>First agree on the tokens. Lowercase the text, split it into words and separate the full stop. Index 0 marks the start and index 1 represents an unknown token. Number the remaining tokens in the order they first occur in the 28 training sentences.</p>
         <figure class="panel lab" data-lesson="lessico">
           <div class="strip">The model lexicon <span class="position"></span></div>
           <div class="playground js"></div>
@@ -128,8 +128,8 @@
         <p>To save work we put multiple words in the same calculation. Each position receives a different mask. Hidden answers are available to measure errors, while the attention of each line stops before its target. During this measure we always provide the correct prefix, even if the previous prediction was wrong.</p>
         <details data-depth="2" open><summary>Why add up the surprises</summary>
         <p>Break down the probability of the sentence as a product of conditional probabilities. The logarithm turns the product into a sum. We include the point and treat the start signal as already known.</p>
-        <div class="formula-box"><div class="eq"><button type="button" data-term="Ideal cost of the complete phrase in bit.">L</button> = −∑ₜ log₂ <button type="button" data-term="Probability of the token that actually appeared, given the correct prefix.">Q(xₜ ∣ x₁,…,xₜ₋₁)</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
-        <p>By adding these costs to a set of texts and dividing by the total number of targets you get the average bits token. A long sentence weighs more than a short sentence on the aggregate result. Comparison requires the same segmentation and boundaries.</p>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="Ideal cost of the complete sentence in bits.">L</button> = −∑ₜ log₂ <button type="button" data-term="Probability of the token that actually appeared, given the correct prefix.">Q(xₜ ∣ x₁,…,xₜ₋₁)</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
+        <p>Add these costs over a collection of texts and divide by the total number of targets to get the mean bits per token. Longer sentences carry more weight. To compare models, keep segmentation and boundaries fixed.</p>
         </details>
       </section>
       <section id="calcolo">
@@ -147,14 +147,14 @@
         <p>Add the other 31 contributions to get the score. Its exponential is about 1,127.69. The exponentials of all columns sum to about 1,161.65. Dividing gives 0.97077. Seeing “abbaia” costs about <strong>0.043 bits</strong>.</p>
         </details>
         <details data-depth="3"><summary>Counting all the weights</summary>
-        <p>There are 26 lines of words, 16 position lines and 26 output columns, 32 wide. The two lexical tables here are distinct. Each block has four square projections for attention and two rectangular projections for the internal network.</p>
+        <p>There are 26 token rows, 16 position rows and 26 output columns, each of length 32. The input and output tables are separate. Each block contains four square attention projections and two rectangular feed-forward projections.</p>
         <div class="eq">32(26 + 16 + 26) = 2,176<br>4 × 32² + 2 × 32 × 64 = 8,192<br>2,176 + 2 × 8,192 = 18,560</div>
-        <p>In this implementation, normalization subtracts the average of the line and divides by the root of the variance plus 0.00001. It has no learned gains or translations. Matrices are without constant terms. The expanded layer uses an approximate GELU with a hyperbolic bribe. The two heads share the total width, with sixteen coordinates each.</p>
+        <p>This implementation subtracts each row’s mean and divides by the square root of the variance plus 0.00001, with the constant inside the square root. There are no learned scales, shifts or bias terms. The expanded layer uses a hyperbolic tangent approximation to GELU. Each of the two attention heads has sixteen coordinates.</p>
         </details>
       </section>
       <section id="allenamento">
         <h2>How were the weights found?</h2>
-        <p>At first the matrices contained small random numbers. For 120 times we have extracted eight training phrases with reintegration. On each group we calculated the errors, propagated them backwards to the tables and corrected the weights with Adam. The file uploaded to the browser retains the final result. Here is an extract of the recorded measurements, in bits per token.</p>
+        <p>We started with small random weights. At each of 120 steps, we drew eight training sentences with replacement, computed their errors, backpropagated the gradients and updated the weights with Adam. The browser loads the resulting weights. Here are selected measurements in bits per token.</p>
         <div class="sheet"><table>
           <tr><th scope="col">Updates</th><th scope="col">Training</th><th scope="col">Validation</th></tr>
           <tr><th scope="row">0</th><td>4.796</td><td>4.807</td></tr>
@@ -169,44 +169,61 @@
           <div class="playground js"></div>
           <figcaption>Choose a single sentence. The loss on the sentence goes from about 1.275 to 0.227 bits per token. Validation worsens from 1.285 to 1.508. Change group and check if it still happens. <a href="../#addestramento">Open the standalone lab</a></figcaption>
         </figure>
+        <figure class="panel readings" id="confronto" data-study="addestramento">
+          <div class="strip">What happens to sentences kept aside?</div>
+          <p>Start from the same weights and take five steps. Measure the cost on the same four validation sentences. Before the updates it is 1.285 bits per token.</p>
+          <!-- addestramento -->
+          <div class="reading">
+            <span>One sentence</span><strong>1.508 bit/token</strong>
+            <svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect x="0.000" width="75.384" height="6" fill="var(--cyan)"/></svg>
+            <button type="button" class="js" data-case="1" aria-label="Inspect · One sentence">Inspect</button>
+          </div>
+          <div class="reading">
+            <span>Four sentences</span><strong>1.169 bit/token</strong>
+            <svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect x="0.000" width="58.441" height="6" fill="var(--cyan)"/></svg>
+            <button type="button" class="js" data-case="0" aria-label="Inspect · Four sentences">Inspect</button>
+          </div>
+          <!-- /addestramento -->
+          <figcaption>With one sentence, validation cost rises by about 0.223 bits per token. With this particular batch of four it falls by about 0.116. Remember the <a href="../informazione/#macchina">Rocca diary</a>. Fitting the data we just saw more closely can make predictions on fresh data worse.</figcaption>
+        </figure>
         <details data-depth="3"><summary>Which function are we minimizing?</summary>
-        <p>In the local experiment we use SGD with a wheelbase of 0.035. For each sentence we divide the sum of the losses by the number of its targets. Then we average them between the group's sentences. This guarantees the same weight to each sentence during the update. To track the chart, we return instead to the total cost divided by the number of token.</p>
-        <p>For a position with target k, the derivative of the cost in bits with respect to the logit j is the difference between the probability and the indicator of the correct answer, divided by ln 2. The signal goes through the final projection, the two internal networks, the attention heads and the residual connections. Corrections of the lines of the same word are added.</p>
+        <p>The local experiment uses SGD with a learning rate of 0.035. For each sentence we divide the total loss by its number of targets, then average the sentence means. Each sentence thus has equal weight in the update. The graph reports total cost divided by total token count.</p>
+        <p>For target <i>k</i>, the derivative of the loss in bits with respect to logit <i>j</i> is the predicted probability minus the indicator of <i>j = k</i>, divided by ln 2. Gradients travel through the final projection, feed-forward networks, attention heads and residual connections. Contributions to the same word’s row add up.</p>
         </details>
       </section>
       <section id="scelta">
         <h2>Who decides the next word?</h2>
-        <p>If you always take the maximum you will repeat the same path with the same entrance and weights. Alternatively, you can use the numbers as amplitudes of intervals on a ruler along one. Extract a point and read the label of the interval in which it falls. This gesture was already in the chapter on rhythms.</p>
+        <p>Always choosing the highest probability gives the same path for fixed inputs and weights. Alternatively, lay out the probabilities as intervals on a unit ruler. Draw a uniform point and read the label of the interval it lands in, just as we did with drum beats.</p>
         <figure class="panel lab" data-lesson="campionamento">
           <div class="strip">Same draw, different rules <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>After “il cane” there are more plausible continuations. Keep point 0.42 fixed. Compare the probability assigned by the model to the one used for the extraction. <a href="../#campionamento">Open the standalone lab</a></figcaption>
         </figure>
         <details data-depth="2" open><summary>Temperature and filters</summary>
-        <p>The temperature divides each logit by a positive number before softmax. Below one amplifies the differences, above one attenuates them. The top-k filter retains the first k candidates. The top-p filter sorts the odds and retains the shortest list that reaches the required mass. After each filter we redistribute the mass among the remaining entries.</p>
-        <p>The bench holds the draw between steps to make the test repeatable. To imitate new draws you can move the cursor before adding each word. The cost in bit remains that of the original model.</p>
+        <p>Divide the logits by a positive temperature before softmax. Below one, differences grow. Above one, they shrink. Top-k keeps the k highest-scoring tokens. Top-p keeps the shortest list, sorted by decreasing probability, that reaches the requested mass. Renormalise after filtering.</p>
+        <p>The lab reuses the draw so you can repeat the experiment. Move the slider before each new word to try another draw. The reported cost in bits always refers to the original model.</p>
         </details>
       </section>
       <section id="limiti">
         <h2>One sentence too many</h2>
-        <p>The trigram trained on our own documents saw “del vicino” followed by two forms of meow. For “abbaia” and “abbaiano”, adding a virtual count for each of the 26 entries, assigns 1/28. The right verb costs about 4.807 bits in both cases.</p>
+        <p>In the training corpus, “del vicino” precedes two forms of the verb “to meow”. With one pseudocount for each of the 26 entries, the trigram gives “abbaia” and “abbaiano” probability 1/28 each. Either target costs about 4.807 bits.</p>
         <figure class="panel lab" data-lesson="completa">
           <div class="strip">The answer and the counter-proof <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Select the prefix with two modifiers, “il cane dei vicini del vicino”. This extra example is separate from the four test sentences. <a href="../#completa">Open the standalone lab</a></figcaption>
         </figure>
-        <p>The tiny GPT assigned the highest probability to the correct verb in all four test sentences. The cost on the entire test, including the other words, is about 1.578 bits per token. In the fifth sentence, much longer, the machine puts a point before the verb. If the target is “abbaia”“abbaia”, the probability drops to about 0.00359. They serve <strong>8.122 bits</strong>, even more than the 4.807 of the trigram.</p>
+        <p>The tiny GPT ranked the correct verb first in all four test sentences. Across all their tokens, the mean cost was about 1.578 bits per token. In the extra, longer sentence the model favours a full stop before the verb. It assigns “abbaia” a probability of about 0.00359, costing <strong>8.122 bits</strong>. Even the trigram pays less here, about 4.807 bits.</p>
         <p>Perhaps the network has learned that at a certain distance you often meet a point. To control it you need more evidence that changes length, order, and words separately. A single error suggests the hypothesis, but leaves the explanation open.</p>
       </section>
       <section id="verifica">
         <h2>Test the ideas</h2>
-        <p>Before choosing, try to motivate the answer. If you're wrong, you'll find a clue. You can always open the solution to compare the steps.</p>
+        <p>Explain your reasoning before choosing an answer. If you get stuck, use the hint or open the worked solution.</p>
         <div class="quiz" data-hint="Compare the two staggered files.">
           <h3>The hidden task</h3>
           <p>In “il cane abbaia .”, which position predicts “abbaia”?</p>
           <div class="tools js"><button>il</button><button data-ok>cane</button><button>abbaia</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Worked solution</summary><p>The name line sees the phrase up to “cane” and prepares the distribution of the following position.</p></details>
+          <details><summary>Worked solution</summary><p>The row for “cane” sees the prefix through that noun and predicts the next token.</p></details>
         </div>
         <div class="quiz" data-hint="Where does the denominator come from?">
           <h3>A precise weight</h3>
@@ -224,18 +241,18 @@
         </div>
         <div class="quiz" data-hint="Re-read the subject without a predicate.">
           <h3>The missing verb</h3>
-          <p>The model chooses the point with a probability of more than 96%. Does the text have to be complete?</p>
+          <p>The model gives a full stop more than 96% probability. Does that guarantee the sentence is complete?</p>
           <div class="tools js"><button>Yes, above 95%</button><button data-ok>No, the verb may be missing</button><button>Yes, if we use the maximum</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Worked solution</summary><p>The probability is assigned by the network on your vocabulary. No threshold guarantees the good formation of a sentence.</p></details>
+          <details><summary>Worked solution</summary><p>The model assigns probabilities over its vocabulary. No confidence threshold guarantees a grammatical sentence.</p></details>
         </div>
         <div class="row js"><output id="score">0 of 4 solved</output><button id="retry">Retry exercises</button></div>
       </section>
       <section id="letture">
         <h2>Further reading</h2>
-        <p>The printer can have a good prediction and a doubt based on its reliability. Now we're going to widen the network. Even when the calculation of a single token remains recognizable, retaining the information of a long conversation requires space.</p>
+        <p>We can now trace a prediction and test its reliability. What happens to the computation when the network and its context grow?</p>
         <ul class="sources">
-          <li><a href="https://www.inference.org.uk/mackay/itila/book.html">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a> Algorithms. Chapters 2, 6 and 44. Information, encoding sequences and multilayer networks.</li>
+          <li><a href="https://www.inference.org.uk/mackay/itila/book.html">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Chapters 2, 6 and 44. Information, encoding sequences and multilayer networks.</li>
           <li><a href="https://probml.github.io/pml-book/book1.html">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. §§ 13.3, 15.5 and 15.7. Retropropagation, Transformer blocks and language models.</li>
           <li><a href="https://probml.github.io/pml-book/book2.html">K. P. Murphy · <i>Probabilistic Machine Learning, Advanced Topics</i></a>. §§ 16.3.5 and 22.4–22.5. Self-regressive models and Transformer.</li>
           <li><a href="https://arxiv.org/abs/2305.07759">Eldan and Li · TinyStories and the role of controlled corpus</a></li>

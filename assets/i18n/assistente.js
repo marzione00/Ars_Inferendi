@@ -65,7 +65,7 @@ export const copy = {
   dpoLoss: localize('Perdita DPO ', 'DPO loss '),
   dpoMath: localize(
     'La probabilità di preferenza stimata è σ(βu). L’esempio mostra una perdita, senza eseguire un intero fine-tuning.',
-    'The estimated probability of preference is σ(βu). The example shows a loss, without performing a whole fine-tuning.',
+    'The estimated probability of preference is σ(βu). This example computes a loss without a full training run.',
   ),
   dpoPrompt: localize(
     'Con rapporto invariato quanto vale σ(βu)?',
@@ -102,7 +102,7 @@ export const copy = {
   ),
   inTheLogisticModelOfPreferences: localize(
     'Nel modello logistico delle preferenze poniamo a zero il premio delle 10. La differenza stimata è il logaritmo naturale del rapporto dei voti.',
-    'In the logistic model of preferences we place the 10 prize at zero. The estimated difference is the natural logarithm of the vote report.',
+    'Set the reward for “10” to zero. In the logistic preference model the estimated reward difference is the natural logarithm of the ratio of vote counts.',
   ),
   isTheSentenceUnderstandableAndWell: localize(
     'La frase è comprensibile e ben formata?',
@@ -112,11 +112,11 @@ export const copy = {
   itOpensAt9: localize('Apre alle 9.', 'It opens at 9.'),
   letSSolveTheCaseExactly: localize(
     'Risolviamo esattamente il caso a due azioni. Una penalità maggiore avvicina la politica al riferimento uniforme, a parità di premi.',
-    "Let's solve the case exactly in two actions. A higher penalty brings the policy closer to the uniform reference, with equal premiums.",
+    "Let's solve the case exactly in two actions. A higher penalty brings the policy closer to the uniform reference, for fixed rewards.",
   ),
   localRecoveryLooksForTheName: localize(
     'Il recupero locale cerca il nome del giorno. Possiamo anche disattivarlo o forzare un documento fuori tema.',
-    'Local recovery looks for the name of the day. We can also disable it or force an off-topic document.',
+    'The retriever looks for the day of the week. Try disabling retrieval or supplying an irrelevant notice.',
   ),
   loraAnswers: ['100', '200', '10.000'],
   loraExplanation: localize(
@@ -180,7 +180,7 @@ export const copy = {
   ),
   ragInstructions: localize(
     'Confronta il martedì con un brano sul mercoledì.',
-    'Compare Tuesdays with a track on Wednesday.',
+    'Compare the Tuesday notice with a passage about Wednesday.',
   ),
   ragIntro: localize(
     'Un archivio immaginario della biblioteca Faro permette di distinguere ricerca, uso del testo e controllo dei fatti.',
@@ -237,7 +237,7 @@ export const copy = {
   ),
   sftExplanation: localize(
     'Una preferenza globale non rappresenta la dipendenza dal giorno. Una rete condizionale potrebbe sfruttare la richiesta.',
-    'A global preference does not represent addiction to day. A conditional network could take advantage of the request.',
+    'A single bias cannot capture how the time depends on the day. A conditional model could use the question.',
   ),
   sftFormula: localize('b′ = b − 0,5 (σ(b) − y) / ln 2', 'b′ = b − 0.5 (σ(b) − y) / ln 2'),
   sftInstructions: localize(
@@ -263,7 +263,7 @@ export const copy = {
   sunday: localize('Domenica', 'Sunday'),
   theBasicMatrixIsIdentityWe: localize(
     'La matrice di base è l’identità. Consideriamo due ingressi diversi. I fattori dell’adattatore sono già assegnati.',
-    'The basic matrix is identity. We consider two different entrances. The factors of the adapter are already assigned.',
+    'The base matrix is the identity. Compare two inputs using the same fixed adapter matrices.',
   ),
   theDayIsNotIndicated: localize('Il giorno non è indicato.', 'The day is not indicated.'),
   theDayIsRelevant: localize('Il giorno è pertinente.', 'The day is relevant.'),
@@ -273,7 +273,7 @@ export const copy = {
   ),
   theQuestionRemainsTheSameOnly: localize(
     'La domanda rimane identica. Solo il testo recuperato cambia. Nessun aggiornamento dei pesi.',
-    'The question remains the same. Only the recovered text changes. No weight updates.',
+    'The question remains the same. Only the retrieved passage changes. No weight updates.',
   ),
   theThreeTokenOfTheRequest: localize(
     'I tre token della richiesta hanno peso zero nella perdita. L’ultimo, in ambra, è il bersaglio. Qui il modello ha solo una preferenza globale.',

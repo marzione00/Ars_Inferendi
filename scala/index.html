@@ -188,6 +188,28 @@
           <div class="playground js"></div>
           <figcaption>Confronta le precisioni sullo stesso compito. Solo la matrice finale viene approssimata. La dimensione ideale dei dati impacchettati può differire dalla memoria che il browser usa per simulare il calcolo. <a href="../#quantizzazione">Apri il laboratorio separato</a></figcaption>
         </figure>
+        <figure class="panel readings" id="confronto" data-study="quantizzazione">
+          <div class="strip">Due misure per la stessa matrice</div>
+          <p>Le barre misurano i byte per gli 832 pesi della proiezione finale, inclusi quattro byte per la scala. Δ confronta il costo di previsione sul test con quello dei pesi originali.</p>
+          <!-- quantizzazione -->
+          <div class="reading">
+            <span>8 bit/peso</span><strong>836 byte · Δ −0,00204 bit/token</strong>
+            <svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect x="0.000" width="100.000" height="6" fill="var(--cyan)"/></svg>
+            <button type="button" class="js" data-case="0" aria-label="Verifica · 8 bit/peso">Verifica</button>
+          </div>
+          <div class="reading">
+            <span>4 bit/peso</span><strong>420 byte · Δ +0,00785 bit/token</strong>
+            <svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect x="0.000" width="50.239" height="6" fill="var(--cyan)"/></svg>
+            <button type="button" class="js" data-case="1" aria-label="Verifica · 4 bit/peso">Verifica</button>
+          </div>
+          <div class="reading">
+            <span>2 bit/peso</span><strong>212 byte · Δ +0,42552 bit/token</strong>
+            <svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect x="0.000" width="25.359" height="6" fill="var(--cyan)"/></svg>
+            <button type="button" class="js" data-case="2" aria-label="Verifica · 2 bit/peso">Verifica</button>
+          </div>
+          <!-- /quantizzazione -->
+          <figcaption>Da 4 a 2 bit per peso risparmi 208 byte. Il costo cresce di circa 0,418 bit per token rispetto alla versione a 4 bit. Il piccolo vantaggio a 8 bit rispetto all’originale riguarda solo queste quattro frasi.</figcaption>
+        </figure>
         <p>Un bit in meno per peso è un risparmio di memoria. Un bit in più di sorpresa media per token significa che la media geometrica delle probabilità assegnate ai token osservati si è dimezzata. Per decidere se l’approssimazione conviene, registra entrambe le variazioni. Misura a parte il tempo sul dispositivo che userai.</p>
       </section>
       <section id="verifica">

@@ -61,7 +61,7 @@
         <nav aria-label="Contents">
           <a href="#lettura">A sensor in the greenhouse</a>
           <a href="#avanti">The forward pass</a>
-          <a href="#errore">The message coming back</a>
+          <a href="#errore">Following the error backwards</a>
           <a href="#laboratorio">A full update</a>
           <a href="#ritmo">From a prediction to a choice</a>
           <a href="#contesto">How much memory do you need?</a>
@@ -88,15 +88,15 @@
         <p>In the greenhouse there is a lamp that has to light up at night. The photocell returns a number between zero and one. The morning of a cloudy day reads 0.8. We checked the clock and we know it’s day. The network, on the other hand, seems rather convinced that it is night.</p>
         <p>We can write down the error at the output. The problem is figuring out which of the internal components needs to change. The first neuron receives only one intensity and does not have a tag telling him what intermediate response he should have produced.</p>
         <p>In the chapter on errors, it was enough to correct a single weight. Now we have two, connected in series. An intervention on the first changes what the second sees. To attribute a part of the correction to each we must follow the calculation twice, first forward and then backward.</p>
-        <p>To keep each passage visible, we will use only one input number, a hidden neuron and an outgoing one. This net is too small to seriously describe the lighting of a greenhouse. It is large enough to contain the central problem of training a deep network.</p>
+        <p>We use one input, one hidden neuron and one output neuron. This tiny network lets us follow every operation. We will also see a limitation that training alone cannot remove.</p>
       </section>
       <section id="avanti">
         <h2>The forward pass</h2>
-        <p>The first neuron receives <i>x</i> x-read, multiplies it by a weight <i>w</i> passes the result through an S-shaped curve. This curve is the sigmoid. Turn any real number into a value between zero and one. The result, which we call <i>h</i>, is the <strong>activation</strong> of the neuron.</p>
+        <p>The first neuron multiplies the light reading <i>x</i> by a weight <i>w</i> and passes the product through an S-shaped curve, the sigmoid. The result is a hidden activation <i>h</i> between zero and one.</p>
         <p>The second unit repeats the same operation. It takes <i>h</i>, multiplies it by its own weight <i>v</i> and applies another sigmoid. We interpret the output <i>q</i> q as a probability that it is day. Only at the last exit we gave this meaning. A number between zero and one within the network may have other roles.</p>
-        <div class="formula-box"><div class="eq"><button type="button" data-term="Activation of the hidden neuron. It's the signal that the final neuron receives.">h</button> = <button type="button" data-term="The sigmoid of the product between light and first weight.">σ(wx)</button><br><button type="button" data-term="It is likely to be a day according to the network.">q</button> = <button type="button" data-term="The second sigmoid receives the product between the second weight and the hidden value.">σ(vh)</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="Activation of the hidden neuron. It's the signal that the final neuron receives.">h</button> = <button type="button" data-term="The sigmoid of the product between light and first weight.">σ(wx)</button><br><button type="button" data-term="Probability of daylight predicted by the network.">q</button> = <button type="button" data-term="The second sigmoid receives the product between the second weight and the hidden value.">σ(vh)</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
         <details data-depth="2" open><summary>A complete calculation with x = 0.8</summary>
-        <p>We start with the weight <i>w</i> equal to 1 and the weight <i>v</i> equal to −1. To calculate the sigmoid of a number <i>a</i> we use σ(a) = 1/(1 + and<sup>−a</sup>), where <i>e</i> is worth about 2.71828.</p>
+        <p>Start with <i>w</i> = 1 and <i>v</i> = −1. For any number <i>a</i> the sigmoid is σ(a) = 1/(1 + e<sup>−a</sup>), where <i>e</i> ≈ 2.71828.</p>
         <div class="sheet"><table>
           <tr><th scope="col">Step</th><th scope="col">Operation</th><th scope="col">Result</th></tr>
           <tr><th scope="row">First product</th><td>1 × 0.8</td><td>0.8</td></tr>
@@ -109,38 +109,38 @@
         </details>
       </section>
       <section id="errore">
-        <h2>The message coming back</h2>
-        <p>Let’s just consider examples for which it is daytime. The loss is less worth the logarithm based on two of the probability of the day. With a prediction of 33.4%, the real news costs about 1.582 bits. A 50% prediction would have cost just a bit.</p>
+        <h2>Following the error backwards</h2>
+        <p>For this example the correct answer is daylight. The loss is the negative base-two logarithm of the probability of daylight. At 33.4% we pay about 1.582 bits. A prediction of 50% would have cost one bit.</p>
         <p>How could the response be improved? The final neuron sees a positive number and multiplies it by −1. Making this weight less negative will increase the likelihood of the day. But what should be done at the first weight?</p>
-        <p>Hold your second for a moment. If you increase the first weight, the hidden neuron becomes more active. The second weight, negative, pushes down the prediction. On this example, it is therefore advisable to <strong>reduce</strong> the first weight. A network may need opposite-sign corrections along the same path.</p>
+        <p>Now hold the second weight fixed. Increasing the first weight raises the hidden activation. The negative second weight then pushes the final score down. To raise the probability of daylight we should decrease the first weight.</p>
         <figure class="panel compare" data-demo="generazione">
           <div class="strip">A small disturbance</div>
           <div class="interactive js"></div>
-          <figcaption>Move a weight of a few cents leaving the other one still. Compare losses on both sides of the initial point. The measured slope is an independent verification of the derivative calculated by the network.</figcaption>
+          <figcaption>Change one weight by a few hundredths while holding the other fixed. Compare losses on either side of the starting point. The measured slope is an independent check on the derivative.</figcaption>
         </figure>
         <details data-depth="3"><summary>The chain rule, factor by factor</summary>
-        <p>We call <i>a = wx</i> and <i>b = vh</i> the two values before the sigmoids. Let's start with the loss <i>L = −log₂ q</i>. The derivative with respect <i>q</i> q is −1/(q ln 2). The derivative <i>q</i> q <i>b</i> b is q(1 − q). Multiplying them we get the outgoing error signal.</p>
+        <p>Let <i>a = wx</i> and <i>b = vh</i> be the two inputs to the sigmoids. The derivative of <i>L = −log₂ q</i> with respect to <i>q</i> is −1/(q ln 2). The derivative of <i>q</i> with respect to <i>b</i> is q(1 − q). Multiplying them gives the error signal at the output.</p>
         <div class="eq">δ = ∂L/∂b = (q − 1) / ln 2</div>
         <p>The symbol ∂ indicates that we are varying one amount at a time. To get to <i>v</i>, from <i>b</i> just multiply by <i>h</i>. To get to <i>w</i> we go through the second weight, the first sigmoid and the first product.</p>
         <div class="eq">∂L/∂v = δ h ≈ −0.6629<br>∂L/∂w = δ v h(1 − h) x ≈ 0.1644</div>
-        <p>Each factor indicates how much the local passage transmits a variation. Backpropagation, or <em>backpropagation</em>, reuses the derivatives already calculated downstream. If an activation feeds multiple branches, the contributions that come back from the branches add up.</p>
+        <p>Each factor measures how a small change propagates through one operation. <strong>Backpropagation</strong> reuses derivatives computed downstream. If an activation feeds several branches, the returning contributions add up.</p>
         </details>
       </section>
       <section id="laboratorio">
         <h2>A full update</h2>
-        <p class="prompt">Before starting the network, try to predict the verse of the two updates. Stop at the measure of surprise. Follow the return path and compare the signs with your prediction.</p>
+        <p class="prompt">Predict the direction of each update. Pause at the surprise calculation, then follow the error backwards and check your predictions.</p>
         <figure class="panel lab" data-lesson="rete">
           <div class="strip">Inside the two neurons <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>With light 0.8 the loss drops from 1.582 to 1.244 bits. With zero light the first gradient cancels out, while the second neuron still receives a hidden response of 0.5. <a href="../#rete">Open the standalone lab</a></figcaption>
         </figure>
         <details data-depth="2" open><summary>Correct both weights at the same time</summary>
-        <p>The algorithm that upgrades the weights is called the optimizer. Here it subtracts from each weight the corresponding derivative multiplied by 0.8. For both derivatives use the same photograph of the network, the one before correction.</p>
+        <p>The <strong>optimiser</strong> updates the weights. Here it subtracts each derivative multiplied by a learning rate of 0.8. Both derivatives are evaluated at the original weights.</p>
         <div class="eq">v′ ≈ −1 − 0.8 × (−0.6629) ≈ −0.470<br>w′ ≈ 1 − 0.8 × 0.1644 ≈ 0.868</div>
-        <p>Recalculating the two activations with these weights the probability of the day rises to about 42.2%. The model still gets it wrong if we set a threshold of 50%. Yet he assigned more odds to the correct outcome. The loss in bits makes the progress visible before it changes the chosen class.</p>
+        <p>The new probability of daylight is about 42.2%. With a 50% decision threshold, the network still guesses wrong. Measuring loss in bits reveals the improvement before the predicted class changes.</p>
         </details>
         <h3>A hidden limit in the formula</h3>
-        <p>The first sigmoid always produces a positive number. Without a constant term added to the second product, it is the only sign of <i>v</i> to decide which side of 50% will fall from all predictions. No training will resolve this limitation by changing only the two weights.</p>
+        <p>The first sigmoid is always positive. Without a constant term, the sign of <i>v</i> alone determines which side of ½ the output falls on for every input.</p>
         <p>A constant term, also called <em>bias</em>, would allow the threshold to be shifted. With multiple internal units you can combine different clues. A verification over days and nights never observed is necessary even after making the network more expressive.</p>
       </section>
       <section id="ritmo">
@@ -167,22 +167,23 @@
         <details data-depth="2" open><summary>A probability for the entire sequence</summary>
         <p>The probability chain rule allows you to write the probability of a sequence as a product of subsequent predictions. For three symbols we have</p>
         <div class="eq">P(a,b,c) = P(a) P(b ∣ a) P(c ∣ a,b)</div>
-        <p>In the generator the first A is imposed. To get more A and then B multiply 1/8 by 7/8. The result is 7/64. The ideal cost of the AB continuation given the first A is −log₂(7/64), about 3.193 bits.</p>
+        <p>We supply the first A. To generate another A and then B, multiply 1/8 by 7/8. The probability of that continuation is 7/64 and its ideal cost is −log₂(7/64), about 3.193 bits.</p>
         <p>Reducing the past to the last symbol is a hypothesis of our first-order Markov model. The chain rule remains valid even when all previous positions are needed.</p>
         </details>
-        <details data-depth="3"><summary>How do you meet the two experiments</summary>
+        <details data-depth="3"><summary>How do the two experiments fit together?</summary>
         <p>The next step is to replace the table with a network that receives a context representation and produces a score for each symbol. The <em>softmax</em> function converts the positive probability scores that add up to one.</p>
         <div class="eq">Q(i ∣ context) = exp(zᵢ) / ∑ⱼ exp(zⱼ)</div>
         <p>With two symbols, the probability of the first is reduced to the sigmoid of the difference between the two scores. During the training the surprise of the symbol is measured and the derivatives propagate. During the generation you choose a new symbol from the distribution obtained.</p>
-        <p>A recurring network updates a state while reading. A causal Transformer uses attention to combine information from available locations without looking at future token. Both can be evaluated by asking how many bits spend on average on the same new text, with the same vocabulary.</p>
+        <p>A recurrent network updates a state as it reads. A causal Transformer uses attention to combine information from positions it can already see. Compare their mean costs in bits on the same unseen text with the same vocabulary.</p>
         </details>
+        <p>Compare two continuations after the initial A. AB costs 3.193 bits. For BA the probability is (7/8) × (6/7) = 3/4, so it costs only about 0.415 bits. Both contain the same letters. What changes is the notebook we consult at the second step, just as when <a href="../compressione/#memoria">encoding flashes</a>.</p>
       </section>
       <section id="verifica">
         <h2>Test the ideas</h2>
-        <p>Before choosing, try to motivate the answer. If you're wrong, you'll find a clue. You can always open the solution to compare the steps.</p>
+        <p>Explain your reasoning before choosing an answer. If you get stuck, use the hint or open the worked solution.</p>
         <div class="quiz" data-hint="The sigmoid grows when its argument increases.">
           <h3>The sign of the second weight</h3>
-          <p>If v is negative and increases h, how does it change σ(vh)?</p>
+          <p>If <i>v</i> is negative and <i>h</i> increases, what happens to σ(vh)?</p>
           <div class="tools js"><button>It rises</button><button data-ok>It falls</button><button>It stays the same</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Worked solution</summary><p>The product vh becomes more negative. The sigmoid returns a lower number. That's the reason for the first counterintuitive update.</p></details>
@@ -196,27 +197,27 @@
         </div>
         <div class="quiz" data-hint="Compare 0.20 with 0.125.">
           <h3>The sampling threshold</h3>
-          <p>After A, the probability of A is 1/8. The extracted number is 0.20. Which shot do you choose?</p>
+          <p>After A, the probability of A is 1/8. The random draw is 0.20. Which beat do you choose?</p>
           <div class="tools js"><button>A</button><button data-ok>B</button><button>A new number</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Worked solution</summary><p>The number falls in the portion assigned to B. Always choosing the maximum would produce the same outcome here, but not for an extraction of 0.10.</p></details>
         </div>
         <div class="quiz" data-hint="Check if the initial registration is rewritten.">
-          <h3>Does the model change their mind?</h3>
+          <h3>Does the model change its mind?</h3>
           <p>In the generator, what changes during the production of a sequence?</p>
           <div class="tools js"><button>The learned counts</button><button>The weights of the photocell</button><button data-ok>The context of the prediction</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Worked solution</summary><p>The table remains the one obtained from the example. The shot you just chose decides which line we will use at the next step.</p></details>
+          <details><summary>Worked solution</summary><p>The counts stay fixed. The beat you just chose determines which row the model uses next.</p></details>
         </div>
         <div class="row js"><output id="score">0 of 4 solved</output><button id="retry">Retry exercises</button></div>
       </section>
       <section id="letture">
         <h2>Further reading</h2>
-        <p>We followed two distinct movements. In learning, the error goes up the calculation to change the parameters. In the generation, the chosen symbol enters the context to build the following prediction. The transition to language models begins with the question of which part of the past is useful to preserve.</p>
+        <p>During learning, gradients travel backwards through the computation to update parameters. During generation, the chosen symbol becomes part of the next input. We will now follow both processes in a language model.</p>
         <ul class="sources">
-          <li><a href="https://www.inference.org.uk/mackay/itila/book.html">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a> Algorithms. Chapters 6, 38, 41 and 44. Sequential prediction and learning in multilayer networks.</li>
-          <li><a href="https://probml.github.io/pml-book/book1.html">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. § 13.3 and Chapter 15. Backpropagation, recurring networks and attention.</li>
-          <li><a href="https://probml.github.io/pml-book/book2.html">K. P. Murphy · <i>Probabilistic Machine Learning, Advanced Topics</i></a>. §§ 16.2–16.3 and 22.1–22.5. Differentiable circuits and self-regressive models.</li>
+          <li><a href="https://www.inference.org.uk/mackay/itila/book.html">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Chapters 6, 38, 41 and 44. Sequential prediction and learning in multilayer networks.</li>
+          <li><a href="https://probml.github.io/pml-book/book1.html">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. § 13.3 and Chapter 15. Backpropagation, recurrent networks and attention.</li>
+          <li><a href="https://probml.github.io/pml-book/book2.html">K. P. Murphy · <i>Probabilistic Machine Learning, Advanced Topics</i></a>. §§ 16.2–16.3 and 22.1–22.5. Differentiable circuits and autoregressive models.</li>
         </ul>
         <p><a href="#inizio">Back to the top</a> · <a href="../#libro">Book contents</a></p>
         <nav class="step-nav" aria-label="Chapters"><a href="../strutture/">06 · Splitting and clustering</a><a class="button primary" href="../testo/">08 · From text to prediction</a></nav>

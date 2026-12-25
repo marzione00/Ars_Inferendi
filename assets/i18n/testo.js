@@ -170,7 +170,7 @@ export const copy = {
   ),
   perplessitaIntro: localize(
     'La perplessità trasforma un costo medio in un numero equivalente di alternative equiprobabili. Il corpus qui serve per fare i conti a mano.',
-    'Perplexity turns an average cost into an equivalent number of equally likely alternatives. The corpus here is to deal with the hand.',
+    'Perplexity turns an average cost into an equivalent number of equally likely alternatives. This corpus is small enough to check by hand.',
   ),
   perplessitaMath: localize(
     'Somma le sorprese prima di dividere. Tokenizzatori diversi richiedono un denominatore comune, per esempio i byte originali.',

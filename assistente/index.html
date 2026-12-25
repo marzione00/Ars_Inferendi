@@ -144,7 +144,7 @@
           <figcaption>Confronta le probabilità dei due orari con il riferimento, che qui li considera equiprobabili. Osserva come la pressione a restare vicini al riferimento cambia il risultato. Il laboratorio risolve un problema con due sole azioni. <a href="../#rlhf">Apri il laboratorio separato</a></figcaption>
         </figure>
         <details data-depth="3"><summary>Il prezzo di allontanarsi dal riferimento</summary>
-        <p>Indichiamo con π la distribuzione delle risposte dopo l’adattamento e con ρ quella di riferimento. La divergenza KL misura quanto costa in media usare ρ per descrivere esiti distribuiti secondo π. In questa formula usiamo logaritmi naturali e misuriamo la divergenza in nat. Per convertirla in bit la dividiamo per ln 2.</p>
+        <p>Indichiamo con π la distribuzione delle risposte dopo l’adattamento e con ρ quella di riferimento. La divergenza KL misura il <strong>costo medio in più</strong> che paghiamo usando ρ al posto di π per descrivere esiti distribuiti secondo π. In questa formula usiamo logaritmi naturali e misuriamo la divergenza in nat. Per convertirla in bit la dividiamo per ln 2.</p>
         <div class="eq">KL(π ∥ ρ) = ∑ᵢ πᵢ ln(πᵢ / ρᵢ)</div>
         <p>Cerchiamo di rendere grande il premio medio meno β volte questa divergenza. Con premi fissati, β positivo e probabilità di riferimento positive, otteniamo una regola semplice.</p>
         <div class="eq">πᵢ = ρᵢ exp(rᵢ / β) / Z</div>
@@ -174,6 +174,28 @@
           <div class="strip">Quale avviso è stato recuperato? <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Confronta la domanda sul martedì in tre condizioni. Leggi il brano disponibile prima di guardare la risposta. Il laboratorio usa una regola esplicita per simulare l’effetto della fonte. Un documento autentico del mercoledì può portare fuori strada. <a href="../#rag">Apri il laboratorio separato</a></figcaption>
+        </figure>
+        <figure class="panel readings" id="confronto" data-study="rag">
+          <div class="strip">Stessa domanda, fonti diverse</div>
+          <p>A che ora apre martedì? Mantieni fisso il bersaglio «9». La barra misura quanto costa questa risposta nelle tre condizioni. Le probabilità sono assegnate per l’esempio.</p>
+          <!-- rag -->
+          <div class="reading">
+            <span>Senza fonte</span><strong>1 bit</strong>
+            <svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect x="0.000" width="33.333" height="6" fill="var(--cyan)"/></svg>
+            <button type="button" class="js" data-case="1" aria-label="Verifica · Senza fonte">Verifica</button>
+          </div>
+          <div class="reading">
+            <span>F2 · Martedì</span><strong>0,193 bit</strong>
+            <svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect x="0.000" width="6.422" height="6" fill="var(--cyan)"/></svg>
+            <button type="button" class="js" data-case="0" aria-label="Verifica · F2 · Martedì">Verifica</button>
+          </div>
+          <div class="reading">
+            <span>F3 · Mercoledì</span><strong>3 bit</strong>
+            <svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect x="0.000" width="100.000" height="6" fill="var(--cyan)"/></svg>
+            <button type="button" class="js" data-case="2" aria-label="Verifica · F3 · Mercoledì">Verifica</button>
+          </div>
+          <!-- /rag -->
+          <figcaption>Il documento giusto fa risparmiare circa 0,807 bit rispetto alla domanda da sola. Quello di mercoledì ne fa spendere due in più. Questo è il risultato di una singola prova. Per stimare il beneficio medio occorrono molte domande, incluse quelle senza risposta.</figcaption>
         </figure>
         <p>Supponiamo che la probabilità assegnata a «9» aumenti da 1/2 a 7/8 quando aggiungiamo l’avviso. La sorpresa scende da 1 bit a circa 0,193 bit. Il documento ha reso la risposta più prevedibile per il modello. Per stabilire se la sostiene davvero, dobbiamo leggere giorno e orario nel testo.</p>
       </section>

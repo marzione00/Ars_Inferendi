@@ -200,7 +200,7 @@ export function trainTrace(mode) {
   return records.map(([b, v, u], i) =>
     f(
       copy.sgdStep + i,
-      copy.weUpdateAllTheWeightsOf + batch.length + copy.sentencesInBlueTheOneOn,
+      copy.trainingCurves(batch.length),
       graph(
         [records.map((r) => r[0]), records.map((r) => r[1])],
         [copy.batch2, copy.validation2],
@@ -208,6 +208,7 @@ export function trainTrace(mode) {
         copy.bitsPerToken0035,
       ),
       copy.batch + fmt(b) + copy.validation + fmt(v) + ' · U[0,4] = ' + fmt(u, 6),
+      { batch: b, validation: v },
     ),
   );
 }

@@ -116,7 +116,7 @@ export const copy = {
   ottimizzatoriAnswers: ['1', '0,5', '0,75'],
   ottimizzatoriExplanation: localize(
     'A q = 0,5 il gradiente medio ha modulo dimezzato rispetto al primo sì. Un esempio può indicare una direzione poco rappresentativa.',
-    'A q = 0.5 the average gradient has a halved module compared to the first yes. An example may indicate an unrepresentative direction.',
+    'At q = 0.5 the mean gradient has half the magnitude of the gradient for the first “yes”. One example can give a misleading direction.',
   ),
   ottimizzatoriInstructions: localize(
     'Confronta la probabilità dopo il primo passo.',
@@ -203,7 +203,7 @@ export const copy = {
   ),
   theSecantHasTheSameInclination: localize(
     'La secante ha la stessa inclinazione della tangente in 1. Per una parabola la differenza centrata è esatta in aritmetica reale.',
-    'The secant has the same inclination as the tangent in 1. For a parable the centered difference is exact in real arithmetic.',
+    'The secant has the same inclination as the tangent in 1. For a parabola the centred difference is exact in real arithmetic.',
   ),
   theTwoComparisonsTurnOnThe: localize(
     'I due confronti accendono i lati opposti della diagonale.',
@@ -248,7 +248,7 @@ export const copy = {
   ),
   vettoriMath: localize(
     'Usiamo il gradiente medio della perdita in logaritmi naturali con passo 0,75 e riportiamo il costo in bit.',
-    'We use the average gradient of the loss in natural logarithms with 0.75 pitch and report the cost in bits.',
+    'We use a learning rate of 0.75 with the mean gradient of the loss in nats. We report the cost in bits.',
   ),
   vettoriPrompt: localize(
     'Cosa guidano i due suoni osservati?',

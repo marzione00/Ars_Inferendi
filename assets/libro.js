@@ -1,3 +1,4 @@
+import { mountClues } from './common/clues.js';
 import { renderDiagram } from './common/diagram.js';
 import { locale } from './i18n/locale.js';
 import { copy } from './i18n/libro.js';
@@ -185,12 +186,32 @@ function attach(panel) {
       local('.decode output').textContent =
         out + (out === sequence ? copy.identicalMessage : copy.verificationFailed);
     };
+  // Ogni riga apre l’ultimo fotogramma del caso da cui è stata calcolata.
+  const study = panel.closest('section')?.querySelector('[data-study]');
+  if (key && study?.dataset.study === key) {
+    for (const button of study.querySelectorAll('[data-case]')) {
+      const input = Number(button.dataset.case);
+      const valid = options
+        ? Number.isInteger(input) && input >= 0 && input < choices.length
+        : input >= choices && input <= upper && Number.isInteger((input - choices) / step);
+      if (!valid) continue;
+      button.addEventListener('click', () => {
+        stop();
+        value = input;
+        refresh();
+        move(end());
+        local('.prev').focus({ preventScroll: true });
+        local('.board').scrollIntoView({ block: 'center', behavior: 'instant' });
+      });
+    }
+  }
   if (key === 'quantizzazione') cronometro(local('.js'), field, stop);
   refresh();
   show();
   pauseOutside?.observe(panel);
 }
 for (const el of document.querySelectorAll('.compare, .lab')) attach(el);
+mountClues(document.getElementById('indizi'));
 banco(document.getElementById('mini-gpt'));
 zoom(document);
 reader(stop);

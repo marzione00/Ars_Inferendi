@@ -255,6 +255,7 @@ lab({
           ][i],
         bars(hours, [p, 1 - p], 0, copy.educationalEstimateForTuesday),
         copy.costOfTheCorrectAnswer + fmt(bits(p)) + ' bit',
+        { correctBits: bits(p) },
       ),
     ];
   },

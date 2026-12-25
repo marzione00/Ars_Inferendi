@@ -88,7 +88,7 @@ export const copy = {
   broken: localize('Rotti', 'Broken'),
   amongTheEightySiveWholePieces: localize(
     'Fra gli ottantasei pezzi interi, settantadue vengono da A. Un biscotto integro rende A ancora più plausibile.',
-    'Among the eighty-sive whole pieces, seventy-two come from A. An intact biscuit makes A even more plausible.',
+    'Of the eighty-six intact biscuits, seventy-two come from A. An intact biscuit makes A even more plausible.',
   ),
   amongTheFourteenBrokenPiecesEight: localize(
     'Fra i quattordici pezzi rotti, otto vengono da A. Confronta la frazione con quella ottenuta considerando il solo forno A.',

@@ -13,7 +13,8 @@ export const fmt = (x, k = 3) =>
   Number.isFinite(x) ? Number(x.toFixed(k)).toString().replace('.', copy.decimalSeparator) : '∞';
 export const pct = (x) => fmt(100 * x, 2) + '%';
 export const vec = (a) => '[' + Array.from(a, (x) => fmt(x, 2)).join('  ') + ']';
-export const frame = (name, body, diagram, calc) => ({
+export const frame = (name, body, diagram, calc, measures) => ({
+  measures,
   name,
   body,
   diagram: '<g>' + diagram + '</g>',

@@ -70,7 +70,7 @@ export const copy = {
   ),
   bloccoMath: localize(
     'Il secondo sottoblocco applica ancora una normalizzazione, una trasformazione e una somma.',
-    'The second sublock still applies a normalization, a transformation and a sum.',
+    'The second sublayer repeats the pattern of normalisation, transformation and residual addition.',
   ),
   bloccoPrompt: localize(
     'Quale dimensione deve avere il termine aggiunto al residuo di 32 numeri?',
@@ -147,13 +147,13 @@ export const copy = {
   ),
   effectiveMeasurementOfTheSmallGpt: localize(
     'Misura effettiva del piccolo GPT su tutte le posizioni di quattro frasi di prova, con vocabolario completo. I pesi rimangono fermi.',
-    'Effective measurement of the small GPT on all positions of four test sentences, with full vocabulary. The weights remain still.',
+    'Score every target in four test sentences using the full vocabulary of the tiny GPT. We keep the learned weights fixed.',
   ),
   expansion: localize('Espansione', 'Expansion'),
   famiglieAnswers: localize(['Sì', 'No'], ['Yes', 'No']),
   famiglieExplanation: localize(
     'L’attenzione incrociata usa l’intero ingresso, mentre il decoder protegge il futuro della risposta.',
-    'Cross-attention uses the entire entrance, while the decoder protects the future of the response.',
+    'Cross-attention can read the entire input. Causal self-attention hides future positions in the response.',
   ),
   famiglieFormula: localize('Accesso causale · j ≤ i', 'Causal access · j ≤ i'),
   famiglieInstructions: localize(
@@ -213,7 +213,7 @@ export const copy = {
   measureOnTheTestSet: localize('Misura sul test', 'Measure on the test set'),
   multiplyTheChosenQueryForEach: localize(
     'Moltiplica la query scelta per ciascuna chiave e somma i prodotti. Qui mostriamo ancora i punteggi non scalati.',
-    'Multiply the chosen query for each key and add up the products. Here we still show the unscaled scores.',
+    'Take the dot product of the selected query with each key. These scores have yet to be scaled.',
   ),
   norm: localize('Norma ', 'Norm '),
   normalizeAgainExpandTo64Coordinates: localize(

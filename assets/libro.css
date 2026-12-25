@@ -276,3 +276,84 @@
     overflow-x: auto;
   }
 }
+
+/* Unità e valori sono testo. Le barre si possono confrontare nella stessa figura. */
+.readings > p,
+.clues > p,
+.clues > output {
+  display: block;
+  padding: 14px 18px;
+}
+.reading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content auto;
+  align-items: center;
+  gap: 8px 18px;
+  padding: 14px 18px;
+  border-top: 1px solid var(--line);
+}
+.reading strong {
+  color: var(--ink);
+  font: 500 0.9rem/1.5 var(--mono);
+  text-align: right;
+}
+.reading svg {
+  grid-column: 1/3;
+  height: 8px;
+  width: 100%;
+  background: var(--line);
+}
+.reading button {
+  grid-column: 3;
+  grid-row: 1/3;
+  font-size: 0.94rem;
+}
+.clues .tools {
+  padding: 0 18px 12px;
+}
+.clues .sheet {
+  margin: 0;
+}
+.clues [data-excluded] > * {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+.clues tbody tr:not([data-excluded]) {
+  background: var(--cyan-bg);
+}
+.clues tbody tr:not([data-excluded]) > :last-child {
+  color: var(--cyan);
+  font-weight: 600;
+}
+@media (max-width: 700px) {
+  .reading {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 8px;
+    padding: 12px;
+  }
+  .reading strong {
+    grid-column: 1;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+  .reading button {
+    grid-column: 2;
+    padding: 6px 9px;
+  }
+  .reading svg {
+    margin-top: 5px;
+  }
+}
+@media print {
+  .reading button,
+  .clues .tools {
+    display: none;
+  }
+  .reading {
+    grid-template-columns: 1fr auto;
+    break-inside: avoid;
+  }
+  .reading svg {
+    print-color-adjust: exact;
+  }
+}

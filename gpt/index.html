@@ -169,6 +169,23 @@
           <div class="playground js"></div>
           <figcaption>Scegli una sola frase. La perdita sulla frase passa da circa 1,275 a 0,227 bit per token. La validazione peggiora da 1,285 a 1,508. Cambia gruppo e controlla se succede ancora. <a href="../#addestramento">Apri il laboratorio separato</a></figcaption>
         </figure>
+        <figure class="panel readings" id="confronto" data-study="addestramento">
+          <div class="strip">Che cosa succede alle frasi escluse?</div>
+          <p>Riparti dagli stessi pesi e fai cinque aggiornamenti. Misura il costo sulle stesse quattro frasi di validazione. Prima di cominciare vale 1,285 bit per token.</p>
+          <!-- addestramento -->
+          <div class="reading">
+            <span>Una frase</span><strong>1,508 bit/token</strong>
+            <svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect x="0.000" width="75.384" height="6" fill="var(--cyan)"/></svg>
+            <button type="button" class="js" data-case="1" aria-label="Verifica · Una frase">Verifica</button>
+          </div>
+          <div class="reading">
+            <span>Quattro frasi</span><strong>1,169 bit/token</strong>
+            <svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect x="0.000" width="58.441" height="6" fill="var(--cyan)"/></svg>
+            <button type="button" class="js" data-case="0" aria-label="Verifica · Quattro frasi">Verifica</button>
+          </div>
+          <!-- /addestramento -->
+          <figcaption>Con una frase, il costo di validazione sale di circa 0,223 bit per token. Con questo gruppo di quattro scende di circa 0,116. È lo stesso rischio del <a href="../informazione/#macchina">diario di Rocca</a>. Migliorare sui dati appena letti può peggiorare la previsione su dati nuovi.</figcaption>
+        </figure>
         <details data-depth="3"><summary>Quale funzione stiamo minimizzando?</summary>
         <p>Nell’esperimento locale usiamo SGD con un passo di 0,035. Per ogni frase dividiamo la somma delle perdite per il numero dei suoi bersagli. Poi facciamo la media fra le frasi del gruppo. Questo garantisce lo stesso peso a ciascuna frase durante l’aggiornamento. Per tracciare il grafico torniamo invece al costo totale diviso per il numero di token.</p>
         <p>Per una posizione con bersaglio k, la derivata del costo in bit rispetto al logit j è la differenza fra la probabilità e l’indicatore della risposta corretta, divisa per ln 2. Il segnale attraversa la proiezione finale, le due reti interne, le teste di attenzione e i collegamenti residui. Le correzioni delle righe di una stessa parola si sommano.</p>

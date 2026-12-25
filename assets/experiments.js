@@ -13,7 +13,7 @@ const gold = 'var(--gold)',
 const list = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
 const fmt = (x, k = 2) => Number(x.toFixed(k)).toLocaleString(locale, { maximumFractionDigits: k });
 const pct = (x) => fmt(x * 100, 1) + '%';
-const f = (name, body, diagram, calc) => ({ name, body, diagram, calc });
+const f = (name, body, diagram, calc, measures) => ({ name, body, diagram, calc, measures });
 const log = Math.log2;
 export const entropy = (p) => (p <= 0 || p >= 1 ? 0 : -p * log(p) - (1 - p) * log(1 - p));
 const sigmoid = (x) => 1 / (1 + Math.exp(-x));
@@ -268,6 +268,7 @@ export const traces = {
         meter(60, copy.ovenA, r / total, pct(r / total), gold) +
           meter(137, copy.ovenB, s / total, pct(s / total)),
         copy.pABroken + r + '/' + total + ' ≈ ' + pct(r / total),
+        { posterior: r / total },
       ),
     ];
   },
@@ -374,6 +375,7 @@ export const traces = {
         copy.theCurveShowsHowMuchInformation,
         arcChart(p, (r) => 1 - entropy(r), copy.mutualInformation),
         '1 − ' + fmt(h, 3) + ' = ' + fmt(1 - h, 3) + ' bit',
+        { mutualInformation: 1 - h },
       ),
     ];
   },

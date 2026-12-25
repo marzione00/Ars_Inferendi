@@ -4,7 +4,7 @@
 
 Laboratori in italiano e inglese per imparare teoria dell’informazione, inferenza e apprendimento automatico. Ogni esperimento parte da un problema quotidiano. Cambia i dati, ferma il diagramma, esplora la formula e metti alla prova la tua intuizione.
 
-[Standard di sviluppo e revisione](CONTRIBUTING.md) · [Sicurezza e segnalazioni](SECURITY.md)
+[Standard di sviluppo e revisione](CONTRIBUTING.md) · [Revisione didattica dei 14 capitoli](docs/revisione-didattica.md) · [Sicurezza e segnalazioni](SECURITY.md)
 
 **English** · Read [the book](https://marzione00.github.io/Ars_Inferendi/en/#libro), follow [the LLM track](https://marzione00.github.io/Ars_Inferendi/en/#percorso) or [try the tiny GPT](https://marzione00.github.io/Ars_Inferendi/en/gpt/#banco). Explanations and controls are available in both languages. The training sentences stay in Italian so that the two editions use the same model. See the [contributor checklist](CONTRIBUTING.md#english-contributor-checklist).
 
@@ -30,6 +30,8 @@ L’[indice](https://marzione00.github.io/Ars_Inferendi/#libro) riunisce quattor
 | [14 · Dal testo all’assistente](https://marzione00.github.io/Ars_Inferendi/assistente/) | Esamina preferenze e istruzioni, poi controlla le prove in una biblioteca immaginaria. |
 
 Il selettore del livello di lettura regola l’apertura dei calcoli e delle dimostrazioni. Il testo, le formule e le soluzioni sono disponibili anche senza JavaScript. Le risposte ai 56 esercizi del libro restano nella pagina fino a quando la si chiude o ricarica. I 56 esercizi dei laboratori autonomi hanno un conteggio separato.
+
+Nei capitoli 2, 4, 11, 12, 13 e 14 il pulsante **Verifica** accanto a un risultato apre il laboratorio al passo corrispondente. Nel capitolo 9 puoi [rivelare gli interruttori di XOR](https://marzione00.github.io/Ars_Inferendi/strati/#indizi) e misurare quanta incertezza rimane.
 
 ## La macchina dell’inferenza
 

@@ -245,6 +245,7 @@ lab({
             fmt(x),
           ),
           copy.change + fmt(maskedCost - totalCost) + ' bit/token',
+          { verbBits: bits(pair[0]), testDelta: maskedCost - totalCost },
         ),
       );
   },

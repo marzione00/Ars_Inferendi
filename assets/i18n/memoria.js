@@ -14,11 +14,11 @@ export const copy = {
   ),
   additivaIntro: localize(
     'L’attenzione permette al decoder di scegliere quanto usare di ogni appunto, incluso un nome che suggerisce il numero sbagliato.',
-    'The attention allows the decoder to choose how much to use each note, including a name that suggests the wrong number.',
+    'Attention lets the decoder weight each note, including a noun that suggests the wrong grammatical number.',
   ),
   additivaMath: localize(
     'Nel caso scalare i tre pesi sono uno. La softmax normalizza prima di combinare i valori.',
-    'In case climbing the three weights are one. softmax normalizes before combining the values.',
+    'In this scalar example the three projection weights are each 1. Softmax normalises the attention scores before we combine the values.',
   ),
   additivaPrompt: localize('I pesi di attenzione sommano a…', 'The attention weights add to...'),
   additivaQuestion: localize('Cosa accade senza il soggetto?', 'What happens without the subject?'),
@@ -64,8 +64,8 @@ export const copy = {
   colourCost: localize('Costo del colore ', 'Colour cost '),
   comparison: localize('Confronto', 'Comparison'),
   costOfThePluralTheIdeal: localize(
-    'Costo del plurale. La finestra ideale ricorda il soggetto per due posti, poi torna al 50%. La LSTM usa le porte del laboratorio 29. Il singolare inverte il segno di h.',
-    'Cost of the plural. The ideal window remembers the subject for two positions, then goes back to 50%. The LSTM uses the lab doors 29. The singular reverses the sign of h.',
+    'Costo del plurale. La finestra ideale ricorda il soggetto per due posti, poi torna al 50%. La LSTM usa le porte dell’esperimento precedente. Il singolare inverte il segno di h.',
+    'Cost of the plural. The ideal window remembers the subject for two positions, then goes back to 50%. The LSTM uses the gates from the earlier experiment. The singular reverses the sign of h.',
   ),
   divideTheAvailableMassAmongThe: localize(
     'Dividi la massa disponibile fra le posizioni rimaste. La somma dei pesi è uno.',
@@ -82,11 +82,11 @@ export const copy = {
   encoderFormula: localize('P(colore ∣ solo nome) = 1/2', 'P(colour ∣ noun alone) = 1/2'),
   encoderInstructions: localize(
     'Prova entrambi i colori con lo stato ridotto.',
-    'Try both colours with reduced status.',
+    'Try both colours with the reduced state.',
   ),
   encoderIntro: localize(
     'Per tradurre due parole con ordine invertito, un piccolo encoder simbolico riassume nome e colore. Il decoder rilegge l’appunto in ordine diverso.',
-    'To translate two words in reverse order, a small symbolic encoder summarizes name and colour. The decoder re-reads the note in different order.',
+    'To translate two words in reverse order, a small symbolic encoder encodes the noun and colour. The decoder re-reads the note in different order.',
   ),
   encoderMath: localize(
     'Supponiamo che i due colori siano ugualmente frequenti.',
@@ -102,7 +102,7 @@ export const copy = {
   exposeO: localize('Esponi o', 'Expose o'),
   forAnInputAndAStatus: localize(
     'Per una coordinata di ingresso e una di stato, con un bias per trasformazione, contiamo 9 parametri GRU contro 12 LSTM. Confrontiamo i costi sullo stesso plurale.',
-    'For an input and a status coordinate, with a bias per transformation, we count 9 GRU parameters versus 12 LSTM. We compare costs on the same plural.',
+    'For an input and one hidden coordinate, with a bias per transformation, we count 9 GRU parameters versus 12 LSTM. We compare costs on the same plural.',
   ),
   forget: localize('Dimentica', 'Forget'),
   fromTheVerbToTheSubject: localize('Dal verbo verso il soggetto', 'From the verb to the subject'),
@@ -142,7 +142,7 @@ export const copy = {
   keepF: localize('Conserva f', 'Keep f'),
   keepingTheNameIsEnoughTo: localize(
     'Conservare il nome è sufficiente per produrre dog.',
-    'Keeping the name is enough to produce dog.',
+    'Keeping the noun is enough to produce “dog”.',
   ),
   localDerivative: localize('Derivata locale', 'Local derivative'),
   lstmAnswers: localize(
@@ -236,7 +236,7 @@ export const copy = {
   ),
   theRawSignalRemainsRecordedFor: localize(
     'Il segnale grezzo resta registrato. Per la correzione lo riportiamo alla norma massima di uno.',
-    'The raw signal remains recorded. For the correction we report it to the maximum norm of one.',
+    'Keep the raw signal for comparison. Clip the gradient to a maximum norm of one before updating.',
   ),
   theSecondCoordinateRetainsTheColour: localize(
     'La seconda coordinata conserva il colore solo quando lo spazio lo consente.',
@@ -258,7 +258,7 @@ export const copy = {
   window: localize('Finestra', 'Window'),
   withZeroDemandUnitWeightsAnd: localize(
     'Con richiesta zero, pesi unitari e chiavi uguali ai valori, il punteggio è la tangente iperbolica della chiave.',
-    'With zero demand, unit weights and keys equal to the values, the score is the hyperbolic bribe of the key.',
+    'With a zero query, unit weights and keys equal to the values, the score is the hyperbolic tangent of the key.',
   ),
   writing: localize('Scrittura', 'Writing'),
 };

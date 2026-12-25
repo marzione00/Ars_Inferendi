@@ -132,6 +132,28 @@
           <div class="playground js"></div>
           <figcaption>Con 70 pezzi di A ottieni 7 rotti contro 9 di B. La maggioranza passa a B. Con produzioni uguali, B fornisce tre quarti dei pezzi rotti. <a href="../#bayes">Apri il laboratorio separato</a></figcaption>
         </figure>
+        <figure class="panel readings" id="confronto" data-study="bayes">
+          <div class="strip">Un biscotto rotto, tre turni</div>
+          <p>Il forno B rompe il triplo dei biscotti in proporzione. In quale turno conviene comunque scommettere su A? La barra mostra la quota di A tra i biscotti rotti.</p>
+          <!-- bayes -->
+          <div class="reading">
+            <span>A produce il 50%</span><strong>P(A ∣ R) = 25%</strong>
+            <svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect x="0.000" width="25.000" height="6" fill="var(--cyan)"/></svg>
+            <button type="button" class="js" data-case="50" aria-label="Verifica · A produce il 50%">Verifica</button>
+          </div>
+          <div class="reading">
+            <span>A produce il 70%</span><strong>P(A ∣ R) = 43,8%</strong>
+            <svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect x="0.000" width="43.750" height="6" fill="var(--cyan)"/></svg>
+            <button type="button" class="js" data-case="70" aria-label="Verifica · A produce il 70%">Verifica</button>
+          </div>
+          <div class="reading">
+            <span>A produce il 80%</span><strong>P(A ∣ R) = 57,1%</strong>
+            <svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect x="0.000" width="57.143" height="6" fill="var(--cyan)"/></svg>
+            <button type="button" class="js" data-case="80" aria-label="Verifica · A produce il 80%">Verifica</button>
+          </div>
+          <!-- /bayes -->
+          <figcaption>Nel secondo turno A passa dal 70% al 43,8%. Nel terzo scende dall’80% al 57,1%. La rottura favorisce B in entrambi i turni. Solo nel secondo basta a ribaltare la scelta.</figcaption>
+        </figure>
         <details data-depth="2" open><summary>La soglia del pareggio</summary>
         <p>Chiamiamo <i>a</i> la quota prodotta da A. Il pareggio si verifica quando i due contributi sono uguali. Non serve calcolare il denominatore, perché è comune.</p>
         <div class="eq">0,10 a = 0,30 (1 − a)<br>0,40 a = 0,30<br>a = 0,75</div>
@@ -148,6 +170,7 @@
         <p>In base due il vantaggio iniziale di A è log₂ 4 = 2 bit. L’indizio aggiunge log₂(1/3) ≈ −1,585 bit. Rimangono circa 0,415 bit a favore di A. Il segno indica la direzione dell’indizio. È una variazione del rapporto fra ipotesi, distinta dalla sorpresa dell’evento «rotto», che vale −log₂ 0,14 ≈ 2,84 bit.</p>
         <p>Per una seconda osservazione devi usare la sua probabilità condizionata anche alla prima, a meno di indipendenza condizionata. Contare due volte la stessa fotografia del biscotto gonfierebbe artificialmente la fiducia.</p>
         </details>
+        <p>Fai attenzione al segno. La sorpresa di un evento è sempre positiva o nulla. Il contributo di un indizio al logaritmo del rapporto fra due ipotesi può essere negativo. Se scambi A e B il contributo cambia segno, mentre la sorpresa di trovare il biscotto rotto rimane la stessa.</p>
       </section>
       <section id="grafo">
         <h2>Un indizio che passa di mano</h2>

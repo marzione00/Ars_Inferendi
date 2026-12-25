@@ -117,7 +117,7 @@
           <tr><th scope="row">000</th><td>100 · 010 · 001</td></tr>
           <tr><th scope="row">111</th><td>011 · 101 · 110</td></tr>
         </table></div>
-        <p>Le due liste non si sovrappongono. Più in generale, se la distanza minima fra due parole valide è <i>d</i>, puoi correggere con certezza fino a <i>t</i> errori quando 2<i>t</i> &lt; <i>d</i>. Altrimenti una parola ricevuta potrebbe essere compatibile con due origini alla stessa distanza.</p>
+        <p>Le due liste non si sovrappongono. Più in generale, se la distanza minima fra due parole valide è <i>d</i>, puoi correggere con certezza fino a <i>t</i> errori quando 2<i>t</i> &lt; <i>d</i>. Se 2<i>t</i> ≥ <i>d</i>, una parola ricevuta può trovarsi entro <i>t</i> inversioni da due parole valide. Da 000 e 111, per esempio, puoi arrivare a 011 con due inversioni e una rispettivamente.</p>
         </details>
       </section>
       <section id="rischio">
@@ -148,6 +148,33 @@
           <div class="strip">Il motore e la spia <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Scegli 10%, poi 50%, infine 100%. Con il 10% di inversioni, fra venti letture positive rappresentative trovi diciotto motori accesi e due spenti. All’altro estremo la lettura si interpreta al contrario. <a href="../#mutua">Apri il laboratorio separato</a></figcaption>
+        </figure>
+        <figure class="panel readings" id="confronto" data-study="mutua">
+          <div class="strip">Quanto resta del bit iniziale?</div>
+          <p>Con il motore acceso metà del tempo, ogni barra indica quanta incertezza toglie la spia, in media. Prima di fare i conti confronta il 10% con il 90%.</p>
+          <!-- mutua -->
+          <div class="reading">
+            <span>10% di inversioni</span><strong>0,531 bit</strong>
+            <svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect x="0.000" width="53.100" height="6" fill="var(--cyan)"/></svg>
+            <button type="button" class="js" data-case="10" aria-label="Verifica · 10% di inversioni">Verifica</button>
+          </div>
+          <div class="reading">
+            <span>50% di inversioni</span><strong>0 bit</strong>
+            <svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect x="0.000" width="0.000" height="6" fill="var(--cyan)"/></svg>
+            <button type="button" class="js" data-case="50" aria-label="Verifica · 50% di inversioni">Verifica</button>
+          </div>
+          <div class="reading">
+            <span>90% di inversioni</span><strong>0,531 bit</strong>
+            <svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect x="0.000" width="53.100" height="6" fill="var(--cyan)"/></svg>
+            <button type="button" class="js" data-case="90" aria-label="Verifica · 90% di inversioni">Verifica</button>
+          </div>
+          <div class="reading">
+            <span>100% di inversioni</span><strong>1 bit</strong>
+            <svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect x="0.000" width="100.000" height="6" fill="var(--cyan)"/></svg>
+            <button type="button" class="js" data-case="100" aria-label="Verifica · 100% di inversioni">Verifica</button>
+          </div>
+          <!-- /mutua -->
+          <figcaption>Con il 90% di inversioni puoi scambiare le etichette della spia e tornare al caso del 10%. Con il 50% scambiare le etichette non cambia nulla. La spia accesa è altrettanto probabile a motore acceso e spento.</figcaption>
         </figure>
         <details data-depth="2" open><summary>L’incertezza dopo la lettura</summary>
         <p>Con inversioni al 10% e ingressi equiprobabili, dopo aver visto la spia accesa assegni 90% ad acceso e 10% a spento. Se la spia è spenta le proporzioni si scambiano. Le due entropie sono uguali. La loro media è quindi la stessa entropia binaria.</p>

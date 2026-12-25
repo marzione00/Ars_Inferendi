@@ -63,7 +63,7 @@
           <a href="#copie">What do you gain by repeating?</a>
           <a href="#laboratorio">An error under control</a>
           <a href="#rischio">From single error to average risk</a>
-          <a href="#spia">A indicator in reverse</a>
+          <a href="#spia">A light wired backwards</a>
           <a href="#capacita">How much can the wire carry?</a>
           <a href="#limiti">The missing number</a>
           <a href="#verifica">Test the ideas</a>
@@ -88,97 +88,124 @@
         <h2>A pulse in the dark</h2>
         <p>Close the warehouse and reach the guardhouse. On the panel the door light is on. You're almost certain you locked up. Did the door open or did the wire transmit the wrong signal?</p>
         <p>We separate three things that would be easy to confuse. <strong>The state</strong> is what happens in the warehouse. The <strong>symbol sent</strong> is the digit chosen by the sensor to describe it. The <strong>symbol received</strong> is the one that reaches the panel. For now, the sensor is working perfectly. The wire is the only point where an error can enter.</p>
-        <p>We use 1 for the open door and 0 for the closed door. The wire can leave the amount intact or reverse it. This probabilistic rule that connects input and output is a <strong>channel</strong>. To describe it you need the probabilities of each output for each possible input.</p>
+        <p>The sensor sends 1 for an open door and 0 for a closed door. The wire may preserve the bit or flip it. A <strong>channel</strong> specifies the probability of each possible output for each input.</p>
         <div class="sheet"><table>
           <tr><th scope="col">Input</th><th scope="col">Receive 0</th><th scope="col">Receive 1</th></tr>
           <tr><th scope="row">Send 0</th><td>90%</td><td>10%</td></tr>
           <tr><th scope="row">Send 1</th><td>10%</td><td>90%</td></tr>
         </table></div>
-        <p>Each row sums to 100%. We chose the same risk of error in both ways. That's why we're talking about symmetric binary channel. If you know the symbol you sent, the table tells you what to expect in the guard. To get back from the light to the door you will also need to know how often the door is open.</p>
+        <p>Each row sums to 100%. The chance of a flip is the same in both directions. This is a binary symmetric channel. Given the input, we can predict the light. To infer the state of the door from the light we also need to know how often the door is open.</p>
       </section>
       <section id="copie">
         <h2>What do you gain by repeating?</h2>
-        <p>The technician proposes to broadcast twice. If you read 00 or 11 you have two indications agree. If you read 01 you realize that something has gone wrong, but which copy do you choose? And if both of them flipped, the breakdown escaped altogether.</p>
-        <p>We add a third copy. The two possible messages are now 000 and 111. Look at the word 101. To turn it into 111 just correct the centre. To turn it into 000 you should change two extremes. When errors are independent and quite rare, the first explanation is more plausible at the same initial probability.</p>
+        <p>Try sending two copies. If you receive 01, you know something went wrong, but which copy should you trust? If both bits flip, they still agree and the error goes undetected.</p>
+        <p>Send three copies instead. The possible messages are 000 and 111. Receiving 101 puts you one flip away from 111 and two flips away from 000. With equal priors and independent errors of probability below ½, the first explanation is more likely.</p>
         <p>This procedure is majority <strong>voting</strong>. The receiver decides which digit occurs at least twice. If at most one of the three copies changes, the answer is definitely correct.</p>
       </section>
       <section id="laboratorio">
         <h2>An error under control</h2>
-        <p class="prompt">Sensor sends 1. Choose “First” and try to write on paper what the panel will read. Then it disturbs the first and third copies. What valid message does the word received look the most like?</p>
+        <p class="prompt">The sensor sends 1. Flip the first copy and predict what the panel will read. Then flip the first and third copies. Which valid message is closest to the received word?</p>
         <figure class="panel lab" data-lesson="canale">
           <div class="strip">Three copies on the wire <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>With a single inversion comes 011 and the majority vote returns 1. With two bit flips comes 010 and the majority vote returns 0. Here you choose the hand mistakes to study what can happen. <a href="../#canale">Open the standalone lab</a></figcaption>
+          <figcaption>One flip gives 011 and the majority vote returns 1. Two flips give 010 and the vote returns 0. You choose the errors by hand here. <a href="../#canale">Open the standalone lab</a></figcaption>
         </figure>
         <details data-depth="2" open><summary>Distance between binary words</summary>
-        <p>Count the positions in which two words of the same length differ. This number is the distance of Hamming. The distance between 000 and 111 is three. Each word has three neighbours at a distance one.</p>
+        <p>Count the positions where two equal-length words differ. This is their Hamming distance. The distance between 000 and 111 is three. Each has three neighbours at distance one.</p>
         <div class="sheet"><table>
           <tr><th scope="col">Original</th><th scope="col">Words with one mistake</th></tr>
           <tr><th scope="row">000</th><td>100 · 010 · 001</td></tr>
           <tr><th scope="row">111</th><td>011 · 101 · 110</td></tr>
         </table></div>
-        <p>The two lists do not overlap. More generally, if the minimum distance between two valid words is <i>d</i>, you can fix with certainty up to <i>t</i> errors when 2 <i>t</i> &lt; <i>d</i>. Otherwise, a word received could be compatible with two origins at the same distance.</p>
+        <p>The two lists do not overlap. If the minimum distance between valid words is <i>d</i>, we can guarantee correction of up to <i>t</i> errors when 2<i>t</i> &lt; <i>d</i>. Otherwise a received word can lie within <i>t</i> flips of two different valid words. For example, 011 is two flips from 000 and one from 111.</p>
         </details>
       </section>
       <section id="rischio">
         <h2>From single error to average risk</h2>
-        <p>The previous lab answers a precise question. If you know which copies have been altered, you can predict the verdict. Those who have to design the plant also need another answer. How often will the panel go wrong during a year of service?</p>
+        <p>The last lab let us choose the faulty copies. To design the system we also need to know how often a vote will be wrong over a year of operation.</p>
         <p>Suppose each copy flips independently with probability <i>p</i>. A majority vote fails with exactly two or three errors. With two errors, the intact copy could be the first, second or third. There is only one way to get all three wrong.</p>
         <div class="formula-box"><div class="eq"><button type="button" data-term="Likelihood of the final vote reconstructing the opposite figure.">P(error)</button> = <button type="button" data-term="Three possible locations for the intact copy. The other two are turned upside down.">3p²(1−p)</button> + <button type="button" data-term="All copies are flipping. It is the case that goes unnoticed even by comparing them.">p³</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
-        <p>With 10% of errors per copy, the probability of two errors is 3 × 0.1 × 0.1 × 0.9 = 0.027. The three is 0.001. In total 0.028, i.e. 2.8%. Out of a thousand readings we expect about 28 misguided decisions instead of 100. To achieve the improvement we have occupied the wire for three thousand transmissions.</p>
+        <p>With a 10% flip probability per copy, exactly two flips have probability 3 × 0.1 × 0.1 × 0.9 = 0.027. Three flips add 0.001. The total is 0.028, or 2.8%. We expect about 28 wrong decisions per thousand readings instead of 100, at the price of three thousand transmissions.</p>
         <figure class="panel compare" data-demo="comunicazione">
           <div class="strip">A copy or three?</div>
           <div class="interactive js"></div>
           <figcaption>The graph compares the risk of a copy with that of the majority vote. Move the cursor from 10% to 50%. Then activate the common failure, in which the three copies reverse together. Protection depends on the type of error.</figcaption>
         </figure>
-        <details data-depth="3"><summary>Why does independence make a difference</summary>
-        <p>We take the risk of the single copy from the risk of the majority. The result can be factored.</p>
+        <details data-depth="3"><summary>Why independence matters</summary>
+        <p>Subtract the single-copy error probability from the majority error probability and factor the result.</p>
         <div class="eq">3p² − 2p³ − p = p(1 − p)(2p − 1)</div>
-        <p>If <i>p</i> is between zero and one medium, the sign is negative. For <i>p</i> more than one medium, the direct vote amplifies the error. If the behavior of the channel is known, it is advisable to first reverse the interpretation of the reading.</p>
-        <p>In a common failure only one event decides the fate of all copies. There are only two possibilities, all right or all wrong. The risk of voting error is then <i>p</i>. Spacers of transmissions over time can be useful if the disorder lasts little compared to the distance between copies.</p>
+        <p>For 0 &lt; <i>p</i> &lt; ½, the difference is negative. Above ½, voting directly makes errors more likely. If we know the channel flips more often than it preserves the bit, we can reverse our interpretation before voting.</p>
+        <p>If a common fault flips all three copies together, the vote is wrong with probability <i>p</i>. Spacing transmissions apart can help when a disturbance is brief compared with the delay between copies.</p>
         </details>
       </section>
       <section id="spia">
-        <h2>A indicator in reverse</h2>
-        <p>The technician finished the shift. Now you're looking at the light of an engine that spends half the time on and half off. Find that the wires have been exchanged. When the engine turns, the light is always off. When the engine is stationary, the light is always on.</p>
-        <p>The label is disastrous. Observation, however, is valuable. Knowing how the connection works you can rebuild the engine status without uncertainty. A indicator connected to an independent fair currency would work much worse, though it would guess half the time.</p>
-        <p>We can measure the utility of reading in bits. Before looking, the two engine states are equally likely. You're missing a bit. After reading, how much uncertainty does it remain? The average reduction is called <strong>mutual information</strong>.</p>
+        <h2>A light wired backwards</h2>
+        <p>Now consider a motor that runs half the time. The wires are swapped. The light is off whenever the motor runs and on whenever it stops.</p>
+        <p>Once you know the wiring, the light tells you the motor’s state exactly. A light controlled by an independent fair coin would be right half the time and tell you nothing.</p>
+        <p>Before looking, you need one bit to identify the motor’s state. How much uncertainty remains after you look? The average reduction is called <strong>mutual information</strong>.</p>
         <div class="formula-box"><div class="eq"><button type="button" data-term="Bit that observing the Y light reveals on average on the X engine.">I(X,Y)</button> = <button type="button" data-term="Initial uncertainty on the engine, equal to one bit if the two states are comparable.">H(X)</button> − <button type="button" data-term="Average of the residual uncertainties, one for each reading of the indicator, weighed for how often it appears.">H(X ∣ Y)</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
         <figure class="panel lab" data-lesson="mutua">
           <div class="strip">The engine and the indicator <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>Choose 10%, then 50%, finally 100%. With 10% bit flips, between twenty representative positive readings you will find eighteen engines on and two off. At the other extreme, the reading is interpreted in reverse. <a href="../#mutua">Open the standalone lab</a></figcaption>
+          <figcaption>Try 10%, 50% and 100%. At 10%, we expect 18 running and 2 stopped motors among 20 lit indicators. At 100%, read the light backwards. <a href="../#mutua">Open the standalone lab</a></figcaption>
+        </figure>
+        <figure class="panel readings" id="confronto" data-study="mutua">
+          <div class="strip">How much of the original bit gets through?</div>
+          <p>The motor runs half the time. Each bar shows how much uncertainty the light removes on average. Compare 10% with 90% before doing the arithmetic.</p>
+          <!-- mutua -->
+          <div class="reading">
+            <span>10% flips</span><strong>0.531 bits</strong>
+            <svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect x="0.000" width="53.100" height="6" fill="var(--cyan)"/></svg>
+            <button type="button" class="js" data-case="10" aria-label="Inspect · 10% flips">Inspect</button>
+          </div>
+          <div class="reading">
+            <span>50% flips</span><strong>0 bits</strong>
+            <svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect x="0.000" width="0.000" height="6" fill="var(--cyan)"/></svg>
+            <button type="button" class="js" data-case="50" aria-label="Inspect · 50% flips">Inspect</button>
+          </div>
+          <div class="reading">
+            <span>90% flips</span><strong>0.531 bits</strong>
+            <svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect x="0.000" width="53.100" height="6" fill="var(--cyan)"/></svg>
+            <button type="button" class="js" data-case="90" aria-label="Inspect · 90% flips">Inspect</button>
+          </div>
+          <div class="reading">
+            <span>100% flips</span><strong>1 bit</strong>
+            <svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect x="0.000" width="100.000" height="6" fill="var(--cyan)"/></svg>
+            <button type="button" class="js" data-case="100" aria-label="Inspect · 100% flips">Inspect</button>
+          </div>
+          <!-- /mutua -->
+          <figcaption>At 90% you can swap the labels and recover the 10% case. At 50% relabelling changes nothing. A lit indicator is equally likely whether the motor is running or stopped.</figcaption>
         </figure>
         <details data-depth="2" open><summary>Uncertainty after reading</summary>
-        <p>With 10% bit flips and equivable entrances, after seeing the light on cheques 90% on and 10% on. If the light is off the proportions exchange. The two entropies are the same. Their average is therefore the same binary entropy.</p>
+        <p>With a 10% flip probability and equally likely inputs, a lit indicator means a 90% chance of a running motor and a 10% chance of a stopped one. When the light is off, the proportions swap. Both readings have the same conditional entropy, so their average is that same binary entropy.</p>
         <div class="eq">H(X ∣ Y) = H₂(0.1) ≈ 0.469 bits<br>I(X,Y) = 1 − 0.469 ≈ 0.531 bits</div>
         <p>If the engine was almost always off, you would start from a minor uncertainty. The information that can be obtained from the indicator could not exceed that initial value. For this reason, it is important to specify the distribution of inputs.</p>
         </details>
       </section>
       <section id="capacita">
         <h2>How much can the wire carry?</h2>
-        <p>So far we have fixed both the channel and the way to use it. An engineer can instead ask how many bits of information can be transmitted for each use of the wire, choosing in the best way the input frequencies. The maximum mutual information between input and output is called <strong>the capacity</strong> of the discrete channel without memory.</p>
-        <p>For the 10% symmetrical wire the value is approximately 0.531 bits per use. The three-copy code sends one starting bit every three uses, a rate of 0.333. He's under the capacity, yet he still makes mistakes. The rate alone does not describe the quality of a specific code.</p>
+        <p>How many bits of information can we send per use of the wire if we can choose the input frequencies? The maximum mutual information over input distributions is the <strong>capacity</strong> of a discrete memoryless channel.</p>
+        <p>At a flip probability of 10% the capacity is about 0.531 bits per use. The repetition code sends one bit in three uses, a rate of 0.333. This is below capacity, yet the code still makes mistakes. The rate alone tells us little about the quality of a particular code.</p>
         <details data-depth="3"><summary>The key passage in Shannon's theorem</summary>
-        <p>Mutual information is symmetrical. For a symmetric binary channel, fixed the sent digit, the only outgoing uncertainty concerns the inversion. It is therefore worth H(Y ∣ X) = H₂(p).</p>
+        <p>Mutual information is symmetric. Given the input to a binary symmetric channel, the only uncertainty left is whether it flips. Thus H(Y ∣ X) = H₂(p).</p>
         <div class="eq">I(X,Y) = H(Y) − H₂(p) ≤ 1 − H₂(p)</div>
-        <p>A uniform input also makes the output uniform, so the limit is reached. The channel encoding theorem states that, for rates below capacity, codes exist on sufficiently long blocks with arbitrarily small probability of error. The guarantee concerns a family of codes and a limit, not the absence of errors in a single submission.</p>
+        <p>Uniform input gives uniform output, attaining the bound. Shannon’s channel coding theorem says that at rates below capacity, sufficiently long blocks allow codes with arbitrarily small error probability. This is a limiting guarantee across a family of codes.</p>
         </details>
       </section>
       <section id="limiti">
         <h2>The missing number</h2>
-        <p>Imagine that the engine is only running one day in a hundred. The indicator is wrong in 10% of cases. Out of a thousand observations we expect nine correct lights of the indicator for the ten real cases, but also ninety-nine false alarms among the 990 cases of engine off.</p>
+        <p>Suppose the motor runs only one day in a hundred. The indicator still makes errors 10% of the time. In a thousand observations we expect nine true positives out of ten running cases, and ninety-nine false alarms out of 990 stopped cases.</p>
         <p>Among the 108 positive readings, only nine indicate a really running engine. The probability sought is about 8.3%. It's the same change of denominator as seen at the biscuit factory. To evaluate a prediction we will have to consider together the real results, the frequency and confidence that the model assigns to each outcome.</p>
       </section>
       <section id="verifica">
         <h2>Test the ideas</h2>
-        <p>Before choosing, try to motivate the answer. If you're wrong, you'll find a clue. You can always open the solution to compare the steps.</p>
+        <p>Explain your reasoning before choosing an answer. If you get stuck, use the hint or open the worked solution.</p>
         <div class="quiz" data-hint="Compare positions one at a time.">
           <h3>An ambiguous signal</h3>
           <p>With two copies you receive 01. How many bit flips are needed to go from 00 to 01?</p>
           <div class="tools js"><button>Zero</button><button data-ok>One</button><button>Two</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Worked solution</summary><p>Only the last digit changes. Even from 11, a reversal is enough. With the same initial probability and a symmetrical channel is missing a criterion for deciding.</p></details>
+          <details><summary>Worked solution</summary><p>Only the last digit changes. Starting from 11 also takes one flip. With equal priors and a symmetric channel, neither explanation wins.</p></details>
         </div>
         <div class="quiz" data-hint="Add up the events with two errors and with three.">
           <h3>Three independent copies</h3>
@@ -189,14 +216,14 @@
         </div>
         <div class="quiz" data-hint="Can you reconstruct the original state?">
           <h3>A reversed wire</h3>
-          <p>With comparable states and certain inversion, how much information does the indicator bring?</p>
+          <p>For equally likely inputs and a wire that always flips, how much information does the indicator provide?</p>
           <div class="tools js"><button>0 bits</button><button>0.5 bits</button><button data-ok>1 bit</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Worked solution</summary><p>Yes, reversing the reading. The residual uncertainty is zero, so the gain is the entire initial bit.</p></details>
+          <details><summary>Worked solution</summary><p>Reverse the reading to recover the input with certainty. The residual uncertainty is zero, so we gain the full bit.</p></details>
         </div>
         <div class="quiz" data-hint="How many independent random decisions did the channel make?">
           <h3>A single disturbance</h3>
-          <p>A common failure flips all copies with 10% probability. How often does the majority get wrong?</p>
+          <p>A shared fault flips all copies together with probability 10%. How often is the majority wrong?</p>
           <div class="tools js"><button data-ok>10%</button><button>2.8%</button><button>0.1%</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Worked solution</summary><p>There is only one decision. If the trouble comes, the majority vote is wrong. The probability remains 10%.</p></details>
@@ -207,7 +234,7 @@
         <h2>Further reading</h2>
         <p>By compressing, we take away repetitions that the recipient already knows how to predict. To protect the signal, we choose which repetitions to add. The mutual information quantifies how much of the entry remains readable after the passage.</p>
         <ul class="sources">
-          <li><a href="https://www.inference.org.uk/mackay/itila/book.html">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a> Algorithms. Chapters 8–11. Mutual information, skills and corrector codes.</li>
+          <li><a href="https://www.inference.org.uk/mackay/itila/book.html">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Chapters 8–11. Mutual information, skills and corrector codes.</li>
           <li><a href="https://probml.github.io/pml-book/book1.html">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. §§ 6.1.4 and 6.3. Entropy conditional and mutual information.</li>
           <li><a href="https://probml.github.io/pml-book/book2.html">K. P. Murphy · <i>Probabilistic Machine Learning, Advanced Topics</i></a>. § 5.3. Definitions and properties of mutual information.</li>
         </ul>

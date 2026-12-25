@@ -81,6 +81,14 @@ Studia `assets/percorso/strati.js` e il catalogo omonimo. Per i moduli avanzati 
 - In `assets/fasi.js`, `stage(indice, icona, italiano, inglese)` punta a un fotogramma. La prima fase inizia a zero. Gli indici negativi si contano dalla fine.
 - Includi esempi limite, test numerici con tolleranza motivata e almeno un risultato verificabile a mano. Per campionamento e addestramento conserva il seme. Dichiara se una visualizzazione usa valori didattici o pesi addestrati.
 
+### Confronti riproducibili
+
+La [revisione didattica](docs/revisione-didattica.md) indica cosa verificare in ciascun capitolo. Per i confronti numerici, esponi i valori grezzi in `measures` nell’ultimo fotogramma. Non ricavarli dalle didascalie. Definisci i casi, la misura, la scala e le unità in `scripts/confronti.mjs`. Inserisci la figura `data-study` nella stessa sezione del laboratorio `data-lesson` e racchiudi le righe generate tra i commenti con il suo ID, come in `inferenza/index.html`. Scrivi domanda e interpretazione in entrambe le lingue fuori dai commenti.
+
+Esegui `npm run confronti` e controlla le differenze. Il comando aggiorna solo le righe dei diagrammi. Il testo resta leggibile senza JavaScript. Prova il comando **Verifica** da tastiera e torna indietro di un fotogramma. Dopo una modifica del modello, ricontrolla anche le conclusioni nel testo.
+
+`tests/revisione.mjs` confronta le formule in blocchi `.eq` fra le edizioni. Traduci solo le etichette discorsive e registrale in `labels`. Separa con spazi le coordinate delle coppie, ad esempio `(1, 0)`. Per i decimali usa `0,1` in italiano e `0.1` in inglese. Verifica a parte formule in linea, tabelle, unità e ipotesi del modello.
+
 ## Disegni e accessibilità
 
 Usa le variabili colore e i caratteri locali esistenti. Scegli una vista isometrica per oggetti e relazioni spaziali, un piano per scale, probabilità e confronti. Etichette, forme e testo devono comunicare anche senza colore. Associa una descrizione a ciascuna figura e un’etichetta a ogni controllo. Usa pulsanti nativi con focus visibile, espansioni accessibili e animazioni controllabili. Rispetta `prefers-reduced-motion`.
@@ -102,4 +110,4 @@ Il flusso `Pubblica` esegue `npm test` su `main` prima di distribuire il sito. L
 
 Use Node.js 24. Run `npm ci --ignore-scripts`, then `npm run check`. The browser has no package dependencies. Edit both HTML editions and the matching modules in `assets/i18n/`. Keep chapter and lab IDs stable, use named fields in the lab registry and keep the answer index separate from translated strings. Use the same numerical model for both languages. The training corpus deliberately stays in Italian.
 
-Read the lesson at all three levels. Check the worked example, quiz, references, keyboard controls, motion settings and narrow layout. Regenerate cover art with `npm run tavole` when needed. Preserve the licence and attribution. Follow [SECURITY.md](SECURITY.md) and review all changes before publication. Verify both live editions after deployment.
+Read the lesson at all three levels. Check the worked example, quiz, references, keyboard controls, motion settings and narrow layout. Regenerate cover art with `npm run tavole` and comparison rows with `npm run confronti` when needed. Test each **Inspect** button against its lab and review any numerical claims in the surrounding text. Preserve the licence and attribution. Follow [SECURITY.md](SECURITY.md) and review all changes before publication. Verify both live editions after deployment.

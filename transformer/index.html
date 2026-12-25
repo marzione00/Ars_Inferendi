@@ -163,9 +163,31 @@
           <div class="playground js"></div>
           <figcaption>Confronta le probabilità di «abbaia» e «abbaiano» prima e dopo aver azzerato il contributo di una testa. Ripeti il confronto per l’altra testa. La distribuzione sui due verbi è una semplificazione del vocabolario. <a href="../#teste">Apri il laboratorio separato</a></figcaption>
         </figure>
+        <figure class="panel readings" id="confronto" data-study="teste">
+          <div class="strip">Un verbo e quattro frasi di test</div>
+          <p>Nel primo blocco lascia attiva una sola testa. Il primo numero è il costo di «abbaia» dopo «il cane del vicino», limitando la scelta ai due verbi. La barra mostra Δ, la variazione del costo medio su tutti i token delle quattro frasi, con il vocabolario completo. Lo zero è al centro.</p>
+          <!-- teste -->
+          <div class="reading">
+            <span>Entrambe</span><strong>0,003 bit · Δ 0 bit/token</strong>
+            <svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect x="50.000" width="0.000" height="6" fill="var(--cyan)"/><path d="M50 0V6" stroke="var(--ink)" stroke-width=".4"/></svg>
+            <button type="button" class="js" data-case="0" aria-label="Verifica · Entrambe">Verifica</button>
+          </div>
+          <div class="reading">
+            <span>Solo prima</span><strong>0,035 bit · Δ −0,041 bit/token</strong>
+            <svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect x="45.909" width="4.091" height="6" fill="var(--gold)"/><path d="M50 0V6" stroke="var(--ink)" stroke-width=".4"/></svg>
+            <button type="button" class="js" data-case="1" aria-label="Verifica · Solo prima">Verifica</button>
+          </div>
+          <div class="reading">
+            <span>Solo seconda</span><strong>0,068 bit · Δ +0,497 bit/token</strong>
+            <svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect x="50.000" width="49.729" height="6" fill="var(--cyan)"/><path d="M50 0V6" stroke="var(--ink)" stroke-width=".4"/></svg>
+            <button type="button" class="js" data-case="2" aria-label="Verifica · Solo seconda">Verifica</button>
+          </div>
+          <!-- /teste -->
+          <figcaption>Con la sola prima testa il verbo costa di più, ma sul test si risparmiano circa 0,041 bit per token. Cambiano sia i bersagli sia l’insieme delle alternative. Torna indietro di un fotogramma per vedere il confronto fra i due verbi. Quattro frasi sono troppo poche per concludere che convenga eliminare una testa.</figcaption>
+        </figure>
         <p>Un peso di attenzione del 60% indica la quota attribuita a un valore nella media di quella testa. La probabilità del verbo si ottiene molto più avanti, con una seconda softmax su un insieme diverso, quello dei token candidati. Fra le due operazioni un contributo può venire attenuato o cancellato.</p>
         <details data-depth="2" open><summary>Misurare l’effetto in bit</summary>
-        <p>Supponi che il verbo osservato sia un solo token. Se con entrambe le teste riceve probabilità 0,80, costa circa 0,322 bit. Se spegnendo una testa scende a 0,25, costa 2 bit. Su quel caso la differenza vale circa 1,678 bit.</p>
+        <p>Prova ora un esempio numerico distinto da quello del laboratorio. Supponi che il verbo osservato sia un solo token. Se con entrambe le teste riceve probabilità 0,80, costa circa 0,322 bit. Se spegnendo una testa scende a 0,25, costa 2 bit. Su quel caso la differenza vale circa 1,678 bit.</p>
         <div class="eq">ΔL = log₂ (Q<sub>completa</sub> / Q<sub>ridotta</sub>)</div>
         <p>Per valutare l’intervento, media le differenze sugli stessi bersagli in molte frasi nuove. Cambia il numero del soggetto e prova «Il cane dei vicini», dove il nome più vicino suggerisce il plurale. Una singola differenza può anche essere negativa. È l’effetto di un intervento su un modello preciso. Per parlare di informazione mutua servirebbe una distribuzione congiunta ben definita delle variabili da confrontare.</p>
         </details>

@@ -48,7 +48,7 @@ for (const id of units.flatMap((unit) => unit[4])) {
       }
       // Le dimensioni tipografiche dipendono dalla lingua. Le geometrie dei dati no.
       geometry.update(frame.diagram.replace(/<text\b[^>]*>[\s\S]*?<\/text>/g, ''));
-      geometry.update(JSON.stringify([frame.code, frame.sequence]));
+      geometry.update(JSON.stringify([frame.code, frame.sequence, frame.measures]));
     }
   }
   result.labs[id] = {

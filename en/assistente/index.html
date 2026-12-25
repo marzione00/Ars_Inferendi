@@ -65,7 +65,7 @@
           <a href="#preferenze">Two possible answers</a>
           <a href="#dpo">Learning directly from the couple</a>
           <a href="#fonti">Open the archive before answering</a>
-          <a href="#controllo">The Sunday exam</a>
+          <a href="#controllo">The Sunday test</a>
           <a href="#verifica">Test the ideas</a>
           <a href="#letture">Further reading</a>
         </nav>
@@ -86,7 +86,7 @@
 
       <section id="lettura">
         <h2>A notice on the door</h2>
-        <p>It's Tuesday morning. In front of the Faro library you will find a ticket with timetables. You transcribe them to a small archive to help those who would like to arrange a visit. For our experiment the library is imaginary and the archive contains only three information.</p>
+        <p>It is Tuesday morning. A notice on the door of the fictional Faro library lists its opening hours. You copy it into a tiny archive to help visitors plan a trip. It contains just three facts.</p>
         <div class="sheet"><table>
           <tr><th scope="col">Day</th><th scope="col">Notice</th></tr>
           <tr><th scope="row">Monday</th><td>Closed</td></tr>
@@ -94,23 +94,23 @@
           <tr><th scope="row">Wednesday</th><td>Opens at 10</td></tr>
         </table></div>
         <p>A friend asks what time she can come in on Tuesday. “At 9, according to Tuesday’s notice,” you reply. Then she asks about Sunday. You check the notice again. Its silence about Sunday is consistent with the library being either open or closed.</p>
-        <p>A very good model to continue a series of hours could fill the void with a plausible time. To be useful, you should find that the second question requires a different type of answer. He should also know where the first one came from.</p>
+        <p>A model that is good at completing timetables might fill the gap with a plausible time. A useful assistant should be able to cite the evidence for Tuesday and recognise that the same source cannot answer the Sunday question.</p>
         <p>In this chapter we will reduce some decisions to the choice between ‘9’ and ‘10’. We can see all the calculations. To study the sources and the possibility of abstaining we will then widen the set of responses. They are separate experiments, each built to isolate a mechanism.</p>
       </section>
       <section id="laboratorio">
         <h2>Learn from a good answer</h2>
         <p>The base model has practised predicting the next token. To teach it how to respond in a conversation, we pair each request with a good example answer. We call this <strong>supervised fine-tuning</strong>, or <em>SFT</em>.</p>
         <p>Consider the request “When does it open Tuesday?” followed by the answer “9”. The model reads the entire request. In our financial year we only assign a cost to the prediction of the response token. We therefore give zero weight to errors in reconstructing demand, while leaving it available as a context.</p>
-        <div class="formula-box"><div class="eq"><button type="button" data-term="Total cost of the response in bit.">L</button> = −∑ᵢ <button type="button" data-term="Mask of loss. It's worth one on the targets of the answer and zero on the others.">mᵢ</button> · log₂ <button type="button" data-term="Probability assigned to the observed token using only the above.">Q(tᵢ ∣ prefix)</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="Total cost of the answer in bits.">L</button> = −∑ᵢ <button type="button" data-term="The loss mask equals one on answer targets and zero elsewhere.">mᵢ</button> · log₂ <button type="button" data-term="Probability of the observed token given its prefix.">Q(tᵢ ∣ prefix)</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
         <p>The loss mask determines <strong>which errors count</strong>. The Transformer’s causal mask determines <strong>which positions are visible</strong>. Through attention, a word in the request can help shape the answer even if predicting that word carries no direct cost.</p>
-        <p class="prompt">Imagine that the model assigns the same probability at the two hours. How much does it cost “9”? After an update in favor of “9”, what other time becomes more expensive?</p>
+        <p class="prompt">Suppose the model initially gives both times equal probability. What does “9” cost? After an update favouring “9”, what happens to the cost of “10”?</p>
         <figure class="panel lab" data-lesson="sft">
           <div class="strip">Only one parameter to correct <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Locate the token on which the loss is calculated. Here we update only a constant term that favors one time compared to the other. In a complete network many weights can receive a correction. <a href="../#sft">Open the standalone lab</a></figcaption>
         </figure>
         <details data-depth="2" open><summary>The limit of a single global preference</summary>
-        <p>With a <i>b</i> advantage of ‘9’ compared to ‘10’, the probability of ‘9’ is σ(b). If <i>b</i> starts from scratch, each response costs a bit. After various corrections we imagine that the advantage rises to ln 3. The probability of “9” rises to 3/4. That of "10" drops to 1/4.</p>
+        <p>Let <i>b</i> be the score advantage of “9” over “10”. The probability of “9” is σ(b). At zero each answer costs one bit. If training raises the advantage to ln 3, the probability of “9” becomes 3/4 and that of “10” falls to 1/4.</p>
         <div class="eq">−log₂(3/4) ≈ 0.415 bits<br>−log₂(1/4) = 2 bits</div>
         <p>If the model only uses that constant term, it will repeat the preference on Wednesday as well. On a test with a Tuesday and a Wednesday the average cost rises to about 1.208 bits, worse than the starting point. To distinguish the days, you need a signal that depends on the request.</p>
         </details>
@@ -121,13 +121,13 @@
         <p>With <strong>LoRA</strong>, short for <em>Low-Rank Adaptation</em>, we keep a matrix <i>W</i> fixed and learn an update built from two smaller matrices. One compresses the input to a few coordinates. The other expands those coordinates into a correction to the output.</p>
         <div class="formula-box"><div class="eq"><button type="button" data-term="New output for column vector x.">y</button> = <button type="button" data-term="Result of frozen matrix.">Wx</button> + <button type="button" data-term="Intensity of correction.">s</button> · <button type="button" data-term="The adapter reads some combinations of the input and uses them to correct the output.">B(Ax)</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
         <details data-depth="2" open><summary>A single number between two matrices</summary>
-        <p>Take W equal to identity. Let the vector pass without modifying it. Row A = (1, 0) draws the first coordinate. Column B contains 1 and −1. For entry (1, 0) the intermediate number is worth 1. With intensity 1, we start from (1, 0) and add (1, −1). We get (2, −1).</p>
-        <p>For entry (0, 1) the intermediate number is worth zero. The correction disappears. In both cases we used the same matrices. The answer changes because this time the surgery depends on the input.</p>
+        <p>Let W be the identity matrix. Row A = (1, 0) selects the first coordinate and column B contains 1 and −1. For input (1, 0) the intermediate value is 1, giving an update of (1, −1) before scaling.</p>
+        <p>For input (0, 1) the intermediate value is zero and the update vanishes. The same matrices can therefore give different corrections for different inputs.</p>
         </details>
         <figure class="panel lab" data-lesson="lora">
           <div class="strip">An adapter of rank one <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>Starts from the original matrix and varies the intensity of the correction. Factors A and B are already assigned in the lab. Moving the coefficient allows you to study its effect without performing a new training. <a href="../#lora">Open the standalone lab</a></figcaption>
+          <figcaption>Start from the original matrix and change the scale of the update. The lab provides A and B so you can study their effect without retraining. <a href="../#lora">Open the standalone lab</a></figcaption>
         </figure>
         <details data-depth="3"><summary>How many parameters are saved?</summary>
         <p>A matrix W with <i>m</i> rows and <i>n</i> columns can hold <i>mn</i> trainable weights. With an intermediate width of <i>r</i>, A has <i>rn</i> weights and B has <i>mr</i>. The update BA has rank at most <i>r</i>. Its outputs combine just the <i>r</i> columns of B.</p>
@@ -137,24 +137,24 @@
       <section id="preferenze">
         <h2>Two possible answers</h2>
         <p>Sometimes it is easier to choose between two answers than to write an ideal one. We show the question about Tuesday and ask more people to choose between “9” and “10”. From these choices we can estimate a score for each answer. A <strong>reward model</strong> learns to give higher scores to responses that people tend to prefer.</p>
-        <p>In a form of reinforcement learning with human judgments, called <strong>RLHF</strong>, the generator is then updated to get on average better scores. If the judge appreciates very safe answers, it could also reward a false certainty. To limit travel, we introduce a cost to move away from a reference model.</p>
+        <p>In one form of <strong>reinforcement learning from human feedback</strong> (RLHF), we train the generator to earn a higher mean reward. A judge that likes confident wording may reward false certainty. A penalty limits the incentive to move away from a reference distribution.</p>
         <figure class="panel lab" data-lesson="rlhf">
-          <div class="strip">A prize with a constraint <span class="position"></span></div>
+          <div class="strip">Reward with a constraint <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Compare the probabilities of the two hours with the reference, which here considers them equally likely. See how the pressure to stay close to the reference changes the result. The lab solves a problem with only two actions. <a href="../#rlhf">Open the standalone lab</a></figcaption>
         </figure>
         <details data-depth="3"><summary>The price of moving away from the reference</summary>
-        <p>We indicate with π the distribution of responses after adaptation and with ρ the reference. The KL divergence measures how much it costs on average to use ρ to describe outcomes distributed according to π. In this formula we use natural logarithms and measure divergence in nat. To convert it to bits we divide it by ln 2.</p>
+        <p>Let π be the adapted response distribution and ρ the reference. The KL divergence measures the expected <strong>extra</strong> cost of using ρ to describe outcomes drawn from π. Natural logarithms give nats. Divide by ln 2 to convert to bits.</p>
         <div class="eq">KL(π ∥ ρ) = ∑ᵢ πᵢ ln(πᵢ / ρᵢ)</div>
         <p>We want to maximise the mean reward minus β times this divergence. With fixed rewards, positive β and positive reference probabilities, we get a simple rule.</p>
         <div class="eq">πᵢ = ρᵢ exp(rᵢ / β) / Z</div>
-        <p>The constant Z is the sum of the numerators. To verify this, call π° the newly constructed distribution. By expanding the logarithms, the goal for any π becomes β ln Z − β KL(π ∥ π°). Since the divergence is always at least zero, π° it is an excellent solution. With two comparable hours, a prize advantage of β ln 3 brings the chance of the favorite to 3/4.</p>
+        <p>Z is the sum of the numerators. Call this distribution π°. Expanding the logarithms gives the objective β ln Z − β KL(π ∥ π°). KL is nonnegative and vanishes at π = π°, so π° is optimal. With an equal reference probability for each time, a reward advantage of β ln 3 gives the preferred answer probability 3/4.</p>
         </details>
       </section>
       <section id="dpo">
         <h2>Learning directly from the couple</h2>
-        <p><strong>The DPO</strong>, or direct preference optimization, uses the chosen and discarded pair to build a loss directly on the generator's probabilities. It is thus avoided to train a separate judge first and then question him during optimization.</p>
-        <p>We resume “9” as a preferred response. The reference assigned her the same possibilities as ‘10’. If the new model assigns 0.75 to ‘9’ and 0.25 to ‘10’, their ratio goes from one to three. We can turn the relationship change into a prediction about preference.</p>
+        <p><strong>Direct preference optimisation</strong> (DPO) uses the preferred and rejected answers to form a loss directly from the generator’s probabilities. It avoids first training a separate reward model and then sampling from the generator for a reinforcement learning update.</p>
+        <p>Suppose “9” is preferred. The reference gives both times the same probability. The new model gives “9” three times the probability of “10”. How does this change the predicted preference?</p>
         <details data-depth="2" open><summary>The probability of preference</summary>
         <p>We use the natural logarithm of the relationship in the new model and subtract that in the reference. We multiply the result by β and apply the sigmoid.</p>
         <div class="eq">u = ln(π₉ / π₁₀) − ln(ρ₉ / ρ₁₀)<br>P(9 preferred to 10) = σ(βu)</div>
@@ -163,7 +163,7 @@
         <figure class="panel lab" data-lesson="dpo">
           <div class="strip">A relative preference <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>It separately examines the ratio of the responses to that of the reference. If the ratios coincide, the expected preference is in balance. A very clear preference may, however, relate to a wrong time. <a href="../#dpo">Open the standalone lab</a></figcaption>
+          <figcaption>Compare the new odds with the reference odds. When they agree, the predicted preference is ½ even if neither model gives the two answers equal probability. <a href="../#dpo">Open the standalone lab</a></figcaption>
         </figure>
       </section>
       <section id="fonti">
@@ -171,25 +171,47 @@
         <p>The library may change the time next Tuesday. We can update the notice and have it read to the model at the time of your request. This is the idea of <strong>the generation with information retrieval</strong>, often abbreviated to RAG.</p>
         <p>A retriever finds relevant passages. We include the selected passages in the context alongside the question. The generator produces an answer we can check against the documents. The model weights stay fixed throughout this process.</p>
         <figure class="panel lab" data-lesson="rag">
-          <div class="strip">Which warning has been recovered? <span class="position"></span></div>
+          <div class="strip">Which notice did we retrieve? <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Compare three versions of the Tuesday question. Read the retrieved passage before looking at the prediction. <a href="../#rag">Open the standalone lab</a></figcaption>
         </figure>
-        <p>Suppose the probability assigned to “9” increases from 1/2 to 7/8 when we add the warning. The surprise drops from 1 bit to about 0.193 bits. The document made the answer more predictable for the model. To determine whether it really supports it, we need to read the day and time in the text.</p>
+        <figure class="panel readings" id="confronto" data-study="rag">
+          <div class="strip">Same question, different sources</div>
+          <p>When does the library open on Tuesday? Keep the target “9” fixed. The bar measures the cost of that answer in each case. The probabilities are illustrative.</p>
+          <!-- rag -->
+          <div class="reading">
+            <span>No source</span><strong>1 bit</strong>
+            <svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect x="0.000" width="33.333" height="6" fill="var(--cyan)"/></svg>
+            <button type="button" class="js" data-case="1" aria-label="Inspect · No source">Inspect</button>
+          </div>
+          <div class="reading">
+            <span>F2 · Tuesday</span><strong>0.193 bits</strong>
+            <svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect x="0.000" width="6.422" height="6" fill="var(--cyan)"/></svg>
+            <button type="button" class="js" data-case="0" aria-label="Inspect · F2 · Tuesday">Inspect</button>
+          </div>
+          <div class="reading">
+            <span>F3 · Wednesday</span><strong>3 bits</strong>
+            <svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect x="0.000" width="100.000" height="6" fill="var(--cyan)"/></svg>
+            <button type="button" class="js" data-case="2" aria-label="Inspect · F3 · Wednesday">Inspect</button>
+          </div>
+          <!-- /rag -->
+          <figcaption>The relevant notice saves about 0.807 bits compared with the question alone. Wednesday’s notice costs two extra bits. This is a single trial. Estimating the average benefit requires many questions, including ones the sources cannot answer.</figcaption>
+        </figure>
+        <p>Why does the cost fall so sharply? Tuesday’s notice raises the model probability of “9” from 1/2 to 7/8 in this example. The saving is log₂[(7/8)/(1/2)]. To check whether the source supports the answer, read the day and the time together.</p>
       </section>
       <section id="controllo">
-        <h2>The Sunday exam</h2>
-        <p>An answer can be smooth, contain an exact time and even quote the name of the archive. Try to verify “Sunday the library opens at 10 a.m., as the warning on Wednesday indicates.” The source exists and contains that number. The phrase, however, attributes the time to a different day.</p>
+        <h2>The Sunday test</h2>
+        <p>Consider the claim “The library opens at 10 on Sunday, according to Wednesday’s notice.” The notice exists and mentions 10. Which words in the claim does the notice actually support?</p>
         <figure class="panel lab" data-lesson="verifica">
           <div class="strip">A record of errors <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>Try both Tuesday and Sunday. Consider separately readability, fairness, source support and abstain opportunities. Check if a prudent answer leaves someone for whom the data was available without help. <a href="../#verifica">Open the standalone lab</a></figcaption>
+          <figcaption>Try Tuesday and Sunday. Assess readability, correctness, source support and appropriate abstention separately. <a href="../#verifica">Open the standalone lab</a></figcaption>
         </figure>
         <p>For Sunday, a useful answer could be “The notice covers only the days from Monday to Wednesday. For Sunday, we need another source.” This phrase identifies the limit of the available information and leaves open the possibility of verifying elsewhere.</p>
       </section>
       <section id="verifica">
         <h2>Test the ideas</h2>
-        <p>Before choosing, try to motivate the answer. If you're wrong, you'll find a clue. You can always open the solution to compare the steps.</p>
+        <p>Explain your reasoning before choosing an answer. If you get stuck, use the hint or open the worked solution.</p>
         <div class="quiz" data-hint="Distinguish targets from legible positions.">
           <h3>Two masks</h3>
           <p>If you exclude the request from the direct calculation of the loss, can the model still use it to respond?</p>
@@ -202,18 +224,18 @@
           <p>If Ax is zero, how much is LoRA's contribution worth with the factors in the chapter?</p>
           <div class="tools js"><button>One</button><button data-ok>Zero</button><button>It depends on W</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Worked solution</summary><p>The matrix B multiplied by a zero vector returns zero. The release remains Wx.</p></details>
+          <details><summary>Worked solution</summary><p>Multiplying a zero vector by B gives zero. The output is still Wx.</p></details>
         </div>
         <div class="quiz" data-hint="Subtract the logarithms of two equal ratios.">
           <h3>Equilibrium</h3>
           <p>In DPO, the ratio of the two probabilities remains the same as the reference ratio. What preference does the formula have?</p>
           <div class="tools js"><button>0</button><button data-ok>1/2</button><button>1</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Worked solution</summary><p>The difference is zero and the zero sigmoid is worth 1/2.</p></details>
+          <details><summary>Worked solution</summary><p>The log odds cancel and the sigmoid of zero is 1/2.</p></details>
         </div>
         <div class="quiz" data-hint="What days appear on the ticket?">
           <h3>The missing day</h3>
-          <p>What does the ticket show about Sunday?</p>
+          <p>What does the notice establish about Sunday?</p>
           <div class="tools js"><button>The library is closed</button><button>Opens at 10</button><button data-ok>Opening time unknown</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Worked solution</summary><p>The document is silent on Sunday. Indicating the limit of the source is more accurate than extending the time of another day.</p></details>
@@ -222,11 +244,11 @@
       </section>
       <section id="letture">
         <h2>Further reading</h2>
-        <p>From the first bit to the final answer we measured how much an event surprises a model. In front of an assistant we can add a decisive question. What evidence, independent of the security with which the text is written, allows us to trust that answer?</p>
+        <p>From the first bit to the final answer we have measured how surprising an event is to a model. An assistant raises one more question. What evidence supports its answer, independently of how confidently it is written?</p>
         <ul class="sources">
-          <li><a href="https://www.inference.org.uk/mackay/itila/book.html">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a> Algorithms. Chapters 2, 36 and 44. Inference, decisions and supervised learning.</li>
+          <li><a href="https://www.inference.org.uk/mackay/itila/book.html">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Chapters 2, 36 and 44. Inference, decisions and supervised learning.</li>
           <li><a href="https://probml.github.io/pml-book/book1.html">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. §§ 5.1, 6.2 and 15.7. Decisions, KL divergence and language models.</li>
-          <li><a href="https://probml.github.io/pml-book/book2.html">K. P. Murphy · <i>Probabilistic Machine Learning, Advanced Topics</i></a>. §§ 5.1, 22.5 and 35.3. KL divergence, great language models and policy optimization.</li>
+          <li><a href="https://probml.github.io/pml-book/book2.html">K. P. Murphy · <i>Probabilistic Machine Learning, Advanced Topics</i></a>. §§ 5.1, 22.5 and 35.3. KL divergence, large language models and policy optimization.</li>
           <li><a href="https://arxiv.org/abs/2106.09685">Hu and colleagues · LoRA</a></li>
           <li><a href="https://arxiv.org/abs/2203.02155">Ouyang and colleagues · Instructions and preferences</a></li>
           <li><a href="https://arxiv.org/abs/2305.18290">Rafailov and colleagues · DPO</a></li>

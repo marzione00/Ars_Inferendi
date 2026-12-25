@@ -333,6 +333,7 @@ lab({
             fmt(x, 4),
           ),
           copy.change + fmt(loss - base, 5) + ' bit/token',
+          { bytes: a.bytes, testDelta: loss - base },
         ),
       );
   },

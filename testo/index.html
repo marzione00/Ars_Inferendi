@@ -198,6 +198,7 @@
         <p>Per esempio, una perplessità di quattro corrisponde al costo medio di scegliere fra quattro possibilità uniformi. Il modello può avere moltissime altre voci con probabilità diverse.</p>
         </details>
         <p>Per confrontare segmentazioni diverse usiamo lo stesso testo, spazi compresi, e lo stesso criterio di fine. Qui conosciamo in anticipo il numero di parole e non addebitiamo un simbolo finale. La riga occupa 25 byte in UTF-8. Il trigramma spende circa 12,129/25 = 0,485 bit per byte contro 0,629 dell’unigramma. Sono costi ideali con dizionario e modello già condivisi. Un file compresso deve anche permettere a chi lo riceve di ricostruire il testo.</p>
+        <p>Il trigramma ha risparmiato circa 3,59 bit sull’intera riga. Dividi quel risparmio per cinque e ottieni 0,718 bit per token. La perplessità invece si confronta con un rapporto. Infatti 2<sup>0,718</sup> ≈ 1,65, circa 8,84/5,37. Qui la frase era già nell’archivio. Per valutare una previsione futura torna alla <a href="#prova">prova senza duplicati</a>.</p>
       </section>
       <section id="verifica">
         <h2>Metti alla prova le idee</h2>

@@ -429,7 +429,7 @@ export const copy = {
   value8OutOf80: localize('8 su 80', '8 out of 80'),
   withTheInitialProduction8020: localize(
     'Con la produzione iniziale 80/20, quanti biscotti rotti provengono da A sul totale dei rotti?',
-    'With the initial production 80/20, how many broken biscuits come from A on the total of the broken?',
+    'With the original 80/20 split, what fraction of the broken biscuits came from A?',
   ),
   aProbabilisticClassifierUsesObservedClues: localize(
     'Un classificatore probabilistico usa gli indizi osservati per aggiornare il peso delle possibili classi.',
@@ -437,7 +437,7 @@ export const copy = {
   ),
   theBarReadsKnowingThatBefore: localize(
     'La barra si legge “sapendo che”. Prima dell’indizio, la probabilità di A coincide con la sua quota di produzione. La verosimiglianza è la probabilità del danno se conosci il forno. Dopo l’indizio confronti soltanto i biscotti rotti. Il risultato è la probabilità a posteriori.',
-    'The bar reads “knowing that”. Before the clue, the probability of A coincides with its production share. The likelihood is the probability of the damage if you know the oven. After the clue, compare only the broken biscuits. The result is the probability in retrospect.',
+    'The bar reads “knowing that”. Before the clue, the probability of A coincides with its production share. The likelihood is the probability of the damage if you know the oven. After the clue, compare only the broken biscuits. The result is the posterior probability.',
   ),
   pABrokenPBrokenA: localize(
     'P(A | rotto) = P(rotto | A) P(A) / P(rotto)',

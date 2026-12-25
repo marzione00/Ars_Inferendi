@@ -148,7 +148,7 @@
           <figcaption>The whole rectangle represents certainty. Each box is worth 1/128. Try the Rocca button to see where 1% falls between the sixth and seventh halvings.</figcaption>
         </figure>
         <h3>How much is the second notification worth?</h3>
-        <p>In Porto we replace ½ in the formula. We get log₂ 2, i.e. a bit. In Rocca we do the same calculation with 1/100. Since 2⁶ = 64 and 2⁷ = 128, the result will fall between six and seven bits.</p>
+        <p>In Porto the probability is ½, so the surprise is log₂ 2, or one bit. In Rocca the probability is 1/100. Since 2⁶ = 64 and 2⁷ = 128, the answer lies between six and seven bits.</p>
         <div class="eq">I(rain in Rocca) = log₂ 100 ≈ 6.644 bits</div>
         <p>The sun in Rocca, on the other hand, has 99/100 chances. The 100/99 ratio is just above one, so its logarithm is very small, about 0.0145 bits. You can compare the two messages in <a href="#climi">the hundred outcome diagram</a>.</p>
         <details data-depth="2" open>
@@ -225,9 +225,9 @@
             <div><span>If it is sunny</span><strong id="sun-cost">0.415 bits</strong></div>
             <div><span>Entropy</span><strong id="h-cost">0.811 bits</strong></div>
           </div>
-          <figcaption id="chance-note">The horizontal axis indicates the probability of rain. Height is the mean surprise in bits per day. Swapping 25% and 75% exchange the surprises of the two outcomes. The average remains identical.</figcaption>
+          <figcaption id="chance-note">The horizontal axis shows the probability of rain. The height is the mean surprise in bits per day. Swapping 25% and 75% exchanges the two surprises and their weights. The mean stays the same.</figcaption>
         </figure>
-        <p>Now he leaves the probability steady and observes the news, one day at a time. For each day the simulator draws a number between zero included and one excluded. If it's less than the chance of rain, it's raining. Add up the surprise of the outcome to the total and divide by the number of days that have elapsed.</p>
+        <p>Keep the probability fixed and watch the reports arrive one day at a time. Each day the simulator draws a number uniformly from zero up to, but excluding, one. If it falls below the probability of rain, it rains. Add the day’s surprise to the running total and divide by the number of days so far.</p>
         <figure class="panel js" id="diary">
           <div class="strip">The diary of observations <span class="position" id="n-day"></span></div>
           <div class="pad">
@@ -258,13 +258,13 @@
           <summary>The average of the diary and the law of large numbers</summary>
           <p>Let <i>x₁, …, xₙ</i> denote the observed reports. We calculate their surprise using the known probabilities of the simulated source.</p>
           <div class="eq">Mean over n days = [I(x₁) + … + I(xₙ)] / n</div>
-          <p>For example, with rain at 25%, two days of sunshine and one of rain give about (0.415 + 0.415 + 2) / 3 = 0.943 bits per day. Entropy is about 0.811. With independent days and the same distribution, the law of large numbers tells us that the average observed tends to entropy as the sample grows. He can also get away from it along the way.</p>
+          <p>For example, with rain at 25%, two days of sunshine and one of rain give about (0.415 + 0.415 + 2) / 3 = 0.943 bits per day. Entropy is about 0.811. With independent days and the same distribution, the law of large numbers tells us that the average observed tends to entropy as the sample grows. The running mean may still move away from the limit on individual steps.</p>
         </details>
       </section>
       <section id="compressione">
         <h2>A fraction of a bit</h2>
-        <p>How do I send 0.081 bits? A transmitter that sends zeros and uni can only ship full digits. We change the work unit. Instead of sending each bulletin separately, let's try to send an entire diary.</p>
-        <p>In Rocca a thirty-day sunny diary has a 0.99<sup>30</sup> chance, about 74%. Let's assign him code <strong>0</strong>. For each other diary we write <strong>1</strong> followed by the thirty results, using one bit per day. The recipient already knows that the block lasts thirty days. If you read zero, you can reconstruct all the pages immediately.</p>
+        <p>How can you send 0.081 bits? A transmitter sends whole binary digits. Try changing the unit of work. Instead of transmitting one report at a time, send an entire diary.</p>
+        <p>In Rocca, if the days are independent, the probability of thirty sunny days in a row is 0.99<sup>30</sup>, about 74%. Give that diary the code <strong>0</strong>. For any other diary, send <strong>1</strong> followed by all thirty outcomes, one bit per day. The receiver already knows the block length, so a single zero is enough to reconstruct every page of a sunny month.</p>
         <figure class="panel" id="codebook">
           <div class="strip">Two ways to ship a month</div>
           <div class="pad">
@@ -276,7 +276,7 @@
           </div>
           <figcaption id="sent">A completely sunny month needs just one bit. A single rainy day pushes the cost to 31 bits. The first digit tells the receiver which rule to apply.</figcaption>
         </figure>
-        <p>On average this code uses about 0.74 × 1 + 0.26 × 31 = 8.8 bits per month, instead of 30. Dividend by thirty we get about 0.29 bits per day. We have saved space and we are still far from the 0.081 limit.</p>
+        <p>The mean cost is about 0.74 × 1 + 0.26 × 31 = 8.8 bits per month. Divide by thirty to get about 0.29 bits per day. This simple code saves space, but there is still a gap between 0.29 and the entropy of 0.081 bits per day.</p>
         <details data-depth="3">
           <summary>The limit of lossless compression</summary>
           <p>For a discrete source of independent, identically distributed symbols, a block of <i>n</i> symbols has entropy <i>nH(X)</i>. If <i>Lₙ</i> is the mean length of the best binary prefix code for one block, then</p>
@@ -284,7 +284,7 @@
           <p>In a prefix code no codeword is the start of another. Rounding up the surprise of each possible block gives lengths compatible with such a code, adding less than one bit per block. Dividing by <i>n</i> makes the overhead per symbol smaller and smaller. This is an average for a code known to sender and receiver. Some individual diaries may grow longer.</p>
         </details>
         <h3>What if the days are similar?</h3>
-        <p>Imagine that in Porto the first day you throw a coin and from that moment always alternate sun and rain. Considered alone, every day still has two comparable outcomes. Yet after receiving the first news you would be able to reconstruct the whole month. One bit would be enough for the entire journal.</p>
+        <p>Imagine a different Porto. Toss a fair coin to choose the first day’s weather, then alternate sun and rain. Each day taken in isolation still has two equally likely outcomes. Yet once you know the first result you can reconstruct the whole month. One bit is enough for the entire diary.</p>
         <figure class="panel" id="ordine">
           <div class="strip">The order also counts <span class="position">8 days</span></div>
           <div class="pad">
@@ -299,7 +299,7 @@
       </section>
       <section id="modelli">
         <h2>Two predictions for Rocca</h2>
-        <p>Rocca bulletin announces rain. Anna, who has just moved from Porto, had given the rain 50%. Bruno, who knows the climate of Rocca, had assigned her 1%. For today Anna spends only one bit. Bruno spends more than six. Who would you entrust with next year's predictions?</p>
+        <p>It rains in Rocca. Anna, who has just moved from Porto, put the chance of rain at 50%. Bruno knows the local climate and gave it 1%. Whose prediction costs fewer bits today? Who will do better over a hundred days?</p>
         <p>Try to answer before you run the days. Anna and Bruno keep the same predictions for every day. After the downpour come 99 days of sunshine. Look for the first night Bruno spent less bit than Anna in everything.</p>
         <figure class="panel" id="sfida">
           <div class="strip">The bills account <span class="position" id="contest-label">Day 1</span></div>
@@ -315,18 +315,18 @@
             </div>
             <p id="contest-result" role="status">Anna’s model pays fewer bits today.</p>
           </div>
-          <figcaption>The bars compare the totals on the same diary. The scale fits the highest total. It is an example built with only one rain in a hundred days.</figcaption>
+          <figcaption>The bars compare the totals on the same diary. The scale fits the highest total. We chose a diary with one rainy day out of a hundred.</figcaption>
         </figure>
         <details data-depth="2" open>
           <summary>Overtaking and average cost</summary>
-          <p>Every night Anna adds a bit to her account. Bruno, after the initial rain, just adds −log₂ 0.99 ≈ 0.0145 bits for each sunny day. After six days she spent about 6.716 bits and Anna 6. After seven, about 6.731 against 7. It's the first overtaking.</p>
+          <p>Anna pays one bit every day. After the first downpour, Bruno pays just −log₂ 0.99 ≈ 0.0145 bits for each sunny day. After six days Bruno has spent about 6.716 bits and Anna 6. On day seven their totals are about 6.731 and 7. Bruno takes the lead.</p>
           <div class="eq">Bruno · 6.644 + 99 × 0.0145 ≈ 8.08 bits<br>Anna · 100 × 1 = 100 bits</div>
           <p>Divide by one hundred to get 0.0808 and 1 bit per day respectively. The first value equals the entropy because we deliberately chose frequencies matching Rocca’s climate. Another sample may yield different averages.</p>
         </details>
         <h3>Who chooses the average weights?</h3>
         <p>Let <i>P</i> denote the true climate probabilities and <i>Q</i> the model’s predictions. The climate determines how often it rains. The model determines what you pay each time it does. The expected cost is called <strong>cross-entropy</strong>.</p>
         <div class="formula-box cost-formula">
-          <div class="eq" aria-label="Cross-entropy of P and Q equal to the sum on x of P of x for less logarithm in base two of Q of x">
+          <div class="eq" aria-label="Cross-entropy of P and Q equal to the sum on x of P of x times the negative base-two logarithm of Q of x">
             <button type="button" data-term="The expected average cost of Q on bulletins produced by P, in bits per day.">H(P,Q)</button> =
             <button type="button" data-term="4">∑<sub>x</sub></button>
             <button type="button" data-term="The average weight comes from the climate. In Rocca it is 0.01 for rain and 0.99 for the sun.">P(x)</button> ·
@@ -439,7 +439,7 @@
         <p>Now try the longer context “il cane dei vicini del vicino”. The subject is still singular. This small model has seen much simpler examples and can be confidently wrong. It favours a full stop just where we expect a verb. A confident prediction can cost many bits when the text contradicts it.</p>
         <details data-depth="2" open>
           <summary>Why can we add up the bits of words?</summary>
-          <p>The vertical symbol reads “given”. The probability of two consecutive token is the probability of the first multiplied by that of the second given the first. The rule applies even if token are dependent.</p>
+          <p>Read the vertical bar as “given”. Multiply the probability of the first token by the conditional probability of the second given the first. The rule also holds when the two tokens are dependent.</p>
           <div class="eq">Q(a,b) = Q(a) Q(b | a)<br>−log₂ Q(a,b) = −log₂ Q(a) − log₂ Q(b | a)</div>
           <p>Repeat for a whole sentence, using the context read so far at each step. The sum is the cost of predicting the sentence. Divide by the number of tokens scored to get mean loss in bits per token. Compare models on the same text with the same tokenisation.</p>
         </details>
@@ -450,31 +450,31 @@
         <p>Before choosing an answer, try to explain it in your own words. Each solution shows the reasoning and refers to the useful step.</p>
         <div class="quiz">
           <h3>Increasingly rare news</h3>
-          <p>The probability of an event goes from 1/8 to 1/32. How much is the surprise if the event occurs?</p>
+          <p>An event’s probability falls from 1/8 to 1/32. By how many bits does its surprise increase?</p>
           <div class="tools js"><button>1 bit</button><button data-ok>2 bits</button><button>5 bits</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Worked solution</summary><p>The surprise goes from 3 to 5 bits. The difference is 2 bits, one for each halving from 1/8 to 1/16 and from 1/16 to 1/32. <a href="#sorpresa">Go over the surprise</a>.</p></details>
+          <details><summary>Worked solution</summary><p>The surprise goes from 3 to 5 bits. The difference is 2 bits, one for each halving from 1/8 to 1/16 and from 1/16 to 1/32. <a href="#sorpresa">Review surprise</a>.</p></details>
         </div>
         <div class="quiz">
           <h3>Mirror cities</h3>
-          <p>East rains in 10% of the days, to the west in 90%. Which bulletin has greater entropy?</p>
+          <p>It rains on 10% of days in the east and 90% in the west. Which weather report has higher entropy?</p>
           <div class="tools js"><button>East</button><button>West</button><button data-ok>They have the same entropy</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Worked solution</summary><p>Swapping the labels “sun” and “rain” reverses the order of the two addends. Their sum remains about 0.469 bits. The rain news surprises more to the East. <a href="#laboratorio">Compare the points of the curve</a>.</p></details>
+          <details><summary>Worked solution</summary><p>Swapping the labels “sun” and “rain” reverses the order of the two addends. Their sum remains about 0.469 bits. Rain is more surprising in the east. <a href="#laboratorio">Compare points on the curve</a>.</p></details>
         </div>
         <div class="quiz">
           <h3>The duplicate message</h3>
           <p>Each Porto bulletin is sent twice, identically and error-free. You know that in advance. How much information do you receive in total each morning?</p>
           <div class="tools js"><button>0 bits</button><button data-ok>1 bit</button><button>2 bits</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Worked solution</summary><p>The first message resolves a choice between two comparable outcomes. Read that, the second is certain. Total information is 1 + 0 = 1 bit. <a href="#compressione">Review the role of the context</a>.</p></details>
+          <details><summary>Worked solution</summary><p>The first report resolves a choice between two equally likely outcomes. Once you know it, the second report is certain and contributes zero additional bits. <a href="#compressione">Review the role of the context</a>.</p></details>
         </div>
         <div class="quiz">
-          <h3>Too secure a prediction</h3>
-          <p>It rains once in four. Two programs always provide for “sun” as the most likely outcome. The first allocates 1% to the rain, the second 25%. Which pays less bits on average?</p>
+          <h3>An overconfident prediction</h3>
+          <p>It rains one day in four. Two programs always pick sunshine as the most likely outcome. One gives rain a probability of 1%, the other 25%. Which pays fewer bits on average?</p>
           <div class="tools js"><button>The first</button><button data-ok>The second</button><button>They pay the same</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Worked solution</summary><p>Both guess the most frequent outcome in 75% of cases. The first, however, spends about 0.25 × 6.644 + 0.75 × 0.0145 = 1.672 bits per day. The second is enough 0.811 bits. The logarithmic loss also takes into account the safety of predictions. To verify this, choose “Third City” in the <a href="#macchina">car</a> and compare the initial estimates of 1% and 25%.</p></details>
+          <details><summary>Worked solution</summary><p>Both are right 75% of the time. The first spends about 0.25 × 6.644 + 0.75 × 0.0145 ≈ 1.672 bits per day. The second spends just 0.811 bits. Log loss accounts for confidence. In the <a href="#macchina">inference machine</a>, choose the third city and compare initial estimates of 1% and 25%.</p></details>
         </div>
         <div class="row js"><output id="score">0 of 4 solved</output><button id="retry">Retry exercises</button></div>
       </section>

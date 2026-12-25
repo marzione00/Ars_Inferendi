@@ -110,13 +110,24 @@
       <section id="xor">
         <h2>La spia e la retta</h2>
         <p>Indichiamo i due interruttori con <i>x</i> e <i>y</i>. Lo zero indica la posizione abbassata, l’uno quella alzata. La regola della spia si chiama <strong>XOR</strong>, oppure «o esclusivo». La risposta è uno quando è alzato esattamente un interruttore.</p>
-        <div class="sheet"><table>
-          <tr><th scope="col">x</th><th scope="col">y</th><th scope="col">Somma</th><th scope="col">Spia</th></tr>
+        <figure class="panel clues" id="indizi">
+          <div class="strip">Quanto rivela un interruttore?</div>
+          <p>Estrai a caso una delle quattro schede, tutte equiprobabili. Scopri prima un interruttore, poi l’altro. Quali schede restano possibili?</p>
+          <div class="tools js">
+            <button type="button" aria-pressed="false" data-clue="x">So che x = 1</button>
+            <button type="button" aria-pressed="false" data-clue="y">So che y = 0</button>
+            <button type="button" data-clear>Nascondi entrambi</button>
+          </div>
+          <div class="sheet"><table><thead>
+          <tr><th scope="col">x</th><th scope="col">y</th><th scope="col">Somma</th><th scope="col">Spia</th></tr></thead><tbody>
           <tr><th scope="row">0</th><td>0</td><td>0</td><td>Spenta</td></tr>
           <tr><th scope="row">1</th><td>0</td><td>1</td><td>Accesa</td></tr>
           <tr><th scope="row">0</th><td>1</td><td>1</td><td>Accesa</td></tr>
           <tr><th scope="row">1</th><td>1</td><td>2</td><td>Spenta</td></tr>
-        </table></div>
+        </tbody></table></div>
+          <output aria-live="polite">4 schede · P(accesa) = ½ · 1 bit</output>
+          <figcaption>Conoscendo solo x, in ciascun gruppo la spia è accesa una volta su due. Lo stesso vale per y. Insieme, i due interruttori determinano la risposta. Ciascuno da solo dà zero bit sulla spia, la coppia ne dà uno.</figcaption>
+        </figure>
         <p>Un <strong>percettrone</strong> assegna un punteggio ax + by + c. I pesi <i>a</i> e <i>b</i> decidono quanto conta ciascun ingresso, la costante <i>c</i> sposta la soglia. Accendiamo la spia per punteggi maggiori o uguali a zero. Sul piano degli interruttori il confine è una retta.</p>
         <p class="prompt">Immagina i quattro punti agli angoli di un quadrato. I due angoli accesi sono opposti. Prova a separarli dagli altri due tracciando una sola retta.</p>
         <figure class="panel lab" data-lesson="xor">
