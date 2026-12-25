@@ -1,7 +1,9 @@
+import {mountMachine} from './macchina.js';
+import {illustrate} from './esempi.js';
 import {drawers} from '../assets/solidi.js';
 import {reader} from '../assets/lettura.js';
 import {entropy} from '../assets/experiments.js';
-import {parts, lookup, draws, diary, month, rate, logit, model} from './calcoli.js';
+import {parts, lookup, draws, diary, month, observation} from './calcoli.js';
 
 const $=(s,node=document)=>node.querySelector(s);
 const all=(s,node=document)=>Array.from(node.querySelectorAll(s));
@@ -144,6 +146,8 @@ function showDay(n){
   const last=news[day-1];
   set('#n-day','Giorno '+day+' · Pioggia '+Math.round(+chance.value)+'%');
   $('#days').innerHTML=news.slice(Math.max(day-30,0),day).map(({wet})=>'<span class="'+(wet?'wet':'dry')+'">'+(wet?'P':'S')+'</span>').join('');
+  $('#take-diary').disabled=!day;
+  set('#copy-label',day?'Copia '+(day===1?'il primo bollettino.':'i primi '+fmt(day)+' bollettini.'):'Avanza di un giorno per riempire il diario.');
   const p=+chance.value/100;
   const report=last?'Estrazione '+fmt(Math.floor(last.u*1e6)/1e6,6)+(last.wet?' < ':' ≥ ')+fmt(p,2)+'. '+(last.wet?'Pioggia':'Sole')+', '+bits(last.cost)+'. ':'';
   set('#today',day?(day===limit?'Limite di 10.000 giorni. ':'')+report+'Giorni di pioggia '+rain[day]+' su '+day+'. Totale '+bits(sums[day])+'.':'Nessuna osservazione. Avanza di un giorno per estrarre il primo bollettino.');
@@ -183,31 +187,11 @@ function encode(){
 }
 $('#rainy-day').onclick=()=>{wetDay=!wetDay;encode()};
 encode();
-const slider=$('#guess');
-let initial=.5,weight=logit(initial),steps=0;
-function renderModel(){
-  const {q,loss,extra,grad}=model(weight);
-  const close=Math.abs(q-rate)<.00005;
-  if(close&&playing===$('#fit'))stop();
-  slider.value=Math.round(q*100);
-  slider.setAttribute('aria-valuetext',fmt(q*100,2)+'%');
-  set('#guess-out',fmt(q*100,2)+'%');
-  set('#model-cost',bits(loss,4));
-  const scale=100/Math.max(1.15,loss);
-  const fills=all('.meter div');
-  fills[0].style.width=fills[1].style.width=scale*entropy(rate)+'%';
-  fills[2].style.width=scale*extra+'%';
-  set('#penalty',close?'Il modello coincide con la frequenza del diario entro 0,005 punti percentuali.':extra<.0001?'Il sovraccosto è inferiore a 0,0001 bit al giorno.':'Il modello spende in media '+bits(extra,4)+' in più al giorno.');
-  set('#fit-note','Passo '+steps+' · Peso '+fmt(weight,4)+' · Gradiente '+fmt(grad,5)+'. '+(close?'Obiettivo raggiunto. Sposta il cursore per provare un’altra stima.':grad>0?'La stima è troppo alta. Il prossimo passo la abbassa.':'La stima è troppo bassa. Il prossimo passo la alza.'));
-  $('#fit-step').disabled=$('#fit').disabled=close;
-}
-function resetFit(){stop();weight=logit(initial);steps=0;renderModel()}
-function advance(){weight=model(weight).next;steps++;renderModel()}
-slider.oninput=()=>{initial=+slider.value/100;resetFit()};
-$('#fit').onclick=()=>play($('#fit'),advance,420);
-$('#fit-step').onclick=()=>{stop();advance()};
-$('#fit-reset').onclick=resetFit;
-renderModel();
+const loadDiary=mountMachine({stop,play,isPlaying:b=>playing===b});
+$('#take-diary').onclick=()=>{
+  if(day)loadDiary(observation(data,+chance.value/100,day));
+};
+illustrate(stop);
 
 const hints=[
   'Quante volte devi dividere per due per passare da 1/8 a 1/32?',

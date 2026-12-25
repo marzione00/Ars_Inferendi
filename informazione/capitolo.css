@@ -5,8 +5,9 @@
 :root:not(.ready) .atlas>div+div .hundred{background:linear-gradient(to right,var(--cyan) 1%,var(--gold) 1%)}
 :root:not(.ready) .tape{min-height:12px;background:var(--gold)}
 :root:not(.ready) .encoded{width:3.3333%}
-:root:not(.ready) .meter div:first-child{width:81.13%}
-:root:not(.ready) .meter div+div{width:18.87%}
+:root:not(.ready) #sample-bar{width:100%}
+:root:not(.ready) #climate-bar{width:8.08%}
+:root:not(.ready) #extra-bar{width:91.92%}
 :root:not(.ready) .formula-box button{pointer-events:none;color:inherit;border:0}
 #avance{position:fixed;inset:0 0 auto;height:3px;background:var(--cyan);transform:scaleX(0);transform-origin:left;z-index:5}
 .cover{display:grid;grid-template-columns:1fr 1.04fr;align-items:center;gap:40px;padding-bottom:38px;border-bottom:1px solid var(--line-2)}

@@ -27,6 +27,12 @@ L’[indice](https://marzione00.github.io/Ars_Inferendi/#libro) riunisce quattor
 
 Il selettore del livello di lettura regola l’apertura dei calcoli e delle dimostrazioni. Il testo, le formule e le soluzioni sono disponibili anche senza JavaScript. Le risposte ai 56 esercizi del libro restano nella pagina fino a quando la si chiude o ricarica. I 56 esercizi dei laboratori autonomi hanno un conteggio separato.
 
+## La macchina dell’inferenza
+
+Nel [primo capitolo](https://marzione00.github.io/Ars_Inferendi/informazione/#macchina) sei strumenti mostrano come si corregge una previsione. Puoi scegliere un diario oppure trasferire un campione dal [laboratorio del meteo](https://marzione00.github.io/Ars_Inferendi/informazione/#diary). La macchina usa la frequenza osservata per aggiornare un peso. La probabilità del clima serve soltanto a valutare il costo atteso.
+
+Per provare un caso in cui la perdita sul campione scende e il costo atteso sale, usa **Imposta questa prova** sotto la macchina. Nell’[esperimento sul verbo](https://marzione00.github.io/Ars_Inferendi/informazione/#parole) lo stesso calcolo in bit si applica alle probabilità del decoder del capitolo 12.
+
 ## I primi 14 laboratori
 
 | Area | Esperimenti |
@@ -64,7 +70,7 @@ Le simulazioni usano JavaScript nel browser. In tre lezioni il codice Python equ
 
 ## Verifiche
 
-Con Node.js 20 o successivo esegui `npm test`. Il test percorre le impostazioni delle 56 lezioni e verifica la codifica e la ricostruzione di ogni sequenza binaria di lunghezza fra 1 e 12. Controlla inoltre il diario, i codici, la curva di entropia e il gradiente del predittore del capitolo 01. Le verifiche del libro coprono i collegamenti interni, gli esercizi e tutte le impostazioni delle sei animazioni supplementari, incluse le derivate numeriche dei due pesi.
+Con Node.js 20 o successivo esegui `npm test`. Il test percorre le impostazioni delle 56 lezioni e verifica la codifica e la ricostruzione di ogni sequenza binaria di lunghezza fra 1 e 12. Controlla inoltre il diario, i codici, la curva di entropia e il gradiente del predittore del capitolo 01. Il test della macchina confronta le stime su 2.020 configurazioni e verifica le probabilità di sei esempi linguistici contro il decoder. Le verifiche del libro coprono i collegamenti interni, gli esercizi e tutte le impostazioni delle sei animazioni supplementari, incluse le derivate numeriche dei due pesi.
 
 La suite controlla inoltre la separazione dei documenti, le proiezioni sul vocabolario, una derivata per ciascuna delle 15 matrici, la maschera causale, l’equivalenza con la cache, i filtri di campionamento e gli errori di quantizzazione.
 

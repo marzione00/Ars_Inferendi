@@ -45,12 +45,42 @@ export function month(wet) {
   return {raw,code:wet?'1'+raw:'0'};
 }
 
-// Il diario di addestramento contiene esattamente un giorno di pioggia su quattro.
+// r è la frequenza nel campione, p è il clima e q è la previsione.
+// Non sostituire p a r nel gradiente: all'algoritmo è noto solo il campione.
 export const rate=.25;
 export const logit=q=>Math.log(q/(1-q));
-export function model(w) {
-  const q=1/(1+Math.exp(-w));
-  const loss=rate*surprise(q)+(1-rate)*surprise(1-q);
-  const grad=(q-rate)/Math.LN2;
-  return {q,loss,extra:Math.max(0,loss-entropy(rate)),grad,next:w-grad};
+export const sigmoid=w=>1/(1+Math.exp(-w));
+export const cross=(p,q)=>(p===0?0:p*surprise(q))+(p===1?0:(1-p)*surprise(1-q));
+export function model(w,r=rate) {
+  const q=sigmoid(w);
+  const loss=cross(r,q);
+  const grad=(q-r)/Math.LN2;
+  return {q,loss,extra:Math.max(0,loss-entropy(r)),grad,next:w-grad};
+}
+
+export const examples={
+  rocca:{name:'Rocca',p:.01,rain:1,n:100,wet:true},
+  porto:{name:'Porto',p:.5,rain:50,n:100,wet:true},
+  quattro:{name:'Quattro giorni',p:.25,rain:1,n:4,wet:true},
+  insolito:{name:'Rocca in dieci giorni',p:.01,rain:1,n:10,wet:true}
+};
+export function observation(data,p,n){
+  if(!n)return null;
+  return {name:'Il tuo diario',p,n,rain:data.rain[n],wet:data.news[n-1].wet};
+}
+export function machine(sample,w){
+  const {p,n,rain,wet}=sample;
+  const r=rain/n;
+  const current=model(w,r);
+  const {q,next}=current;
+  const proposed=sigmoid(next);
+  const h=entropy(p),expected=cross(p,q);
+  return {...sample,...current,r,w,proposed,h,expected,
+    gap:Math.max(0,expected-h),estimated:cross(r,proposed),
+    future:cross(p,proposed),chance:wet?q:1-q,cost:surprise(wet?q:1-q)};
+}
+
+// Il primo giorno è piovoso, tutti i successivi sono di sole.
+export function contest(n){
+  return [.5,.01].map(q=>surprise(q)+(n-1)*surprise(1-q));
 }
