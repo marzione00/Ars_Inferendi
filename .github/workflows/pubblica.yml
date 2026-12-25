@@ -1,0 +1,53 @@
+name: Pubblica
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pubblica
+  cancel-in-progress: false
+
+jobs:
+  controlla:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Verifica capitoli, laboratori e modello
+        run: npm test
+      - name: Raccogli pagine, risorse e licenze
+        run: |
+          mkdir -p "$RUNNER_TEMP/sito"
+          cp -R index.html assets docs LICENSE CITATION.cff "$RUNNER_TEMP/sito/"
+          for pagina in */index.html; do
+            cp -R "$(dirname "$pagina")" "$RUNNER_TEMP/sito/"
+          done
+      - name: Prepara il sito
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: ${{ runner.temp }}/sito
+
+  pubblica:
+    needs: controlla
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.sito.outputs.page_url }}
+    steps:
+      - name: Pubblica il sito
+        id: sito
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
