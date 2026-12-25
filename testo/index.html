@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dal testo alla previsione · Ars Inferendi</title>
+  <meta name="description" content="Chi abbaia, il cane o i cani? In tipografia è scomparsa l’ultima parola di una riga. Proviamo a ricostruirla con quattro frasi d’archivio. A ogni tentativo misureremo quanto ci costa scoprire che cosa aveva scritto davvero l’autore.">
+  <meta name="theme-color" content="#0c0b09">
+  <meta name="author" content="Marzio De Corato">
+  <link rel="icon" href="../assets/images/mark.svg" type="image/svg+xml">
+  <link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+  <script src="../assets/common/theme.js"></script>
+  <link rel="stylesheet" href="../assets/common/fonts.css">
+  <link rel="stylesheet" href="../assets/common/theme.css">
+  <link rel="stylesheet" href="../assets/common/signature.css">
+  <link rel="stylesheet" href="../assets/home/home.css">
+  <link rel="stylesheet" href="../assets/ars.css">
+  <link rel="stylesheet" href="../informazione/capitolo.css">
+  <link rel="stylesheet" href="../assets/libro.css">
+  <script defer src="../assets/common/background.js"></script>
+  <script type="module" src="../assets/libro.js"></script>
+</head>
+<body id="inizio">
+<a class="skip" href="#lettura">Vai al testo</a>
+<header class="top">
+  <a class="brand" href="../#inizio"><img src="../assets/images/mark.svg" alt="" width="32" height="32"><span>Ars <strong>Inferendi</strong></span></a>
+  <nav class="languages" aria-label="Laboratori">
+    <a href="../#bit">Fondamenti</a><a href="../#bayes">Inferenza</a><a href="../#canale">Canali</a><a href="../#regressione">Modelli</a><a href="../#gruppi">Strutture</a><a href="../#rete">Reti</a><a href="../#percorso" aria-current="location">LLM</a>
+  </nav>
+  <a class="tongue" href="../#guida">Guida</a><button class="quiet js" id="theme">Tema chiaro</button>
+</header>
+<div id="avance" aria-hidden="true"></div>
+<main class="page">
+  
+<header class="cover">
+    <div>
+      <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; Capitolo 08</p>
+      <h1>Dal testo<br><em>alla previsione</em></h1>
+      <p class="ask">Chi abbaia, il cane o i cani?</p>
+      <p class="lead">In tipografia è scomparsa l’ultima parola di una riga. Proviamo a ricostruirla con quattro frasi d’archivio. A ogni tentativo misureremo quanto ci costa scoprire che cosa aveva scritto davvero l’autore.</p>
+      <div class="tools"><a class="button primary" href="#lettura">Inizia a leggere</a><a class="button" href="#laboratorio">Vai al laboratorio</a></div>
+    </div>
+    <figure class="clima">
+      <img src="tavola.svg" width="640" height="286" alt="Un torchio stampa «Il cane del vicino». Due forme verbali, «abbaia» e «abbaiano», competono per l’ultimo spazio.">
+      <figcaption><div><strong>Contesto</strong><span>Le parole che puoi leggere</span></div><div><strong>Sorpresa</strong><span>Il costo di quella nascosta</span></div></figcaption>
+    </figure>
+  </header>
+  <div class="reading-grid">
+    <aside class="rail" aria-label="Navigazione del capitolo">
+      <details class="index" open>
+        <summary><span class="long-title">In questo capitolo</span><span class="short-title">Indice</span></summary>
+        <nav aria-label="Indice">
+          <a href="#lettura">Un biglietto piegato</a>
+          <a href="#laboratorio">Contare le continuazioni</a>
+          <a href="#ignoto">Un verbo mai visto</a>
+          <a href="#token">La tipografia del modello</a>
+          <a href="#tabella">Dalle caselle ai vettori</a>
+          <a href="#prova">La frase del giorno dopo</a>
+          <a href="#costo">Quanti bit per leggere?</a>
+          <a href="#verifica">Metti alla prova le idee</a>
+          <a href="#letture">Per approfondire</a>
+        </nav>
+      </details>
+      <div class="prefs js">
+        <label for="depth">Livello di lettura</label>
+        <select id="depth">
+          <option value="1">Intuitivo</option>
+          <option value="2" selected>Matematico</option>
+          <option value="3">Avanzato</option>
+        </select>
+        <p id="depth-note"></p>
+        <button id="print">Stampa il capitolo</button>
+      </div>
+    </aside>
+    <article>
+      <noscript><p>Puoi leggere il testo, le formule e le soluzioni anche senza JavaScript. Per muovere i diagrammi e avviare gli esperimenti, attivalo nel browser.</p></noscript>
+
+      <section id="lettura">
+        <h2>Un biglietto piegato</h2>
+        <p>Piegando un foglio lasci visibili soltanto le parole «del vicino». La riga continua con «abbaia» o con «abbaiano»? Adesso sposta la piega di una parola verso sinistra. Se leggi «cani del vicino», la scelta diventa facile. Rimane però un dubbio. Chi ha detto che i cani stiano abbaiando? Potrebbero anche dormire.</p>
+        <p>Queste due incertezze si possono separare. Una riguarda il numero grammaticale, singolare o plurale. L’altra riguarda l’azione. Nell’archivio della tipografia ci sono appena quattro frasi. Le abbiamo messe in minuscolo e abbiamo tolto la punteggiatura.</p>
+        <div class="sheet"><table>
+          <tr><th scope="col">Inizio</th><th scope="col">Parte comune</th><th scope="col">Ultima parola</th></tr>
+          <tr><th scope="row">il cane</th><td>del vicino</td><td>abbaia</td></tr>
+          <tr><th scope="row">i cani</th><td>del vicino</td><td>abbaiano</td></tr>
+          <tr><th scope="row">il cane</th><td>del vicino</td><td>dorme</td></tr>
+          <tr><th scope="row">i cani</th><td>del vicino</td><td>dormono</td></tr>
+        </table></div>
+        <p>Un insieme di testi raccolti per studiare la lingua si chiama <strong>corpus</strong>. Il nostro è abbastanza piccolo da poterlo controllare a mano. In tutto contiene venti occorrenze di parole. Se conti una sola volta ogni parola diversa, trovi invece dieci voci. Queste formano il <strong>vocabolario</strong>.</p>
+        <p>Un modello linguistico probabilistico deve distribuire la probabilità fra le possibili continuazioni. Possiamo quindi giudicarlo anche quando nessuno sa indovinare con certezza la parola mancante. Per ora conosciamo la risposta sul foglio e la copriamo apposta per fare l’esperimento.</p>
+      </section>
+      <section id="laboratorio">
+        <h2>Contare le continuazioni</h2>
+        <p>Cominciamo da un modello che pesca una parola a caso fra tutte le venti occorrenze. «Abbaia» compare una volta sola. La sua probabilità è 1/20. Questo modello si chiama <strong>unigramma</strong>. Per lui la stessa parola ha la stessa probabilità in qualunque punto della frase.</p>
+        <p>Ora leggiamo «vicino» e contiamo soltanto le parole che lo seguono. Ci sono quattro continuazioni diverse e fra queste compare una volta «abbaia». La probabilità sale a 1/4. Guardiamo anche «del». Nel nostro archivio ogni «vicino» è preceduto da «del», perciò l’elenco non cambia.</p>
+        <p>Un gruppo di <i>n</i> parole consecutive è un <strong>n-gramma</strong>. Con una parola di contesto e una da prevedere abbiamo un bigramma. In un modello a trigrammi il gruppo di tre comprende le due parole visibili e quella da prevedere. La terza rimane coperta fino a quando il modello ha assegnato le probabilità.</p>
+        <p class="prompt">Prima di proseguire, conta gli esempi che rimangono se rendi visibile «cane». Quanti finali devi ancora distinguere?</p>
+        <figure class="panel lab" data-lesson="ngrammi">
+          <div class="strip">La finestra sul testo <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>Allarga il contesto da zero a tre parole. Cerca il primo passaggio in cui «abbaiano» scompare fra le possibili continuazioni di «il cane del vicino». <a href="../#ngrammi">Apri il laboratorio separato</a></figcaption>
+        </figure>
+        <details data-depth="2" open><summary>Quando una parola in più vale un bit</summary>
+        <p>Per il finale «abbaia» troviamo questi costi ideali. Il logaritmo in base due misura la sorpresa della parola rivelata.</p>
+        <div class="sheet"><table>
+          <tr><th scope="col">Parole visibili</th><th scope="col">Probabilità</th><th scope="col">Bit</th></tr>
+          <tr><th scope="row">Nessuna</th><td>1/20</td><td>4,322</td></tr>
+          <tr><th scope="row">vicino</th><td>1/4</td><td>2</td></tr>
+          <tr><th scope="row">del vicino</th><td>1/4</td><td>2</td></tr>
+          <tr><th scope="row">cane del vicino</th><td>1/2</td><td>1</td></tr>
+        </table></div>
+        <p>La terza parola ci fa risparmiare un bit. Restano «abbaia» e «dorme», una possibilità su due ciascuna. In un altro archivio i cani potrebbero dormire quasi sempre e quel che resta da prevedere avrebbe un costo medio diverso.</p>
+        </details>
+        <details data-depth="3"><summary>Dal risparmio su una riga all’informazione mutua</summary>
+        <p>Scegli una delle quattro righe con uguale probabilità. Chiama <i>V</i> il verbo e <i>S</i> il nome del soggetto. La coda «del vicino» è fissa. Prima di leggere il soggetto ci sono quattro verbi equiprobabili. Dopo averlo letto ne restano due, qualunque sia il soggetto.</p>
+        <div class="eq">H(V) = 2 bit<br>H(V ∣ S) = 1 bit<br>I(V,S) = H(V) − H(V ∣ S) = 1 bit</div>
+        <p>Qui il guadagno individuale coincide con quello medio per la simmetria dell’archivio. In generale il primo può anche essere negativo. La non negatività dell’informazione mutua riguarda la media calcolata con la distribuzione effettiva. Un modello stimato su pochi dati può anche peggiorare in media su frasi nuove quando allarghiamo la finestra.</p>
+        </details>
+      </section>
+      <section id="ignoto">
+        <h2>Un verbo mai visto</h2>
+        <p>Arriva una quinta riga che finisce con «corre». Il verbo manca dal nostro elenco. Per studiare questo caso fissiamo prima della prova un vocabolario ridotto alle quattro continuazioni note più «corre». Ora il modello può nominare l’esito, ma gli assegna ancora probabilità zero dopo «del vicino». Il costo ideale di osservarlo sarebbe infinito.</p>
+        <p>Possiamo riservare un po’ di probabilità agli imprevisti aggiungendo a ogni esito lo stesso conteggio virtuale <i>α</i>. È una forma di <strong>smoothing</strong>. Ritroviamo le tacche virtuali usate per i due colpi della batteria, stavolta con cinque possibilità.</p>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="Probabilità stimata della parola w dopo il contesto c.">Q(w ∣ c)</button> = <button type="button" data-term="Quante volte w ha seguito c, più il conteggio virtuale.">[N(c,w) + α]</button> / <button type="button" data-term="Numero di continuazioni osservate dopo c, più α per ciascuna delle V voci ammesse.">[N(c) + αV]</button></div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
+        <figure class="panel lab" data-lesson="smoothing">
+          <div class="strip">Una quota per «corre» <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>Parti senza conteggi virtuali. Aggiungine uno per voce. Controlla se il guadagno di «corre» compensa esattamente ciò che perdono le altre quattro parole. <a href="../#smoothing">Apri il laboratorio separato</a></figcaption>
+        </figure>
+        <details data-depth="2" open><summary>Da dove viene la probabilità?</summary>
+        <p>Con α = 1 abbiamo nove tacche in tutto. Ogni verbo già presente ne riceve due, «corre» una. Ciascuno dei quattro verbi scende da 1/4 a 2/9 e cede 1/36. Le quattro quote sommano a 1/9, proprio la quota del nuovo verbo.</p>
+        <p>Un conteggio virtuale molto grande renderebbe le cinque possibilità quasi uguali. Per scegliere quanto attenuare le differenze possiamo confrontare più valori su un insieme di frasi di validazione, riservando altre frasi per la prova finale.</p>
+        </details>
+      </section>
+      <section id="token">
+        <h2>La tipografia del modello</h2>
+        <p>Il tipografo può comporre «cane» usando quattro lettere mobili o un unico blocco. Potrebbe anche preparare il blocco «can» e tenere a parte l’ultima vocale, così da riutilizzare i primi tre caratteri per «cani». Ciascuna unità che consegniamo al modello si chiama <strong>token</strong>.</p>
+        <p>Nel metodo BPE, dall’inglese <em>byte pair encoding</em>, si contano coppie di simboli adiacenti e si fondono le occorrenze non sovrapposte di una coppia molto frequente. Il nuovo simbolo può partecipare alla fusione successiva. Nella variante del laboratorio partiamo dai caratteri e contiamo anche gli spazi.</p>
+        <figure class="panel lab" data-lesson="bpe">
+          <div class="strip">I caratteri diventano blocchi <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>In «cane cani cane» le coppie «c a» e «a n» compaiono tre volte ciascuna. A parità scegliamo quella incontrata prima. Segui le prime due fusioni, poi ricomponi la frase senza inserire spazi aggiuntivi. <a href="../#bpe">Apri il laboratorio separato</a></figcaption>
+        </figure>
+        <p>Le prime due fusioni producono «ca» e poi «can». Il metodo ha trovato una parte comune senza conoscere la grammatica. Potrebbe unire anche uno spazio con una parola. Per usare il metodo su testi nuovi si conserva l’ordine delle fusioni imparato sui testi di addestramento.</p>
+        <p>Se il verbo è diviso in pezzi, quanto costa prevederlo? Supponi di assegnare probabilità 1/2 al primo pezzo e poi 1/4 al secondo, dato il primo. Per arrivare allo stesso confine finale la probabilità del percorso è 1/8 e il costo è 1 + 2 = 3 bit.</p>
+      </section>
+      <section id="tabella">
+        <h2>Dalle caselle ai vettori</h2>
+        <p>Per passare dai token ai numeri, assegniamo un indirizzo a ogni voce. L’indirizzo 2 può indicare «cani». Sarebbe strano dedurne che «cani» vale il doppio di «cane» solo perché quest’ultimo ha l’indirizzo 1.</p>
+        <p>Prepariamo invece tre caselle, una per «cane», una per «cani» e una per «vicino». Scriviamo 1 nella casella scelta e 0 nelle altre. Questa lista ordinata di numeri è un <strong>vettore</strong>. Quando contiene un solo 1 e tutti gli altri elementi sono zero, si chiama <em>one-hot</em>.</p>
+        <figure class="panel lab" data-lesson="matrici">
+          <div class="strip">Scegli una riga <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>Seleziona «cani» e osserva quali righe del prospetto vengono moltiplicate per zero. Cambia parola e verifica quali coordinate arrivano in uscita. <a href="../#matrici">Apri il laboratorio separato</a></figcaption>
+        </figure>
+        <details data-depth="2" open><summary>Un prodotto di matrice a mano</summary>
+        <p>Una matrice è una tabella di numeri. Assegniamo alle tre voci le righe (1, 0), (1, 1) e (0, 1). Per moltiplicare il vettore riga di «cani» per la matrice, pesiamo ciascuna riga con il numero della casella corrispondente e sommiamo per colonna.</p>
+        <div class="eq">(0, 1, 0) E<br>= 0 × (1, 0) + 1 × (1, 1) + 0 × (0, 1)<br>= (1, 1)</div>
+        <p>In pratica basta leggere la seconda riga. Abbiamo scelto noi le coordinate per mostrare il meccanismo. Una rete può impararle durante l’addestramento.</p>
+        </details>
+      </section>
+      <section id="prova">
+        <h2>La frase del giorno dopo</h2>
+        <p>Il caporedattore vuole sapere come andrà il sistema domani. Se il foglio piegato è già nell’archivio da cui abbiamo ricavato i conteggi, il suo verbo ha contribuito alla propria previsione. Coprirlo al momento della lettura lascia intatta quella traccia.</p>
+        <p>Separiamo i documenti <strong>prima</strong> di contare e controlliamo se esistono copie a cavallo dei due gruppi. Per isolare l’effetto teniamo fisso il dizionario di dieci parole e aggiungiamo una tacca per voce. Misuriamo soltanto «abbaia» dopo «del vicino».</p>
+        <figure class="panel lab" data-lesson="duplicati">
+          <div class="strip">Il duplicato nell’archivio <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>Confronta il costo del verbo quando la frase di prova è presente anche fra gli esempi e quando ne è esclusa. Il modello usa la stessa regola nei due casi. <a href="../#duplicati">Apri il laboratorio separato</a></figcaption>
+        </figure>
+        <p>Senza la riga di prova il conteggio è (0 + 1)/(3 + 10) = 1/13. Con la copia diventa (1 + 1)/(4 + 10) = 1/7. Il costo scende da 3,700 a 2,807 bit. Abbiamo reso più facile l’esame fornendo una parte della risposta.</p>
+      </section>
+      <section id="costo">
+        <h2>Quanti bit per leggere?</h2>
+        <p>Riprendiamo ora tutte e quattro le frasi per descrivere come il modello tratta un testo già visto. Leggiamo «il cane del vicino abbaia» da sinistra a destra, fermandoci prima di ogni parola. Sommiamo le cinque sorprese e dividiamo per cinque. Otteniamo il costo medio per token, una misura empirica dell’<strong>entropia incrociata</strong> fra i dati e il modello. Elevando due a quel numero si ottiene la <strong>perplessità</strong>.</p>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="Costo medio in bit per token.">L</button> = <button type="button" data-term="Il segno meno rende positivo il costo. N è il numero di token valutati.">−(1/N)</button> <button type="button" data-term="Ogni qᵢ è la probabilità assegnata al token che poi abbiamo letto.">∑ log₂ qᵢ</button> <br> <button type="button" data-term="Perplessità, il numero equivalente di alternative equiprobabili.">PPL</button> = <button type="button" data-term="Due elevato al costo medio in bit.">2<sup>L</sup></button></div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
+        <figure class="panel lab" data-lesson="perplessita">
+          <div class="strip">Il conto di tutta la riga <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>Confronta le previsioni con e senza contesto. Guarda quanto costa il primo token, poi cerca la parola per cui il contesto aiuta di più. <a href="../#perplessita">Apri il laboratorio separato</a></figcaption>
+        </figure>
+        <details data-depth="2" open><summary>La stessa riga in due unità di misura</summary>
+        <p>Con una tacca aggiunta per ciascuna delle dieci parole, la probabilità iniziale di «il» è 3/30. Il trigramma utilizza poi una parola passata e, appena possibile, due. Le probabilità successive sono 3/12, 3/12, 3/12 e 2/14.</p>
+        <div class="sheet"><table>
+          <tr><th scope="col">Modello</th><th scope="col">Bit totali</th><th scope="col">Bit per token</th><th scope="col">Perplessità</th></tr>
+          <tr><th scope="row">Unigramma</th><td>15,721</td><td>3,144</td><td>8,84</td></tr>
+          <tr><th scope="row">Trigramma</th><td>12,129</td><td>2,426</td><td>5,37</td></tr>
+        </table></div>
+        <p>Per esempio, una perplessità di quattro corrisponde al costo medio di scegliere fra quattro possibilità uniformi. Il modello può avere moltissime altre voci con probabilità diverse.</p>
+        </details>
+        <p>Per confrontare segmentazioni diverse usiamo lo stesso testo, spazi compresi, e lo stesso criterio di fine. Qui conosciamo in anticipo il numero di parole e non addebitiamo un simbolo finale. La riga occupa 25 byte in UTF-8. Il trigramma spende circa 12,129/25 = 0,485 bit per byte contro 0,629 dell’unigramma. Sono costi ideali con dizionario e modello già condivisi. Un file compresso deve anche permettere a chi lo riceve di ricostruire il testo.</p>
+      </section>
+      <section id="verifica">
+        <h2>Metti alla prova le idee</h2>
+        <p>Prima di scegliere, prova a motivare la risposta. Se sbagli, troverai un indizio. Puoi sempre aprire la soluzione per confrontare i passaggi.</p>
+        <div class="quiz" data-hint="Conta anche la parola da prevedere.">
+          <h3>La piega del foglio</h3>
+          <p>Qual è il più piccolo ordine di n-gramma che include «cani» quando prevedi il verbo dopo «i cani del vicino»?</p>
+          <div class="tools js"><button>2</button><button>3</button><button data-ok>4</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Soluzione ragionata</summary><p>Il gruppo contiene «cani», «del», «vicino» e il verbo. Servono tre posizioni di contesto e una per l’esito.</p></details>
+        </div>
+        <div class="quiz" data-hint="Aggiungi due tacche a ogni esito.">
+          <h3>Tacche virtuali</h3>
+          <p>Con quattro osservazioni e cinque esiti ammessi, quanto riceve «corre» se α = 2 e manca dalle osservazioni?</p>
+          <div class="tools js"><button>2/9</button><button data-ok>2/14</button><button>1/5</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Soluzione ragionata</summary><p>Alle quattro osservazioni si sommano dieci tacche. Le due di «corre» valgono 2/14.</p></details>
+        </div>
+        <div class="quiz" data-hint="Le probabilità condizionate si moltiplicano.">
+          <h3>Un testo spezzato</h3>
+          <p>Due token costano rispettivamente 1 e 3 bit. Quanto costa la sequenza?</p>
+          <div class="tools js"><button>2 bit</button><button>3 bit</button><button data-ok>4 bit</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Soluzione ragionata</summary><p>I costi si sommano. Il valore 2 è la media per token.</p></details>
+        </div>
+        <div class="quiz" data-hint="Una stessa parola può occupare più posizioni.">
+          <h3>Il confronto fra dizionari</h3>
+          <p>Due modelli dividono diversamente lo stesso testo. Quale misura permette di confrontare il costo ideale a parità di confini e testo ricostruito?</p>
+          <div class="tools js"><button data-ok>Bit per byte</button><button>Perplessità per token</button><button>Numero di token</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Soluzione ragionata</summary><p>Dividendo il costo totale per i byte dello stesso originale, il denominatore è comune ai due modelli.</p></details>
+        </div>
+        <div class="row js"><output id="score">0 di 4 risolti</output><button id="retry">Ripeti gli esercizi</button></div>
+      </section>
+      <section id="letture">
+        <h2>Per approfondire</h2>
+        <p>Il predittore a conteggi sa utilizzare un contesto che ha già incontrato nella stessa forma. Come potrebbe approfittare di una frase simile in cui «cane» fosse sostituito da «cucciolo»? Proveremo a imparare le coordinate della tabella, così che un’esperienza con una parola possa aiutare anche con un’altra.</p>
+        <ul class="sources">
+          <li><a href="https://www.inference.org.uk/mackay/itila/book.html">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Capitoli 2, 3 e 6. Probabilità, inferenza e codifica di sequenze.</li>
+          <li><a href="https://probml.github.io/pml-book/book1.html">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. §§ 6.1.2–6.1.5, 7.2 e 15.7. Entropia incrociata, perplessità, prodotti di matrici e modelli linguistici.</li>
+          <li><a href="https://probml.github.io/pml-book/book2.html">K. P. Murphy · <i>Probabilistic Machine Learning, Advanced Topics</i></a>. §§ 5.2.4, 5.4.1 e 22.4.1. Perplessità, compressione senza perdita e generazione di testo.</li>
+          <li><a href="https://arxiv.org/abs/1508.07909">Sennrich, Haddow e Birch · Segmentazione di parole rare con BPE</a></li>
+        </ul>
+        <p><a href="#inizio">Torna all’inizio</a> · <a href="../#libro">Indice del libro</a></p>
+        <nav class="step-nav" aria-label="Capitoli"><a href="../generazione/">07 · Dai neuroni alle sequenze</a><a class="button primary" href="../strati/">09 · Strati e rappresentazioni</a></nav>
+      </section>
+    </article>
+  </div>
+</main>
+<footer class="signature"><div>
+  <p><strong>Marzio De Corato</strong> · Licenza <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it">CC BY-NC-SA 4.0</a></p>
+  <nav aria-label="Informazioni sul sito"><a href="../#licenza">Licenza e riuso</a><a href="../#fonti">Bibliografia</a><a href="../#dati">Dati e riservatezza</a><a href="https://github.com/marzione00/Ars_Inferendi">Codice del sito</a></nav>
+</div></footer>
+</body>
+</html>

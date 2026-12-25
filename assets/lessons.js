@@ -1,4 +1,6 @@
 // Le pagine seguono la stessa sequenza: intuizione, prova, modello, verifica.
+import {chapters} from './indice.js';
+import {lessons as advanced} from './percorso/indice.js';
 export const units = [
  ['Fondamenti','Informazione e probabilità','Quante domande servono per trovare una chiave?', 'Conta le scelte, poi prova una moneta sbilanciata. Scoprirai che cosa misura un bit.', ['bit','entropia']],
  ['Inferenza','Inferenza e compressione','Quanto puoi imparare da un indizio?', 'Aggiorna una previsione con Bayes. Usa ciò che hai imparato per inviare un messaggio più corto.', ['bayes','compressione']],
@@ -150,3 +152,8 @@ generazione: {
  refs:'MacKay § 6.3 · Murphy I cap. 15 · Murphy II cap. 22'
 }
 };
+
+for(const ch of chapters.slice(7)){
+  units.push([ch.title,ch.title,ch.question,'',ch.labs]);
+  for(const id of ch.labs)lessons[id]=advanced[id];
+}

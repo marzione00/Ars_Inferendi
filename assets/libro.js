@@ -1,3 +1,6 @@
+import {cronometro} from './percorso/misura.js';
+import {zoom} from './diagrammi.js';
+import {banco} from './percorso/banco.js';
 import {reader} from './lettura.js';
 import {demos} from './prove.js';
 import {settings,traces,decode} from './experiments.js';
@@ -109,8 +112,11 @@ function attach(panel){
     const out=decode(sequence.length,code);
     local('.decode output').textContent=out+(out===sequence?' · messaggio identico':' · verifica fallita');
   };
+  if(key==='quantizzazione')cronometro(local('.js'),field,stop);
   refresh();show();
   pauseOutside?.observe(panel);
 }
 for (const el of document.querySelectorAll('.compare, .lab'))attach(el);
+banco(document.getElementById('mini-gpt'));
+zoom(document);
 reader(stop);

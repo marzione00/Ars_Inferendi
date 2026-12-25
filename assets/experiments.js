@@ -302,3 +302,7 @@ export const traces={
   return frames;
  }
 };
+
+import {settings as controls,traces as simulations} from './percorso/indice.js';
+Object.assign(settings,controls);
+Object.assign(traces,simulations);

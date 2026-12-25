@@ -44,3 +44,31 @@
  .explain .number{font-size:10pt}
  .explain h3{font-size:12pt}
 }
+
+.cpu-controls{padding:16px}
+.cpu-controls label{font-weight:600;display:block;font-size:1rem}
+#prefisso,.cpu-controls select{display:block;width:100%;margin:6px 0 10px}
+#prefisso{border:1px solid var(--line-2);background:var(--field);color:var(--ink);font:500 1.24rem/1.45 var(--sans);padding:10px 12px}
+.cpu-settings{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 0}
+.cpu-settings label{min-width:0}
+.cpu-settings input{display:block;width:100%;margin:10px 0 0}
+.cpu-settings output{color:var(--cyan)}
+#ribbon{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#ribbon span{border:1px solid var(--cyan-line);color:var(--cyan);font:500 .92rem/1.5 var(--mono);padding:5px 9px;background:var(--cyan-bg)}
+#avviso:empty{display:none}
+.cpu-controls .number{padding:12px 14px;font:500 1rem/1.6 var(--mono);color:var(--cyan);border-left:3px solid var(--cyan);margin:14px 0;background:var(--deep)}
+.inspect{font-size:1rem}
+.inspect .sheet{font-size:1rem;overflow:auto}
+.inspect .long{max-height:21rem}
+.inspect table{font-variant-numeric:tabular-nums}
+.inspect thead th{position:sticky;top:0;z-index:1}
+.weight{display:block;background:linear-gradient(90deg,var(--cyan-bg) var(--pct),transparent var(--pct))}
+#docs ol{margin:8px 0 12px;padding-left:28px}
+@media(max-width:540px){
+ .cpu-controls{padding:10px}
+ .cpu-settings{grid-template-columns:1fr;gap:5px}
+ .cpu-controls .tools button{flex:auto}
+ .inspect table{min-width:305px}
+ .cpu-controls .number{font-size:.92rem}
+ .sheet{overflow-x:auto}
+}
