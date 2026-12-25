@@ -1,3 +1,4 @@
+import {drawers} from '../assets/solidi.js';
 import {reader} from '../assets/lettura.js';
 import {entropy} from '../assets/experiments.js';
 import {parts, lookup, draws, diary, month, rate, logit, model} from './calcoli.js';
@@ -75,6 +76,7 @@ function sequence(id, max, render){
 sequence('drawer',3,n=>{
   const frames=lookup(+$('#secret').value);
   const {lo,hi,code,mid,right}=frames[n];
+  $('.drawer-scene svg').innerHTML=drawers(lo,hi);
   $('.shelves').innerHTML=frames.map((s,i)=>{
     const cells=Array.from({length:8},(_,j)=>{
       const chosen=j+1>=s.lo&&j+1<=s.hi;

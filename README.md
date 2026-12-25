@@ -46,6 +46,12 @@ La cartella [assets/percorso](assets/percorso) contiene il decoder con la retrop
 
 I capitoli distinguono misure sul decoder, esempi semplificati e stime di memoria e calcolo. Le prove su SFT, LoRA, RLHF, DPO e RAG isolano singoli meccanismi con modelli ridotti e fonti locali. Non richiedono un’API.
 
+## Tavole e simulazioni
+
+Le 14 tavole sono disegni SVG. Per modificarle, intervieni sulle scene in [scripts/tavole.mjs](scripts/tavole.mjs) e rigenerale con `npm run tavole`. Le tavole e i simboli condividono la proiezione isometrica di [assets/solidi.js](assets/solidi.js). Curve e matrici restano sul piano per facilitare il confronto dei valori.
+
+Nei laboratori seleziona un simbolo per passare alla fase corrispondente. La cornice ambra segue il calcolo. [assets/fasi.js](assets/fasi.js) associa ogni simbolo a un passo della simulazione. `npm test` controlla queste associazioni e verifica che le tavole pubblicate corrispondano alle sorgenti.
+
 ## Esecuzione
 
 Il sito è statico. Per provarlo dalla cartella del progetto, esegui `python3 -m http.server 8000` e apri [localhost](http://localhost:8000/). Usa un server HTTP per caricare i moduli.

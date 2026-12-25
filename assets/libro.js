@@ -1,3 +1,4 @@
+import {assembly} from './fasi.js';
 import {cronometro} from './percorso/misura.js';
 import {zoom} from './diagrammi.js';
 import {banco} from './percorso/banco.js';
@@ -33,6 +34,7 @@ function attach(panel){
   const modes=demo?.modes?.map((t,i)=>`<button data-mode="${i}">${t}</button>`).join('');
   const code=key&&python(key,value,0);
   local('.js').innerHTML=`
+    ${key?'<div class="parts"></div>':''}
     <div class="param">
       <label for="p-${id}">${label}</label>${input}
       ${key==='generazione'?'<button class="draw">Altre estrazioni</button>':''}
@@ -51,6 +53,7 @@ function attach(panel){
   `;
   const field=local('#p-'+id),display=local('.param output'),play=local('.play'),speed=local('.speed'),seek=local('.seek input');
   const end=()=>demo?(options?choices.length-1:Math.round((upper-choices)/step)):frames.length-1;
+  const follow=key?assembly(local('.parts'),key,move):null;
   function refresh(){
     if(demo)pos=options?value:Math.round((value-choices)/step);
     else frames=traces[key](value,seed);
@@ -59,13 +62,14 @@ function attach(panel){
   function show(){
     if(demo)value=options?pos:Number((choices+step*pos).toFixed(6));
     const s=demo?demo.show(value,mode):frames[pos];
+    follow?.(frames,pos);
     field.value=value;
     if(display){
       display.textContent=value.toLocaleString('it-IT')+suffix;
       field.setAttribute('aria-valuetext',display.textContent);
     }
     for(const b of panel.querySelectorAll('[data-mode]'))b.setAttribute('aria-pressed',String(+b.dataset.mode===mode));
-    local('svg').innerHTML='<title id="tit-'+id+'">'+(s.name||'')+' '+s.body+' '+s.calc+'</title>'+s.diagram;
+    local('.board svg').innerHTML='<title id="tit-'+id+'">'+(s.name||'')+' '+s.body+' '+s.calc+'</title>'+s.diagram;
     if(seek){
       const label='Passo '+(pos+1)+' di '+frames.length;
       local('.position').textContent=label;

@@ -1,3 +1,4 @@
+import {assembly} from './fasi.js';
 import {cronometro} from './percorso/misura.js';
 import {zoom} from './diagrammi.js';
 import {chapters} from './indice.js';
@@ -42,8 +43,8 @@ function home(){
  <div class="book-entry"><div><span class="eyebrow">Il libro interattivo</span><strong>Da Shannon agli LLM</strong></div><div class="tools"><a class="button" href="informazione/">Inizia dal primo</a><a class="button" href="gpt/#banco">Prova il GPT</a><a class="button primary" href="#libro">Tutti i 14 capitoli</a></div></div>
  ${ids.includes(last)?'<div class="again tools"><a class="button primary" href="#'+last+'">Riprendi · '+lessons[last].name+'</a><span>'+done.size+' di '+ids.length+' esercizi risolti</span></div>':''}
  <ol class="choices">${units.slice(0,6).map((u,i)=>`<li>${icon(i)}<div><h2><a href="#${u[4][0]}">${u[1]}</a></h2><p class="use">${u[2]}</p><p>${u[3]}</p></div>${preview(i)}</li>`).join('')}</ol>
- <section class="pathway"><a href="#percorso"><img src="transformer/tavola.svg" alt="" width="640" height="286"><div><span class="eyebrow">Laboratori 15–56</span><h2>Dalle parole agli LLM</h2><p>Segui il soggetto di una frase fra reti ricorrenti, attenzione e Transformer. Addestra una copia del piccolo GPT e controlla le fonti di un assistente.</p><strong>Esplora le sette tappe</strong></div></a></section>
- <section class="machine-path">${icon(0)}<div><h2><a href="#guida">I fondamenti</a></h2><p>I primi quattordici esperimenti, ciascuno con un diagramma, una spiegazione matematica e un esercizio. Puoi iniziare dalla chiave o aprire una singola lezione.</p>
+ <section class="pathway"><a href="#percorso"><img loading="lazy" src="gpt/tavola.svg" alt="" width="640" height="286"><div><span class="eyebrow">Laboratori 15–56</span><h2>Dalle parole agli LLM</h2><p>Segui il soggetto di una frase fra reti ricorrenti, attenzione e Transformer. Addestra una copia del piccolo GPT e controlla le fonti di un assistente.</p><strong>Esplora le sette tappe</strong></div></a></section>
+ <section class="machine-path">${icon(6)}<div><h2><a href="#guida">I fondamenti</a></h2><p>I primi quattordici esperimenti, ciascuno con un diagramma, una spiegazione matematica e un esercizio. Puoi iniziare dalla chiave o aprire una singola lezione.</p>
  <ul class="open-in">${ids.slice(0,14).map(id=>'<li><a href="#'+id+'">'+(done.has(id)?'✓ ':'')+lessons[id].name+'</a></li>').join('')}</ul></div></section>
  <p class="note">I progressi restano nel browser. <a href="#fonti">Bibliografia e letture consigliate</a></p>`;
 }
@@ -64,7 +65,7 @@ function book(advanced=false){
  <div class="tools map-links"><a class="button" href="${advanced?'#libro':'#percorso'}">${advanced?'Torna ai 14 capitoli':'Vai al percorso LLM'}</a><a class="button primary" href="gpt/#banco">Prova il piccolo GPT</a></div>
  <ol class="shelf">${chapters.map(({path,title,labs,question},i)=>advanced&&i<7?'': `<li>
  <a href="${path}/" class="chapter-link">
- <img src="${path}/${i?'tavola':'paesaggio'}.svg" alt="" width="640" height="286">
+ <img loading="lazy" src="${path}/${i?'tavola':'paesaggio'}.svg" alt="" width="640" height="286">
  <div><span class="eyebrow">Capitolo ${String(i+1).padStart(2,'0')}</span><h2>${title}</h2><p>${question||questions[i]}</p></div></a>
  <nav aria-label="Laboratori del capitolo ${i+1}">${labs.map(id=>`<a href="#${id}"><span>${String(ids.indexOf(id)+1).padStart(2,'0')}</span> ${lessons[id].name}${done.has(id)?' ✓':''}</a>`).join('')}</nav>
  </li>`).join('')}</ol>`;
@@ -77,6 +78,13 @@ function page(id){
    done.clear();remember('ultima','');remember('risolti','');$('#cleared').textContent='Progressi cancellati.';
  };
 }
+// Su una sola colonna mantieni i comandi vicini al diagramma.
+const narrow=matchMedia('(max-width:820px)');
+function placeStages(){
+ const parts=$('.workbench .parts');
+ if(parts)$(narrow.matches?'.bench .strip':'.study .strip').after(parts);
+}
+narrow.addEventListener('change',placeStages);
 let timer=0;
 function lab(id){
  const lesson=lessons[id],ui=units.findIndex(u=>u[4].includes(id)),unit=units[ui],idx=ids.indexOf(id);
@@ -93,7 +101,7 @@ function lab(id){
  <h1>${lesson.name}</h1>
  <div class="local-nav">${idx>=14?'<a href="#percorso">Mappa LLM</a>':''}<a href="${chapters[bookIndex].path}/">Capitolo ${String(bookIndex+1).padStart(2,'0')} · Teoria</a>${unit[4].map(key=>`<a href="#${key}" ${key===id?'aria-current="page"':''}>${lessons[key].name}</a>`).join('')}</div>
  <div class="desk">
- <article class="study box"><div class="strip">Lezione</div><div class="prose">
+ <article class="study box"><div class="strip">Lezione <span class="phase-tip">Scegli una fase</span></div><div class="parts"></div><div class="prose">
  <h2>${lesson.question}</h2><p>${lesson.intro}</p>
  <h3>Prova</h3><p>${lesson.try}</p>
  <details id="math"><summary>La formula spiegata</summary><p class="formula">${lesson.formula}</p><p>${lesson.math}</p></details>
@@ -118,11 +126,14 @@ function lab(id){
  <nav class="step-nav" aria-label="Percorso"><a href="#${ids[idx-1]||'inizio'}">${idx?'Precedente · '+lessons[ids[idx-1]].name:'Tutti i laboratori'}</a>
  <a class="button primary" href="#${ids[idx+1]||'inizio'}">${ids[idx+1]?'Prosegui · '+lessons[ids[idx+1]].name:'Torna ai laboratori'}</a></nav>`;
  const field=$('#param'),seek=$('#seek'),play=$('#play'),speed=$('#speed');
+ placeStages();
+ const follow=assembly($('.parts'),id,jump);
  function stop(){
   clearTimeout(timer);timer=0;play.textContent=pos===frames.length-1?'Rivedi':'Avvia';
  }
  function show(){
   const s=frames[pos];
+  follow(frames,pos);
   if(!select)$('#value').textContent=value.toLocaleString('it-IT')+suffix;
   const py=python(id,value,pos);
   if(py){

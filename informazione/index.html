@@ -39,7 +39,7 @@
       <div class="tools"><a class="button primary" href="#lettura">Inizia a leggere</a><a class="button" href="#laboratorio">Vai al laboratorio</a></div>
     </div>
     <figure class="clima">
-      <img src="paesaggio.svg" width="640" height="286" alt="Il faro e le barche di Porto sotto la pioggia. Oltre le montagne, il borgo di Rocca al sole.">
+      <img src="paesaggio.svg" width="640" height="286" alt="Il faro e le barche di Porto sotto la pioggia. A destra, le torri di Rocca al sole.">
       <figcaption><div><strong>Porto</strong><span>Pioggia nel <b>50%</b> dei giorni</span></div><div><strong>Rocca</strong><span>Pioggia nell’<b>1%</b> dei giorni</span></div></figcaption>
     </figure>
   </header>
@@ -92,10 +92,11 @@
       <section id="bit">
         <h2>Il primo bit</h2>
         <p>Lasciamo il meteo per un momento. Hai otto cassetti identici e una chiave nascosta a caso in uno di essi. Puoi fare domande a chi l’ha nascosta, ma riceverai solo risposte «sì» o «no». Quanto ti conviene chiedere subito se la chiave è nel primo cassetto?</p>
-        <p>Se indovini hai finito. Sette volte su otto, però, resterai con sette possibilità. Una domanda più equilibrata è «si trova nella metà di destra?». Qualunque sia la risposta, elimini quattro cassetti. Ripeti il procedimento fra i superstiti. Dopo tre risposte saprai esattamente dove guardare.</p>
+        <p>Se indovini hai finito. Sette volte su otto, però, resterai con sette possibilità. Una domanda più equilibrata è «il numero del cassetto è maggiore di 4?». Qualunque sia la risposta, elimini quattro cassetti. Ripeti il procedimento fra i superstiti. Dopo tre risposte saprai esattamente dove guardare.</p>
         <figure class="panel" id="drawer">
           <div class="strip">La ricerca della chiave <span id="drawer-count" class="position">Tre domande</span></div>
           <div class="pad js"><label for="secret">Nascondi la chiave nel cassetto</label> <select id="secret" aria-label="Cassetto con la chiave"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option selected>6</option><option>7</option><option>8</option></select></div>
+          <div class="js gridpaper drawer-scene" aria-hidden="true"><svg viewBox="0 0 520 194"></svg></div>
           <div class="shelves gridpaper" aria-hidden="true"></div>
           <p class="frame js" id="drawer-note" role="status"></p>
           <div class="bar tools js"></div>

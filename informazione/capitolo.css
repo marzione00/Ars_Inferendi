@@ -246,3 +246,4 @@ article li::marker{font-weight:600;color:var(--gold)}
  .panel .pad{padding:8px}
  .meter{height:10px}
 }
+.drawer-scene svg{display:block;width:100%;max-width:520px;margin:auto;stroke-linejoin:round;stroke-linecap:round}

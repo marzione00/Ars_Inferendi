@@ -1,3 +1,4 @@
+import {tile3} from '../solidi.js';
 // Diagrammi calcolati a partire dallo stato della simulazione.
 import {series} from './decoder.js';
 export const G='var(--gold)', C='var(--cyan)', T='var(--ink)', R='var(--red)', M='var(--muted)', F='var(--surface)';
@@ -17,7 +18,7 @@ export function row(labels,index=-1,y=45,c=C){
   const w=484/labels.length;
   return labels.map((label,i)=>{
     const x=18+w*i,on=Array.isArray(index)?index.includes(i):index===i;
-    return rect(x+2,y-22,w-5,44,on?c:M,on?c:F,on?.16:1)+text(x+w/2,y+7,label,on?c:T,21,'middle',w-14);
+    return tile3(x+2,y-22,w-7,44,on?c:M,on?'color-mix(in srgb, '+c+' 13%, var(--surface))':F,4)+text(x+w/2,y+7,label,on?c:T,21,'middle',w-14);
   }).join('');
 }
 export function flow(labels,values,sel,title=''){
@@ -25,7 +26,7 @@ export function flow(labels,values,sel,title=''){
   return text(260,42,title,T,22)+labels.map((s,i)=>{
     const x=10+i*w,c=i===sel?G:i<sel?C:M,left=x+12;
     return (i===0?'':line(x-12,y,x+12,y,c,3)+(sel===i?'<g class="signal" style="--dx:24px;--dy:0px">'+dot(x-12,y,G)+'</g>':''))+
-      rect(left,y-49,w-24,98,c)+text(x+w/2,y-10,s,c,19,'middle',w-36)+text(x+w/2,y+24,values[i],i>sel?M:T,24,'middle',w-36);
+      tile3(left,y-49,w-24,98,c,F,6)+text(x+w/2,y-10,s,c,19,'middle',w-36)+text(x+w/2,y+24,values[i],i>sel?M:T,24,'middle',w-36);
   }).join('');
 }
 export function bars(labels,vals,sel,title='',format=pct){

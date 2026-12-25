@@ -1,3 +1,4 @@
+import {drawers,tile3} from './solidi.js';
 // Funzioni pure. La traccia si può ricalcolare, riavvolgere e confrontare.
 const gold='var(--gold)', cyan='var(--cyan)', ink='var(--ink)', soft='var(--soft)', red='var(--red)', edge='var(--line-2)', base='var(--surface)';
 const list=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
@@ -20,11 +21,11 @@ function signal(x,y,X,Y,c){
  return `<g class="signal" style="--dx:${X-x}px;--dy:${Y-y}px">${dot(x,y,5,c,base)}</g>`;
 }
 function node(x,y,title,value,c=gold,w=132){
- return box(x-w/2,y-35,w,70,c)+txt(x,y-8,title,soft,17)+txt(x,y+21,value,c,23);
+ return tile3(x-w/2,y-35,w,70,c,base,6)+txt(x,y-8,title,soft,17)+txt(x,y+21,value,c,23);
 }
 function row(values,active=-1,y=55){
  const step=474/values.length;
- return list(values.length,i=>box(24+i*step,y-22,step-5,43,i===active?gold:edge,i===active?'var(--gold-bg)':base)+txt(21+i*step+step/2,y+7,values[i],i===active?gold:ink,21));
+ return list(values.length,i=>tile3(24+i*step,y-22,step-7,43,i===active?gold:edge,i===active?'var(--gold-bg)':base)+txt(21+i*step+step/2,y+7,values[i],i===active?gold:ink,21));
 }
 function meter(y,title,p,val,c=cyan){
  return txt(23,y,title,soft,18,'start')+txt(494,y,val,c,20,'end')+box(24,y+12,469,14,edge,'var(--line)')+box(24,y+12,469*Math.min(1,Math.max(0,p)),14,'none',c);
@@ -86,13 +87,7 @@ export const traces={
  bit(target){
   const frames=[];let lo=1,hi=8,bits='';
   function draw(){
-   let s='';
-   for(let i=1;i<=8;i++){
-    const x=27+(i-1)%4*119,y=i<=4?17:96,on=i>=lo&&i<=hi,c=on?gold:edge;
-    s+=box(x,y,108,66,c,on?'var(--gold-bg)':base)+line(x+37,y+12,x+71,y+12,c,4)+txt(x+54,y+49,i,on?ink:'var(--muted)',24);
-    if(on&&lo===hi)s+=dot(x+23,y+40,7,base,cyan)+line(x+23,y+47,x+23,y+57,cyan,3);
-   }
-   return s+txt(260,204,bits?'Risposte  '+bits.split('').join('  ·  '):'8 possibilità iniziali',cyan,20);
+   return drawers(lo,hi)+txt(260,217,bits?'Risposte  '+bits.split('').join('  ·  '):'8 possibilità iniziali',cyan,20);
   }
   frames.push(f('Parti da otto possibilità','La chiave è in uno solo degli otto cassetti. Una risposta sì vale 1 e una risposta no vale 0.',draw(),'Ogni cassetto ha probabilità 1/8'));
   while(lo<hi){
@@ -106,7 +101,7 @@ export const traces={
   const p=v/100,info=r=>r?fmt(-log(r),3)+' bit':'esito impossibile';
   const coins=txt(260,26,'Su 20 lanci, in media',soft,20)+list(20,i=>{
    const x=49+i%10*47,y=i<10?78:141,head=i<Math.round(20*p);
-   return dot(x,y,19,base,head?gold:cyan)+txt(x,y+6,head?'T':'C',head?gold:cyan);
+   return dot(x,y+5,19,'var(--raised)',head?gold:cyan)+dot(x,y,19,base,head?gold:cyan)+txt(x,y+6,head?'T':'C',head?gold:cyan);
   })+txt(260,202,'Testa '+pct(p)+'   ·   Croce '+pct(1-p),ink,19);
   return [
    f('Prima del lancio','Le lettere indicano testa e croce. Il disegno rappresenta le frequenze attese. In venti lanci reali i conteggi possono variare.',coins,'P(testa) = '+pct(p)),
