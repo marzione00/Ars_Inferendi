@@ -120,6 +120,11 @@
         <div class="eq">log₂ (8/6) = 2 − log₂ 3 ≈ 0,415 bit</div>
         {{figura:odds}}
         <p>Il numero 1,585 esprime in bit il <strong>peso dello scatto a favore della pioggia</strong>. Nel conto appena fatto compare col segno meno perché al numeratore avevamo messo l’asciutto. Se si invertisse l’ordine delle ipotesi cambierebbe il segno. La sorpresa di ricevere lo scatto nel campione del banco, −log₂(14/100) ≈ 2,837 bit, rimarrebbe la stessa. Nel primo calcolo si confrontano due spiegazioni di una notizia, nel secondo si considera la frequenza della notizia fra tutte quelle che lo strumento può dare.</p>
+        <details data-depth="2" open><summary>La stessa misura a Bletchley Park</summary>
+          <p>Durante la seconda guerra mondiale Alan Turing e i suoi colleghi dovevano ricostruire ogni giorno la disposizione delle macchine Enigma. Sommavano i pesi degli indizi su una scala in base dieci, la cui unità era il <strong>deciban</strong>, abbreviato in db. Il nome veniva da Banbury, la città nella quale si stampavano i fogli per i conteggi. Un deciban era ritenuto il più piccolo peso che una persona potesse apprezzare (<a href="{{fonte:mackay}}">MacKay, § 18.3</a>).</p>
+          <div class="eq">10 log₁₀ 3 ≈ 4,77 db<br>log₂ 3 ≈ 1,585 bit</div>
+          <p>Un deciban vale circa 0,332 bit. Il silenzio del relè, che divide 9/10 per 7/10, pesa 0,363 bit a favore dell’asciutto, poco più di un deciban. Le disposizioni possibili di Enigma erano circa ottomila miliardi. Per individuarne una partendo da probabilità uguali occorrevano 129 deciban, quasi 43 bit.</p>
+        </details>
         <h3>Uno scatto che accresce l’incertezza</h3>
         <p>Prima della prova le due probabilità erano 0,8 e 0,2. Dopo lo scatto, 8/14 e 6/14, sono assai più vicine alla parità. Il destinatario, che ha appena imparato qualcosa, si trova in maggiore imbarazzo nel pronosticare il tempo. Per misurare l’effetto torniamo all’entropia. Indichiamo con <i>X</i> il tempo, con <i>Y</i> la risposta del relè e con <i>R̄</i> il silenzio. Anche il silenzio ha una sua probabilità, 86/100, e lascia alla pioggia soltanto 14 possibilità su 86.</p>
         {{figura:profile}}
@@ -306,6 +311,13 @@
           <figcaption>Confronta le prime due coppie, prima con cento prove e poi con una sola. Il quadrante conserva la stessa scala. Gli assi del grafico si adattano ai conteggi più probabili. Nel calcolo dell’errore entrano tutti i conteggi, anche quelli fuori campo.</figcaption>
         </figure>
         <p>Con una sola prova l’apprendista commette in media il 47,5% di errori in entrambi i confronti. Gli basta scegliere la probabilità maggiore quando sente lo scatto e la minore quando il relè tace. È la ripetizione delle prove a far emergere la differenza che aveva indotto il maestro a concedere più tempo.</p>
+        <details data-depth="3"><summary>Quando smettere di provare</summary>
+          <p>Il maestro fissava in anticipo il numero delle prove. L’apprendista avrebbe potuto decidere strada facendo, sommando i pesi in bit degli esiti e fermandosi appena una taratura fosse diventata diciannove volte più credibile dell’altra, ossia a log₂ 19 ≈ 4,25 bit. È il metodo sequenziale esposto da Abraham Wald nel 1945.</p>
+          <p>Col primo relè uno scatto sposta il conto di 2,585 bit verso il 6%, un silenzio di 0,075 bit verso l’1%. Se il relè tace sempre, la prova si chiude al cinquantasettesimo silenzio. Tenendo conto di tutte le successioni possibili e della moneta del maestro, servono in media 69 prove per il primo relè e 539 per il secondo, con il 3,9% e il 4,8% di errori. Con un numero di prove stabilito in anticipo ne occorrerebbero rispettivamente 144 e 1.106 per non sbagliare più spesso.</p>
+          <p>La sproporzione fra i due relè dipende dalla <a href="../informazione/#modelli">divergenza</a>, che misura il guadagno medio di una prova. Con la vite all’1% è di 0,0482 bit, con la vite al 45% di 0,0072. Chiamiamo <i>N</i> il numero delle prove eseguite e <i>S</i> il peso raggiunto alla fine a favore della taratura vera. I due prodotti riguardano, nell’ordine, la vite all’1% e quella al 45%.</p>
+          <div class="eq">E[S] = E[N] · D₂(Pₚ ∥ P<sub>q</sub>)<br>83,2 · 0,0482 ≈ 4,01<br>539,6 · 0,00723 ≈ 3,90</div>
+          <p>L’uguaglianza vale quando la decisione di fermarsi si basa soltanto sugli esiti già osservati (<a href="{{fonte:polyanskiyWu}}">Polyanskiy e Wu, § 16.3</a>). I valori medi restano sotto 4,25 perché qualche registro si chiude a favore della taratura sbagliata.</p>
+        </details>
         <details data-depth="2" open><summary>Come si incidono le tacche</summary>
           <p>Si disegnino due segmenti perpendicolari di lunghezze 2√(1 − p) e 2√p. Usati come coordinate individuano un punto del quadrante, poiché la somma dei quadrati delle lunghezze vale quattro. La probabilità del 25% dà un’altezza pari a uno, metà del raggio. La lancetta forma quindi un angolo di 30° con l’orizzontale. Per il 50% le coordinate sono uguali e l’angolo è di 45°.</p>
           <div class="eq">x = 2√(1 − p) &nbsp; &nbsp; y = 2√p<br>x² + y² = 4</div>
@@ -379,11 +391,12 @@
           <li><a href="{{fonte:shannon}}">C. E. Shannon · <i>A Mathematical Theory of Communication</i> (1948)</a>. Parte II, incertezza residua e canale discreto con rumore.</li>
           <li><a href="{{fonte:fisher1925}}">R. A. Fisher · <i>Theory of Statistical Estimation</i> (1925)</a>. Informazione e precisione di una stima.</li>
           <li><a href="{{fonte:rao1945}}">C. R. Rao · <i>Information and the Accuracy Attainable in the Estimation of Statistical Parameters</i> (1945)</a>. Ristampa del 1992. La distanza fra popolazioni.</li>
-          <li><a href="{{fonte:polyanskiyWu}}">Y. Polyanskiy, Y. Wu · <i>Information Theory — From Coding to Learning</i> (2022)</a>. § 2.6, formula (2.33) e osservazione 2.3. Comportamento locale della divergenza e metrica di Fisher–Rao.</li>
+          <li><a href="{{fonte:polyanskiyWu}}">Y. Polyanskiy, Y. Wu · <i>Information Theory — From Coding to Learning</i> (2022)</a>. § 2.6, formula (2.33) e osservazione 2.3. Comportamento locale della divergenza e metrica di Fisher–Rao. Il § 16.3 tratta le prove sequenziali.</li>
+          <li><a href="{{fonte:wald1945}}">A. Wald · <i>Sequential Tests of Statistical Hypotheses</i> (1945)</a>. La regola per decidere quando interrompere le osservazioni.</li>
           <li><a href="{{fonte:miyamoto}}">H. K. Miyamoto et al. · <i>On Closed-Form Expressions for the Fisher–Rao Distance</i></a>. § 3.1, formule (3.1) e (3.2). Per il quadrante si pone n = 1.</li>
-          <li><a href="{{fonte:mackay}}">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Capitoli 2, 3 e 8 per l’inferenza e la dipendenza, 16 e 26 per i messaggi, 36 per le decisioni.</li>
-          <li><a href="{{fonte:murphy1}}">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. Probabilità condizionata, modelli grafici e teoria della decisione.</li>
-          <li><a href="{{fonte:murphy2}}">K. P. Murphy · <i>Probabilistic Machine Learning, Advanced Topics</i></a>. Inferenza esatta e propagazione dei messaggi sugli alberi.</li>
+          <li><a href="{{fonte:mackay}}">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Capitoli 2, 3 e 8 per l’inferenza e la dipendenza, § 18.3 per i deciban, capitoli 16 e 26 per i messaggi, 36 per le decisioni.</li>
+          <li><a href="{{fonte:murphy1}}">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. §§ 2.3, 3.6 e 5.1. Regola di Bayes, modelli grafici e teoria della decisione.</li>
+          <li><a href="{{fonte:murphy2}}">K. P. Murphy · <i>Probabilistic Machine Learning, Advanced Topics</i></a>. §§ 9.2 e 9.3. Inferenza esatta e propagazione dei messaggi su catene e alberi.</li>
         </ul>
         <p><a href="#inizio">Torna all’inizio</a> · <a href="../#libro">Indice del libro</a></p>
         <nav class="step-nav" aria-label="Capitoli"><a href="../informazione/">01 · Informazione, sorpresa ed entropia</a><a class="button primary" href="../compressione/">03 · Prevedere per comprimere</a></nav>

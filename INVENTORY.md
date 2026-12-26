@@ -4,7 +4,7 @@ Generato da `npm run inventory`. Le parti seguono il [progetto del libro](CURRIC
 
 ## Consistenza di una edizione
 
-Le due lingue hanno ciascuna una pagina iniziale, 14 capitoli e 7 percorsi complementari. I testi includono 84 esercizi di capitolo, 21 copertine e 70 figure interne. Ogni edizione offre 56 laboratori del libro e 20 complementari, per un totale di 76 con altrettante schede In bit. I 7 approfondimenti propongono 21 casi riproducibili.
+Le due lingue hanno ciascuna una pagina iniziale, 14 capitoli e 7 percorsi complementari. I testi includono 84 esercizi di capitolo, 21 copertine e 80 figure interne. Ogni edizione offre 56 laboratori del libro e 20 complementari, per un totale di 76 con altrettante schede In bit. I 7 approfondimenti propongono 21 casi riproducibili.
 
 La macchina ripropone bayes, regressione, alberi, gruppi, cnn, attenzione, completa. Il conteggio li include una volta sola. L’identificatore `vettori` indica due lezioni autonome, sugli embedding in `strati` e sulle matrici in `mathematica`. Per i rimandi si usa la coppia pagina e identificatore.
 
@@ -26,7 +26,7 @@ I confronti statici derivati dalle simulazioni riguardano bayes, mutua, teste, a
 
 | Pagina | Laboratori nel registro | Figure interne | Misure in bit |
 | --- | --- | --- | --- |
-| [Il segnale e il rumore](https://marzione00.github.io/Ars_Inferendi/comunicazione/) · [EN](https://marzione00.github.io/Ars_Inferendi/en/comunicazione/) | canale, mutua | ripetizione | — |
+| [Il segnale e il rumore](https://marzione00.github.io/Ars_Inferendi/comunicazione/) · [EN](https://marzione00.github.io/Ars_Inferendi/en/comunicazione/) | canale, mutua | morse, parita, ripetizione, distanza, tempesta, controlli, prezzo, pompa, sfere, potenza, allarme | — |
 
 ### 4 · Inferenza e fisica statistica
 

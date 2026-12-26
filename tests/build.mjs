@@ -83,7 +83,7 @@ for (const { path } of pages) {
           ? 22
           : path === 'inferenza'
             ? 19
-            : path === 'compressione'
+            : ['compressione', 'comunicazione'].includes(path)
               ? 11
               : 1),
       path,

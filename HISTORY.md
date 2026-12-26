@@ -43,6 +43,18 @@ Lo [spoglio di Markov del 1913](https://doi.org/10.1017/S0269889706001074) rigua
 
 L’idea di dividere successivamente l’intervallo si attribuisce a Peter Elias, secondo la testimonianza raccolta da Abramson nel 1963. I procedimenti praticabili con precisione limitata risalgono al 1976, con i lavori di [Rissanen](https://doi.org/10.1147/rd.203.0198) e di Pasco. Il criterio della descrizione più breve si trova in [Rissanen, 1978](https://doi.org/10.1016/0005-1098(78)90005-5). Le tre lampade, il codice dei mesi e il quadro degli strumenti sono costruzioni di Eidra.
 
+## Il telegramma di Primrose e i controlli di Hamming
+
+La [sentenza del 1894](https://www.law.cornell.edu/supremecourt/text/154/1) riporta il telegramma del 16 giugno 1887, le condizioni sul retro del modulo e la testimonianza sulla differenza di un punto fra le lettere *a* e *u*. La perdita di oltre ventimila dollari è la somma dichiarata dal mercante. La Corte non accertò dove fosse nato l’errore.
+
+[Hamming, 1950](https://archive.org/details/bstj29-2-147) indica due o tre guasti al giorno fra gli 8.900 relè di due calcolatori e ricorda il conteggio delle parole in coda ai telegrammi. La parola di undici cifre del quarto capitolo applica il suo metodo alla scheda di Nereide-7. Per il rumore termico si vedano [Johnson](https://doi.org/10.1103/PhysRev.32.97) e [Nyquist](https://doi.org/10.1103/PhysRev.32.110), entrambi del 1928. La formula con la banda e la potenza si trova in [Shannon, 1949](https://doi.org/10.1109/JRPROC.1949.232969). La porta del pontile, le pompe e la linea del faro sono costruzioni di Eidra.
+
+## Turing, Wald e Krichevsky
+
+I pesi in deciban del secondo capitolo si leggono in MacKay, § 18.3, che si appoggia alla testimonianza di I. J. Good (1979). L’articolo di Good va consultato prima di aggiungere altri particolari sul lavoro di Bletchley Park. Il metodo sequenziale è esposto da [Wald nel 1945](https://doi.org/10.1214/aoms/1177731118). La versione dell’apprendista di Vesper-3, con la soglia di diciannove a uno, è una costruzione didattica. Le medie di 69 e 539 prove sono calcolate su tutte le successioni possibili.
+
+La regola della mezza tacca nel terzo capitolo prende il nome dallo [studio di Krichevsky e Trofimov del 1981](https://doi.org/10.1109/TIT.1981.1056331). I confronti sulla marea e sulla striscia mescolata sono nostri. Nel quarto capitolo l’esempio delle scariche a blocchi proviene dall’esercizio 11.4 di MacKay. Il testo del libro indica un vantaggio di circa 1,6 volte, mentre dal rapporto fra le due capacità, 0,793 e 0,531, si ottiene 1,49. Il capitolo adotta quest’ultimo valore.
+
 ## Letture di raccordo
 
 Nell’[indice di MacKay](https://www.inference.org.uk/mackay/itila/toc.html) i capitoli 2 e 4 permettono di preparare il passaggio dalle distribuzioni ai codici. I capitoli 8–10 riguardano dipendenza e canali. Per le parti IV e VI si leggano insieme i capitoli 31, 33 e 43, dedicati rispettivamente ai modelli di Ising, ai metodi variazionali e alle macchine di Boltzmann. Il capitolo 41 offre il collegamento con l’apprendimento come inferenza. Per gli sviluppi moderni affiancare i due volumi di Murphy e il lavoro originale del modello discusso.

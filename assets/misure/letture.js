@@ -121,7 +121,7 @@ const notes = {
     ],
   ),
   gruppi: note(
-    [22, 21],
+    [20, 21],
     [
       'Quanto costa il nome del gruppo?',
       'Con quattro gruppi equiprobabili l’etichetta costa due bit. Se raddoppi i centri e restano equiprobabili ne spendi tre. Per giustificare la scelta devi considerare anche il costo dei centri e dei residui.',
@@ -187,7 +187,7 @@ const notes = {
     ],
   ),
   smoothing: note(
-    [3, 4],
+    [3, 4, 3],
     [
       'Quanto costa lasciare una porta aperta?',
       'Assegnare l’1% a un esito mai visto limita la sua sorpresa a 6,64 bit. Se riduci tutte le vecchie probabilità di un fattore 0,99, ogni vecchio esito paga circa 0,0145 bit in più.',
@@ -198,7 +198,7 @@ const notes = {
     ],
   ),
   bpe: note(
-    [5, 6],
+    [5, 1],
     [
       'Meno token significa meno bit?',
       'Dieci token da due bit costano quanto cinque da quattro. Confronta i bit totali a parità di testo e conta il dizionario se il destinatario non lo conosce.',
@@ -550,7 +550,7 @@ const notes = {
     ],
   ),
   esperti: note(
-    ['8', '6'],
+    ['8', '13'],
     [
       'Il router usa tutti gli esperti?',
       'Con una scelta fra quattro esperti l’entropia delle destinazioni vale due bit per uso uniforme e zero se vince sempre lo stesso. È una misura del traffico, distinta dalla qualità del testo.',
@@ -759,7 +759,7 @@ const notes = {
     ],
   ),
   miscela: note(
-    ['20', '21'],
+    ['22', '21'],
     [
       'Quanto è incerta l’assegnazione?',
       'Una responsabilità di 1/2 per ciascun quartiere lascia un bit di dubbio. Con 90% contro 10% ne restano 0,469. La media su tutte le case misura l’incertezza condizionata del modello.',

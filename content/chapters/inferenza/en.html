@@ -120,6 +120,11 @@
         <div class="eq">log₂ (8/6) = 2 − log₂ 3 ≈ 0.415 bits</div>
         {{figura:odds}}
         <p>The figure 1.585 measures the <strong>weight of the signal in favour of rain</strong> in bits. It enters our calculation with a minus sign because dry weather was placed in the numerator. Reversing the hypotheses reverses the sign. The surprise of a signal in the test series, −log₂(14/100) ≈ 2.837 bits, stays the same. The first calculation compares two explanations of the news. The second concerns the frequency of that item among all the reports the instrument can supply.</p>
+        <details data-depth="2" open><summary>The same measure at Bletchley Park</summary>
+          <p>During the Second World War Alan Turing and his colleagues had to reconstruct the setting of the Enigma machines every day. They added the weights of their clues on a scale to base ten, whose unit was the <strong>deciban</strong>, abbreviated to db. The name came from Banbury, the town where the tally sheets were printed. One deciban was held to be the smallest weight that a person could perceive (<a href="{{fonte:mackay}}">MacKay, § 18.3</a>).</p>
+          <div class="eq">10 log₁₀ 3 ≈ 4.77 db<br>log₂ 3 ≈ 1.585 bits</div>
+          <p>A deciban is worth about 0.332 bits. Silence from the relay, which divides 9/10 by 7/10, carries 0.363 bits in favour of dry weather, a little over one deciban. Enigma had about eight million million possible settings. To single one out from equal probabilities took 129 decibans, or almost 43 bits.</p>
+        </details>
         <h3>A signal that increases uncertainty</h3>
         <p>Before the trial the two probabilities were 0.8 and 0.2. After the signal the figures 8/14 and 6/14 are much closer to a tie. The recipient has learnt something and yet finds it harder to guess the weather. To measure this effect let us return to entropy. Write <i>X</i> for the weather, <i>Y</i> for the relay response and <i>R̄</i> for silence. Silence has a probability of its own, 86/100, and leaves rain only fourteen chances in eighty-six.</p>
         {{figura:profile}}
@@ -306,6 +311,13 @@
           <figcaption>Compare the first two pairs with a hundred trials and then with just one. The dial keeps the same scale. The graph adjusts its axes to the most likely counts. The calculation of the error includes every count, even those outside the frame.</figcaption>
         </figure>
         <p>With a single trial the apprentice makes errors in 47.5% of cases in either comparison. A signal favours the higher setting and silence the lower one. Repeated trials bring out the difference that prompted the instructor to allow more time.</p>
+        <details data-depth="3"><summary>When to stop testing</summary>
+          <p>The instructor fixed the number of trials beforehand. The apprentice might have decided on the way, adding up the weights of the outcomes in bits and stopping as soon as one setting had become nineteen times as credible as the other, that is at log₂ 19 ≈ 4.25 bits. This is the sequential method set out by Abraham Wald in 1945.</p>
+          <p>With the first relay a signal moves the account 2.585 bits towards 6%, and a silence 0.075 bits towards 1%. If the relay is always silent, the test closes at the fifty-seventh silence. When every possible succession and the instructor’s coin are taken into account, the first relay needs 69 trials on average and the second 539, with errors in 3.9% and 4.8% of cases. With a number of trials fixed beforehand, 144 and 1,106 respectively would be needed to be wrong no more often.</p>
+          <p>The disproportion between the two relays depends on the <a href="../informazione/#modelli">divergence</a>, which measures the mean gain from one trial. It is 0.0482 bits with the screw at 1% and 0.0072 with the screw at 45%. Let <i>N</i> be the number of trials carried out and <i>S</i> the final weight in favour of the true setting. The two products refer, in order, to the screw at 1% and at 45%.</p>
+          <div class="eq">E[S] = E[N] · D₂(Pₚ ∥ P<sub>q</sub>)<br>83.2 · 0.0482 ≈ 4.01<br>539.6 · 0.00723 ≈ 3.90</div>
+          <p>The equality holds when the decision to stop rests only on outcomes already observed (<a href="{{fonte:polyanskiyWu}}">Polyanskiy and Wu, § 16.3</a>). The mean values stay below 4.25 because some records close in favour of the wrong setting.</p>
+        </details>
         <details data-depth="2" open><summary>Marking out the scale</summary>
           <p>Take two perpendicular segments of lengths 2√(1 − p) and 2√p. Used as coordinates, they locate a point on the dial, since the sum of their squares is four. A probability of 25% gives a height of one, half the radius. The pointer therefore makes an angle of 30° with the horizontal. At 50% the coordinates are equal and the angle is 45°.</p>
           <div class="eq">x = 2√(1 − p) &nbsp; &nbsp; y = 2√p<br>x² + y² = 4</div>
@@ -379,11 +391,12 @@
           <li><a href="{{fonte:shannon}}">C. E. Shannon · <i>A Mathematical Theory of Communication</i> (1948)</a>. Part II, equivocation and the discrete noisy channel.</li>
           <li><a href="{{fonte:fisher1925}}">R. A. Fisher · <i>Theory of Statistical Estimation</i> (1925)</a>. Information and the precision of an estimate.</li>
           <li><a href="{{fonte:rao1945}}">C. R. Rao · <i>Information and the Accuracy Attainable in the Estimation of Statistical Parameters</i> (1945)</a>. Reprinted in 1992. Distance between populations.</li>
-          <li><a href="{{fonte:polyanskiyWu}}">Y. Polyanskiy, Y. Wu · <i>Information Theory — From Coding to Learning</i> (2022)</a>. Section 2.6, equation (2.33) and Remark 2.3. Local behaviour of divergence and the Fisher–Rao metric.</li>
+          <li><a href="{{fonte:polyanskiyWu}}">Y. Polyanskiy, Y. Wu · <i>Information Theory — From Coding to Learning</i> (2022)</a>. Section 2.6, equation (2.33) and Remark 2.3. Local behaviour of divergence and the Fisher–Rao metric. Section 16.3 covers sequential tests.</li>
+          <li><a href="{{fonte:wald1945}}">A. Wald · <i>Sequential Tests of Statistical Hypotheses</i> (1945)</a>. The rule for deciding when to break off the observations.</li>
           <li><a href="{{fonte:miyamoto}}">H. K. Miyamoto et al. · <i>On Closed-Form Expressions for the Fisher–Rao Distance</i></a>. Section 3.1, equations (3.1) and (3.2). The dial takes n = 1.</li>
-          <li><a href="{{fonte:mackay}}">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Chapters 2, 3 and 8 on inference and dependence, 16 and 26 on messages, 36 on decisions.</li>
-          <li><a href="{{fonte:murphy1}}">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. Conditional probability, graphical models and decision theory.</li>
-          <li><a href="{{fonte:murphy2}}">K. P. Murphy · <i>Probabilistic Machine Learning, Advanced Topics</i></a>. Exact inference and message passing on trees.</li>
+          <li><a href="{{fonte:mackay}}">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Chapters 2, 3 and 8 on inference and dependence, § 18.3 on decibans, chapters 16 and 26 on messages, 36 on decisions.</li>
+          <li><a href="{{fonte:murphy1}}">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. §§ 2.3, 3.6 and 5.1. Bayes’ rule, graphical models and decision theory.</li>
+          <li><a href="{{fonte:murphy2}}">K. P. Murphy · <i>Probabilistic Machine Learning, Advanced Topics</i></a>. §§ 9.2 and 9.3. Exact inference and message passing on chains and trees.</li>
         </ul>
         <p><a href="#inizio">Back to the top</a> · <a href="../#libro">Book contents</a></p>
         <nav class="step-nav" aria-label="Chapters"><a href="../informazione/">01 · Information, surprise and entropy</a><a class="button primary" href="../compressione/">03 · Prediction and compression</a></nav>

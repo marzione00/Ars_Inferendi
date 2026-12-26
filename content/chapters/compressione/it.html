@@ -79,7 +79,7 @@
         <details data-depth="2" open><summary>Lo spazio occupato da una parola</summary>
           <p>Si pensi a tutte le successioni di cifre che possono seguire. Metà di esse comincia con zero, un quarto con 10, un quarto con 11. Una parola di lunghezza <i>ℓ</i> se ne riserva dunque una frazione pari a 2<sup>−ℓ</sup>, che le altre parole devono lasciare libera. La somma delle frazioni non può superare uno. È la disuguaglianza dimostrata da Leon Kraft nel 1949. Assegnando una parola anche a ciascuno dei 2<sup>30</sup> registri completi, il codice del contabile occupa</p>
           <div class="eq">2<sup>−1</sup> + 30 · 2<sup>−7</sup> + 2<sup>30</sup> · 2<sup>−32</sup> = 63/64</div>
-          <p>Il sessantaquattresimo rimasto corrisponde ai due numeri di cinque cifre ai quali non spetta alcuna data. Per accorciare una parola occorre prendere spazio altrove. Conviene farlo a spese dei mesi che si presentano di rado.</p>
+          <p>Il sessantaquattresimo rimasto corrisponde ai due numeri di cinque cifre ai quali non spetta alcuna data. Per accorciare una parola occorre prendere spazio altrove. Conviene farlo a spese dei mesi che si presentano di rado. Il procedimento di Huffman, che riunisce ogni volta le due voci meno probabili, applicato ai tre inizi conduce alle stesse lunghezze scelte dal contabile, una cifra e due volte due (<a href="{{fonte:mackay}}">MacKay, § 5.5</a>).</p>
         </details>
         <details data-depth="3"><summary>La lunghezza come energia</summary>
           <p>Trascuriamo per un momento l’obbligo di usare lunghezze intere e cerchiamo quelle che rendono minima la media <i>∑ pᵢℓᵢ</i> con il vincolo che la somma di Kraft sia uguale a uno. Con un moltiplicatore <i>λ</i>, la derivata rispetto a <i>ℓᵢ</i> si annulla quando</p>
@@ -160,7 +160,13 @@
         <div class="eq">log₂ (n + 1) + log₂ { n! / [k! (n − k)!] }</div>
         <p>Il primo è il costo di comunicare quale fra gli <i>n + 1</i> valori possibili di <i>k</i> si sia verificato, quando siano tutti ugualmente probabili. Il secondo individua la posizione degli uni una volta che se ne conosca il numero, come log₂ Ω individuava la fotografia dei magneti dopo la lettura del quadrante. Una striscia regolare annulla il secondo termine e paga per intero il primo. Le sei cifre mancanti erano il prezzo della regola, che i taccuini avevano dovuto imparare durante la trasmissione.</p>
         {{figura:conto}}
-        <p>Quel prezzo si versa quasi per intero all’inizio. Se la marea di Nereide-7 si mantiene regolare per 720 passaggi, corrispondenti a 360 giorni, il costo complessivo dell’alternanza sale appena a log₂(2 · 361 · 360) ≈ 17,988 bit, ossia 0,025 bit per lettura. Alla dodicesima lettura la spesa media era ventuno volte maggiore.</p>
+        <p>Quel prezzo si versa quasi per intero all’inizio. Se la marea di Nereide-7 si mantiene regolare per 720 letture, corrispondenti a 360 giorni, il costo complessivo dell’alternanza sale appena a log₂(2 · 361 · 360) ≈ 17,988 bit, ossia 0,025 bit per lettura. Alla dodicesima lettura la spesa media era ventuno volte maggiore.</p>
+        <details data-depth="3"><summary>Mezza tacca per ciascun esito</summary>
+          <p>Le due tacche scritte in anticipo si possono dimezzare. La regola che ne risulta porta i nomi di Krichevsky e Trofimov, che nel 1981 pubblicarono uno studio sulla codifica di sorgenti dalla legge ignota.</p>
+          <div class="eq">Q(1 ∣ contesto) = (k + ½) / (n + 1)</div>
+          <p>Dopo un solo passaggio la probabilità del seguito già visto sale a ¾, contro i ⅔ di prima. La striscia di Nereide-7 costa 5,171 bit in luogo di 6,392, e per le 720 letture di marea regolare la spesa scende da 17,988 a 11,142. La striscia mescolata di Vesper-3 costa invece 15,093 bit, uno in più del conto precedente. Una previsione più decisa si paga cara quando viene smentita.</p>
+          <p>Si confronti ogni taccuino con chi avesse conosciuto fin dall’inizio la frequenza degli uni. Con le tacche intere l’eccedenza può arrivare a log₂(n + 1) bit, e vi arriva proprio sulle strisce regolari. Con le mezze tacche cresce al più come la metà di log₂ n, a meno di una costante. Nel caso peggiore nessuna regola può scendere sotto questo ritmo di crescita (<a href="{{fonte:polyanskiyWu}}">Polyanskiy e Wu, §§ 13.4 e 13.5</a>).</p>
+        </details>
       </section>
       <section id="regola">
         <h2>Il quadro degli strumenti</h2>
@@ -181,6 +187,7 @@
           <p>Con <i>k</i> lampade spente la regola costa una cifra per il metodo, quattro per ogni posizione e quattro per la chiusura. La memoria costa sempre tredici cifre.</p>
           <div class="eq">1 + 4k + 4 = 13 &nbsp; ⇒ &nbsp; k = 2</div>
           <p>Se il destinatario sapesse già che gli strumenti fermi sono esattamente uno, la chiusura diverrebbe superflua e basterebbe la posizione. Mutando ciò che è noto in anticipo mutano i costi e talvolta anche il metodo da preferire. Il confronto riguarda perciò una coppia di codici ben precisa.</p>
+          <p>A una descrizione lunga <i>ℓ</i> cifre corrisponde una probabilità 2<sup>−ℓ</sup>. Con un solo strumento fermo la regola costa quattro cifre meno della memoria. Secondo le probabilità sottintese dai due codici, è dunque sedici volte più credibile. Scegliere la descrizione più breve equivale così a un confronto bayesiano fra modelli (<a href="{{fonte:mackay}}">MacKay, § 28.3</a>).</p>
         </details>
       </section>
       <section id="prova">
@@ -240,7 +247,9 @@
           <li><a href="{{fonte:shannon}}">C. E. Shannon · <i>A Mathematical Theory of Communication</i> (1948)</a>. Parte I, sorgenti con memoria e codifica in assenza di rumore.</li>
           <li><a href="{{fonte:rissanen1976}}">J. Rissanen · <i>Generalized Kraft Inequality and Arithmetic Coding</i> (1976)</a>. La codifica aritmetica con numeri di lunghezza limitata.</li>
           <li><a href="{{fonte:rissanen1978}}">J. Rissanen · <i>Modeling by Shortest Data Description</i> (1978)</a>. La scelta di un modello secondo la lunghezza della descrizione.</li>
-          <li><a href="{{fonte:mackay}}">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Capitoli 4–6 e 28. Codifica della sorgente, codici di flusso e confronto fra modelli.</li>
+          <li><a href="{{fonte:mackay}}">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. § 5.5 per il codice di Huffman, §§ 6.1 e 6.2 per il gioco delle previsioni e la codifica aritmetica, § 28.3 per la descrizione più breve.</li>
+          <li><a href="{{fonte:polyanskiyWu}}">Y. Polyanskiy, Y. Wu · <i>Information Theory — From Coding to Learning</i> (2022)</a>. Capitolo 13. Previsione sequenziale e codifica universale.</li>
+          <li><a href="{{fonte:krichevsky1981}}">R. E. Krichevsky, V. K. Trofimov · <i>The Performance of Universal Encoding</i> (1981)</a>. Il costo di non conoscere la legge della sorgente.</li>
           <li><a href="{{fonte:murphy1}}">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. §§ 6.1.3–6.1.5. Entropia congiunta, condizionata e perplessità.</li>
           <li><a href="{{fonte:murphy2}}">K. P. Murphy · <i>Probabilistic Machine Learning, Advanced Topics</i></a>. §§ 5.2.3–5.2.4 e capitolo 22. Insiemi tipici, entropia incrociata e modelli autoregressivi.</li>
         </ul>

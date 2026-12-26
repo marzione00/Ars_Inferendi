@@ -205,7 +205,7 @@
         <details data-depth="2" open><summary>Dai singoli dispacci alla regola di raggruppamento</summary>
           <p>La lettura <i>K</i> ha probabilità 1/16, 4/16, 6/16, 4/16 e 1/16. Applicando la formula di Shannon si trova <i>H(K) ≈ 2,031</i> bit. Per calcolare l’incertezza media che rimane sulla fotografia <i>M</i>, si dà a ciascun log₂ Ω il peso della lettura corrispondente.</p>
           <div class="eq">H(M | K) = (8/16) log₂ 4 + (6/16) log₂ 6<br>H(M) = H(K) + H(M | K) = 4 bit</div>
-          <p>Il simbolo <i>H(M | K)</i> si legge «entropia di M dato K» e vale circa 1,969 bit. Nella seconda riga abbiamo usato il fatto che dalla fotografia si deduce con certezza la lettura. La ripartizione dei quattro bit fra i due addendi dipende da ciò che lo strumento distingue.</p>
+          <p>Il simbolo <i>H(M | K)</i> si legge «entropia di M dato K» e vale circa 1,969 bit. Nella seconda riga abbiamo usato il fatto che dalla fotografia si deduce con certezza la lettura. La ripartizione dei quattro bit fra i due addendi dipende da ciò che lo strumento distingue. La stessa scomposizione vale per una scelta compiuta in un numero qualsiasi di passaggi (<a href="{{fonte:mackay}}">MacKay, § 2.5</a>).</p>
         </details>
       </section>
       <section id="equilibrio">
@@ -319,6 +319,11 @@
           <p>Per una sorgente discreta finita con simboli indipendenti e identicamente distribuiti, la sorpresa di un blocco di <i>n</i> simboli è la somma delle singole sorprese. La sua media è dunque <i>nH(X)</i>. Se <i>Lₙ</i> è la minima lunghezza media di un codice binario a prefisso per il blocco, vale</p>
           <div class="eq">H(X) ≤ Lₙ / n &lt; H(X) + 1/n</div>
           <p>Per il limite superiore basta arrotondare per eccesso le sorprese dei blocchi di probabilità positiva. La somma dei termini 2<sup>−lunghezza</sup> è allora al più uno, condizione che per il teorema di Kraft permette di costruire il codice. Si è aggiunto meno di un bit per blocco. Per il limite inferiore, normalizzando quegli stessi termini di un qualsiasi codice a prefisso si ottiene una distribuzione sulla quale applicare la <a href="#modelli">disuguaglianza di Gibbs</a>.</p>
+        </details>
+        <details data-depth="3"><summary>I diari tipici</summary>
+          <p>Si considerino mille giorni di Helion-9. Il più probabile dei diari è quello interamente sereno. La sua probabilità, 0,99<sup>1000</sup>, è di circa una su ventitremila, e in un archivio di diari millenari lo si incontrerebbe assai di rado. Un particolare diario con dieci piogge è molto meno probabile, ma di diari siffatti ve ne sono circa 2<sup>77,8</sup>.</p>
+          <div class="eq">−1000 log₂ 0,99 ≈ 14,5 bit<br>−10 log₂ 0,01 − 990 log₂ 0,99 ≈ 80,8 bit</div>
+          <p>La seconda sorpresa coincide con l’entropia dei mille giorni. I diari che contengono da quattro a sedici piogge raccolgono, tutti insieme, il 96,4% della probabilità. Una successione si dice <strong>tipica</strong> quando la sua sorpresa per simbolo è vicina all’entropia. Al crescere della lunghezza le successioni tipiche finiscono per raccogliere quasi tutta la probabilità (<a href="{{fonte:mackay}}">MacKay, § 4.4</a>). Un archivista può dunque numerare queste soltanto e trascrivere per esteso le altre. Se i blocchi sono abbastanza lunghi, la spesa media per giorno si avvicina all’entropia.</p>
         </details>
         <h3>Una sorgente che ricorda il giorno precedente</h3>
         <p>Una stazione che alternasse rigorosamente sole e pioggia dopo aver scelto a sorte il primo giorno avrebbe, per ciascuna data considerata isolatamente, le probabilità di Nereide-7. Tuttavia basterebbe comunicare il primo esito a chi conoscesse la regola per consentirgli di compilare il registro di tutto l’anno.</p>
@@ -566,7 +571,8 @@
           <li>R. V. L. Hartley, <a href="{{fonte:hartley}}"><i>Transmission of Information</i></a> (1928). La misura logaritmica del repertorio dei segnali.</li>
           <li>C. E. Shannon, <a href="{{fonte:shannon1948}}"><i>A Mathematical Theory of Communication</i></a> (1948). Nella <a href="{{fonte:shannon}}">versione integrale</a> si leggano le sezioni 6 e 7 sul raggruppamento e sulle sorgenti, poi la parte II sul canale rumoroso.</li>
           <li>E. T. Jaynes, <a href="{{fonte:jaynes1957}}"><i>Information Theory and Statistical Mechanics</i></a> (1957). La scelta di una distribuzione quando si conoscano soltanto alcune medie.</li>
-          <li>D. J. C. MacKay, <a href="{{fonte:mackay}}"><i>Information Theory, Inference, and Learning Algorithms</i></a> (2003). Capitoli 2, 4–5 e 8–10 per probabilità, codici e canali. I capitoli 31 e 41 riprendono gli spin e l’apprendimento come inferenza.</li>
+          <li>D. J. C. MacKay, <a href="{{fonte:mackay}}"><i>Information Theory, Inference, and Learning Algorithms</i></a> (2003). §§ 2.5 e 2.6 per il raggruppamento e la disuguaglianza di Gibbs, § 4.4 per i diari tipici, capitoli 5 e 8–10 per codici e canali. I capitoli 31 e 41 riprendono gli spin e l’apprendimento come inferenza.</li>
+          <li>Y. Polyanskiy e Y. Wu, <a href="{{fonte:polyanskiyWu}}"><i>Information Theory — From Coding to Learning</i></a> (2022). § 1.3 sulla storia dell’entropia e § 11.1 sulla codifica dei soli blocchi tipici, con le dimostrazioni.</li>
           <li><a href="{{fonte:murphy1}}">Kevin P. Murphy, <i>Probabilistic Machine Learning · An Introduction</i></a> (2022). §§ 6.1.1–6.1.5 e 6.2. Dal caso discreto alla perplessità e alla divergenza KL.</li>
           <li><a href="{{fonte:murphy2}}">Kevin P. Murphy, <i>Probabilistic Machine Learning · Advanced Topics</i></a> (2023). §§ 5.1, 5.2.1, 5.2.3–5.2.4. Divergenza, insiemi tipici e costo della previsione.</li>
         </ul>

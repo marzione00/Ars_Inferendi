@@ -1,11 +1,11 @@
-<meta name="description" content="Can you trust a warning light that is always wrong? A door sends a signal over a noisy wire. First we will protect it with three copies. Then we will see why an indicator that always reverses the signal can tell us more than one that is right half the time.">
+<meta name="description" content="A digit altered on the line from Nereide-7. From the telegraphers’ repeated messages to Hamming’s checks, mutual information and Shannon’s limit for a noisy channel.">
 <header class="cover">
     <div>
       <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; Chapter 04</p>
       <h1>Signal<br><em>and noise</em></h1>
-      <p class="ask">Can you trust a warning light that is always wrong?</p>
-      <p class="lead">A door sends a signal over a noisy wire. First we will protect it with three copies. Then we will see why an indicator that always reverses the signal can tell us more than one that is right half the time.</p>
-      <div class="tools"><a class="button primary" href="#lettura">Start reading</a><a class="button" href="#laboratorio">Open the lab</a></div>
+      <p class="ask">The annals of Mneme · The digits restored</p>
+      <p class="lead">The spoilt card from Nereide-7 lay on the clerk’s desk for three days. Until then he had thought the reduction of twelve readings to seven digits the finest achievement of his administration. A single one of them, altered on the line, had been enough to stop the tide.</p>
+      <div class="tools"><a class="button primary" href="#lettura">Start reading</a><a class="button" href="#laboratorio">Go to the lab</a></div>
     </div>
     <figure class="clima">
       <img src="tavola.svg" width="640" height="286" alt="The first antenna transmits 111. A disturbance reverses the central bit and the second antenna receives 101.">
@@ -17,14 +17,17 @@
       <details class="index" open>
         <summary><span class="long-title">In this chapter</span><span class="short-title">Contents</span></summary>
         <nav aria-label="Contents">
-          <a href="#lettura">A pulse in the dark</a>
-          <a href="#copie">What do you gain by repeating?</a>
-          <a href="#laboratorio">An error under control</a>
-          <a href="#rischio">From single error to average risk</a>
-          <a href="#spia">A light wired backwards</a>
-          <a href="#capacita">How much can the wire carry?</a>
-          <a href="#limiti">The missing number</a>
-          <a href="#verifica">Test the ideas</a>
+          <a href="#lettura">One dot too many</a>
+          <a href="#controllo">The check digit</a>
+          <a href="#copie">The door to the dock</a>
+          <a href="#laboratorio">Three copies on the wire</a>
+          <a href="#rischio">The mean risk</a>
+          <a href="#posizione">Hamming’s checks</a>
+          <a href="#spia">The light for the pumps</a>
+          <a href="#capacita">Capacity</a>
+          <a href="#fruscio">Thermal noise</a>
+          <a href="#limiti">False alarms</a>
+          <a href="#verifica">Exercises</a>
           <a href="../mathematica/">Mathematica</a>
           <a href="../mathematica/#glossario">Glossary</a>
           <a href="#letture">Further reading</a>
@@ -36,146 +39,240 @@
       <noscript><p>You can read the text, formulas and solutions without JavaScript. Enable it in your browser to animate the diagrams and run the experiments.</p></noscript>
 
       <section id="lettura">
-        <h2>A pulse in the dark</h2>
-        <p>Close the warehouse and reach the guardhouse. On the panel the door light is on. You're almost certain you locked up. Did the door open or did the wire transmit the wrong signal?</p>
-        <p>We separate three things that would be easy to confuse. <strong>The state</strong> is what happens in the warehouse. The <strong>symbol sent</strong> is the digit chosen by the sensor to describe it. The <strong>symbol received</strong> is the one that reaches the panel. For now, the sensor is working perfectly. The wire is the only point where an error can enter.</p>
-        <p>The sensor sends 1 for an open door and 0 for a closed door. The wire may preserve the bit or flip it. A <strong>channel</strong> specifies the probability of each possible output for each input.</p>
+        <h2>One dot too many</h2>
+        <p>On 16 June 1887 Frank Primrose, a wool merchant in Philadelphia, handed in at the Western Union office a telegram for his agent in Kansas. The text was in cipher. One of the words, <i>bay</i>, meant “I have bought” in the private code of the two correspondents. When the message reached its destination the word was <i>buy</i>. The agent bought. By his own account the merchant lost more than twenty thousand dollars in settling the purchases.</p>
+        <p>In the telegraphic alphabet the letter <i>a</i> consisted of a dot and a dash, and <i>u</i> of two dots and a dash. The difference between a piece of news and an order came down to a dot. Exactly where the error had arisen was never established. The company pointed out that the back of the form advised customers to have their messages <strong>repeated</strong>, that is, telegraphed back to the office of origin for comparison, at an additional charge of half the rate. Primrose had not done so. In 1894 the Supreme Court of the United States allowed him one dollar and fifteen cents, the price of the telegram.</p>
+        {{figura:morse}}
+        <p>The practice of repetition involved two admissions. The line could alter a message without leaving a trace, and confidence had to be bought with further transmissions. How many were needed for a given degree of security was left to the experience of the offices. In 1948 Claude Shannon treated the matter as a problem in the theory of probability and reached an unexpected conclusion. Below a certain rate of transmission, which depends on the line, the error can be made as small as we please without slowing down any further.</p>
+      </section>
+      <section id="controllo">
+        <h2>The check digit</h2>
+        <p>The clerk at Mneme would have liked, first of all, to know that he had been deceived. A <a href="../compressione/#prova">compressed card</a> bore no mark of its own fault. Twelve readings in which the sea scarcely moved were strange to anyone acquainted with the tide, and perfectly regular to the instrument that had reconstructed them.</p>
+        <p>The lighthouse keeper recalled that the old telegraphers used to close each dispatch with the number of words. Adapted to the cards at Mneme, the custom came down to a single digit. There are three ones in 0101001. If another one is added at the end their number becomes even, and even it must be found by whoever receives the card. When a card already contains an even number of ones, a zero is added instead.</p>
+        {{figura:parita}}
+        <p>If the second digit is altered on the way, three ones arrive and the check fails. The same happens for any other digit, including the one added. The clerk then knows that he must ask for a new transmission. Two alterations in the same card, however, restore the parity and pass unnoticed.</p>
+        <h3>The table of the line</h3>
+        <p>To judge such a device we must say how often the line betrays the sender. We shall distinguish the <strong>state</strong> to be described, the <strong>symbol sent</strong> and the <strong>symbol received</strong>. Suppose that the sender observes the state correctly, so that every error arises on the wire. For each input symbol we assign probabilities to the symbols that may come out. The resulting table defines a <strong>channel</strong>. On a stormy night the line from the lighthouse behaved as follows.</p>
         <div class="sheet"><table>
-          <tr><th scope="col">Input</th><th scope="col">Receive 0</th><th scope="col">Receive 1</th></tr>
-          <tr><th scope="row">Send 0</th><td>90%</td><td>10%</td></tr>
-          <tr><th scope="row">Send 1</th><td>10%</td><td>90%</td></tr>
-        </table></div>
-        <p>Each row sums to 100%. The chance of a flip is the same in both directions. This is a binary symmetric channel. Given the input, we can predict the light. To infer the state of the door from the light we also need to know how often the door is open.</p>
+          <thead><tr><th scope="col">Input</th><th scope="col">0 comes out</th><th scope="col">1 comes out</th></tr></thead><tbody>
+          <tr><th scope="row">0 is sent</th><td>90%</td><td>10%</td></tr>
+          <tr><th scope="row">1 is sent</th><td>10%</td><td>90%</td></tr>
+        </tbody></table></div>
+        <p>The probability of a flip is the same in both directions, and the channel is called <strong>binary symmetric</strong>. The relay at Vesper-3, whose errors were more frequent in rain than in dry weather, was an example of an asymmetric channel. We shall also suppose that each digit runs its own risk independently of the others. In fair weather the probability of a flip on the lighthouse line fell to one per cent.</p>
+        <details data-depth="2" open><summary>The parity check in fair weather</summary>
+          <p>A card of seven digits arrives intact with probability 0.99⁷ ≈ 0.932. The check digit brings the number to eight. The check reports an odd number of flips, which occurs in 7.46% of cases. An even number other than zero escapes it in 0.26% of cases.</p>
+          <div class="eq">8 · 0.01 · 0.99⁷ ≈ 0.0746<br>28 · 0.01² · 0.99⁶ ≈ 0.0026</div>
+          <p>The calculation leaves out the terms with three or more flips, which do not affect the figures quoted. One spoilt card in fifteen thus becomes one unrecognised spoilt card in nearly four hundred. In exchange, one transmission in every thirteen or fourteen has to be repeated.</p>
+        </details>
+        <p>The great wheel passed over the harbour twice a day. A rejected card meant waiting half a day, which the clerk could afford for readings of the tide. There were signals for which no second opportunity would arise.</p>
       </section>
       <section id="copie">
-        <h2>What do you gain by repeating?</h2>
-        <p>Try sending two copies. If you receive 01, you know something went wrong, but which copy should you trust? If both bits flip, they still agree and the error goes undetected.</p>
-        <p>Send three copies instead. The possible messages are 000 and 111. Receiving 101 puts you one flip away from 111 and two flips away from 000. With equal priors and independent errors of probability below ½, the first explanation is more likely.</p>
+        <h2>The door to the dock</h2>
+        <p>An airtight door separated the dock where the shuttles berthed from the living quarters of Mneme. A sensor sent the guardroom a one if the door was open and a zero if it was closed. The wire ran the whole length of the wheel beside the motors, and even on quiet days it reversed one digit in ten. Whoever was on watch at the board had to decide at once whether to sound the siren.</p>
+        <p>Two copies of the same signal make it possible to notice a disagreement. When 01 is received, one of the two digits is plainly false, and nothing says which. With three copies the disagreement can be settled. The permitted signals are 000 and 111. If 101 arrives, a single change leads to 111, while two are needed to reach 000. When the two states are equally probable beforehand, and flips are independent and rarer than correct transmissions, the first explanation is to be preferred.</p>
         {{figura:ripetizione}}
-        <p>This procedure is majority <strong>voting</strong>. The receiver decides which digit occurs at least twice. If at most one of the three copies changes, the answer is definitely correct.</p>
+        <p>The rule amounts to accepting the digit that appears at least twice, and is known as a <strong>majority vote</strong>. As long as no more than one of the three copies has been altered, the verdict is certainly correct.</p>
       </section>
       <section id="laboratorio">
-        <h2>An error under control</h2>
-        <p class="prompt">The sensor sends 1. Flip the first copy and predict what the panel will read. Then flip the first and third copies. Which valid message is closest to the received word?</p>
+        <h2>Three copies on the wire</h2>
+        <p class="prompt">The door is open and the sensor sends 1. Choose “First” and write down what the guardroom will read. Then corrupt the first and third copies. Before going on, decide which of the two permitted signals is closer to the word received.</p>
         <figure class="panel lab" data-lesson="canale">
-          <div class="strip">Three copies on the wire <span class="position"></span></div>
+          <div class="strip">The sensor and the guardroom <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>One flip gives 011 and the majority vote returns 1. Two flips give 010 and the vote returns 0. You choose the errors by hand here. <a href="../#canale">Open the standalone lab</a></figcaption>
+          <figcaption>With a single flip 011 arrives and the vote returns 1. With two, 010 arrives and the vote returns 0. In this experiment the flips are chosen by hand, so that their effects can be studied one at a time. <a href="../#canale">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:canale}}
-        <details data-depth="2" open><summary>Distance between binary words</summary>
-        <p>Count the positions where two equal-length words differ. This is their Hamming distance. The distance between 000 and 111 is three. Each has three neighbours at distance one.</p>
-        <div class="sheet"><table>
-          <tr><th scope="col">Original</th><th scope="col">Words with one mistake</th></tr>
-          <tr><th scope="row">000</th><td>100 · 010 · 001</td></tr>
-          <tr><th scope="row">111</th><td>011 · 101 · 110</td></tr>
-        </table></div>
-        <p>The two lists do not overlap. If the minimum distance between valid words is <i>d</i>, we can guarantee correction of up to <i>t</i> errors when 2<i>t</i> &lt; <i>d</i>. Otherwise a received word can lie within <i>t</i> flips of two different valid words. For example, 011 is two flips from 000 and one from 111.</p>
+        <p>To compare two words of the same length we count the positions in which they differ. The number is their <strong>Hamming distance</strong>. The eight words of three digits can be placed at the vertices of a cube so that each edge corresponds to a single flip. The two permitted signals occupy opposite vertices, at distance three.</p>
+        {{figura:distanza}}
+        <details data-depth="2" open><summary>How many flips can be repaired</summary>
+          <p>Around 000 lie 100, 010 and 001. Around 111 lie 011, 101 and 110. The two groups have no member in common and together exhaust the cube. In general, if permitted words are always at least a distance <i>d</i> apart, up to <i>t</i> flips can be corrected with certainty when</p>
+          <div class="eq">2t &lt; d</div>
+          <p>If the condition fails, some words lie within <i>t</i> of two different signals. From 111 we reach 011 with one flip, and from 000 with two. Anyone prepared to allow for two errors could not tell which of the signals to choose. Noticing an error without repairing it takes less. The parity digit raises the minimum distance to two and reveals every isolated flip.</p>
         </details>
       </section>
       <section id="rischio">
-        <h2>From single error to average risk</h2>
-        <p>The last lab let us choose the faulty copies. To design the system we also need to know how often a vote will be wrong over a year of operation.</p>
-        <p>Suppose each copy flips independently with probability <i>p</i>. A majority vote fails with exactly two or three errors. With two errors, the intact copy could be the first, second or third. There is only one way to get all three wrong.</p>
-        <div class="formula-box"><div class="eq"><button type="button" data-term="Likelihood of the final vote reconstructing the opposite figure.">P(error)</button> = <button type="button" data-term="Three possible locations for the intact copy. The other two are turned upside down.">3p²(1−p)</button> + <button type="button" data-term="All copies are flipping. It is the case that goes unnoticed even by comparing them.">p³</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
-        <p>With a 10% flip probability per copy, exactly two flips have probability 3 × 0.1 × 0.1 × 0.9 = 0.027. Three flips add 0.001. The total is 0.028, or 2.8%. We expect about 28 wrong decisions per thousand readings instead of 100, at the price of three thousand transmissions.</p>
+        <h2>From a single error to the mean risk</h2>
+        <p>In the lab we decide which copies to alter. The officer in charge of the dock wished to know how often the board would lie in the course of a year. Let <i>p</i> be the probability that any one copy is reversed. The vote fails if two or three copies are altered. In the first case the intact copy may be the first, the second or the third. In the second there is only one way of losing them all.</p>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="Probability that the final vote reconstructs the opposite digit.">P(error)</button> = <button type="button" data-term="Three possible places for the intact copy. The other two are reversed.">3p²(1−p)</button> + <button type="button" data-term="All the copies are reversed. Comparing them reveals nothing.">p³</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
+        <p>When <i>p</i> is one tenth, the first term is 0.027 and the second 0.001. The board lies in 2.8% of cases. In a thousand signals we expect 28 wrong verdicts instead of 100, obtained at the price of three thousand digits.</p>
         <figure class="panel compare" data-demo="comunicazione">
-          <div class="strip">A copy or three?</div>
+          <div class="strip">One copy and three copies</div>
           <div class="interactive js"></div>
-          <figcaption>The graph compares the risk of a copy with that of the majority vote. Move the cursor from 10% to 50%. Then activate the common failure, in which the three copies reverse together. Protection depends on the type of error.</figcaption>
+          <figcaption>The two lines give the risk of a single copy and that of the vote. Move the slider from 10% to 50% and see where they meet. Then switch to the shared fault, in which the three copies are reversed together.</figcaption>
         </figure>
-        <details data-depth="3"><summary>Why independence matters</summary>
-        <p>Subtract the single-copy error probability from the majority error probability and factor the result.</p>
-        <div class="eq">3p² − 2p³ − p = p(1 − p)(2p − 1)</div>
-        <p>For 0 &lt; <i>p</i> &lt; ½, the difference is negative. Above ½, voting directly makes errors more likely. If we know the channel flips more often than it preserves the bit, we can reverse our interpretation before voting.</p>
-        <p>If a common fault flips all three copies together, the vote is wrong with probability <i>p</i>. Spacing transmissions apart can help when a disturbance is brief compared with the delay between copies.</p>
+        <h3>Three copies in the same storm</h3>
+        <p>In the first magnetic storm the board was wrong four times in an hour. The three copies left one after another, and a discharge lasted long enough to strike them all. The calculation had assumed three separate risks. The discharge presented only one, and the vote merely repeated its outcome. The electrician at Mneme left the number of copies unchanged and altered their order. He sent the first copy of many different signals, then the second copy of each, and finally the third.</p>
+        {{figura:tempesta}}
+        <p>A discharge of the same duration now struck three different signals, each in one copy only, and the vote repaired them all. The device, known as <strong>interleaving</strong>, is paid for in waiting. No verdict can be given until the last copy has arrived as well.</p>
+        <details data-depth="3"><summary>The advantage of voting and its limits</summary>
+          <p>Subtracting the risk of a single copy from that of the vote gives a product of three factors.</p>
+          <div class="eq">3p² − 2p³ − p = p(1 − p)(2p − 1)</div>
+          <p>For <i>p</i> between zero and one half the difference is negative and voting pays. Above one half the vote makes matters worse. A channel that reverses digits more often than it respects them should be read backwards, and the inverted reading brings us back to the first case. Under a shared fault the risk remains <i>p</i>, whatever the number of copies.</p>
+        </details>
+      </section>
+      <section id="posizione">
+        <h2>Eleven digits for a card</h2>
+        <p>Between 1947 and 1950 Richard Hamming had to contend with a difficulty much like the clerk’s. He made use of the large relay computers at Bell Laboratories, which ran unattended at night and over the weekend. Among the 8,900 relays in two of the machines, two or three failed every day. The internal checks detected the fault and stopped the calculation, which had to be begun again on Monday. A machine able to know that there was an error ought, in Hamming’s view, to be able to find the place as well.</p>
+        <p>To send the Nereide-7 card in triplicate would have taken twenty-one digits, and the clerk had given up a wing of the vaults for the sake of his cards. Hamming’s method takes eleven. Number the positions from 1 to 11 and write each number as a sum of the values 8, 4, 2 and 1, the same as in the last places of the <a href="../informazione/#nastro">sluice register</a>. Positions 1, 2, 4 and 8 are reserved for four check digits. The digits of the card are copied in order into the other seven.</p>
+        <p>The check in position 1 watches over every position whose number contains the value 1, namely the odd ones. The check in position 2 watches over 2, 3, 6, 7, 10 and 11. The third watches over positions 4 to 7, the fourth over positions 8 to 11. Each is chosen so that the ones in its care are even in number. For the card 0101001 the word sent is 10001011001.</p>
+        {{figura:controlli}}
+        <p>On the way the fifth position is altered, into which the second digit of the card had been copied. On arrival checks 1 and 4 fail while the other two succeed. The sum 1 + 4 is 5. The clerk reverses the fifth digit, removes the four checks and recovers 0101001. Had a check digit been altered, that check alone would have protested, and the sum would have indicated its position.</p>
+        <details data-depth="2" open><summary>The number of checks required</summary>
+          <p>Each check has two outcomes. With <i>r</i> checks we can distinguish 2<sup>r</sup> situations, and we must be able to indicate either the absence of error or any one of the positions. If there are <i>m</i> digits to protect, the condition is</p>
+          <div class="eq">2<sup>r</sup> ≥ m + r + 1</div>
+          <p>For <i>m</i> = 7 four checks are needed, since 16 ≥ 12 while 8 is less than 11. The relative cost of protection falls for longer cards. Ten checks can watch over as many as 1,013 digits. In blocks of that length, however, two flips become more likely, and the method repairs only one.</p>
+        </details>
+        <p>With two flips the sum of the checks indicates some other position or a number greater than eleven. In the first case the clerk would alter a sound digit. To compare the methods it is therefore best to calculate the probability that the card is still wrong after any repair. In fair weather, with one flip in every hundred digits, we obtain the following values.</p>
+        <div class="sheet"><table>
+          <thead><tr><th scope="col">Dispatch</th><th scope="col">Digits</th><th scope="col">Wrong cards</th></tr></thead><tbody>
+          <tr><th scope="row">Twelve readings in full</th><td>12</td><td>11.36%</td></tr>
+          <tr><th scope="row">Compressed card</th><td>7</td><td>6.79%</td></tr>
+          <tr><th scope="row">Compressed, four checks</th><td>11</td><td>0.52%</td></tr>
+          <tr><th scope="row">Compressed, three copies</th><td>21</td><td>0.21%</td></tr>
+        </tbody></table></div>
+        {{figura:prezzo}}
+        <p>The clerk read the third line twice. The card, compressed and protected, took up one digit less than the original strip, which had been sent without any defence. The repetitions removed in the previous chapter were those the tide produced on its own account. The four digits added had been chosen with the error to be recognised in view.</p>
+        <details data-depth="3"><summary>Counting the wrong cards</summary>
+          <p>With the four checks a card is saved if there is at most one flip. The complementary probability is</p>
+          <div class="eq">1 − 0.99¹¹ − 11 · 0.01 · 0.99¹⁰ ≈ 0.0052</div>
+          <p>For the three copies the risk for one digit, from the formula for the vote, is 0.000298, and for seven digits 1 − (1 − 0.000298)⁷ ≈ 0.0021. A strip sent in full is counted as wrong if it contains at least one false reading.</p>
+          <p>The minimum distance between words of the code is three, the same as between 000 and 111. Each of the 2⁷ = 128 permitted words governs the eleven that lie one flip away. The regions take up 128 · 12 = 1,536 of the 2¹¹ = 2,048 possible words. The other 512 are received only after two or more flips.</p>
         </details>
       </section>
       <section id="spia">
-        <h2>A light wired backwards</h2>
-        <p>Now consider a motor that runs half the time. The wires are swapped. The light is off whenever the motor runs and on whenever it stops.</p>
-        <p>Once you know the wiring, the light tells you the motor’s state exactly. A light controlled by an independent fair coin would be right half the time and tell you nothing.</p>
-        <p>Before looking, you need one bit to identify the motor’s state. How much uncertainty remains after you look? The average reduction is called <strong>mutual information</strong>.</p>
-        <div class="formula-box"><div class="eq"><button type="button" data-term="Bit that observing the Y light reveals on average on the X engine.">I(X,Y)</button> = <button type="button" data-term="Initial uncertainty on the engine, equal to one bit if the two states are comparable.">H(X)</button> − <button type="button" data-term="Average of the residual uncertainties, one for each reading of the indicator, weighed for how often it appears.">H(X ∣ Y)</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
+        <h2>The light for the pumps</h2>
+        <p>In the basin at Nereide-7 the pumps came on at high water and stopped at low. Their engine ran for half the time. When the corresponding indicator was installed on the board at Mneme, the workman crossed the wires. With the engine running the light was always off, and with the engine at rest it was always on.</p>
+        {{figura:pompa}}
+        <p>The inspector noted that the indicator was wrong in every single case and proposed its removal. The lookout objected. For weeks he had been reading the light backwards and had never made a mistake. An indicator governed by the toss of a coin would have proved the inspector only half right, and would have been entirely useless. The frequency of errors, then, does not measure how much is learnt from a reading.</p>
+        <p>Before we look at the board the two states of the engine are equally probable, and one bit is wanting to know them. After the reading some uncertainty remains, calculated as the mean of the uncertainties left by each of the two indications. The difference, which in the <a href="../informazione/#canale">first chapter</a> we called <strong>mutual information</strong>, is the mean gain from a reading.</p>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="Bits that reading the indicator Y reveals on average about the engine X.">I(X,Y)</button> = <button type="button" data-term="Initial uncertainty about the engine, equal to one bit if the two states are equally probable.">H(X)</button> − <button type="button" data-term="Mean of the residual uncertainties, one for each indication of the light, weighted by how often it appears.">H(X ∣ Y)</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
         <figure class="panel lab" data-lesson="mutua">
           <div class="strip">The engine and the indicator <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>Try 10%, 50% and 100%. At 10%, we expect 18 running and 2 stopped motors among 20 lit indicators. At 100%, read the light backwards. <a href="../#mutua">Open the standalone lab</a></figcaption>
+          <figcaption>Try 10%, 50% and 100% flips. At 10%, twenty representative occasions on which the light is on include eighteen with the engine running and two with it stopped. At 100% the reading must be inverted and the uncertainty vanishes. <a href="../#mutua">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:mutua}}
         <figure class="panel readings" id="confronto" data-study="mutua">
-          <div class="strip">How much of the original bit gets through?</div>
-          <p>The motor runs half the time. Each bar shows how much uncertainty the light removes on average. Compare 10% with 90% before doing the arithmetic.</p>
+          <div class="strip">The mean gain from a reading</div>
+          <p>The engine runs for half the time. Each bar shows how much of the original bit the light reveals on average. Before doing the arithmetic, compare 10% with 90%.</p>
           {{confronto:mutua}}
-          <figcaption>At 90% you can swap the labels and recover the 10% case. At 50% relabelling changes nothing. A lit indicator is equally likely whether the motor is running or stopped.</figcaption>
+          <figcaption>If the labels of the light are exchanged, 90% flips become 10%. At 50% the exchange leaves everything as it was, since the light comes on equally often whether the engine is running or stopped.</figcaption>
         </figure>
-        <details data-depth="2" open><summary>Uncertainty after reading</summary>
-        <p>With a 10% flip probability and equally likely inputs, a lit indicator means a 90% chance of a running motor and a 10% chance of a stopped one. When the light is off, the proportions swap. Both readings have the same conditional entropy, so their average is that same binary entropy.</p>
-        <div class="eq">H(X ∣ Y) = H₂(0.1) ≈ 0.469 bits<br>I(X,Y) = 1 − 0.469 ≈ 0.531 bits</div>
-        <p>If the engine was almost always off, you would start from a minor uncertainty. The information that can be obtained from the indicator could not exceed that initial value. For this reason, it is important to specify the distribution of inputs.</p>
+        <details data-depth="2" open><summary>Uncertainty after the reading</summary>
+          <p>With 10% flips and equally probable states, the engine is running with probability 90% when the light is on. When it is off the proportions are exchanged. The two residual uncertainties are equal, and so is their mean.</p>
+          <div class="eq">H(X ∣ Y) = H₂(0.1) ≈ 0.469 bits<br>I(X,Y) = 1 − 0.469 ≈ 0.531 bits</div>
+          <p>For an emergency pump, almost always at rest, the initial uncertainty would be much less than one bit. No indicator, however faithful, could reveal more than that uncertainty. The gain depends on the channel and also on how often the states occur.</p>
         </details>
       </section>
       <section id="capacita">
-        <h2>How much can the wire carry?</h2>
-        <p>How many bits of information can we send per use of the wire if we can choose the input frequencies? The maximum mutual information over input distributions is the <strong>capacity</strong> of a discrete memoryless channel.</p>
-        <p>At a flip probability of 10% the capacity is about 0.531 bits per use. The repetition code sends one bit in three uses, a rate of 0.333. This is below capacity, yet the code still makes mistakes. The rate alone tells us little about the quality of a particular code.</p>
-        <details data-depth="3"><summary>The key passage in Shannon's theorem</summary>
-        <p>Mutual information is symmetric. Given the input to a binary symmetric channel, the only uncertainty left is whether it flips. Thus H(Y ∣ X) = H₂(p).</p>
-        <div class="eq">I(X,Y) = H(Y) − H₂(p) ≤ 1 − H₂(p)</div>
-        <p>Uniform input gives uniform output, attaining the bound. Shannon’s channel coding theorem says that at rates below capacity, sufficiently long blocks allow codes with arbitrarily small error probability. This is a limiting guarantee across a family of codes.</p>
+        <h2>The rate a line can sustain</h2>
+        <p>The input frequencies are open to choice. Whoever designs a code decides how often each symbol will be used, and among all the choices there is one that makes the mutual information greatest. The maximum, which now belongs to the line alone, is its <strong>capacity</strong>. For the binary symmetric channel it is attained by using zeros and ones in equal proportions.</p>
+        <div class="eq">C = 1 − H₂(p)</div>
+        <p>In fair weather the lighthouse line has a capacity of 0.919 bits per digit sent. During the storm it falls to 0.531. Hamming’s method, which carries seven useful digits in every eleven, proceeds at a rate of 0.636. The vote on three copies is content with 0.333.</p>
+        <p>According to Shannon’s theorem, for every rate below capacity there are codes that make the error as small as we please, provided that they work on sufficiently long blocks. Above capacity no expedient can secure reliability. In fair weather Hamming’s rate still leaves some margin. In the storm it exceeds the limit, and indeed 30.3% of the eleven-digit cards would arrive beyond repair. No refinement of the checks could put this right without reducing the number of useful digits.</p>
+        <h3>The clouds around the messages</h3>
+        <p>The reason for the limit can be understood by counting, as we did with the <a href="../informazione/#microstati">microstates</a> of the magnets. Of a hundred digits sent in the storm we expect ten to be reversed. There are about 2<sup>44</sup> ways of choosing ten positions among a hundred. Around each message sent there gathers a cloud of words that the receiver might plausibly record. If two clouds overlap, the words they share cannot be attributed with confidence.</p>
+        {{figura:sfere}}
+        <details data-depth="3"><summary>Counting the clouds and the capacity</summary>
+          <p>For a block of length <i>n</i> the number of flips stays close to <i>np</i>, in the sense made precise by the law of large numbers. The logarithm of the number of typical configurations is about <i>nH₂(p)</i>. There are 2<sup>n</sup> possible words. If the clouds are to be kept apart, the number <i>M</i> of messages cannot greatly exceed the quotient.</p>
+          <div class="eq">M ≲ 2<sup>n</sup> / 2<sup>nH₂(p)</sup> = 2<sup>n[1 − H₂(p)]</sup></div>
+          <p>The rate log₂ <i>M</i>/<i>n</i> thus remains below <i>1 − H₂(p)</i>. Shannon showed that the limit can be approached as closely as desired. If the words of the code are chosen at random, the mean probability that two clouds interfere tends to zero as <i>n</i> grows, as long as the rate is below capacity. At least one of the codes drawn must do as well as the average. The proof guarantees that it exists and leaves open the problem of constructing it.</p>
+          <p>The same quantity follows from the mutual information if we exchange the roles of input and output. Once the input is known, only the flip remains uncertain.</p>
+          <div class="eq">I(X,Y) = H(Y) − H₂(p) ≤ 1 − H₂(p)</div>
+        </details>
+        <details data-depth="3"><summary>The price of shuffling</summary>
+          <p><a href="#rischio">Interleaving</a> gives up a useful piece of news, since the flips caused by a discharge lie close together. To measure the loss, divide the transmission into blocks of a hundred digits and suppose that one in five is struck. In the blocks that are struck every digit arrives inverted with probability one half, and in the others it arrives intact. On average one digit in ten is flipped, as in the storm at the lighthouse.</p>
+          <p>Whoever shuffles treats the flips as independent. Whoever keeps the order gives up the digits of the stricken blocks as lost, and must also establish which blocks they are. This last uncertainty is H₂(0.2) bits per block, shared among a hundred digits.</p>
+          <div class="eq">1 − H₂(0.1) ≈ 0.531<br>1 − 0.2 − H₂(0.2)/100 ≈ 0.793</div>
+          <p>The second rate is one and a half times the first. To approach it calls for codes far more elaborate than a vote, able to treat a discharge as a single event. The example is given by <a href="{{fonte:mackay}}">MacKay, § 11.4, exercise 11.4</a>.</p>
+        </details>
+      </section>
+      <section id="fruscio">
+        <h2>The hiss of the line</h2>
+        <p>Some of the disturbance could be avoided by shielding the wire or moving it away from the motors. There remained another part that no shield would have suppressed. In a paper of 1928 John Johnson reported having measured a ceaselessly fluctuating voltage across the ends of a conductor carrying no current. Harry Nyquist supplied the explanation. In a body at temperature <i>T</i> the charges take part in the thermal agitation, and a receiver matched to the line collects from them a power proportional to the temperature and to the width <i>W</i> of the band of frequencies.</p>
+        <div class="eq">N = kTW</div>
+        <p>The constant <i>k</i> is Boltzmann’s, which we met in counting the magnets. The hiss of a line is therefore a manifestation of thermal equilibrium. For a signal of power <i>P</i> that has to make its way through the hiss, Shannon found the capacity in bits per second.</p>
+        <div class="eq">C = W log₂(1 + P/N)</div>
+        <p>Take a band of a thousand cycles per second and a signal fifteen times as powerful as the noise. The sum in brackets is sixteen, its logarithm four, and the line can carry four thousand bits a second. If the power is reduced to seven times the noise, a little less than half, one thousand are lost. To gain as many again above the four thousand, the ratio must be raised to thirty-one. Each bit added to every cycle calls for twice the increase in power required by the one before.</p>
+        {{figura:potenza}}
+        <details data-depth="2" open><summary>Only two levels on the wire</summary>
+          <p>Suppose the route is divided into ten sections, each with the same ratio of fifteen between signal and noise, and that the signal is amplified at the start of every section. The noise collected up to that point is amplified along with the signal. On arrival the ratio has fallen to 1.5, and the capacity from four thousand to about 1,322 bits a second.</p>
+          <p>If only two levels are allowed on the wire, each intermediate station can decide which of the two was sent and transmit it afresh. With a thousand cycles per second up to two thousand digits can be sent. With Gaussian noise each section inverts about one in eighteen thousand six hundred. After ten sections one in 1,861 is found altered.</p>
+          <div class="eq">1,000 · log₂(1 + 15/10) ≈ 1,322 bits/s<br>2,000 · [1 − H₂(1/1,861)] ≈ 1,987 bits/s</div>
+          <p>Over a single section, giving up the intermediate levels halves the rate. Over ten, the two-level signal carries one and a half times as many digits as the other. The same exchange between distinguishable levels and tolerance of noise governs digital electronic circuits (<a href="{{fonte:floreano}}">Floreano and Mattiussi, § 1.16</a>).</p>
+        </details>
+        <details data-depth="3"><summary>The energy needed for a bit</summary>
+          <p>With a fixed power we may widen the band. The noise collected increases and the ratio <i>P/N</i> becomes small. Since the natural logarithm of <i>1 + u</i> is almost equal to <i>u</i> when <i>u</i> is near zero, the capacity tends to a finite value.</p>
+          <div class="eq">W log₂[1 + P/(kTW)] → P / (kT ln 2)</div>
+          <p>Dividing the power by the greatest number of bits per second gives the least energy received per bit, <i>kT ln 2</i>. At 300 kelvin this is about 2.87 · 10<sup>−21</sup> joules. It is the factor that converted Shannon’s entropy into Gibbs’ in the first chapter, multiplied by the temperature. The result applies to a line with thermal noise, no limit on bandwidth and codes of unlimited length. In telecommunications it is expressed by the ratio of the energy per bit to the density of the noise, which cannot fall below ln 2, about −1.59 decibels (<a href="{{fonte:polyanskiyWu}}">Polyanskiy and Wu, § 21.1</a>).</p>
         </details>
       </section>
       <section id="limiti">
-        <h2>The missing number</h2>
-        <p>Suppose the motor runs only one day in a hundred. The indicator still makes errors 10% of the time. In a thousand observations we expect nine true positives out of ten running cases, and ninety-nine false alarms out of 990 stopped cases.</p>
-        <p>Among the 108 positive readings, only nine indicate a really running engine. The probability sought is about 8.3%. The same change of denominator arose on the test bench at Vesper-3. To evaluate a prediction we will have to consider together the real results, the frequency and confidence that the model assigns to each outcome.</p>
+        <h2>An alarm that seldom has cause to sound</h2>
+        <p>The officer in charge of the dock now had good reason to trust his board. And yet the siren nearly always sounded for nothing. On average, the airtight door was found open at one inspection in a hundred. In a thousand single signals, with 10% flips, nine of the ten relating to an open door arrived correctly. Of the 990 relating to a closed door, ninety-nine were reversed.</p>
+        <p>Out of a hundred and eight reports of an open door only nine were true, about 8.3%. It is the change of denominator observed on the <a href="../inferenza/#laboratorio">bench at Vesper-3</a>. The table of the channel says how often a true signal is falsified. To reason back from the signal to the door we must also know how often the door is open.</p>
+        <p>The three copies provide a remedy, and the reckoning is easily followed on the scale of evidence in bits. At the outset the odds on the door being open are one to ninety-nine. Each copy that reports “open” multiplies them by nine, and each copy to the contrary divides them by nine.</p>
+        <div class="eq">log₂(1/99) + 3 log₂ 9 ≈ 2.880 bits<br>log₂(1/99) + 2 log₂ 9 − log₂ 9 ≈ −3.459 bits</div>
+        {{figura:allarme}}
+        <p>With three reports in agreement the probability that the door is open rises to 88.0%. With two against one it returns to 8.3%, as after a single signal. The majority declares the door open, while eleven times out of twelve it is closed. The vote chooses the explanation that calls for fewer flips, and treats the two states as equally probable. The guardroom adopted the rule of sounding the siren only on three concordant signals, and of sending someone to look in the other doubtful cases. What a needless walk would cost, and what a door left open, was laid down in the regulations.</p>
+        <h3>The missing plate</h3>
+        <p>In all these calculations the probability of a flip appeared as a given. Nobody had ever fixed a plate bearing that number to the lighthouse line. The clerk realised that he already had it, or very nearly. Whenever a card was repaired he had noted the position corrected, out of a mere scruple to account for the digits he had changed. By adding up a year’s corrections and dividing by the digits received, one obtained an estimate.</p>
+        <p>Beside each date the lookout had always entered the strength of the wind. On comparing the two columns the clerk had the impression that the errors increased regularly with the wind. A rule for predicting them would have contained at least one number still to be determined, and there was nothing to determine it by except the errors already made. This is the situation from which the <a href="../apprendimento/">next chapter</a> sets out.</p>
       </section>
       <section id="verifica">
-        <h2>Test the ideas</h2>
-        <p>Explain your reasoning before choosing an answer. If you get stuck, use the hint or open the worked solution.</p>
-        <div class="quiz" data-hint="Compare positions one at a time.">
-          <h3>Basic · An ambiguous signal</h3>
-          <p>With two copies you receive 01. How many bit flips are needed to go from 00 to 01?</p>
-          <div class="tools js"><button>Zero</button><button data-ok>One</button><button>Two</button></div>
+        <h2>Exercises for the lighthouse line</h2>
+        <div class="quiz" data-hint="Count the ones in each word.">
+          <h3>I. The permitted word</h3>
+          <p>The last digit of every word makes the total number of ones even. Which of these may have arrived without error?</p>
+          <div class="tools js"><button>1011</button><button data-ok>1100</button><button>0111</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Worked solution</summary><p>Only the last digit changes. Starting from 11 also takes one flip. With equal priors and a symmetric channel, neither explanation wins.</p></details>
+          <details><summary>Worked solution</summary><p>There are three ones in 1011 and in 0111. In 1100 there are two and the <a href="#controllo">check</a> succeeds. The word might nevertheless have undergone two flips.</p></details>
         </div>
-        <div class="quiz" data-hint="Add up the events with two errors and with three.">
-          <h3>Intermediate · Three independent copies</h3>
-          <p>With p = 0.1 what risk does the final vote have?</p>
+        <div class="quiz" data-hint="Add the events with two flips and with three.">
+          <h3>II. The vote on a stormy night</h3>
+          <p>Each copy is reversed with probability 10%, independently of the others. What is the risk of the vote on three copies?</p>
           <div class="tools js"><button>0.1%</button><button data-ok>2.8%</button><button>10%</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Worked solution</summary><p>Three pairs are worth a total of 0.027. Three bit flips together add 0.001. The probability is 0.028.</p></details>
+          <details><summary>Worked solution</summary><p>The three possible pairs give 0.027 in all, and three flips together 0.001. The sum is 0.028. If a <a href="#rischio">shared fault</a> struck the three copies together, the risk would return to 10%.</p></details>
         </div>
-        <div class="quiz" data-hint="Can you reconstruct the original state?">
-          <h3>Intermediate · A reversed wire</h3>
-          <p>For equally likely inputs and a wire that always flips, how much information does the indicator provide?</p>
-          <div class="tools js"><button>0 bits</button><button>0.5 bits</button><button data-ok>1 bit</button></div>
+        <div class="quiz" data-hint="The position is the sum of the checks that fail.">
+          <h3>III. Two checks in disagreement</h3>
+          <p>In a word of eleven digits checks 2 and 8 fail and the others succeed. Which position should be reversed?</p>
+          <div class="tools js"><button>Position 6</button><button>Position 8</button><button data-ok>Position 10</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Worked solution</summary><p>Reverse the reading to recover the input with certainty. The residual uncertainty is zero, so we gain the full bit.</p></details>
+          <details><summary>Worked solution</summary><p>The sum is 2 + 8 = 10. Position 10 is the only one watched over by the second and fourth <a href="#posizione">checks</a> and by neither of the others. The conclusion assumes a single flip.</p></details>
         </div>
-        <div class="quiz" data-hint="How many independent random decisions did the channel make?">
-          <h3>Advanced · A single disturbance</h3>
-          <p>A shared fault flips all copies together with probability 10%. How often is the majority wrong?</p>
-          <div class="tools js"><button data-ok>10%</button><button>2.8%</button><button>0.1%</button></div>
+        <div class="quiz" data-hint="Invert the readings of the worst light.">
+          <h3>IV. Three lights for one engine</h3>
+          <p>The engine runs for half the time. One light is wrong in 20% of cases, one in 50% and one in 95%. Which reveals the most information on average?</p>
+          <div class="tools js"><button>The first</button><button>The second</button><button data-ok>The third</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Worked solution</summary><p>There is only one decision. If the trouble comes, the majority vote is wrong. The probability remains 10%.</p></details>
+          <details><summary>Worked solution</summary><p>Read backwards, the third is wrong in 5% of cases and reveals 1 − H₂(0.05) ≈ 0.714 bits. The first reveals 1 − H₂(0.2) ≈ 0.278. The second is independent of the engine and reveals nothing. This can be checked in the <a href="#spia">indicator lab</a>.</p></details>
         </div>
         <div class="row js"><output id="score">0 of 4 solved</output><button id="retry">Retry exercises</button></div>
       </section>
       <section id="letture">
-        <h2>Further reading</h2>
-        <p>By compressing, we take away repetitions that the recipient already knows how to predict. To protect the signal, we choose which repetitions to add. The mutual information quantifies how much of the entry remains readable after the passage.</p>
+        <h2>A problem and the sources</h2>
         <div class="bridge">
-          <h3>Further challenge</h3>
-          <p>A channel always flips the transmitted bit. The input is uniform. How much does the output reveal?</p>
-          <details><summary>Check your reasoning</summary><p>Flipping the output determines the input. Uncertainty drops from one bit to zero. Look in MacKay for the conditional entropy that describes this recovery.</p></details>
+          <h3>The other two strips</h3>
+          <p>In the previous chapter the strip from Helion-9 was reduced to ten digits, and that from Vesper-3 was sent in full with an opening digit, making thirteen in all. Determine how many check digits each requires to repair an isolated flip.</p>
+          <details><summary>Check your reasoning</summary><p>For ten digits four checks are enough, since 2⁴ = 16 exceeds 10 + 4 + 1 = 15. The dispatch takes fourteen digits. For thirteen digits four checks would give 16 situations against the 18 to be distinguished. Five are needed, giving 32 ≥ 19, and eighteen digits are sent. Three copies would have taken thirty and thirty-nine respectively.</p></details>
           <p><a href="../mathematica/#voce-mutua">Glossary entry</a> · <a href="../mathematica/#probabilita">Probability</a></p>
         </div>
+        <h3>Historical notes and reading</h3>
+        <p>The Primrose affair is reconstructed from the judgment, which reports the testimony and the sum claimed by the merchant. The failure rates of the relays are those given by Hamming in his paper. The lighthouse line, the door to the dock and the pumps belong to the story of Eidra, and their probabilities were chosen to make the calculations convenient.</p>
         <ul class="sources">
-          <li><a href="{{fonte:mackay}}">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Chapters 8–11. Mutual information, skills and corrector codes.</li>
-          <li><a href="{{fonte:murphy1}}">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. §§ 6.1.4 and 6.3. Entropy conditional and mutual information.</li>
-          <li><a href="{{fonte:murphy2}}">K. P. Murphy · <i>Probabilistic Machine Learning, Advanced Topics</i></a>. § 5.3. Definitions and properties of mutual information.</li>
+          <li><a href="{{fonte:primrose1894}}"><i>Primrose v. Western Union Telegraph Company</i>, 154 U.S. 1 (1894)</a>. The text of the telegram, the conditions on the back of the form and the testimony on the letters <i>a</i> and <i>u</i>.</li>
+          <li><a href="{{fonte:shannon}}">C. E. Shannon · <i>A Mathematical Theory of Communication</i> (1948)</a>. Part II, residual uncertainty, capacity and the noisy-channel theorem.</li>
+          <li><a href="{{fonte:hamming1950}}">R. W. Hamming · <i>Error Detecting and Error Correcting Codes</i> (1950)</a>. §§ 1–3, the relay computers, parity and the number that gives the position of the error.</li>
+          <li><a href="{{fonte:johnson1928}}">J. B. Johnson · <i>Thermal Agitation of Electricity in Conductors</i> (1928)</a>. The measurement of thermal noise.</li>
+          <li><a href="{{fonte:nyquist1928}}">H. Nyquist · <i>Thermal Agitation of Electric Charge in Conductors</i> (1928)</a>. The derivation from thermal equilibrium.</li>
+          <li><a href="{{fonte:shannon1949}}">C. E. Shannon · <i>Communication in the Presence of Noise</i> (1949)</a>. Capacity as a function of bandwidth and power.</li>
+          <li><a href="{{fonte:mackay}}">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. § 1.2 on repetition and Hamming codes, §§ 9.5 and 10.3 on capacity and the theorem, §§ 11.3 and 11.4 on the Gaussian channel and interleaving.</li>
+          <li><a href="{{fonte:polyanskiyWu}}">Y. Polyanskiy, Y. Wu · <i>Information Theory — From Coding to Learning</i> (2022)</a>. § 18.2 on codes chosen at random and § 21.1 on the least energy.</li>
+          <li><a href="{{fonte:floreano}}">D. Floreano, C. Mattiussi · <i>Bio-Inspired Artificial Intelligence</i> (2008)</a>. § 1.16. Analogue and digital signals, noise and capacity.</li>
+          <li><a href="{{fonte:murphy1}}">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. §§ 6.1.4 and 6.3. Conditional entropy and mutual information.</li>
+          <li><a href="{{fonte:murphy2}}">K. P. Murphy · <i>Probabilistic Machine Learning, Advanced Topics</i></a>. §§ 5.3 and 5.5. Properties of mutual information and error-correcting codes.</li>
         </ul>
         <p><a href="#inizio">Back to the top</a> · <a href="../#libro">Book contents</a></p>
         <nav class="step-nav" aria-label="Chapters"><a href="../compressione/">03 · Prediction and compression</a><a class="button primary" href="../apprendimento/">05 · Learning from mistakes</a></nav>
