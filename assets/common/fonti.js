@@ -7,8 +7,8 @@ export const links = Object.freeze({
   gauss1809: 'https://books.google.com/books?id=HKsaAAAAYAAJ',
   lloyd1982:
     'https://web.stanford.edu/class/ee398a/handouts/papers/Lloyd%20-%20Least%20Squares%20Q%20in%20PCM.pdf',
-  quinlan1986: 'https://www.cs.williams.edu/~andrea/cs374/Articles/Quinlan.pdf',
-  bock2008: 'https://emis.univie.ac.at/journals/JEHPS/Decembre2008/Bock.pdf',
+  quinlan1986: 'https://hunch.net/~coms-4771/quinlan.pdf',
+  bock2008: 'https://www.jehps.net/Decembre2008/Bock.pdf',
   rumelhart1986:
     'https://www.cri.minesparis.psl.eu/people/silber/cours/2025/nlp/bib/RumelhartDE1986.pdf',
   baydin2018: 'https://arxiv.org/pdf/1502.05767',
@@ -24,7 +24,7 @@ export const links = Object.freeze({
   oja1982: 'https://hasler.ece.gatech.edu/Courses/MachineLearning/FoundationalPapers/Oja_1982.pdf',
   galton1907: 'https://gwern.net/doc/statistics/prediction/1907-galton.pdf',
   wallis2014: 'https://arxiv.org/abs/1410.3989',
-  boser1992: 'https://classes.engr.oregonstate.edu/eecs/fall2023/ai534-400/extra/boser-1992.pdf',
+  boser1992: 'https://doi.org/10.1145/130385.130401',
   schapire1990: 'https://link.springer.com/content/pdf/10.1023/A:1022648800760.pdf',
   breiman2001: 'https://doi.org/10.1023/A:1010933404324',
   hubel1981: 'https://www.nobelprize.org/uploads/2018/06/hubel-lecture.pdf',

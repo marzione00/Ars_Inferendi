@@ -76,6 +76,6 @@ I testi si trovano in `content/notebooks`, una pagina per lingua, e adoperano le
 ### Ordine di lavoro
 
 1. Una rilettura continua dei quattordici capitoli e dei sei quaderni, per i rimandi e le ripetizioni.
-2. Il riscontro sugli originali delle fonti consultate attraverso riassunti automatici.
+2. Il riscontro sugli originali delle fonti rimaste, cioè Pearson 1894 e 1901, il manuale del Mark I, l’articolo di Boser, Guyon e Vapnik e la scheda di Oberwolfach.
 
-Le notizie storiche consultate attraverso riassunti automatici sono indicate nella [guida storica](HISTORY.md) e vanno riscontrate sugli originali.
+Lo stato del riscontro di ogni fonte è indicato nella [guida storica](HISTORY.md).
