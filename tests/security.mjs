@@ -44,7 +44,7 @@ function checkPage(file) {
     file,
   );
   for (const [tag] of html.matchAll(/<script\b[^>]*>[\s\S]*?<\/script>/gi)) {
-    assert.match(tag, /\ssrc="(?:\.\.\/)*[\w/-]+\.js"[^>]*><\/script>/, file);
+    assert.match(tag, /\ssrc="(?:\.\.\/)*[\w/-]+\.js\?v=[0-9a-f]{16}"[^>]*><\/script>/, file);
   }
   assert.equal((html.match(/<script\b/gi) || []).length, (html.match(/<\/script>/gi) || []).length);
   assert.doesNotMatch(html, /\ssrc="(?:https?:|\/)/i, file);

@@ -46,7 +46,7 @@ for (const [i, [name, ids]] of sections.entries()) {
     const item = pagesById.get(path);
     const url = path + '/';
     const html = read('dist/' + url + 'index.html');
-    const art = [...html.matchAll(/src="fig-([a-z-]+)\.svg"/g)].map((m) => m[1]);
+    const art = [...html.matchAll(/src="fig-([a-z-]+)\.svg\?v=[0-9a-f]{16}"/g)].map((m) => m[1]);
     const deep = routes.filter(([id]) => id === path).map(([, id]) => id);
     quizzes += (html.match(/class="quiz"/g) ?? []).length;
     figures += art.length;

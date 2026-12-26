@@ -7,6 +7,7 @@ import { chapters } from '../assets/indice.js';
 import { volumes } from '../assets/atlante/indice.js';
 import { bits, entropy, binaryEntropy, kl } from '../assets/common/informazione.js';
 import { links } from '../assets/common/fonti.js';
+import { resourceRevision } from '../scripts/risorse.mjs';
 import { plates } from '../scripts/figure/indice.mjs';
 
 assert.equal(bits(0), Infinity);
@@ -31,6 +32,18 @@ function snapshot() {
   );
 }
 const files = snapshot();
+const revision = resourceRevision();
+for (const path of files.keys()) {
+  if (!/\.(js|html)$/.test(path)) continue;
+  const source = readFileSync(path, 'utf8');
+  const links = path.endsWith('.js')
+    ? /['"](\.\.?\/[\w./-]+\.js[^'"]*)['"]/g
+    : /<script [^>]*src="([^"]+)"/g;
+  for (const [, url] of source.matchAll(links)) {
+    assert.ok(url.endsWith('?v=' + revision), path + ' → ' + url);
+    assert.ok(files.has(join(path, '..', url.split('?')[0])), url);
+  }
+}
 execFileSync(process.execPath, ['scripts/build.mjs']);
 assert.deepEqual(snapshot(), files, 'La seconda compilazione ha prodotto risultati diversi');
 const read = (path) => readFileSync(join('dist', path), 'utf8');
@@ -44,9 +57,10 @@ for (const { path } of pages) {
     assert.doesNotMatch(html, /\{\{|\}\}|<!-- misure:/);
     const ids = [];
     for (const [block] of html.matchAll(/<figure class="woodcut">[\s\S]*?<\/figure>/g)) {
-      const [, id] = block.match(/src="fig-([a-z-]+)\.svg"/);
+      const [, id, version] = block.match(/src="fig-([a-z-]+)\.svg\?v=([0-9a-f]{16})"/);
+      assert.equal(version, revision);
       assert.ok(Object.hasOwn(plates, id), id);
-      assert.ok(block.includes('href="fig-' + id + '.svg"'));
+      assert.ok(block.includes('href="fig-' + id + '.svg?v=' + revision + '"'));
       assert.match(block, /loading="lazy".+alt=".{15,}"/);
       assert.match(block, /<figcaption><strong>Fig\. [^<]+<\/strong> .{30,}<\/figcaption>/);
       const svg = read(dir + 'fig-' + id + '.svg');

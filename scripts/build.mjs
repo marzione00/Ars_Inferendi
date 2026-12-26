@@ -13,9 +13,11 @@ import {
   readdirSync,
 } from 'node:fs';
 import assert from 'node:assert/strict';
+import { resourceRevision, versionResources } from './risorse.mjs';
 
 process.chdir(fileURLToPath(new URL('../', import.meta.url)));
-const [language, dir] = process.argv.slice(2);
+const [language, dir, revision = resourceRevision()] = process.argv.slice(2);
+assert.match(revision, /^[a-f0-9]{16}$/);
 if (language) {
   // Un processo per lingua impedisce che i moduli in cache mescolino le edizioni.
   assert.ok(['it', 'en'].includes(language) && /^\.site-[a-zA-Z0-9]+$/.test(dir));
@@ -24,7 +26,7 @@ if (language) {
   for (const [name, source] of render()) {
     const file = join(dir, name);
     mkdirSync(dirname(file), { recursive: true });
-    writeFileSync(file, source, { flag: 'wx' });
+    writeFileSync(file, versionResources(name, source, revision), { flag: 'wx' });
   }
 } else {
   const target = 'dist',
@@ -39,7 +41,10 @@ if (language) {
     } else {
       assert.ok(info.isFile() && !info.isSymbolicLink(), file);
       mkdirSync(join(stage, dirname(file)), { recursive: true });
-      writeFileSync(join(stage, file), readFileSync(file), { flag: 'wx' });
+      const data = /\.(html|js)$/.test(file)
+        ? versionResources(file, readFileSync(file, 'utf8'), revision)
+        : readFileSync(file);
+      writeFileSync(join(stage, file), data, { flag: 'wx' });
     }
   }
   try {
@@ -48,7 +53,7 @@ if (language) {
     for (const name of readdirSync('informazione').filter((n) => /\.(css|js)$/.test(n)))
       copy(join('informazione', name));
     for (const lang of ['it', 'en'])
-      execFileSync(process.execPath, [fileURLToPath(import.meta.url), lang, stage], {
+      execFileSync(process.execPath, [fileURLToPath(import.meta.url), lang, stage, revision], {
         stdio: 'inherit',
       });
     // Conserviamo la distribuzione precedente se la compilazione di una lingua fallisce.
