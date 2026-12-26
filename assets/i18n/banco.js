@@ -3,7 +3,7 @@ import { localize } from './locale.js';
 export const copy = {
   corpusLanguage: localize(
     'Il modello ha studiato frasi italiane. Prova a cambiare il numero del soggetto.',
-    'This model learned from Italian sentences. Compare “il cane” (the dog) with “i cani” (the dogs). The verbs “abbaia” and “abbaiano” mean “barks” and “bark”.',
+    'This model learnt from Italian sentences. Compare “il cane” (the dog) with “i cani” (the dogs). The verbs “abbaia” and “abbaiano” mean “barks” and “bark”.',
   ),
 
   choice: localize('Scelta', 'Choice'),

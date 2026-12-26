@@ -1,5 +1,6 @@
 import { escapeText } from '../common/diagram.js';
 import { copy } from '../i18n/grafica.js';
+import { agree } from '../i18n/locale.js';
 import { tile3 } from '../solidi.js';
 // Diagrammi calcolati a partire dallo stato della simulazione.
 import { series } from './decoder.js';
@@ -16,9 +17,9 @@ export const vec = (a) => '[' + Array.from(a, (x) => fmt(x, 2)).join('  ') + ']'
 export const frame = (name, body, diagram, calc, measures) => ({
   measures,
   name,
-  body,
-  diagram: '<g>' + diagram + '</g>',
-  calc,
+  body: agree(body),
+  diagram: '<g>' + agree(diagram) + '</g>',
+  calc: agree(calc),
 });
 export function text(x, y, s, c = T, size = 20, anchor = 'middle', max = 480) {
   const n = Math.min(size, max / Math.max(1, String(s).length * 0.57));

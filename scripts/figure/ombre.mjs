@@ -481,7 +481,7 @@ export const shades = {
   cambio: figure(
     t(
       'Due aste separate chiedono 4,644 cifre per marea. L’asse e lo scarto ne chiedono 3,907.',
-      'Two separate gauges need 4.644 digits per tide. The axis and the remainder need 3.907.',
+      'Two separate rods need 4.644 digits per tide. The axis and the remainder need 3.907.',
     ),
     t(
       'Le cifre necessarie a trasmettere una marea con un errore quadratico medio di 0,1 per numero, supponendo letture gaussiane. La rotazione ne risparmia 0,737.',
@@ -525,7 +525,7 @@ export const shades = {
   granchi: figure(
     t(
       'L’istogramma dei mille granchi e le due campane trovate a turno, con quote del 43,3% e del 56,7%.',
-      'The histogram of the thousand crabs and the two bells found by turns, with shares of 43.3% and 56.7%.',
+      'The histogram of the thousand crabs and the two bells found in alternation, with shares of 43.3% and 56.7%.',
     ),
     t(
       'Mille granchi di Napoli secondo il rapporto fra la larghezza della fronte e la lunghezza del corpo, nelle classi pubblicate nel 1894. Il tratteggio è la somma delle due campane.',

@@ -1,4 +1,4 @@
-import { localize as t } from '../i18n/locale.js';
+import { agree, localize as t } from '../i18n/locale.js';
 import { pooling } from './visione.js';
 import { ablation, context } from './linguaggio.js';
 import { elbo, divergence, reverse } from './generativi.js';
@@ -52,4 +52,5 @@ const presets = {
     ['4 bit · 60k', 4, {}],
   ],
 };
-for (const [id, lab] of Object.entries(experiments)) lab.presets = presets[id];
+for (const [id, lab] of Object.entries(experiments))
+  lab.presets = presets[id].map(([name, ...rest]) => [agree(name), ...rest]);

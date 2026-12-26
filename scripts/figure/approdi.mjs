@@ -627,7 +627,7 @@ export const landings = {
     ),
     t(
       'Tutte le scelte valgono zero e ciascuna stima sbaglia con uno scarto tipico di uno. In ambra il valore medio della più alta. Chi prende il massimo delle stime crede di guadagnare qualcosa.',
-      'All the choices are worth zero and each estimate errs with a typical deviation of one. In amber the mean value of the highest. Whoever takes the maximum of the estimates believes he is gaining something.',
+      'All the choices are worth zero and each estimate errs with a standard deviation of one. In amber the mean value of the highest. Whoever takes the maximum of the estimates believes he is gaining something.',
     ),
     optimism,
   ),

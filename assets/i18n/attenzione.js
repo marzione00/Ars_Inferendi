@@ -120,7 +120,7 @@ export const copy = {
   causalWeights: localize('Pesi causali', 'Causal weights'),
   centreAndNormalizeThe32Coordinates: localize(
     'Centra le 32 coordinate e dividile per il loro scarto tipico.',
-    'Centre the 32 coordinates and divide them by their typical deviation.',
+    'Centre the 32 coordinates and divide them by their standard deviation.',
   ),
   change: localize('Variazione ', 'Change '),
   changeTheFuture: localize('Modifica il futuro', 'Change the future'),
@@ -142,7 +142,7 @@ export const copy = {
   dotProducts: localize('Prodotti scalari', 'Dot products'),
   eachRowIsAQueryEach: localize(
     'Una riga per ogni query, una colonna per ogni chiave. Dividi i prodotti per la radice di due.',
-    'One row for every query, one column for every key. Divide the products by the root of two.',
+    'One row for every query, one column for every key. Divide the products by the square root of two.',
   ),
   eachWordHasTwoHandAssigned: localize(
     'Ogni parola ha due coordinate, scelte a mano. Le tre tabelle sono le stesse a ogni posizione.',
@@ -219,7 +219,7 @@ export const copy = {
   measureOnTheTestSet: localize('Misura sul test', 'Measure on the test set'),
   multiplyTheChosenQueryForEach: localize(
     'Moltiplica la query scelta per ciascuna chiave e somma i prodotti. I punteggi non sono ancora divisi per la radice.',
-    'Multiply the query chosen by each key and add up the products. The scores have not yet been divided by the root.',
+    'Multiply the query chosen by each key and add up the products. The scores have not yet been divided by the square root.',
   ),
   norm: localize('Norma ', 'Norm '),
   normalizeAgainExpandTo64Coordinates: localize(

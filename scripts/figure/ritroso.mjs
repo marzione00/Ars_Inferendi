@@ -579,11 +579,11 @@ export const backward = {
   contesti: figure(
     t(
       'Con dieci cifre di memoria i taccuini sono 1.024 e le manopole di una piccola rete 25.',
-      'With ten digits of memory there are 1,024 notebooks, and a small network has 25 dials.',
+      'With ten digits of memory there are 1,024 notebooks, and a small network has 25 knobs.',
     ),
     t(
       'I taccuini necessari al crescere della memoria e le manopole di una rete con due stadi nascosti. La scala verticale raddoppia a ogni tratto uguale. Fino a tre cifre la tabella è la più piccola.',
-      'The notebooks required as memory grows, and the dials of a network with two hidden stages. The vertical scale doubles over equal stretches. Up to three digits the table is the smaller of the two.',
+      'The notebooks required as memory grows, and the knobs of a network with two hidden stages. The vertical scale doubles over equal stretches. Up to three digits the table is the smaller of the two.',
     ),
     contexts,
   ),

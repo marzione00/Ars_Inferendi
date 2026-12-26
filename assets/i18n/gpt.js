@@ -201,7 +201,7 @@ export const copy = {
   ),
   itHitsTheCoordinatesAndDivides: localize(
     'Centra le coordinate e dividile per la radice della varianza più ε.',
-    'Centre the coordinates and divide them by the root of the variance plus ε.',
+    'Centre the coordinates and divide them by the square root of the variance plus ε.',
   ),
   lastPosition: localize('Ultima posizione · ', 'Last position · '),
   lessicoAnswers: localize(

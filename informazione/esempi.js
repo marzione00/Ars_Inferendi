@@ -1,4 +1,4 @@
-import { locale } from '../assets/i18n/locale.js';
+import { agree, locale } from '../assets/i18n/locale.js';
 import { copy } from '../assets/i18n/esempi.js';
 import { contest, draws, surprise } from './calcoli.js';
 import { inspect, rank } from '../assets/percorso/modello.js';
@@ -9,7 +9,7 @@ const set = (key, v) => {
   $(key).textContent = v;
 };
 const f = (v, d = 4) => Number(v.toFixed(d)).toLocaleString(locale, { maximumFractionDigits: d });
-const bit = (v, d = 3) => f(v, d) + ' bit';
+const bit = (v, d = 3) => agree(f(v, d) + ' bit');
 
 export function tokenReading(context, verb) {
   const { p } = inspect(context);

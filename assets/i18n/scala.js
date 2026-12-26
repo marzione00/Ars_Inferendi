@@ -155,6 +155,7 @@ export const copy = {
   ),
   gqaQuestion: localize('Quanto spazio resta?', 'How much space is left?'),
   gqaTitle: localize('Registri in comune', 'Registers in common'),
+  oneGroup: localize(' gruppo · ', ' group · '),
   groups: localize(' gruppi · ', ' groups · '),
   inAmberTheQueryAndIn: localize(
     'In ambra la query, in azzurro la chiave. Si spostano insieme e la distanza resta la stessa. Quando coincidono, una copre l’altra.',
@@ -167,8 +168,8 @@ export const copy = {
     'Only U is rounded. Four bytes are needed for the scale. The browser calculates with the reconstructed weights.',
   ),
   keyProjectionsAndAsManyValues: localize(
-    ' chiavi e altrettanti valori per blocco. La nuova query consulta anche le chiavi conservate.',
-    ' keys and as many values per block. The new query consults the keys kept as well.',
+    ', con altrettanti valori. La nuova query consulta anche le chiavi conservate.',
+    ', with as many values. The new query consults the keys kept as well.',
   ),
   mActivePerToken: localize(' M attivi per token', ' M active per token'),
   maximumDifference: localize('Scarto massimo ', 'Largest difference '),
@@ -189,6 +190,7 @@ export const copy = {
   original: localize('Originale', 'Original'),
   originalWeights: localize('Pesi originali', 'Original weights'),
   parameters: localize('Parametri', 'Parameters'),
+  onePosition: localize(' posizione', ' position'),
   positions: localize(' posizioni', ' positions'),
   positions2: localize('Posizioni ', 'Positions '),
   precision: localize('Precisione', 'Precision'),
@@ -207,7 +209,7 @@ export const copy = {
   ),
   quantizzazioneIntro: localize(
     'L’ultima tabella del piccolo GPT si arrotonda a una griglia simmetrica. Una sola scala riconverte gli interi in pesi.',
-    'The last table of the small GPT is rounded to a symmetrical grid. A single scale turns the whole numbers back into weights.',
+    'The last table of the tiny GPT is rounded to a symmetrical grid. A single scale turns the whole numbers back into weights.',
   ),
   quantizzazioneMath: localize(
     'I byte comprendono una scala a 32 bit. La prova non misura il tempo.',
@@ -222,6 +224,7 @@ export const copy = {
     'At which precision does the table become useless?',
   ),
   quantizzazioneTitle: localize('Arrotondare l’ultima tabella', 'Rounding the last table'),
+  oneQueryPerGroup: localize(' query per gruppo', ' query per group'),
   queriesPerGroup: localize(' query per gruppo', ' queries per group'),
   readThePrefix: localize('Leggi il prefisso', 'Read the prefix'),
   reconstruction: localize('Ricostruzione', 'Reconstruction'),
@@ -266,8 +269,8 @@ export const copy = {
     'Bits per token on the test sentences',
   ),
   theDecoderOnlyProjectsTheAdded: localize(
-    'Si calcola soltanto la posizione aggiunta. Si risparmiano ',
-    'Only the position added is calculated. This saves ',
+    'Si calcola soltanto la posizione aggiunta. Chiavi risparmiate in ogni blocco: ',
+    'Only the position added is calculated. Keys saved in every block: ',
   ),
   theoreticalBytes: localize(' byte teorici', ' theoretical bytes'),
   theRouterSelects: localize('. Il router sveglia ', '. The router wakes '),

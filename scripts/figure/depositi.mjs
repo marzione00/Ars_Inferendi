@@ -293,11 +293,11 @@ export const stores = {
   quaranta: figure(
     t(
       'A 16 bit per peso il piccolo GPT occupa 37.180 byte e supera la memoria del 1946. A 8 bit ne occupa 18.620 e vi entra.',
-      'At 16 bits per weight the small GPT takes 37,180 bytes and exceeds the memory of 1946. At 8 bits it takes 18,620 and fits.',
+      'At 16 bits per weight the tiny GPT takes 37,180 bytes and exceeds the memory of 1946. At 8 bits it takes 18,620 and fits.',
     ),
     t(
       'I byte dei 18.560 pesi del piccolo GPT a tre precisioni. Il tratteggio è la memoria progettata a Princeton nel 1946, 4.096 parole di 40 cifre binarie.',
-      'The bytes of the 18,560 weights of the small GPT at three precisions. The dashes mark the memory designed at Princeton in 1946, 4,096 words of 40 binary digits.',
+      'The bytes of the 18,560 weights of the tiny GPT at three precisions. The dashes mark the memory designed at Princeton in 1946, 4,096 words of 40 binary digits.',
     ),
     forty,
   ),
@@ -385,7 +385,7 @@ export const stores = {
     ),
     t(
       'Il costo delle quattro frasi di prova quando tutti i pesi del piccolo GPT sono arrotondati. In orizzontale i bit per peso. Fino a tre l’effetto è piccolo, a due la previsione si guasta.',
-      'The cost of the four test sentences when all the weights of the small GPT are rounded. Across, the bits per weight. Down to three the effect is small, at two the prediction breaks down.',
+      'The cost of the four test sentences when all the weights of the tiny GPT are rounded. Across, the bits per weight. Down to three the effect is small, at two the prediction breaks down.',
     ),
     precisions,
   ),

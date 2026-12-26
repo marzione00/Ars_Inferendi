@@ -4,7 +4,7 @@
       <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; Chapter 07</p>
       <h1>From neurons<br><em>to sequences</em></h1>
       <p class="ask">The Annals of Mneme · The lighthouse lamp</p>
-      <p class="lead">The lighthouse lamp was meant to go out by itself at daybreak. The workshop built a device with two stages, and one hazy morning the lamp stayed lit. The final error was known. Nobody knew which of the two dials had produced it.</p>
+      <p class="lead">The lighthouse lamp was meant to go out by itself at daybreak. The workshop built a device with two stages, and one hazy morning the lamp stayed lit. The final error was known. Nobody knew which of the two knobs had produced it.</p>
       <div class="tools"><a class="button primary" href="#lettura">Start reading</a><a class="button" href="#laboratorio">Open the lab</a></div>
     </div>
     <figure class="clima">
@@ -19,7 +19,7 @@
         <nav aria-label="Contents">
           <a href="#lettura">The stages without instructions</a>
           <a href="#avanti">The lighthouse lamp</a>
-          <a href="#errore">One error and two dials</a>
+          <a href="#errore">One error and two knobs</a>
           <a href="#laboratorio">One morning’s correction</a>
           <a href="#buio">The darkness detector</a>
           <a href="#gemelli">Two identical stages</a>
@@ -47,12 +47,12 @@
       </section>
       <section id="avanti">
         <h2>The lighthouse lamp</h2>
-        <p>The lamp was meant to go out by day, and on foggy mornings the keeper forgot it. The workshop built him a device. A photocell measured the light on a scale from zero to one. A first stage multiplied the reading by a weight and derived an intermediate value from it. A second multiplied the intermediate value by another weight and announced the probability that it was day. The two weights were set with two dials.</p>
+        <p>The lamp was meant to go out by day, and on foggy mornings the keeper forgot it. The workshop built him a device. A photocell measured the light on a scale from zero to one. A first stage multiplied the reading by a weight and derived an intermediate value from it. A second multiplied the intermediate value by another weight and announced the probability that it was day. The two weights were set with two knobs.</p>
         <p>Each stage applied to its own product the <a href="../apprendimento/#fiducia">sigmoid</a>, which brings any number between zero and one. Write x for the light, h for the intermediate value and q for the probability announced.</p>
-        <div class="formula-box"><div class="eq"><button type="button" data-term="The intermediate value, also called the activation. It lies between zero and one.">h</button> = σ(<button type="button" data-term="Weight of the first stage, set by the first dial.">w</button> x) &nbsp; &nbsp; <button type="button" data-term="Probability that it is day, announced by the second stage.">q</button> = σ(<button type="button" data-term="Weight of the second stage, set by the second dial.">v</button> h)</div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="The intermediate value, also called the activation. It lies between zero and one.">h</button> = σ(<button type="button" data-term="Weight of the first stage, set by the first knob.">w</button> x) &nbsp; &nbsp; <button type="button" data-term="Probability that it is day, announced by the second stage.">q</button> = σ(<button type="button" data-term="Weight of the second stage, set by the second knob.">v</button> h)</div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
         {{figura:cascata}}
         <p>Only q had a meaning fixed beforehand. The value h is a number between zero and one as well, and nobody had said what it was to represent. This is the condition of the hidden units, reduced to a single specimen.</p>
-        <p>The dials were set to 1 and to −1. One hazy morning the photocell read 0.8.</p>
+        <p>The knobs were set to 1 and to −1. One hazy morning the photocell read 0.8.</p>
         <div class="sheet"><table>
           <thead><tr><th scope="col">Step</th><th scope="col">Calculation</th><th scope="col">Result</th></tr></thead><tbody>
           <tr><th scope="row">First product</th><td>1 · 0.8</td><td>0.8</td></tr>
@@ -63,12 +63,12 @@
         <p>For the device the probability that it was day was 33.4%, and the lamp stayed lit. The keeper noted in the register that the sun had been up for two hours.</p>
       </section>
       <section id="errore">
-        <h2>One error and two dials</h2>
-        <p>The device is charged with the <a href="../informazione/#sorpresa">surprise</a> of the outcome, −log₂ q, which here is 1.582 bits. An announcement of 50% would have cost one bit. The error shows itself at the output, and both dials have contributed to it.</p>
-        <p>For the second, the reasoning already used for the <a href="../apprendimento/#pendenza">force of the wind</a> is enough. The final stage receives a positive number and multiplies it by −1. If the weight becomes less negative the probability of day increases. The first dial acts from a distance. Turning it up raises the intermediate value, which is then multiplied by a negative number, and the probability falls. The first dial should therefore be turned down while the second is turned up.</p>
+        <h2>One error and two knobs</h2>
+        <p>The device is charged with the <a href="../informazione/#sorpresa">surprise</a> of the outcome, −log₂ q, which here is 1.582 bits. An announcement of 50% would have cost one bit. The error shows itself at the output, and both knobs have contributed to it.</p>
+        <p>For the second, the reasoning already used for the <a href="../apprendimento/#pendenza">force of the wind</a> is enough. The final stage receives a positive number and multiplies it by −1. If the weight becomes less negative the probability of day increases. The first knob acts from a distance. Turning it up raises the intermediate value, which is then multiplied by a negative number, and the probability falls. The first knob should therefore be turned down while the second is turned up.</p>
         <p class="prompt">Move one weight at a time by a little, leaving the other where it is, and compare the two losses on either side of the starting point. The two slopes have opposite signs.</p>
         <figure class="panel compare" data-demo="generazione">
-          <div class="strip">One dial at a time</div>
+          <div class="strip">One knob at a time</div>
           <div class="interactive js"></div>
           <figcaption>Horizontally the displacement of the chosen weight, vertically the loss in bits. The slope is found from two measurements and compared with the one calculated backwards.</figcaption>
         </figure>
@@ -102,8 +102,8 @@
       </section>
       <section id="buio">
         <h2>The darkness detector</h2>
-        <p>The following night the lamp went out. With the photocell at zero the device announced day with a probability of 86.3%. It had been corrected on a single morning, and it had been taught to announce day. There was, however, an internal reason as well. The value h is always positive, so the sign of v decides on which side of 50% every announcement falls. No position of the two dials could tell day from night.</p>
-        <p>It was the drawback of the <a href="../apprendimento/#calma">line through the origin</a>. The workshop added a constant term to the final stage, set by a third dial.</p>
+        <p>The following night the lamp went out. With the photocell at zero the device announced day with a probability of 86.3%. It had been corrected on a single morning, and it had been taught to announce day. There was, however, an internal reason as well. The value h is always positive, so the sign of v decides on which side of 50% every announcement falls. No position of the two knobs could tell day from night.</p>
+        <p>It was the drawback of the <a href="../apprendimento/#calma">line through the origin</a>. The workshop added a constant term to the final stage, set by a third knob.</p>
         <div class="eq">q = σ(v h + c)</div>
         <p>The correction of the new term is the error signal itself, as though its input were always one. They began again from the start, with c equal to zero, alternating a morning with light 0.8 and a moonlit night with light 0.1.</p>
         <div class="sheet"><table>
@@ -122,7 +122,7 @@
       </section>
       <section id="gemelli">
         <h2>Two identical stages</h2>
-        <p>To recognise fog as well, the workshop designed a device with two intermediate stages side by side. An apprentice proposed starting with all the dials in the same position. The foreman refused. Two stages with equal weights produce the same value, receive the same error signal and undergo the same correction. They would remain equal for ever, and two equal units are worth no more than one.</p>
+        <p>To recognise fog as well, the workshop designed a device with two intermediate stages side by side. An apprentice proposed starting with all the knobs in the same position. The head of the workshop refused. Two stages with equal weights produce the same value, receive the same error signal and undergo the same correction. They would remain equal for ever, and two equal units are worth no more than one.</p>
         <p>The experiment on symmetric strips lets us measure the difference. We have repeated it two hundred times with the rules of 1986, from random weights between −0.3 and 0.3. In 193 cases the network placed all 64 strips on the right side of 50% within twenty thousand passes. Half of the successful trials needed fewer than 2,330. With the same initial weights given to the two units, none of the two hundred trials succeeded.</p>
         {{figura:pesi}}
         <p>Chance serves here to break a tie. In the strips composed soon afterwards for the lookouts it was to have a different task.</p>
@@ -148,7 +148,7 @@
         <p>The lookouts noticed that the practice strips of Nereide-7 were less regular than the real ones. The first, 001010011010, repeats a digit three times. The defect came from the notebooks. After eleven transitions the initial tally is still worth one eighth in one row and one seventh in the other. A strip of twelve digits contains at least one repetition with a probability of 79.2%. After 720 regular readings the probability would have fallen to 3.0%. A machine taught on few examples composes its own doubts too.</p>
         {{figura:esercizi}}
         <details data-depth="3"><summary>The compressor read backwards</summary>
-          <p>The code of the <a href="../compressione/#intervallo">interval</a> turns a probable strip into a few digits. The same decoder, fed with tosses of a coin, returns strips with the probabilities foreseen by the notebooks, and uses almost the smallest possible number of tosses (<a href="{{fonte:mackay}}">MacKay, § 6.3</a>).</p>
+          <p>The <a href="../compressione/#intervallo">interval code</a> turns a probable strip into a few digits. The same decoder, fed with tosses of a coin, returns strips with the probabilities foreseen by the notebooks, and uses almost the smallest possible number of tosses (<a href="{{fonte:mackay}}">MacKay, § 6.3</a>).</p>
           <p>In the long run the notebooks of Nereide-7 write a zero in 49.5% of cases. The entropies of the two rows are 0.544 and 0.592 bits, and the weighted mean is 0.568. A thousand practice digits therefore need about 568 tosses on average, plus a small supplement. The wheel would need many more, since every number drawn carries more digits than the choice makes use of.</p>
         </details>
       </section>
@@ -162,7 +162,7 @@
           <p>The last factor may depend on everything that comes before. Keeping only the digit immediately preceding is a hypothesis, that of first-order <a href="../compressione/#lettura">Markov</a> models (<a href="{{fonte:murphy2}}">Murphy, § 2.6</a>). The chain rule remains valid even when the hypothesis is false.</p>
         </details>
         <p>The director wanted a single pair of notebooks for all the stations. The clerk brought together in it the strip of Nereide-7 and that of Helion-9, 000000111111. After a one the first goes on five times with zero, the second five times with one. The notebook, which keeps only the last digit, could do no more than declare one half. With two digits of memory the ambiguity almost disappears. After 11 there is always a one, after 01 there is a zero five times in six. On the two strips together the mean uncertainty about the next digit falls from 0.989 to 0.376 bits.</p>
-        <p>Every digit of memory doubles the notebooks. With ten of them 1,024 are needed, and in an archive of a few strips almost all would stay blank. A network offers another way. It receives the last ten digits, combines them in two hidden stages and announces a probability. There are 25 dials, constant terms included. Contexts never met before thus receive a prediction, drawn from those that activate the same stages. The price is that many tables can no longer be represented, and which distinctions to keep is decided by the final error.</p>
+        <p>Every digit of memory doubles the notebooks. With ten of them 1,024 are needed, and in an archive of a few strips almost all would stay blank. A network offers another way. It receives the last ten digits, combines them in two hidden stages and announces a probability. There are 25 knobs, constant terms included. Contexts never met before thus receive a prediction, drawn from those that activate the same stages. The price is that many tables can no longer be represented, and which distinctions to keep is decided by the final error.</p>
         {{figura:contesti}}
         <details data-depth="3"><summary>More than two symbols</summary>
           <p>When there are many possible symbols the network produces a score for each, and the softmax function turns the scores into probabilities.</p>

@@ -3,12 +3,12 @@
     <div>
       <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; Chapter 04</p>
       <h1>Signal<br><em>and noise</em></h1>
-      <p class="ask">The annals of Mneme · The digits restored</p>
+      <p class="ask">The Annals of Mneme · The digits restored</p>
       <p class="lead">The spoilt card from Nereide-7 lay on the clerk’s desk for three days. Until then he had thought the reduction of twelve readings to seven digits the finest achievement of his administration. A single one of them, altered on the line, had been enough to stop the tide.</p>
       <div class="tools"><a class="button primary" href="#lettura">Start reading</a><a class="button" href="#laboratorio">Go to the lab</a></div>
     </div>
     <figure class="clima">
-      <img src="tavola.svg" width="640" height="286" alt="The first antenna transmits 111. A disturbance reverses the central bit and the second antenna receives 101.">
+      <img src="tavola.svg" width="640" height="286" alt="The first antenna transmits 111. A disturbance flips the central bit and the second antenna receives 101.">
       <figcaption><div><strong>Sent</strong><span>Three copies · 111</span></div><div><strong>Received</strong><span>One error · 101</span></div></figcaption>
     </figure>
   </header>
@@ -93,7 +93,7 @@
       <section id="rischio">
         <h2>From a single error to the mean risk</h2>
         <p>In the lab we decide which copies to alter. The officer in charge of the dock wished to know how often the board would lie in the course of a year. Let <i>p</i> be the probability that any one copy is reversed. The vote fails if two or three copies are altered. In the first case the intact copy may be the first, the second or the third. In the second there is only one way of losing them all.</p>
-        <div class="formula-box"><div class="eq"><button type="button" data-term="Probability that the final vote reconstructs the opposite digit.">P(error)</button> = <button type="button" data-term="Three possible places for the intact copy. The other two are reversed.">3p²(1−p)</button> + <button type="button" data-term="All the copies are reversed. Comparing them reveals nothing.">p³</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="Probability that the final vote reconstructs the opposite digit.">P(error)</button> = <button type="button" data-term="Three possible places for the intact copy. The other two are flipped.">3p²(1−p)</button> + <button type="button" data-term="All the copies are flipped. Comparing them reveals nothing.">p³</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
         <p>When <i>p</i> is one tenth, the first term is 0.027 and the second 0.001. The board lies in 2.8% of cases. In a thousand signals we expect 28 wrong verdicts instead of 100, obtained at the price of three thousand digits.</p>
         <figure class="panel compare" data-demo="comunicazione">
           <div class="strip">One copy and three copies</div>
@@ -144,7 +144,7 @@
         <p>In the basin at Nereide-7 the pumps came on at high water and stopped at low. Their engine ran for half the time. When the corresponding indicator was installed on the board at Mneme, the workman crossed the wires. With the engine running the light was always off, and with the engine at rest it was always on.</p>
         {{figura:pompa}}
         <p>The inspector noted that the indicator was wrong in every single case and proposed its removal. The lookout objected. For weeks he had been reading the light backwards and had never made a mistake. An indicator governed by the toss of a coin would have proved the inspector only half right, and would have been entirely useless. The frequency of errors, then, does not measure how much is learnt from a reading.</p>
-        <p>Before we look at the board the two states of the engine are equally probable, and one bit is wanting to know them. After the reading some uncertainty remains, calculated as the mean of the uncertainties left by each of the two indications. The difference, which in the <a href="../informazione/#canale">first chapter</a> we called <strong>mutual information</strong>, is the mean gain from a reading.</p>
+        <p>Before we look at the board the two states of the engine are equally probable, and one bit is needed to know them. After the reading some uncertainty remains, calculated as the mean of the uncertainties left by each of the two indications. The difference, which in the <a href="../informazione/#canale">first chapter</a> we called <strong>mutual information</strong>, is the mean gain from a reading.</p>
         <div class="formula-box"><div class="eq"><button type="button" data-term="Bits that reading the indicator Y reveals on average about the engine X.">I(X,Y)</button> = <button type="button" data-term="Initial uncertainty about the engine, equal to one bit if the two states are equally probable.">H(X)</button> − <button type="button" data-term="Mean of the residual uncertainties, one for each indication of the light, weighted by how often it appears.">H(X ∣ Y)</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
         <figure class="panel lab" data-lesson="mutua">
           <div class="strip">The engine and the indicator <span class="position"></span></div>
@@ -256,10 +256,10 @@
         <div class="bridge">
           <h3>The other two strips</h3>
           <p>In the <a href="../compressione/">previous chapter</a> the strip from Helion-9 was reduced to ten digits, and that from Vesper-3 was sent in full with an opening digit, making thirteen in all. Determine how many check digits each requires to repair an isolated flip.</p>
-          <details><summary>Check your reasoning</summary><p>For ten digits four checks are enough, since 2⁴ = 16 exceeds 10 + 4 + 1 = 15. The dispatch takes fourteen digits. For thirteen digits four checks would give 16 situations against the 18 to be distinguished. Five are needed, giving 32 ≥ 19, and eighteen digits are sent. Three copies would have taken thirty and thirty-nine respectively.</p></details>
+          <details><summary>Compare your reasoning</summary><p>For ten digits four checks are enough, since 2⁴ = 16 exceeds 10 + 4 + 1 = 15. The dispatch takes fourteen digits. For thirteen digits four checks would give 16 situations against the 18 to be distinguished. Five are needed, giving 32 ≥ 19, and eighteen digits are sent. Three copies would have taken thirty and thirty-nine respectively.</p></details>
           <p><a href="../mathematica/#voce-mutua">Glossary entry</a> · <a href="../mathematica/#probabilita">Probability</a></p>
         </div>
-        <h3>Historical notes and reading</h3>
+        <h3>Historical notes and further reading</h3>
         <p>The Primrose affair is reconstructed from the judgment, which reports the testimony and the sum claimed by the merchant. The failure rates of the relays are those given by Hamming in his paper. The lighthouse line, the door to the dock and the pumps belong to the story of Eidra, and their probabilities were chosen to make the calculations convenient.</p>
         <ul class="sources">
           <li><a href="{{fonte:primrose1894}}"><i>Primrose v. Western Union Telegraph Company</i>, 154 U.S. 1 (1894)</a>. The text of the telegram, the conditions on the back of the form and the testimony on the letters <i>a</i> and <i>u</i>.</li>

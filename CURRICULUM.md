@@ -77,6 +77,6 @@ I testi si trovano in `content/notebooks`, una pagina per lingua, e adoperano le
 
 1. Il riscontro sugli originali delle fonti rimaste, cioè Pearson 1894 e 1901, il manuale del Mark I, l’articolo di Boser, Guyon e Vapnik e la scheda di Oberwolfach.
 
-La rilettura continua dei quattordici capitoli, dei sei quaderni e dei testi dei laboratori è stata compiuta sull’italiano. L’inglese dei laboratori è stato letto accanto all’italiano. Quello dei capitoli è stato confrontato blocco per blocco nella struttura, nei numeri, nei collegamenti e nel numero delle frasi.
+I quattordici capitoli, i sei quaderni e i testi dei laboratori sono stati letti di seguito in italiano e in inglese. La lettura comprende i suggerimenti degli esercizi, le spiegazioni dei termini nelle formule, le didascalie e le descrizioni delle figure. Le etichette composte dal programma sono controllate in ogni fotogramma da `tests/edition.mjs`, che in inglese verifica il plurale delle unità e le virgolette.
 
 Lo stato del riscontro di ogni fonte è indicato nella [guida storica](HISTORY.md).

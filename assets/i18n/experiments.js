@@ -258,6 +258,7 @@ export const copy = {
   ),
   remainingUncertainty: localize('Incertezza residua · ', 'Remaining uncertainty · '),
   cases: localize(' casi', ' cases'),
+  oneCase: localize('1 caso', '1 case'),
   engineOff: localize('Motore spento', 'Engine off'),
   engineOn: localize('Motore acceso', 'Engine on'),
   indicatorLit20Cases: localize('Spia accesa · 20 casi', 'Indicator lit · 20 cases'),
@@ -326,6 +327,7 @@ export const copy = {
     'Divide the signals in each group by the total number of signals. The result also depends on how many trials were dry.',
   ),
   recalculateTheShares: localize('Ricalcola le quote', 'Recalculate the shares'),
+  oneSignal: localize(' scatto', ' signal'),
   signalSuffix: localize(' scatti', ' signals'),
   relayRates: localize(
     'Il relè scatta nel 10% delle prove asciutte e nel 30% di quelle con pioggia. Somma gli scatti delle due serie.',

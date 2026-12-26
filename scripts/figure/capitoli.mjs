@@ -250,7 +250,7 @@ export const chapters = {
     ),
     t(
       'Fra gli avvisi della sala di lettura la scheda F2 documenta l’apertura del martedì. La medesima scheda non permette di stabilire l’orario della domenica.',
-      'Among the notices of the reading room, card F2 documents the opening on Tuesday. The same card does not settle the hours of Sunday.',
+      'Among the notices of the reading room, card F2 documents the opening on Tuesday. The same card does not settle the opening time on Sunday.',
     ),
     archives,
   ),

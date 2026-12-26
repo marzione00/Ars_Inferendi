@@ -39,11 +39,11 @@
 
       <section id="lettura">
         <h2>An examination passed</h2>
-        <p>Towards the middle of the nineteen-nineties Adrian Thompson, at the University of Sussex, let an evolutionary algorithm choose the connections of a hundred cells in a reconfigurable circuit. The circuit had to tell two signals apart, one of a thousand oscillations per second, the other of ten thousand. The arrangements that distinguished them best were kept, variants were derived from them, and the process began again. By about generation 4,100 the last errors had disappeared too (<a href="{{fonte:thompson1997}}">Thompson, 1997</a>).</p>
+        <p>Towards the middle of the 1990s Adrian Thompson, at the University of Sussex, let an evolutionary algorithm choose the connections of a hundred cells in a reconfigurable circuit. The circuit had to tell two signals apart, one of a thousand oscillations per second, the other of ten thousand. The arrangements that distinguished them best were kept, variants were derived from them, and the process began again. By about generation 4,100 the last errors had disappeared too (<a href="{{fonte:thompson1997}}">Thompson, 1997</a>).</p>
         {{figura:cellette}}
         <p>Nobody had provided a clock, and the circuit did without one. Not even its author managed to explain fully how it worked. When the temperature left the range met during selection, or when the same arrangement was transferred to another area of the device, its performance worsened. Selection had rewarded the passing of the examination, in the conditions in which the examination was held.</p>
         <p>At Mneme the large machine predicted the next word better than any archivist. It was what had been asked of it. Questioned about the hours of the reading room, it added more questions, since in the minutes of the Council questions were followed by other questions. To make an assistant of it the examination had to be changed.</p>
-        <p>For the trials the notice hung on the door of the room was chosen. On Monday it was closed, on Tuesday it opened at 9, on Wednesday at 10. Of Sunday the notice did not speak. Almost the whole chapter takes place between only two answers, “9” and “10”, so that every calculation can be done again by hand.</p>
+        <p>For the trials the workshop chose the notice that hung on the door of the room. On Monday it was closed, on Tuesday it opened at 9, on Wednesday at 10. Of Sunday the notice did not speak. Almost the whole chapter takes place between only two answers, “9” and “10”, so that every calculation can be done again by hand.</p>
       </section>
       <section id="laboratorio">
         <h2>The right answer for Tuesday</h2>
@@ -59,7 +59,7 @@
         </figure>
         {{nota:sft}}
         {{figura:tiro}}
-        <p>Five corrections on Tuesday bring the cost of that answer from 1 to 0.351 bits. At the same time the right answer for Wednesday rises to 2.212. With a single weight, what is granted to one day is taken from the other. To learn both hours the correction must depend on the question.</p>
+        <p>Five corrections on Tuesday bring the cost of that answer from 1 to 0.351 bits. At the same time the right answer for Wednesday rises to 2.212. With a single weight, what is granted to one day is taken from the other. To learn both opening times the correction must depend on the question.</p>
         <details data-depth="2" open><summary>The account of the two days</summary>
           <p>The probability of “9” is σ(<i>b</i>). With <i>b</i> = ln 3 it is 3/4. Tuesday costs −log₂(3/4) ≈ 0.415 bits and Wednesday −log₂(1/4) = 2 bits. The mean, 1.208 bits, exceeds that of the start, which was one bit.</p>
         </details>
@@ -138,7 +138,7 @@
           {{confronto:rag}}
           <figcaption>The notice for Tuesday saves 0.807 bits, from 1 to 0.193. That for Wednesday costs two more.</figcaption>
         </figure>
-        <p>The number says how far the sheet has made the answer predictable. Whether it really supports it is established by reading the day and the hour on it.</p>
+        <p>The number says how far the sheet has made the answer predictable. Whether it really supports it is established by reading the day and the time on it.</p>
       </section>
       <section id="controllo">
         <h2>Seven answers</h2>
@@ -151,11 +151,11 @@
         </figure>
         {{nota:verifica}}
         {{figura:verdetti}}
-        <p>Of seven answers only two were without blemish. One gave 9 o’clock for Tuesday and cited the right notice. The other, about Sunday, said that the day was not indicated. The fourth had kept silent although it had the document before its eyes, and the clerk marked it wrong just like a false hour.</p>
+        <p>Of seven answers only two were without blemish. One gave 9 o’clock for Tuesday and cited the right notice. The other, about Sunday, said that the day was not indicated. The fourth had kept silent although it had the document before its eyes, and the clerk marked it wrong just like a false time.</p>
       </section>
       <section id="soglia">
         <h2>Four hours on the road</h2>
-        <p>It remained to decide when to keep silent. The lookout of the lighthouse took four hours to go to Mneme and back. Sending her to a closed door cost four hours. Answering “I do not know, ask the porter” cost one, the time to find the porter.</p>
+        <p>It remained to decide when to keep silent. The lookout of the lighthouse took four hours to go to Mneme and back. Sending him to a closed door cost four hours. Answering “I do not know, ask the porter” cost one, the time to find the porter.</p>
         <div class="formula-box"><div class="eq"><button type="button" data-term="Mean cost of answering, in hours, if the answer is right with probability p.">4 (1 − p)</button> &lt; <button type="button" data-term="Cost of abstaining, in hours.">1</button> ⇔ p &gt; 3/4</div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
         {{figura:rifiuto}}
         <p>With the notice for Tuesday <i>p</i> is 7/8 and answering costs half an hour on average. Without a notice <i>p</i> is one half and it costs two. It is better to answer in the first case and to keep silent in the second. The threshold depends on the two costs, and changes with whoever asks (<a href="{{fonte:murphy1}}">Murphy, § 5.1</a>).</p>
@@ -209,10 +209,10 @@
           <h3>What the tape is worth</h3>
           <p>With the summary every date has probability 1/30. Giving a wrong one costs four hours, abstaining one. How much does guessing cost on average? How many hours is it worth spending, at most, to have the tape sent, if after reading it one answers without error?</p>
           <details><summary>Compare your reasoning</summary><p>Guessing costs 4 · 29/30 ≈ 3.87 hours, and so without the tape it is better to abstain, at the cost of one hour. With the tape the cost falls to zero. The tape is worth at most one hour, although it carries almost five bits. The value of a document depends on the decision it allows one to change.</p></details>
-          <p><a href="../mathematica/#voce-rag">Glossary entry</a> · <a href="../informazione/#lettura">Where the tale had begun</a></p>
+          <p><a href="../mathematica/#voce-rag">Glossary entry</a> · <a href="../informazione/#lettura">Where the story had begun</a></p>
         </div>
         <h3>Historical notes and further reading</h3>
-        <p>On Thompson’s circuit the sources differ in one detail. The first article reports trials of temperature and of displacement on the same device, the textbook by Floreano and Mattiussi, which cites later work, also those on another specimen. The probabilities of the visitors, the rewards and the costs in hours are chosen for the example, and the updates of the labs concern a single answer out of two. The reading room, the visitors and the delegates belong to the tale of Eidra.</p>
+        <p>On Thompson’s circuit the sources differ in one detail. The first article reports trials of temperature and of displacement on the same device, the textbook by Floreano and Mattiussi, which cites later work, also those on another specimen. The probabilities of the visitors, the rewards and the costs in hours are chosen for the example, and the updates of the labs concern a single answer out of two. The reading room, the visitors and the delegates belong to the story of Eidra.</p>
         <ul class="sources">
           <li><a href="{{fonte:thompson1997}}">A. Thompson · <i>An Evolved Circuit, Intrinsic in Silicon, Entwined with Physics</i> (1997)</a>. The circuit that tells two frequencies apart.</li>
           <li><a href="{{fonte:floreano}}">D. Floreano, C. Mattiussi · <i>Bio-Inspired Artificial Intelligence</i></a>. § 1.19.3 on the evolved circuit, § 6.6.3 on learning by imitation.</li>

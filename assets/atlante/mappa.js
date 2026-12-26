@@ -28,7 +28,7 @@ export function shelf() {
     [
       'How much does distance from a boundary matter?',
       'What survives a projection?',
-      'How can you recognize a moving edge?',
+      'How can you recognise a moving edge?',
       'What can a network learn from noise?',
       'How does a reward change a choice?',
       'How many bits does a population under selection acquire?',

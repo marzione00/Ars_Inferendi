@@ -6,7 +6,7 @@ import { network, initial } from './rete.js';
 import { models } from './modelli.js';
 import { maths } from './matematica.js';
 import { fmt } from '../percorso/grafica.js';
-import { localize as t } from '../i18n/locale.js';
+import { agree, localize as t } from '../i18n/locale.js';
 import { machines } from './indice.js';
 
 function inspect(panel, { measures }, pos) {
@@ -21,7 +21,7 @@ function inspect(panel, { measures }, pos) {
   cost.textContent =
     pos < 3
       ? t('Esito nascosto', 'Outcome hidden')
-      : fmt(before.loss) + ' bit' + (pos === 5 ? ' → ' + fmt(after.loss) + ' bit' : '');
+      : agree(fmt(before.loss) + ' bit' + (pos === 5 ? ' → ' + fmt(after.loss) + ' bit' : ''));
 }
 const extras = { ...experiments, ...models, ...maths, neuroni: { ...network, inspect } };
 for (const el of document.querySelectorAll('.lab')) {

@@ -331,7 +331,7 @@ export const first = {
   contributi: figure(
     t(
       'Entropia binaria per probabilità di pioggia pari al 50, 10 e 1 per cento.',
-      'Binary entropy for rain probabilities of 50, 10 and 1 percent.',
+      'Binary entropy for rain probabilities of 50, 10 and 1 per cent.',
     ),
     t(
       'Contributi alla sorpresa media della pioggia, in azzurro, e del sole, in ocra. A Helion-9 la rarità della pioggia ne riduce il peso nella media.',

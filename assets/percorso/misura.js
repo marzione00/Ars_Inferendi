@@ -1,3 +1,4 @@
+import { agree } from '../i18n/locale.js';
 import { copy } from '../i18n/misura.js';
 import { evaluate, test } from './decoder.js';
 import { w } from './modello.js';
@@ -41,7 +42,7 @@ export function cronometro(root, field, stop) {
       }
     }
     const [a, c] = samples.map((v) => fmt(v.sort((x, y) => x - y)[3], 2));
-    out.textContent = copy.original + a + copy.msRestoredFrom + b + ' bit ' + c + ' ms';
+    out.textContent = copy.original + a + copy.msRestoredFrom + agree(b + ' bit') + ' ' + c + ' ms';
     button.disabled = false;
   };
 }

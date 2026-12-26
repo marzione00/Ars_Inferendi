@@ -1,5 +1,5 @@
 import { mountBench, mountReceiver, mountArchive } from './banco.js';
-import { locale } from '../assets/i18n/locale.js';
+import { agree, locale } from '../assets/i18n/locale.js';
 import { copy } from '../assets/i18n/capitolo.js';
 import { mountMachine } from './macchina.js';
 import { illustrate } from './esempi.js';
@@ -14,7 +14,7 @@ const set = (s, v) => {
   $(s).textContent = v;
 };
 const fmt = (x, n = 3) => Number(x.toFixed(n)).toLocaleString(locale, { maximumFractionDigits: n });
-const bits = (x, n) => (Number.isFinite(x) ? fmt(x, n) + ' bit' : copy.impossible);
+const bits = (x, n) => (Number.isFinite(x) ? agree(fmt(x, n) + ' bit') : copy.impossible);
 const terms = [
   copy.iXIsTheBitSurprise,
   copy.theLogarithmOnBaseTwoCounts,
@@ -124,7 +124,7 @@ sequence('drawer', 3, (n) => {
         '<div class="' +
         (i === n ? 'now' : i > n ? 'future' : '') +
         '"><b>' +
-        (i ? i + ' bit' : copy.start) +
+        (i ? agree(i + ' bit') : copy.start) +
         '</b>' +
         cells +
         '</div>'
@@ -333,7 +333,7 @@ function encode() {
       )
       .join('');
   }
-  set('#length', code.length + ' bit');
+  set('#length', agree(code.length + ' bit'));
   set('#rainy-day', (wetDay ? copy.remove : copy.add) + copy.rainOnDay12);
   $('#rainy-day').setAttribute('aria-pressed', String(wetDay));
   set('#sent', wetDay ? copy.thePrefix1SignalsThatThirty : copy.aSingleZeroStandsForThirty);

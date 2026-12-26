@@ -39,10 +39,10 @@
 
       <section id="lettura">
         <h2>The edge of a glass slide</h2>
-        <p>Towards the end of the fifties David Hubel and Torsten Wiesel were trying to understand what the cells in the visual cortex of a cat respond to. They projected light and dark spots on the retina, and for a month had obtained almost nothing. One day, after hours of silence, a cell began to fire violently while they were inserting a slide in the ophthalmoscope that projected the spots. The painted spot had nothing to do with it. The edge of the glass cast a thin line of shadow, and the cell responded to that line only if it had a certain inclination (<a href="{{fonte:hubel1981}}">Hubel, 1981</a>).</p>
+        <p>Towards the end of the 1950s David Hubel and Torsten Wiesel were trying to understand what the cells in the visual cortex of a cat respond to. They projected light and dark spots on the retina, and for a month had obtained almost nothing. One day, after hours of silence, a cell began to fire violently while they were inserting a slide in the ophthalmoscope that projected the spots. The painted spot had nothing to do with it. The edge of the glass cast a thin line of shadow, and the cell responded to that line only if it had a certain inclination (<a href="{{fonte:hubel1981}}">Hubel, 1981</a>).</p>
         <p>The area of the retina on which a cell depends is called its <strong>receptive field</strong>. In the cells that Hubel and Wiesel called simple it is divided into parallel strips, some of which excite and others inhibit. Diffuse light touches them all and has no effect. A bar that coincides with a single strip has a great deal.</p>
         {{figura:fessura}}
-        <p>The port of Nereide-7 had installed a row of photocells along the pier. When a hull passed in front of the first ones, these stayed in shadow. The lookout wished to know where the ship began. In the evening, with a weaker light, the thresholds set in the morning reported ships everywhere. The workshop decided to compare every photocell with its neighbour.</p>
+        <p>The harbour of Nereide-7 had installed a row of photocells along the pier. When a hull passed in front of the first ones, these stayed in shadow. The lookout wished to know where the ship began. In the evening, with a weaker light, the thresholds set in the morning reported ships everywhere. The workshop decided to compare every photocell with its neighbour.</p>
       </section>
       <section id="cnn">
         <h2>Two weights for the whole pier</h2>
@@ -56,18 +56,18 @@
           <figcaption>With three columns in shadow the third output lights up. The same pair of weights has been used five times.</figcaption>
         </figure>
         {{nota:cnn}}
-        <p>The operation is called <strong>convolution</strong>, and the networks that use it convolutional networks, or <strong>CNN</strong> (<a href="{{fonte:murphy1}}">Murphy, § 14.2.1</a>). An ordinary layer from six inputs to five outputs would have thirty weights. Here there are two, and what is learned at one point of the pier holds for all the others.</p>
+        <p>The operation is called <strong>convolution</strong>, and the networks that use it convolutional networks, or <strong>CNN</strong> (<a href="{{fonte:murphy1}}">Murphy, § 14.2.1</a>). An ordinary layer from six inputs to five outputs would have thirty weights. Here there are two, and what is learnt at one point of the pier holds for all the others.</p>
         {{figura:cnn}}
         <p>By stacking nine rows the workshop obtained a grid. The same filter, made to run along the rows and then along the columns, draws two maps. Of 144 photocells the hull of the figure darkens 57, while the jumps from one column to the next are 16 and those from one row to the next 28.</p>
         {{figura:carena}}
         <details data-depth="2" open><summary>How much is saved on an image</summary>
-          <p>The first layer of LeNet, the network for handwritten digits published by Yann LeCun and others in 1998, applies six filters of side five to an image of 28 × 28 (<a href="{{fonte:murphy1}}">Murphy, § 14.3.1</a>). With one constant per filter the numbers to be learned are 6 · (25 + 1) = 156.</p>
+          <p>The first layer of LeNet, the network for handwritten digits published by Yann LeCun and others in 1998, applies six filters of side five to an image of 28 × 28 (<a href="{{fonte:murphy1}}">Murphy, § 14.3.1</a>). With one constant per filter the numbers to be learnt are 6 · (25 + 1) = 156.</p>
           <p>Connecting every point of the image to each of the 6 · 784 = 4,704 responses would take 3,692,640.</p>
         </details>
         <details data-depth="3"><summary>The shift and the response</summary>
           <p>Let S be the operation that shifts an infinite row by one cell, (Sx)ⱼ = xⱼ₋₁, and C the filter. Then</p>
           <div class="eq">(C S x)ⱼ = w₁ xⱼ₋₁ + w₂ xⱼ = (C x)ⱼ₋₁ = (S C x)ⱼ</div>
-          <p>To shift first and then filter is the same as to filter and then shift. With weights that differ from cell to cell the equality would fail. On a finite row it holds away from the ends. Mathematicians call convolution an operation that runs through the filter backwards. Networks usually use this one, without reversing it, and since the weights are learned the difference is one of names only.</p>
+          <p>To shift first and then filter is the same as to filter and then shift. With weights that differ from cell to cell the equality would fail. On a finite row it holds away from the ends. Mathematicians call convolution an operation that runs through the filter backwards. Networks usually use this one, without reversing it, and since the weights are learnt the difference is one of names only.</p>
         </details>
       </section>
       <section id="filtro">
@@ -79,7 +79,7 @@
       </section>
       <section id="posto">
         <h2>Where and what</h2>
-        <p>For the siren of the port it was enough to know whether there was a ship. The position was of no interest. The workshop took the maximum of the five outputs.</p>
+        <p>For the siren of the harbour it was enough to know whether there was a ship. The position was of no interest. The workshop took the maximum of the five outputs.</p>
         {{figura:posti}}
         <p>The five outputs follow the edge when it moves, and whoever reads them can find it again. Their maximum stays the same. The operation is called <i>pooling</i> (<a href="{{fonte:murphy1}}">Murphy, § 14.2.2</a>). Hubel and Wiesel had also found cells, called complex, that respond to a line of the right inclination at any point of their field. The likeness between the two layers of the network and the two kinds of cells has often been noted. It is a likeness of function.</p>
         <p>By putting several layers in a row every unit sees an ever wider area. With filters three cells wide a unit of the third layer depends on seven inputs. It can thus respond to the arrangement of several edges, to a corner or to a funnel.</p>
@@ -176,8 +176,8 @@
         <h2>A problem and the sources</h2>
         <div class="bridge">
           <h3>How many layers to see a ship</h3>
-          <p>A ship takes up 28 cells. Find how many layers with filters three cells wide are needed for a single unit to depend on all of them. Repeat the account if after every layer the maximum of each pair of cells is kept.</p>
-          <details><summary>Compare your reasoning</summary><p>Every layer widens the view by two cells, and after L layers it is 1 + 2L. To reach 28 one needs 14. With the halving a step of the second layer is worth two cells, one of the third four, one of the fourth eight. The view becomes 3, 4, 8, 10, 18, 22 and 38, counting filters and maxima by turns. Four layers are enough.</p></details>
+          <p>A ship takes up 28 cells. Find how many layers with filters three cells wide are needed for a single unit to depend on all of them. Repeat the calculation if after every layer the maximum of each pair of cells is kept.</p>
+          <details><summary>Compare your reasoning</summary><p>Every layer widens the view by two cells, and after L layers it is 1 + 2L. To reach 28 one needs 14. With the halving a step of the second layer is worth two cells, one of the third four, one of the fourth eight. The view becomes 3, 4, 8, 10, 18, 22 and 38, counting filters and maxima alternately. Four layers are enough.</p></details>
           <p><a href="../mathematica/#voce-jacobiana">Glossary entry</a> · <a href="../strati/">Two questions before the answer</a> · <a href="../macchina/#cnn">The filter in the machine</a></p>
         </div>
         <h3>Historical notes and further reading</h3>

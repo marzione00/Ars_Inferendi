@@ -1,4 +1,4 @@
-import { locale } from './i18n/locale.js';
+import { agree, locale } from './i18n/locale.js';
 import { copy } from './i18n/prove.js';
 import { encode } from './experiments.js';
 
@@ -108,7 +108,7 @@ export const demos = {
           copy.belowIsAMagnifiedViewOf +
           fmt(s.cost) +
           copy.bits,
-        calc: copy.width + fmt(s.high - s.low, 6) + copy.totalCost + fmt(s.total) + ' bit',
+        calc: agree(copy.width + fmt(s.high - s.low, 6) + copy.totalCost + fmt(s.total) + ' bit'),
       };
     },
   },

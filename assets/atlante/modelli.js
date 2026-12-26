@@ -348,7 +348,7 @@ function vae(mu) {
       'ε = ' + e,
       t(
         'La linea verticale segue il codice estratto. Cambia la realizzazione del rumore. Il costo KL riguarda l’intera distribuzione e rimane identico nei tre casi.',
-        'The vertical line tracks the sampled code. Change the noise realization. The KL cost concerns the entire distribution and stays fixed in these three cases.',
+        'The vertical line tracks the sampled code. Change the draw of the noise. The KL cost concerns the entire distribution and stays fixed in these three cases.',
       ),
       bells({
         means: [0, mu],

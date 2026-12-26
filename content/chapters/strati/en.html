@@ -202,7 +202,7 @@
           <p>The minimum is reached when the probability announced is 3/4, with <i>w</i> = ln 3, about 1.099. The cost is then 0.811 bits, the entropy of the answers, and no correction can go below it.</p>
         </details>
         <details data-depth="3"><summary>The correction of Adam</summary>
-          <p>For every weight Adam keeps a moving average of the slopes and one of their squares, corrects them for the start from zero and divides the first by the root of the second (<a href="{{fonte:arxiv1412_6980}}">Kingma and Ba</a>). At the first step the two averages are <i>g</i> and <i>g</i>², and the ratio is 1 or −1. The displacement equals the rate, whatever the size of the slope. The advantage observed here depends on a rate that is small compared with the distance from the minimum, and a single step does not allow one method to be preferred to another.</p>
+          <p>For every weight Adam keeps a moving average of the slopes and one of their squares, corrects them for the start from zero and divides the first by the square root of the second (<a href="{{fonte:arxiv1412_6980}}">Kingma and Ba</a>). At the first step the two averages are <i>g</i> and <i>g</i>², and the ratio is 1 or −1. The displacement equals the rate, whatever the size of the slope. The advantage observed here depends on a rate that is small compared with the distance from the minimum, and a single step does not allow one method to be preferred to another.</p>
         </details>
       </section>
       <section id="vettori">

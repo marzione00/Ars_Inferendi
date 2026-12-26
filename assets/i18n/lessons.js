@@ -136,7 +136,7 @@ export const copy = {
   ),
   umbrellaPaths: localize(
     'La lettera o indica i due casi, ombrello presente o assente. Moltiplica le probabilità lungo ogni percorso e somma i percorsi compatibili. Infine applica Bayes con i pesi iniziali di pioggia e sole.',
-    'The letter o takes two values, umbrella present or absent. Multiply the probabilities along each path and add the contributions. Then apply Bayes’ rule using the original proportions of wet and dry crossings.',
+    'The letter o takes two values, umbrella present or absent. Multiply the probabilities along each path and add the contributions. Then apply Bayes’s rule using the original proportions of wet and dry crossings.',
   ),
   pSignalRainSumOverO: localize(
     'P(segnale | pioggia) = somma su o di P(segnale | o) P(o | pioggia)',
@@ -252,7 +252,7 @@ export const copy = {
     'The model learns only one parameter z. The sigmoid 1/(1+exp(−z)) turns it into probability q. The gradient of the loss in bits is (q−p)/ln 2. On real data, P is usually unknown and we estimate the loss on new examples.',
   ),
   pIsTheDistributionOfThe: localize(
-    'P è la frequenza delle schede salve e perdute, nota in questo esempio. Q è la previsione del modello. La cross-entropy è la sorpresa media calcolata con Q sugli esiti di P. La divergenza KL misura l’eccesso rispetto all’entropia di P. Con logaritmi in base due si misura in bit.',
+    'P è la frequenza delle schede salve e perdute, nota in questo esempio. Q è la previsione del modello. L’entropia incrociata è la sorpresa media calcolata con Q sugli esiti di P. La divergenza KL misura l’eccesso rispetto all’entropia di P. Con logaritmi in base due si misura in bit.',
     'P is the frequency of saved and lost cards, known in this example. Q is the prediction of the model. Cross-entropy is the mean surprise calculated with Q on the outcomes of P. The KL divergence measures the excess over the entropy of P. With logarithms to base two it is measured in bits.',
   ),
   changeTheInitialConfidenceAndStart: localize(
@@ -455,7 +455,7 @@ export const copy = {
     'Quando il relè scatta, è più probabile che piova o che sia asciutto?',
     'When the relay trips, is rain or dry weather more likely?',
   ),
-  bayesRule: localize('La regola di Bayes', 'Bayes’ rule'),
+  bayesRule: localize('La regola di Bayes', 'Bayes’s rule'),
   youAlreadyKnowTheNextOutcome: localize(
     'Conosci già il prossimo esito. Nessuna domanda è necessaria.',
     'You already know the next outcome. No question is required.',
@@ -564,7 +564,7 @@ export const copy = {
   channels: localize('Canali', 'Channels'),
   updateAPredictionUsingBayesRule: localize(
     'Aggiorna una previsione con Bayes. Usa ciò che hai imparato per inviare un messaggio più corto.',
-    'Update a prediction using Bayes’ rule. Use what you learn to send a shorter message.',
+    'Update a prediction using Bayes’s rule. Use what you learn to send a shorter message.',
   ),
   whatCanYouLearnFromA: localize(
     'Quanto puoi imparare da un indizio?',

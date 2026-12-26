@@ -314,7 +314,8 @@ lab({
           copy.write + a.word + closingQuote,
           copy.chooseTheMostLikelyTokenAfter +
             s +
-            '». ' +
+            closingQuote +
+            '. ' +
             (a.word === '.' ? copy.theFullStopEndsTheSentence : copy.addTheTokenAndRepeatWith),
           top(a.p, 4, copy.step + (k + 1)),
           s + (a.word === '.' ? '' : ' ') + a.word,

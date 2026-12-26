@@ -59,8 +59,8 @@
       </section>
       <section id="riga">
         <h2>A mean of four slips</h2>
-        <p>The comparison between a query and a key is the sum of the products of the coordinates, divided by the root of their number. The scores of a row pass through <a href="../strati/#softmax">softmax</a> and become positive weights that add up to one. The output is the mean of the values, each counted according to its own weight.</p>
-        <div class="formula-box"><div class="eq"><button type="button" data-term="Score that position i gives to position j.">sᵢⱼ</button> = <button type="button" data-term="Sum of the products of the coordinates of the query and the key.">qᵢ · kⱼ</button> / <button type="button" data-term="Root of the number of coordinates of the key.">√d</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
+        <p>The comparison between a query and a key is the sum of the products of the coordinates, divided by the square root of their number. The scores of a row pass through <a href="../strati/#softmax">softmax</a> and become positive weights that add up to one. The output is the mean of the values, each counted according to its own weight.</p>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="Score that position i gives to position j.">sᵢⱼ</button> = <button type="button" data-term="Sum of the products of the coordinates of the query and the key.">qᵢ · kⱼ</button> / <button type="button" data-term="Square root of the number of coordinates of the key.">√d</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
         <details data-depth="2" open><summary>The calculation of “vicino”</summary>
           <div class="sheet"><table>
             <thead><tr><th scope="col">Word</th><th scope="col">Key</th><th scope="col">Product</th><th scope="col">Weight</th><th scope="col">Value</th></tr></thead><tbody>
@@ -81,8 +81,8 @@
         {{nota:attenzione}}
         <p>The divisor seemed a pedantry, and the workshop tried to do without it. With random keys and queries of 256 coordinates, among ten slips a single one collected 93% of the weight on average. With the divisor the largest weight stayed around 32%, whatever the number of coordinates.</p>
         {{figura:radice}}
-        <details data-depth="3"><summary>Why a root</summary>
-          <p>If the coordinates of the query and the key are independent, with mean zero and variance one, every product has mean zero and variance one, and the sum of <i>d</i> products has variance <i>d</i>. The typical deviation is √<i>d</i>. When divided by it the scores keep the same size at any dimension. A softmax that is too concentrated would have slopes close to zero and would learn slowly (<a href="{{fonte:murphy1}}">Murphy, § 15.4.3</a>).</p>
+        <details data-depth="3"><summary>Why a square root</summary>
+          <p>If the coordinates of the query and the key are independent, with mean zero and variance one, every product has mean zero and variance one, and the sum of <i>d</i> products has variance <i>d</i>. The standard deviation is √<i>d</i>. When divided by it the scores keep the same size at any dimension. A softmax that is too concentrated would have slopes close to zero and would learn slowly (<a href="{{fonte:murphy1}}">Murphy, § 15.4.3</a>).</p>
         </details>
       </section>
       <section id="ordine">
@@ -135,7 +135,7 @@
         <p>In rewriting the slip with the mean of the others, a scribe risks losing his own word. The head of the workshop ordered that the original slip should stay under the new one and that the two should be added. This is the <strong>residual connection</strong>. If the reading finds nothing useful it can give zero, and the vector goes on intact.</p>
         <div class="eq">u = x + Attention(LN₁(x))<br>y = u + FFN(LN₂(u))</div>
         {{figura:residuo}}
-        <p>After the consultation every position works out on its own what it has gathered. A <a href="../strati/#strati">network with one hidden layer</a>, the same for all, widens the vector from 32 to 64 coordinates, bends it with a curve called GELU and brings it back to 32. Before each of the two branches the coordinates are centred and divided by their typical deviation, an operation called LayerNorm.</p>
+        <p>After the consultation every position works out on its own what it has gathered. A <a href="../strati/#strati">network with one hidden layer</a>, the same for all, widens the vector from 32 to 64 coordinates, bends it with a curve called GELU and brings it back to 32. Before each of the two branches the coordinates are centred and divided by their standard deviation, an operation called LayerNorm.</p>
         <p class="prompt">Follow the first coordinate through the seven steps and find the two points at which the branch rejoins the copy.</p>
         <figure class="panel lab" data-lesson="blocco">
           <div class="strip">One block, seven steps <span class="position"></span></div>
@@ -160,12 +160,12 @@
       {{misure}}
       <section id="verifica">
         <h2>Exercises on the room with desks</h2>
-        <div class="quiz" data-hint="The divisor is a root.">
+        <div class="quiz" data-hint="The divisor is a square root.">
           <h3>I. A score</h3>
           <p>The product of a query and a key of 4 coordinates is 6. Which score enters softmax?</p>
           <div class="tools js"><button>1.5</button><button data-ok>3</button><button>6</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Worked solution</summary><p>The <a href="#riga">root</a> of 4 is 2, and 6/2 = 3.</p></details>
+          <details><summary>Worked solution</summary><p>The <a href="#riga">square root</a> of 4 is 2, and 6/2 = 3.</p></details>
         </div>
         <div class="quiz" data-hint="A mean of equal numbers does not depend on the weights.">
           <h3>II. Two equal contents</h3>

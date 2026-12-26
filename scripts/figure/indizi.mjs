@@ -295,11 +295,11 @@ export const evidencePlates = {
   crossing: figure(
     t(
       'Le probabilità congiunte dei due tipi di scatto coincidono per una quota asciutta del 75 per cento.',
-      'The joint probabilities of the two kinds of signal agree at a dry share of 75 percent.',
+      'The joint probabilities of the two kinds of signal agree at a dry share of 75 per cent.',
     ),
     t(
       'L’ascissa è la frazione di prove asciutte. Le altezze danno la quota dell’intero campione che produce ciascun tipo di scatto. All’incrocio entrambe valgono 7,5 per cento.',
-      'The horizontal axis gives the fraction of dry trials. The heights are the fractions of all trials that produce each kind of signal. At the intersection both are 7.5 percent.',
+      'The horizontal axis gives the fraction of dry trials. The heights are the fractions of all trials that produce each kind of signal. At the intersection both are 7.5 per cent.',
     ),
     crossing,
   ),
@@ -339,7 +339,7 @@ export const evidencePlates = {
   histogram: figure(
     t(
       'Due distribuzioni sui trenta giorni. La probabilità del dodicesimo passa dal 10,15 al 31,71 per cento.',
-      'Two distributions over thirty days. Day twelve rises from 10.15 to 31.71 percent.',
+      'Two distributions over thirty days. Day twelve rises from 10.15 to 31.71 per cent.',
     ),
     t(
       'Ogni barra corrisponde a una data. La scala verticale è comune. Per il Consiglio conta la somma delle prime dodici barre, in azzurro. Il picco indica invece la singola data più probabile.',

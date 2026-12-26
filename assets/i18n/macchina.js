@@ -65,7 +65,7 @@ export const copy = {
     'Come cambia la prossima previsione?',
     'How will the next prediction change?',
   ),
-  value00001Bit: localize(' < 0,0001 bit', ' < 0.0001 bit'),
+  value00001Bit: localize(' < 0,0001 bit', ' < 0.0001 bits'),
   subtractTheClimateEntropyToSee: localize(
     '. Sottrai l’entropia del clima per vedere il costo della previsione imperfetta.',
     '. Subtract the climate entropy to see the cost of an imperfect prediction.',
@@ -130,6 +130,6 @@ export const copy = {
   decreases: localize('diminuisce', 'decreases'),
   sunshine: localize('sole', 'sunshine'),
   rain: localize('pioggia', 'rain'),
-  value00001Bit2: localize('< 0,0001 bit', '< 0.0001 bit'),
+  value00001Bit2: localize('< 0,0001 bit', '< 0.0001 bits'),
   to: localize(' a ', ' to '),
 };

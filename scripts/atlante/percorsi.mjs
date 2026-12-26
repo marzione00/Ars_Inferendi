@@ -57,7 +57,7 @@ export const guides = {
         'Deisenroth, Faisal & Ong · 2, 5–7',
         t(
           'Parti dai prodotti fra matrici. Poi confronta derivate, probabilità e ottimizzazione.',
-          'Start with matrix products. Then compare derivatives, probability and optimization.',
+          'Start with matrix products. Then compare derivatives, probability and optimisation.',
         ),
       ],
       [

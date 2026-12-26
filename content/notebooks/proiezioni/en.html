@@ -41,7 +41,7 @@
         <h2>Two problems of Karl Pearson</h2>
         <p>In the spring of 1892 the zoologist Walter Weldon measured a thousand crabs from the Bay of Naples. Of twenty-three characters twenty-two followed the bell of Gauss. The twenty-third, the breadth of the forehead, drew an asymmetrical curve. Weldon turned to a mathematical colleague at University College London, Karl Pearson, who in 1894 tried to break it up into two bells, as if two populations lived in the bay (<a href="{{fonte:pearson1894}}">Pearson, 1894</a>).</p>
         <p>Seven years later the same Pearson took up the opposite problem. Given two or more measures for every individual, he looked for the line and the plane that pass closest to all the points (<a href="{{fonte:pearson1901}}">Pearson, 1901</a>). In the first work a single measure concealed two groups. In the second many measures let themselves be summed up by one.</p>
-        <p>The clerk of Mneme found the two problems on the same table. The port of Nereide-7 sent two levels at every tide, read on a rod at the quay and on one at the breakwater, and paid for the line twice. From the store there had meanwhile re-emerged the <a href="../strutture/#confronto">temperature cards</a> of unknown origin, which the centres had divided with too much confidence.</p>
+        <p>The clerk of Mneme found the two problems on the same table. The harbour of Nereide-7 sent two levels at every tide, read on a rod at the quay and on one at the breakwater, and paid for the line twice. From the store there had meanwhile re-emerged the <a href="../strutture/#confronto">temperature cards</a> of unknown origin, which the centres had divided with too much confidence.</p>
         {{figura:aste}}
       </section>
       <section id="pca">
@@ -63,7 +63,7 @@
         <details data-depth="2" open><summary>One tide to the end</summary>
           <p>For the tide (2, 1) and the direction u = (1, 1)/√2 the shadow is 3/√2 ≈ 2.121. The reconstruction is (1.5, 1.5) and the gap (0.5, −0.5).</p>
           <div class="eq">2² + 1² = 4.5 + 0.5</div>
-          <p>By symmetry the other three tides give the same account. On average 4.5 parts out of 5 are kept, that is 90%.</p>
+          <p>By symmetry the other three tides give the same result. On average 4.5 parts out of 5 are kept, that is 90%.</p>
         </details>
         <details data-depth="3"><summary>The axis as an eigenvector</summary>
           <p>Let the table C collect the means of the products of the readings. On the diagonal are the variances, 2.5 each, off it the covariance, 2. The variance of the shadows along u is uᵀCu. It is to be largest among the vectors of length one, and with a multiplier λ for the constraint one finds</p>
@@ -75,7 +75,7 @@
         <h2>Three lines for four tides</h2>
         <p>The director observed that the clerk had already drawn lines between two measures, when <a href="../apprendimento/">the wind served to predict the errors</a>. Then one measure was given and the other had to be guessed. The errors were counted vertically. Applied to the tides, that rule gives the breakwater eight tenths of the level at the quay. When the parts are exchanged it gives the quay eight tenths of the level at the breakwater, and on paper the two lines do not coincide.</p>
         {{figura:rette}}
-        <p>Pearson started from this difficulty. When neither of the two measures has the privilege of explaining the other, and both are subject to error, it is better to measure the distance from the line along the perpendicular. His line passes between the other two. For ten points that he published as an example our calculation finds again the slope and the intercept attributed to him.</p>
+        <p>Pearson started from this difficulty. When neither of the two measures has the privilege of explaining the other, and both are subject to error, it is better to measure the distance from the line along the perpendicular. His line passes between the other two. For ten points that he published as an example our calculation recovers the slope and the intercept attributed to him.</p>
         <details data-depth="2" open><summary>The ten points of 1901</summary>
           <div class="sheet"><table>
             <thead><tr><th scope="col">Line</th><th scope="col">Slope</th><th scope="col">Intercept</th></tr></thead><tbody>
@@ -85,7 +85,7 @@
             </tbody></table></div>
           <p>The points are almost in a row, and the three lines differ little. The axis keeps 99.2% of the variance.</p>
         </details>
-        <p>The perpendicular distance has, however, a drawback that the vertical distance did not know. The clerk had marks ten times closer engraved on the rod at the breakwater. The numbers of that reading grew tenfold, and the axis bent towards the breakwater. Carried back to the former sheet, it passed from 45 to 51.2 degrees. The sea was the same. Before looking for an axis one must decide in which units the measures can be compared, and often each is divided by its own typical deviation (<a href="{{fonte:murphy1}}">Murphy, § 20.1.3</a>).</p>
+        <p>The perpendicular distance has, however, a drawback that the vertical distance did not know. The clerk had marks ten times closer engraved on the rod at the breakwater. The numbers of that reading grew tenfold, and the axis bent towards the breakwater. Carried back to the former sheet, it passed from 45 to 51.2 degrees. The sea was the same. Before looking for an axis one must decide in which units the measures can be compared, and often each is divided by its own standard deviation (<a href="{{fonte:murphy1}}">Murphy, § 20.1.3</a>).</p>
       </section>
       <section id="cifre">
         <h2>The account in digits</h2>
@@ -100,7 +100,7 @@
       </section>
       <section id="oja">
         <h2>A neuron without a teacher</h2>
-        <p>To find the axis the clerk had needed all the tides together. The port asked for a device that would read them one at a time and then forget them. The workshop took a neuron with two inputs, y = w₁x₁ + w₂x₂, and tried a rule long known in the study of the brain. When input and response are strong together, the connection is strengthened (<a href="{{fonte:floreano}}">Floreano and Mattiussi, § 3.7.1</a>).</p>
+        <p>To find the axis the clerk had needed all the tides together. The harbour asked for a device that would read them one at a time and then forget them. The workshop took a neuron with two inputs, y = w₁x₁ + w₂x₂, and tried a rule long known in the study of the brain. When input and response are strong together, the connection is strengthened (<a href="{{fonte:floreano}}">Floreano and Mattiussi, § 3.7.1</a>).</p>
         <p>The weights turned towards the direction of the tides and went on growing. A larger weight gives a larger response, which increases the weight again. After twelve tides their length was almost eight times that of the start.</p>
         {{figura:freno}}
         <p>In 1982 Erkki Oja proposed to take from every weight a part of itself, proportional to the square of the response (<a href="{{fonte:oja1982}}">Oja, 1982</a>). When the neuron responds strongly, it learns and forgets at the same time.</p>
@@ -124,12 +124,12 @@
         <h2>The silted breakwater</h2>
         <p>In the autumn the breakwater began to silt up, and the rod fixed to it moved less. The variance at the quay remained 2.5, that at the breakwater fell to 1 and the covariance to 1. The axis calculated by the clerk in the spring was now wrong. Anyone who had kept the old table would have lost 0.75 at every tide in place of 0.5.</p>
         {{figura:deriva}}
-        <p>The neuron had no table to do again. In a trial with a thousand devices and simulated tides the median direction comes within five degrees of the first axis after some sixty tides, and of the second after some fifty. The price is a swing that never ceases. Eight neurons out of ten stay within four or five degrees of the axis. With a smaller step the swing decreases and the pursuit slows down.</p>
+        <p>The neuron had no table to recalculate. In a trial with a thousand devices and simulated tides the median direction comes within five degrees of the first axis after some sixty tides, and of the second after some fifty. The price is a swing that never ceases. Eight neurons out of ten stay within four or five degrees of the axis. With a smaller step the swing decreases and the pursuit slows down.</p>
       </section>
       <section id="miscela">
         <h2>A card between two stations</h2>
         <p>There remained the bundle of temperatures. In dividing it the clerk had found two centres, at 2 and at about 8 degrees, and assigned every card to the nearest. A card of 5.1 degrees received the same name as one of 9, and with the same confidence.</p>
-        <p>Suppose now that each station produces temperatures according to a bell of its own, and that a card comes from the one or the other with a certain share. The whole is called a <strong>mixture</strong>. Given a temperature, the heights of the two bells say how far each station would have expected it. <a href="../inferenza/">Bayes’ rule</a> turns them into probabilities.</p>
+        <p>Suppose now that each station produces temperatures according to a bell of its own, and that a card comes from the one or the other with a certain share. The whole is called a <strong>mixture</strong>. Given a temperature, the heights of the two bells say how far each station would have expected it. <a href="../inferenza/">Bayes’s rule</a> turns them into probabilities.</p>
         <div class="formula-box"><div class="eq"><button type="button" data-term="The responsibility of the second group, that is the probability that the card comes from there.">r(x)</button> = <button type="button" data-term="The share of the group times the height of its bell.">π₂ f₂(x)</button> / [π₁ f₁(x) + π₂ f₂(x)]</div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
         {{figura:stazioni}}
         <p class="prompt">Compare 5, 7 and 9 degrees. Find by how many bits the evidence grows with each degree.</p>
@@ -137,7 +137,7 @@
           <div class="strip">To which station it belongs <span class="position"></span></div>
           {{fotogramma:miscela}}
           <div class="playground js"></div>
-          <figcaption>The centres are at 2 and 8 degrees, the typical deviation is 2, the shares are equal. At 7 degrees the second station has 95.3%.</figcaption>
+          <figcaption>The centres are at 2 and 8 degrees, the standard deviation is 2, the shares are equal. At 7 degrees the second station has 95.3%.</figcaption>
         </figure>
         {{nota:miscela}}
         <details data-depth="2" open><summary>The weight of a degree</summary>
@@ -149,7 +149,7 @@
       <section id="granchi">
         <h2>A thousand crabs from Naples</h2>
         <p>The bells of the lab are given. Pearson had to derive them from the crabs. Five numbers were unknown, the share of the first group, the two centres and the two widths. He required the mixture to have the same first five moments as the data and, after a long calculation, came down to an equation of the ninth degree. He obtained two acceptable solutions, and to choose between them compared the sixth moment.</p>
-        <p>Today one proceeds by turns, as with the <a href="../strutture/#centri">centres</a>. With the bells fixed the responsibility of each group for every crab is calculated. With the responsibilities fixed every bell takes the mean and the deviation of the crabs that belong to it, each counted for its own fraction. The procedure is known by the letters <strong>EM</strong>, for <i>expectation</i> and <i>maximization</i>, and at every round the cost of the data decreases or stays the same (<a href="{{fonte:mackay}}">MacKay, § 22.2</a> · <a href="{{fonte:murphy1}}">Murphy, § 21.4.1</a>).</p>
+        <p>Today one alternates, as with the <a href="../strutture/#centri">centres</a>. With the bells fixed the responsibility of each group for every crab is calculated. With the responsibilities fixed every bell takes the mean and the deviation of the crabs that belong to it, each counted for its own fraction. The procedure is known by the letters <strong>EM</strong>, for <i>expectation</i> and <i>maximization</i>, and at every round the cost of the data decreases or stays the same (<a href="{{fonte:mackay}}">MacKay, § 22.2</a> · <a href="{{fonte:murphy1}}">Murphy, § 21.4.1</a>).</p>
         {{figura:granchi}}
         <div class="sheet"><table>
           <thead><tr><th scope="col">Rounds</th><th scope="col">Share</th><th scope="col">Centres</th><th scope="col">Bits per crab</th></tr></thead><tbody>
@@ -170,7 +170,7 @@
       <section id="specie">
         <h2>The names of the bells</h2>
         <p>A single bell costs 4.2999 bits per crab, two cost 4.2616. Over a thousand crabs the saving is 38.4 bits. Describing the second bell takes three more numbers, and with this quantity of data each is worth about five, half the logarithm of a thousand. A little more than 23 bits are left in favour of the mixture (<a href="{{fonte:mackay}}">MacKay, § 28.3</a>).</p>
-        <p>The two bells describe an asymmetrical curve better. Pearson read in them the sign of two species. Another family of curves, asymmetrical by nature and with a single group, has been tried on the same data and fits less well than the mixture. At the 1% level it is not rejected, however (<a href="{{fonte:granchi}}">Macdonald, crab example</a>). The account rewards the shape. To decide whether two populations lived in the bay only another observation of the animals could have served.</p>
+        <p>The two bells describe an asymmetrical curve better. Pearson read in them the sign of two species. Another family of curves, asymmetrical by nature and with a single group, has been tried on the same data and fits less well than the mixture. At the 1% level it is not rejected, however (<a href="{{fonte:granchi}}">Macdonald, crab example</a>). The calculation rewards the shape. To decide whether two populations lived in the bay only another observation of the animals could have served.</p>
         <p>Even if the two groups are admitted, the forehead of a crab reveals little of them. Before the measurement the group is worth 0.987 bits. Afterwards 0.662 are left on average. The clerk entered the same warning on the bundle of cards. The bells had shares, centres and widths. To write the name of a station he waited for a keeper to recognise the hand.</p>
       </section>
       <section id="verifica">
@@ -201,7 +201,7 @@
           <p>Two cards of 2 and 8 degrees belong to a group for 1/4 and 3/4. Where does its centre move?</p>
           <div class="tools js"><button>5</button><button data-ok>6.5</button><button>8</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Worked solution</summary><p>(2 · 1/4 + 8 · 3/4) / (1/4 + 3/4) = 6.5. It is the <a href="#granchi">second stage</a> of the procedure by turns.</p></details>
+          <details><summary>Worked solution</summary><p>(2 · 1/4 + 8 · 3/4) / (1/4 + 3/4) = 6.5. It is the <a href="#granchi">second stage</a> of the alternating procedure.</p></details>
         </div>
         <div class="row js"><output id="score">0 of 4 solved</output><button id="retry">Retry exercises</button></div>
       </section>
@@ -211,7 +211,7 @@
           <h3>The autumn axis</h3>
           <p>After the silting the variances are 2.5 at the quay and 1 at the breakwater, the covariance 1. Check that the direction (2, 1) is a principal axis, find how much variance it keeps and how much is lost by anyone who still uses the direction (1, 1).</p>
           <details><summary>Compare your reasoning</summary><p>The table takes (2, 1) to (2.5 · 2 + 1, 2 + 1) = (6, 3), that is three times itself. The variance kept is 3 out of a total of 3.5, and 0.5 is lost. Along (1, 1)/√2 the variance is (2.5 + 1 + 2 · 1)/2 = 2.75, and 0.75 is lost. The angle of the new axis has tangent 1/2, about 26.6 degrees.</p></details>
-          <p><a href="../mathematica/#voce-varianza">Glossary entry</a> · <a href="../strutture/#centri">Two operations by turns</a> · <a href="../macchina/#gruppi">Move the centres</a></p>
+          <p><a href="../mathematica/#voce-varianza">Glossary entry</a> · <a href="../strutture/#centri">Two operations in turn</a> · <a href="../macchina/#gruppi">Move the centres</a></p>
         </div>
         <h3>Historical notes and further reading</h3>
         <p>The counts of the crabs are those published in 1894, in twenty-nine classes 0.004 wide. The cost in bits uses the height of the curve at the centre of each class. Only the opening of the article of 1901 has been consulted, and the ten points come from a later transcription. The tides, the rods and the cards are constructions of Eidra. The simulated tides are Gaussian, with the variances given in the text.</p>

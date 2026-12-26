@@ -89,7 +89,7 @@ export const copy = {
   iHaveNoData: localize('Non ho dati.', 'I have no data.'),
   illustrativeRuleTheNumberOfThe: localize(
     'Regola dell’esempio. L’ora letta sull’avviso riceve 7/8, senza avviso ciascuna riceve un mezzo. ',
-    'Rule of the example. The hour read on the notice receives 7/8, without a notice each receives one half. ',
+    'Rule of the example. The time read on the notice receives 7/8, without a notice each receives one half. ',
   ),
   inFourIllustrativeComparisonsThreePeople: localize(
     'Tre visitatori su quattro, interrogati sul martedì, scelgono «9».',
@@ -173,7 +173,7 @@ export const copy = {
   ragAnswers: localize(['Sì', 'No'], ['Yes', 'No']),
   ragExplanation: localize(
     'L’avviso F3 riguarda il mercoledì. Per sostenere una frase devono coincidere il giorno e l’ora.',
-    'Notice F3 concerns Wednesday. To support a sentence both the day and the hour must agree.',
+    'Notice F3 concerns Wednesday. To support a sentence both the day and the time must agree.',
   ),
   ragFormula: localize(
     'Sorpresa = −log₂ Q(9 ∣ domanda, fonte)',
@@ -210,7 +210,7 @@ export const copy = {
   ),
   rlhfExplanation: localize(
     'Allontanarsi costa di più, e la macchina resta dov’era. I voti dei visitatori non dicono se l’orario sia vero.',
-    'Moving away costs more, and the machine stays where it was. The votes of the visitors do not say whether the hour is true.',
+    'Moving away costs more, and the machine stays where it was. The votes of the visitors do not say whether the time is true.',
   ),
   rlhfInstructions: localize('Confronta β = 0,25 con β = 4.', 'Compare β = 0.25 with β = 4.'),
   rlhfIntro: localize(
@@ -235,7 +235,7 @@ export const copy = {
   ),
   sftExplanation: localize(
     'Si corregge soltanto b, che non dipende dal giorno. Per imparare i due orari la correzione dovrebbe leggere la domanda.',
-    'Only b is corrected, and it does not depend on the day. To learn the two hours the correction would have to read the question.',
+    'Only b is corrected, and it does not depend on the day. To learn the two opening times the correction would have to read the question.',
   ),
   sftFormula: localize('b′ = b − 0,5 (σ(b) − y) / ln 2', 'b′ = b − 0.5 (σ(b) − y) / ln 2'),
   sftInstructions: localize(

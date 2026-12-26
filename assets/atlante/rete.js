@@ -1,4 +1,4 @@
-import { localize as t } from '../i18n/locale.js';
+import { agree, localize as t } from '../i18n/locale.js';
 import { logistic as sigmoid, bits } from '../percorso/decoder.js';
 import { tile3 } from '../solidi.js';
 import { text, dot, line, fmt, pct, G, C, M, T, F } from '../percorso/grafica.js';
@@ -169,8 +169,8 @@ export const network = {
       short,
       name,
       body,
-      diagram: circuit(x, y, state, i),
-      calc: formulas[i],
+      diagram: agree(circuit(x, y, state, i)),
+      calc: agree(formulas[i]),
       measures: state,
     }));
   },

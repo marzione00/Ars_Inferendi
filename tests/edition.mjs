@@ -60,6 +60,13 @@ function summarize(id, control, simulate, extended = false) {
       for (const field of ['name', 'body', 'diagram', 'calc']) {
         assert.ok(frame[field]?.length, id + ' ' + field);
         assert.doesNotMatch(frame[field], /NaN|undefined|Infinity|<script\b|style\s*=/, id);
+        // Le frasi composte dal programma seguono l'inglese anche nelle virgolette e nel plurale.
+        if (language === 'en')
+          assert.doesNotMatch(
+            frame[field],
+            /[«»]|(?<![\d.,])(?!1 )\d[\d.,]* (?:bit|token)\b(?!\/)|(?<![\d.,^=/] ?)\b1 (?:bits|tokens|cases|steps|positions|groups)\b/,
+            id,
+          );
       }
       // Le dimensioni tipografiche dipendono dalla lingua. Le geometrie dei dati no.
       geometry.update(frame.diagram.replace(/<text\b[^>]*>[\s\S]*?<\/text>/g, ''));

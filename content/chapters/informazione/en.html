@@ -75,7 +75,7 @@
             <div><h3>Helion-9</h3><div class="hundred" aria-hidden="true"></div><p>1 rainy day · 99 sunny days</p><output id="rock-cost"></output></div>
           </div>
           <div class="tools pad js" aria-label="Message received" role="group"><button data-weather="rain" aria-pressed="true">It is raining today</button><button data-weather="sun" aria-pressed="false">It is sunny today</button></div>
-          <figcaption id="atlas-text" aria-live="polite">Blue squares represent rain and amber squares sunshine. In Helion-9 only one in a hundred is blue. The squares illustrate probability, without specifying the order of the days.</figcaption>
+          <figcaption id="atlas-text" aria-live="polite">Blue squares represent rain and amber squares sunshine. At Helion-9 only one in a hundred is blue. The squares illustrate probability, without specifying the order of the days.</figcaption>
         </figure>
         <p>A Nereide-7 fisherman who had laid his nets out to dry had excellent reasons to care about rain at the harbour and little reason to take an interest in a shower at Helion-9. The clerk at Mneme, who had to find room for every report, had an interest in how often each item of news recurred. His was the problem Shannon had singled out in the study of communication.</p>
       </section>
@@ -105,14 +105,14 @@
         <p>Each drawer of the original cabinet had probability ⅛. Locating the key in the sixth reduced eight possibilities to one, a reduction measured by log₂ 8. We can make the same calculation upon learning that the key is in one of the first two drawers. The surviving fraction is 2/8, or one quarter, and the reduction is log₂ 4, or two bits.</p>
         <p>In each case we have taken the logarithm of the reciprocal of the probability of the news. Extending the rule to any outcome <i>x</i> of positive probability <i>P(x)</i> gives the quantity called <strong>surprise</strong>, or self-information.</p>
         <div class="formula-box">
-          <div class="eq" aria-label="I of x is equal to minus the logarithm in base two of P of x">
+          <div class="eq" aria-label="I of x is equal to minus the base-two logarithm of P of x">
             <button type="button" data-term="0">I(x)</button> = <button type="button" data-term="1">−log₂</button> <button type="button" data-term="2">P(x)</button>
           </div>
           <p class="gloss" aria-live="polite">Select a term to read its meaning.</p>
         </div>
         {{figura:gradini}}
         <p>Rain at Nereide-7 carries one bit. For rain at Helion-9 we need the power of 2 that yields 100. Since 2⁶ = 64 and 2⁷ = 128, the answer must lie between six and seven.</p>
-        <div class="eq">I(rain in Helion-9) = log₂ 100 ≈ 6.644 bits</div>
+        <div class="eq">I(rain at Helion-9) = log₂ 100 ≈ 6.644 bits</div>
         <p>Sunshine at Helion-9, with probability 99/100, carries only log₂(100/99) ≈ 0.0145 bits. The line can announce either outcome with one binary digit. The number of strokes of the apparatus and the recipient’s surprise have now parted company.</p>
         <figure class="panel" id="dimezza">
           <div class="strip">Successive halvings <span class="position" id="halves">3 bits</span></div>
@@ -128,7 +128,7 @@
         <details data-depth="2" open><summary>Adding surprises</summary>
           <p>If two stations are independent, the probability of a particular pair of reports is the product of their individual probabilities. The logarithm turns the product into the sum required for a joint account.</p>
           <div class="eq">P(A and B) = P(A) · P(B)<br>−log₂ [P(A) · P(B)] = I(A) + I(B)</div>
-          <p>With this additional assumption, rain in both Nereide-7 and Helion-9 has probability 1/200 and carries about 7.644 bits. A weather front common to both towns would give us reason to reconsider the product.</p>
+          <p>With this additional assumption, rain at both Nereide-7 and Helion-9 has probability 1/200 and carries about 7.644 bits. A weather front common to both towns would give us reason to reconsider the product.</p>
         </details>
         <details data-depth="3"><summary>Uniqueness of the pointwise measure</summary>
           <p>Let <i>f(p)</i> be continuous for 0 &lt; p ≤ 1, with <i>f(pq) = f(p) + f(q)</i> and <i>f(½) = 1</i>. Set <i>g(t) = f(2<sup>−t</sup>)</i> for <i>t ≥ 0</i>. Then <i>g(s + t) = g(s) + g(t)</i> and <i>g(1) = 1</i>. Repeated addition gives <i>g(m) = m</i> and <i>n g(m/n) = m</i> for integers <i>m ≥ 0</i> and <i>n &gt; 0</i>.</p>
@@ -158,7 +158,7 @@
           <div class="weight-strip" aria-hidden="true"><div></div><div></div></div>
           <p class="frame js" id="weight-note" role="status"></p>
           <div class="bar tools js"></div>
-          <figcaption>The bar splits the mean into the contribution from rain in blue and sunshine in amber. In Helion-9, rain accounts for 1% of days and about 82% of the entropy. Calculations use unrounded values.</figcaption>
+          <figcaption>The bar splits the mean into the contribution from rain in blue and sunshine in amber. At Helion-9, rain accounts for 1% of days and about 82% of the entropy. Calculations use unrounded values.</figcaption>
         </figure>
         <details data-depth="2" open><summary>Binary sources and impossible events</summary>
           <p>For a discrete source the sum runs over the possible values. With just two outcomes, giving the first probability <i>p</i> fixes the probability of the second at <i>1 − p</i>. We denote the resulting function by <i>H₂</i>.</p>
@@ -333,9 +333,9 @@
             <div class="weather-run"><b>Daily coin toss</b><div id="random-weather" aria-hidden="true"></div><span>8 bits</span></div>
             <div class="weather-run"><b>Alternation</b><div id="alternate-weather" aria-hidden="true"></div><span>1 bit</span></div>
             <div class="tools js"><button id="second-sequence">Another sequence</button><button id="first-only" aria-pressed="false">Reveal only the first day</button></div>
-            <p id="sequence-result" role="status">With the coin every morning there are two possibilities left. With the alternation, after the first bulletin the rest is certain.</p>
+            <p id="sequence-result" role="status">With the coin every morning there are two possibilities left. With the alternation, after the first report the rest is certain.</p>
           </div>
-          <figcaption>R means rain and S means sunshine. In Nereide-7 we start with a fair coin. The first row uses a new independent toss every day. In the second the weather always alternates. The receiver knows the rule.</figcaption>
+          <figcaption>R means rain and S means sunshine. At Nereide-7 we start with a fair coin. The first row uses a new independent toss every day. In the second the weather always alternates. The receiver knows the rule.</figcaption>
         </figure>
         <p>Once the first day is known, the uncertainty of the second is zero in the alternating series and one bit in the independent series. The entropies of the full eight-day records are one and eight bits respectively. For a source with memory we must specify how much of the past is available to the person predicting the next symbol.</p>
       </section>
@@ -389,11 +389,11 @@
         <h3>The law of the data and the law of the model</h3>
         <p>In computing entropy we used the probability of an outcome twice. It determined how much the outcome cost and how often that cost entered the average. Nyx and Kade’s experience obliges us to separate these roles. The climate <i>P</i> supplies the weights for the average, while the forecast <i>Q</i> determines the charge on each occasion. The resulting expectation is called <strong>cross-entropy</strong>.</p>
         <div class="formula-box cost-formula">
-          <div class="eq" aria-label="Cross-entropy of P and Q equal to the sum on x of P of x times the negative base-two logarithm of Q of x">
+          <div class="eq" aria-label="Cross-entropy of P and Q equal to the sum over x of P of x times the negative base-two logarithm of Q of x">
             <button type="button" data-term="The expected average cost of Q on bulletins produced by P, in bits per day.">H(P,Q)</button> =
             <button type="button" data-term="4">∑<sub>x</sub></button>
-            <button type="button" data-term="The average weight comes from the climate. In Helion-9 it is 0.01 for rain and 0.99 for the sun.">P(x)</button> ·
-            <button type="button" data-term="The model determines the cost of an outcome. Nyx assigns ½ to both and always pays a bit.">[−log₂ Q(x)]</button>
+            <button type="button" data-term="The average weight comes from the climate. At Helion-9 it is 0.01 for rain and 0.99 for the sun.">P(x)</button> ·
+            <button type="button" data-term="The model determines the cost of an outcome. Nyx assigns ½ to both and always pays one bit.">[−log₂ Q(x)]</button>
           </div>
           <p class="gloss" aria-live="polite">Select a term to find out what role the climate and model have.</p>
         </div>
@@ -555,14 +555,14 @@
         <div class="row js"><output id="score">0 of 4 solved</output><button id="retry">Retry exercises</button></div>
       </section>
       <section id="letture">
-        <h2>A problem and its sources</h2>
+        <h2>A problem and the sources</h2>
         <div class="bridge">
           <h3>A fifth magnet</h3>
           <p>Add a fifth independent magnet under the same zero-field conditions. The instrument again reads two. Determine the multiplicity, the surprise of the reading and the residual uncertainty. Compare with the four-magnet bench.</p>
           <details><summary>Compare your reasoning</summary><p>There are five choices for the first position and four for the second. Each pair is counted twice, so Ω = 5 × 4/2 = 10. Ten of the original 32 photographs remain. The surprise is log₂(32/10) ≈ 1.678 bits and the residual uncertainty log₂ 10 ≈ 3.322 bits. Their sum is five. Both quantities have increased compared with four magnets because the original repertoire has grown too.</p></details>
           <p><a href="../mathematica/#voce-sorpresa">Glossary entry</a> · <a href="../mathematica/#logaritmi">Logarithms</a></p>
         </div>
-        <h3>Historical notes and reading</h3>
+        <h3>Historical notes and further reading</h3>
         <p>Eidra, the archive of Mneme and the water dispute belong to the story. The records of Nyx and Kade and the magnetic bench were also devised for this chapter. The documents below allow us to compare the problems from which physicists and engineers set out.</p>
         <ul class="sources">
           <li>R. Clausius, <a href="{{fonte:clausius}}">writings on the theory of heat</a>. The second excerpt, from 1865, introduces the name “entropy”.</li>

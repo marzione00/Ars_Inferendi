@@ -423,7 +423,7 @@ export const twins = {
   bolletta: figure(
     t(
       'La frase «il cane del vicino abbaia» costa 9,93 bit al piccolo GPT e 22,48 ai trigrammi.',
-      'The sentence “il cane del vicino abbaia” costs the small GPT 9.93 bits and the trigrams 22.48.',
+      'The sentence “il cane del vicino abbaia” costs the tiny GPT 9.93 bits and the trigrams 22.48.',
     ),
     t(
       'Il costo di una frase di prova, parola per parola. Il GPT spende quasi tutto prima del verbo, dove più continuazioni sono possibili. Il verbo e il punto gli costano pochi centesimi di bit.',

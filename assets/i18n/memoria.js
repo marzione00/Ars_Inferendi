@@ -34,6 +34,7 @@ export const copy = {
     'Add up the contributions, triple the result and pass it through the logistic curve.',
   ),
   backpropagateThrough: localize('Ritorno di ', 'Backpropagate through '),
+  backpropagateThroughOne: localize('Ritorno di un passo', 'Backpropagate through one step'),
   baselineLstm: localize(' · LSTM di base ', ' · baseline LSTM '),
   blackDog: localize('Cane nero', 'Black dog'),
   blackDogNoColour: localize('Cane nero · senza colore', 'Black dog · no colour'),
@@ -64,7 +65,7 @@ export const copy = {
     'Which signal gets back to the first word?',
   ),
   bpttTitle: localize('L’errore risale la catena', 'The error goes back up the chain'),
-  candidate: localize('Proposta', 'Candidate'),
+  candidate: localize('Proposta', 'Proposal'),
   clipTheResult: localize('Limita il risultato', 'Clip the result'),
   closeOutput: localize('Chiudi uscita', 'Close output'),
   colourCost: localize('Costo del colore ', 'Colour cost '),
@@ -116,7 +117,7 @@ export const copy = {
   gruAnswers: localize(['0', '0,8', '1'], ['0', '0.8', '1']),
   gruExplanation: localize(
     'Con r = 0 la proposta dimentica il passato, che continua a passare per la via diretta.',
-    'With r = 0 the candidate forgets the past, which goes on passing along the direct path.',
+    'With r = 0 the proposal forgets the past, which goes on passing along the direct path.',
   ),
   gruInstructions: localize(
     'Chiudi una porta alla volta e confronta il primo passaggio.',
@@ -124,7 +125,7 @@ export const copy = {
   ),
   gruIntro: localize(
     'La GRU tiene un solo appunto, che serve da memoria e da uscita. La porta r agisce sulla proposta, la porta z sulla mescolanza.',
-    'The GRU keeps a single note, which serves as memory and as output. The gate r acts on the candidate, the gate z on the mixture.',
+    'The GRU keeps a single note, which serves as memory and as output. The gate r acts on the proposal, the gate z on the mixture.',
   ),
   gruMath: localize(
     'Secondo la convenzione adottata z è la parte del vecchio stato che si conserva.',

@@ -447,7 +447,7 @@ export const inferencePlates = {
   walkway: figure(
     t(
       'La telecamera del passaggio coperto osserva l’ombrello di un viandante.',
-      'The arcade camera observes a traveller’s umbrella.',
+      'The walkway camera observes a traveller’s umbrella.',
     ),
     t(
       'Nel campo della telecamera entra una parte della strada. Per usare l’immagine come indizio sul tempo occorrono due leggi, una per la scelta del passante, l’altra per la lettura dello strumento.',
@@ -469,7 +469,7 @@ export const inferencePlates = {
   council: figure(
     t(
       'Con la stessa probabilità del 53,7 per cento, due rapporti fra costi danno decisioni diverse.',
-      'With the same probability of 53.7 percent, two cost ratios lead to different decisions.',
+      'With the same probability of 53.7 per cent, two cost ratios lead to different decisions.',
     ),
     t(
       'Al Consiglio delle Acque il primo costo riguarda un’apertura prematura, il secondo un’attesa inutile. Si confrontano due regole di esercizio applicate alla stessa previsione.',

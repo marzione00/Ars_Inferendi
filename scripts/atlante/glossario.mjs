@@ -69,7 +69,7 @@ export const glossary = [
     'Posterior distribution',
     'p(θ | d)',
     'Aggiorna il peso iniziale di ciascuna ipotesi moltiplicandolo per la verosimiglianza e normalizzando.',
-    'Update the initial weight of each hypothesis by multiplying by the likelihood and normalizing.',
+    'Update the initial weight of each hypothesis by multiplying by the likelihood and normalising.',
     'macchina/#bayes',
   ],
   [
@@ -123,7 +123,7 @@ export const glossary = [
     'Backpropagation',
     '∂L/∂W',
     'Applica la regola della catena dal costo ai pesi. L’ottimizzatore usa poi le derivate per modificare i pesi.',
-    'Applies the chain rule from cost to weights. The optimizer then uses those derivatives to update the weights.',
+    'Applies the chain rule from cost to weights. The optimiser then uses those derivatives to update the weights.',
     'macchina/#neuroni',
   ],
   [
@@ -186,7 +186,7 @@ export const glossary = [
     'Perplexity',
     '2ᴴ',
     'Due elevato al costo medio in bit per token. Confronta risultati solo a parità di dati e unità di tokenizzazione.',
-    'Two raised to the mean cost in bits per token. Compare on matching data and tokenization units.',
+    'Two raised to the mean cost in bits per token. Compare on matching data and tokenisation units.',
     'testo/',
   ],
   [
@@ -219,7 +219,7 @@ export const glossary = [
   [
     'quantizzazione',
     'Quantizzazione',
-    'Quantization',
+    'Quantisation',
     'b',
     'Approssimazione di un valore con uno fra livelli discreti. Con b bit per indice si distinguono al massimo 2ᵇ livelli.',
     'Approximation by a discrete level. With b bits per index one can distinguish at most 2ᵇ levels.',

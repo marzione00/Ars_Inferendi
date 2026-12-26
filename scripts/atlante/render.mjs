@@ -123,7 +123,7 @@ const net = {
     'The two rows of W are (1, −0.5) and (−1, 1.5). The hidden outputs meet weights v = (1.2, −0.8). The sigmoid σ turns a score z into 1/(1 + exp(−z)). Input x = (0.8, 0.4) gives p ≈ 0.602. A rainy day costs 0.732 bits. A step size of 0.5 reduces this to 0.621 bits.',
   ),
   limit: t(
-    'Per la cross-entropy binaria in bit, la derivata rispetto al punteggio di uscita è δ = (p − y)/ln 2. Ogni peso finale riceve δhᵢ. Per Wᵢⱼ il gradiente è δ vᵢ hᵢ(1 − hᵢ)xⱼ. Usiamo sempre i vecchi valori a destra e sottraiamo η volte il gradiente. Questa rete didattica senza bias esegue un passo su un solo esempio. La perdita media su molti casi stima l’entropia incrociata se sono rappresentativi.',
+    'Per l’entropia incrociata binaria in bit, la derivata rispetto al punteggio di uscita è δ = (p − y)/ln 2. Ogni peso finale riceve δhᵢ. Per Wᵢⱼ il gradiente è δ vᵢ hᵢ(1 − hᵢ)xⱼ. Usiamo sempre i vecchi valori a destra e sottraiamo η volte il gradiente. Questa rete didattica senza bias esegue un passo su un solo esempio. La perdita media su molti casi stima l’entropia incrociata se sono rappresentativi.',
     'For binary cross-entropy in bits the output score derivative is δ = (p − y)/ln 2. Each final weight receives δhᵢ. The gradient for Wᵢⱼ is δ vᵢ hᵢ(1 − hᵢ)xⱼ. We use old values throughout the right side and subtract η times the gradient. This teaching network has no biases and takes one step on one example. Mean loss over many representative cases estimates cross-entropy.',
   ),
 };
@@ -164,7 +164,7 @@ function dictionary() {
 function grade(path) {
   const levels = t(
     ['Riconosci', 'Calcola', 'Applica', 'Deduci'],
-    ['Recognize', 'Calculate', 'Apply', 'Deduce'],
+    ['Recognise', 'Calculate', 'Apply', 'Deduce'],
   );
   return `<section id="verifica"><h2>${practice}</h2>
  ${exercises[path]

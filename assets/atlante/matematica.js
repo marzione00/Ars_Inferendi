@@ -1,10 +1,10 @@
-import { localize as t } from '../i18n/locale.js';
+import { agree, localize as t } from '../i18n/locale.js';
 import { series } from '../percorso/decoder.js';
 import { entropy } from '../experiments.js';
 import { text, line, dot, fmt, pct, G, C, M, bars, row } from '../percorso/grafica.js';
 
 export function step(icon, name, body, diagram, calc, measures) {
-  return { icon, name, body, diagram, calc, measures };
+  return { icon, name, body, diagram: agree(diagram), calc: agree(calc), measures };
 }
 const loss = (w) => (w - 3) ** 2 / 2;
 function bowl(w, gradient = false, next = w) {

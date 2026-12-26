@@ -1,4 +1,5 @@
 export { entropy, binary, binaryEntropy as h, kl } from '../common/informazione.js';
+import { agree } from '../i18n/locale.js';
 import { binary } from '../common/informazione.js';
 import { fmt, pct, text, line, dot, G, C, T, M } from '../percorso/grafica.js';
 import { tile3 } from '../solidi.js';
@@ -17,8 +18,8 @@ export const step = (short, icon, name, body, diagram, calc, measures) => ({
   icon,
   name,
   body,
-  diagram: '<g>' + diagram + '</g>',
-  calc,
+  diagram: '<g>' + agree(diagram) + '</g>',
+  calc: agree(calc),
   measures,
 });
 

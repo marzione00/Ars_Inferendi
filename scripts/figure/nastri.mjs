@@ -504,7 +504,7 @@ export const reels = {
     ),
     t(
       'La varietà per posizione, in bit, quando la metà che resta è presa a sorte. Sedici nastri diventano presto tutti uguali, e non hanno imparato nulla. In una popolazione grande la perdita è lenta.',
-      'The variety per position, in bits, when the half that remains is taken by lot. Sixteen tapes soon become all alike, and have learned nothing. In a large population the loss is slow.',
+      'The variety per position, in bits, when the half that remains is taken by lot. Sixteen tapes soon become all alike, and have learnt nothing. In a large population the loss is slow.',
     ),
     lots,
   ),

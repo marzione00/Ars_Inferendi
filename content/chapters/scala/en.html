@@ -47,7 +47,7 @@
       </section>
       <section id="laboratorio">
         <h2>An estimate</h2>
-        <p>The head of the workshop proposed a lexicon of 4,096 entries, vectors of 256 coordinates and eight blocks. The table of the words has one row for each entry and one column for each coordinate, that is 1,048,576 boxes. It serves both for the input and for the output, a saving over the small GPT, which had two. In every block there are four square tables for attention and two rectangular ones for the inner network, which here widens the vector four times.</p>
+        <p>The head of the workshop proposed a lexicon of 4,096 entries, vectors of 256 coordinates and eight blocks. The table of the words has one row for each entry and one column for each coordinate, that is 1,048,576 boxes. It serves both for the input and for the output, a saving over the tiny GPT, which had two. In every block there are four square tables for attention and two rectangular ones for the inner network, which here widens the vector four times.</p>
         <div class="formula-box"><div class="eq"><button type="button" data-term="Approximate number of weights.">N</button> ≈ <button type="button" data-term="A table with V entries and d coordinates, common to the input and the output.">V d</button> + <button type="button" data-term="Number of blocks.">L</button> · <button type="button" data-term="Four square tables for attention and two rectangular ones, equal to another eight, for the inner network.">12 d²</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
         {{figura:preventivo}}
         <details data-depth="2" open><summary>The estimate for eight blocks</summary>
@@ -100,7 +100,7 @@
         <figure class="panel lab" data-lesson="cache">
           <div class="strip">One more word <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>The two ways give the same 26 scores. The small GPT keeps 256 bytes for every position, if the numbers are written at 16 bits. <a href="../#cache">Open the standalone lab</a></figcaption>
+          <figcaption>The two ways give the same 26 scores. The tiny GPT keeps 256 bytes for every position, if the numbers are written at 16 bits. <a href="../#cache">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:cache}}
         <details data-depth="2" open><summary>The bytes of a position</summary>

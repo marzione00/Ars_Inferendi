@@ -593,7 +593,7 @@ export const forgers = {
     ),
     t(
       'Due giocatori con interessi opposti sul prodotto dei loro numeri, dopo 125 mosse di passo 0,1. L’equilibrio è al centro. Correggendosi insieme se ne allontanano, a turno gli girano attorno.',
-      'Two players with opposite interests in the product of their numbers, after 125 moves of step 0.1. The equilibrium is at the centre. Correcting themselves together they move away from it, by turns they circle it.',
+      'Two players with opposite interests in the product of their numbers, after 125 moves of step 0.1. The equilibrium is at the centre. When they correct themselves together they move away from it, and when they take turns they circle it.',
     ),
     spiral,
   ),

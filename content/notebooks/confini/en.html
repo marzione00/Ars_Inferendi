@@ -4,7 +4,7 @@
       <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; <a href="../#quaderni">Notebooks</a> &nbsp; / &nbsp; 01</p>
       <h1>Margins, forests<br><em>and corrections</em></h1>
       <p class="ask">Notebooks of Mneme · The two disputed cards</p>
-      <p class="lead">The tree with three questions had not misjudged one card of the first bundle, and in the second had misjudged two. The clerk wished to know whether a rule could be made more prudent.</p>
+      <p class="lead">The tree with three questions had not misjudged a single card of the first bundle, and in the second had misjudged two. The clerk wished to know whether a rule could be made more prudent.</p>
       <div class="tools"><a class="button primary" href="#lettura">Start reading</a><a class="button" href="#svm">Open the lab</a></div>
     </div>
     <figure class="clima">
@@ -41,13 +41,13 @@
         <h2>The ox of Plymouth</h2>
         <p>At the fat stock show in Plymouth one paid sixpence to guess the weight of an ox once it had been slaughtered and dressed. Francis Galton borrowed the tickets, discarded thirteen that were illegible or incomplete, and put 787 in order. The estimate in the middle was 1207 pounds, and the carcass weighed 1198. A quarter of the competitors stood more than 45 pounds below the central estimate and another quarter more than 29 above it. The crowd had erred by nine (<a href="{{fonte:galton1907}}">Galton, 1907</a>).</p>
         {{figura:buoi}}
-        <p>The clerk of Mneme had two bundles of eight cards on his table. From the humidity at dawn, in notches, the station had to be recognised. A <a href="../strutture/#ramo">tree with three questions</a> had learned the first bundle by heart, including two cards that stood on the wrong side, and in the second had misjudged both. A single threshold misjudged fewer.</p>
+        <p>The clerk of Mneme had two bundles of eight cards on his table. From the humidity at dawn, in notches, the station had to be recognised. A <a href="../strutture/#ramo">tree with three questions</a> had learnt the first bundle by heart, including two cards that stood on the wrong side, and in the second had misjudged both. A single threshold misjudged fewer.</p>
         <p>The director asked him whether a crowd like that of Plymouth could not be drawn from the cards, few as they were. He answered that he first wished to try a simpler remedy, and to leave a little room around the threshold.</p>
       </section>
       <section id="svm">
         <h2>The space between the cards</h2>
         <p>He put aside the two disputed cards, with seven and eight notches. There remained 4, 5 and 6 for Helion-9 and 9, 10 and 11 for Nereide-7. Any threshold between 6 and 9 divides them without errors, and on the six cards one is as good as another.</p>
-        <p>A hair hygrometer, however, does not give the same reading twice. Suppose that it errs by one notch, above or below, as a typical deviation. With the threshold at 6.5 the card with 6 notches has almost one chance in three of ending up on the other side. At 7.5 the two nearest cards are equally far away, and the probability falls below 7%.</p>
+        <p>A hair hygrometer, however, does not give the same reading twice. Suppose that it errs, above or below, with a standard deviation of one notch. With the threshold at 6.5 the card with 6 notches has almost one chance in three of ending up on the other side. At 7.5 the two nearest cards are equally far away, and the probability falls below 7%.</p>
         {{figura:tremore}}
         <div class="formula-box"><div class="eq"><button type="button" data-term="The margin, that is the distance between the threshold and the nearest card.">d</button> = min (b − 6, 9 − b) ≤ 1.5</div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
         <p>The distance from the nearest card is called the <strong>margin</strong>. To choose the threshold that makes it largest is the principle of <strong>support vector machines</strong>, or <strong>SVM</strong> (<a href="{{fonte:murphy1}}">Murphy, § 17.3.1</a>).</p>
@@ -64,11 +64,11 @@
       <section id="contese">
         <h2>Two disputed cards</h2>
         <p>The two disputed cards came back to the table, 7 notches for Nereide-7 and 8 for Helion-9. No threshold now divides the bundle without errors, and it would be useless to insist on an empty band. A card can be allowed to enter it, or to pass beyond it, and to pay in proportion to how far it has gone.</p>
-        <div class="formula-box"><div class="eq"><button type="button" data-term="The account to be made smallest. The first term widens the band, the second charges whoever enters it.">L</button> = ½ w² + <button type="button" data-term="The price of intrusions.">C</button> ∑ max (0, 1 − y f(x)) &nbsp;&nbsp; f(x) = w (x − b)</div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="The bill to be made smallest. The first term widens the band, the second charges whoever enters it.">L</button> = ½ w² + <button type="button" data-term="The price of intrusions.">C</button> ∑ max (0, 1 − y f(x)) &nbsp;&nbsp; f(x) = w (x − b)</div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
         <p>Here y is +1 for Nereide-7 and −1 for Helion-9, and the band ends where f is ±1. The cost of each card has the shape of an open hinge (<a href="{{fonte:murphy1}}">Murphy, § 17.3.3</a>).</p>
         {{figura:cerniera}}
         <p>With C equal to one the band again occupies the space between 6 and 9 notches, and the threshold is still 7.5. The two disputed cards are both misjudged, and each pays 4/3. With C = 0.1 the band widens from 5 to 10. In both cases the rule gives up explaining the two cards, and in the second bundle it misjudges none.</p>
-        <details data-depth="2" open><summary>The account with C equal to one</summary>
+        <details data-depth="2" open><summary>The calculation with C equal to one</summary>
           <p>The band from 6 to 9 requires f(9) = 1, that is w · 1.5 = 1 and w = 2/3. For the card with 7 notches f is −1/3 while y is +1, and the cost is 1 + 1/3. For the one with 8 it is the same with the signs exchanged. The other six pay nothing.</p>
           <div class="eq">L = ½ (2/3)² + 4/3 + 4/3 = 26/9</div>
         </details>
@@ -102,7 +102,7 @@
           <figcaption>The thresholds are those of the three sacks. At 7 and at 8 notches two judges out of three choose Nereide-7.</figcaption>
         </figure>
         {{nota:foresta}}
-        <p>With eight cards the account can be made over all the possible sacks in which both stations appear. The thresholds of six and eight notches each collect 40.4% of the cases. The share of votes for Nereide-7 is 7.9% at six notches, 48.3% at seven, 51.7% at eight and 92.1% at nine. On the two disputed cards the crowd is split in half, and it is the most honest answer that bundle could give.</p>
+        <p>With eight cards the calculation can be made over all the possible sacks in which both stations appear. The thresholds of six and eight notches each collect 40.4% of the cases. The share of votes for Nereide-7 is 7.9% at six notches, 48.3% at seven, 51.7% at eight and 92.1% at nine. On the two disputed cards the crowd is split in half, and it is the most honest answer that bundle could give.</p>
         {{figura:scrutinio}}
         <details data-depth="2" open><summary>How many different cards in a sack</summary>
           <p>A given card is missing from all eight draws with probability</p>
@@ -126,7 +126,7 @@
       </section>
       <section id="boosting">
         <h2>Learning from the previous error</h2>
-        <p>The judges of the forest work without speaking to one another. At the end of the eighties Michael Kearns and Leslie Valiant had asked a different question. If one can build a rule barely better than chance, can one derive from it a rule as good as one likes? Robert Schapire answered yes in 1990, with a procedure that turns attention back to the misjudged cards (<a href="{{fonte:schapire1990}}">Schapire, 1990</a>).</p>
+        <p>The judges of the forest work without speaking to one another. At the end of the 1980s Michael Kearns and Leslie Valiant had asked a different question. If one can build a rule barely better than chance, can one derive from it a rule as good as one likes? Robert Schapire answered yes in 1990, with a procedure that turns attention back to the misjudged cards (<a href="{{fonte:schapire1990}}">Schapire, 1990</a>).</p>
         <p>The clerk tried it with his eight cards, which at the start all weighed 1/8. The first question, at six notches, misjudges only the card with eight. It is then given half of the total weight, and the next question can no longer ignore it. At eight notches it is judged rightly and the one with seven is misjudged, which in turn receives half the weight.</p>
         {{figura:cartellini}}
         <details data-depth="2" open><summary>Why exactly half</summary>
@@ -212,7 +212,7 @@
         <p>The figures of the Plymouth competition are those printed in 1907. Kenneth Wallis has re-examined Galton’s worksheets and found in them a central estimate of 1208 pounds, a true weight of 1197 and a mean of the estimates again of 1197 (<a href="{{fonte:wallis2014}}">Wallis, 2014</a>). Of the 1992 article on the digits a copy with many illegible figures was consulted, and for this reason its measured errors are not reported. The cards, the keepers and the simulated bundles are constructions of Eidra.</p>
         <ul class="sources">
           <li><a href="{{fonte:galton1907}}">F. Galton · <i>Vox Populi</i> (1907)</a>. The tickets of the competition and the table of centiles.</li>
-          <li><a href="{{fonte:wallis2014}}">K. F. Wallis · <i>Revisiting Francis Galton’s Forecasting Competition</i> (2014)</a>. The account done again on the original sheets.</li>
+          <li><a href="{{fonte:wallis2014}}">K. F. Wallis · <i>Revisiting Francis Galton’s Forecasting Competition</i> (2014)</a>. The calculations done again on the original sheets.</li>
           <li><a href="{{fonte:schapire1990}}">R. E. Schapire · <i>The Strength of Weak Learnability</i> (1990)</a>. The answer to the question of Kearns and Valiant.</li>
           <li><a href="{{fonte:boser1992}}">B. E. Boser, I. M. Guyon, V. N. Vapnik · <i>A Training Algorithm for Optimal Margin Classifiers</i> (1992)</a>. The largest margin, the kernels and the handwritten digits.</li>
           <li><a href="{{fonte:breiman2001}}">L. Breiman · <i>Random Forests</i> (2001)</a>. The two draws, of cases and of measures. It is followed here through Murphy.</li>

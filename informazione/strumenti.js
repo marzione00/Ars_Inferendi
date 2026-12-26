@@ -1,4 +1,4 @@
-import { locale } from '../assets/i18n/locale.js';
+import { agree, locale } from '../assets/i18n/locale.js';
 import { copy } from '../assets/i18n/strumenti.js';
 // I sei strumenti condividono la proiezione delle tavole del libro.
 import {
@@ -272,15 +272,15 @@ export const names = [
 export function instruments(state) {
   const gap =
     state.gap < 1e-12
-      ? '0 bit'
+      ? agree('0 bit')
       : state.gap < 0.00005
         ? copy.value00001Bit
-        : '+' + number(state.gap, 4) + ' bit';
+        : agree('+' + number(state.gap, 4) + ' bit');
   const values = [
     state.wet ? copy.rain : copy.sunshine,
     state.rain + copy.outOf + state.n,
     percent(state.q),
-    number(state.cost) + ' bit',
+    agree(number(state.cost) + ' bit'),
     gap,
     percent(state.proposed),
   ];

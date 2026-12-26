@@ -170,7 +170,11 @@ lab({
           copy.theDecoderOnlyProjectsTheAdded + n + copy.keyProjectionsAndAsManyValues,
           copy.compareAll26LogitsAgainstA,
         ][j],
-        text(260, 34, copy.memoryPerBlock + (j ? n + 1 : n) + copy.positions) +
+        text(
+          260,
+          34,
+          copy.memoryPerBlock + (j ? n + 1 : n) + (j || n > 1 ? copy.positions : copy.onePosition),
+        ) +
           ['K', 'V']
             .map(
               (l, k) =>
@@ -228,7 +232,15 @@ lab({
             h,
             (j) => rect(x(j, h) - 18, 151, 36, 26, C) + text(x(j, h), 170, 'KV', C, 16),
           ).join('') +
-          text(260, 211, h + copy.groups + 8 / h + copy.queriesPerGroup, C),
+          text(
+            260,
+            211,
+            h +
+              (h === 1 ? copy.oneGroup : copy.groups) +
+              8 / h +
+              (h === 8 ? copy.oneQueryPerGroup : copy.queriesPerGroup),
+            C,
+          ),
         copy.estimatedCache + m / 2 ** 20 + ' MiB · ' + int(m / 2) + copy.numbers,
       ),
     );

@@ -39,17 +39,17 @@
 
       <section id="lettura">
         <h2>The examination that looks for mistakes</h2>
-        <p>At the beginning of the nineties Danny Hillis was looking for networks able to sort sixteen numbers with the fewest comparisons. He obtained them by selection, keeping the best at every round. The shortest built by man used 60. His stopped at 65, and passed the examinations held during the search better than new ones. Hillis then made the examinations evolve as well. A second population, of parasites, lived on the errors of the first and looked for the hardest sequences. The result came down to 61 comparisons (<a href="{{fonte:floreano}}">Floreano and Mattiussi, § 7.6.2</a>).</p>
+        <p>At the beginning of the 1990s Danny Hillis was looking for networks able to sort sixteen numbers with the fewest comparisons. He obtained them by selection, keeping the best at every round. The shortest designed by hand used 60. His stopped at 65, and passed the examinations held during the search better than new ones. Hillis then made the examinations evolve as well. A second population, of parasites, lived on the errors of the first and looked for the hardest sequences. The result came down to 61 comparisons (<a href="{{fonte:floreano}}">Floreano and Mattiussi, § 7.6.2</a>).</p>
         {{figura:comparatori}}
         <p>Take a network for eight numbers and remove one of its nineteen comparisons. If the least necessary is chosen, it gets only 15 sequences of zeros and ones wrong out of 256. An examination of ten random sequences passes it more than one time in two. An opponent who knows his trade presents only one.</p>
         {{figura:esame}}
-        <p>At Mneme the new clerks had to be trained, and the cards in the archive would have accustomed them to answers already known. Invented ones were needed. The clerk took the temperatures of two stations, one around 2 degrees and the other around 8, with a typical deviation of one degree and in equal number. He wrote a few cards of 5 degrees, which was the mean. The oldest keeper discarded them at first sight. “Nobody has ever written at five degrees.”</p>
+        <p>At Mneme the new clerks had to be trained, and the cards in the archive would have accustomed them to answers already known. Invented ones were needed. The clerk took the temperatures of two stations, one around 2 degrees and the other around 8, with a standard deviation of one degree and in equal number. He wrote a few cards of 5 degrees, which was the mean. The oldest keeper discarded them at first sight. “Nobody has ever written at five degrees.”</p>
       </section>
       <section id="gan">
         <h2>The forger and the judge</h2>
         <p>The keeper could do what Hillis’s parasites had done. On one side a generator proposes cards, on the other a discriminator receives real and fake cards mixed together and declares with what probability each is real. Each of the two learns from the errors of the other. Ian Goodfellow and his colleagues proposed this game in 2014 under the name of <strong>generative adversarial networks</strong>, or <strong>GAN</strong> (<a href="{{fonte:gan}}">Goodfellow and others, 2014</a>).</p>
         <div class="formula-box"><div class="eq"><button type="button" data-term="The best verdict, that is the probability that card x is real.">D*(x)</button> = p(x) / [p(x) + <button type="button" data-term="The density of the cards produced by the forger.">q(x)</button>]</div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
-        <p>If real and fake cards are in equal number, the best verdict is <a href="../inferenza/">Bayes’ rule</a>. The clerk confined himself to a wide bell, centred at 5 degrees. The keeper declares a card of 2 degrees real at 71%, and one of 5 at 3.3%.</p>
+        <p>If real and fake cards are in equal number, the best verdict is <a href="../inferenza/">Bayes’s rule</a>. The clerk confined himself to a wide bell, centred at 5 degrees. The keeper declares a card of 2 degrees real at 71%, and one of 5 at 3.3%.</p>
         {{figura:perito}}
         <p>The forger pays the surprise of the judge, −log₂ D. If his cards could not be told from the real ones the verdict would be one half everywhere, and he would pay one bit per card.</p>
         <p class="prompt">With the judge standing still, move the forger’s proposal. Decide which way the slope pushes him and what would happen if the judge never changed.</p>
@@ -87,11 +87,11 @@
           <div class="eq">a′² + b′² = (1 + η²)(a² + b²)</div>
           <p>After 125 moves with η = 0.1 it has become 1.86 times that of the start. If the second player answers the move just made by the first, the area of the round is conserved and the two go on circling.</p>
         </details>
-        <p>The same roundabout threatens two populations that evolve against each other. A population can return to weaknesses it had overcome, if today’s opponent has forgotten them. The remedy is to examine the candidates against yesterday’s opponents, kept aside (<a href="{{fonte:floreano}}">Floreano and Mattiussi, § 7.6.3</a>).</p>
+        <p>The same merry-go-round threatens two populations that evolve against each other. A population can return to weaknesses it had overcome, if today’s opponent has forgotten them. The remedy is to examine the candidates against yesterday’s opponents, kept aside (<a href="{{fonte:floreano}}">Floreano and Mattiussi, § 7.6.3</a>).</p>
       </section>
       <section id="vae">
         <h2>A code with a little room</h2>
-        <p>The director asked whether one could do without the judge. In the previous notebook a network had learned to <a href="../visione/#autoencoder">reduce an image to a code</a> and to rebuild it. It was enough to choose a code at random and have it read by the second part of the network. The clerk tried it, and most of what came out were meaningless cards. The codes of the real cards were isolated points. Between one and the next the network had never had to read anything.</p>
+        <p>The director asked whether one could do without the judge. In the previous notebook a network had learnt to <a href="../visione/#autoencoder">reduce an image to a code</a> and to rebuild it. It was enough to choose a code at random and have it read by the second part of the network. The clerk tried it, and most of what came out were meaningless cards. The codes of the real cards were isolated points. Between one and the next the network had never had to read anything.</p>
         {{figura:nuvole}}
         <p>In 2013 Diederik Kingma and Max Welling proposed to assign to every card a bell of codes in place of a point (<a href="{{fonte:vae}}">Kingma and Welling, 2013</a>). During training one is drawn, and the network must be able to rebuild from any point of the bell. A second constraint keeps all the bells close to a single reference distribution, from which one will later draw. It is the <strong>variational autoencoder</strong>, or <strong>VAE</strong>.</p>
         <div class="formula-box"><div class="eq">z = μ + σ <button type="button" data-term="A number drawn from the reference bell, the same for all the cards.">ε</button> &nbsp;&nbsp; <button type="button" data-term="The cost in bits of using the bell of the card in place of the reference one.">KL</button> = [μ² + σ² − 1 − ln σ²] / (2 ln 2)</div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
@@ -107,10 +107,10 @@
       </section>
       <section id="prezzo">
         <h2>The price of a code</h2>
-        <p>How wide must the bell be? A narrow one rebuilds better and departs further from the reference. The clerk took the simplest case, in which the rebuilding is a multiplication followed by a little noise, and did the account for a single card.</p>
+        <p>How wide must the bell be? A narrow one rebuilds better and departs further from the reference. The clerk took the simplest case, in which the rebuilding is a multiplication followed by a little noise, and did the calculation for a single card.</p>
         {{figura:larghezza}}
         <p>The sum of the two costs is least when the variance of the code is 0.1, the same as that of the noise. At that point stating the code of the card costs 2.47 bits, and 1.66 on average over all the cards. It is the quantity of information that passes through the bottleneck. Whoever wanted sharper reconstructions would have to pay more for them.</p>
-        <details data-depth="2" open><summary>The average account</summary>
+        <details data-depth="2" open><summary>The average cost</summary>
           <p>The cards have variance one, and x = √0.9 z + noise of variance 0.1. The best code has centre √0.9 x and variance 0.1. On average μ² is 0.9, and</p>
           <div class="eq">[0.9 + 0.1 − 1 − ln 0.1] / (2 ln 2) = ½ log₂ 10 ≈ 1.661</div>
           <p>It is the <a href="../comunicazione/#capacita">mutual information</a> between card and code, the same formula met with the <a href="../proiezioni/#cifre">tides</a>.</p>
@@ -148,7 +148,7 @@
         {{figura:congettura}}
         <p>One then proceeds by small steps. From the thick fog one removes only the part of the noise that belongs to the last step, and puts a little back. The value obtained is less uncertain, and the next estimate, made on it, leans towards one of the two stations. After sixty steps the choice is made.</p>
         {{figura:risalita}}
-        <p>The clerk tried it twenty thousand times, using in place of the network the exact estimate, which for two bells can be calculated. Half of the cards ended at each station, with means of 2.05 and 7.95 degrees and a typical deviation of 0.93. No station had been forgotten.</p>
+        <p>The clerk tried it twenty thousand times, using in place of the network the exact estimate, which for two bells can be calculated. Half of the cards ended at each station, with means of 2.05 and 7.95 degrees and a standard deviation of 0.93. No station had been forgotten.</p>
         <details data-depth="3"><summary>One step back</summary>
           <p>If the starting card is known, the step back is a bell with its centre between the card and the value observed.</p>
           <div class="eq">μ = [√ᾱₜ₋₁ βₜ x₀ + √αₜ (1 − ᾱₜ₋₁) xₜ] / (1 − ᾱₜ) &nbsp;&nbsp; σ² = βₜ (1 − ᾱₜ₋₁) / (1 − ᾱₜ)</div>
@@ -159,7 +159,7 @@
       {{misure}}
       <section id="verifica">
         <h2>Exercises on the invented cards</h2>
-        <div class="quiz" data-hint="Apply Bayes’ rule with equal parts.">
+        <div class="quiz" data-hint="Apply Bayes’s rule with equal parts.">
           <h3>I. The best verdict</h3>
           <p>At a certain temperature the density of the real cards is 0.3 and that of the fakes 0.1. What does the best judge declare?</p>
           <div class="tools js"><button>0.3</button><button>0.5</button><button data-ok>0.75</button></div>
@@ -198,7 +198,7 @@
           <p><a href="../mathematica/#voce-kl">Glossary entry</a> · <a href="../proiezioni/#miscela">To which station it belongs</a> · <a href="../compressione/">Codes and predictions</a></p>
         </div>
         <h3>Historical notes and further reading</h3>
-        <p>The researches of Hillis are reported from the textbook by Floreano and Mattiussi. The examination of the faulty network is a calculation of ours on a network for eight numbers and does not reproduce his experiment. In all the examples the law of the real cards is known. In real cases it is known only through examples, and judge, codes and estimates of the noise must be learned. The stations, the cards and the stamp belong to Eidra.</p>
+        <p>Hillis’s research is reported from the textbook by Floreano and Mattiussi. The examination of the faulty network is a calculation of ours on a network for eight numbers and does not reproduce his experiment. In all the examples the law of the real cards is known. In real cases it is known only through examples, and judge, codes and estimates of the noise must be learnt. The stations, the cards and the stamp belong to Eidra.</p>
         <ul class="sources">
           <li><a href="{{fonte:gan}}">I. J. Goodfellow and others · <i>Generative Adversarial Nets</i> (2014)</a>. The game between generator and discriminator.</li>
           <li><a href="{{fonte:vae}}">D. P. Kingma, M. Welling · <i>Auto-Encoding Variational Bayes</i> (2013)</a>. The bells of codes and the separate draw of chance.</li>

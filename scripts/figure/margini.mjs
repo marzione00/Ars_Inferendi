@@ -617,7 +617,7 @@ export const fences = {
     ),
     t(
       'La probabilità che un errore dell’igrometro porti dalla parte sbagliata la scheda più vicina alla soglia. L’errore segue una campana di Gauss con scarto tipico di una tacca.',
-      'The probability that an error of the hygrometer takes the card nearest to the threshold to the wrong side. The error follows a bell of Gauss with a typical deviation of one notch.',
+      'The probability that an error of the hygrometer takes the card nearest to the threshold to the wrong side. The error follows a bell of Gauss with a standard deviation of one notch.',
     ),
     tremble,
   ),
@@ -705,7 +705,7 @@ export const fences = {
     ),
     t(
       'Il costo in bit per scheda, correzione dopo correzione. Le prime quindici non distinguono le schede con sette e otto tacche e valgono per entrambi i fasci. Dalla sedicesima si imparano i nomi del primo.',
-      'The cost in bits per card, correction after correction. The first fifteen do not tell apart the cards with seven and eight notches, and hold for both bundles. From the sixteenth on the names of the first are learned.',
+      'The cost in bits per card, correction after correction. The first fifteen do not tell apart the cards with seven and eight notches, and hold for both bundles. From the sixteenth on the names of the first are learnt.',
     ),
     halt,
   ),

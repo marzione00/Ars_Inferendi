@@ -1,4 +1,4 @@
-import { localize as t } from '../i18n/locale.js';
+import { closingQuote, localize as t, openingQuote } from '../i18n/locale.js';
 import {
   D,
   K,
@@ -143,7 +143,7 @@ function examine(i, { unit = 0, gain = 0 } = {}) {
         compare,
         [p[target], q[target]],
         1,
-        'P(«' + vocab[target] + '») · ' + V + ' token',
+        'P(' + openingQuote + vocab[target] + closingQuote + ') · ' + V + ' token',
         probability,
       ),
       'H(P) = ' +
@@ -275,7 +275,7 @@ function score(i, { history = 2, temperature = 1, token = 5 } = {}) {
         names(top),
         top.map((k) => p[k]),
         top.indexOf(current.token),
-        'P(«' + target + '»)',
+        'P(' + openingQuote + target + closingQuote + ')',
         probability,
       ),
       '−log₂ Q = ' + bit(current.surprise) + ' · H(Q) = ' + bit(current.expected),

@@ -1,7 +1,7 @@
 import { bench, camera } from './inferenza/calcoli.js';
 import { binaryEntropy as entropy } from './common/informazione.js';
 import { escapeText } from './common/diagram.js';
-import { locale } from './i18n/locale.js';
+import { agree, locale } from './i18n/locale.js';
 import { copy } from './i18n/experiments.js';
 import { drawers, tile3 } from './solidi.js';
 // Funzioni pure. La traccia si può ricalcolare, riavvolgere e confrontare.
@@ -15,7 +15,13 @@ const gold = 'var(--gold)',
 const list = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
 const fmt = (x, k = 2) => Number(x.toFixed(k)).toLocaleString(locale, { maximumFractionDigits: k });
 const pct = (x) => fmt(x * 100, 1) + '%';
-const f = (name, body, diagram, calc, measures) => ({ name, body, diagram, calc, measures });
+const f = (name, body, diagram, calc, measures) => ({
+  name,
+  body: agree(body),
+  diagram: agree(diagram),
+  calc: agree(calc),
+  measures,
+});
 const log = Math.log2;
 export { entropy };
 const sigmoid = (x) => 1 / (1 + Math.exp(-x));
@@ -248,8 +254,8 @@ export const traces = {
         node(140, 136, copy.dryGroup, a, gold) +
         node(380, 136, copy.rainGroup, b, cyan) +
         (stage
-          ? txt(140, 204, r + copy.signalSuffix, gold, 21) +
-            txt(380, 204, s + copy.signalSuffix, cyan, 21)
+          ? txt(140, 204, r + (r === 1 ? copy.oneSignal : copy.signalSuffix), gold, 21) +
+            txt(380, 204, s + (s === 1 ? copy.oneSignal : copy.signalSuffix), cyan, 21)
           : '')
       );
     }
@@ -365,8 +371,14 @@ export const traces = {
         copy.considerOnlyLitIndicators,
         copy.inTheRightColumnYouWill,
         txt(260, 30, copy.indicatorLit20Cases, ink, 20) +
-          meter(79, copy.engineOn, 1 - p, fmt(a) + copy.cases, gold) +
-          meter(149, copy.engineOff, p, fmt(b) + copy.cases),
+          meter(
+            79,
+            copy.engineOn,
+            1 - p,
+            fmt(a) === '1' ? copy.oneCase : fmt(a) + copy.cases,
+            gold,
+          ) +
+          meter(149, copy.engineOff, p, fmt(b) === '1' ? copy.oneCase : fmt(b) + copy.cases),
         copy.remainingUncertainty + fmt(h, 3) + ' bit',
       ),
       f(

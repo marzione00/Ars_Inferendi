@@ -595,11 +595,11 @@ export const gazes = {
   ),
   vista: figure(
     t(
-      'Una unità al terzo strato dipende da sette ingressi vicini.',
+      'Un’unità del terzo strato dipende da sette ingressi vicini.',
       'A unit in the third layer depends on seven neighbouring inputs.',
     ),
     t(
-      'Con filtri larghi tre celle, una unità del primo strato vede tre ingressi, una del secondo cinque, una del terzo sette. In azzurro tutto ciò da cui dipende quella in alto al centro.',
+      'Con filtri larghi tre celle, un’unità del primo strato vede tre ingressi, una del secondo cinque, una del terzo sette. In azzurro tutto ciò da cui dipende quella in alto al centro.',
       'With filters three cells wide, a unit of the first layer sees three inputs, one of the second five, one of the third seven. In blue everything on which the top central one depends.',
     ),
     pyramid,
@@ -607,11 +607,11 @@ export const gazes = {
   torre: figure(
     t(
       'Il costo delle reti in fila è minimo a cinque strati e poi cresce. Con la via diretta diminuisce sempre.',
-      'The cost of the nets in a row is least at five layers and then grows. With the direct way it always decreases.',
+      'The cost of the networks in a row is least at five layers and then grows. With the direct way it always decreases.',
     ),
     t(
       'Il costo sugli esempi dopo duecento correzioni, mediana di quindici partenze, secondo il numero degli strati. Le reti devono riprodurre una curva su sedici punti. La scala verticale è logaritmica.',
-      'The cost on the examples after two hundred corrections, median of fifteen starts, by the number of layers. The nets must reproduce a curve on sixteen points. The vertical scale is logarithmic.',
+      'The cost on the examples after two hundred corrections, median of fifteen starts, by the number of layers. The networks must reproduce a curve on sixteen points. The vertical scale is logarithmic.',
     ),
     tower,
   ),

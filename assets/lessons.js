@@ -1,4 +1,5 @@
 import { copy } from './i18n/lessons.js';
+import { agree } from './i18n/locale.js';
 // Le pagine seguono la stessa sequenza: intuizione, prova, modello, verifica.
 import { chapters } from './indice.js';
 import { lessons as advanced } from './percorso/indice.js';
@@ -74,7 +75,7 @@ export const lessons = {
     bridge: copy.theProbabilityDescribesWhatMightHappen,
     quiz: [
       copy.aCoinAlwaysLandsHeadsWhat,
-      ['0 bit', '1 bit', copy.infinite],
+      [agree('0 bit'), '1 bit', copy.infinite],
       0,
       copy.youAlreadyKnowTheNextOutcome,
     ],

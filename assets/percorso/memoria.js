@@ -68,7 +68,11 @@ lab({
       const j = Math.min(t, 6),
         v = t === 7 ? 1 : g[j];
       return f(
-        t === 7 ? copy.clipTheResult : copy.backpropagateThrough + j + copy.steps,
+        t === 7
+          ? copy.clipTheResult
+          : j === 1
+            ? copy.backpropagateThroughOne
+            : copy.backpropagateThrough + j + copy.steps,
         t === 7 ? copy.theRawSignalRemainsRecordedFor : copy.inThisLinearChainEachStep,
         graph([g], [copy.rawGradient], j, copy.fromTheVerbToTheSubject),
         fmt(a) + '^' + j + ' = ' + fmt(g[j], 5) + copy.valueUsed + fmt(v, 5),
