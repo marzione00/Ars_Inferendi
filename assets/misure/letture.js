@@ -24,23 +24,23 @@ const notes = {
   bit: note(
     [2, 6],
     [
-      'Quanto vale un sì?',
-      'Se la risposta è sì una volta su otto, sentirla costa tre bit. Il no costa appena 0,193 bit. Una domanda con due risposte può dare più di un bit in un singolo caso. In media ne dà al massimo uno.',
+      'Il costo di una risposta affermativa',
+      'Se chiediamo subito se la chiave si trovi nel sesto cassetto, la risposta affermativa ha probabilità ⅛ e vale tre bit. Quella negativa lascia ancora sette cassetti da esaminare e vale appena 0,193 bit. Il vantaggio occasionale di trovare subito la chiave si paga con una riduzione dell’informazione media.',
     ],
     [
-      'What is a yes worth?',
-      'If one answer in eight is yes, hearing it costs three bits. No costs just 0.193 bits. A binary question can yield more than one bit in one case. Its average is at most one.',
+      'The cost of an affirmative answer',
+      'If we ask straight away whether the key is in the sixth drawer, a yes has probability ⅛ and carries three bits. A no leaves seven drawers to examine and carries only 0.193 bits. The occasional advantage of finding the key immediately comes at the expense of the average information gained.',
     ],
   ),
   entropia: note(
     [4, 6],
     [
-      'Quanto spazio riservi al bollettino?',
-      'Con pioggia indipendente all’1%, H vale circa 0,081 bit al giorno. Per mille giorni la sorpresa totale attesa è circa 81 bit. Una singola giornata piovosa ne costa 6,64. Si comprime la sequenza intera.',
+      'Mille giorni a Rocca',
+      'Per mille giornate indipendenti a Rocca il totale atteso è dieci volte la sorpresa della pioggia più novecentonovanta volte quella del sole, circa 81 bit. Questa cifra riguarda la media su tutti i diari possibili. Un particolare diario può discostarsene sensibilmente.',
     ],
     [
-      'How much room for the forecast?',
-      'With independent 1% rain, H is about 0.081 bits per day. For a thousand days, expected total surprise is about 81 bits. A single rainy day costs 6.64. Compress the sequence as a whole.',
+      'A thousand days at Rocca',
+      'For a thousand independent days at Rocca the expected total is ten times the surprise of rain plus nine hundred and ninety times the surprise of sunshine, about 81 bits. This is an average over all possible diaries. An individual record may depart considerably from it.',
     ],
   ),
   bayes: note(

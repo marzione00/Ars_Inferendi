@@ -45,7 +45,7 @@ export const copy = {
   ),
   oneCentCoversAWholeBox: localize(
     'Un centesimo copre una casella intera e il 28% della successiva. La sorpresa è compresa fra 6 e 7 bit.',
-    'One cent covers a whole box and 28 percent of the next. The surprise is between 6 and 7 bits.',
+    'One hundredth covers one full square and 28% of the next. The surprise is between 6 and 7 bits.',
   ),
   halve: localize('Dimezza', 'Halve'),
   goTo1128: localize('Vai a 1/128', 'Go to 1/128'),

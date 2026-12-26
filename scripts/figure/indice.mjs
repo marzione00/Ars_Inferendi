@@ -1,3 +1,4 @@
+import { physics } from './fisica.mjs';
 import assert from 'node:assert/strict';
 import { escape } from '../../assets/solidi.js';
 import { first } from './primo.mjs';
@@ -5,7 +6,7 @@ import { chapters } from './capitoli.mjs';
 import { notebooks } from './quaderni.mjs';
 import { envelope } from './incisione.mjs';
 
-export const plates = { ...first, ...chapters, ...notebooks };
+export const plates = { ...first, ...physics, ...chapters, ...notebooks };
 export function illustration(id, number) {
   const { alt, caption } = plates[id];
   const file = 'fig-' + id + '.svg';

@@ -103,3 +103,36 @@ export function machine(sample, w) {
 export function contest(n) {
   return [0.5, 0.01].map((q) => surprise(q) + (n - 1) * surprise(1 - q));
 }
+
+// L'ordine delle cifre identifica quattro siti distinti. Si contano le
+// configurazioni prima di calcolare l'informazione fornita dal quadrante.
+const photographs = Array.from({ length: 16 }, (_, i) => i.toString(2).padStart(4, '0'));
+export function magnetReading(k) {
+  const states = photographs.filter((state) => state.split('1').length - 1 === k);
+  const probability = states.length / photographs.length;
+  return {
+    states,
+    probability,
+    information: surprise(probability),
+    remaining: Math.log2(states.length),
+  };
+}
+
+// Ingresso uniforme e canale binario simmetrico. In questo caso particolare
+// la probabilità a posteriori di una cifra corretta coincide con 1 - error.
+export function portChannel(error) {
+  const residual = entropy(error);
+  return { posterior: 1 - error, residual, shared: 1 - residual };
+}
+
+// Per i banchi di 4, 20 e 100 siti, aggiorniamo la massa binomiale
+// moltiplicando per il rapporto tra coefficienti consecutivi.
+export function centralBand(n) {
+  let mass = 2 ** -n,
+    probability = 0;
+  for (let k = 0; k <= n; k++) {
+    if (5 * k >= 2 * n && 5 * k <= 3 * n) probability += mass;
+    mass *= (n - k) / (k + 1);
+  }
+  return probability;
+}

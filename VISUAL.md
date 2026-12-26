@@ -4,7 +4,7 @@
 
 Scegliere prima il gesto che il lettore deve poter seguire. Nel telegrafo la pressione sul tasto cambia il segnale ricevuto. Nei calendari trenta celle mostrano il costo di segnalare l’eccezione. Nell’immagine della convoluzione fra la griglia e la risposta compare il filtro, in modo che si possa rifare a mano la sottrazione. Una figura è riuscita quando il lettore sa indicare quale elemento del conto è cambiato.
 
-Il primo capitolo alterna otto figure interne, la copertina e le simulazioni. Le altre pagine hanno una prima tavola interna. Nelle revisioni successive la densità segue la complessità delle operazioni. Una sequenza di trasformazioni merita più disegni nello stesso capitolo, disposti accanto al paragrafo corrispondente. Si evita di raccoglierli in una galleria separata.
+Il primo capitolo alterna diciassette figure interne, la copertina e le simulazioni. Le altre pagine hanno una prima tavola interna. Nelle revisioni successive la densità segue la complessità delle operazioni. Una sequenza di trasformazioni merita più disegni nello stesso capitolo, disposti accanto al paragrafo corrispondente. Si evita di raccoglierli in una galleria separata.
 
 ## Grammatica grafica
 

@@ -10,11 +10,11 @@ Laboratori in italiano e inglese per imparare teoria dell’informazione, infere
 
 ## Il libro illustrato
 
-Le [otto tavole del primo capitolo](https://marzione00.github.io/Ars_Inferendi/informazione/#lettura) accompagnano il lettore dal tasto telegrafico alla previsione di una parola. Le altre venti pagine di lettura ospitano ciascuna una figura interna. Ogni tavola si apre a grandezza naturale e ha una didascalia nelle due edizioni.
+Le [diciassette tavole del primo capitolo](https://marzione00.github.io/Ars_Inferendi/informazione/#lettura) accompagnano il lettore dallo scambio di calore alla previsione di una parola. Nel [banco dei magneti](https://marzione00.github.io/Ars_Inferendi/informazione/#microstati) si contano i microstati compatibili con una misura. Il [ricevitore di Porto](https://marzione00.github.io/Ars_Inferendi/informazione/#canale) mostra come il rumore incida sull’informazione mutua. Le altre venti pagine di lettura ospitano ciascuna una figura interna. Ogni tavola si apre a grandezza naturale e ha una didascalia nelle due edizioni.
 
 [Inventario](INVENTORY.md) · [Piano in otto parti](CURRICULUM.md) · [Architettura](ARCHITECTURE.md) · [Redazione](EDITORIAL.md) · [Storia delle idee](HISTORY.md) · [Matematica](MATHEMATICS.md) · [Disegno](VISUAL.md)
 
-**English** · The [illustrated first chapter](https://marzione00.github.io/Ars_Inferendi/en/informazione/#lettura) follows the argument from telegraph signals to next-word prediction. Select any plate for a full-size view. Run `npm run build` with Node.js 24 and serve `dist/` to preview both editions locally.
+**English** · The [illustrated first chapter](https://marzione00.github.io/Ars_Inferendi/en/informazione/#lettura) follows the argument from the exchange of heat to next-word prediction, including a [magnet counter](https://marzione00.github.io/Ars_Inferendi/en/informazione/#microstati) and a [noisy channel](https://marzione00.github.io/Ars_Inferendi/en/informazione/#canale). Select any plate for a full-size view. Run `npm run build` with Node.js 24 and serve `dist/` to preview both editions locally.
 
 ## Strumenti e quaderni
 
@@ -107,7 +107,7 @@ I capitoli distinguono misure sul decoder, esempi semplificati e stime di memori
 
 ## Tavole e simulazioni
 
-Le 21 copertine e le 28 figure interne per edizione sono disegni SVG. Le scene dei capitoli si trovano in [scripts/tavole.mjs](scripts/tavole.mjs), le copertine dei percorsi complementari in [scripts/atlante](scripts/atlante) e le figure interne in [scripts/figure](scripts/figure). Il comando `npm run build` ricostruisce tutte le pagine di lettura e i disegni. Le tavole e i simboli condividono la proiezione isometrica di [assets/solidi.js](assets/solidi.js). Curve e matrici restano sul piano per facilitare il confronto dei valori.
+Le 21 copertine e le 37 figure interne per edizione sono disegni SVG. Le scene dei capitoli si trovano in [scripts/tavole.mjs](scripts/tavole.mjs), le copertine dei percorsi complementari in [scripts/atlante](scripts/atlante) e le figure interne in [scripts/figure](scripts/figure). Il comando `npm run build` ricostruisce tutte le pagine di lettura e i disegni. Le tavole e i simboli condividono la proiezione isometrica di [assets/solidi.js](assets/solidi.js). Curve e matrici restano sul piano per facilitare il confronto dei valori.
 
 Nei laboratori seleziona un simbolo per passare alla fase corrispondente. La cornice ambra segue il calcolo. [assets/fasi.js](assets/fasi.js) associa ogni simbolo a un passo della simulazione. `npm test` controlla queste associazioni e verifica che le tavole pubblicate corrispondano alle sorgenti.
 

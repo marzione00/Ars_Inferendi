@@ -1,10 +1,10 @@
-<meta name="description" content="Quanti bit vale un giorno di pioggia? Un capitolo illustrato sulla teoria di Shannon, dalle scelte binarie alla perdita di un modello predittivo.">
+<meta name="description" content="Dai corpi in equilibrio al telegrafo di Shannon. Un capitolo illustrato sulla sorpresa, l’entropia e il costo delle previsioni, con esperimenti ed esercizi.">
 <header class="cover">
     <div>
       <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; Capitolo 01</p>
       <h1>Informazione,<br><em>sorpresa ed entropia</em></h1>
-      <p class="ask">Quanti bit vale un giorno di pioggia?</p>
-      <p class="lead">Due amici ti scrivono «oggi piove». A Porto piove in media un giorno su due. A Rocca, appena uno su cento. Quale dei due messaggi ti dice di più?</p>
+      <p class="ask">Il calore, il telegrafo e due stazioni meteorologiche</p>
+      <p class="lead">Ogni mattina da Porto e da Rocca parte un bollettino di una sola parola. Per annunciare la pioggia i due telegrafisti battono lo stesso segnale, eppure chi tiene il registro delle due stazioni ha buone ragioni per attribuire a quelle notizie un peso diverso.</p>
       <div class="tools"><a class="button primary" href="#lettura">Inizia a leggere</a><a class="button" href="#macchina">Prova la macchina</a></div>
     </div>
     <figure class="clima">
@@ -17,19 +17,22 @@
       <details class="index" open>
         <summary><span class="long-title">In questo capitolo</span><span class="short-title">Indice</span></summary>
         <nav aria-label="Indice">
-          <a href="#lettura">Due messaggi identici</a>
-          <a href="#bit">Il primo bit</a>
-          <a href="#sorpresa">Misurare la sorpresa</a>
+          <a href="#lettura">Dal calore al telegrafo</a>
+          <a href="#bit">La scelta e il bit</a>
+          <a href="#sorpresa">La sorpresa</a>
           <a href="#entropia">L’entropia di Shannon</a>
-          <a href="#laboratorio">Il laboratorio del meteo</a>
-          <a href="#compressione">Una frazione di bit</a>
-          <a href="#modelli">Due previsioni per Rocca</a>
+          <a href="#microstati">Microstati e molteplicità</a>
+          <a href="#equilibrio">Boltzmann e Gibbs</a>
+          <a href="#laboratorio">La prova del diario</a>
+          <a href="#compressione">La compressione</a>
+          <a href="#canale">Il canale rumoroso</a>
+          <a href="#modelli">Il costo del modello</a>
           <a href="#macchina">La macchina dell’inferenza</a>
           <a href="#parole">La parola successiva</a>
-          <a href="#verifica">Metti alla prova le idee</a>
+          <a href="#verifica">Esercizi</a>
+          <a href="#letture">Problema e letture</a>
           <a href="../mathematica/">Mathematica</a>
           <a href="../mathematica/#glossario">Glossario</a>
-          <a href="#letture">Per approfondire</a>
         </nav>
       </details>
       {{preferenze}}
@@ -37,13 +40,23 @@
     <article>
       <noscript><p>Puoi leggere il testo, le formule e le soluzioni anche senza JavaScript. Per muovere i diagrammi e simulare il diario, attivalo nel browser.</p></noscript>
       <section id="lettura">
-        <h2>Due messaggi identici</h2>
-        <p>Alle otto del mattino arrivano due notifiche. Leggi la prima, da Porto, e continui a fare colazione. Poi apri quella da Rocca. Piove davvero? Ti viene voglia di chiedere una foto.</p>
-        <p>Le parole sono le stesse. A cambiare è quello che ti aspettavi <strong>prima</strong> di leggerle. A Porto il messaggio ha risolto un dubbio fra due esiti ugualmente plausibili. A Rocca ha smentito una previsione sulla quale avresti scommesso quasi a occhi chiusi.</p>
-        <p>Alla fine del capitolo potrai mettere alla prova due previsioni, correggere tu stesso un modello e usare lo stesso calcolo per misurare quanto sorprende una parola.</p>
-        <p>Nel 1948 Claude Shannon si pose un problema molto concreto. Se una sorgente produce una serie di messaggi, quanta informazione deve trasmettere, in media, chi vuole farli arrivare a destinazione senza errori? Per rispondere mise da parte il loro significato e studiò le probabilità con cui venivano scelti.</p>
+        <h2>Dal calore al telegrafo</h2>
+        <p>Nel laboratorio di un fisico dell’Ottocento due recipienti d’acqua, l’uno caldo e l’altro freddo, avrebbero fornito materia sufficiente per una delle questioni più difficili della teoria del calore. Messi i recipienti a contatto attraverso una parete conduttrice e isolato il tutto dall’esterno, si poteva tener conto del calore ceduto dall’uno e acquistato dall’altro fino a che i due termometri avessero segnato la stessa temperatura. Il bilancio dell’energia tornava con altrettanta esattezza leggendo il registro delle misure dall’ultima riga alla prima. L’esperienza, invece, si svolgeva in un solo verso.</p>
+        {{figura:calore}}
+        <p>Nel 1865 Rudolf Clausius diede il nome di <strong>entropia</strong> a una grandezza che permetteva di esprimere questa asimmetria. Nel corso di una trasformazione spontanea come quella descritta, l’entropia complessiva del sistema isolato aumenta. La sua definizione termodinamica si serviva di quantità accessibili alla misura, il calore e la temperatura assoluta. La si poteva dunque adoperare anche lasciando in sospeso la questione della costituzione intima della materia.</p>
+        <details data-depth="2" open><summary>Il bilancio di un piccolo scambio di calore</summary>
+          <p>Per calcolare una variazione di entropia si considera un cammino reversibile fra gli stessi stati di equilibrio e si sommano i contributi di calore scambiato divisi per la temperatura assoluta. Per due corpi molto grandi, che durante lo scambio di una piccola quantità di calore <i>Q</i> mantengano praticamente costanti le temperature di 300 e 400 kelvin, il conto è particolarmente semplice.</p>
+          <div class="eq">ΔS ≈ Q / (300 K) − Q / (400 K)</div>
+          <p>Se passano 12 joule dal corpo caldo al freddo, il primo perde 0,03 joule per kelvin e il secondo ne acquista 0,04. La differenza, 0,01 joule per kelvin, misura l’aumento complessivo. Il passaggio reale attraverso la parete è irreversibile. La reversibilità riguarda il cammino ausiliario usato per il calcolo.</p>
+        </details>
+        <p>Adottata l’ipotesi molecolare, si presentava una difficoltà nuova. Un termometro dà una sola indicazione per un corpo nel quale un numero immenso di molecole si scambia continuamente energia. Nel 1877 Ludwig Boltzmann studiò quanti modi vi fossero di ripartire l’energia fra le molecole ottenendo una medesima distribuzione. Diveniva così possibile contare le disposizioni compatibili con una descrizione d’insieme. Nel 1902 Josiah Willard Gibbs diede alla meccanica statistica una formulazione sistematica in termini di insiemi di sistemi possibili, ai cui stati sono assegnate probabilità.</p>
+        <h3>Il repertorio di una linea</h3>
+        <p>Negli uffici telegrafici il problema di contare le possibilità si presentava sotto un’altra forma. Fissata la durata di una trasmissione, il repertorio dei segnali che il ricevitore era in grado di distinguere limitava la scelta del mittente. Per isolare questo aspetto della questione, supporremo che il tasto abbia due posizioni e che un orologio scandisca cinque intervalli uguali. Anche due intervalli consecutivi nei quali il tasto rimane abbassato si possono così distinguere.</p>
         {{figura:telegramma}}
-        <p>Qui la <strong>sorgente</strong> è il bollettino di una città immaginaria. Ogni mattina può dire soltanto «pioggia» o «sole». A Porto la probabilità di pioggia è ½, a Rocca è 1 su 100. Immagineremo che i giorni siano indipendenti fra loro, cioè che conoscere il tempo di ieri non cambi le probabilità di oggi. Nella realtà, naturalmente, sapere che ieri pioveva potrebbe aiutarti.</p>
+        <p>Con due scelte per ciascun intervallo si formano 2 × 2 × 2 × 2 × 2 = 32 sequenze. Altre cinque battute di orologio portano il repertorio a 32 × 32 = 1.024 sequenze. Il tempo è raddoppiato, mentre il numero dei messaggi possibili si è moltiplicato per trentadue. Per ottenere una misura che crescesse nella stessa proporzione del tempo, Ralph Hartley propose nel 1928 di prendere il logaritmo del numero di scelte possibili.</p>
+        <p>Vent’anni dopo, nella <i>Teoria matematica della comunicazione</i>, Claude Shannon prese in esame anche le diverse frequenze con cui i messaggi si presentano e le dipendenze fra i simboli che li compongono. La misura di incertezza alla quale giunse aveva una forma che egli stesso riconobbe nella meccanica statistica. Per comprendere la portata di questa parentela conviene seguire una misura dal momento in cui lo strumento la registra fino a quando il destinatario ne legge il resoconto.</p>
+        <h3>I registri di Porto e di Rocca</h3>
+        <p>Le nostre stazioni immaginarie ammettono soltanto due voci, «pioggia» e «sole». Questo bollettino, considerato insieme alla legge con cui si succedono le sue voci, costituisce una <strong>sorgente</strong>. A Porto piove, in media, un giorno su due, a Rocca uno su cento. Per ora supporremo che le giornate siano indipendenti e che entrambe le stazioni conoscano, come il destinatario, le probabilità del proprio clima.</p>
         <figure class="panel" id="climi">
           <div class="strip">La probabilità in 100 posti <span class="position">Ogni posto vale l’1%</span></div>
           <div class="atlas">
@@ -53,12 +66,13 @@
           <div class="tools pad js" aria-label="Messaggio ricevuto" role="group"><button data-weather="rain" aria-pressed="true">Oggi piove</button><button data-weather="sun" aria-pressed="false">Oggi c’è il sole</button></div>
           <figcaption id="atlas-text" aria-live="polite">In azzurro i casi di pioggia, in ambra quelli di sole. A Rocca la pioggia occupa un solo posto su cento. I quadrati rappresentano probabilità, non un calendario.</figcaption>
         </figure>
-        <p>Se il tuo orto è a Porto, forse il primo messaggio è quello che ti interessa di più. <strong>Utilità e sorpresa sono due domande diverse.</strong> In questo capitolo impareremo a misurare la seconda per un singolo esito e poi per l’intera sorgente.</p>
+        <p>Un agricoltore che abbia i campi a Porto può attribuire importanza soprattutto al primo dispaccio. Il calcolo che ci occupa riguarda un’altra proprietà del messaggio, la rarità della notizia per chi conosce già il clima. Questa precisazione consente di studiare insieme il bollettino meteorologico e l’indicazione di uno strumento fisico.</p>
       </section>
       <section id="bit">
-        <h2>Il primo bit</h2>
-        <p>Lasciamo il meteo per un momento. Hai otto cassetti identici e una chiave nascosta a caso in uno di essi. Puoi fare domande a chi l’ha nascosta, ma riceverai solo risposte «sì» o «no». Quanto ti conviene chiedere subito se la chiave è nel primo cassetto?</p>
-        <p>Se indovini hai finito. Sette volte su otto, però, resterai con sette possibilità. Una domanda più equilibrata è «il numero del cassetto è maggiore di 4?». Qualunque sia la risposta, elimini quattro cassetti. Ripeti il procedimento sui cassetti rimasti. Dopo tre risposte saprai esattamente dove guardare.</p>
+        <h2>La misura di una scelta</h2>
+        <p>Supponiamo che il ricevitore debba distinguere otto segnali equiprobabili. Un modo di rappresentarsi il suo lavoro consiste nel numerare da uno a otto i cassetti di uno schedario e nel nascondere la chiave di una stanza in uno di essi. Chi conosce il nascondiglio risponde alle domande con un sì o con un no. La prima risposta, se distingue i quattro cassetti di sinistra dai quattro di destra, lascia aperte quattro possibilità. Una seconda divisione ne lascia due, una terza individua il cassetto.</p>
+        {{figura:scelta}}
+        <p>Ciascuna risposta discrimina fra due alternative di uguale probabilità. L’informazione che si acquista in una scelta di questo genere è l’unità che chiameremo <strong>bit</strong>. Alla medesima parola si ricorre anche per designare una cifra binaria, uno zero o un uno. La distinzione diverrà importante appena il telegrafista comincerà a trasmettere cifre che il destinatario può prevedere.</p>
         <figure class="panel" id="drawer">
           <div class="strip">La ricerca della chiave <span id="drawer-count" class="position">Tre domande</span></div>
           <div class="pad js"><label for="secret">Nascondi la chiave nel cassetto</label> <select id="secret" aria-label="Cassetto con la chiave"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option selected>6</option><option>7</option><option>8</option></select></div>
@@ -68,32 +82,29 @@
           <div class="bar tools js"></div>
           <figcaption>Otto possibilità diventano quattro, poi due, poi una. Ogni risposta dimezza le alternative equiprobabili e fornisce un bit. Il percorso fino al cassetto 6 è «sì, no, sì», scritto 101.</figcaption>
         </figure>
-        <p>Un <strong>bit</strong> è l’informazione che ottieni scoprendo quale fra due alternative equiprobabili si è verificata. La stessa unità si usa per le cifre binarie 0 e 1. Una cifra che sai essere sempre zero occupa ancora un posto in un file, ma leggerla non ti insegna nulla.</p>
-        {{figura:scelta}}
-        <details data-depth="2" open>
-          <summary>Dal dimezzamento al logaritmo</summary>
-          <p>Con una risposta puoi distinguere due casi. Con due risposte puoi distinguere quattro coppie, 00, 01, 10 e 11. Con tre risposte puoi distinguere otto sequenze. In generale, con <i>k</i> risposte puoi distinguere al massimo 2<sup>k</sup> casi.</p>
-          <p>Il logaritmo in base due fa il cammino inverso. Chiede a quale esponente devi elevare 2 per ottenere un dato numero.</p>
+        <details data-depth="2" open><summary>Un numero di cassetti che non sia una potenza di due</summary>
+          <p>Una successione di <i>n</i> risposte binarie distingue al più 2<sup>n</sup> eventualità. Il logaritmo in base due esegue il calcolo inverso, dando l’esponente al quale occorre elevare 2 per ottenere il numero di casi.</p>
           <div class="eq">2³ = 8 &nbsp; ⇔ &nbsp; log₂ 8 = 3</div>
-          <p>Per sei cassetti equiprobabili log₂ 6 vale circa 2,585 bit. Per essere sicuri di trovare la chiave possono servire tre domande intere. La misura continua dell’informazione e il numero intero di domande coincidono esattamente nel nostro esempio con otto cassetti.</p>
+          <p>Per sei cassetti equiprobabili la misura è log₂ 6 ≈ 2,585 bit. Si possono dividere i cassetti in due terne e, per ciascuna terna, distinguere un cassetto dagli altri due. In due casi bastano due risposte, negli altri quattro ne occorrono tre. La media è 16/6 ≈ 2,667 risposte. La piccola differenza fra i due numeri anticipa una difficoltà che incontreremo nel costruire i codici.</p>
         </details>
-        <p>Fin qui abbiamo diviso insiemi in parti uguali. Come trattare una situazione in cui un esito occupa un posto su cento e l’altro ne occupa novantanove?</p>
-
-        {{nota:bit}}</section>
+        {{nota:bit}}
+      </section>
       <section id="sorpresa">
-        <h2>Misurare la sorpresa</h2>
-        <p>Rovesciamo il ragionamento. Per arrivare a un cassetto su otto abbiamo dovuto dimezzare tre volte il campo di ricerca. La probabilità del cassetto giusto, prima di cominciare, era 1/8. Per risalire al numero di alternative partendo dalla probabilità, basta prenderne il reciproco. Per ottenere i bit, ne calcoliamo il logaritmo.</p>
-        <p>Chiamiamo <strong>sorpresa</strong>, o informazione puntuale, il costo ideale in bit associato a un esito. Se la probabilità si dimezza, la sorpresa cresce sempre di un bit. Passare da ½ a ¼ aggiunge un bit, proprio come passare da 1/50 a 1/100.</p>
-        {{figura:gradini}}
+        <h2>La sorpresa di un esito</h2>
+        <p>A ciascun cassetto dello schedario a otto posti spettava inizialmente una probabilità di ⅛. Ritrovare la chiave nel sesto comportava una riduzione da otto possibilità a una, misurata da log₂ 8. Anche l’annuncio che la chiave si trova in uno dei primi due cassetti si presta al medesimo conto. La frazione superstite è 2/8, cioè un quarto, e la riduzione vale log₂ 4, ossia due bit.</p>
+        <p>In entrambi i casi abbiamo preso il logaritmo del reciproco della probabilità della notizia. Estendiamo la regola a ogni esito <i>x</i> di probabilità positiva <i>P(x)</i>. Chiameremo <strong>sorpresa</strong>, o informazione puntuale, la quantità così ottenuta.</p>
         <div class="formula-box">
           <div class="eq" aria-label="I di x è uguale a meno il logaritmo in base due di P di x">
             <button type="button" data-term="0">I(x)</button> = <button type="button" data-term="1">−log₂</button> <button type="button" data-term="2">P(x)</button>
           </div>
           <p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p>
         </div>
-        <p>La lettera minuscola <i>x</i> indica l’esito osservato, per esempio «pioggia». La probabilità <i>P(x)</i> è quella assegnata prima di ricevere il messaggio. Per una probabilità compresa tra zero escluso e uno incluso, il logaritmo è negativo o nullo. Con il segno meno la sorpresa è sempre positiva o nulla.</p>
+        {{figura:gradini}}
+        <p>Per la pioggia di Porto il conto dà un bit. Per quella di Rocca bisogna trovare l’esponente al quale elevare 2 per ottenere 100. Poiché 2⁶ = 64 e 2⁷ = 128, il risultato cadrà fra sei e sette.</p>
+        <div class="eq">I(pioggia a Rocca) = log₂ 100 ≈ 6,644 bit</div>
+        <p>Il sole di Rocca, con probabilità 99/100, porta appena log₂(100/99) ≈ 0,0145 bit. La linea può annunciare entrambi gli esiti con una cifra binaria. Il numero di battute dell’apparato e la sorpresa del destinatario si sono dunque separati.</p>
         <figure class="panel" id="dimezza">
-          <div class="strip">Quanto vale un dimezzamento? <span class="position" id="halves">3 bit</span></div>
+          <div class="strip">La scala dei dimezzamenti <span class="position" id="halves">3 bit</span></div>
           <div class="pad">
             <div id="halves-grid" class="js" aria-hidden="true"></div>
             <div class="row"><label for="power">Probabilità dell’esito</label><output id="fraction" for="power">1/8</output></div>
@@ -103,28 +114,22 @@
           </div>
           <figcaption>Il rettangolo intero rappresenta la certezza. Ogni casella vale 1/128. Prova il pulsante di Rocca per vedere dove cade l’1% tra il sesto e il settimo dimezzamento.</figcaption>
         </figure>
-        <h3>Quanto vale la seconda notifica?</h3>
-        <p>A Porto sostituiamo ½ nella formula. Otteniamo log₂ 2, cioè un bit. A Rocca facciamo lo stesso calcolo con 1/100. Poiché 2⁶ = 64 e 2⁷ = 128, il risultato cadrà fra sei e sette bit.</p>
-        <div class="eq">I(pioggia a Rocca) = log₂ 100 ≈ 6,644 bit</div>
-        <p>Il sole a Rocca, invece, ha probabilità 99/100. Il rapporto 100/99 è appena superiore a uno, quindi il suo logaritmo è piccolissimo, circa 0,0145 bit. Puoi confrontare i due messaggi nel <a href="#climi">diagramma dei cento esiti</a>.</p>
-        <details data-depth="2" open>
-          <summary>Perché proprio un logaritmo?</summary>
-          <p>Se due eventi sono indipendenti, conoscere il primo lascia inalterata la probabilità del secondo. Sarebbe naturale poter sommare la sorpresa del primo e quella del secondo anche quando riceviamo le due notizie in un unico messaggio.</p>
+        <details data-depth="2" open><summary>L’addizione delle sorprese</summary>
+          <p>Se due stazioni sono indipendenti, la probabilità di ricevere insieme due particolari bollettini è il prodotto delle singole probabilità. Il logaritmo trasforma questa moltiplicazione nell’addizione richiesta per tenere un conto comune.</p>
           <div class="eq">P(A e B) = P(A) · P(B)<br>−log₂ [P(A) · P(B)] = I(A) + I(B)</div>
-          <p>Il logaritmo trasforma il prodotto in una somma. Per esempio, con due lanci indipendenti di una moneta equa, la sequenza «testa, testa» ha probabilità ¼. La sorpresa è 2 bit, esattamente 1 + 1. Se invece il secondo messaggio è una copia certa del primo, il secondo aggiunge zero bit.</p>
+          <p>Con questa ulteriore ipotesi, la notizia che piove sia a Porto sia a Rocca ha probabilità 1/200 e sorpresa pari a circa 7,644 bit. Una perturbazione comune alle due città imporrebbe di rivedere il prodotto.</p>
         </details>
-        <details data-depth="3">
-          <summary>Dimostrazione · Perché la scelta è unica</summary>
-          <p>Sia <i>f(p)</i> la sorpresa di un esito di probabilità positiva <i>p</i>. Richiediamo che sia continua, che <i>f(pq) = f(p) + f(q)</i> per eventi indipendenti e che <i>f(½) = 1</i>. Definiamo <i>g(t) = f(2<sup>−t</sup>)</i> per <i>t ≥ 0</i>. Allora <i>g(s + t) = g(s) + g(t)</i> e <i>g(1) = 1</i>.</p>
-          <p>Per addizione ripetuta <i>g(n) = n</i>. Per ogni razionale non negativo <i>m/n</i>, abbiamo <i>n g(m/n) = g(m) = m</i>. Per continuità l’identità <i>g(t) = t</i> si estende ai reali non negativi. Sostituendo <i>t = −log₂ p</i> otteniamo <i>f(p) = −log₂ p</i>. Questa è una derivazione della sorpresa puntuale. Shannon nel suo articolo caratterizzò direttamente la misura media tramite il raggruppamento delle scelte.</p>
+        <details data-depth="3"><summary>Unicità della misura puntuale</summary>
+          <p>Sia <i>f(p)</i> continua per 0 &lt; p ≤ 1 e tale che <i>f(pq) = f(p) + f(q)</i>, con <i>f(½) = 1</i>. Posto <i>g(t) = f(2<sup>−t</sup>)</i> per <i>t ≥ 0</i>, si ha <i>g(s + t) = g(s) + g(t)</i> e <i>g(1) = 1</i>. Di qui, per addizione ripetuta, <i>g(m) = m</i> e <i>n g(m/n) = m</i> per interi <i>m ≥ 0</i> e <i>n &gt; 0</i>.</p>
+          <p>La continuità estende l’uguaglianza dai razionali a tutti i reali non negativi. Sostituendo <i>t = −log₂ p</i> si ritrova la formula della sorpresa. Shannon seguì un’altra via nel suo teorema 2, caratterizzando direttamente la misura media mediante il raggruppamento delle alternative.</p>
         </details>
       </section>
       <section id="entropia">
-        <h2>L’entropia di Shannon</h2>
-        <p>Un temporale a Rocca vale più di sei bit. Vuol dire che chi abita a Rocca riceve in media più informazione? Prova a tenere un diario. Ogni mattina annota la sorpresa della notizia ricevuta. A Porto scriverai sempre 1. A Rocca quasi tutte le pagine conterranno un numero vicino a zero.</p>
-        <p>Prendiamo cento mattine in cui a Rocca ha piovuto una sola volta. La sorpresa totale è di circa 6,644 bit per l’unico giorno di pioggia, più 99 volte 0,0145 bit per gli altri giorni. Dividendo per cento otteniamo circa <strong>0,081 bit per giorno</strong>. In un altro diario potresti trovare due acquazzoni, o nessuno. Come calcolare la media prevista prima di cominciare?</p>
+        <h2>L’entropia di una sorgente</h2>
+        <p>Se conservassimo del diario di Rocca soltanto le pagine nelle quali è registrata la pioggia, ciascuna ci darebbe una notizia singolare e potremmo essere indotti a credere che da quella stazione giungano di solito notizie assai ricche d’informazione. Per giudicare il lavoro del telegrafista occorre tuttavia rimettere al loro posto anche le pagine che abbiamo tolto. Su cento bollettini egli ne trasmette, in media, novantanove che annunciano il sole, e il costo di ciascuno, per quanto piccolo, entra altrettante volte nel conto.</p>
+        <p>In cento giorni con una sola pioggia, ai 6,644 bit del temporale si aggiungono dunque circa 1,435 bit per le novantanove giornate serene. Ripartendo il totale di 8,079 bit fra i cento giorni si ottengono 0,08079 bit per bollettino. A Porto il conto dà sempre un bit al giorno, qualunque sia il tempo.</p>
         {{figura:contributi}}
-        <p>Usiamo le probabilità come pesi. Ogni esito contribuisce in proporzione alla frequenza con cui ci aspettiamo di incontrarlo. Il risultato si chiama <strong>entropia</strong>. Misura l’incertezza sul prossimo bollettino prima di leggerlo, attraverso la sorpresa che ci aspettiamo in media dopo averlo letto.</p>
+        <p>Abbiamo scelto un diario le cui frequenze riproducono esattamente le probabilità del clima. Per calcolare la media attesa prima che il diario sia scritto si attribuisce alla sorpresa di ciascun esito un peso pari alla sua probabilità. Questa media prende il nome di <strong>entropia di Shannon</strong>. Con <i>X</i> indichiamo la variabile casuale «tempo di oggi», con <i>x</i> uno dei valori che essa può assumere.</p>
         <div class="formula-box">
           <div class="eq" aria-label="H di X è la somma su tutti gli esiti x di P di x per I di x">
             <button type="button" data-term="3">H(X)</button> = <button type="button" data-term="4">∑<sub>x</sub></button> <button type="button" data-term="2">P(x)</button> · <button type="button" data-term="0">I(x)</button>
@@ -135,34 +140,94 @@
           <div class="strip">Dentro il calcolo <span class="position" id="weight-count">Rocca</span></div>
           <div class="pad js"><label for="where">Probabilità di pioggia</label> <select id="where"><option value="1">Rocca · 1%</option><option value="50">Porto · 50%</option><option value="25">Terza città · 25%</option></select></div>
           <table>
-            <thead><tr><th>Esito</th><th>Peso<br>P(x)</th><th>Sorpresa<br>in bit</th><th>Prodotto<br>in bit</th></tr></thead>
-            <tbody><tr><th>Pioggia</th><td>0,01</td><td>6,644</td><td>0,0664</td></tr><tr><th>Sole</th><td>0,99</td><td>0,0145</td><td>0,0144</td></tr></tbody>
-            <tfoot><tr><th colspan="3">Entropia in bit per giorno</th><td>0,0808</td></tr></tfoot>
+          <thead><tr><th>Esito</th><th>Peso<br>P(x)</th><th>Sorpresa<br>in bit</th><th>Prodotto<br>in bit</th></tr></thead>
+          <tbody><tr><th>Pioggia</th><td>0,01</td><td>6,644</td><td>0,0664</td></tr><tr><th>Sole</th><td>0,99</td><td>0,0145</td><td>0,0144</td></tr></tbody>
+          <tfoot><tr><th colspan="3">Entropia in bit per giorno</th><td>0,0808</td></tr></tfoot>
           </table>
           <div class="weight-strip" aria-hidden="true"><div></div><div></div></div>
           <p class="frame js" id="weight-note" role="status"></p>
           <div class="bar tools js"></div>
           <figcaption>La barra divide la media fra il contributo della pioggia, in azzurro, e quello del sole, in ambra. A Rocca la pioggia rappresenta l’1% dei casi e circa l’82% dell’entropia. I calcoli usano i valori prima dell’arrotondamento.</figcaption>
         </figure>
-        <details data-depth="2" open>
-          <summary>Dalla media alla formula generale</summary>
-          <p>Scriviamo <i>X</i> maiuscola per la variabile casuale «tempo di oggi». La <i>x</i> minuscola indica uno dei valori che può assumere. La somma percorre tutti gli esiti possibili. Sostituendo la formula della sorpresa troviamo</p>
-          <div class="eq">H(X) = −∑<sub>x</sub> P(x) log₂ P(x)</div>
-          <p>Se ci sono solo due esiti, basta conoscere la probabilità <i>p</i> di pioggia. La probabilità del sole è il suo complemento, <i>1 − p</i>. La somma ha due termini.</p>
-          <div class="eq">H₂(p) = −p log₂ p − (1 − p) log₂(1 − p)</div>
-          <p>Quando <i>p = 1</i> la pioggia è certa e vale zero bit. Il sole, di probabilità zero, non compare mai. Per convenzione il suo contributo è zero, poiché <i>p log₂ p</i> tende a zero quando <i>p</i> si avvicina a zero da destra. La sorpresa di un evento a probabilità zero sarebbe invece infinita se l’evento si verificasse contro le previsioni del modello.</p>
+        <details data-depth="2" open><summary>La sorgente binaria e gli eventi impossibili</summary>
+          <p>Per una sorgente discreta si somma sui valori possibili. Quando gli esiti sono due, basta assegnare al primo probabilità <i>p</i> perché al secondo spetti <i>1 − p</i>. Indicheremo con <i>H₂</i> la funzione così ottenuta.</p>
+          <div class="eq">H(X) = −∑<sub>x</sub> P(x) log₂ P(x)<br>H₂(p) = −p log₂ p − (1 − p) log₂(1 − p)</div>
+          <p>Al tendere di <i>p</i> a zero la sorpresa della pioggia cresce senza limite. Il suo contributo alla media, <i>−p log₂ p</i>, tende invece a zero. Per continuità si pone quindi 0 log₂ 0 = 0 nelle somme di entropia. Se un modello assegnasse probabilità nulla a una pioggia poi realmente osservata, il costo di quella previsione sarebbe infinito.</p>
         </details>
-        <details data-depth="3">
-          <summary>Dimostrazione · Dove cade il massimo?</summary>
-          <p>Per <i>0 &lt; p &lt; 1</i>, deriviamo l’entropia binaria. Usando log₂ <i>p</i> = ln <i>p</i> / ln 2, i termini costanti delle due derivate si cancellano.</p>
+        <details data-depth="3"><summary>Il massimo dell’entropia binaria</summary>
+          <p>Nell’intervallo aperto fra zero e uno, scrivendo log₂ p = ln p / ln 2 e derivando i due addendi si ottiene</p>
           <div class="eq">H₂′(p) = log₂ [(1 − p) / p]<br>H₂″(p) = −1 / [p(1 − p) ln 2]</div>
-          <p>La prima derivata si annulla a ½. La seconda è negativa in tutto l’intervallo, quindi il massimo è unico. Vale 1 bit. Più in generale, per <i>n</i> esiti, <i>0 ≤ H(X) ≤ log₂ n</i>. Il limite superiore si raggiunge con la distribuzione uniforme. Infatti, indicando con <i>U</i> questa distribuzione, <i>log₂ n − H(X) = D<sub>KL</sub>(P ‖ U) ≥ 0</i>. Ritroverai questa differenza in bit, detta divergenza KL, nella sezione sui modelli.</p>
+          <p>La derivata prima si annulla per <i>p = ½</i> e la seconda è ovunque negativa. Il massimo, pari a un bit, è dunque unico. Agli estremi la sorgente ripete sempre lo stesso simbolo e l’entropia è nulla.</p>
         </details>
-
-        {{nota:entropia}}</section>
+        {{nota:entropia}}
+      </section>
+      <section id="microstati">
+        <h2>Sei modi di ottenere la stessa lettura</h2>
+        <p>Torniamo al problema del termometro, riducendo il numero dei componenti fino a poterli disegnare tutti. Sul banco sono fissati quattro piccoli magneti ideali, numerati da sinistra a destra, ciascuno dei quali ammette due orientamenti. La freccia verso l’alto varrà 1 e quella verso il basso 0. Trascuriamo le interazioni fra i magneti e, in assenza di campo esterno, supponiamo che all’equilibrio i due orientamenti siano equiprobabili e indipendenti.</p>
+        {{figura:magneti}}
+        <p>Una fotografia che permetta di leggere separatamente le frecce descrive un <strong>microstato</strong> del nostro modello. Un secondo strumento ha una sola lancetta, che indica quanti magneti sono rivolti verso l’alto. Chiameremo <i>K</i> questa lettura. Se la lancetta segna due, la fotografia potrebbe mostrare 1100, oppure 1010, oppure ancora una delle altre quattro disposizioni con due unità. Le sei fotografie hanno in comune il medesimo <strong>macrostato</strong>, definito dalla lettura dello strumento.</p>
+        {{figura:molteplicita}}
+        <p>Il numero di fotografie compatibili con una lettura ne misura la <strong>molteplicità</strong>, che indicheremo con Ω. La lettura due è sei volte più probabile della lettura quattro, benché la fotografia 1100 abbia la medesima probabilità della fotografia 1111. La preferenza statistica per il valore centrale nasce nel passaggio dalle fotografie alle letture.</p>
+        <figure class="panel" id="contatore">
+          <div class="strip">Il contatore dei magneti</div>
+          <div class="pad">
+            <div class="row js"><label for="up-count">Magneti rivolti in alto</label><select id="up-count"><option>0</option><option>1</option><option selected>2</option><option>3</option><option>4</option></select></div>
+            <div class="spin-bank">
+              <button type="button" disabled aria-label="Magnete 1" aria-pressed="false"><span aria-hidden="true">↑</span></button>
+              <button type="button" disabled aria-label="Magnete 2" aria-pressed="false"><span aria-hidden="true">↑</span></button>
+              <button type="button" disabled aria-label="Magnete 3" aria-pressed="true"><span aria-hidden="true">↑</span></button>
+              <button type="button" disabled aria-label="Magnete 4" aria-pressed="true"><span aria-hidden="true">↑</span></button>
+            </div>
+            <p class="spin-hint js">Seleziona un magnete per invertirne il verso.</p>
+            <div class="tools js"><button id="spin-next">Altra disposizione</button><button id="spin-play">Scorri le disposizioni</button></div>
+            <p class="spin-readout" id="spin-state" role="status">0011 · 1 / 6 · K = 2</p>
+            <p id="spin-probability">P(K = 2) = 6/16</p>
+            <p id="spin-cost">1,415 bit + 2,585 bit = 4 bit</p>
+          </div>
+          <figcaption>Il primo addendo è la sorpresa della lettura. Il secondo misura l’incertezza che rimane sulla fotografia. Scorrendo le fotografie compatibili con lo stesso valore di K entrambi restano costanti.</figcaption>
+        </figure>
+        <h3>Un dispaccio in due parti</h3>
+        <p>Il telegrafista di turno ha ricevuto l’incarico di comunicare la fotografia completa. Se il collega lontano conosce già il valore <i>K = 2</i>, è sufficiente precisare quale delle sei fotografie si trovi sul banco. Delle sedici possibilità originarie ne rimangono sei. La notizia ricevuta vale quindi log₂(16/6) ≈ 1,415 bit e l’incertezza residua log₂ 6 ≈ 2,585 bit. Sommandole si ritrovano i quattro bit della fotografia intera.</p>
+        {{figura:registro}}
+        <p>Nel caso estremo in cui la lancetta segni quattro, la prima parte del dispaccio esaurisce il compito del telegrafista. È una lettura rara e perciò assai informativa. Proprio a questa lettura corrisponde la più piccola molteplicità possibile. Si vede qui la ragione per cui sarebbe fuorviante identificare la sorpresa di un macrostato con la sua entropia fisica.</p>
+        <details data-depth="2" open><summary>Dai singoli dispacci alla regola di raggruppamento</summary>
+          <p>La lettura <i>K</i> ha probabilità 1/16, 4/16, 6/16, 4/16 e 1/16. Applicando la formula di Shannon si trova <i>H(K) ≈ 2,031</i> bit. Per calcolare l’incertezza media che rimane sulla fotografia <i>M</i>, si dà a ciascun log₂ Ω il peso della lettura corrispondente.</p>
+          <div class="eq">H(M | K) = (8/16) log₂ 4 + (6/16) log₂ 6<br>H(M) = H(K) + H(M | K) = 4 bit</div>
+          <p>Il simbolo <i>H(M | K)</i> si legge «entropia di M dato K» e vale circa 1,969 bit. Nella seconda riga abbiamo usato il fatto che dalla fotografia si deduce con certezza la lettura. La ripartizione dei quattro bit fra i due addendi dipende da ciò che lo strumento distingue.</p>
+        </details>
+      </section>
+      <section id="equilibrio">
+        <h2>La misura fisica dell’entropia</h2>
+        <p>Nel linguaggio della meccanica statistica il logaritmo della molteplicità ricompare nella formula di Boltzmann. Scritta nella notazione moderna, essa assegna al macrostato di molteplicità Ω l’entropia seguente.</p>
+        <div class="eq">S<sub>B</sub> = k<sub>B</sub> ln Ω</div>
+        <p>Il logaritmo naturale, indicato con <i>ln</i>, ha per base il numero <i>e</i>. La costante di Boltzmann <i>k<sub>B</sub></i> dà al risultato le dimensioni fisiche di un’energia divisa per una temperatura. Se lo strumento segna due, il contributo degli orientamenti all’entropia di Boltzmann vale <i>k<sub>B</sub> ln 6</i>. Se segna quattro, vale zero. Si è contato soltanto il grado di libertà rappresentato da ciascuna freccia. Un magnete reale possiede molte altre maniere di immagazzinare energia.</p>
+        <p>Per un insieme di microstati discreti le cui probabilità <i>pᵢ</i> possano essere diverse si usa l’entropia di Gibbs. Il confronto con Shannon si può ora fare termine per termine, a patto di usare in entrambe le formule la stessa distribuzione sugli stessi microstati.</p>
+        <div class="eq">S<sub>G</sub> = −k<sub>B</sub> ∑ᵢ pᵢ ln pᵢ<br>S<sub>G</sub> = k<sub>B</sub> ln(2) H(M)</div>
+        <p>Nell’insieme iniziale, con sedici fotografie equiprobabili, <i>S<sub>G</sub> = k<sub>B</sub> ln 16</i>. Nel sottoinsieme selezionato dalla lettura due, con sei fotografie equiprobabili, si ottiene <i>k<sub>B</sub> ln 6</i>. La selezione cambia l’insieme sul quale facciamo il conto. La semplice lettura del quadrante a distanza non implica che dal banco sia uscita una quantità di calore. Per applicare il bilancio di Clausius servirebbe descrivere anche il processo fisico di misura e gli scambi con l’ambiente.</p>
+        <h3>La stabilità di una lettura macroscopica</h3>
+        <p>Un banco di quattro magneti è troppo piccolo per assomigliare a un termometro. La lancetta indica due soltanto sei volte su sedici, e basta voltare una freccia per alterare di un quarto la frazione dei magneti rivolti in alto. Costruiamo banchi via via più grandi e segniamo sul quadrante la stessa fascia, dal 40 al 60 per cento di frecce in alto. Con quattro magneti vi cade il 37,5% delle fotografie, con cento più del 96%.</p>
+        {{figura:fluttuazioni}}
+        <p>Si comprende così come una misura d’insieme possa apparire quasi costante mentre i particolari microscopici continuano a variare. Per i due recipienti dell’esempio iniziale si dovrebbe contare, a energia totale fissata, in quanti modi l’energia può distribuirsi fra i corpi. In condizioni ordinarie una frazione preponderante degli stati accessibili corrisponde a temperature quasi uguali. Per spiegare come vi si arrivi a partire da due temperature diverse occorrono anche una descrizione degli scambi e un’ipotesi sullo stato iniziale. Il conteggio da solo non dà una legge del moto.</p>
+        <details data-depth="2"><summary>Il conteggio per un banco di N magneti</summary>
+          <p>Una fotografia con <i>k</i> frecce rivolte in alto è determinata dalla scelta di <i>k</i> posti fra <i>N</i>. Si hanno <i>N</i> scelte per il primo posto, <i>N − 1</i> per il secondo e così via. Dividiamo il prodotto per i <i>k!</i> ordini in cui avremmo potuto scegliere gli stessi posti. Poiché le fotografie sono equiprobabili, la probabilità della lettura si ottiene dividendo il conteggio per il numero totale di fotografie.</p>
+          <div class="eq">Ω(k) = N! / [k! (N − k)!]<br>P(K = k) = Ω(k) / 2<sup>N</sup></div>
+          <p>Il segno fattoriale indica il prodotto degli interi da 1 al numero dato, con 0! = 1. Per venti magneti si sommano le probabilità delle letture da otto a dodici incluse. La banda ha la stessa larghezza relativa per tutti e tre i banchi.</p>
+        </details>
+        <h3>Un campo esterno e due livelli di energia</h3>
+        <p>Possiamo rendere diseguali le probabilità in maniera assai precisa. Applichiamo un campo che renda energeticamente più costoso l’orientamento verso l’alto e teniamo il sistema a contatto con un grande corpo alla temperatura assoluta <i>T</i>. Chiamiamo <i>ε</i> la differenza di energia fra i due orientamenti. All’equilibrio termico il rapporto fra la probabilità del livello superiore e quella del livello inferiore vale <i>e<sup>−ε/(k<sub>B</sub>T)</sup></i>.</p>
+        {{figura:livelli}}
+        <p>Scegliendo il campo in modo che questo rapporto valga un terzo, a un orientamento verso l’alto ne corrispondono in media tre verso il basso. La probabilità del primo vale così un quarto. Un telegrafista che riferisca l’orientamento di un solo magnete riceve ora dalla fisica proprio il dato che per le stazioni meteorologiche avevamo dovuto supporre, la probabilità dei due simboli.</p>
+        <details data-depth="3"><summary>La distribuzione canonica e il principio di Jaynes</summary>
+          <p>Nel 1957 Edwin T. Jaynes rilesse questo problema come un’inferenza a partire da informazioni parziali. Per un insieme finito di microstati con uguale peso a priori, supponiamo note le energie <i>Eᵢ</i> e il loro valore medio <i>U</i>. Fra le distribuzioni che rispettano quel vincolo e la normalizzazione cerchiamo quella di massima entropia. In unità naturali la funzione da rendere stazionaria è</p>
+          <div class="eq">−∑ᵢ pᵢ ln pᵢ − α(∑ᵢ pᵢ − 1) − β(∑ᵢ pᵢ Eᵢ − U)</div>
+          <p>Ponendo a zero la derivata rispetto a ciascun <i>pᵢ</i> si trova <i>ln pᵢ = −1 − α − βEᵢ</i>. La normalizzazione fissa il fattore comune e la concavità dell’entropia garantisce il massimo per una soluzione interna.</p>
+          <div class="eq">pᵢ = e<sup>−βEᵢ</sup> / Z &nbsp;·&nbsp; Z = ∑ⱼ e<sup>−βEⱼ</sup></div>
+          <p>La somma <i>Z</i> prende il nome di funzione di partizione. Nel caso canonico la termodinamica identifica <i>β</i> con 1/(<i>k<sub>B</sub>T</i>). Per i livelli 0 ed ε con <i>βε = ln 3</i> si ha <i>Z = 1 + ⅓</i>. La stessa normalizzazione compare nella <a href="../strati/#softmax">softmax</a> di una rete quando ai valori <i>−βEᵢ</i> si sostituiscono i punteggi prodotti dalla rete. L’interpretazione fisica dei due livelli richiede le ipotesi di equilibrio appena enunciate.</p>
+        </details>
+      </section>
       <section id="laboratorio">
-        <h2>Il laboratorio del meteo</h2>
-        <p>Costruisci una terza città. Prima di muovere il cursore, prova a prevedere la forma della curva. Se la pioggia diventa sempre più probabile, l’incertezza continua a salire? E che cosa succede se scambi le probabilità della pioggia e del sole?</p>
+        <h2>Dalla legge di probabilità al diario</h2>
+        <p>Prendiamo una terza stazione nella quale piova un giorno su quattro. Il suo bollettino ha la stessa distribuzione della freccia sottoposta al campo dell’esempio precedente. A ogni pioggia spettano due bit, a ogni giornata serena log₂(4/3) ≈ 0,415 bit. Moltiplicando per le rispettive probabilità si ottengono circa 0,811 bit per osservazione. Il valore è comune ai due esperimenti pur essendo assai diverse le ragioni che determinano le probabilità.</p>
         <figure class="panel" id="weather">
           <div class="strip">L’incertezza prima del messaggio</div>
           <div class="pad js">
@@ -172,10 +237,10 @@
           </div>
           <div class="gridpaper">
             <svg id="entropy-chart" viewBox="0 0 480 210" role="img" aria-label="Entropia binaria in funzione della probabilità di pioggia, massima al 50 per cento">
-              <g class="axis"><path d="M47 24H453M47 98H453M47 172H453M47 24V172M250 24V172M453 24V172"/></g>
-              <g class="labels"><text x="4" y="29">1 bit</text><text x="9" y="103">0,5</text><text x="26" y="177">0</text><text x="47" y="198" text-anchor="middle">0%</text><text x="250" y="198" text-anchor="middle">50%</text><text x="453" y="198" text-anchor="middle">100%</text></g>
-              <path class="trace" id="curve" d="M47.00 172.00L51.06 160.04L55.12 151.07L59.18 143.23L63.24 136.14L67.30 129.61L71.36 123.54L75.42 117.84L79.48 112.48L83.54 107.40L87.60 102.59L91.66 98.01L95.72 93.65L99.78 89.50L103.84 85.53L107.90 81.74L111.96 78.12L116.02 74.66L120.08 71.35L124.14 68.18L128.20 65.15L132.26 62.26L136.32 59.50L140.38 56.85L144.44 54.33L148.50 51.93L152.56 49.64L156.62 47.46L160.68 45.39L164.74 43.43L168.80 41.57L172.86 39.81L176.92 38.15L180.98 36.59L185.04 35.13L189.10 33.76L193.16 32.48L197.22 31.30L201.28 30.21L205.34 29.21L209.40 28.30L213.46 27.48L217.52 26.74L221.58 26.10L225.64 25.54L229.70 25.07L233.76 24.68L237.82 24.38L241.88 24.17L245.94 24.04L250.00 24.00L254.06 24.04L258.12 24.17L262.18 24.38L266.24 24.68L270.30 25.07L274.36 25.54L278.42 26.10L282.48 26.74L286.54 27.48L290.60 28.30L294.66 29.21L298.72 30.21L302.78 31.30L306.84 32.48L310.90 33.76L314.96 35.13L319.02 36.59L323.08 38.15L327.14 39.81L331.20 41.57L335.26 43.43L339.32 45.39L343.38 47.46L347.44 49.64L351.50 51.93L355.56 54.33L359.62 56.85L363.68 59.50L367.74 62.26L371.80 65.15L375.86 68.18L379.92 71.35L383.98 74.66L388.04 78.12L392.10 81.74L396.16 85.53L400.22 89.50L404.28 93.65L408.34 98.01L412.40 102.59L416.46 107.40L420.52 112.48L424.58 117.84L428.64 123.54L432.70 129.61L436.76 136.14L440.82 143.23L444.88 151.07L448.94 160.04L453.00 172.00"/>
-              <path id="guides" class="guide" d="M47 51.93H148.5V172"/><circle cx="148.5" cy="51.93" r="6" class="marker"/>
+            <g class="axis"><path d="M47 24H453M47 98H453M47 172H453M47 24V172M250 24V172M453 24V172"/></g>
+            <g class="labels"><text x="4" y="29">1 bit</text><text x="9" y="103">0,5</text><text x="26" y="177">0</text><text x="47" y="198" text-anchor="middle">0%</text><text x="250" y="198" text-anchor="middle">50%</text><text x="453" y="198" text-anchor="middle">100%</text></g>
+            <path class="trace" id="curve" d="M47.00 172.00L51.06 160.04L55.12 151.07L59.18 143.23L63.24 136.14L67.30 129.61L71.36 123.54L75.42 117.84L79.48 112.48L83.54 107.40L87.60 102.59L91.66 98.01L95.72 93.65L99.78 89.50L103.84 85.53L107.90 81.74L111.96 78.12L116.02 74.66L120.08 71.35L124.14 68.18L128.20 65.15L132.26 62.26L136.32 59.50L140.38 56.85L144.44 54.33L148.50 51.93L152.56 49.64L156.62 47.46L160.68 45.39L164.74 43.43L168.80 41.57L172.86 39.81L176.92 38.15L180.98 36.59L185.04 35.13L189.10 33.76L193.16 32.48L197.22 31.30L201.28 30.21L205.34 29.21L209.40 28.30L213.46 27.48L217.52 26.74L221.58 26.10L225.64 25.54L229.70 25.07L233.76 24.68L237.82 24.38L241.88 24.17L245.94 24.04L250.00 24.00L254.06 24.04L258.12 24.17L262.18 24.38L266.24 24.68L270.30 25.07L274.36 25.54L278.42 26.10L282.48 26.74L286.54 27.48L290.60 28.30L294.66 29.21L298.72 30.21L302.78 31.30L306.84 32.48L310.90 33.76L314.96 35.13L319.02 36.59L323.08 38.15L327.14 39.81L331.20 41.57L335.26 43.43L339.32 45.39L343.38 47.46L347.44 49.64L351.50 51.93L355.56 54.33L359.62 56.85L363.68 59.50L367.74 62.26L371.80 65.15L375.86 68.18L379.92 71.35L383.98 74.66L388.04 78.12L392.10 81.74L396.16 85.53L400.22 89.50L404.28 93.65L408.34 98.01L412.40 102.59L416.46 107.40L420.52 112.48L424.58 117.84L428.64 123.54L432.70 129.61L436.76 136.14L440.82 143.23L444.88 151.07L448.94 160.04L453.00 172.00"/>
+            <path id="guides" class="guide" d="M47 51.93H148.5V172"/><circle cx="148.5" cy="51.93" r="6" class="marker"/>
             </svg>
           </div>
           <div class="metrics">
@@ -185,7 +250,7 @@
           </div>
           <figcaption id="chance-note">L’asse orizzontale indica la probabilità di pioggia. L’altezza è la sorpresa media in bit per giorno. Scambiando 25% e 75% si scambiano le sorprese dei due esiti. La media resta identica.</figcaption>
         </figure>
-        <p>Ora lascia ferma la probabilità e osserva le notizie, un giorno alla volta. Per ogni giorno il simulatore estrae un numero fra zero incluso e uno escluso. Se è minore della probabilità di pioggia, piove. Somma la sorpresa dell’esito al totale e divide per il numero di giorni trascorsi.</p>
+        <p>La curva descrive l’intera famiglia dei climi binari. Un diario è un oggetto più modesto, una delle molte serie di osservazioni che un dato clima può produrre. Nel simulatore ogni mattina si estrae un numero uniforme fra zero incluso e uno escluso. Una giornata è piovosa se il numero cade al di sotto della probabilità scelta. Il tracciato azzurro si ottiene dividendo il conto accumulato fino a quella data per il numero dei giorni trascorsi.</p>
         <figure class="panel js" id="diary">
           <div class="strip">Il diario delle osservazioni <span class="position" id="n-day"></span></div>
           <div class="pad">
@@ -194,9 +259,9 @@
           </div>
           <div class="gridpaper">
             <svg viewBox="0 0 480 202" id="running" role="img" aria-label="Andamento della sorpresa media osservata rispetto all’entropia teorica">
-              <path class="axis" d="M51 24V164H450M51 24H450M51 94H450"/>
-              <g class="labels"><text x="42" y="29" text-anchor="end" id="max-bit"></text><text x="42" y="169" text-anchor="end">0</text><text x="51" y="189" text-anchor="middle">1</text><text x="251" y="189" text-anchor="middle">Giorni</text><text x="450" y="189" text-anchor="middle" id="max-day"></text></g>
-              <path class="guide" id="target"/><path class="trace" id="observed"/><circle id="last" class="marker" r="4"/>
+            <path class="axis" d="M51 24V164H450M51 24H450M51 94H450"/>
+            <g class="labels"><text x="42" y="29" text-anchor="end" id="max-bit"></text><text x="42" y="169" text-anchor="end">0</text><text x="51" y="189" text-anchor="middle">1</text><text x="251" y="189" text-anchor="middle">Giorni</text><text x="450" y="189" text-anchor="middle" id="max-day"></text></g>
+            <path class="guide" id="target"/><path class="trace" id="observed"/><circle id="last" class="marker" r="4"/>
             </svg>
           </div>
           <div class="row keys"><span>Media osservata <b id="average"></b></span><span>Entropia <b id="target-h"></b></span></div>
@@ -206,23 +271,16 @@
           <figcaption id="daily">Gli ultimi 30 esiti usano P per la pioggia e S per il sole. La linea azzurra mostra i bit medi per giorno, quella tratteggiata il valore atteso. Cambiando la probabilità si ricalcola lo stesso diario con le stesse estrazioni.</figcaption>
         </figure>
         <p class="js transfer"><button id="take-diary">Porta il diario nella macchina</button> <span id="copy-label">Copia le osservazioni già raccolte.</span></p>
-        <h3>Tre esperimenti da fare</h3>
-        <ol class="steps">
-          <li><strong>Porto.</strong> Scegli 50%. Anche se per dieci giorni di fila dovesse piovere, ciascun esito costerebbe un bit. La media osservata coincide subito con quella teorica. Le due linee si sovrappongono.</li>
-          <li><strong>Rocca.</strong> Scegli 1% e avanza di cento giorni. Se vedi un salto improvviso, torna indietro di un giorno alla volta fino a trovare il messaggio che lo ha causato. Prova un’altra serie. Cento giorni non garantiscono esattamente un temporale.</li>
-          <li><strong>Una città senza incertezza.</strong> Sposta il cursore a 0% o 100%. L’unico esito osservabile è certo. Il diario continua ad allungarsi, ma il totale della sorpresa resta zero.</li>
-        </ol>
-        <details data-depth="2" open>
-          <summary>La media del diario e la legge dei grandi numeri</summary>
-          <p>Indichiamo con <i>x₁, …, xₙ</i> le notizie osservate. Calcoliamo la loro sorpresa usando le probabilità della sorgente, che nel simulatore conosciamo.</p>
-          <div class="eq">Media su n giorni = [I(x₁) + … + I(xₙ)] / n</div>
-          <p>Per esempio, con pioggia al 25%, due giorni di sole e uno di pioggia danno circa (0,415 + 0,415 + 2) / 3 = 0,943 bit al giorno. L’entropia è circa 0,811. Con giornate indipendenti e la stessa distribuzione, la legge dei grandi numeri ci dice che la media osservata tende all’entropia al crescere del campione. Può anche allontanarsene lungo il percorso.</p>
+        <p>Con la regolazione di Porto si può prevedere l’intero andamento del tracciato senza conoscere una sola delle estrazioni, dato che ogni giornata costa un bit. A Rocca, finché dura il bel tempo, la linea rimane vicina allo zero. La prima pioggia produce un salto tanto più vistoso quanto più breve è il diario che la precede. Dopo trenta giorni la probabilità di avere ancora il registro interamente asciutto è quasi tre su quattro. Questo fatto suggerisce un modo economico di spedirlo.</p>
+        <details data-depth="2" open><summary>Le fluttuazioni della media osservata</summary>
+          <p>Con due giorni di sole e uno di pioggia alla terza stazione si ottiene una media di (0,415 + 0,415 + 2)/3 ≈ 0,943 bit. Se <i>r</i> è la frazione di giorni piovosi e <i>p</i> la probabilità di pioggia, la media osservata si può scrivere</p>
+          <div class="eq">−r log₂ p − (1 − r) log₂(1 − p)</div>
+          <p>Per 0 &lt; p &lt; 1, con prove indipendenti e la stessa legge ogni giorno, la legge dei grandi numeri assicura che <i>r</i> converge a <i>p</i> quasi certamente. La media converge quindi a <i>H₂(p)</i>. Durante questo avvicinamento uno scarto può anche aumentare per un tratto.</p>
         </details>
       </section>
       <section id="compressione">
-        <h2>Una frazione di bit</h2>
-        <p>Come si inviano 0,081 bit? Un trasmettitore che manda zeri e uni può spedire solo cifre intere. Cambiamo unità di lavoro. Invece di inviare ogni bollettino separatamente, proviamo a spedire un intero diario.</p>
-        <p>A Rocca, se i giorni sono indipendenti, un diario di trenta giorni di sole ha probabilità 0,99<sup>30</sup>, circa il 74%. Assegniamogli il codice <strong>0</strong>. Per ogni altro diario scriviamo <strong>1</strong> seguito dai trenta esiti, usando un bit per giorno. Il destinatario sa già che il blocco dura trenta giorni. Se legge zero può ricostruire subito tutte le pagine.</p>
+        <h2>La spedizione del registro</h2>
+        <p>L’ufficio di Rocca potrebbe riservare una cifra a ciascun giorno del mese, ponendo zero per il sole e uno per la pioggia. Si spenderebbero trenta cifre anche per dire che il tempo è rimasto sempre sereno. Concordiamo invece con il destinatario che uno zero in apertura significhi «trenta giorni di sole» e che, quando il registro contiene almeno una giornata piovosa, lo preceda un uno e lo si trasmetta per intero.</p>
         {{figura:calendario}}
         <figure class="panel" id="codebook">
           <div class="strip">Due modi di spedire un mese</div>
@@ -235,15 +293,17 @@
           </div>
           <figcaption id="sent">Se c’è sempre sole basta un bit. Un solo giorno di pioggia porta il costo a 31 bit. La prima cifra comunica al destinatario quale regola applicare.</figcaption>
         </figure>
-        <p>In media questo codice usa circa 0,74 × 1 + 0,26 × 31 = 8,8 bit al mese, invece di 30. Dividendo per trenta otteniamo circa 0,29 bit al giorno. Abbiamo risparmiato spazio e siamo ancora lontani dal limite di 0,081.</p>
-        <details data-depth="3">
-          <summary>Il limite della compressione senza perdita</summary>
-          <p>Per una sorgente discreta con simboli indipendenti e identicamente distribuiti, i blocchi di <i>n</i> simboli hanno entropia <i>nH(X)</i>. Se <i>Lₙ</i> è la lunghezza media del miglior codice binario a prefisso per un blocco, vale</p>
+        <p>Chi riceve il primo segno conosce già la lunghezza del dispaccio, sicché due mesi consecutivi si possono leggere senza interporre un separatore. Il prezzo di questa convenzione è una cifra in più nei mesi in cui piove almeno una volta. Poiché abbiamo supposto i giorni indipendenti, la probabilità di un mese asciutto è 0,99<sup>30</sup> ≈ 0,740. Per ottenere la lunghezza media si pagano una cifra ogni mese e altre trenta soltanto con la probabilità complementare.</p>
+        <div class="eq">L = 1 + 30 (1 − 0,99<sup>30</sup>) ≈ 8,809 bit</div>
+        {{figura:archivio}}
+        <p>In media spendiamo circa 0,294 bit al giorno. L’entropia giornaliera di Rocca era appena 0,0808 bit. Il margine rimasto dipende in parte dall’aver trattato allo stesso modo un mese con una sola pioggia e un mese con trenta temporali, eventi le cui probabilità differiscono enormemente. Nel <a href="../compressione/">capitolo sulla compressione</a> si vedrà come assegnare lunghezze diverse anche a questi registri.</p>
+        <details data-depth="3"><summary>Un limite per la lunghezza media</summary>
+          <p>Per una sorgente discreta finita con simboli indipendenti e identicamente distribuiti, la sorpresa di un blocco di <i>n</i> simboli è la somma delle singole sorprese. La sua media è dunque <i>nH(X)</i>. Se <i>Lₙ</i> è la minima lunghezza media di un codice binario a prefisso per il blocco, vale</p>
           <div class="eq">H(X) ≤ Lₙ / n &lt; H(X) + 1/n</div>
-          <p>In un codice a prefisso nessuna parola di codice è l’inizio di un’altra. Arrotondare per eccesso la sorpresa di ogni blocco possibile dà lunghezze compatibili con un codice di questo tipo e aggiunge meno di un bit per blocco. Dividendo per <i>n</i> il sovraccosto diventa sempre più piccolo. Si considera la media, con il codice noto a chi invia e a chi riceve. Nessuna garanzia impone che ogni singolo diario si accorci.</p>
+          <p>Per il limite superiore basta arrotondare per eccesso le sorprese dei blocchi di probabilità positiva. La somma dei termini 2<sup>−lunghezza</sup> è allora al più uno, condizione che per il teorema di Kraft permette di costruire il codice. Si è aggiunto meno di un bit per blocco. Per il limite inferiore, normalizzando quegli stessi termini di un qualsiasi codice a prefisso si ottiene una distribuzione sulla quale applicare la <a href="#modelli">disuguaglianza di Gibbs</a>.</p>
         </details>
-        <h3>E se i giorni si assomigliano?</h3>
-        <p>Immagina che a Porto il primo giorno si lanci una moneta e da quel momento si alternino sempre sole e pioggia. Considerato da solo, ogni giorno ha ancora due esiti equiprobabili. Eppure dopo aver ricevuto la prima notizia sapresti ricostruire tutto il mese. Basterebbe un bit per l’intero diario.</p>
+        <h3>Una sorgente che ricorda il giorno precedente</h3>
+        <p>Una stazione che alternasse rigorosamente sole e pioggia dopo aver scelto a sorte il primo giorno avrebbe, per ciascuna data considerata isolatamente, le probabilità di Porto. Tuttavia basterebbe comunicare il primo esito a chi conoscesse la regola per consentirgli di compilare il registro di tutto l’anno.</p>
         <figure class="panel" id="ordine">
           <div class="strip">Conta anche l’ordine <span class="position">8 giorni</span></div>
           <div class="pad">
@@ -254,12 +314,38 @@
           </div>
           <figcaption>P indica pioggia e S sole. A Porto la prima moneta è equa. Nella prima riga ne lanciamo una indipendente ogni giorno. Nella seconda, il tempo cambia sempre. Chi riceve i messaggi conosce la regola.</figcaption>
         </figure>
-        <p>La differenza sta nel <strong>contesto</strong>. L’incertezza del prossimo messaggio quando conosci quelli precedenti si studia con l’entropia condizionata. Anche un modello linguistico può sfruttare quello che è già stato scritto per prevedere meglio ciò che verrà.</p>
+        <p>L’incertezza del secondo giorno, una volta noto il primo, è nulla nella serie alternata e vale un bit in quella indipendente. Su otto giorni l’entropia dell’intero registro è rispettivamente di uno e di otto bit. Per le sorgenti con memoria diventa essenziale precisare quanto del passato sia già disponibile a chi deve prevedere il simbolo successivo.</p>
+      </section>
+      <section id="canale">
+        <h2>Il segnale all’altro capo della linea</h2>
+        <p>Finora il destinatario ha sempre letto il segnale che l’operatore intendeva trasmettere. Torniamo al singolo bollettino di Porto e ammettiamo che un disturbo possa scambiare le due cifre con probabilità <i>δ</i>, indipendentemente da quella inviata. Poniamo 1 per la pioggia e 0 per il sole. Distingueremo il simbolo <i>X</i> all’ingresso della linea dalla cifra <i>Y</i> che il ricevitore registra.</p>
+        {{figura:linea}}
+        <p>Su cento trasmissioni, per un errore medio del dieci per cento, ci attendiamo che dei cinquanta uni inviati ne arrivino quarantacinque e che cinque zeri si trasformino in uni. Fra i cinquanta uni ricevuti, quarantacinque provengono quindi da un uno e cinque da uno zero. Chi legge un uno ha ancora un’incertezza di <i>H₂(0,1)</i> bit sull’originale. La scrittura <i>P(X = 1 | Y = 1)</i> esprime la probabilità che sia stato inviato un uno, sapendo che si è ricevuto un uno. Fra i bollettini appena contati essa vale 45/50, cioè il 90%. Per lo zero il ragionamento è simmetrico.</p>
+        <p>Come nel calcolo delle fotografie compatibili con una lettura, sottraendo dall’incertezza iniziale quella che rimane in media dopo la ricezione, si ottiene l’<strong>informazione mutua</strong> fra il segnale inviato e quello ricevuto. Nel caso particolare di Porto la sorgente è equiprobabile e il canale è simmetrico, perciò</p>
+        <div class="eq">I(X; Y) = H(X) − H(X | Y) = 1 − H₂(δ)</div>
+        <figure class="panel" id="ricevitore">
+          <div class="strip">Il ricevitore di Porto</div>
+          <div class="pad">
+            <div class="js"><div class="row"><label for="noise">Probabilità di inversione</label><output for="noise" id="flip-rate">10%</output></div>
+              <input id="noise" type="range" min="0" max="100" step="1" value="10">
+              <div class="tools"><button data-flip="0">0%</button><button data-flip="10">10%</button><button data-flip="50">50%</button><button data-flip="100">100%</button></div></div>
+            <p class="spin-readout">P(X = 1 | Y = 1) = <b id="posterior">90%</b></p>
+            <div class="line-meter js" aria-hidden="true"><span id="received-bit"></span></div>
+            <div role="status"><div class="row"><span>Informazione mutua</span><b id="shared-bit">0,531 bit</b></div><div class="row"><span>Incertezza residua</span><b id="lost-bit">0,469 bit</b></div></div>
+          </div>
+          <figcaption>La barra rappresenta il bit di incertezza iniziale. La parte azzurra misura la riduzione media dovuta alla lettura, quella ocra ciò che resta da stabilire sull’originale.</figcaption>
+        </figure>
+        <p>All’estremo destro della scala il ricevitore inverte tutte le cifre. Chi conosce il guasto ripristina il testo con una seconda inversione e recupera un bit intero per simbolo. La perdita completa si ha a metà corsa, quando ogni cifra ricevuta ha uguale probabilità di provenire da uno zero o da un uno. In tutte e tre le situazioni, linea integra, inversione casuale a metà e inversione certa, il registro di arrivo contiene in media altrettanti zeri che uni. A distinguerle è la relazione fra i due registri.</p>
+        <details data-depth="3"><summary>Dall’informazione mutua alla capacità</summary>
+          <p>Per un canale senza memoria la capacità <i>C</i> è il massimo di <i>I(X; Y)</i> al variare della distribuzione d’ingresso. Invertendo i ruoli di <i>X</i> e <i>Y</i> nella formula si ottiene <i>H(Y) − H(Y | X)</i>. A ingresso noto l’incertezza riguarda soltanto l’inversione, quindi <i>H(Y | X) = H₂(δ)</i>. Il primo termine non può superare un bit e lo raggiunge per ingressi equiprobabili. In questo caso il valore misurato a Porto è dunque anche la capacità, in bit per uso del canale.</p>
+          <p>Per Rocca l’ingresso grezzo è sbilanciato. L’uscita vale uno con probabilità <i>0,01(1 − δ) + 0,99δ</i>. Con <i>δ = 0,1</i> la differenza <i>H₂(0,108) − H₂(0,1)</i> è circa 0,025 bit per uso. Il <a href="../comunicazione/">capitolo sulla comunicazione</a> riprenderà la distinzione fra comprimere alla sorgente e aggiungere ridondanza per proteggere il segnale.</p>
+        </details>
       </section>
       <section id="modelli">
-        <h2>Due previsioni per Rocca</h2>
-        <p>Il bollettino di Rocca annuncia pioggia. Anna, che si è appena trasferita da Porto, aveva dato alla pioggia il 50%. Bruno, che conosce il clima di Rocca, le aveva assegnato l’1%. Per oggi Anna spende solo un bit. Bruno ne spende più di sei. A chi affideresti le previsioni del prossimo anno?</p>
-        <p>Prova a rispondere prima di far scorrere i giorni. Anna e Bruno mantengono le stesse previsioni per tutti i giorni. Dopo l’acquazzone arrivano 99 giorni di sole. Cerca la prima sera in cui Bruno ha speso in tutto meno bit di Anna.</p>
+        <h2>Il prezzo di una previsione</h2>
+        <p>All’ufficio di Rocca prendono servizio due nuovi telegrafisti. Anna, abituata al clima di Porto, prepara il codice sulla base di due esiti equiprobabili. Bruno ha consultato i vecchi registri e assegna alla pioggia una probabilità di un centesimo. Per seguire il confronto senza dipendere dagli arrotondamenti delle parole di codice, addebiteremo a ciascuno il costo ideale dell’esito osservato, calcolato con la previsione che aveva formulato in anticipo. Supporremo di nuovo che la linea sia perfetta.</p>
+        <p>Il loro primo giorno di servizio piove. Anna spende un bit, Bruno quasi sette. Segue un lungo periodo di bel tempo, durante il quale ogni nuova registrazione costa ad Anna un bit e a Bruno appena 0,0145. Già alla fine del settimo giorno il conto di Bruno, circa 6,73 bit, è inferiore a quello di Anna.</p>
+        {{figura:conti}}
         <figure class="panel" id="sfida">
           <div class="strip">Il conto dei bollettini <span class="position" id="contest-label">Giorno 1</span></div>
           <div class="pad">
@@ -276,15 +362,8 @@
           </div>
           <figcaption>Le barre confrontano i totali sullo stesso diario. La scala si adatta al totale più alto. È un esempio costruito con una sola pioggia in cento giorni.</figcaption>
         </figure>
-        <details data-depth="2" open>
-          <summary>Il sorpasso e il costo medio</summary>
-          <p>Ogni sera Anna aggiunge un bit al suo conto. Bruno, dopo la pioggia iniziale, aggiunge appena −log₂ 0,99 ≈ 0,0145 bit per ogni giornata di sole. Dopo sei giorni ha speso circa 6,716 bit e Anna 6. Dopo sette, circa 6,731 contro 7. È il primo sorpasso.</p>
-          <div class="eq">Bruno · 6,644 + 99 × 0,0145 ≈ 8,08 bit<br>Anna · 100 × 1 = 100 bit</div>
-          <p>Dividendo per cento trovi 0,0808 e 1 bit per giorno. Il primo valore coincide con l’entropia perché abbiamo scelto apposta le frequenze del clima di Rocca. Un altro campione può dare medie diverse.</p>
-        </details>
-        <h3>Chi sceglie i pesi della media?</h3>
-        <p>Chiamiamo <i>P</i> le probabilità del clima e <i>Q</i> quelle assegnate dal programma. Il clima determina quanto spesso aspettarsi la pioggia. Il programma determina quanto paghi quando piove. La media attesa di questo costo si chiama <strong>entropia incrociata</strong>, o <i>cross-entropy</i>.</p>
-        {{figura:conti}}
+        <h3>La legge dei dati e quella del modello</h3>
+        <p>Nel calcolo dell’entropia la probabilità di un esito interveniva due volte. Stabiliva quanto l’esito sarebbe costato e con quale frequenza quel costo avrebbe contribuito alla media. La vicenda di Anna e Bruno ci obbliga a separare le due funzioni. Il clima <i>P</i> fornisce i pesi della media, mentre la previsione <i>Q</i> determina il costo da addebitare ogni volta. Il risultato prende il nome di <strong>entropia incrociata</strong>.</p>
         <div class="formula-box cost-formula">
           <div class="eq" aria-label="Entropia incrociata di P e Q uguale alla somma su x di P di x per meno il logaritmo in base due di Q di x">
             <button type="button" data-term="Il costo medio atteso di Q sui bollettini prodotti da P, in bit per giorno.">H(P,Q)</button> =
@@ -294,26 +373,23 @@
           </div>
           <p class="gloss" aria-live="polite">Seleziona un termine per scoprire che ruolo hanno il clima e il modello.</p>
         </div>
-        <p>Con <i>Q = P</i> ritrovi l’entropia della sorgente. La differenza fra il costo atteso del modello e quel minimo è la <strong>divergenza di Kullback–Leibler</strong>, o KL. Per Anna vale circa 1 − 0,0808 = 0,9192 bit al giorno. Anche un programma perfettamente informato come quello di Bruno deve fare i conti con l’incertezza del clima.</p>
-        <details data-depth="2" open>
-          <summary>Separare il costo inevitabile dal costo della previsione</summary>
-          <p>Sottrai dall’entropia incrociata l’entropia del clima. Le due somme hanno gli stessi pesi. Per ogni esito resta la differenza di due logaritmi, cioè il logaritmo di un rapporto.</p>
-          <div class="eq">D<sub>KL</sub>(P ‖ Q) = ∑<sub>x</sub> P(x) log₂ [P(x) / Q(x)]</div>
-          <div class="eq">H(P,Q) = H(P) + D<sub>KL</sub>(P ‖ Q)</div>
-          <p>Su una singola pagina Anna può spendere meno di Bruno. Sulla media attesa la KL è sempre maggiore o uguale a zero. Scambiare <i>P</i> e <i>Q</i> cambia sia i pesi sia i costi, quindi in generale cambia il risultato.</p>
+        <p>Con la legge corretta Bruno spende in media <i>H(P)</i>. L’eccedenza del costo atteso di Anna su questa cifra, circa 0,919 bit al giorno, misura la conseguenza di aver usato il modello di Porto per descrivere Rocca. Per due distribuzioni qualsiasi, questa eccedenza si chiama <strong>divergenza di Kullback e Leibler</strong> e si indica con <i>D<sub>KL</sub>(P ‖ Q)</i>. L’ordine delle distribuzioni importa, poiché cambiare il clima sul quale si giudica una previsione cambia i pesi della media.</p>
+        <details data-depth="2" open><summary>Il costo che si può risparmiare</summary>
+          <p>Sottraendo le due medie termine a termine, il costo in eccesso per l’esito <i>x</i> è log₂ P(x) − log₂ Q(x). La media di questa differenza dà</p>
+          <div class="eq">D<sub>KL</sub>(P ‖ Q) = ∑<sub>x</sub> P(x) log₂ [P(x) / Q(x)]<br>H(P,Q) = H(P) + D<sub>KL</sub>(P ‖ Q)</div>
+          <p>Una singola differenza può avere segno negativo, come accadde il primo giorno ad Anna. La media presa rispetto a <i>P</i> è sempre maggiore o uguale a zero. La conclusione riguarda il costo atteso, anche quando il diario a disposizione è troppo breve per metterlo in evidenza.</p>
         </details>
-        <details data-depth="3">
-          <summary>Dimostrazione · Perché il sovraccosto è non negativo?</summary>
-          <p>Considera gli esiti con <i>P(x) &gt; 0</i>. Se per uno di questi <i>Q(x) = 0</i>, il suo costo è infinito. Negli altri casi usa la disuguaglianza ln <i>u ≤ u − 1</i> per <i>u &gt; 0</i>. La funzione <i>u − 1 − ln u</i> ha il suo minimo, zero, in <i>u = 1</i>.</p>
-          <p>Sostituisci <i>u = Q(x) / P(x)</i>, moltiplica per <i>P(x)</i> e somma sugli esiti con peso positivo.</p>
+        <details data-depth="3"><summary>La disuguaglianza di Gibbs e il limite dei codici</summary>
+          <p>Sugli esiti con <i>P(x) &gt; 0</i> supponiamo anche <i>Q(x) &gt; 0</i>, altrimenti la divergenza è infinita. La curva del logaritmo naturale giace al di sotto della sua tangente in 1. Sostituendo <i>u = Q(x)/P(x)</i> nella disuguaglianza <i>ln u ≤ u − 1</i> e moltiplicando per <i>P(x)</i>, si trova per somma</p>
           <div class="eq">−ln(2) D<sub>KL</sub>(P ‖ Q) ≤ ∑<sub>x:P(x)&gt;0</sub> Q(x) − 1 ≤ 0</div>
-          <p>Dividendo per −ln(2) il verso cambia. Ottieni <i>D<sub>KL</sub> ≥ 0</i>, con uguaglianza soltanto quando le due distribuzioni coincidono.</p>
+          <p>Dividendo per la quantità negativa −ln 2 si ottiene la tesi, con uguaglianza soltanto per <i>P = Q</i>. Per completare la dimostrazione lasciata in sospeso, indichiamo con <i>ℓ(x)</i> le lunghezze di un codice a prefisso, con <i>A = ∑ₓ 2<sup>−ℓ(x)</sup> ≤ 1</i> la somma di Kraft e con <i>Q(x) = 2<sup>−ℓ(x)</sup>/A</i> i pesi normalizzati. Allora la lunghezza media è <i>H(P,Q) − log₂ A ≥ H(P)</i>. Basta prendere come esiti i blocchi di <i>n</i> simboli per ritrovare il limite inferiore.</p>
         </details>
       </section>
       <section id="macchina">
-        <h2>La macchina dell’inferenza</h2>
-        <p>A Rocca piove in media un giorno su cento. Tu lo sai. La macchina riceve soltanto il diario. Può cambiare un unico numero, la sua stima <i>q</i> della probabilità di pioggia. Come farà a correggerla senza conoscere il clima?</p>
-        <p>Premi <strong>Avvia</strong> per seguire il calcolo oppure scegli uno dei sei strumenti. Alla fine del percorso la macchina propone una correzione. Con <strong>Applica</strong> decidi di usarla. Con <strong>Addestra</strong> la ripeti sullo stesso diario.</p>
+        <h2>Imparare da un registro incompleto</h2>
+        <p>Bruno godeva di un vantaggio che di rado si concede a un programma di apprendimento. Conosceva la legge che avrebbe prodotto anche i bollettini futuri. Alla nostra macchina diamo soltanto <i>n</i> pagine del registro, sulle quali compaiono <i>k</i> piogge. La frazione <i>r = k/n</i> è il dato disponibile e <i>q</i> la probabilità che la macchina si propone di assegnare alla pioggia. Il valore vero <i>p</i> resta a disposizione del lettore per giudicare l’esperimento.</p>
+        <p>Per una prima prova si può scegliere il diario della terza città, con una pioggia su quattro giorni, e una stima iniziale del 50%. Nel corso di un giro la macchina legge i dati, valuta il costo, calcola in quale direzione convenga muovere il suo unico peso e propone una correzione. Il comando <strong>Applica</strong> permette di distinguere la proposta dalla modifica effettiva del peso.</p>
+        {{figura:correzione}}
         <figure class="panel" id="predictor">
           <div class="strip">Macchina dell’inferenza <span class="position" id="phase">Fase 1 di 6</span></div>
           <div class="machine-top js">
@@ -323,7 +399,7 @@
               <option value="quattro">Terza città · 1 su 4</option>
               <option value="insolito">Rocca · 1 su 10</option>
               <option value="diario" disabled>Il tuo diario</option>
-            </select></div>
+              </select></div>
             <div class="page-choice" role="group" aria-label="Pagina da esaminare"><button id="page-rain" aria-pressed="true">Pioggia</button><button id="page-sun" aria-pressed="false">Sole</button></div>
             <div class="start-q"><label for="guess">Stima iniziale</label><input id="guess" type="range" min="1" max="99" value="50"><output id="guess-out" for="guess">50%</output></div>
           </div>
@@ -352,42 +428,34 @@
           </div>
           <figcaption>Ogni costo è in bit per giorno. Le barre hanno la stessa scala. La prima usa il diario. Nella seconda, l’azzurro indica l’incertezza del clima e l’ambra il costo aggiuntivo della previsione. Il clima è visibile a te per il confronto. Solo i conteggi del diario guidano la correzione. Con «Pioggia» e «Sole» esamini due pagine dello stesso diario senza alterare i conteggi.</figcaption>
         </figure>
-        <h3>Prova a far peggiorare la previsione</h3>
-        <ol class="steps">
-          <li>Scegli <strong>Rocca · 1 su 10</strong>. È un breve diario con un acquazzone. Il clima resta quello di Rocca, con pioggia all’1%.</li>
-          <li>Porta la stima iniziale all’<strong>1%</strong>. Hai dato al modello la probabilità esatta. La parte ambra della seconda barra scompare.</li>
-          <li>Premi <strong>Applica</strong>. Il modello impara a dare più peso alla pioggia. Poi premi <strong>Addestra</strong>. La prima barra si accorcia, mentre in fondo alla seconda cresce una striscia ambra. Quale dei due costi ha cercato di ridurre il programma?</li>
-        </ol>
+        <h3>Il rischio di imparare troppo da dieci giorni</h3>
+        <p>Nel breve diario di Rocca che contiene una pioggia su dieci giorni, la frequenza della pioggia è dieci volte maggiore della probabilità che l’ha prodotta. Facciamo partire il modello proprio dall’1%, ossia dalla previsione esatta. Al primo aggiornamento la stima cresce. Il costo sul diario diminuisce, mentre aumenta il costo che ci attendiamo su nuove giornate dello stesso clima.</p>
         <p class="js transfer"><button id="anomaly">Imposta questa prova</button> <span>Rocca · Un temporale in 10 giorni · Stima iniziale 1%</span></p>
-        <p>La macchina ha ridotto la perdita sui dieci giorni che conosce. Per valutare se saprà prevedere altre giornate, servono osservazioni che non ha usato per imparare. Puoi ripetere la prova con <a href="#diary">il tuo diario simulato</a>.</p>
-        {{figura:correzione}}
-        <details data-depth="2" open>
-          <summary>Da cento righe a due conteggi</summary>
-          <p>Ogni giornata piovosa costa −log₂ <i>q</i>. Ogni giornata di sole costa −log₂ (1 − <i>q</i>). Se ha piovuto <i>k</i> volte in <i>n</i> giorni, raccogli i termini uguali e dividi per <i>n</i>. Scrivi <i>r = k/n</i>.</p>
-          <div class="eq">L(q) = −r log₂ q − (1 − r) log₂ (1 − q)</div>
-          <p>È la perdita media sul campione. Nel caso di un temporale in dieci giorni <i>r = 0,1</i>. Per misurare il costo atteso sul clima sostituisci <i>r</i> con <i>p = 0,01</i>. Nei problemi reali spesso non conosciamo <i>p</i>. Qui possiamo confrontare i due calcoli perché abbiamo costruito la sorgente.</p>
+        <p>Il vantaggio di disporre di un clima artificiale è che possiamo calcolare direttamente entrambe le medie. Di fronte a registri veri si riservano osservazioni indipendenti per valutare la capacità di <strong>generalizzare</strong> e si tiene separata la prova finale dai dati sui quali si sono scelte le regolazioni del modello.</p>
+        <details data-depth="2" open><summary>Il criterio di apprendimento</summary>
+          <p>Raggruppando le <i>k</i> pagine di pioggia e le <i>n − k</i> di sole e dividendo il costo per <i>n</i> si ottiene la perdita media sul campione.</p>
+          <div class="eq">L(q) = −r log₂ q − (1 − r) log₂(1 − q)</div>
+          <p>Il modello indipendente assegna alla particolare sequenza osservata probabilità <i>q<sup>k</sup>(1 − q)<sup>n−k</sup></i>. Il suo logaritmo in base due è <i>−nL(q)</i>. Di conseguenza minimizzare il costo del registro equivale a massimizzare la verosimiglianza dei dati. Per 0 &lt; r &lt; 1 il minimo si ha in <i>q = r</i>.</p>
         </details>
-        <details data-depth="3">
-          <summary>Dentro la correzione · Un peso e un gradiente</summary>
-          <p>La macchina memorizza un peso reale <i>w</i>. La sigmoide <i>q = 1/(1 + e<sup>−w</sup>)</i> lo trasforma in una probabilità. Per esempio, un peso nullo dà <i>q = ½</i>. Il gradiente indica la pendenza della perdita al variare del peso.</p>
+        <details data-depth="3"><summary>Un peso, una derivata e una distribuzione a due livelli</summary>
+          <p>Usiamo come peso il logaritmo naturale del rapporto fra le probabilità dei due esiti, <i>w = ln[q/(1 − q)]</i>. Risolvendo rispetto a <i>q</i> si ottiene la sigmoide <i>q = 1/(1 + e<sup>−w</sup>)</i>. Nel sistema a due livelli il medesimo rapporto dava <i>w = −βε</i>. Qui il peso viene stimato dalle osservazioni.</p>
           <div class="eq">dL/dq = (q − r) / [q(1 − q) ln 2]<br>dq/dw = q(1 − q)<br>dL/dw = (q − r) / ln 2</div>
-          <p>Moltiplicando le prime due derivate otteniamo la terza. Con un tasso di apprendimento pari a uno sottraiamo il gradiente al peso.</p>
-          <div class="eq">w′ = w − (q − r) / ln 2</div>
-          <p>Per un giorno di pioggia su quattro e <i>q = ½</i>, il peso passa da 0 a circa −0,361. La sigmoide lo trasforma in una nuova stima di circa 41,08%. Se il diario contiene un solo tipo di tempo, nessun peso finito porta la sigmoide esattamente a zero o a uno. La simulazione si ferma dopo 200 correzioni o prima, se la stima si avvicina alla frequenza entro 0,005 punti percentuali.</p>
+          <p>Il prodotto delle prime due derivate dà la terza. Il fattore 1/ln 2 compare perché la perdita è in bit. Con passo unitario sottraiamo la derivata al peso. Per <i>r = ¼</i> e <i>w = 0</i> la derivata vale circa 0,361, il nuovo peso circa −0,361 e la previsione passa da 50% a 41,08%. Se il campione contiene soltanto sole, la sigmoide può avvicinarsi a zero quanto si vuole senza raggiungerlo con un peso finito.</p>
         </details>
       </section>
       <section id="parole">
-        <h2>Dalla pioggia alla parola successiva</h2>
-        <p>Copri l’ultima parola della frase «il cane del vicino abbaia». Nel bollettino potevi scegliere tra due esiti. Qui il programma distribuisce le sue probabilità fra tutte le voci del suo vocabolario. Chiameremo <strong>token</strong> un’unità in cui il programma divide il testo, per esempio una parola o una sua parte.</p>
+        <h2>Il costo di una parola</h2>
+        <p>Il telegrafista che abbia ricevuto le prime parole di una frase si trova nella condizione del collega che conosceva il primo giorno di una serie alternata, con la differenza che le continuazioni ammissibili sono per lo più numerose e hanno probabilità diseguali. Nella frase «il cane del vicino abbaia» il singolare del soggetto fornisce un indizio sulla forma del verbo, anche se fra i due si interpongono altre parole.</p>
         {{figura:caratteri}}
-        <p>Il piccolo GPT del capitolo 12 conosce 26 token. Uno è «abbaia». Prova a lasciare fermo questo verbo e a cambiare il soggetto da «il cane» a «i cani». Prima di farlo, prevedi che cosa succederà alla sorpresa.</p>
+        <p>Il <a href="../gpt/#banco">piccolo modello linguistico</a> del libro dispone di ventisei unità, dette <i>token</i>. Il verbo «abbaia» ne occupa una. Tenendo fermo il verbo osservato e cambiando «il cane» in «i cani» si può misurare quanto la previsione dipenda dal soggetto. Il modello assegna ad «abbaia» rispettivamente circa il 97,08% e lo 0,20%. Per calcolare i costi della tavola si usano le probabilità prima dell’arrotondamento.</p>
+        {{figura:accordo}}
         <figure class="panel" id="verbo">
           <div class="strip">Lo stesso misuratore di sorpresa <span class="position">26 token</span></div>
           <div class="pad">
             <div class="choice-text js">
               <div><label for="phrase">Contesto</label><select id="phrase">
                 <option>il cane del vicino</option><option>i cani del vicino</option><option>il cane dei vicini del vicino</option>
-              </select></div>
+                </select></div>
               <div><label for="verb">Token osservato</label><select id="verb"><option>abbaia</option><option>abbaiano</option></select></div>
             </div>
             <div id="letters" class="js" aria-hidden="true"></div>
@@ -398,60 +466,64 @@
           </div>
           <figcaption>Le barre mostrano le probabilità del piccolo GPT prima del campionamento. Il modello è stato addestrato su 28 frasi costruite per il corso. Puoi ispezionare i pesi e i testi nel <a href="../gpt/#banco">laboratorio del capitolo 12</a>.</figcaption>
         </figure>
-        <p>Ora prova il contesto più lungo, «il cane dei vicini del vicino». Il soggetto resta singolare. Questo piccolo modello ha visto esempi molto più semplici e si può sbagliare con grande sicurezza. La probabilità più alta va al punto fermo, proprio dove ci aspetteremmo un verbo. Una previsione molto sicura può costare parecchi bit se il testo la smentisce.</p>
-        <details data-depth="2" open>
-          <summary>Perché possiamo sommare i bit delle parole?</summary>
-          <p>Il simbolo verticale si legge «dato». La probabilità di due token consecutivi è la probabilità del primo moltiplicata per quella del secondo dato il primo. La regola vale anche se i token sono dipendenti.</p>
+        <p>Prolungando l’inciso fino a «il cane dei vicini del vicino», il soggetto resta singolare. Il modello, tuttavia, assegna la probabilità maggiore al punto fermo. L’apparente sicurezza della prima previsione andava dunque riferita a una particolare famiglia di frasi, simili a quelle del piccolo corpus di addestramento.</p>
+        <details data-depth="2" open><summary>La regola della catena</summary>
+          <p>Il segno verticale si legge «dato». La probabilità di due simboli consecutivi è quella del primo moltiplicata per quella del secondo dato il primo. La relazione rimane valida in presenza di dipendenza.</p>
           <div class="eq">Q(a,b) = Q(a) Q(b | a)<br>−log₂ Q(a,b) = −log₂ Q(a) − log₂ Q(b | a)</div>
-          <p>Per un’intera frase ripeti il passaggio, usando ogni volta il contesto già letto. La somma indica quanto costa prevedere la frase. Dividi per il numero di token valutati per trovare la perdita media in bit per token. Confronta modelli sullo stesso testo e con la stessa suddivisione in token.</p>
+          <p>Applicando la regola a ogni nuova parola si ottiene il costo dell’intera sequenza. Dividendo per il numero dei token valutati si ricava la perdita media <i>b</i> in bit per token. La perplessità <i>2<sup>b</sup></i> è il numero di alternative equiprobabili che darebbero lo stesso costo medio. Per confrontare due modelli occorrono lo stesso testo di prova e unità di conteggio confrontabili.</p>
         </details>
-        <p>La prima domanda era quanta informazione porta un temporale. Ora puoi misurare anche il costo di un verbo inatteso. Il prossimo passo sarà capire <a href="../inferenza/">come rivedere una probabilità quando arriva un indizio</a>.</p>
+        <p>All’inizio del capitolo il telegrafista poteva calcolare il proprio repertorio prima di conoscere la lingua dei dispacci. Per risparmiare nella trasmissione di un testo gli conviene ora tener conto di quanto le parole già ricevute permettano di prevedere le successive. La stessa probabilità condizionata serve al destinatario che, letto il bollettino, voglia risalire al fenomeno che lo ha prodotto. È il problema dell’<a href="../inferenza/">inferenza</a> al quale è dedicato il prossimo capitolo.</p>
       </section>
       <section id="verifica">
-        <h2>Metti alla prova le idee</h2>
-        <p>Prima di scegliere una risposta, prova a spiegarla con parole tue. Ogni soluzione mostra il ragionamento e rimanda al passaggio utile.</p>
-        <div class="quiz">
-          <h3>Base · Una notizia sempre più rara</h3>
-          <p>La probabilità di un evento passa da 1/8 a 1/32. Di quanto cresce la sorpresa se l’evento si verifica?</p>
-          <div class="tools js"><button>1 bit</button><button data-ok>2 bit</button><button>5 bit</button></div>
+        <h2>Esercizi sul registro e sulla linea</h2>
+        <div class="quiz" data-hint="La lettura deve lasciare una sola fotografia possibile.">
+          <h3>I. Un quadrante a fondo scala</h3>
+          <p>I quattro magneti sono indipendenti ed equiprobabili nei due orientamenti. Lo strumento indica quattro frecce verso l’alto. Quanti bit di incertezza restano sulla fotografia?</p>
+          <div class="tools js"><button data-ok>0 bit</button><button>2 bit</button><button>4 bit</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Soluzione ragionata</summary><p>La sorpresa passa da 3 a 5 bit. La differenza è 2 bit, uno per ciascun dimezzamento da 1/8 a 1/16 e da 1/16 a 1/32. <a href="#sorpresa">Ripassa la sorpresa</a>.</p></details>
+          <details><summary>Soluzione ragionata</summary><p>La sola fotografia compatibile è 1111. La sua probabilità prima della misura era 1/16, perciò la lettura porta quattro bit. Dopo la misura resta log₂ 1 = 0. Si può rifare il conto per la lettura uno nel <a href="#contatore">contatore</a>.</p></details>
         </div>
-        <div class="quiz">
-          <h3>Intermedio · Due città speculari</h3>
-          <p>A Est piove nel 10% dei giorni, a Ovest nel 90%. Quale bollettino ha entropia maggiore?</p>
-          <div class="tools js"><button>Est</button><button>Ovest</button><button data-ok>Hanno la stessa entropia</button></div>
-          <p class="feedback" role="status"></p>
-          <details><summary>Soluzione ragionata</summary><p>Scambiare le etichette «sole» e «pioggia» inverte l’ordine dei due addendi. La loro somma resta circa 0,469 bit. La notizia della pioggia sorprende di più a Est. <a href="#laboratorio">Confronta i punti della curva</a>.</p></details>
-        </div>
-        <div class="quiz">
-          <h3>Intermedio · Il messaggio duplicato</h3>
-          <p>Ogni bollettino di Porto viene inviato due volte, identico e senza errori. Lo sai in anticipo. Quanta informazione ricevi in totale ogni mattina?</p>
+        <div class="quiz" data-hint="Il secondo simbolo è determinato dal primo.">
+          <h3>II. Una copia di servizio</h3>
+          <p>Ogni bollettino di Porto viene trasmesso in duplice copia, senza errori. Il destinatario conosce la convenzione. Qual è l’entropia della coppia ricevuta?</p>
           <div class="tools js"><button>0 bit</button><button data-ok>1 bit</button><button>2 bit</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Soluzione ragionata</summary><p>Il primo messaggio risolve una scelta fra due esiti equiprobabili. Letto quello, il secondo è certo. L’informazione totale è 1 + 0 = 1 bit. <a href="#compressione">Rivedi il ruolo del contesto</a>.</p></details>
+          <details><summary>Soluzione ragionata</summary><p>Il repertorio utile comprende 00 e 11, entrambi con probabilità ½. L’entropia della coppia è un bit. Il secondo simbolo ha entropia condizionata nulla, come il secondo giorno nella <a href="#ordine">serie alternata</a>.</p></details>
         </div>
-        <div class="quiz">
-          <h3>Avanzato · Una previsione troppo sicura</h3>
-          <p>Piove una volta su quattro. Due programmi prevedono sempre «sole» come esito più probabile. Il primo assegna alla pioggia l’1%, il secondo il 25%. Quale paga meno bit in media?</p>
-          <div class="tools js"><button>Il primo</button><button data-ok>Il secondo</button><button>Pagano uguale</button></div>
+        <div class="quiz" data-hint="Scambiare le etichette delle due uscite trasforma una linea nell’altra.">
+          <h3>III. Due ricevitori difettosi</h3>
+          <p>Una linea inverte il 10% dei simboli di Porto e una seconda il 90%, in entrambi i casi indipendentemente dal simbolo. Quale trasmette più informazione per uso?</p>
+          <div class="tools js"><button>La prima</button><button>La seconda</button><button data-ok>Si equivalgono</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Soluzione ragionata</summary><p>Entrambi indovinano l’esito più frequente nel 75% dei casi. Il primo spende però circa 0,25 × 6,644 + 0,75 × 0,0145 = 1,672 bit al giorno. Al secondo bastano 0,811 bit. La perdita logaritmica tiene conto anche della sicurezza delle previsioni. Per verificarlo, scegli «Terza città» nella <a href="#macchina">macchina</a> e confronta le stime iniziali dell’1% e del 25%.</p></details>
+          <details><summary>Soluzione ragionata</summary><p>Sulla seconda linea si possono invertire sistematicamente le uscite. Rimane il 10% di errori. In formula, <i>H₂(0,9) = H₂(0,1)</i>. In entrambi i casi il <a href="#ricevitore">ricevitore</a> acquista circa 0,531 bit per uso.</p></details>
+        </div>
+        <div class="quiz" data-hint="Pondera il costo della pioggia con la frequenza di una volta su quattro.">
+          <h3>IV. Due pronostici di sole</h3>
+          <p>Alla terza stazione piove un giorno su quattro. Due programmi assegnano alla pioggia rispettivamente l’1% e il 25%. Entrambi sceglierebbero il sole come esito più probabile. Quale ha il minore costo medio atteso?</p>
+          <div class="tools js"><button>Il primo</button><button data-ok>Il secondo</button><button>Stesso costo</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Soluzione ragionata</summary><p>Il primo spende circa 0,25 × 6,644 + 0,75 × 0,0145 = 1,672 bit al giorno. Il secondo, usando la legge corretta, spende circa 0,811 bit. La differenza fra i due costi è la <a href="#modelli">divergenza</a> introdotta nel confronto fra Anna e Bruno.</p></details>
         </div>
         <div class="row js"><output id="score">0 di 4 risolti</output><button id="retry">Ripeti gli esercizi</button></div>
       </section>
       <section id="letture">
-        <h2>Per approfondire</h2>
-        <p>Se ricordi una sola distinzione, torna al diario. La sorpresa è il numero di bit che scrivi su una pagina. L’entropia è la media che ti aspetti se le previsioni seguono le probabilità reali. L’entropia incrociata è la media attesa quando il costo lo stabilisce il tuo modello.</p>
+        <h2>Un problema e le fonti</h2>
         <div class="bridge">
-          <h3>Prova di approfondimento</h3>
-          <p>Una previsione assegna 1/8 a un temporale. Il temporale arriva. Quante volte avresti dovuto dimezzare il gruppo dei casi possibili per ottenere la stessa sorpresa?</p>
-          <details><summary>Confronta il ragionamento</summary><p>Tre volte. Sono tre bit per questo evento. Nella lettura di Shannon cerca invece la media su tutti gli eventi, pesata per le loro probabilità.</p></details>
+          <h3>Un quinto magnete</h3>
+          <p>Si aggiunga un quinto magnete indipendente, nelle stesse condizioni di assenza di campo. Lo strumento segna ancora due. Calcolare la molteplicità, la sorpresa della lettura e l’incertezza residua. Confrontare con il banco a quattro magneti.</p>
+          <details><summary>Confronta il ragionamento</summary><p>Il primo posto si può scegliere in cinque modi e il secondo in quattro. Ogni coppia viene contata due volte, dunque Ω = 5 × 4/2 = 10. Delle 32 fotografie iniziali ne restano dieci. La sorpresa è log₂(32/10) ≈ 1,678 bit, l’incertezza residua log₂ 10 ≈ 3,322 bit. La somma è cinque. Rispetto al caso a quattro magneti sono cresciute entrambe le quantità, perché è cambiato anche il repertorio iniziale.</p></details>
           <p><a href="../mathematica/#voce-sorpresa">Termine nel glossario</a> · <a href="../mathematica/#logaritmi">Logaritmi</a></p>
         </div>
+        <h3>Note storiche e letture</h3>
+        <p>Le stazioni di Porto e Rocca, il banco dei magneti e il dispaccio in due parti sono esempi costruiti per questo capitolo. I testi originali consentono di confrontare le diverse domande da cui presero le mosse i fisici e gli ingegneri.</p>
         <ul class="sources">
-          <li><a href="{{fonte:shannon1948}}">Claude E. Shannon, <i>A Mathematical Theory of Communication</i></a> (1948). Parte I, §§ 6–7. Come si caratterizza l’incertezza e che cosa cambia nelle sorgenti con memoria.</li>
-          <li><a href="{{fonte:mackay}}">David J. C. MacKay, <i>Information Theory, Inference, and Learning Algorithms</i></a> (2003). Capitoli 2, 4 e 5. Informazione puntuale, compressione a blocchi e codici a lunghezza variabile.</li>
+          <li>R. Clausius, <a href="{{fonte:clausius}}">scritti sulla teoria del calore</a>. Nel secondo estratto, del 1865, si trova la proposta del termine «entropia».</li>
+          <li>L. Boltzmann, <a href="{{fonte:boltzmann}}">memoria del 1877 sul secondo principio e la probabilità</a>, traduzione di K. Sharp e F. Matschinsky. Nelle sezioni I e V si confrontino il conteggio delle disposizioni e la sua interpretazione termodinamica.</li>
+          <li>J. W. Gibbs, <a href="{{fonte:gibbs}}"><i>Elementary Principles in Statistical Mechanics</i></a> (1902), capitolo IV. La distribuzione canonica e la dipendenza delle probabilità dall’energia.</li>
+          <li>R. V. L. Hartley, <a href="{{fonte:hartley}}"><i>Transmission of Information</i></a> (1928). La misura logaritmica del repertorio dei segnali.</li>
+          <li>C. E. Shannon, <a href="{{fonte:shannon1948}}"><i>A Mathematical Theory of Communication</i></a> (1948). Nella <a href="{{fonte:shannon}}">versione integrale</a> si leggano le sezioni 6 e 7 sul raggruppamento e sulle sorgenti, poi la parte II sul canale rumoroso.</li>
+          <li>E. T. Jaynes, <a href="{{fonte:jaynes1957}}"><i>Information Theory and Statistical Mechanics</i></a> (1957). La scelta di una distribuzione quando si conoscano soltanto alcune medie.</li>
+          <li>D. J. C. MacKay, <a href="{{fonte:mackay}}"><i>Information Theory, Inference, and Learning Algorithms</i></a> (2003). Capitoli 2, 4–5 e 8–10 per probabilità, codici e canali. I capitoli 31 e 41 riprendono gli spin e l’apprendimento come inferenza.</li>
           <li><a href="{{fonte:murphy1}}">Kevin P. Murphy, <i>Probabilistic Machine Learning · An Introduction</i></a> (2022). §§ 6.1.1–6.1.5 e 6.2. Dal caso discreto alla perplessità e alla divergenza KL.</li>
           <li><a href="{{fonte:murphy2}}">Kevin P. Murphy, <i>Probabilistic Machine Learning · Advanced Topics</i></a> (2023). §§ 5.1, 5.2.1, 5.2.3–5.2.4. Divergenza, insiemi tipici e costo della previsione.</li>
         </ul>

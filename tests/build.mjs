@@ -59,7 +59,7 @@ for (const { path } of pages) {
         used.add(id);
       }
     }
-    assert.ok(ids.length >= (path === 'informazione' ? 8 : 1), path);
+    assert.ok(ids.length >= (path === 'informazione' ? 17 : 1), path);
     figures.push(ids);
   }
   assert.deepEqual(...figures, path + ' · figure diverse nelle due edizioni');

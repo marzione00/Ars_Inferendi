@@ -1,22 +1,6 @@
 import { localize } from './locale.js';
 
 export const copy = {
-  compareHowMuchARainyDay: localize(
-    'Confronta quanto costa un giorno di pioggia quando il modello gli assegna appena l’1%.',
-    'Compare how much a rainy day costs when the model just assigns it 1%.',
-  ),
-  afterTheFirstReadingWhatProbability: localize(
-    'Dopo la prima lettura, quale probabilità assegni al testo esatto della copia?',
-    'After the first reading, what probability do you assign to the exact copy text?',
-  ),
-  tryToExchangeTheTwoAddends: localize(
-    'Prova a scambiare i due addendi della formula dell’entropia.',
-    'Try to exchange the two addends of the entropy formula.',
-  ),
-  howManyTimesDoYouHave: localize(
-    'Quante volte devi dividere per due per passare da 1/8 a 1/32?',
-    'How many times do you have to divide by two to go from 1/8 to 1/32?',
-  ),
   aSingleZeroStandsForThirty: localize(
     'Lo zero da solo rappresenta trenta giorni di sole. Il destinatario può ricostruire il mese intero risparmiando 29 bit.',
     'A single zero stands for thirty sunny days. The receiver can reconstruct the whole month while saving 29 bits.',
@@ -32,7 +16,7 @@ export const copy = {
   replay: localize('Rivedi', 'Replay'),
   noCommentsAnAdvanceOfA: localize(
     'Nessuna osservazione. Avanza di un giorno per estrarre il primo bollettino.',
-    'No comments. An advance of a day to extract the first bulletin.',
+    'The diary is empty. Advance one day to draw the first report.',
   ),
   total: localize('. Totale ', '. Total '),
   outOf: localize(' su ', ' out of '),
@@ -43,7 +27,7 @@ export const copy = {
   draw: localize('Estrazione ', 'Draw '),
   aDayGoesForwardToFilling: localize(
     'Avanza di un giorno per riempire il diario.',
-    'A day goes forward to filling the diary.',
+    'Advance one day to start the diary.',
   ),
   reports: localize(' bollettini.', ' reports.'),
   theFirst: localize('i primi ', 'the first '),
@@ -58,7 +42,7 @@ export const copy = {
   ),
   theHorizontalAxisIndicatesTheProbability: localize(
     'L’asse orizzontale indica la probabilità di pioggia. La stessa altezza si ottiene al ',
-    'The horizontal axis indicates the probability of rain. The same height is obtained at the ',
+    'The horizontal axis indicates the probability of rain. We reach the same height at ',
   ),
   atTheTopOfTheCurve: localize(
     'Alla sommità della curva entrambi gli esiti valgono un bit. Con due possibilità non si può avere più incertezza.',
@@ -75,21 +59,21 @@ export const copy = {
   ),
   multiplyAnySurprisesByTheLikelihood: localize(
     'Moltiplica ogni sorpresa per la probabilità di incontrarla. La barra mostra il peso dei due contributi.',
-    'Multiply any surprises by the likelihood of meeting her. The bar shows the weight of the two contributions.',
+    'Multiply the surprise of each outcome by its probability. The bar shows the two contributions to the mean.',
   ),
   calculateTheSurpriseOfEachOutcome: localize(
     'Calcola la sorpresa di ciascun esito. Il logaritmo trasforma ogni probabilità in bit.',
-    'Calculate the surprise of each outcome. The logarithm turns all probability into bits.',
+    'Calculate the surprise of each outcome. The negative base-two logarithm gives the cost in bits.',
   ),
   startFromTheProbabilitiesOfThe: localize(
     'Parti dalle probabilità dei due esiti. La loro somma vale uno.',
-    'Start from the probabilities of the two outcomes. Their sum is worth one.',
+    'The two outcome probabilities sum to one.',
   ),
   of4: localize(' di 4', ' of 4'),
   step: localize('Passo ', 'Step '),
   nextQuestionTheNumberIsGreater: localize(
     'Prossima domanda. Il numero è maggiore di ',
-    'Next question. The number is greater than ',
+    'Is the drawer number greater than ',
   ),
   theKeyIsInDrawer: localize('La chiave è nel cassetto ', 'The key is in drawer '),
   code: localize('. Codice ', '. Code '),
@@ -112,11 +96,11 @@ export const copy = {
   ),
   theSummationRepeatsTheCalculationFor: localize(
     'La sommatoria ripete il calcolo per ogni esito e somma i risultati. Qui ci sono due addendi, uno per la pioggia e uno per il sole nella stessa città.',
-    'The summation repeats the calculation for each outcome and sums up the results. Here are two bites, one for the rain and one for the sun in the same city.',
+    'The sum includes one term for each outcome. Here we add the contributions from rain and sunshine in the same town.',
   ),
   hXIsEntropyBeforeReading: localize(
     'H(X) è l’entropia. Prima di leggere il bollettino è la media delle sorprese che potresti ricevere.',
-    'H(X) is entropy. Before reading the bulletin is the average of the surprises you may receive.',
+    'H(X) denotes entropy, the expected surprise before the report arrives.',
   ),
   pXIsTheProbabilityOf: localize(
     'P(x) è la probabilità di x prima del messaggio. Nella media fa da peso. Un esito raro pesa poco.',
@@ -124,11 +108,11 @@ export const copy = {
   ),
   theLogarithmOnBaseTwoCounts: localize(
     'Il logaritmo in base due conta i dimezzamenti. Il segno meno rende il risultato positivo o nullo.',
-    'The logarithm on base two counts the halvings. The minus sign makes the result positive or zero.',
+    'The base-two logarithm counts successive halvings. The minus sign makes the result positive or zero.',
   ),
   iXIsTheBitSurprise: localize(
     'I(x) è la sorpresa in bit del singolo esito x. Dimezzando la probabilità aggiungi un bit.',
-    'I(x) is the bit surprise of the single outcome x. By halving the probability add a bit.',
+    'I(x) is the surprise of outcome x in bits. Halving its probability adds one bit.',
   ),
   impossible: localize('Impossibile', 'Impossible'),
   r: localize('P', 'R'),

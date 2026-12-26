@@ -1,3 +1,4 @@
+import { mountBench, mountReceiver } from './banco.js';
 import { locale } from '../assets/i18n/locale.js';
 import { copy } from '../assets/i18n/capitolo.js';
 import { mountMachine } from './macchina.js';
@@ -348,10 +349,6 @@ $('#take-diary').onclick = () => {
 };
 illustrate(stop);
 
-const hints = [
-  copy.howManyTimesDoYouHave,
-  copy.tryToExchangeTheTwoAddends,
-  copy.afterTheFirstReadingWhatProbability,
-  copy.compareHowMuchARainyDay,
-];
-reader(stop, terms, hints);
+mountBench({ play, stop });
+mountReceiver();
+reader(stop, terms);

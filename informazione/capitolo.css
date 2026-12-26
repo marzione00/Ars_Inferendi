@@ -1146,3 +1146,84 @@ article figure.woodcut {
     color: inherit;
   }
 }
+
+/* Il numero letto sul quadrante può restare fisso mentre cambiano le frecce. */
+#contatore .spin-bank {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(4px, 1vw, 12px);
+  margin: 1rem auto;
+  max-width: 430px;
+}
+
+#contatore .spin-bank button {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  width: 100%;
+  aspect-ratio: 1;
+  background: var(--gold-bg);
+  color: var(--gold);
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 0 0 4px var(--surface),
+    inset 0 0 0 5px currentColor;
+}
+#contatore .spin-bank button[aria-pressed='true'] {
+  color: var(--cyan);
+  background: var(--cyan-bg);
+}
+#contatore .spin-bank span {
+  font: 400 clamp(2.15rem, 7vw, 3.8rem) / 1 var(--mono);
+  transform: rotate(180deg);
+}
+#contatore .spin-bank [aria-pressed='true'] span {
+  transform: rotate(0);
+}
+#contatore .spin-hint {
+  margin-bottom: 0.8rem;
+  color: var(--soft);
+}
+.panel .spin-readout {
+  font-family: var(--mono);
+  color: var(--bright);
+  margin: 1rem 0 0.45rem;
+}
+#spin-cost {
+  font-variant-numeric: tabular-nums;
+}
+.line-meter {
+  height: 18px;
+  border: 1px solid var(--line-2);
+  background: var(--gold);
+  margin: 0.8rem 0;
+}
+#received-bit {
+  display: block;
+  height: 100%;
+  background: var(--cyan);
+}
+#shared-bit {
+  color: var(--cyan);
+}
+#lost-bit {
+  color: var(--gold);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .line-meter span {
+    transition: width 0.22s;
+  }
+  .spin-bank span {
+    transition: transform 0.28s ease;
+  }
+}
+@media print {
+  #contatore,
+  #ricevitore {
+    break-inside: avoid;
+  }
+  #contatore .spin-bank span {
+    font-size: 22pt;
+  }
+}

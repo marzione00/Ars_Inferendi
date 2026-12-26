@@ -1,10 +1,10 @@
-<meta name="description" content="How many bits is a rainy day worth? An illustrated introduction to Shannon’s theory, from binary choices to the loss of a predictive model.">
+<meta name="description" content="From thermal equilibrium to Shannon’s telegraph. An illustrated chapter on surprise, entropy and the cost of prediction, with experiments and worked problems.">
 <header class="cover">
     <div>
       <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; Chapter 01</p>
       <h1>Information,<br><em>surprise and entropy</em></h1>
-      <p class="ask">How many bits is a rainy day worth?</p>
-      <p class="lead">Two friends send you the same message. “It’s raining today.” In Porto, it rains one day in two on average. In Rocca, just one in a hundred. Which message tells you more?</p>
+      <p class="ask">Heat, the telegraph and two weather stations</p>
+      <p class="lead">Every morning the stations at Porto and Rocca send a single word. The two operators use the same signal for rain, yet the clerk who keeps the records has good reason to attach a different weight to each report.</p>
       <div class="tools"><a class="button primary" href="#lettura">Start reading</a><a class="button" href="#macchina">Try the machine</a></div>
     </div>
     <figure class="clima">
@@ -17,19 +17,22 @@
       <details class="index" open>
         <summary><span class="long-title">In this chapter</span><span class="short-title">Contents</span></summary>
         <nav aria-label="Contents">
-          <a href="#lettura">Two identical messages</a>
-          <a href="#bit">The first bit</a>
-          <a href="#sorpresa">Measuring surprise</a>
-          <a href="#entropia">Shannon's entropy</a>
-          <a href="#laboratorio">The weather lab</a>
-          <a href="#compressione">A fraction of a bit</a>
-          <a href="#modelli">Two predictions for Rocca</a>
-          <a href="#macchina">The Inference Machine</a>
+          <a href="#lettura">From heat to telegraphy</a>
+          <a href="#bit">Choice and the bit</a>
+          <a href="#sorpresa">Surprise</a>
+          <a href="#entropia">Shannon entropy</a>
+          <a href="#microstati">Microstates and multiplicity</a>
+          <a href="#equilibrio">Boltzmann and Gibbs</a>
+          <a href="#laboratorio">The diary experiment</a>
+          <a href="#compressione">Compression</a>
+          <a href="#canale">The noisy channel</a>
+          <a href="#modelli">The cost of a model</a>
+          <a href="#macchina">The inference machine</a>
           <a href="#parole">The next word</a>
-          <a href="#verifica">Test the ideas</a>
+          <a href="#verifica">Problems</a>
+          <a href="#letture">Problem and reading</a>
           <a href="../mathematica/">Mathematica</a>
           <a href="../mathematica/#glossario">Glossary</a>
-          <a href="#letture">Further reading</a>
         </nav>
       </details>
       {{preferenze}}
@@ -37,13 +40,23 @@
     <article>
       <noscript><p>You can read the text, formulas and solutions without JavaScript. Enable it to animate the diagrams and simulate the diary.</p></noscript>
       <section id="lettura">
-        <h2>Two identical messages</h2>
-        <p>At eight in the morning, two notifications arrive. You read the first, from Porto, and carry on with breakfast. Then you open the one from Rocca. Is it really raining there? You almost want to ask for a photo.</p>
-        <p>The words are identical. What differs is <strong>what you expected</strong> before you read them. In Porto the message settles a choice between two equally plausible outcomes. In Rocca it overturns a prediction you would have made with near certainty.</p>
-        <p>By the end of the chapter you will be able to compare two forecasts, adjust a model yourself and use the same calculation to measure how surprising a word is.</p>
-        <p>In 1948 Claude Shannon asked a practical question. If a source produces a stream of messages, how much information must we send on average for the messages to arrive without error? He set aside their meaning and studied how often each message was chosen.</p>
+        <h2>From heat to telegraphy</h2>
+        <p>Two vessels of water, one hot and one cold, would have sufficed to illustrate one of the most difficult problems in nineteenth-century physics. Suppose the vessels share a conducting wall and are insulated from their surroundings. An observer can keep an account of the heat lost by one and gained by the other until the thermometers agree. The energy account balances just as well if we read the observations backwards. The experiment itself proceeds in only one direction.</p>
+        {{figura:calore}}
+        <p>In 1865 Rudolf Clausius gave the name <strong>entropy</strong> to a quantity that made it possible to express this asymmetry. During a spontaneous process such as the one described here the total entropy of the isolated system increases. Its thermodynamic definition involved measurable quantities, heat and absolute temperature. One could use it without committing oneself to a particular account of the microscopic constitution of matter.</p>
+        <details data-depth="2" open><summary>The account for a small transfer of heat</summary>
+          <p>To evaluate an entropy change we take a reversible path between the same equilibrium states and sum the increments of heat divided by absolute temperature. The account is particularly simple for two large bodies whose temperatures remain very close to 300 and 400 kelvin while a small amount of heat <i>Q</i> passes between them.</p>
+          <div class="eq">ΔS ≈ Q / (300 K) − Q / (400 K)</div>
+          <p>If 12 joules pass from the hot body to the cold one, the former loses 0.03 joules per kelvin in entropy and the latter gains 0.04. The net increase is 0.01 joules per kelvin. The actual flow through the wall is irreversible. Reversibility is a property of the auxiliary path used in the calculation.</p>
+        </details>
+        <p>Once the molecular hypothesis is adopted, a further difficulty arises. A thermometer gives a single reading for a body whose vast population of molecules is continually exchanging energy. In 1877 Ludwig Boltzmann investigated how many ways of assigning energy to individual molecules would yield the same distribution. One could count the arrangements compatible with a collective description without following every particle along its path. In 1902 Josiah Willard Gibbs gave statistical mechanics a systematic formulation in terms of ensembles of possible systems, with probabilities assigned to their states.</p>
+        <h3>The repertoire of a line</h3>
+        <p>In a telegraph office the problem of counting possibilities took a different form. For a transmission of given duration the sender’s choice was limited by the repertoire of signals that the receiver could distinguish. To isolate this feature, let the key have two positions and let a clock mark off five equal intervals. The clock allows the receiver to count two successive intervals even when the key stays down throughout both.</p>
         {{figura:telegramma}}
-        <p>Our <strong>source</strong> is a weather report from an imaginary town. Every morning it can say either “rain” or “sun”. The chance of rain is ½ in Porto and 1 in 100 in Rocca. We will assume the days are independent, so knowing yesterday’s weather leaves today’s probabilities unchanged. In real life, yesterday’s rain might help us predict today’s weather.</p>
+        <p>Two choices in each interval give 2 × 2 × 2 × 2 × 2 = 32 sequences. Another five ticks bring the repertoire to 32 × 32 = 1,024 sequences. The time has doubled while the number of possible messages has grown by a factor of thirty-two. In 1928 Ralph Hartley proposed taking the logarithm of the number of possibilities to obtain a measure that would grow in proportion to the duration of a transmission under these conditions.</p>
+        <p>Twenty years later, in <i>A Mathematical Theory of Communication</i>, Claude Shannon also considered the unequal frequencies of messages and the dependencies between successive symbols. He recognised in his measure of uncertainty a form familiar from statistical mechanics. We can examine the extent of that kinship by following a measurement from the instrument that records it to the person who reads the report.</p>
+        <h3>The records at Porto and Rocca</h3>
+        <p>Our imaginary stations allow just two entries, “rain” and “sun”. The mechanism that produces this sequence of reports, together with its probability law, is a <strong>source</strong>. On average it rains on one day in two at Porto and one in a hundred at Rocca. For the time being we shall take successive days to be independent and assume that both operators and the recipient know the respective probabilities.</p>
         <figure class="panel" id="climi">
           <div class="strip">Probability in 100 squares <span class="position">Each square represents 1%</span></div>
           <div class="atlas">
@@ -53,12 +66,13 @@
           <div class="tools pad js" aria-label="Message received" role="group"><button data-weather="rain" aria-pressed="true">It is raining today</button><button data-weather="sun" aria-pressed="false">It is sunny today</button></div>
           <figcaption id="atlas-text" aria-live="polite">Blue squares represent rain and amber squares sunshine. In Rocca only one in a hundred is blue. The squares illustrate probability, without specifying the order of the days.</figcaption>
         </figure>
-        <p>If your garden is in Porto, the first message might matter more to you. <strong>Usefulness and surprise are different questions.</strong> Here we measure surprise for a single outcome and then for the whole source.</p>
+        <p>A farmer whose fields are at Porto may care chiefly about the first dispatch. Our calculation concerns the rarity of the news for someone who already knows the climate. We can study this property of a weather report and of an instrument reading by the same means.</p>
       </section>
       <section id="bit">
-        <h2>The first bit</h2>
-        <p>Set the weather aside for a moment. Someone has hidden a key at random in one of eight identical drawers. You can ask as many yes-or-no questions as you like. Is it worth asking first whether the key is in drawer one?</p>
-        <p>If you guess right, you are done. Seven times out of eight, though, you still have seven possibilities. Try a more balanced question. “Is the drawer number greater than 4?” Either answer rules out four drawers. Repeat with the remaining drawers. Three answers tell you exactly where to look.</p>
+        <h2>Measuring a choice</h2>
+        <p>Suppose the receiver must distinguish eight equally likely signals. To represent the task, number the drawers of a cabinet from one to eight and hide a key in one of them. A person who knows where it is will answer questions with a yes or a no. An answer distinguishing the four drawers on the left from the four on the right leaves four possibilities. A second division leaves two, and a third identifies the drawer.</p>
+        {{figura:scelta}}
+        <p>Each answer distinguishes two equally probable alternatives. The information gained in such a choice is the unit we call a <strong>bit</strong>. The same word also denotes a binary digit, a zero or a one. The distinction will matter as soon as the operator starts sending digits the recipient can predict.</p>
         <figure class="panel" id="drawer">
           <div class="strip">The search for the key <span id="drawer-count" class="position">Three questions</span></div>
           <div class="pad js"><label for="secret">Hide the key in the drawer</label> <select id="secret" aria-label="Drawer containing the key"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option selected>6</option><option>7</option><option>8</option></select></div>
@@ -68,32 +82,29 @@
           <div class="bar tools js"></div>
           <figcaption>Eight possibilities become four, then two, then one. Each answer halves the number of equally likely options and gives you one bit. The route to drawer 6 is “yes, no, yes”, written 101.</figcaption>
         </figure>
-        <p>One <strong>bit</strong> is the information you gain when you learn which of two equally likely outcomes occurred. We also use the word for binary digits, 0 and 1. A digit you know will always be zero still occupies space in a file, but reading it teaches you nothing.</p>
-        {{figura:scelta}}
-        <details data-depth="2" open>
-          <summary>From halving to logarithm</summary>
-          <p>With one answer you can distinguish two cases. With two answers you can distinguish four pairs, 00, 01, 10 and 11. With three answers you can distinguish eight sequences. In general, with <i>k</i> answers you can distinguish at most 2<sup>k</sup> cases.</p>
-          <p>The base-two logarithm reverses that calculation. What power must you raise 2 to in order to get a given number?</p>
+        <details data-depth="2" open><summary>A cabinet whose size is not a power of two</summary>
+          <p>A sequence of <i>n</i> binary answers distinguishes at most 2<sup>n</sup> possibilities. The base-two logarithm reverses this calculation, giving the exponent to which 2 must be raised to obtain the number of cases.</p>
           <div class="eq">2³ = 8 &nbsp; ⇔ &nbsp; log₂ 8 = 3</div>
-          <p>For six equally likely drawers, log₂ 6 is about 2.585 bits. You may need three whole questions to guarantee success. Information is a continuous quantity, while the number of questions is an integer. In our eight-drawer example they agree exactly.</p>
+          <p>For six equally likely drawers the measure is log₂ 6 ≈ 2.585 bits. Divide the drawers into two groups of three, then single out one drawer in each group. In two cases two answers suffice, while the other four require three. The mean is 16/6 ≈ 2.667 answers. The small gap between the two numbers anticipates a difficulty we shall encounter when designing codes.</p>
         </details>
-        <p>What if one outcome fills just one square in a hundred and the other fills the remaining ninety-nine?</p>
-
-        {{nota:bit}}</section>
+        {{nota:bit}}
+      </section>
       <section id="sorpresa">
-        <h2>Measuring surprise</h2>
-        <p>Work backwards. We narrowed eight drawers down to one by halving the search space three times. Each drawer initially had probability 1/8. The reciprocal gives the number of equally likely alternatives. Its logarithm gives the number of bits.</p>
-        <p>We call the ideal cost of an outcome in bits its <strong>surprise</strong>, or self-information. Halving its probability always adds one bit. Moving from ½ to ¼ adds one bit, just like moving from 1/50 to 1/100.</p>
-        {{figura:gradini}}
+        <h2>The surprise of an outcome</h2>
+        <p>Each drawer of the original cabinet had probability ⅛. Locating the key in the sixth reduced eight possibilities to one, a reduction measured by log₂ 8. We can make the same calculation upon learning that the key is in one of the first two drawers. The surviving fraction is 2/8, or one quarter, and the reduction is log₂ 4, or two bits.</p>
+        <p>In each case we have taken the logarithm of the reciprocal of the probability of the news. Extending the rule to any outcome <i>x</i> of positive probability <i>P(x)</i> gives the quantity called <strong>surprise</strong>, or self-information.</p>
         <div class="formula-box">
           <div class="eq" aria-label="I of x is equal to minus the logarithm in base two of P of x">
             <button type="button" data-term="0">I(x)</button> = <button type="button" data-term="1">−log₂</button> <button type="button" data-term="2">P(x)</button>
           </div>
           <p class="gloss" aria-live="polite">Select a term to read its meaning.</p>
         </div>
-        <p>Lowercase <i>x</i> denotes the observed outcome, such as rain. The probability <i>P(x)</i> is the one you assigned before receiving the message. For probabilities greater than zero and at most one, the logarithm is zero or negative. The minus sign makes surprise nonnegative.</p>
+        {{figura:gradini}}
+        <p>Rain at Porto carries one bit. For rain at Rocca we need the power of 2 that yields 100. Since 2⁶ = 64 and 2⁷ = 128, the answer must lie between six and seven.</p>
+        <div class="eq">I(rain in Rocca) = log₂ 100 ≈ 6.644 bits</div>
+        <p>Sunshine at Rocca, with probability 99/100, carries only log₂(100/99) ≈ 0.0145 bits. The line can announce either outcome with one binary digit. The number of strokes of the apparatus and the recipient’s surprise have now parted company.</p>
         <figure class="panel" id="dimezza">
-          <div class="strip">How much is a halving worth? <span class="position" id="halves">3 bits</span></div>
+          <div class="strip">Successive halvings <span class="position" id="halves">3 bits</span></div>
           <div class="pad">
             <div id="halves-grid" class="js" aria-hidden="true"></div>
             <div class="row"><label for="power">Probability of outcome</label><output id="fraction" for="power">1/8</output></div>
@@ -103,28 +114,22 @@
           </div>
           <figcaption>The whole rectangle represents certainty. Each box is worth 1/128. Try the Rocca button to see where 1% falls between the sixth and seventh halvings.</figcaption>
         </figure>
-        <h3>How much is the second notification worth?</h3>
-        <p>In Porto the probability is ½, so the surprise is log₂ 2, or one bit. In Rocca the probability is 1/100. Since 2⁶ = 64 and 2⁷ = 128, the answer lies between six and seven bits.</p>
-        <div class="eq">I(rain in Rocca) = log₂ 100 ≈ 6.644 bits</div>
-        <p>The sun in Rocca, on the other hand, has 99/100 chances. The 100/99 ratio is just above one, so its logarithm is very small, about 0.0145 bits. You can compare the two messages in <a href="#climi">the hundred outcome diagram</a>.</p>
-        <details data-depth="2" open>
-          <summary>Why a logarithm?</summary>
-          <p>If two events are independent, knowing the first leaves the probability of the second unchanged. It would be natural to be able to add the surprise of the first and that of the second even when we receive the two news in a single message.</p>
+        <details data-depth="2" open><summary>Adding surprises</summary>
+          <p>If two stations are independent, the probability of a particular pair of reports is the product of their individual probabilities. The logarithm turns the product into the sum required for a joint account.</p>
           <div class="eq">P(A and B) = P(A) · P(B)<br>−log₂ [P(A) · P(B)] = I(A) + I(B)</div>
-          <p>The logarithm turns the product into a sum. For example, with two independent tosses of a fair coin, the sequence “head, head” has probability ¼. The surprise is 2 bits, exactly 1 + 1. If the second message is a certain copy of the first, the second is zero bit.</p>
+          <p>With this additional assumption, rain in both Porto and Rocca has probability 1/200 and carries about 7.644 bits. A weather front common to both towns would give us reason to reconsider the product.</p>
         </details>
-        <details data-depth="3">
-          <summary>Demonstration · Why choice is unique</summary>
-          <p>Let <i>f(p)</i> be the surprise of an outcome with positive probability <i>p</i>. We require continuity, additivity <i>f(pq) = f(p) + f(q)</i> for independent events and the choice of unit <i>f(½) = 1</i>. Define <i>g(t) = f(2<sup>−t</sup>)</i> for <i>t ≥ 0</i>. Then <i>g(s + t) = g(s) + g(t)</i> and <i>g(1) = 1</i>.</p>
-          <p>Repeated addition gives <i>g(n) = n</i>. For every nonnegative rational <i>m/n</i>, we have <i>n g(m/n) = g(m) = m</i>. By continuity, <i>g(t) = t</i> extends to all nonnegative reals. Substituting <i>t = −log₂ p</i> gives <i>f(p) = −log₂ p</i>. This derives self-information. Shannon’s paper characterised the average directly by grouping choices.</p>
+        <details data-depth="3"><summary>Uniqueness of the pointwise measure</summary>
+          <p>Let <i>f(p)</i> be continuous for 0 &lt; p ≤ 1, with <i>f(pq) = f(p) + f(q)</i> and <i>f(½) = 1</i>. Set <i>g(t) = f(2<sup>−t</sup>)</i> for <i>t ≥ 0</i>. Then <i>g(s + t) = g(s) + g(t)</i> and <i>g(1) = 1</i>. Repeated addition gives <i>g(m) = m</i> and <i>n g(m/n) = m</i> for integers <i>m ≥ 0</i> and <i>n &gt; 0</i>.</p>
+          <p>Continuity extends the equality from the rationals to all non-negative real numbers. Substitution of <i>t = −log₂ p</i> recovers the formula for surprise. Shannon’s Theorem 2 proceeds by characterising the average measure directly through the grouping of alternatives.</p>
         </details>
       </section>
       <section id="entropia">
-        <h2>Shannon's entropy</h2>
-        <p>One storm in Rocca carries over six bits. Does that mean people in Rocca get more information on average? Keep a diary. Each morning write down the surprise of the report. In Porto you will always write 1. In Rocca most entries will be close to zero.</p>
-        <p>Take a hundred mornings in Rocca with just one rainy day. Total surprise is about 6.644 bits for the rain, plus 99 times 0.0145 bits for sunshine. Divide by one hundred to get about <strong>0.081 bits per day</strong>. A different diary might contain two storms or none. How can we predict the average before we start?</p>
+        <h2>The entropy of a source</h2>
+        <p>If we kept only the pages that record rain in the Rocca diary, every page would contain remarkable news. From such a collection we might conclude that Rocca generally sends very informative reports. To assess the operator’s work we must restore the missing pages. On average, ninety-nine of every hundred reports announce sunshine, and the small cost of each has to enter the account just as often.</p>
+        <p>In a record of a hundred days with a single shower, the ninety-nine sunny days add about 1.435 bits to the 6.644 bits for the shower. Dividing the total of 8.079 bits by a hundred gives 0.08079 bits per report. At Porto the cost is always one bit a day, whatever the weather.</p>
         {{figura:contributi}}
-        <p>Use probabilities as weights. Each outcome contributes in proportion to how often we expect it to occur. We call the result <strong>entropy</strong>. It measures uncertainty before reading the next report by asking how much surprise we expect to feel, on average, after reading it.</p>
+        <p>We chose a diary whose frequencies reproduce the climate probabilities exactly. To compute the expected average before the diary is written, we weight the surprise of each outcome by its probability. This expectation is the <strong>Shannon entropy</strong>. The capital letter <i>X</i> denotes the random variable “today’s weather” and the lower-case <i>x</i> one of its possible values.</p>
         <div class="formula-box">
           <div class="eq" aria-label="H of X is the sum over all outcomes x of P of x times I of x">
             <button type="button" data-term="3">H(X)</button> = <button type="button" data-term="4">∑<sub>x</sub></button> <button type="button" data-term="2">P(x)</button> · <button type="button" data-term="0">I(x)</button>
@@ -135,34 +140,94 @@
           <div class="strip">Inside the calculation <span class="position" id="weight-count">Rocca</span></div>
           <div class="pad js"><label for="where">Probability of rain</label> <select id="where"><option value="1">Rocca · 1%</option><option value="50">Porto · 50%</option><option value="25">Third city · 25%</option></select></div>
           <table>
-            <thead><tr><th>Outcome</th><th>Weight<br>P(x)</th><th>Surprise<br>in bits</th><th>Product<br>in bits</th></tr></thead>
-            <tbody><tr><th>Rain</th><td>0.01</td><td>6.644</td><td>0.0664</td></tr><tr><th>Sunshine</th><td>0.99</td><td>0.0145</td><td>0.0144</td></tr></tbody>
-            <tfoot><tr><th colspan="3">Entropy in bits per day</th><td>0.0808</td></tr></tfoot>
+          <thead><tr><th>Outcome</th><th>Weight<br>P(x)</th><th>Surprise<br>in bits</th><th>Product<br>in bits</th></tr></thead>
+          <tbody><tr><th>Rain</th><td>0.01</td><td>6.644</td><td>0.0664</td></tr><tr><th>Sunshine</th><td>0.99</td><td>0.0145</td><td>0.0144</td></tr></tbody>
+          <tfoot><tr><th colspan="3">Entropy in bits per day</th><td>0.0808</td></tr></tfoot>
           </table>
           <div class="weight-strip" aria-hidden="true"><div></div><div></div></div>
           <p class="frame js" id="weight-note" role="status"></p>
           <div class="bar tools js"></div>
           <figcaption>The bar splits the mean into the contribution from rain in blue and sunshine in amber. In Rocca, rain accounts for 1% of days and about 82% of the entropy. Calculations use unrounded values.</figcaption>
         </figure>
-        <details data-depth="2" open>
-          <summary>From the average to the general formula</summary>
-          <p>We use uppercase <i>X</i> for the random variable “today’s weather”. Lowercase <i>x</i> denotes one possible value. The sum covers every outcome. Substituting the formula for surprise gives</p>
-          <div class="eq">H(X) = −∑<sub>x</sub> P(x) log₂ P(x)</div>
-          <p>With just two outcomes we only need the probability <i>p</i> of rain. Sunshine has probability <i>1 − p</i>. The sum has two terms.</p>
-          <div class="eq">H₂(p) = −p log₂ p − (1 − p) log₂(1 − p)</div>
-          <p>When <i>p = 1</i> rain is certain and worth zero bits. Sunshine has probability zero and never occurs. By convention its contribution is zero because <i>p log₂ p</i> tends to zero as <i>p</i> approaches zero from the right. If an event actually occurs after a model assigned it probability zero, its surprise under that model is infinite.</p>
+        <details data-depth="2" open><summary>Binary sources and impossible events</summary>
+          <p>For a discrete source the sum runs over the possible values. With just two outcomes, giving the first probability <i>p</i> fixes the probability of the second at <i>1 − p</i>. We denote the resulting function by <i>H₂</i>.</p>
+          <div class="eq">H(X) = −∑<sub>x</sub> P(x) log₂ P(x)<br>H₂(p) = −p log₂ p − (1 − p) log₂(1 − p)</div>
+          <p>As <i>p</i> tends to zero the surprise of rain grows without bound, while its contribution <i>−p log₂ p</i> to the mean tends to zero. By continuity we take 0 log₂ 0 = 0 in entropy sums. If a model were to assign zero probability to rain and rain actually fell, the cost of that prediction would be infinite.</p>
         </details>
-        <details data-depth="3">
-          <summary>Demonstration · Where does the maximum fall?</summary>
-          <p>Differentiate binary entropy for <i>0 &lt; p &lt; 1</i>. Writing log₂ <i>p</i> = ln <i>p</i> / ln 2 shows that the constant terms in the two derivatives cancel.</p>
+        <details data-depth="3"><summary>The maximum of binary entropy</summary>
+          <p>On the open interval between zero and one we write log₂ p = ln p / ln 2 and differentiate the two terms to obtain</p>
           <div class="eq">H₂′(p) = log₂ [(1 − p) / p]<br>H₂″(p) = −1 / [p(1 − p) ln 2]</div>
-          <p>The first derivative vanishes at ½. The second is negative throughout the open interval, so the maximum is unique. It is 1 bit. More generally, for <i>n</i> outcomes, <i>0 ≤ H(X) ≤ log₂ n</i>. The uniform distribution reaches the upper bound. Calling it <i>U</i>, we get <i>log₂ n − H(X) = D<sub>KL</sub>(P ‖ U) ≥ 0</i>. We will meet this difference in bits again as the KL divergence.</p>
+          <p>The first derivative vanishes at <i>p = ½</i> and the second is negative throughout. The maximum of one bit is therefore unique. At either endpoint the source repeats the same symbol indefinitely and its entropy is zero.</p>
         </details>
-
-        {{nota:entropia}}</section>
+        {{nota:entropia}}
+      </section>
+      <section id="microstati">
+        <h2>Six ways to obtain the same reading</h2>
+        <p>Let us return to the thermometer problem on a scale small enough to draw every component. Four idealised magnets are fixed to a bench, numbered from left to right. Each has two possible orientations. We shall write 1 for an upward arrow and 0 for a downward arrow. We neglect interactions between the magnets and assume that, in the absence of an external field, their orientations at equilibrium are independent and equally likely.</p>
+        {{figura:magneti}}
+        <p>A photograph on which we can read all four arrows records a <strong>microstate</strong> of the model. A second instrument has a single pointer which indicates how many magnets point upwards. Call its reading <i>K</i>. When the pointer reads two, the photograph might show 1100, 1010, or any of the four other arrangements with two ones. These six photographs belong to the same <strong>macrostate</strong>, defined by the instrument reading.</p>
+        {{figura:molteplicita}}
+        <p>The number of photographs consistent with a reading is its <strong>multiplicity</strong>, denoted by Ω. A reading of two is six times as probable as a reading of four, even though the photographs 1100 and 1111 are equally probable. The statistical preference for the central value arises when we pass from photographs to readings.</p>
+        <figure class="panel" id="contatore">
+          <div class="strip">The magnet counter</div>
+          <div class="pad">
+            <div class="row js"><label for="up-count">Magnets pointing up</label><select id="up-count"><option>0</option><option>1</option><option selected>2</option><option>3</option><option>4</option></select></div>
+            <div class="spin-bank">
+              <button type="button" disabled aria-label="Magnet 1" aria-pressed="false"><span aria-hidden="true">↑</span></button>
+              <button type="button" disabled aria-label="Magnet 2" aria-pressed="false"><span aria-hidden="true">↑</span></button>
+              <button type="button" disabled aria-label="Magnet 3" aria-pressed="true"><span aria-hidden="true">↑</span></button>
+              <button type="button" disabled aria-label="Magnet 4" aria-pressed="true"><span aria-hidden="true">↑</span></button>
+            </div>
+            <p class="spin-hint js">Select a magnet to reverse its orientation.</p>
+            <div class="tools js"><button id="spin-next">Next arrangement</button><button id="spin-play">Play arrangements</button></div>
+            <p class="spin-readout" id="spin-state" role="status">0011 · 1 / 6 · K = 2</p>
+            <p id="spin-probability">P(K = 2) = 6/16</p>
+            <p id="spin-cost">1.415 bits + 2.585 bits = 4 bits</p>
+          </div>
+          <figcaption>The first term is the surprise of the reading. The second measures the remaining uncertainty about the photograph. Both stay constant as the instrument cycles through photographs with the same K.</figcaption>
+        </figure>
+        <h3>A dispatch in two parts</h3>
+        <p>The operator on duty has been asked to describe the complete photograph. If the distant colleague already knows that <i>K = 2</i>, the operator need only specify which of the six photographs lies on the bench. Six of the original sixteen possibilities remain. The news received carries log₂(16/6) ≈ 1.415 bits and the remaining uncertainty is log₂ 6 ≈ 2.585 bits. Their sum recovers the four bits of the original photograph.</p>
+        {{figura:registro}}
+        <p>At the extreme reading of four, the first part of the dispatch completes the operator’s task. It is a rare and therefore highly informative reading. Yet its multiplicity is as small as it can be. This example shows why identifying the surprise of a macrostate with its physical entropy would be misleading.</p>
+        <details data-depth="2" open><summary>From individual dispatches to the grouping rule</summary>
+          <p>The probabilities of the five readings of <i>K</i> are 1/16, 4/16, 6/16, 4/16 and 1/16. Shannon’s formula gives <i>H(K) ≈ 2.031</i> bits. To find the mean uncertainty left about the photograph <i>M</i>, weight each log₂ Ω by the probability of the corresponding reading.</p>
+          <div class="eq">H(M | K) = (8/16) log₂ 4 + (6/16) log₂ 6<br>H(M) = H(K) + H(M | K) = 4 bits</div>
+          <p>The symbol <i>H(M | K)</i> is read as “the entropy of M given K” and amounts to about 1.969 bits. The second line uses the fact that the photograph determines the reading with certainty. How the four bits divide between the two terms depends on what the instrument distinguishes.</p>
+        </details>
+      </section>
+      <section id="equilibrio">
+        <h2>The physical measure of entropy</h2>
+        <p>In statistical mechanics the logarithm of the multiplicity reappears in Boltzmann’s formula. In modern notation it assigns the following entropy to a macrostate of multiplicity Ω.</p>
+        <div class="eq">S<sub>B</sub> = k<sub>B</sub> ln Ω</div>
+        <p>The natural logarithm, written <i>ln</i>, has base <i>e</i>. Boltzmann’s constant <i>k<sub>B</sub></i> gives the result the physical dimensions of energy divided by temperature. For a reading of two, the orientational contribution to Boltzmann’s entropy is <i>k<sub>B</sub> ln 6</i>. For a reading of four it is zero. We have counted only the degree of freedom represented by each arrow. A real magnet has many other ways of storing energy.</p>
+        <p>For an ensemble of discrete microstates with possibly unequal probabilities <i>pᵢ</i> we use the Gibbs entropy. We can now compare it term by term with Shannon’s measure, provided both formulas use the same distribution over the same microstates.</p>
+        <div class="eq">S<sub>G</sub> = −k<sub>B</sub> ∑ᵢ pᵢ ln pᵢ<br>S<sub>G</sub> = k<sub>B</sub> ln(2) H(M)</div>
+        <p>For the original ensemble of sixteen equally probable photographs, <i>S<sub>G</sub> = k<sub>B</sub> ln 16</i>. For the subensemble selected by a reading of two, with six equally probable photographs, we obtain <i>k<sub>B</sub> ln 6</i>. Selection changes the ensemble over which we calculate. Reading the dial at a distance does not imply that heat has left the bench. A Clausius balance would require an account of the physical measurement process and of exchanges with the surroundings.</p>
+        <h3>The stability of a macroscopic reading</h3>
+        <p>Four magnets make a poor likeness of a thermometer. The pointer reads two just six times in sixteen, and turning one arrow changes the fraction pointing up by a quarter. Build successively larger benches and mark the same band on each dial, from 40 to 60 per cent of arrows pointing up. With four magnets 37.5% of the photographs lie inside this band. With a hundred the proportion exceeds 96%.</p>
+        {{figura:fluttuazioni}}
+        <p>This gives us some idea of how a collective measurement can remain nearly constant while the microscopic details keep changing. For the two vessels at the beginning of the chapter we would have to count the ways in which the bodies can share a fixed total energy. Under ordinary conditions an overwhelming fraction of the accessible states corresponds to nearly equal temperatures. To explain the approach to this condition from two different temperatures we also need an account of the exchanges and an assumption about the initial state. Counting alone gives us no law of motion.</p>
+        <details data-depth="2"><summary>Counting arrangements of N magnets</summary>
+          <p>A photograph with <i>k</i> arrows pointing up is specified by choosing <i>k</i> sites out of <i>N</i>. There are <i>N</i> choices for the first site, <i>N − 1</i> for the second and so on. Divide the product by the <i>k!</i> orders in which we could have selected those same sites. Since the photographs are equally probable, dividing the count by the total number of photographs gives the probability of the reading.</p>
+          <div class="eq">Ω(k) = N! / [k! (N − k)!]<br>P(K = k) = Ω(k) / 2<sup>N</sup></div>
+          <p>The factorial is the product of the integers from 1 to the given number, with 0! = 1. For twenty magnets we sum the probabilities of readings from eight through twelve inclusive. The relative width of the band is the same on all three benches.</p>
+        </details>
+        <h3>An external field and two energy levels</h3>
+        <p>We can make the probabilities unequal in a precise way. Apply a field that makes the upward orientation more costly in energy and keep the system in contact with a large body at absolute temperature <i>T</i>. Let <i>ε</i> be the difference in energy between the two orientations. At thermal equilibrium the ratio of the probability of the upper level to that of the lower one is <i>e<sup>−ε/(k<sub>B</sub>T)</sup></i>.</p>
+        {{figura:livelli}}
+        <p>Choose the field so that this ratio is one third. On average there are then three downward orientations for every upward one. The probability of the upper state is thus one quarter. For an operator reporting the orientation of a single magnet, physics now supplies precisely the datum we had to assume for our weather stations, the probability of each symbol.</p>
+        <details data-depth="3"><summary>The canonical distribution and Jaynes’s principle</summary>
+          <p>In 1957 Edwin T. Jaynes recast this problem as one of inference from partial information. For a finite set of microstates with equal prior weight, suppose we know the energies <i>Eᵢ</i> and their mean <i>U</i>. Among the normalised distributions consistent with the mean, we seek the one of greatest entropy. In natural units the function to make stationary is</p>
+          <div class="eq">−∑ᵢ pᵢ ln pᵢ − α(∑ᵢ pᵢ − 1) − β(∑ᵢ pᵢ Eᵢ − U)</div>
+          <p>Setting each derivative with respect to <i>pᵢ</i> to zero gives <i>ln pᵢ = −1 − α − βEᵢ</i>. Normalisation fixes the common factor, and concavity of the entropy ensures that an interior solution is a maximum.</p>
+          <div class="eq">pᵢ = e<sup>−βEᵢ</sup> / Z &nbsp;·&nbsp; Z = ∑ⱼ e<sup>−βEⱼ</sup></div>
+          <p>The sum <i>Z</i> is the partition function. For a canonical ensemble, thermodynamics identifies <i>β</i> with 1/(<i>k<sub>B</sub>T</i>). For levels 0 and ε with <i>βε = ln 3</i>, we have <i>Z = 1 + ⅓</i>. The same normalisation occurs in a network’s <a href="../strati/#softmax">softmax</a> when the network scores take the place of <i>−βEᵢ</i>. The physical interpretation of the two levels depends on the equilibrium assumptions made above.</p>
+        </details>
+      </section>
       <section id="laboratorio">
-        <h2>The weather lab</h2>
-        <p>Build a third city. Before moving the cursor, try to predict the shape of the curve. If the rain becomes more and more likely, does the uncertainty continue to rise? And what happens if you trade the chances of rain and the sun?</p>
+        <h2>From a probability law to a diary</h2>
+        <p>Consider a third station where rain falls on one day in four. Its report has exactly the distribution of the arrow in the field of the preceding example. Each occurrence of rain carries two bits and each sunny day log₂(4/3) ≈ 0.415 bits. Weighting by the respective probabilities gives about 0.811 bits per observation. Both experiments yield this value even though the probabilities arise for quite different reasons.</p>
         <figure class="panel" id="weather">
           <div class="strip">Uncertainty before the message</div>
           <div class="pad js">
@@ -172,10 +237,10 @@
           </div>
           <div class="gridpaper">
             <svg id="entropy-chart" viewBox="0 0 480 210" role="img" aria-label="Binary entropy depending on the probability of rain, maximum at 50%">
-              <g class="axis"><path d="M47 24H453M47 98H453M47 172H453M47 24V172M250 24V172M453 24V172"/></g>
-              <g class="labels"><text x="4" y="29">1 bit</text><text x="9" y="103">0.5</text><text x="26" y="177">0</text><text x="47" y="198" text-anchor="middle">0%</text><text x="250" y="198" text-anchor="middle">50%</text><text x="453" y="198" text-anchor="middle">100%</text></g>
-              <path class="trace" id="curve" d="M47.00 172.00L51.06 160.04L55.12 151.07L59.18 143.23L63.24 136.14L67.30 129.61L71.36 123.54L75.42 117.84L79.48 112.48L83.54 107.40L87.60 102.59L91.66 98.01L95.72 93.65L99.78 89.50L103.84 85.53L107.90 81.74L111.96 78.12L116.02 74.66L120.08 71.35L124.14 68.18L128.20 65.15L132.26 62.26L136.32 59.50L140.38 56.85L144.44 54.33L148.50 51.93L152.56 49.64L156.62 47.46L160.68 45.39L164.74 43.43L168.80 41.57L172.86 39.81L176.92 38.15L180.98 36.59L185.04 35.13L189.10 33.76L193.16 32.48L197.22 31.30L201.28 30.21L205.34 29.21L209.40 28.30L213.46 27.48L217.52 26.74L221.58 26.10L225.64 25.54L229.70 25.07L233.76 24.68L237.82 24.38L241.88 24.17L245.94 24.04L250.00 24.00L254.06 24.04L258.12 24.17L262.18 24.38L266.24 24.68L270.30 25.07L274.36 25.54L278.42 26.10L282.48 26.74L286.54 27.48L290.60 28.30L294.66 29.21L298.72 30.21L302.78 31.30L306.84 32.48L310.90 33.76L314.96 35.13L319.02 36.59L323.08 38.15L327.14 39.81L331.20 41.57L335.26 43.43L339.32 45.39L343.38 47.46L347.44 49.64L351.50 51.93L355.56 54.33L359.62 56.85L363.68 59.50L367.74 62.26L371.80 65.15L375.86 68.18L379.92 71.35L383.98 74.66L388.04 78.12L392.10 81.74L396.16 85.53L400.22 89.50L404.28 93.65L408.34 98.01L412.40 102.59L416.46 107.40L420.52 112.48L424.58 117.84L428.64 123.54L432.70 129.61L436.76 136.14L440.82 143.23L444.88 151.07L448.94 160.04L453.00 172.00"/>
-              <path id="guides" class="guide" d="M47 51.93H148.5V172"/><circle cx="148.5" cy="51.93" r="6" class="marker"/>
+            <g class="axis"><path d="M47 24H453M47 98H453M47 172H453M47 24V172M250 24V172M453 24V172"/></g>
+            <g class="labels"><text x="4" y="29">1 bit</text><text x="9" y="103">0.5</text><text x="26" y="177">0</text><text x="47" y="198" text-anchor="middle">0%</text><text x="250" y="198" text-anchor="middle">50%</text><text x="453" y="198" text-anchor="middle">100%</text></g>
+            <path class="trace" id="curve" d="M47.00 172.00L51.06 160.04L55.12 151.07L59.18 143.23L63.24 136.14L67.30 129.61L71.36 123.54L75.42 117.84L79.48 112.48L83.54 107.40L87.60 102.59L91.66 98.01L95.72 93.65L99.78 89.50L103.84 85.53L107.90 81.74L111.96 78.12L116.02 74.66L120.08 71.35L124.14 68.18L128.20 65.15L132.26 62.26L136.32 59.50L140.38 56.85L144.44 54.33L148.50 51.93L152.56 49.64L156.62 47.46L160.68 45.39L164.74 43.43L168.80 41.57L172.86 39.81L176.92 38.15L180.98 36.59L185.04 35.13L189.10 33.76L193.16 32.48L197.22 31.30L201.28 30.21L205.34 29.21L209.40 28.30L213.46 27.48L217.52 26.74L221.58 26.10L225.64 25.54L229.70 25.07L233.76 24.68L237.82 24.38L241.88 24.17L245.94 24.04L250.00 24.00L254.06 24.04L258.12 24.17L262.18 24.38L266.24 24.68L270.30 25.07L274.36 25.54L278.42 26.10L282.48 26.74L286.54 27.48L290.60 28.30L294.66 29.21L298.72 30.21L302.78 31.30L306.84 32.48L310.90 33.76L314.96 35.13L319.02 36.59L323.08 38.15L327.14 39.81L331.20 41.57L335.26 43.43L339.32 45.39L343.38 47.46L347.44 49.64L351.50 51.93L355.56 54.33L359.62 56.85L363.68 59.50L367.74 62.26L371.80 65.15L375.86 68.18L379.92 71.35L383.98 74.66L388.04 78.12L392.10 81.74L396.16 85.53L400.22 89.50L404.28 93.65L408.34 98.01L412.40 102.59L416.46 107.40L420.52 112.48L424.58 117.84L428.64 123.54L432.70 129.61L436.76 136.14L440.82 143.23L444.88 151.07L448.94 160.04L453.00 172.00"/>
+            <path id="guides" class="guide" d="M47 51.93H148.5V172"/><circle cx="148.5" cy="51.93" r="6" class="marker"/>
             </svg>
           </div>
           <div class="metrics">
@@ -185,7 +250,7 @@
           </div>
           <figcaption id="chance-note">The horizontal axis shows the probability of rain. The height is the mean surprise in bits per day. Swapping 25% and 75% exchanges the two surprises and their weights. The mean stays the same.</figcaption>
         </figure>
-        <p>Keep the probability fixed and watch the reports arrive one day at a time. Each day the simulator draws a number uniformly from zero up to, but excluding, one. If it falls below the probability of rain, it rains. Add the day’s surprise to the running total and divide by the number of days so far.</p>
+        <p>The curve describes the whole family of binary climates. A diary is a more modest object, one of the many records a given climate can produce. Each morning the simulator draws a uniform number between zero inclusive and one exclusive. The day is rainy if the number falls below the selected probability. The blue trace divides the accumulated cost to date by the number of days that have elapsed.</p>
         <figure class="panel js" id="diary">
           <div class="strip">The diary of observations <span class="position" id="n-day"></span></div>
           <div class="pad">
@@ -194,9 +259,9 @@
           </div>
           <div class="gridpaper">
             <svg viewBox="0 0 480 202" id="running" role="img" aria-label="Trend of the mean surprise observed with respect to theoretical entropy">
-              <path class="axis" d="M51 24V164H450M51 24H450M51 94H450"/>
-              <g class="labels"><text x="42" y="29" text-anchor="end" id="max-bit"></text><text x="42" y="169" text-anchor="end">0</text><text x="51" y="189" text-anchor="middle">1</text><text x="251" y="189" text-anchor="middle">Days</text><text x="450" y="189" text-anchor="middle" id="max-day"></text></g>
-              <path class="guide" id="target"/><path class="trace" id="observed"/><circle id="last" class="marker" r="4"/>
+            <path class="axis" d="M51 24V164H450M51 24H450M51 94H450"/>
+            <g class="labels"><text x="42" y="29" text-anchor="end" id="max-bit"></text><text x="42" y="169" text-anchor="end">0</text><text x="51" y="189" text-anchor="middle">1</text><text x="251" y="189" text-anchor="middle">Days</text><text x="450" y="189" text-anchor="middle" id="max-day"></text></g>
+            <path class="guide" id="target"/><path class="trace" id="observed"/><circle id="last" class="marker" r="4"/>
             </svg>
           </div>
           <div class="row keys"><span>Average observed <b id="average"></b></span><span>Entropy <b id="target-h"></b></span></div>
@@ -206,23 +271,16 @@
           <figcaption id="daily">The last 30 reports use R for rain and S for sunshine. The blue line shows the mean bits per day and the dashed line the expected value. Changing the probability reuses the same random draws.</figcaption>
         </figure>
         <p class="js transfer"><button id="take-diary">Use this diary in the machine</button> <span id="copy-label">Copy the observations already collected.</span></p>
-        <h3>Three experiments to do</h3>
-        <ol class="steps">
-          <li><strong>Porto.</strong> Choose 50%. Even if it were to rain for ten days in a row, each outcome would cost a bit. The observed average immediately coincides with the theoretical one. The two lines overlap.</li>
-          <li><strong>Rocca.</strong> Choose 1% and advance by a hundred days. If you see a sudden jump, go back a day at a time until you find the message that caused it. Try another series. One hundred days does not guarantee exactly a thunderstorm.</li>
-          <li><strong>A city without uncertainty.</strong> Move the slider to 0% or 100%. The only observable outcome is certain. The diary continues to stretch, but the total surprise remains zero.</li>
-        </ol>
-        <details data-depth="2" open>
-          <summary>The average of the diary and the law of large numbers</summary>
-          <p>Let <i>x₁, …, xₙ</i> denote the observed reports. We calculate their surprise using the known probabilities of the simulated source.</p>
-          <div class="eq">Mean over n days = [I(x₁) + … + I(xₙ)] / n</div>
-          <p>For example, with rain at 25%, two days of sunshine and one of rain give about (0.415 + 0.415 + 2) / 3 = 0.943 bits per day. Entropy is about 0.811. With independent days and the same distribution, the law of large numbers tells us that the average observed tends to entropy as the sample grows. The running mean may still move away from the limit on individual steps.</p>
+        <p>At the Porto setting we can predict the entire trace without knowing a single draw, since every day costs one bit. At Rocca the line stays close to zero as long as the weather is fine. The first rainfall produces a jump whose size depends on how short the record was before it arrived. After thirty days the chance of a wholly dry record is still nearly three in four. This suggests an economical way of sending it.</p>
+        <details data-depth="2" open><summary>Fluctuations of the observed mean</summary>
+          <p>Two sunny days and one rainy day at the third station yield a mean of (0.415 + 0.415 + 2)/3 ≈ 0.943 bits. Writing <i>r</i> for the fraction of rainy days and <i>p</i> for the probability of rain, we can express the observed mean as</p>
+          <div class="eq">−r log₂ p − (1 − r) log₂(1 − p)</div>
+          <p>For 0 &lt; p &lt; 1 and independent trials with the same law each day, the law of large numbers ensures that <i>r</i> converges almost surely to <i>p</i>. The average therefore converges to <i>H₂(p)</i>. During this approach the discrepancy may grow for a while.</p>
         </details>
       </section>
       <section id="compressione">
-        <h2>A fraction of a bit</h2>
-        <p>How can you send 0.081 bits? A transmitter sends whole binary digits. Try changing the unit of work. Instead of transmitting one report at a time, send an entire diary.</p>
-        <p>In Rocca, if the days are independent, the probability of thirty sunny days in a row is 0.99<sup>30</sup>, about 74%. Give that diary the code <strong>0</strong>. For any other diary, send <strong>1</strong> followed by all thirty outcomes, one bit per day. The receiver already knows the block length, so a single zero is enough to reconstruct every page of a sunny month.</p>
+        <h2>Sending the record</h2>
+        <p>The Rocca office could reserve one digit for each day, writing zero for sunshine and one for rain. Even a month of uninterrupted sunshine would then cost thirty digits. Instead, we agree with the recipient that an initial zero means “thirty days of sunshine”. If the record contains at least one rainy day, the operator sends a one followed by the complete record.</p>
         {{figura:calendario}}
         <figure class="panel" id="codebook">
           <div class="strip">Two ways to ship a month</div>
@@ -235,15 +293,17 @@
           </div>
           <figcaption id="sent">A completely sunny month needs just one bit. A single rainy day pushes the cost to 31 bits. The first digit tells the receiver which rule to apply.</figcaption>
         </figure>
-        <p>The mean cost is about 0.74 × 1 + 0.26 × 31 = 8.8 bits per month. Divide by thirty to get about 0.29 bits per day. This simple code saves space, but there is still a gap between 0.29 and the entropy of 0.081 bits per day.</p>
-        <details data-depth="3">
-          <summary>The limit of lossless compression</summary>
-          <p>For a discrete source of independent, identically distributed symbols, a block of <i>n</i> symbols has entropy <i>nH(X)</i>. If <i>Lₙ</i> is the mean length of the best binary prefix code for one block, then</p>
+        <p>The first digit tells the recipient how long the dispatch will be, so two months can be read in succession without a separator. The price of this convention is one extra digit in wet months. Since the days are independent, the chance of a dry month is 0.99<sup>30</sup> ≈ 0.740. We pay for one digit every month and for thirty more only with the complementary probability.</p>
+        <div class="eq">L = 1 + 30 (1 − 0.99<sup>30</sup>) ≈ 8.809 bits</div>
+        {{figura:archivio}}
+        <p>This scheme uses about 0.294 bits per day on average. Rocca’s daily entropy was only 0.0808 bits. Part of the gap comes from treating a month with a single shower just like one with thirty storms, although their probabilities differ enormously. The <a href="../compressione/">chapter on compression</a> develops ways to give different lengths to these records as well.</p>
+        <details data-depth="3"><summary>A bound on the mean length</summary>
+          <p>For a finite discrete source of independent, identically distributed symbols, the surprise of a block of <i>n</i> symbols is the sum of the individual surprises. Its mean is therefore <i>nH(X)</i>. If <i>Lₙ</i> is the minimum expected length of a binary prefix code for the block, then</p>
           <div class="eq">H(X) ≤ Lₙ / n &lt; H(X) + 1/n</div>
-          <p>In a prefix code no codeword is the start of another. Rounding up the surprise of each possible block gives lengths compatible with such a code, adding less than one bit per block. Dividing by <i>n</i> makes the overhead per symbol smaller and smaller. This is an average for a code known to sender and receiver. Some individual diaries may grow longer.</p>
+          <p>For the upper bound, round the surprises of the positive-probability blocks up to the next integer whenever necessary. The sum of 2<sup>−length</sup> over the blocks is at most one, so Kraft’s theorem guarantees a prefix code with these lengths. The rounding adds less than one bit per block. For the lower bound, normalise these terms for any prefix code to obtain a distribution to which <a href="#modelli">Gibbs’ inequality</a> applies.</p>
         </details>
-        <h3>What if the days are similar?</h3>
-        <p>Imagine a different Porto. Toss a fair coin to choose the first day’s weather, then alternate sun and rain. Each day taken in isolation still has two equally likely outcomes. Yet once you know the first result you can reconstruct the whole month. One bit is enough for the entire diary.</p>
+        <h3>A source with a memory of yesterday</h3>
+        <p>A station that alternated sunshine and rain strictly after choosing the first day by a fair toss would have the same probabilities as Porto on any date considered in isolation. Yet anyone who knew the rule could fill in the entire year’s record upon receiving the first report.</p>
         <figure class="panel" id="ordine">
           <div class="strip">The order also counts <span class="position">8 days</span></div>
           <div class="pad">
@@ -254,12 +314,38 @@
           </div>
           <figcaption>R means rain and S means sunshine. In Porto we start with a fair coin. The first row uses a new independent toss every day. In the second the weather always alternates. The receiver knows the rule.</figcaption>
         </figure>
-        <p>The difference is in <strong>context</strong>. The uncertainty of the next message when you know the previous ones is studied with conditional entropy. Even a language model can take advantage of what has already been written to better predict what will come.</p>
+        <p>Once the first day is known, the uncertainty of the second is zero in the alternating series and one bit in the independent series. The entropies of the full eight-day records are one and eight bits respectively. For a source with memory we must specify how much of the past is available to the person predicting the next symbol.</p>
+      </section>
+      <section id="canale">
+        <h2>The signal at the far end of the line</h2>
+        <p>So far the recipient has always read the signal the operator intended to send. Return to a single Porto report and suppose a disturbance flips a digit with probability <i>δ</i>, independently of which digit was sent. Write 1 for rain and 0 for sunshine. We shall distinguish the symbol <i>X</i> at the input of the line from the digit <i>Y</i> registered by the receiver.</p>
+        {{figura:linea}}
+        <p>With a ten per cent error rate we expect forty-five of the fifty ones sent in a hundred transmissions to arrive intact, and five zeros to turn into ones. Of the fifty ones received, forty-five therefore came from a one and five from a zero. After reading a one, the recipient still has <i>H₂(0.1)</i> bits of uncertainty about the original. The expression <i>P(X = 1 | Y = 1)</i> denotes the probability that a one was sent given that a one arrived. In the account above this is 45/50, or 90%. The calculation for a zero is symmetric.</p>
+        <p>As in the example of photographs consistent with a reading, we subtract the average uncertainty left after reception from the initial uncertainty. The difference is the <strong>mutual information</strong> between the sent and received symbols. In the particular case of Porto the source is uniform and the channel symmetric, so</p>
+        <div class="eq">I(X; Y) = H(X) − H(X | Y) = 1 − H₂(δ)</div>
+        <figure class="panel" id="ricevitore">
+          <div class="strip">The Porto receiver</div>
+          <div class="pad">
+            <div class="js"><div class="row"><label for="noise">Probability of a flip</label><output for="noise" id="flip-rate">10%</output></div>
+              <input id="noise" type="range" min="0" max="100" step="1" value="10">
+              <div class="tools"><button data-flip="0">0%</button><button data-flip="10">10%</button><button data-flip="50">50%</button><button data-flip="100">100%</button></div></div>
+            <p class="spin-readout">P(X = 1 | Y = 1) = <b id="posterior">90%</b></p>
+            <div class="line-meter js" aria-hidden="true"><span id="received-bit"></span></div>
+            <div role="status"><div class="row"><span>Mutual information</span><b id="shared-bit">0.531 bits</b></div><div class="row"><span>Residual uncertainty</span><b id="lost-bit">0.469 bits</b></div></div>
+          </div>
+          <figcaption>The bar represents the initial bit of uncertainty. Blue measures the average reduction due to the reading and ochre what remains to be determined about the original.</figcaption>
+        </figure>
+        <p>At the right-hand end of the scale the receiver reverses every digit. A recipient who knows the fault reverses the digits again and recovers a full bit per symbol. Complete loss occurs halfway along the scale, when either received digit is equally likely to have come from a zero or a one. A perfect line, a line that flips with probability one half, and a line that always flips all deliver equal proportions of zeros and ones on average. What distinguishes them is the relation between the two records.</p>
+        <details data-depth="3"><summary>From mutual information to capacity</summary>
+          <p>The capacity <i>C</i> of a memoryless channel is the maximum of <i>I(X; Y)</i> over input distributions. Interchanging <i>X</i> and <i>Y</i> in the formula gives <i>H(Y) − H(Y | X)</i>. Given the input, the only uncertainty concerns the flip, so <i>H(Y | X) = H₂(δ)</i>. The first term cannot exceed one bit and reaches it with equally probable inputs. For this channel the value measured at Porto is therefore also its capacity, in bits per channel use.</p>
+          <p>Rocca’s raw input is biased. A one arrives with probability <i>0.01(1 − δ) + 0.99δ</i>. At <i>δ = 0.1</i> the difference <i>H₂(0.108) − H₂(0.1)</i> is about 0.025 bits per use. The <a href="../comunicazione/">chapter on communication</a> returns to the distinction between compressing at the source and adding redundancy to protect the signal.</p>
+        </details>
       </section>
       <section id="modelli">
-        <h2>Two predictions for Rocca</h2>
-        <p>It rains in Rocca. Anna, who has just moved from Porto, put the chance of rain at 50%. Bruno knows the local climate and gave it 1%. Whose prediction costs fewer bits today? Who will do better over a hundred days?</p>
-        <p>Try to answer before you run the days. Anna and Bruno keep the same predictions for every day. After the downpour come 99 days of sunshine. Look for the first night Bruno spent less bit than Anna in everything.</p>
+        <h2>The price of a prediction</h2>
+        <p>Two new operators arrive at Rocca. Anna, accustomed to Porto’s climate, prepares her code on the assumption of two equally probable outcomes. Bruno has consulted earlier records and gives rain a probability of one in a hundred. To conduct the comparison free of the rounding involved in codewords, we charge each operator the ideal cost of the observed outcome under the forecast made in advance. We shall again assume a perfect line.</p>
+        <p>It rains on their first day. Anna spends one bit and Bruno almost seven. A long spell of sunshine follows, during which each new entry costs Anna one bit and Bruno only 0.0145. By the end of day seven Bruno’s bill, about 6.73 bits, has fallen below Anna’s.</p>
+        {{figura:conti}}
         <figure class="panel" id="sfida">
           <div class="strip">The bills account <span class="position" id="contest-label">Day 1</span></div>
           <div class="pad">
@@ -276,15 +362,8 @@
           </div>
           <figcaption>The bars compare the totals on the same diary. The scale fits the highest total. We chose a diary with one rainy day out of a hundred.</figcaption>
         </figure>
-        <details data-depth="2" open>
-          <summary>Overtaking and average cost</summary>
-          <p>Anna pays one bit every day. After the first downpour, Bruno pays just −log₂ 0.99 ≈ 0.0145 bits for each sunny day. After six days Bruno has spent about 6.716 bits and Anna 6. On day seven their totals are about 6.731 and 7. Bruno takes the lead.</p>
-          <div class="eq">Bruno · 6.644 + 99 × 0.0145 ≈ 8.08 bits<br>Anna · 100 × 1 = 100 bits</div>
-          <p>Divide by one hundred to get 0.0808 and 1 bit per day respectively. The first value equals the entropy because we deliberately chose frequencies matching Rocca’s climate. Another sample may yield different averages.</p>
-        </details>
-        <h3>Who chooses the average weights?</h3>
-        <p>Let <i>P</i> denote the true climate probabilities and <i>Q</i> the model’s predictions. The climate determines how often it rains. The model determines what you pay each time it does. The expected cost is called <strong>cross-entropy</strong>.</p>
-        {{figura:conti}}
+        <h3>The law of the data and the law of the model</h3>
+        <p>In computing entropy we used the probability of an outcome twice. It determined how much the outcome cost and how often that cost entered the average. Anna and Bruno’s experience obliges us to separate these roles. The climate <i>P</i> supplies the weights for the average, while the forecast <i>Q</i> determines the charge on each occasion. The resulting expectation is called <strong>cross-entropy</strong>.</p>
         <div class="formula-box cost-formula">
           <div class="eq" aria-label="Cross-entropy of P and Q equal to the sum on x of P of x times the negative base-two logarithm of Q of x">
             <button type="button" data-term="The expected average cost of Q on bulletins produced by P, in bits per day.">H(P,Q)</button> =
@@ -294,26 +373,23 @@
           </div>
           <p class="gloss" aria-live="polite">Select a term to find out what role the climate and model have.</p>
         </div>
-        <p>With <i>Q = P</i> you find the entropy of the source. The difference between the expected cost of the model and that minimum is the <strong>divergence of Kullback-Leibler</strong>, or KL. For Anna it is worth about 1 − 0.0808 = 0.9192 bits per day. Even a perfectly informed program like Bruno’s must deal with climate uncertainty.</p>
-        <details data-depth="2" open>
-          <summary>Separate the inevitable cost from the cost of the prediction</summary>
-          <p>Subtract from cross-entropy the entropy of the climate. The two sums have the same weights. For each outcome the difference of two logarithms remains, that is, the logarithm of a relationship.</p>
-          <div class="eq">D<sub>KL</sub>(P ‖ Q) = ∑<sub>x</sub> P(x) log₂ [P(x) / Q(x)]</div>
-          <div class="eq">H(P,Q) = H(P) + D<sub>KL</sub>(P ‖ Q)</div>
-          <p>On a single page Anna can spend less than Bruno. On the expected average the KL is always greater than or equal to zero. Swapping <i>P</i> and <i>Q</i> changes both weights and costs, so overall change the result.</p>
+        <p>With the correct law Bruno pays <i>H(P)</i> on average. Anna’s expected excess of about 0.919 bits a day measures the consequence of using Porto’s model to describe Rocca. For any two distributions this excess is called the <strong>Kullback–Leibler divergence</strong>, written <i>D<sub>KL</sub>(P ‖ Q)</i>. The order of the distributions matters because changing the climate on which a forecast is judged changes the weights in the average.</p>
+        <details data-depth="2" open><summary>The cost that can be saved</summary>
+          <p>Subtracting the two expectations term by term gives an excess charge of log₂ P(x) − log₂ Q(x) for outcome <i>x</i>. Averaging the difference yields</p>
+          <div class="eq">D<sub>KL</sub>(P ‖ Q) = ∑<sub>x</sub> P(x) log₂ [P(x) / Q(x)]<br>H(P,Q) = H(P) + D<sub>KL</sub>(P ‖ Q)</div>
+          <p>An individual difference may be negative, as Anna found on the first day. Its average under <i>P</i> is always non-negative. This is a statement about expected cost even when the available diary is too short to show it.</p>
         </details>
-        <details data-depth="3">
-          <summary>Demonstration · Why is the overcost not negative?</summary>
-          <p>Consider the outcomes with <i>P(x) &gt; 0</i>. If any has <i>Q(x) = 0</i>, its cost is infinite. Otherwise use the inequality ln <i>u ≤ u − 1</i> for <i>u &gt; 0</i>. The function <i>u − 1 − ln u</i> reaches its minimum of zero at <i>u = 1</i>.</p>
-          <p>Replace <i>u = Q(x) / P(x)</i>), multiply by <i>P(x)</i> and sum on positive weight outcomes.</p>
+        <details data-depth="3"><summary>Gibbs’ inequality and the coding bound</summary>
+          <p>On outcomes with <i>P(x) &gt; 0</i> assume also <i>Q(x) &gt; 0</i>, since otherwise the divergence is infinite. The natural logarithm lies below its tangent at 1. Substitute <i>u = Q(x)/P(x)</i> in <i>ln u ≤ u − 1</i>, multiply by <i>P(x)</i> and sum to obtain</p>
           <div class="eq">−ln(2) D<sub>KL</sub>(P ‖ Q) ≤ ∑<sub>x:P(x)&gt;0</sub> Q(x) − 1 ≤ 0</div>
-          <p>Dividing by −ln(2) reverses the inequality. We obtain <i>D<sub>KL</sub> ≥ 0</i>, with equality only if the two distributions coincide.</p>
+          <p>Dividing by the negative number −ln 2 proves the claim, with equality only if <i>P = Q</i>. To complete the earlier proof, let <i>ℓ(x)</i> be prefix code lengths, <i>A = ∑ₓ 2<sup>−ℓ(x)</sup> ≤ 1</i> their Kraft sum and <i>Q(x) = 2<sup>−ℓ(x)</sup>/A</i> the normalised weights. The mean length is then <i>H(P,Q) − log₂ A ≥ H(P)</i>. Taking blocks of <i>n</i> symbols as outcomes gives the lower bound.</p>
         </details>
       </section>
       <section id="macchina">
-        <h2>The Inference Machine</h2>
-        <p>In Rocca it rains on average one day in a hundred. You know this. The machine sees only the diary and can change just one number, its estimate <i>q</i> of the probability of rain. How will it learn from experience?</p>
-        <p>Press <strong>Play</strong> to follow the calculation or select one of six instruments. At the end the machine proposes an update. Press <strong>Apply</strong> to accept it.</p>
+        <h2>Learning from an incomplete record</h2>
+        <p>Bruno enjoyed an advantage rarely granted to a learning algorithm. He knew the law that would generate future reports. Our machine receives just <i>n</i> pages of the record, with <i>k</i> occurrences of rain. The fraction <i>r = k/n</i> is the available evidence and <i>q</i> the probability the machine proposes to assign to rain. The true value <i>p</i> is available to the reader for assessing the experiment.</p>
+        <p>For a first trial select the third town, with one rainy day in four, and an initial estimate of 50%. During a cycle the machine reads the data, evaluates the cost, determines which way to move its single weight and proposes a correction. The <strong>Apply</strong> button lets us separate the proposal from the actual change of weight.</p>
+        {{figura:correzione}}
         <figure class="panel" id="predictor">
           <div class="strip">The inference machine <span class="position" id="phase">Stage 1 of 6</span></div>
           <div class="machine-top js">
@@ -323,7 +399,7 @@
               <option value="quattro">Third city · 1 in 4</option>
               <option value="insolito">Rocca · 1 in 10</option>
               <option value="diario" disabled>Your diary</option>
-            </select></div>
+              </select></div>
             <div class="page-choice" role="group" aria-label="Page to inspect"><button id="page-rain" aria-pressed="true">Rain</button><button id="page-sun" aria-pressed="false">Sunshine</button></div>
             <div class="start-q"><label for="guess">Initial estimate</label><input id="guess" type="range" min="1" max="99" value="50"><output id="guess-out" for="guess">50%</output></div>
           </div>
@@ -352,42 +428,34 @@
           </div>
           <figcaption>Each cost is in bits per day. The bars use the same scale. The first uses the diary. In the second, blue shows the uncertainty of the climate and amber the extra cost of the prediction.</figcaption>
         </figure>
-        <h3>Can you make the forecast worse?</h3>
-        <ol class="steps">
-          <li>Select <strong>Rocca · 1 in 10</strong>. The short diary includes one downpour. The underlying climate is still Rocca’s, with a 1% chance of rain.</li>
-          <li>Set the initial estimate to <strong>1%</strong>. You have given the model the exact probability. The amber part of the second bar disappears.</li>
-          <li>Press <strong>Apply</strong>. The model learns to give rain more weight. Then press <strong>Train</strong>. The first bar shrinks, while an amber strip grows at the end of the second.</li>
-        </ol>
+        <h3>The risk of learning too much from ten days</h3>
+        <p>In the short Rocca diary with one rainy day in ten, rain is ten times as frequent as its underlying probability. Start the model at precisely 1%, the correct forecast. Its first update raises the estimate. The cost on the diary falls while the expected cost on new days from the same climate rises.</p>
         <p class="js transfer"><button id="anomaly">Set up this test</button> <span>Rocca · One storm in 10 days · Initial estimate 1%</span></p>
-        <p>The machine reduced the loss on the ten days it knows. To assess how well it predicts new days, we need observations it has never used for training. Repeat the experiment with <a href="#diary">your own simulated diary</a>.</p>
-        {{figura:correzione}}
-        <details data-depth="2" open>
-          <summary>From a hundred lines to two counts</summary>
-          <p>Each rainy day costs −log₂ <i>q</i> and each sunny day costs −log₂ (1 − <i>q</i>). If it rained <i>k</i> times in <i>n</i> days, collect like terms and divide by <i>n</i>. Write <i>r = k/n</i>.</p>
-          <div class="eq">L(q) = −r log₂ q − (1 − r) log₂ (1 − q)</div>
-          <p>This is the sample mean loss. With one storm in ten days, <i>r = 0.1</i>. To measure the expected climate cost replace <i>r</i> with <i>p = 0.01</i>. In real problems we often do not know <i>p</i>.</p>
+        <p>The advantage of an artificial climate is that we can calculate both averages directly. With real records we reserve independent observations to assess <strong>generalisation</strong> and keep the final test separate from the data used to choose the model settings.</p>
+        <details data-depth="2" open><summary>The learning criterion</summary>
+          <p>Group the <i>k</i> rainy pages and the <i>n − k</i> sunny pages and divide their cost by <i>n</i> to obtain the sample mean loss.</p>
+          <div class="eq">L(q) = −r log₂ q − (1 − r) log₂(1 − q)</div>
+          <p>The independent model assigns the particular sequence observed probability <i>q<sup>k</sup>(1 − q)<sup>n−k</sup></i>. Its base-two logarithm is <i>−nL(q)</i>. Minimising the cost of the record is therefore equivalent to maximising the likelihood of the data. For 0 &lt; r &lt; 1 the minimum occurs at <i>q = r</i>.</p>
         </details>
-        <details data-depth="3">
-          <summary>Inside the correction · A weight and a gradient</summary>
-          <p>The machine stores a real-valued weight <i>w</i>. The sigmoid <i>q = 1/(1 + e<sup>−w</sup>)</i> converts it into a probability. A weight of zero gives <i>q = ½</i>. The gradient gives the slope of the loss as the weight changes.</p>
+        <details data-depth="3"><summary>One weight, one derivative and a two-level distribution</summary>
+          <p>As our weight take the natural logarithm of the odds, <i>w = ln[q/(1 − q)]</i>. Solving for <i>q</i> gives the sigmoid <i>q = 1/(1 + e<sup>−w</sup>)</i>. In the two-level system the same odds gave <i>w = −βε</i>. Here the weight is estimated from observations.</p>
           <div class="eq">dL/dq = (q − r) / [q(1 − q) ln 2]<br>dq/dw = q(1 − q)<br>dL/dw = (q − r) / ln 2</div>
-          <p>Multiplying the first two derivatives we get the third. With a learning rate equal to one we subtract the gradient from the weight.</p>
-          <div class="eq">w′ = w − (q − r) / ln 2</div>
-          <p>With one rainy day out of four and <i>q = ½</i>, the weight moves from 0 to about −0.361. The sigmoid turns it into a new estimate of about 41.08%. If the diary contains only one kind of weather, no finite weight takes the sigmoid exactly to zero or one. The simulation stops after 200 updates or when the estimate is within 0.005 percentage points of the observed frequency.</p>
+          <p>Multiplying the first two derivatives gives the third. The factor 1/ln 2 comes from measuring loss in bits. With unit step size we subtract the derivative from the weight. For <i>r = ¼</i> and <i>w = 0</i> the derivative is about 0.361, the new weight about −0.361, and the forecast changes from 50% to 41.08%. For an entirely sunny sample the sigmoid can approach zero arbitrarily closely without reaching it at any finite weight.</p>
         </details>
       </section>
       <section id="parole">
-        <h2>From weather to words</h2>
-        <p>Cover the last word of “il cane del vicino abbaia” (the neighbour’s dog barks). The weather report had just two possible outcomes. Here the program distributes its probabilities across the whole vocabulary. A <strong>token</strong> is a unit the program uses to divide text, such as a word or part of a word.</p>
+        <h2>The cost of a word</h2>
+        <p>An operator who has received the opening words of a sentence is in much the same position as the colleague who knew the first day of an alternating series, except that several continuations are usually possible and their probabilities differ. In the Italian sentence “il cane del vicino abbaia” (the neighbour’s dog barks), the singular subject gives a clue to the form of the verb despite the intervening words.</p>
         {{figura:caratteri}}
-        <p>The tiny GPT in chapter 12 knows 26 tokens. One is “abbaia”. Keep the verb fixed and change the subject from “il cane” (the dog) to “i cani” (the dogs). Before you do, predict how the surprise will change.</p>
+        <p>The book’s <a href="../gpt/#banco">small language model</a> has a vocabulary of twenty-six units called <i>tokens</i>. The verb “abbaia” (barks) is one token. Holding that verb fixed and replacing “il cane” (the dog) with “i cani” (the dogs) measures the effect of the subject on the forecast. The model gives “abbaia” probabilities of about 97.08% and 0.20% respectively. The plate uses the unrounded probabilities to compute the costs.</p>
+        {{figura:accordo}}
         <figure class="panel" id="verbo">
           <div class="strip">The same measure of surprise <span class="position">26 tokens</span></div>
           <div class="pad">
             <div class="choice-text js">
               <div><label for="phrase">Context</label><select id="phrase">
                 <option>il cane del vicino</option><option>i cani del vicino</option><option>il cane dei vicini del vicino</option>
-              </select></div>
+                </select></div>
               <div><label for="verb">Observed token</label><select id="verb"><option>abbaia</option><option>abbaiano</option></select></div>
             </div>
             <div id="letters" class="js" aria-hidden="true"></div>
@@ -398,60 +466,64 @@
           </div>
           <figcaption>The bars show the tiny GPT’s probabilities before sampling. The model was trained on 28 sentences written for this course. Inspect its weights and sentences in the <a href="../gpt/#banco">chapter 12 lab</a>.</figcaption>
         </figure>
-        <p>Now try the longer context “il cane dei vicini del vicino”. The subject is still singular. This small model has seen much simpler examples and can be confidently wrong. It favours a full stop just where we expect a verb. A confident prediction can cost many bits when the text contradicts it.</p>
-        <details data-depth="2" open>
-          <summary>Why can we add up the bits of words?</summary>
-          <p>Read the vertical bar as “given”. Multiply the probability of the first token by the conditional probability of the second given the first. The rule also holds when the two tokens are dependent.</p>
+        <p>When the intervening phrase is extended to “il cane dei vicini del vicino”, the subject remains singular. Yet the model now gives the highest probability to a full stop. The apparent confidence of its first forecast must be understood in relation to a particular family of sentences resembling those in its small training corpus.</p>
+        <details data-depth="2" open><summary>The chain rule</summary>
+          <p>The vertical bar is read as “given”. The probability of two successive symbols is the probability of the first multiplied by the probability of the second given the first. The relation holds even when the symbols are dependent.</p>
           <div class="eq">Q(a,b) = Q(a) Q(b | a)<br>−log₂ Q(a,b) = −log₂ Q(a) − log₂ Q(b | a)</div>
-          <p>Repeat for a whole sentence, using the context read so far at each step. The sum is the cost of predicting the sentence. Divide by the number of tokens scored to get mean loss in bits per token. Compare models on the same text with the same tokenisation.</p>
+          <p>Applying the rule to each new word gives the cost of the entire sequence. Division by the number of tokens scored gives the mean loss <i>b</i> in bits per token. Perplexity <i>2<sup>b</sup></i> is the number of equally probable alternatives that would yield the same mean cost. Comparing models requires the same test text and comparable counting units.</p>
         </details>
-        <p>We began by asking how much information a storm carries. Now you can measure the cost of an unexpected verb. Next we will see <a href="../inferenza/">how to revise a probability when new evidence arrives</a>.</p>
+        <p>At the beginning of the chapter the operator could count the available signals before learning the language of the dispatches. To economise in sending a text, the operator now has reason to exploit what earlier words tell us about their successors. Conditional probability also serves the recipient who wishes to reason back from a report to the phenomenon that produced it. This is the problem of <a href="../inferenza/">inference</a> taken up in the next chapter.</p>
       </section>
       <section id="verifica">
-        <h2>Test the ideas</h2>
-        <p>Before choosing an answer, try to explain it in your own words. Each solution shows the reasoning and refers to the useful step.</p>
-        <div class="quiz">
-          <h3>Basic · Increasingly rare news</h3>
-          <p>An event’s probability falls from 1/8 to 1/32. By how many bits does its surprise increase?</p>
-          <div class="tools js"><button>1 bit</button><button data-ok>2 bits</button><button>5 bits</button></div>
+        <h2>Problems on records and signals</h2>
+        <div class="quiz" data-hint="The reading must leave just one possible photograph.">
+          <h3>I. A full-scale reading</h3>
+          <p>The four magnets are independent, with both orientations equally likely. The dial indicates four upward arrows. How many bits of uncertainty remain about the photograph?</p>
+          <div class="tools js"><button data-ok>0 bits</button><button>2 bits</button><button>4 bits</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Worked solution</summary><p>The surprise goes from 3 to 5 bits. The difference is 2 bits, one for each halving from 1/8 to 1/16 and from 1/16 to 1/32. <a href="#sorpresa">Review surprise</a>.</p></details>
+          <details><summary>Worked solution</summary><p>The only compatible photograph is 1111. Its probability before the reading was 1/16, so the reading carries four bits. After the reading log₂ 1 = 0 remains. Repeat the calculation for a reading of one with the <a href="#contatore">counter</a>.</p></details>
         </div>
-        <div class="quiz">
-          <h3>Intermediate · Mirror cities</h3>
-          <p>It rains on 10% of days in the east and 90% in the west. Which weather report has higher entropy?</p>
-          <div class="tools js"><button>East</button><button>West</button><button data-ok>They have the same entropy</button></div>
-          <p class="feedback" role="status"></p>
-          <details><summary>Worked solution</summary><p>Swapping the labels “sun” and “rain” reverses the order of the two addends. Their sum remains about 0.469 bits. Rain is more surprising in the east. <a href="#laboratorio">Compare points on the curve</a>.</p></details>
-        </div>
-        <div class="quiz">
-          <h3>Intermediate · The duplicate message</h3>
-          <p>Each Porto bulletin is sent twice, identically and error-free. You know that in advance. How much information do you receive in total each morning?</p>
+        <div class="quiz" data-hint="The first symbol determines the second.">
+          <h3>II. A duplicate for the files</h3>
+          <p>Each Porto report is sent twice in all, without error. The recipient knows the convention. What is the entropy of the pair received?</p>
           <div class="tools js"><button>0 bits</button><button data-ok>1 bit</button><button>2 bits</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Worked solution</summary><p>The first report resolves a choice between two equally likely outcomes. Once you know it, the second report is certain and contributes zero additional bits. <a href="#compressione">Review the role of the context</a>.</p></details>
+          <details><summary>Worked solution</summary><p>The repertoire consists of 00 and 11, each of probability ½. The pair has entropy one bit. The second symbol has zero conditional entropy, like the second day in the <a href="#ordine">alternating series</a>.</p></details>
         </div>
-        <div class="quiz">
-          <h3>Advanced · An overconfident prediction</h3>
-          <p>It rains one day in four. Two programs always pick sunshine as the most likely outcome. One gives rain a probability of 1%, the other 25%. Which pays fewer bits on average?</p>
-          <div class="tools js"><button>The first</button><button data-ok>The second</button><button>They pay the same</button></div>
+        <div class="quiz" data-hint="Exchanging the labels of the outputs turns one line into the other.">
+          <h3>III. Two faulty receivers</h3>
+          <p>One line flips 10% of Porto’s symbols and another flips 90%, in both cases independently of the symbol. Which carries more information per use?</p>
+          <div class="tools js"><button>The first</button><button>The second</button><button data-ok>They are equal</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Worked solution</summary><p>Both are right 75% of the time. The first spends about 0.25 × 6.644 + 0.75 × 0.0145 ≈ 1.672 bits per day. The second spends just 0.811 bits. Log loss accounts for confidence. In the <a href="#macchina">inference machine</a>, choose the third city and compare initial estimates of 1% and 25%.</p></details>
+          <details><summary>Worked solution</summary><p>Reverse all the outputs on the second line and 10% errors remain. In symbols, <i>H₂(0.9) = H₂(0.1)</i>. In both cases the <a href="#ricevitore">receiver</a> gains about 0.531 bits per use.</p></details>
+        </div>
+        <div class="quiz" data-hint="Weight the cost of rain by its frequency of one in four.">
+          <h3>IV. Two forecasts of sunshine</h3>
+          <p>At the third station it rains on one day in four. Two programs assign probabilities of 1% and 25% to rain. Both would choose sunshine as the more probable outcome. Which has the smaller expected cost?</p>
+          <div class="tools js"><button>The first</button><button data-ok>The second</button><button>Equal cost</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Worked solution</summary><p>The first spends about 0.25 × 6.644 + 0.75 × 0.0145 = 1.672 bits per day. The second uses the correct law and spends about 0.811 bits. The difference is the <a href="#modelli">divergence</a> introduced in the comparison between Anna and Bruno.</p></details>
         </div>
         <div class="row js"><output id="score">0 of 4 solved</output><button id="retry">Retry exercises</button></div>
       </section>
       <section id="letture">
-        <h2>Further reading</h2>
-        <p>If you remember a single distinction, go back to the diary. The surprise is the number of bits you write on a page. Entropy is the average you expect if the predictions follow the real odds. Cross-entropy is the expected average when the cost establishes your model.</p>
+        <h2>A problem and its sources</h2>
         <div class="bridge">
-          <h3>Further challenge</h3>
-          <p>A forecast assigns probability 1/8 to a storm. A storm arrives. How many times would you have to halve the set of possible cases to get the same surprise?</p>
-          <details><summary>Check your reasoning</summary><p>Three times. That is three bits for this event. In Shannon’s paper look for the average over all events, weighted by their probabilities.</p></details>
+          <h3>A fifth magnet</h3>
+          <p>Add a fifth independent magnet under the same zero-field conditions. The instrument again reads two. Determine the multiplicity, the surprise of the reading and the residual uncertainty. Compare with the four-magnet bench.</p>
+          <details><summary>Compare your reasoning</summary><p>There are five choices for the first position and four for the second. Each pair is counted twice, so Ω = 5 × 4/2 = 10. Ten of the original 32 photographs remain. The surprise is log₂(32/10) ≈ 1.678 bits and the residual uncertainty log₂ 10 ≈ 3.322 bits. Their sum is five. Both quantities have increased compared with four magnets because the original repertoire has grown too.</p></details>
           <p><a href="../mathematica/#voce-sorpresa">Glossary entry</a> · <a href="../mathematica/#logaritmi">Logarithms</a></p>
         </div>
+        <h3>Historical notes and reading</h3>
+        <p>The stations at Porto and Rocca, the magnetic bench and the two-part dispatch were devised for this chapter. The original works allow us to compare the problems from which physicists and engineers set out.</p>
         <ul class="sources">
-          <li><a href="{{fonte:shannon1948}}">Claude E. Shannon, <i>A Mathematical Theory of Communication</i></a> (1948). Part I, §§ 6–7. How uncertainty is characterized and what changes in the sources with memory.</li>
-          <li><a href="{{fonte:mackay}}">David J. C. MacKay, <i>Information Theory, Inference, and Learning Algorithms</i></a> (2003). Chapters 2, 4 and 5. Self-information, block compression and variable length codes.</li>
+          <li>R. Clausius, <a href="{{fonte:clausius}}">writings on the theory of heat</a>. The second excerpt, from 1865, introduces the name “entropy”.</li>
+          <li>L. Boltzmann, <a href="{{fonte:boltzmann}}">the 1877 paper on the second law and probability</a>, translated by K. Sharp and F. Matschinsky. Compare the counting argument in Section I with the thermodynamic interpretation in Section V.</li>
+          <li>J. W. Gibbs, <a href="{{fonte:gibbs}}"><i>Elementary Principles in Statistical Mechanics</i></a> (1902), Chapter IV. The canonical distribution and the dependence of probability on energy.</li>
+          <li>R. V. L. Hartley, <a href="{{fonte:hartley}}"><i>Transmission of Information</i></a> (1928). The logarithmic measure of a repertoire of signals.</li>
+          <li>C. E. Shannon, <a href="{{fonte:shannon1948}}"><i>A Mathematical Theory of Communication</i></a> (1948). In the <a href="{{fonte:shannon}}">full text</a> read Sections 6 and 7 on grouping and sources, then Part II on the noisy channel.</li>
+          <li>E. T. Jaynes, <a href="{{fonte:jaynes1957}}"><i>Information Theory and Statistical Mechanics</i></a> (1957). Choosing a distribution when only a few expectations are known.</li>
+          <li>D. J. C. MacKay, <a href="{{fonte:mackay}}"><i>Information Theory, Inference, and Learning Algorithms</i></a> (2003). Chapters 2, 4–5 and 8–10 cover probability, coding and channels. Chapters 31 and 41 return to spins and learning as inference.</li>
           <li><a href="{{fonte:murphy1}}">Kevin P. Murphy, <i>Probabilistic Machine Learning · An Introduction</i></a> (2022). §§ 6.1.1–6.1.5 and 6.2. From the discreet case to perplexity and divergence KL.</li>
           <li><a href="{{fonte:murphy2}}">Kevin P. Murphy, <i>Probabilistic Machine Learning · Advanced Topics</i></a> (2023). §§ 5.1, 5.2.1, 5.2.3–5.2.4. Divergence, typical sets and cost of forecasting.</li>
         </ul>

@@ -1,7 +1,11 @@
+import { tokenReading } from '../informazione/esempi.js';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { entropy } from '../assets/experiments.js';
 import {
+  magnetReading,
+  centralBand,
+  portChannel,
   rate,
   surprise,
   parts,
@@ -74,6 +78,56 @@ for (let q = 1; q <= 99; q++) {
   }
   near(model(w).q, rate, 1e-8);
 }
+// Il conteggio delle fotografie verifica anche la regola di raggruppamento.
+const photos = new Set();
+let readingEntropy = 0,
+  conditional = 0;
+for (const [k, count] of [1, 4, 6, 4, 1].entries()) {
+  const { states, probability, information, remaining } = magnetReading(k);
+  assert.equal(states.length, count);
+  near(probability, count / 16);
+  for (const state of states) {
+    assert.match(state, /^[01]{4}$/);
+    assert.equal(
+      Array.from(state, Number).reduce((a, b) => a + b),
+      k,
+    );
+    photos.add(state);
+  }
+  near(information + remaining, 4);
+  near(2 ** remaining, count);
+  readingEntropy += probability * information;
+  conditional += probability * remaining;
+}
+assert.equal(photos.size, 16);
+near(readingEntropy, 2.0306390622295662);
+near(readingEntropy + conditional, 4);
+near(centralBand(4), 6 / 16);
+near(centralBand(20), (2 * 125970 + 2 * 167960 + 184756) / 2 ** 20);
+near(centralBand(100), 0.9647997997822955);
+
+// Verifica indipendente dell’informazione mutua mediante la legge congiunta.
+for (let i = 0; i <= 100; i++) {
+  const e = i / 100;
+  const { shared, residual, posterior } = portChannel(e);
+  const joint = [(1 - e) / 2, e / 2, e / 2, (1 - e) / 2];
+  const information = joint.reduce((s, p) => (p ? s + p * Math.log2(p / 0.25) : s), 0);
+  near(shared, information);
+  near(residual + shared, 1);
+  near(posterior, joint[3] / (joint[1] + joint[3]));
+  near(shared, portChannel(1 - e).shared);
+}
+near(portChannel(0.5).shared, 0);
+near(portChannel(1).shared, 1);
+near(portChannel(0.1).shared, 0.5310044064107188);
+near(entropy(0.108) - entropy(0.1), 0.0248581301102394);
+near(12 / 300 - 12 / 400, 0.01);
+near(1 / (1 + Math.exp(Math.log(3))), 0.25);
+near(model(0, 0.25).next, -0.36067376022224085);
+near(tokenReading('il cane del vicino', 'abbaia').cost, 0.042798443, 1e-6);
+near(tokenReading('i cani del vicino', 'abbaia').cost, 8.98122619, 1e-6);
+assert.equal(tokenReading('il cane dei vicini del vicino', 'abbaia').top, '.');
+
 const page = new URL('../dist/informazione/index.html', import.meta.url);
 const html = readFileSync(page, 'utf8');
 const ids = Array.from(html.matchAll(/\bid="([^"]+)"/g), (m) => m[1]);
@@ -83,6 +137,25 @@ for (const [, url] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
   else if (!url.startsWith('https:')) assert.ok(existsSync(new URL(url, page)), url);
 }
 assert.equal((html.match(/data-ok/g) || []).length, 4);
+for (const id of [
+  'lettura',
+  'bit',
+  'sorpresa',
+  'entropia',
+  'microstati',
+  'equilibrio',
+  'laboratorio',
+  'compressione',
+  'canale',
+  'modelli',
+  'macchina',
+  'parole',
+  'verifica',
+  'letture',
+]) {
+  assert.ok(ids.includes(id) && html.includes('href="#' + id + '"'), id);
+}
+assert.equal((html.match(/class="quiz" data-hint=/g) || []).length, 4);
 console.log(
-  'Capitolo 01 · 8 percorsi, 101 probabilità, 10.000 estrazioni, due codifiche e 99 addestramenti verificati.',
+  'Capitolo 01 · 16 microstati, 101 canali, 8 percorsi, 101 probabilità, 10.000 estrazioni, due codifiche e 99 addestramenti verificati.',
 );
