@@ -1,15 +1,15 @@
-<meta name="description" content="Che cosa impara una rete fra l’ingresso e la risposta? La tipografia ha due interruttori e una spia che si accende soltanto quando i comandi sono diversi. Capire perché un solo neurone sbaglia ci aiuterà a costruire un predittore di parole.">
+<meta name="description" content="Quali regole sa esprimere un solo neurone, che cosa aggiunge uno strato nascosto e come una rete trova da sé le righe della tabella delle parole.">
 <header class="cover">
     <div>
       <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; Capitolo 09</p>
       <h1>Strati e<br><em>rappresentazioni</em></h1>
-      <p class="ask">Che cosa impara una rete fra l’ingresso e la risposta?</p>
-      <p class="lead">La tipografia ha due interruttori e una spia che si accende soltanto quando i comandi sono diversi. Capire perché un solo neurone sbaglia ci aiuterà a costruire un predittore di parole.</p>
+      <p class="ask">Gli annali di Mneme · La macchina delle manopole</p>
+      <p class="lead">L’officina aveva costruito una macchina che correggeva da sé le proprie manopole. Le furono date quattro schede e una regola semplice. La mattina seguente i motori giravano ancora.</p>
       <div class="tools"><a class="button primary" href="#lettura">Inizia a leggere</a><a class="button" href="#laboratorio">Vai al laboratorio</a></div>
     </div>
     <figure class="clima">
       <img src="tavola.svg" width="640" height="286" alt="Due interruttori alimentano le unità ReLU che calcolano le parti positive di x meno y e di y meno x. La loro somma accende la spia XOR.">
-      <figcaption><div><strong>Strati</strong><span>Trasformano gli indizi</span></div><div><strong>Pesi</strong><span>Cambiano con gli esempi</span></div></figcaption>
+      <figcaption><div><strong>Strati</strong><span>Le domande intermedie</span></div><div><strong>Pesi</strong><span>Le manopole corrette</span></div></figcaption>
     </figure>
   </header>
   <div class="reading-grid">
@@ -17,14 +17,14 @@
       <details class="index" open>
         <summary><span class="long-title">In questo capitolo</span><span class="short-title">Indice</span></summary>
         <nav aria-label="Indice">
-          <a href="#lettura">La spia della tipografia</a>
-          <a href="#laboratorio">Un peso da correggere</a>
-          <a href="#xor">La spia e la retta</a>
-          <a href="#strati">Due domande più semplici</a>
-          <a href="#softmax">Tre verbi per un’unica riga</a>
-          <a href="#ottimizzatore">Quattro esempi, un passo</a>
-          <a href="#vettori">Vicine in quali frasi?</a>
-          <a href="#verifica">Metti alla prova le idee</a>
+          <a href="#lettura">I motori che non si fermavano</a>
+          <a href="#laboratorio">Una manopola sola</a>
+          <a href="#xor">Sedici tabelle e una retta</a>
+          <a href="#strati">Due domande prima della risposta</a>
+          <a href="#softmax">Tre verbi per un solo posto</a>
+          <a href="#ottimizzatore">Un dispaccio o quattro</a>
+          <a href="#vettori">Il cucciolo e il gatto</a>
+          <a href="#verifica">Esercizi</a>
           <a href="../mathematica/">Mathematica</a>
           <a href="../mathematica/#glossario">Glossario</a>
           <a href="#letture">Per approfondire</a>
@@ -36,40 +36,54 @@
       <noscript><p>Puoi leggere il testo, le formule e le soluzioni anche senza JavaScript. Per muovere i diagrammi e avviare gli esperimenti, attivalo nel browser.</p></noscript>
 
       <section id="lettura">
-        <h2>La spia della tipografia</h2>
-        <p>Il tipografo ha un interruttore vicino alla porta e un altro accanto alla pressa. Se entrambi sono abbassati, la spia è spenta. Alza quello accanto alla porta e la spia si accende. Alza anche l’altro e la spia si spegne di nuovo.</p>
-        <p>«Possiamo insegnarlo a una macchina?» chiede l’apprendista. Ha già preparato quattro schede con tutti i casi possibili. Nessun esempio manca all’appello. Eppure una macchina che si limita a dare un peso a ciascun interruttore, sommare e confrontare il risultato con una soglia commetterà almeno un errore.</p>
-        {{figura:interruttori}}
-        <p>Se la spia si comportasse sempre così, conoscendo i due interruttori non avremmo alcuna incertezza sulla risposta. Un modello può sbagliare anche quando l’informazione necessaria è già tutta nei dati. Dobbiamo capire se il problema è <strong>come cerchiamo i pesi</strong> oppure <strong>quali regole la macchina può esprimere</strong>.</p>
+        <h2>I motori che non si fermavano</h2>
+        <p>Nel febbraio del 1960 il Cornell Aeronautical Laboratory di Buffalo diede alle stampe il manuale del Mark I Perceptron, la macchina ideata da Frank Rosenblatt. Quattrocento fotocellule, disposte in un quadrato di venti per venti, guardavano una figura. I loro segnali raggiungevano 512 unità, e queste ne comandavano otto di risposta. A ognuna delle 512 corrispondeva una manopola elettrica mossa da un piccolo motore. Le posizioni delle 512 manopole erano tutta la memoria dell’apparecchio (<a href="{{fonte:markone1960}}">Mark I, 1960</a>).</p>
+        <p>In uno dei modi di addestramento l’operatore mostrava una figura e attendeva la risposta. Se era giusta non toccava nulla. Se era sbagliata mandava corrente ai motori delle unità che vi avevano contribuito. I motori erano lenti, e alla tensione piena impiegavano circa sedici minuti per un giro. Rosenblatt aveva presentato il principio nel 1958, con il nome di <strong>percettrone</strong> (<a href="{{fonte:rosenblatt1958}}">Rosenblatt, 1958</a>).</p>
+        {{figura:percettrone}}
+        <p>L’officina di Eidra ne costruì una versione minima per le schede dell’archivio. Una leva si alzava quando l’umidità era alta, un’altra quando era alta la temperatura. Una spia doveva accendersi per le schede di Nereide-7. Tre manopole regolavano l’effetto della prima leva, quello della seconda e una quantità costante. A ogni errore un motore spostava di una tacca la costante e le manopole delle leve alzate, in avanti se la spia avrebbe dovuto accendersi, all’indietro nel caso opposto.</p>
+        <p>Il capo officina le insegnò dapprima ad accendersi quando almeno una misura fosse alta. Dopo cinque correzioni i motori tacquero. Le diede allora le <a href="../strutture/#ramo">quattro schede</a> in cui le due misure concordano per Helion-9 e discordano per Nereide-7. La mattina seguente i motori giravano ancora. La vedetta annotò le posizioni e si accorse che ripassavano sempre per gli stessi quattro assetti.</p>
+        <div class="sheet"><table>
+          <thead><tr><th scope="col">Scheda</th><th scope="col">Umidità</th><th scope="col">Temperatura</th><th scope="col">Costante</th></tr></thead><tbody>
+          <tr><th scope="row">Entrambe basse</th><td>−1</td><td>0</td><td>−1</td></tr>
+          <tr><th scope="row">Temperatura alta</th><td>−1</td><td>1</td><td>0</td></tr>
+          <tr><th scope="row">Umidità alta</th><td>0</td><td>1</td><td>1</td></tr>
+          <tr><th scope="row">Entrambe alte</th><td>−1</td><td>0</td><td>0</td></tr>
+          </tbody></table></div>
+        <p>La tabella riporta le manopole dopo ciascuna correzione. Dal terzo giro in poi ogni scheda trovava la spia nello stato sbagliato, e la correzione fatta per una guastava la risposta alla successiva.</p>
+        {{figura:giri}}
+        <p>Un apparecchio può fallire perché cerca male le proprie manopole, oppure perché nessuna loro posizione dà la regola richiesta. L’officina decise di esaminare le due ipotesi una alla volta, cominciando dai motori.</p>
       </section>
       <section id="laboratorio">
-        <h2>Un peso da correggere</h2>
-        <p>Ripartiamo dal caso più semplice. Un dosatore deve rilasciare tre grammi d’inchiostro a ogni pressione. La manopola regola la quantità <i>w</i>. Per misurare l’errore usiamo metà del quadrato della differenza fra la dose e il bersaglio. A un grammo la perdita vale (1 − 3)²/2 = 2 grammi quadrati.</p>
-        <p>Prima di girare la manopola chiediamoci quanto cambierebbe la perdita se andassimo un poco a destra oppure a sinistra. Con un passo di 0,1 troviamo 1,805 a destra e 2,205 a sinistra. La perdita diminuisce quando aumentiamo la dose.</p>
-        <div class="formula-box"><div class="eq"><button type="button" data-term="Pendenza misurata fra i due punti.">D</button> = <button type="button" data-term="Differenza fra le perdite a destra e a sinistra del valore iniziale.">[L(w + ε) − L(w − ε)]</button> / <button type="button" data-term="Distanza totale fra i punti. Ogni spostamento dal centro è lungo ε.">2ε</button></div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
+        <h2>Una manopola sola</h2>
+        <p>Il motore fu montato sulla pompa che alimentava una vecchia lampada a olio. Occorrevano tre grammi al minuto e la manopola <i>w</i> era ferma su uno. Come misura dell’errore si adottò metà del quadrato dello scarto, che qui vale (1 − 3)²/2 = 2.</p>
+        <p>Con la spia si sapeva soltanto se la risposta fosse sbagliata. Con la pompa si può sapere anche di quanto. Si sposta la manopola di 0,1 da una parte e dall’altra e si misura ogni volta la perdita. A 1,1 vale 1,805, a 0,9 vale 2,205. La differenza, divisa per la distanza fra le due posizioni, è la pendenza.</p>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="Pendenza misurata fra i due punti.">D</button> = <button type="button" data-term="Differenza fra le perdite a destra e a sinistra del valore iniziale.">[L(w + ε) − L(w − ε)]</button> / <button type="button" data-term="Distanza fra i due punti. Ciascuno dista ε dal valore iniziale.">2ε</button></div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
+        <p class="prompt">Prima di avviare, stabilisci se la perdita diminuisca alzando o abbassando la manopola. Cambia poi la distanza fra le due misure e controlla la pendenza.</p>
         <figure class="panel lab" data-lesson="derivata">
-          <div class="strip">Il controllo della derivata <span class="position"></span></div>
+          <div class="strip">La pendenza misurata <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>Cambia la distanza fra le prove. Dividi la differenza delle perdite per la distanza totale e osserva se la pendenza misurata si discosta da −2. <a href="../#derivata">Apri il laboratorio separato</a></figcaption>
+          <figcaption>In questo caso la pendenza misurata è −2 per qualunque distanza. Con altre perdite due misure lontane darebbero un valore diverso da quello locale. <a href="../#derivata">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:derivata}}
-        <p>La <strong>derivata</strong> è la pendenza locale che cerchiamo di misurare restringendo l’intervallo. Se abbiamo molte manopole, possiamo fare la prova muovendone una alla volta. Il vettore delle derivate parziali, nello stesso ordine dei pesi, si chiama <strong>gradiente</strong>.</p>
-        <details data-depth="3"><summary>Perché in questo caso funziona anche un passo grande?</summary>
-        <p>Sviluppando i quadrati, i termini contenenti ε² si cancellano. Lo stesso accade ai termini che contengono soltanto il peso.</p>
-        <div class="eq">L(w + ε) − L(w − ε) = 2ε(w − 3)<br>D = w − 3</div>
-        <p>Per questa parabola il risultato è esatto in aritmetica ideale per ogni ε diverso da zero. Con una curva diversa il passo può essere troppo grande per approssimare la pendenza locale. Se è troppo piccolo, la macchina rischia di arrotondare le due perdite allo stesso numero. Il controllo numerico è utile proprio perché segue una strada diversa dal calcolo della derivata.</p>
+        <p>La pendenza è −2, e la manopola va alzata. Correggendola ogni volta di metà della pendenza passa da 1 a 2, poi a 2,5 e a 2,75, e lo scarto si dimezza a ogni passo. Il motore funzionava. Quando le manopole sono molte si misura la pendenza di ciascuna lasciando ferme le altre, e l’elenco ordinato dei risultati si chiama <strong>gradiente</strong>. Il <a href="../generazione/#errore">calcolo a ritroso</a> lo fornisce senza ripetere le misure.</p>
+        <p>Una spia, che è accesa oppure spenta, non offre una pendenza. Un piccolo giro della manopola quasi sempre lascia tutto com’era. Per questa ragione Rosenblatt correggeva di una quantità fissa, e per la stessa ragione lo stadio finale della lampada del faro annuncia una probabilità (<a href="{{fonte:murphy1}}">Murphy, §§ 10.2.5 e 13.2.2</a>).</p>
+        <details data-depth="3"><summary>Perché la distanza fra le misure qui non conta</summary>
+          <p>Sviluppando i quadrati i termini in ε² si cancellano.</p>
+          <div class="eq">L(w + ε) − L(w − ε) = 2ε(w − 3)<br>D = w − 3</div>
+          <p>Accade per ogni parabola. Negli altri casi una distanza grande descrive una regione troppo ampia, una troppo piccola sottrae due numeri che la macchina ha arrotondato quasi allo stesso valore. Il confronto fra la pendenza misurata e quella calcolata a ritroso resta un buon controllo, perché le due vie possono sbagliare in modi diversi.</p>
         </details>
       </section>
       <section id="xor">
-        <h2>La spia e la retta</h2>
-        <p>Indichiamo i due interruttori con <i>x</i> e <i>y</i>. Lo zero indica la posizione abbassata, l’uno quella alzata. La regola della spia si chiama <strong>XOR</strong>, oppure «o esclusivo». La risposta è uno quando è alzato esattamente un interruttore.</p>
+        <h2>Sedici tabelle e una retta</h2>
+        <p>Rimaneva la seconda ipotesi. Si indichino con <i>x</i> e <i>y</i> le leve dell’umidità e della temperatura, zero se abbassate e uno se alzate. Le manopole calcolano il punteggio <i>ax</i> + <i>by</i> + <i>c</i>, e la spia si accende quando il punteggio è maggiore o uguale a zero. Sul piano delle due misure il confine fra spenta e accesa è una retta.</p>
+        <p>La regola delle quattro schede si chiama <strong>XOR</strong>, o «o esclusivo». La spia è accesa quando è alzata una leva soltanto.</p>
         <figure class="panel clues" id="indizi">
-          <div class="strip">Quanto rivela un interruttore?</div>
-          <p>Estrai a caso una delle quattro schede, tutte equiprobabili. Scopri prima un interruttore, poi l’altro. Quali schede restano possibili?</p>
+          <div class="strip">Che cosa dice una leva</div>
+          <p>Si estragga una scheda a caso. Scopri prima una leva, poi l’altra, e osserva quali schede restano possibili.</p>
           <div class="tools js">
             <button type="button" aria-pressed="false" data-clue="x">So che x = 1</button>
             <button type="button" aria-pressed="false" data-clue="y">So che y = 0</button>
-            <button type="button" data-clear>Nascondi entrambi</button>
+            <button type="button" data-clear>Nascondi entrambe</button>
           </div>
           <div class="sheet"><table><thead>
           <tr><th scope="col">x</th><th scope="col">y</th><th scope="col">Somma</th><th scope="col">Spia</th></tr></thead><tbody>
@@ -79,140 +93,189 @@
           <tr><th scope="row">1</th><td>1</td><td>2</td><td>Spenta</td></tr>
         </tbody></table></div>
           <output aria-live="polite">4 schede · P(accesa) = ½ · 1 bit</output>
-          <figcaption>Conoscendo solo x, in ciascun gruppo la spia è accesa una volta su due. Lo stesso vale per y. Insieme, i due interruttori determinano la risposta. Ciascuno da solo dà zero bit sulla spia, la coppia ne dà uno.</figcaption>
+          <figcaption>Una leva da sola lascia la spia accesa una volta su due e non dà informazione. Le due leve insieme danno un bit.</figcaption>
         </figure>
-        <p>Un <strong>percettrone</strong> assegna un punteggio ax + by + c. I pesi <i>a</i> e <i>b</i> decidono quanto conta ciascun ingresso, la costante <i>c</i> sposta la soglia. Accendiamo la spia per punteggi maggiori o uguali a zero. Sul piano degli interruttori il confine è una retta.</p>
-        <p class="prompt">Immagina i quattro punti agli angoli di un quadrato. I due angoli accesi sono opposti. Prova a separarli dagli altri due tracciando una sola retta.</p>
+        <p>Le risposte alle quattro schede si possono scrivere in sedici modi, dalla spia sempre spenta alla spia sempre accesa. L’officina li disegnò tutti e cercò per ciascuno una retta. Se è accesa una scheda sola, basta tagliare l’angolo corrispondente. Se sono accese due schede vicine, la retta passa fra i due lati opposti. Tre schede accese si trattano come una spenta. Restano le due tabelle in cui le schede accese si trovano su una diagonale, la regola di Nereide-7 e la sua contraria. Per queste la retta non esiste.</p>
+        {{figura:sedici}}
+        <p class="prompt">Cerca una retta che separi i due angoli azzurri dagli altri. Prova poi le regole «almeno uno» ed «entrambi» e conta le schede sbagliate.</p>
         <figure class="panel lab" data-lesson="xor">
-          <div class="strip">Una soglia o due unità nascoste? <span class="position"></span></div>
+          <div class="strip">Una retta o due confronti <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>Prova la regola «almeno uno» e poi «entrambi». Annota le schede sbagliate. Passa alle due unità interne e controlla se restano errori sulle quattro schede. <a href="../#xor">Apri il laboratorio separato</a></figcaption>
+          <figcaption>Le due regole con una retta sbagliano una scheda ciascuna. I due confronti della prossima sezione non ne sbagliano alcuna. <a href="../#xor">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:xor}}
-        <details data-depth="3"><summary>Una prova che vale per qualunque retta</summary>
-        <p>Chiamiamo <i>s</i> il punteggio. La somma dei punteggi su una diagonale vale sempre quanto quella sull’altra.</p>
-        <div class="eq">s(1,0) + s(0,1) = a + b + 2c<br>s(0,0) + s(1,1) = a + b + 2c</div>
-        <p>Sulla prima diagonale i due punteggi dovrebbero essere entrambi maggiori o uguali a zero. Sull’altra dovrebbero essere entrambi negativi. Due somme uguali non possono soddisfare queste richieste. Possiamo quindi smettere di cercare una scelta più fortunata dei tre numeri.</p>
+        <details data-depth="3"><summary>Una dimostrazione per tutte le rette</summary>
+          <p>Si chiami <i>s</i> il punteggio. Le somme sulle due diagonali sono uguali per qualunque scelta delle manopole.</p>
+          <div class="eq">s(1,0) + s(0,1) = a + b + 2c<br>s(0,0) + s(1,1) = a + b + 2c</div>
+          <p>Le due schede accese richiederebbero una prima somma maggiore o uguale a zero, le due spente una seconda somma negativa. Le richieste sono incompatibili. Nessun motore, per quanto preciso, avrebbe trovato ciò che non esiste.</p>
+        </details>
+        <p>Quattordici tabelle su sedici sembrano un buon risultato. Con tre leve le schede diventano otto, le tabelle 256, e una somma pesata ne realizza 104. Con quattro leve ne realizza 1.882 su 65.536, meno del 3%. Chi leggesse soltanto le risposte della macchina potrebbe distinguere quattordici assetti delle manopole, che valgono log₂ 14, circa 3,807 bit. Per una tabella qualsiasi di quattro schede ne servono quattro (<a href="{{fonte:mackay}}">MacKay, §§ 40.2–40.3</a>).</p>
+        {{figura:quota}}
+        <details data-depth="3"><summary>Quante schede può ricordare una retta</summary>
+          <p>Si dispongano <i>N</i> punti nel piano senza che tre siano allineati. Le tabelle ottenibili con una retta sono</p>
+          <div class="eq">T(N) = 2 [1 + (N − 1) + (N − 1)(N − 2)/2]</div>
+          <div class="sheet"><table>
+            <thead><tr><th scope="col">Schede</th><th scope="col">Tabelle ottenibili</th><th scope="col">Tutte le tabelle</th><th scope="col">Parte</th></tr></thead><tbody>
+            <tr><th scope="row">3</th><td>8</td><td>8</td><td>1</td></tr>
+            <tr><th scope="row">4</th><td>14</td><td>16</td><td>0,875</td></tr>
+            <tr><th scope="row">5</th><td>22</td><td>32</td><td>0,6875</td></tr>
+            <tr><th scope="row">6</th><td>32</td><td>64</td><td>0,5</td></tr>
+            </tbody></table></div>
+          <p>Fino a tre schede si ottiene qualunque tabella. Con sei, il doppio delle tre manopole, se ne ottiene la metà. MacKay dimostra che lo stesso rapporto vale per qualsiasi numero di manopole, e che quando sono molte il passaggio da quasi tutte a quasi nessuna avviene bruscamente intorno a due schede per manopola. Ne ricava per il neurone una capacità di due bit per peso (<a href="{{fonte:mackay}}">§ 40.3</a>).</p>
         </details>
       </section>
       <section id="strati">
-        <h2>Due domande più semplici</h2>
-        <p>Chiediamo al primo neurone se il primo interruttore supera il secondo. Chiediamo al secondo neurone lo stesso confronto in senso opposto. Ognuno calcola una differenza e conserva soltanto la parte positiva. Questa operazione si chiama <strong>ReLU</strong> e si scrive ReLU(t) = max(0,t).</p>
-        <div class="formula-box"><div class="eq"><button type="button" data-term="Quanto il primo ingresso supera il secondo.">h₁</button> = <button type="button" data-term="La differenza se positiva, zero altrimenti.">ReLU(x − y)</button> <br> <button type="button" data-term="Quanto il secondo ingresso supera il primo.">h₂</button> = <button type="button" data-term="Il confronto opposto elimina i valori negativi.">ReLU(y − x)</button></div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
-        <p>Le due unità formano uno <strong>strato nascosto</strong>. Le loro uscite sono una nuova rappresentazione della coppia iniziale. Con (1, 0) otteniamo (1, 0), con (0, 1) otteniamo (0, 1). Entrambe le coppie di interruttori uguali diventano (0, 0). Allo strato finale basta sommare le uscite.</p>
+        <h2>Due domande prima della risposta</h2>
+        <p>Il contabile ricordava la disavventura degli <a href="../strutture/#ramo">alberi</a>. Anche allora ognuna delle due misure, interrogata da sola, taceva. Propose di porre alla macchina due domande intermedie. La prima chiede di quanto l’umidità superi la temperatura, la seconda di quanto la temperatura superi l’umidità. Ognuna conserva la differenza se è positiva e la sostituisce con zero altrimenti. L’operazione si chiama <strong>ReLU</strong>.</p>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="Quanto il primo ingresso supera il secondo.">h₁</button> = <button type="button" data-term="La differenza se è positiva, zero altrimenti.">ReLU(x − y)</button> <br> <button type="button" data-term="Quanto il secondo ingresso supera il primo.">h₂</button> = <button type="button" data-term="Il confronto opposto.">ReLU(y − x)</button></div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
+        <p>Le due unità formano uno <strong>strato nascosto</strong>, e le loro uscite sono una nuova <strong>rappresentazione</strong> della scheda. La scheda (1, 0) rimane (1, 0) e la scheda (0, 1) rimane (0, 1). Le due con leve uguali diventano entrambe (0, 0). Allo stadio finale arriva un piano in cui le schede di Helion-9 occupano un punto solo, e una retta le separa dalle altre.</p>
+        {{figura:piega}}
+        <p class="prompt">Scegli una scheda con leve diverse e segui i quattro passaggi. Ripeti con la stessa scheda senza ReLU e osserva la somma finale.</p>
         <figure class="panel lab" data-lesson="mlp">
-          <div class="strip">Le coordinate che arrivano all’ultimo neurone <span class="position"></span></div>
+          <div class="strip">Dentro lo strato nascosto <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>Scegli una scheda con comandi diversi. Ripeti il calcolo saltando le ReLU. Osserva il contributo negativo che ora raggiunge la somma finale. <a href="../#mlp">Apri il laboratorio separato</a></figcaption>
+          <figcaption>Con le ReLU la somma finale è 1 per le schede con leve diverse e 0 per le altre. Senza, è sempre 0. <a href="../#mlp">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:mlp}}
-        <details data-depth="2" open><summary>Perché aggiungere una matrice da sola non basta</summary>
-        <p>Senza ReLU otteniamo (x − y) + (y − x) = 0 per tutte le schede. C’è un fatto più generale. Una trasformazione che moltiplica un vettore per una matrice e aggiunge delle costanti si chiama affine. Usiamo qui vettori colonna. Se il primo strato restituisce <i>h = Ax + b</i> e il secondo <i>z = Bh + d</i>, sostituendo otteniamo</p>
-        <div class="eq">z = B(Ax + b) + d<br>= (BA)x + (Bb + d)</div>
-        <p>Basterebbero una sola matrice e un solo vettore di costanti. Inserire una funzione come la ReLU cambia il calcolo perché decide quali segnali lasciar passare in base all’ingresso. In una rete addestrata, i pesi che determinano questi confronti si possono imparare dagli esempi.</p>
+        <details data-depth="2" open><summary>Aggiungere stadi senza ReLU</summary>
+          <p>Una trasformazione che moltiplica un vettore per una tabella e aggiunge delle costanti si dice affine. Se il primo stadio calcola <i>h = Ax + b</i> e il secondo <i>z = Bh + d</i>, sostituendo si ottiene</p>
+          <div class="eq">z = B(Ax + b) + d<br>= (BA)x + (Bb + d)</div>
+          <p>I due stadi equivalgono a uno, con altre manopole, e il confine rimane una retta. A cambiare le cose è l’operazione che sta in mezzo, purché non sia essa stessa affine.</p>
         </details>
+        <p>Con due unità intermedie si ottengono tutte e sedici le tabelle di due leve. Con tre leve due percettroni intermedi ne realizzano 254 su 256. Le due mancanti chiedono se il numero delle leve alzate sia pari o dispari, e con un terzo percettrone si ottengono anche queste. In generale, aggiungendo unità quanto basta, uno strato nascosto realizza qualunque tabella (<a href="{{fonte:murphy1}}">Murphy, § 13.2.1</a>).</p>
+        <p>Quelle due domande le aveva pensate il contabile. Nel Mark I i collegamenti fra fotocellule e unità erano tracciati a caso e l’addestramento non li toccava. Con il calcolo a ritroso anche lo strato di mezzo si può correggere, e la vecchia distinzione fra ciò che l’apparecchio sa esprimere e ciò che riesce a trovare diventa misurabile.</p>
+        <p>Abbiamo addestrato la rete sulle quattro schede partendo mille volte da pesi casuali. Due unità bastano a esprimere la regola. La ricerca vi giunge in 780 prove su mille con la sigmoide e in 241 con la ReLU, che dove risponde zero non lascia passare alcuna correzione. Con otto unità le prove riuscite sono 1.000 e 956. Le unità in eccesso facilitano la ricerca.</p>
+        {{figura:partenze}}
       </section>
       <section id="softmax">
-        <h2>Tre verbi per un’unica riga</h2>
-        <p>Torniamo al foglio «il cane del vicino…». Possiamo far leggere alla rete le coordinate delle ultime parole, disposte una dopo l’altra in un vettore. Lo strato nascosto le combina. A questo punto chiediamo allo strato finale tre punteggi, uno per ciascuna delle tre continuazioni ammesse nella prova.</p>
-        <p>Un punteggio grezzo, o <em>logit</em>, può essere negativo e due punteggi possono superare entrambi uno. Per ottenere probabilità calcoliamo l’esponenziale di ciascun punteggio e dividiamo ogni risultato per la somma di tutti gli esponenziali. Questa trasformazione è la <strong>softmax</strong>.</p>
-        <div class="formula-box"><div class="eq"><button type="button" data-term="Probabilità della continuazione i.">qᵢ</button> = <button type="button" data-term="Peso positivo ottenuto dal punteggio zᵢ.">exp(zᵢ)</button> / <button type="button" data-term="Somma dei pesi di tutte le continuazioni, compresa quella scelta.">∑ⱼ exp(zⱼ)</button></div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
+        <h2>Tre verbi per un solo posto</h2>
+        <p>Con lo strato nascosto l’officina tornò ai <a href="../testo/#laboratorio">dispacci serali</a>. All’ingresso si mettono una accanto all’altra le <a href="../testo/#tabella">righe della tabella</a> che corrispondono alle ultime parole lette. Lo strato nascosto le combina. All’uscita una spia sola non basta più, perché dopo «il cane del vicino» i seguiti possibili sono molti.</p>
+        <p>Lo stadio finale produce allora un punteggio per ogni voce, detto <strong>logit</strong>. I punteggi possono essere negativi e non hanno alcun vincolo sulla somma. Per farne delle probabilità si calcola l’esponenziale di ciascuno e lo si divide per il totale. È la <strong>softmax</strong>, incontrata di passaggio con le strisce.</p>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="Probabilità della voce i.">qᵢ</button> = <button type="button" data-term="Peso positivo ottenuto dal punteggio della voce i.">exp(zᵢ)</button> / <button type="button" data-term="Somma dei pesi di tutte le voci, compresa la i.">∑ⱼ exp(zⱼ)</button></div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
+        <p class="prompt">Porta a zero il punteggio di «abbaia», poi alzalo lasciando fermi gli altri due. Osserva che cosa accade alle probabilità che non hai toccato.</p>
         <figure class="panel lab" data-lesson="softmax">
-          <div class="strip">La sorpresa di «abbaia» <span class="position"></span></div>
+          <div class="strip">Il posto dopo «vicino» <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>Porta a zero il punteggio di «abbaia». Poi aumentalo lasciando gli altri due a zero. Anche le probabilità dei due verbi che non hai toccato cambiano. <a href="../#softmax">Apri il laboratorio separato</a></figcaption>
+          <figcaption>A punteggi uguali ogni verbo riceve 1/3 e «abbaia» costa 1,585 bit. Con punteggio 1 riceve il 57,6% e costa 0,796 bit. <a href="../#softmax">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:softmax}}
-        <details data-depth="2" open><summary>Raddoppiare il peso raddoppia la probabilità?</summary>
-        <p>A punteggi uguali ogni probabilità è 1/3. Osservare «abbaia» costa circa 1,585 bit. Se il suo punteggio sale a ln 2, circa 0,693, il suo peso esponenziale passa da 1 a 2. Gli altri due pesi rimangono a 1.</p>
-        <div class="eq">q(abbaia) = 2/(2 + 1 + 1) = 1/2</div>
-        <p>La sorpresa scende a un bit. Raddoppiare il peso ha raddoppiato il rapporto con ciascun rivale. La probabilità è aumentata di un fattore 1,5 perché anche il denominatore è cresciuto.</p>
+        {{figura:verbi}}
+        <details data-depth="2" open><summary>Raddoppiare il peso e raddoppiare la probabilità</summary>
+          <p>Se il punteggio di «abbaia» sale da zero a ln 2, circa 0,693, il suo esponenziale passa da 1 a 2 e gli altri due restano a 1.</p>
+          <div class="eq">q(abbaia) = 2/(2 + 1 + 1) = 1/2</div>
+          <p>Il rapporto con ciascun rivale è raddoppiato. La probabilità è cresciuta soltanto di una volta e mezza, da 1/3 a 1/2, perché con il numeratore cresce anche il totale. La sorpresa scende a un bit.</p>
+        </details>
+        <details data-depth="3"><summary>Quante manopole per i dispacci</summary>
+          <p>Un modello a trigrammi con dieci voci ha cento contesti, e per ognuno nove probabilità libere. Sono 900 numeri, e nei quattro dispacci se ne osserva una piccola parte. Una rete che legga due parole con righe di due coordinate, le combini in tre unità nascoste e dia un punteggio a ogni voce ne ha molti meno.</p>
+          <div class="sheet"><table>
+            <thead><tr><th scope="col">Parte</th><th scope="col">Conto</th><th scope="col">Numeri</th></tr></thead><tbody>
+            <tr><th scope="row">Tabella delle righe</th><td>10 · 2</td><td>20</td></tr>
+            <tr><th scope="row">Strato nascosto</th><td>4 · 3 + 3</td><td>15</td></tr>
+            <tr><th scope="row">Punteggi</th><td>3 · 10 + 10</td><td>40</td></tr>
+            <tr><th scope="row">Totale</th><td>20 + 15 + 40</td><td>75</td></tr>
+            </tbody></table></div>
+          <p>Il risparmio ha il prezzo già incontrato con le due tabelle diagonali. Settantacinque numeri non possono descrivere una qualunque scelta di novecento.</p>
         </details>
       </section>
       <section id="ottimizzatore">
-        <h2>Quattro esempi, un passo</h2>
-        <p>Restringiamo la domanda a «la parola è abbaia?». In un esercizio separato presentiamo tre sì e un no. Per isolare l’effetto dell’aggiornamento usiamo lo stesso punteggio <i>w</i> per tutti e quattro. La probabilità di sì è la sigmoide di <i>w</i>. Partendo da zero assegniamo metà a ciascuna risposta e spendiamo un bit per esempio.</p>
-        <p>Come nella <a href="../generazione/#errore">lampada del faro</a>, la retropropagazione risale dalla perdita al peso. Con il primo sì il modello ha sottostimato il bersaglio di mezzo punto. Sull’intero gruppo, chiamato <em>batch</em>, la frequenza dei sì è 3/4. Stavolta manca soltanto un quarto di punto.</p>
+        <h2>Un dispaccio o quattro</h2>
+        <p>Rosenblatt correggeva la macchina dopo ogni figura. L’officina si domandò se non convenisse attendere la fine di più dispacci e correggere una volta sola. Per isolare la questione la ridusse a una domanda, se l’ultima parola fosse «abbaia», e a un solo punteggio <i>w</i> comune a tutte le sere. La probabilità annunciata è la sigmoide di <i>w</i>. In quattro sere la risposta fu tre volte sì e una volta no.</p>
+        <p>Partendo da zero si annuncia un mezzo e si spende un bit per sera. Dopo il primo sì lo scarto è di un mezzo, e la correzione spinge come se la risposta fosse sempre sì. Sull’intero gruppo, che si chiama <strong>batch</strong>, la frequenza dei sì è 3/4 e lo scarto si riduce a un quarto.</p>
+        <p class="prompt">Confronta la correzione dopo il primo sì con quella sul gruppo. Prevedi quale lasci il costo medio più basso, poi prova Adam.</p>
         <figure class="panel lab" data-lesson="ottimizzatori">
-          <div class="strip">Quali esempi guidano il passo? <span class="position"></span></div>
+          <div class="strip">Una correzione, tre modi <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>Confronta il primo aggiornamento della discesa stocastica, detta SGD, usando un esempio o la media del gruppo. Poi confronta SGD e Adam sugli stessi quattro esempi. Misura il risultato sugli stessi dati. <a href="../#ottimizzatori">Apri il laboratorio separato</a></figcaption>
+          <figcaption>Il costo medio parte da un bit. Scende a 0,952 dopo il primo sì, a 0,975 con il gruppo e a 0,935 con Adam. Con altri dati l’ordine può cambiare. <a href="../#ottimizzatori">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:ottimizzatori}}
-        <details data-depth="2" open><summary>Dal segnale di errore alla nuova previsione</summary>
-        <p>Per una risposta <i>y</i> pari a zero o uno, la derivata della perdita in bit rispetto al punteggio vale (q − y)/ln 2. Con un gruppo si può sostituire <i>y</i> con la media dei bersagli. SGD sottrae al peso il gradiente moltiplicato per il tasso di apprendimento, qui 0,2.</p>
-        <div class="sheet"><table>
-          <tr><th scope="col">Prova</th><th scope="col">Gradiente</th><th scope="col">Nuovo peso</th></tr>
-          <tr><th scope="row">Primo sì</th><td>−0,7213</td><td>0,1443</td></tr>
-          <tr><th scope="row">Gruppo</th><td>−0,3607</td><td>0,0721</td></tr>
-        </table></div>
-        <p>Il primo passo sul gruppo porta la probabilità di sì a circa 0,518. Per un sì spendiamo 0,949 bit, per un no circa 1,053. La media pesata scende a circa 0,975 bit. Il progresso medio è compatibile con un peggioramento su uno degli esempi.</p>
+        {{figura:spinta}}
+        <p>Il primo sì ha portato più avanti perché si è trovato d’accordo con la maggioranza. Se la prima sera fosse stata quella del no, la medesima correzione avrebbe spinto dalla parte sbagliata, e il costo medio sarebbe salito a 1,056 bit. La correzione sul gruppo è più corta e non dipende dalla sera estratta. Correggere dopo pochi esempi scelti a caso si chiama discesa stocastica del gradiente, in sigla <strong>SGD</strong>.</p>
+        <details data-depth="2" open><summary>I numeri delle tre correzioni</summary>
+          <p>Per una risposta <i>y</i>, zero o uno, la pendenza del costo in bit è (<i>q</i> − <i>y</i>)/ln 2. Per il gruppo si sostituisce <i>y</i> con la media delle risposte. Il tasso è 0,2.</p>
+          <div class="sheet"><table>
+            <thead><tr><th scope="col">Correzione</th><th scope="col">Pendenza</th><th scope="col">Nuovo w</th><th scope="col">Costo medio</th></tr></thead><tbody>
+            <tr><th scope="row">Primo sì</th><td>−0,7213</td><td>0,1443</td><td>0,952</td></tr>
+            <tr><th scope="row">Primo no</th><td>0,7213</td><td>−0,1443</td><td>1,056</td></tr>
+            <tr><th scope="row">Gruppo</th><td>−0,3607</td><td>0,0721</td><td>0,975</td></tr>
+            <tr><th scope="row">Adam</th><td>−0,3607</td><td>0,2000</td><td>0,935</td></tr>
+            </tbody></table></div>
+          <p>Il minimo si raggiunge quando la probabilità annunciata è 3/4, con <i>w</i> = ln 3, circa 1,099. Il costo è allora 0,811 bit, l’entropia delle risposte, e nessuna correzione può scendere al di sotto.</p>
         </details>
-        <details data-depth="3"><summary>Perché Adam fa un passo diverso</summary>
-        <p>Adam conserva, per ciascun peso, una media mobile dei gradienti e una dei loro quadrati. I contributi più vecchi pesano via via meno. Dopo una correzione per l’avvio da zero, divide la prima media per la radice della seconda, con un piccolo termine positivo aggiunto al denominatore.</p>
-        <p>Al primo passo le due medie corrette sono <i>g</i> e <i>g²</i>. Se <i>g</i> è ben lontano da zero, il rapporto è vicino a +1 o −1. Qui il nuovo peso è circa 0,2. Un confronto su un passo non basta a scegliere l’ottimizzatore per un nuovo compito.</p>
+        <details data-depth="3"><summary>La correzione di Adam</summary>
+          <p>Adam conserva per ogni peso una media mobile delle pendenze e una dei loro quadrati, le corregge per l’avvio da zero e divide la prima per la radice della seconda (<a href="{{fonte:arxiv1412_6980}}">Kingma e Ba</a>). Al primo passo le due medie valgono <i>g</i> e <i>g</i>², e il rapporto è 1 oppure −1. Lo spostamento è pari al tasso, quale che sia la grandezza della pendenza. Il vantaggio osservato qui dipende da un tasso piccolo rispetto alla distanza dal minimo, e un solo passo non permette di preferire un metodo a un altro.</p>
         </details>
       </section>
       <section id="vettori">
-        <h2>Vicine in quali frasi?</h2>
-        <p>Nella tabella del capitolo precedente avevamo scelto a mano due coordinate per ogni parola. Proviamo adesso a correggere anche quelle. Prendiamo tre schede di un dizionario illustrato. Le prime due abbinano «cane» e «cani» alla voce «abbaia». La terza abbina «gatto» a «miagola». Stiamo associando un animale alla voce del dizionario che ne descrive il verso. Il compito di scegliere la desinenza corretta verrà dopo.</p>
-        <p>Nel modello <em>skip-gram</em> della famiglia Word2Vec, da una parola cerchiamo di prevedere una parola del suo contesto. La riga della tabella che rappresenta la parola è il suo <strong>embedding</strong>. Moltiplichiamo le sue coordinate per quelle di ciascun possibile contesto e sommiamo i prodotti. Questi punteggi alimentano la softmax.</p>
+        <h2>Il cucciolo e il gatto</h2>
+        <p>Restava la tabella delle righe, scritta a mano. Se il segnale d’errore attraversa lo strato nascosto può raggiungere anche l’ingresso, e correggere le coordinate della parola appena letta. Il contabile volle vederlo sul caso che lo aveva fermato. Nelle sere seguenti si era letto che il cucciolo del vicino abbaiava, come il cane, e che il gatto miagolava.</p>
+        <p>Si tolga di mezzo lo strato nascosto e si chieda a ogni nome di prevedere il verbo che lo accompagna. Ogni nome ha una riga di due coordinate, ogni verbo un’altra. Il punteggio è la somma dei prodotti fra le coordinate corrispondenti, e la softmax lo trasforma in probabilità. È la forma più semplice del modello skip-gram, proposto da Tomas Mikolov e dai suoi colleghi (<a href="{{fonte:arxiv1301_3781}}">Mikolov e altri, 2013</a>; <a href="{{fonte:murphy1}}">Murphy, § 20.5.2.2</a>). La riga di una parola si chiama <strong>embedding</strong>.</p>
+        <p class="prompt">Interroga «cucciolo» e segui il nome della voce più vicina durante le dieci correzioni. Annota a quale passo cambia.</p>
         <figure class="panel lab" data-lesson="vettori">
-          <div class="strip">Una mappa costruita con gli esempi <span class="position"></span></div>
+          <div class="strip">Le righe trovate dalla macchina <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>Segui le coordinate di «cane», «cani» e «gatto» durante l’addestramento. Confronta le previsioni prima e dopo. Cerca due parole usate con lo stesso contesto. <a href="../#vettori">Apri il laboratorio separato</a></figcaption>
+          <figcaption>All’inizio «cucciolo» è più vicino a «gatto». Dopo dieci correzioni è accanto a «cane» e il costo di «abbaia» è sceso da 1,074 a 0,170 bit. <a href="../#vettori">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:vettori}}
-        <p>L’errore sul contesto osservato può ora modificare anche la riga d’ingresso. Parole con impieghi simili ricevono correzioni simili, ma la loro distanza dipende dai dati e dai pesi iniziali. Con due soli contesti sarebbe azzardato attribuire a una coordinata il significato generale di «animale» o «plurale».</p>
+        {{figura:mappa}}
+        <p>Le righe di partenza erano arbitrarie, e «cucciolo» distava 0,361 da «gatto» e 0,400 da «cane». Dopo dieci correzioni le distanze sono 1,818 e 0,284. Nessuno aveva detto alla macchina che un cucciolo può essere un cane. Le due voci dovevano prevedere lo stesso verbo e hanno ricevuto correzioni nella stessa direzione.</p>
+        <p>Il direttore domandò che cosa se ne guadagnasse. Si supponga che il registro contenga «cane» quattro volte con «abbaia» e quattro con «corre», «gatto» quattro volte con «miagola» e quattro con «salta», e «cucciolo» soltanto due volte, sempre con «abbaia». Se ogni nome ha i propri punteggi, separati da quelli degli altri, i verbi mai letti dopo «cucciolo» restano pari. Con righe di due coordinate, dopo venticinque correzioni «corre» riceve in media il 34,5% e «salta» il 6,5%. Il cane ha fatto credito al cucciolo.</p>
+        {{figura:prestito}}
+        <p>Il credito ha una scadenza. Proseguendo sulle stesse diciotto coppie la macchina impara che il cucciolo, nel registro, abbaia e basta. Dopo duecento correzioni «corre» è allo 0,7%. Come per le <a href="../apprendimento/#prova">curve troppo fedeli</a>, sono le sere tenute da parte a dire quando fermarsi.</p>
+        <details data-depth="3"><summary>Che cosa significa una coordinata</summary>
+          <p>Con una casella per voce ogni numero ha un solo proprietario. Nelle righe apprese una parola occupa tutte le coordinate e ogni coordinata serve a tutte le parole. Le due maniere si dicono codifica locale e codifica distribuita (<a href="{{fonte:floreano}}">Floreano e Mattiussi, § 3.5</a>). Sarebbe imprudente leggere nella prima coordinata «animale» e nella seconda «abbaia». Ruotando insieme le righe dei nomi e quelle dei verbi i prodotti restano uguali, e con essi tutte le previsioni. Il significato sta nelle posizioni reciproche, e queste dipendono dai dati e dal punto di partenza.</p>
+        </details>
+        <p>La macchina leggeva ormai le ultime due parole di ogni dispaccio, con righe trovate da sé. Una sera il guardiano scrisse «i cani del vicino in fondo alla strada» e il telegrafo si interruppe. Nella finestra erano rimaste «alla» e «strada». Del soggetto, che avrebbe deciso il verbo, non vi era più traccia. Allargare la finestra significava aggiungere manopole per ogni parola in più. Il direttore chiese se la macchina non potesse invece tenere un appunto mentre leggeva.</p>
       </section>
       <section id="verifica">
-        <h2>Metti alla prova le idee</h2>
-        <p>Prima di scegliere, prova a motivare la risposta. Se sbagli, troverai un indizio. Puoi sempre aprire la soluzione per confrontare i passaggi.</p>
-        <div class="quiz" data-hint="Quale intervento modifica le rappresentazioni disponibili?">
-          <h3>Base · Il limite della retta</h3>
-          <p>Un percettrone sbaglia una scheda XOR su quattro. Che cosa permette di risolverle tutte?</p>
-          <div class="tools js"><button>Un passo più piccolo</button><button data-ok>Due confronti con ReLU</button><button>Più copie delle schede</button></div>
+        <h2>Esercizi sulla macchina</h2>
+        <div class="quiz" data-hint="Disegna i quattro angoli e segna quelli accesi.">
+          <h3>I. Una tabella per la retta</h3>
+          <p>Quale di queste regole è fuori della portata di un solo percettrone?</p>
+          <div class="tools js"><button>Umidità alta e temperatura bassa</button><button data-ok>Le due misure sono uguali</button><button>Almeno una misura è bassa</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Soluzione ragionata</summary><p>Con le due differenze positive la somma distingue comandi uguali e diversi. Ripetere i dati lascia invariato il limite geometrico.</p></details>
+          <details><summary>Soluzione ragionata</summary><p>Le schede con misure uguali stanno su una <a href="#xor">diagonale</a>. Nella prima regola è accesa una scheda sola, nella terza ne è spenta una sola.</p></details>
         </div>
         <div class="quiz" data-hint="Elimina soltanto i valori negativi.">
-          <h3>Intermedio · Il segnale cancellato</h3>
-          <p>Se x = 0 e y = 1, quali segnali arrivano alla somma dopo le due ReLU?</p>
+          <h3>II. Lo strato di mezzo</h3>
+          <p>Se x = 0 e y = 1, quali valori escono dalle due ReLU?</p>
           <div class="tools js"><button>(−1, 1)</button><button>(1, 0)</button><button data-ok>(0, 1)</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Soluzione ragionata</summary><p>Le differenze sono −1 e 1. Il primo segnale diventa zero, il secondo passa invariato.</p></details>
+          <details><summary>Soluzione ragionata</summary><p>Le differenze sono −1 e 1. La prima diventa zero, la seconda passa. Si può controllare nel <a href="#strati">laboratorio</a>.</p></details>
         </div>
         <div class="quiz" data-hint="Ogni esponenziale acquista lo stesso fattore.">
-          <h3>Intermedio · Lo stesso aumento per tutti</h3>
-          <p>Aggiungo 2 a tutti i punteggi prima della softmax. Come cambia la probabilità di «abbaia»?</p>
+          <h3>III. Lo stesso aumento per tutti</h3>
+          <p>Si aggiunge 2 a tutti i punteggi prima della softmax. Che cosa accade alla probabilità di «abbaia»?</p>
           <div class="tools js"><button data-ok>Resta uguale</button><button>Aumenta</button><button>Diminuisce</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Soluzione ragionata</summary><p>Il fattore exp(2) compare in ogni termine della somma e al numeratore. Si semplifica.</p></details>
+          <details><summary>Soluzione ragionata</summary><p>Il fattore exp(2) compare al numeratore e in ogni termine della <a href="#softmax">somma</a>, e si semplifica.</p></details>
         </div>
-        <div class="quiz" data-hint="Confronta q con la media dei bersagli.">
-          <h3>Avanzato · Un gruppo bilanciato</h3>
-          <p>Con due sì e due no, quale gradiente medio avremmo al punteggio iniziale zero?</p>
-          <div class="tools js"><button>Positivo</button><button data-ok>Nullo</button><button>Negativo</button></div>
+        <div class="quiz" data-hint="Confronta la probabilità annunciata con la media delle risposte.">
+          <h3>IV. Due sì e due no</h3>
+          <p>Con due sì e due no, quale pendenza media si trova partendo da w = 0?</p>
+          <div class="tools js"><button>Positiva</button><button data-ok>Nulla</button><button>Negativa</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Soluzione ragionata</summary><p>Le derivate dei sì e dei no si compensano. I singoli esempi hanno ancora una perdita di un bit ciascuno.</p></details>
+          <details><summary>Soluzione ragionata</summary><p>L’annuncio è 1/2 e la media delle risposte pure. Le pendenze si compensano, benché ogni sera costi ancora <a href="#ottimizzatore">un bit</a>.</p></details>
         </div>
         <div class="row js"><output id="score">0 di 4 risolti</output><button id="retry">Ripeti gli esercizi</button></div>
       </section>
       <section id="letture">
-        <h2>Per approfondire</h2>
-        <p>Abbiamo imparato a cambiare le coordinate di una parola. Il predittore a finestra fissa resta però vincolato alle posizioni che gli passiamo. Se il soggetto scivola fuori dal campo visivo, ne perde ogni traccia diretta. Nel prossimo capitolo gli affideremo un compito nuovo, tenere un appunto mentre legge.</p>
+        <h2>Un problema e le fonti</h2>
         <div class="bridge">
-          <h3>Prova di approfondimento</h3>
-          <p>In un blocco y = x + F(x), il ramo F ha derivata nulla. Quanto passa del gradiente?</p>
-          <details><summary>Confronta il ragionamento</summary><p>La derivata di y rispetto a x vale uno. Il gradiente attraversa la scorciatoia senza cambiare. Confronta il risultato con strati in pura sequenza.</p></details>
-          <p><a href="../mathematica/#voce-jacobiana">Termine nel glossario</a> · <a href="../visione/#resnet">Blocchi residui</a></p>
+          <h3>Tre leve</h3>
+          <p>La spia deve accendersi quando è alzato un numero dispari di tre leve. Mostrare che un solo percettrone non basta. Costruire poi la regola con tre percettroni intermedi, che rispondano ad «almeno una», «almeno due» e «tutte e tre».</p>
+          <details><summary>Confronta il ragionamento</summary><p>Tenendo abbassata la terza leva si ritrova la regola delle quattro schede, che nessuna retta realizza. Con tre percettroni intermedi si calcola la prima risposta, meno la seconda, più la terza. Con zero, una, due e tre leve alzate il risultato è 0, 1, 0, 1. La spia si accende quando raggiunge un mezzo.</p></details>
+          <p><a href="../mathematica/#voce-softmax">Termine nel glossario</a> · <a href="../visione/#resnet">Reti con molti strati</a></p>
         </div>
+        <h3>Note storiche e letture</h3>
+        <p>I conteggi delle tabelle fino a quattro leve sono stati rifatti per enumerazione e coincidono con quelli dell’<a href="{{fonte:oeisSoglie}}">enciclopedia delle successioni di interi</a>. La macchina delle manopole parte da zero e legge le schede nell’ordine della tabella. Le prove ripetute usano pesi iniziali fra −1 e 1 e ventimila correzioni sul gruppo con tasso 0,5 per lo strato nascosto, pesi fra −0,3 e 0,3 e tasso 0,75 per il credito del cane. L’officina, la pompa e i dispacci sono costruzioni di Eidra.</p>
         <ul class="sources">
-          <li><a href="{{fonte:mackay}}">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Capitoli 39, 40 e 44. Il neurone come classificatore, i suoi limiti e l’apprendimento nelle reti multistrato.</li>
-          <li><a href="{{fonte:murphy1}}">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. §§ 8.4, 10.3, 13.2–13.4 e 20.5. Discesa stocastica, più classi, retropropagazione e vettori di parole.</li>
-          <li><a href="{{fonte:murphy2}}">K. P. Murphy · <i>Probabilistic Machine Learning, Advanced Topics</i></a>. §§ 16.2.1–16.2.2 e 16.3.1. Strati lineari, funzioni di attivazione e reti multistrato.</li>
-          <li><a href="{{fonte:arxiv1301_3781}}">Mikolov e colleghi · Word2Vec</a></li>
-          <li><a href="{{fonte:arxiv1412_6980}}">Kingma e Ba · Adam</a></li>
+          <li><a href="{{fonte:markone1960}}"><i>Mark I Perceptron Operators’ Manual</i> (Cornell Aeronautical Laboratory, 1960)</a>. Le unità, i motori e l’addestramento con correzione degli errori.</li>
+          <li><a href="{{fonte:rosenblatt1958}}">F. Rosenblatt · <i>The Perceptron, A Probabilistic Model for Information Storage and Organization in the Brain</i> (1958)</a>. L’articolo che introdusse il nome.</li>
+          <li><a href="{{fonte:mackay}}">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Capitolo 39 per il neurone che classifica, capitolo 40 per la sua capacità.</li>
+          <li><a href="{{fonte:floreano}}">D. Floreano, C. Mattiussi · <i>Bio-Inspired Artificial Intelligence</i></a>. § 3.5 per la codifica dei segnali, § 3.8 per gli strati nascosti, § 3.11 per il Mark I.</li>
+          <li><a href="{{fonte:murphy1}}">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. § 10.2.5 per la regola di Rosenblatt, § 13.2 per gli strati, § 20.5.2 per i vettori di parole.</li>
+          <li><a href="{{fonte:arxiv1301_3781}}">T. Mikolov e altri · <i>Efficient Estimation of Word Representations in Vector Space</i> (2013)</a>. Il modello skip-gram.</li>
+          <li><a href="{{fonte:arxiv1412_6980}}">D. P. Kingma, J. Ba · <i>Adam, A Method for Stochastic Optimization</i></a>. Il metodo di correzione usato nel laboratorio.</li>
         </ul>
         <p><a href="#inizio">Torna all’inizio</a> · <a href="../#libro">Indice del libro</a></p>
         <nav class="step-nav" aria-label="Capitoli"><a href="../testo/">08 · Dal testo alla previsione</a><a class="button primary" href="../memoria/">10 · La memoria di una sequenza</a></nav>

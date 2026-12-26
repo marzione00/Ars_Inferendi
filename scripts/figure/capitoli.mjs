@@ -80,36 +80,6 @@ function repetition() {
       .join('') + label(454, 36, t('Inversione', 'Flip'), amber, 19)
   );
 }
-function switches() {
-  return repeat(4, (i) => {
-    const p = plane(100 + 173 * i, 136, 0.92);
-    const a = i >> 1,
-      b = i % 2;
-    return (
-      p.base(108, 96) +
-      signal(p, 0, -29, 0, a !== b) +
-      [a, b]
-        .map((on, j) => {
-          const x = j * 43 - 22;
-          return (
-            p.disc(x, 13, 0, 14, 6, 'brass') +
-            p.wire(
-              [
-                [x, 13, 6],
-                [x, on ? 0 : 30, on ? 51 : 30],
-              ],
-              paper,
-              4,
-            ) +
-            p.disc(x, on ? 0 : 30, on ? 51 : 30, 7, 9, on ? 'cyan' : 'wood')
-          );
-        })
-        .join('') +
-      label(100 + 173 * i, 49, a ^ b, a !== b ? ice : amber, 29) +
-      label(100 + 173 * i, 215, [a, b].join('   ·   '), paper, 20)
-    );
-  });
-}
 function memory() {
   return ['i', 'cani', 'del', 'vicino']
     .map((word, i) => {
@@ -264,17 +234,6 @@ export const chapters = {
       'The two unchanged copies allow the receiver to recover the transmitted bit by majority vote.',
     ),
     repetition,
-  ),
-  interruttori: figure(
-    t(
-      'Le quattro posizioni delle leve danno le uscite 0, 1, 1 e 0.',
-      'The four switch settings give outputs 0, 1, 1 and 0.',
-    ),
-    t(
-      'La spia si accende quando le due leve si trovano in posizioni diverse. Le cifre in basso rappresentano gli ingressi della funzione XOR.',
-      'The indicator lights up when the two switches differ. The lower digits are the inputs to XOR.',
-    ),
-    switches,
   ),
   stati: figure(
     t('Quattro stati consecutivi, uno per parola.', 'Four successive states, one for each word.'),

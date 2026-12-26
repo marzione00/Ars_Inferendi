@@ -29,7 +29,7 @@ Le revisioni successive conserveranno questa regola di lavoro. Si sostituiscono 
 
 ## Programma dei prossimi capitoli
 
-I capitoli 01–08 sono stati riscritti e rinviano ai libri nel punto in cui se ne adopera un risultato. Restano da rifare i capitoli 09–14 e i quaderni. Si procede nell’ordine della lettura, perché ogni capitolo raccoglie la difficoltà lasciata aperta dal precedente. Ciascuna riscrittura comprende l’edizione italiana, quella inglese e una decina di figure, e conserva i laboratori con i loro identificatori.
+I capitoli 01–09 sono stati riscritti e rinviano ai libri nel punto in cui se ne adopera un risultato. Restano da rifare i capitoli 10–14 e i quaderni. Si procede nell’ordine della lettura, perché ogni capitolo raccoglie la difficoltà lasciata aperta dal precedente. Ciascuna riscrittura comprende l’edizione italiana, quella inglese e una decina di figure, e conserva i laboratori con i loro identificatori.
 
 ### L’uso dei libri
 
@@ -47,14 +47,7 @@ Un rinvio ai libri accompagna il passaggio che sostiene e indica una sezione, po
 | 06 | Il guadagno dovuto al caso, due domande che da sole tacciono, il numero dei centri, i livelli di Lloyd per una campana | MacKay, §§ 20.1 e 20.2 · M1, §§ 18.1, 21.3 e 21.3.7 · PW, § 24.1 · FM, § 3.7.3 |
 | 07 | Il costo del calcolo a ritroso, due apparecchi indistinguibili, l’esperimento della simmetria ripetuto, il compressore letto al contrario | MacKay, §§ 6.3 e 44.1 · M1, § 13.3 · M2, § 2.6 · FM, § 3.8.1 |
 | 08 | La riserva di Turing provata sui sette capitoli, il costo di una parola nuova, la riserva che dipende dal contesto | MacKay, § 18.2 · M1, §§ 1.5.4 e 6.1.5 · M2, § 3.7.3 · PW, § 10.2 |
-
-### Dal vento alle reti
-
-| Capitolo | Problema storico da ricostruire | Passaggio da rendere calcolabile | Letture |
-| --- | --- | --- | --- |
-| 09 · Strati | Rosenblatt costruisce il Mark I Perceptron, con pesi regolati da motori elettrici | Quali tabelle un solo neurone sa realizzare, e perché lo XOR ne richiede altri | MacKay, §§ 39.3 e 40.3 · M1, §§ 10.3, 13.2.1 e 20.5.2 · FM, §§ 3.3, 3.5 e 3.11 |
-
-La vicenda di Eidra prosegue dalla fine del capitolo 08. In un dispaccio compare «cucciolo», e per la macchina è una voce senza rapporto con «cane». Occorre che le righe della tabella siano trovate dalla macchina, a partire dai vicini di ciascuna parola. Il capitolo 07 ha svolto il calcolo a ritroso su una rete minima. Al capitolo 09 spetta ciò che uno strato aggiunge alle risposte possibili, a cominciare dalle due domande che nel capitolo 06 da sole tacevano.
+| 09 | Le tabelle fuori della portata di un neurone, la capacità di due bit per peso, la differenza fra esprimere e trovare, il credito fra parole simili | MacKay, §§ 39, 40.2 e 40.3 · M1, §§ 10.2.5, 13.2 e 20.5.2 · FM, §§ 3.5, 3.8 e 3.11 |
 
 ### Dalla memoria agli assistenti
 
@@ -65,6 +58,8 @@ La vicenda di Eidra prosegue dalla fine del capitolo 08. In un dispaccio compare
 | 12 · GPT | Il lettore gemello di Shannon, incontrato nel capitolo 03, diventa un programma | Lo stesso conto letto come previsione e come compressione | MacKay, §§ 6.1 e 6.2 · M1, § 15.7.2 · M2, § 22.4.1 · PW, § 13.1 |
 | 13 · Scala | Lo spazio e il tempo richiesti dalla memoria di un calcolatore, da scegliere fra documenti degli anni Quaranta | Byte dei pesi, byte della cache e perdita in bit per token | MacKay, § 28.3 · M1, §§ 13.6.2 e 15.6 · PW, § 24.1 |
 | 14 · Assistente | Un circuito evoluto da Thompson funziona soltanto alle temperature in cui era stato premiato | La distanza fra ciò che si misura e ciò che si desidera, poi il costo di una decisione | MacKay, § 36.1 · M1, §§ 5.1 e 15.7.2 · M2, § 35.3.4 · FM, §§ 1.6, 1.19.3 e 6.6.3 |
+
+La vicenda di Eidra prosegue dalla fine del capitolo 09. Il dispaccio «i cani del vicino in fondo alla strada» si interrompe prima del verbo, e il soggetto è uscito dalla finestra di due parole. La macchina deve tenere un appunto mentre legge.
 
 Per le posizioni rotanti, le query raggruppate, la cache, LoRA, DPO, il recupero dei documenti e il campionamento nucleus i cinque libri non offrono una trattazione. Nei capitoli 12, 13 e 14 si lavora sugli articoli originali.
 
@@ -83,9 +78,8 @@ Il nuovo quaderno segue «Azioni». Una popolazione di stringhe binarie viene se
 
 ### Ordine di lavoro
 
-1. Capitolo 09, che riceve dal precedente il registro e la tabella dei vettori.
-2. Capitoli 10, 11 e 12, con il piccolo GPT come punto di arrivo.
-3. Capitoli 13 e 14, sugli articoli originali.
-4. Quaderni, a cominciare da «Proiezioni», e infine «Selezione».
+1. Capitoli 10, 11 e 12, con il piccolo GPT come punto di arrivo.
+2. Capitoli 13 e 14, sugli articoli originali.
+3. Quaderni, a cominciare da «Proiezioni», e infine «Selezione».
 
 Le date e le attribuzioni della seconda colonna sono un punto di partenza. Prima di entrare in un capitolo vanno riscontrate sul documento originale e registrate nella guida storica.

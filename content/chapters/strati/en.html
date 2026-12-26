@@ -1,15 +1,15 @@
-<meta name="description" content="What does a network learn between input and output? The print shop has two switches and an indicator that lights up only when their settings differ. Understanding why a single neuron fails will help us build a word predictor.">
+<meta name="description" content="Which rules a single neuron can express, what a hidden layer adds, and how a network finds by itself the rows of the word table.">
 <header class="cover">
     <div>
       <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; Chapter 09</p>
       <h1>Layers and<br><em>representations</em></h1>
-      <p class="ask">What does a network learn between input and output?</p>
-      <p class="lead">The print shop has two switches and an indicator that lights up only when their settings differ. Understanding why a single neuron fails will help us build a word predictor.</p>
+      <p class="ask">The Annals of Mneme · The machine with the knobs</p>
+      <p class="lead">The workshop had built a machine that corrected its own knobs. It was given four cards and a simple rule. The next morning the motors were still turning.</p>
       <div class="tools"><a class="button primary" href="#lettura">Start reading</a><a class="button" href="#laboratorio">Open the lab</a></div>
     </div>
     <figure class="clima">
-      <img src="tavola.svg" width="640" height="286" alt="Two switches power ReLU units that calculate the positive parts of x minus y and y minus x. Their sum turns on the XOR indicator.">
-      <figcaption><div><strong>Layers</strong><span>They transform the clues</span></div><div><strong>Weights</strong><span>They change with examples</span></div></figcaption>
+      <img src="tavola.svg" width="640" height="286" alt="Two switches feed ReLU units that calculate the positive parts of x minus y and y minus x. Their sum turns on the XOR indicator.">
+      <figcaption><div><strong>Layers</strong><span>The questions in between</span></div><div><strong>Weights</strong><span>The knobs corrected</span></div></figcaption>
     </figure>
   </header>
   <div class="reading-grid">
@@ -17,14 +17,14 @@
       <details class="index" open>
         <summary><span class="long-title">In this chapter</span><span class="short-title">Contents</span></summary>
         <nav aria-label="Contents">
-          <a href="#lettura">The printer's indicator</a>
-          <a href="#laboratorio">A weight to correct</a>
-          <a href="#xor">The indicator and the line</a>
-          <a href="#strati">Two simpler questions</a>
-          <a href="#softmax">Three verbs for a single line</a>
-          <a href="#ottimizzatore">Four examples, one step</a>
-          <a href="#vettori">Neighbours in what sentences?</a>
-          <a href="#verifica">Test the ideas</a>
+          <a href="#lettura">The motors that would not stop</a>
+          <a href="#laboratorio">A single knob</a>
+          <a href="#xor">Sixteen tables and a line</a>
+          <a href="#strati">Two questions before the answer</a>
+          <a href="#softmax">Three verbs for one place</a>
+          <a href="#ottimizzatore">One dispatch or four</a>
+          <a href="#vettori">The puppy and the cat</a>
+          <a href="#verifica">Exercises</a>
           <a href="../mathematica/">Mathematica</a>
           <a href="../mathematica/#glossario">Glossary</a>
           <a href="#letture">Further reading</a>
@@ -36,186 +36,249 @@
       <noscript><p>You can read the text, formulas and solutions without JavaScript. Enable it in your browser to animate the diagrams and run the experiments.</p></noscript>
 
       <section id="lettura">
-        <h2>The printer's indicator</h2>
-        <p>The printer has a switch by the door and another next to the press. If both are lowered, the light is off. Raise the one next to the door and the indicator lights up. He raises the other one and the indicator goes off again.</p>
-        <p>“Can we teach this to a machine?” asks the apprentice. He has prepared four cards covering every combination of switch settings.</p>
-        {{figura:interruttori}}
-        <p>If the indicator always behaved this way, knowing the two switch positions would remove all uncertainty. A model can still fail when all the information it needs is present. We have to distinguish <strong>how we find the weights</strong> from <strong>which rules the machine can express</strong>.</p>
+        <h2>The motors that would not stop</h2>
+        <p>In February 1960 the Cornell Aeronautical Laboratory in Buffalo printed the manual of the Mark I Perceptron, the machine devised by Frank Rosenblatt. Four hundred photocells, arranged in a square of twenty by twenty, looked at a figure. Their signals reached 512 units, which in turn governed eight response units. To each of the 512 corresponded an electric knob moved by a small motor. The positions of the 512 knobs were the whole memory of the device (<a href="{{fonte:markone1960}}">Mark I, 1960</a>).</p>
+        <p>In one of the methods of training the operator showed a figure and waited for the response. If it was right he touched nothing. If it was wrong he sent current to the motors of the units that had contributed to it. The motors were slow, and at full voltage took about sixteen minutes for one turn. Rosenblatt had presented the principle in 1958, under the name of <strong>perceptron</strong> (<a href="{{fonte:rosenblatt1958}}">Rosenblatt, 1958</a>).</p>
+        {{figura:percettrone}}
+        <p>The workshop of Eidra built a minimal version of it for the cards of the archive. One lever was raised when the humidity was high, another when the temperature was high. A light had to come on for the cards from Nereide-7. Three knobs set the effect of the first lever, that of the second and a constant quantity. At every mistake a motor moved the constant and the knobs of the raised levers by one notch, forwards if the light ought to have come on, backwards in the opposite case.</p>
+        <p>The head of the workshop first taught it to light up when at least one measurement was high. After five corrections the motors fell silent. He then gave it the <a href="../strutture/#ramo">four cards</a> on which the two measurements agree for Helion-9 and disagree for Nereide-7. The next morning the motors were still turning. The lookout noted down the positions and saw that they kept passing through the same four settings.</p>
+        <div class="sheet"><table>
+          <thead><tr><th scope="col">Card</th><th scope="col">Humidity</th><th scope="col">Temperature</th><th scope="col">Constant</th></tr></thead><tbody>
+          <tr><th scope="row">Both low</th><td>−1</td><td>0</td><td>−1</td></tr>
+          <tr><th scope="row">Temperature high</th><td>−1</td><td>1</td><td>0</td></tr>
+          <tr><th scope="row">Humidity high</th><td>0</td><td>1</td><td>1</td></tr>
+          <tr><th scope="row">Both high</th><td>−1</td><td>0</td><td>0</td></tr>
+          </tbody></table></div>
+        <p>The table gives the knobs after each correction. From the third round onwards every card found the light in the wrong state, and the correction made for one spoiled the answer to the next.</p>
+        {{figura:giri}}
+        <p>A device may fail because it searches badly for its own knobs, or because no position of them gives the rule required. The workshop decided to examine the two hypotheses one at a time, beginning with the motors.</p>
       </section>
       <section id="laboratorio">
-        <h2>A weight to correct</h2>
-        <p>Let's start from the simplest case. A dispenser must release three grams of ink at each pressure. The knob adjusts the quantity <i>w</i>. To measure the error we use half the square of the difference between the dose and the target. At one gram the loss is worth (1 − 3)²/2 = 2 square grams.</p>
-        <p>Start with <i>w</i> = 1. Try moving the dial by 0.1 in either direction. The loss is 1.805 on the right and 2.205 on the left. Increasing the dose reduces the loss.</p>
-        <div class="formula-box"><div class="eq"><button type="button" data-term="Slope measured between the two points.">D</button> = <button type="button" data-term="Difference between the losses on the right and left of the initial value.">[L(w + ε) − L(w − ε)]</button> / <button type="button" data-term="Total distance between points. Every move from the centre is long ε.">2ε</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
+        <h2>A single knob</h2>
+        <p>The motor was mounted on the pump that fed an old oil lamp. Three grams a minute were needed and the knob <i>w</i> stood at one. Half the square of the difference was adopted as a measure of the error, which here is (1 − 3)²/2 = 2.</p>
+        <p>With the light one knew only whether the answer was wrong. With the pump one can also know by how much. The knob is moved by 0.1 to one side and to the other and the loss is measured each time. At 1.1 it is 1.805, at 0.9 it is 2.205. The difference, divided by the distance between the two positions, is the slope.</p>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="Slope measured between the two points.">D</button> = <button type="button" data-term="Difference between the losses to the right and to the left of the initial value.">[L(w + ε) − L(w − ε)]</button> / <button type="button" data-term="Distance between the two points. Each lies ε away from the initial value.">2ε</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
+        <p class="prompt">Before starting, decide whether the loss decreases when the knob is raised or lowered. Then change the distance between the two measurements and check the slope.</p>
         <figure class="panel lab" data-lesson="derivata">
-          <div class="strip">Checking the derivative <span class="position"></span></div>
+          <div class="strip">The slope measured <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>Change the spacing between the two measurements. Divide the difference in losses by the full width of the interval. Compare this slope with the derivative at the centre. <a href="../#derivata">Open the standalone lab</a></figcaption>
+          <figcaption>In this case the slope measured is −2 for any distance. With other losses two distant measurements would give a value different from the local one. <a href="../#derivata">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:derivata}}
-        <p>The <strong>derivative</strong> is the local slope that we try to measure by narrowing the range. If we have many knobs, we can test by moving one at a time. The vector of partial derivatives, in the same order of weights, is called <strong>gradient</strong>.</p>
-        <details data-depth="3"><summary>Why does a big step work in this case?</summary>
-        <p>Expand the squares. Both the terms containing ε² and those independent of ε cancel when we subtract.</p>
-        <div class="eq">L(w + ε) − L(w − ε) = 2ε(w − 3)<br>D = w − 3</div>
-        <p>For this parabola the result is exact in ideal arithmetic for every nonzero ε. Other curves generally give an approximation. In finite precision, subtracting nearly equal numbers can erase the difference we want to measure.</p>
+        <p>The slope is −2, and the knob must be raised. When it is corrected each time by half the slope it passes from 1 to 2, then to 2.5 and 2.75, and the difference is halved at every step. The motor worked. When there are many knobs the slope of each is measured while the others are held still, and the ordered list of the results is called the <strong>gradient</strong>. The <a href="../generazione/#errore">backward calculation</a> supplies it without repeating the measurements.</p>
+        <p>A light, which is either on or off, offers no slope. A small turn of the knob almost always leaves everything as it was. For this reason Rosenblatt corrected by a fixed quantity, and for the same reason the final stage of the lighthouse lamp announces a probability (<a href="{{fonte:murphy1}}">Murphy, §§ 10.2.5 and 13.2.2</a>).</p>
+        <details data-depth="3"><summary>Why the distance between the measurements does not matter here</summary>
+          <p>When the squares are expanded the terms in ε² cancel.</p>
+          <div class="eq">L(w + ε) − L(w − ε) = 2ε(w − 3)<br>D = w − 3</div>
+          <p>This happens for every parabola. In other cases a large distance describes too wide a region, while one that is too small subtracts two numbers that the machine has rounded to almost the same value. Comparing the slope measured with the one calculated backwards remains a good check, since the two routes can go wrong in different ways.</p>
         </details>
       </section>
       <section id="xor">
-        <h2>The indicator and the line</h2>
-        <p>Let <i>x</i> and <i>y</i> denote the two switches. Down is zero, up is one. The indicator follows the <strong>XOR</strong> rule, or exclusive OR. It lights up when exactly one switch is up.</p>
+        <h2>Sixteen tables and a line</h2>
+        <p>There remained the second hypothesis. Write <i>x</i> and <i>y</i> for the levers of humidity and temperature, zero when lowered and one when raised. The knobs calculate the score <i>ax</i> + <i>by</i> + <i>c</i>, and the light comes on when the score is greater than or equal to zero. On the plane of the two measurements the boundary between off and on is a line.</p>
+        <p>The rule of the four cards is called <strong>XOR</strong>, or “exclusive or”. The light is on when only one lever is raised.</p>
         <figure class="panel clues" id="indizi">
-          <div class="strip">How much does one switch reveal?</div>
-          <p>Draw one of the four equally likely cards. Reveal one switch, then the other. Which cards are still possible?</p>
+          <div class="strip">What one lever says</div>
+          <p>A card is drawn at random. Uncover one lever, then the other, and observe which cards remain possible.</p>
           <div class="tools js">
-            <button type="button" aria-pressed="false" data-clue="x">I know x = 1</button>
-            <button type="button" aria-pressed="false" data-clue="y">I know y = 0</button>
+            <button type="button" aria-pressed="false" data-clue="x">I know that x = 1</button>
+            <button type="button" aria-pressed="false" data-clue="y">I know that y = 0</button>
             <button type="button" data-clear>Hide both</button>
           </div>
           <div class="sheet"><table><thead>
-          <tr><th scope="col">x</th><th scope="col">y</th><th scope="col">Sum</th><th scope="col">Indicator</th></tr></thead><tbody>
+          <tr><th scope="col">x</th><th scope="col">y</th><th scope="col">Sum</th><th scope="col">Light</th></tr></thead><tbody>
           <tr><th scope="row">0</th><td>0</td><td>0</td><td>Off</td></tr>
           <tr><th scope="row">1</th><td>0</td><td>1</td><td>On</td></tr>
           <tr><th scope="row">0</th><td>1</td><td>1</td><td>On</td></tr>
           <tr><th scope="row">1</th><td>1</td><td>2</td><td>Off</td></tr>
         </tbody></table></div>
           <output aria-live="polite">4 cards · P(on) = ½ · 1 bit</output>
-          <figcaption>Given just x, the light is on half the time in either group. The same holds for y. Together the switches determine the answer. Each switch alone tells us zero bits about the light. The pair tells us one bit.</figcaption>
+          <figcaption>One lever alone leaves the light on half the time and gives no information. The two levers together give one bit.</figcaption>
         </figure>
-        <p>A <strong>perceptron</strong> assigns a score <i>ax + by + c</i>. The weights <i>a</i> and <i>b</i> scale the inputs and the constant <i>c</i> shifts the threshold. Turn the light on for a nonnegative score. The decision boundary in the plane is a straight line.</p>
-        <p class="prompt">Place the four input pairs at the corners of a square. The two lit corners are opposite each other. Can one straight line separate them from the other two?</p>
+        <p>The answers to the four cards can be written in sixteen ways, from the light always off to the light always on. The workshop drew them all and looked for a line for each. If a single card is lit, it is enough to cut off the corresponding corner. If two neighbouring cards are lit, the line passes between the two opposite sides. Three lit cards are treated like one unlit. There remain the two tables in which the lit cards lie on a diagonal, the rule of Nereide-7 and its opposite. For these there is no line.</p>
+        {{figura:sedici}}
+        <p class="prompt">Look for a line that separates the two blue corners from the others. Then try the rules “at least one” and “both” and count the cards that are wrong.</p>
         <figure class="panel lab" data-lesson="xor">
-          <div class="strip">A threshold or two hidden units? <span class="position"></span></div>
+          <div class="strip">One line or two comparisons <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>Try “at least one” and then “both”. Note which inputs are misclassified. Switch to the two hidden units and check all four cases. <a href="../#xor">Open the standalone lab</a></figcaption>
+          <figcaption>The two rules with one line get one card wrong each. The two comparisons of the next section get none wrong. <a href="../#xor">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:xor}}
-        <details data-depth="3"><summary>A test that applies to any line</summary>
-        <p>Call the score <i>s</i>. Adding the scores along either diagonal gives the same sum.</p>
-        <div class="eq">s(1, 0) + s(0, 1) = a + b + 2c<br>s(0, 0) + s(1, 1) = a + b + 2c</div>
-        <p>Both scores on the first diagonal would have to be nonnegative and both on the second negative. Equal sums make that impossible for any choice of weights and bias.</p>
+        <details data-depth="3"><summary>A proof for every line</summary>
+          <p>Call the score <i>s</i>. The sums over the two diagonals are equal for any choice of the knobs.</p>
+          <div class="eq">s(1,0) + s(0,1) = a + b + 2c<br>s(0,0) + s(1,1) = a + b + 2c</div>
+          <p>The two lit cards would require a first sum greater than or equal to zero, the two unlit ones a second sum that is negative. The requirements are incompatible. No motor, however precise, would have found what does not exist.</p>
+        </details>
+        <p>Fourteen tables out of sixteen seem a good result. With three levers the cards become eight, the tables 256, and a weighted sum produces 104 of them. With four levers it produces 1,882 out of 65,536, less than 3%. Anyone reading only the answers of the machine could tell apart fourteen settings of the knobs, which are worth log₂ 14, about 3.807 bits. An arbitrary table of four cards needs four (<a href="{{fonte:mackay}}">MacKay, §§ 40.2–40.3</a>).</p>
+        {{figura:quota}}
+        <details data-depth="3"><summary>How many cards a line can remember</summary>
+          <p>Place <i>N</i> points in the plane with no three on a line. The tables that a line can produce are</p>
+          <div class="eq">T(N) = 2 [1 + (N − 1) + (N − 1)(N − 2)/2]</div>
+          <div class="sheet"><table>
+            <thead><tr><th scope="col">Cards</th><th scope="col">Tables produced</th><th scope="col">All tables</th><th scope="col">Share</th></tr></thead><tbody>
+            <tr><th scope="row">3</th><td>8</td><td>8</td><td>1</td></tr>
+            <tr><th scope="row">4</th><td>14</td><td>16</td><td>0.875</td></tr>
+            <tr><th scope="row">5</th><td>22</td><td>32</td><td>0.6875</td></tr>
+            <tr><th scope="row">6</th><td>32</td><td>64</td><td>0.5</td></tr>
+            </tbody></table></div>
+          <p>Up to three cards any table can be produced. With six, twice the three knobs, half of them can. MacKay proves that the same ratio holds for any number of knobs, and that when they are many the passage from almost all to almost none happens abruptly around two cards per knob. From this he obtains for the neuron a capacity of two bits per weight (<a href="{{fonte:mackay}}">§ 40.3</a>).</p>
         </details>
       </section>
       <section id="strati">
-        <h2>Two simpler questions</h2>
-        <p>We ask the first neuron if the first switch exceeds the second. We ask the second neuron for the same comparison in the opposite direction. Each calculates a difference and retains only the positive part. This operation is called <strong>ReLU</strong> and is written ReLU(t) = max(0,t).</p>
-        <div class="formula-box"><div class="eq"><button type="button" data-term="How much the first input exceeds the second.">h₁</button> = <button type="button" data-term="The difference if positive, zero otherwise.">ReLU(x − y)</button> <br> <button type="button" data-term="How much the second input exceeds the first.">h₂</button> = <button type="button" data-term="The opposite comparison eliminates negative values.">ReLU(y − x)</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
-        <p>The two units form a <strong>hidden layer</strong>. Their outputs are a new representation of the initial pair. With (1, 0) we get (1, 0), with (0, 1) we get (0, 1). Both pairs of equal switches become (0, 0). To the final layer just add the outputs.</p>
+        <h2>Two questions before the answer</h2>
+        <p>The clerk remembered the mishap with the <a href="../strutture/#ramo">trees</a>. Then too each of the two measurements, questioned alone, had said nothing. He proposed to put two intermediate questions to the machine. The first asks by how much the humidity exceeds the temperature, the second by how much the temperature exceeds the humidity. Each keeps the difference if it is positive and replaces it with zero otherwise. The operation is called <strong>ReLU</strong>.</p>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="How much the first input exceeds the second.">h₁</button> = <button type="button" data-term="The difference if it is positive, zero otherwise.">ReLU(x − y)</button> <br> <button type="button" data-term="How much the second input exceeds the first.">h₂</button> = <button type="button" data-term="The opposite comparison.">ReLU(y − x)</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
+        <p>The two units form a <strong>hidden layer</strong>, and their outputs are a new <strong>representation</strong> of the card. The card (1, 0) stays (1, 0) and the card (0, 1) stays (0, 1). The two with equal levers both become (0, 0). The final stage receives a plane in which the cards from Helion-9 occupy a single point, and a line separates them from the others.</p>
+        {{figura:piega}}
+        <p class="prompt">Choose a card with different levers and follow the four steps. Repeat with the same card without ReLU and observe the final sum.</p>
         <figure class="panel lab" data-lesson="mlp">
-          <div class="strip">The coordinates that reach the last neuron <span class="position"></span></div>
+          <div class="strip">Inside the hidden layer <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>Choose a card with different switch positions. Repeat the calculation without ReLU. What happens when the two differences are added? <a href="../#mlp">Open the standalone lab</a></figcaption>
+          <figcaption>With ReLU the final sum is 1 for the cards with different levers and 0 for the others. Without it, the sum is always 0. <a href="../#mlp">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:mlp}}
-        <details data-depth="2" open><summary>Why adding a matrix alone is not enough</summary>
-        <p>Without ReLU we get (x − y) + (y − x) = 0 for every card. More generally, composing two affine maps gives another affine map.</p>
-        <div class="eq">z = B(Ax + b) + d<br>= (BA)x + (Bb + d)</div>
-        <p>A single matrix and bias vector would suffice. A nonlinear operation such as ReLU between the two layers allows the network to represent more functions.</p>
+        <details data-depth="2" open><summary>Adding stages without ReLU</summary>
+          <p>A transformation that multiplies a vector by a table and adds constants is called affine. If the first stage calculates <i>h = Ax + b</i> and the second <i>z = Bh + d</i>, substitution gives</p>
+          <div class="eq">z = B(Ax + b) + d<br>= (BA)x + (Bb + d)</div>
+          <p>The two stages are equivalent to one, with other knobs, and the boundary is still a line. What changes matters is the operation in between, provided it is not itself affine.</p>
         </details>
+        <p>With two intermediate units all sixteen tables of two levers can be produced. With three levers two intermediate perceptrons produce 254 out of 256. The two missing ones ask whether the number of raised levers is even or odd, and with a third perceptron these are obtained too. In general, by adding units as needed, a hidden layer can produce any table (<a href="{{fonte:murphy1}}">Murphy, § 13.2.1</a>).</p>
+        <p>Those two questions had been thought of by the clerk. In the Mark I the connections between photocells and units were laid at random and the training did not touch them. With the backward calculation the middle layer can be corrected too, and the old distinction between what the device can express and what it manages to find becomes measurable.</p>
+        <p>We trained the network on the four cards starting a thousand times from random weights. Two units are enough to express the rule. The search gets there in 780 trials out of a thousand with the sigmoid and in 241 with ReLU, which lets no correction through where its answer is zero. With eight units the successful trials are 1,000 and 956. The units in excess make the search easier.</p>
+        {{figura:partenze}}
       </section>
       <section id="softmax">
-        <h2>Three verbs for a single line</h2>
-        <p>Let’s go back to the paper “il cane del vicino…”. We can have the network read the coordinates of the last words, arranged one after the other in a vector. The hidden layer combines them. At this point we ask the final layer for three scores, one for each of the three continuations admitted in the test.</p>
-        <p>A raw score, or <strong>logit</strong>, can be negative, and several scores can exceed one. <strong>Softmax</strong> turns them into probabilities by exponentiating each score and dividing by the sum of the exponentials.</p>
-        <div class="formula-box"><div class="eq"><button type="button" data-term="Probability of continuation i.">qᵢ</button> = <button type="button" data-term="Positive weight obtained from the zᵢ score.">exp(zᵢ)</button> / <button type="button" data-term="Sum of the weights of all continuations, including that choice.">∑ⱼ exp(zⱼ)</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
+        <h2>Three verbs for one place</h2>
+        <p>With the hidden layer the workshop returned to the <a href="../testo/#laboratorio">evening dispatches</a>. At the input the <a href="../testo/#tabella">rows of the table</a> that correspond to the last words read are placed side by side. The hidden layer combines them. At the output a single light is no longer enough, since after “il cane del vicino” many continuations are possible.</p>
+        <p>The final stage therefore produces a score for every entry, called a <strong>logit</strong>. The scores may be negative and their sum is subject to no constraint. To make probabilities of them, the exponential of each is calculated and divided by the total. This is the <strong>softmax</strong>, met in passing with the strips.</p>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="Probability of entry i.">qᵢ</button> = <button type="button" data-term="Positive weight obtained from the score of entry i.">exp(zᵢ)</button> / <button type="button" data-term="Sum of the weights of all the entries, including i.">∑ⱼ exp(zⱼ)</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
+        <p class="prompt">Set the score of “abbaia” to zero, then raise it while the other two stay still. Observe what happens to the probabilities you have not touched.</p>
         <figure class="panel lab" data-lesson="softmax">
-          <div class="strip">The surprise of “abbaia” <span class="position"></span></div>
+          <div class="strip">The place after “vicino” <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>Set the score for “abbaia” to zero. Then raise it, keeping the other two scores at zero. Even the probabilities of the two verbs you left alone change. <a href="../#softmax">Open the standalone lab</a></figcaption>
+          <figcaption>With equal scores each verb receives 1/3 and “abbaia” costs 1.585 bits. With score 1 it receives 57.6% and costs 0.796 bits. <a href="../#softmax">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:softmax}}
-        <details data-depth="2" open><summary>Does doubling weight double the probability?</summary>
-        <p>With equal scores each probability is 1/3. Seeing “abbaia” costs about 1.585 bits. If its score rises to ln 2 while the other two stay at zero, its probability becomes</p>
-        <div class="eq">q(abbaia) = 2/(2 + 1 + 1) = 1/2</div>
-        <p>The surprise falls to one bit. Doubling the unnormalised weight doubled the odds against each rival. The probability grew by a factor of only 1.5 because the denominator grew too.</p>
+        {{figura:verbi}}
+        <details data-depth="2" open><summary>Doubling the weight and doubling the probability</summary>
+          <p>If the score of “abbaia” rises from zero to ln 2, about 0.693, its exponential passes from 1 to 2 and the other two stay at 1.</p>
+          <div class="eq">q(abbaia) = 2/(2 + 1 + 1) = 1/2</div>
+          <p>The ratio to each rival has doubled. The probability has grown only by a half, from 1/3 to 1/2, since the total grows with the numerator. The surprise falls to one bit.</p>
+        </details>
+        <details data-depth="3"><summary>How many knobs for the dispatches</summary>
+          <p>A trigram model with ten entries has a hundred contexts, and nine free probabilities for each. This makes 900 numbers, and only a small part of them is observed in the four dispatches. A network that reads two words with rows of two coordinates, combines them in three hidden units and gives a score to every entry has far fewer.</p>
+          <div class="sheet"><table>
+            <thead><tr><th scope="col">Part</th><th scope="col">Calculation</th><th scope="col">Numbers</th></tr></thead><tbody>
+            <tr><th scope="row">Table of rows</th><td>10 · 2</td><td>20</td></tr>
+            <tr><th scope="row">Hidden layer</th><td>4 · 3 + 3</td><td>15</td></tr>
+            <tr><th scope="row">Scores</th><td>3 · 10 + 10</td><td>40</td></tr>
+            <tr><th scope="row">Total</th><td>20 + 15 + 40</td><td>75</td></tr>
+            </tbody></table></div>
+          <p>The saving has the price already met with the two diagonal tables. Seventy-five numbers cannot describe an arbitrary choice of nine hundred.</p>
         </details>
       </section>
       <section id="ottimizzatore">
-        <h2>Four examples, one step</h2>
-        <p>Narrow the question to “Is the word abbaia?” In a separate exercise we present three yeses and one no. To isolate the effect of an update we use the same score <i>w</i> for all four examples. The probability of yes is the sigmoid of <i>w</i>. Starting at zero, we assign half to each answer and spend one bit per example.</p>
-        <p>As with the <a href="../generazione/#errore">lighthouse lamp</a>, backpropagation takes us from the loss to the gradient. For the first “yes”, ½ falls short of the target by ½. Across the four examples, called a <strong>batch</strong>, the target frequency is 3/4. The gap is only ¼.</p>
+        <h2>One dispatch or four</h2>
+        <p>Rosenblatt corrected the machine after every figure. The workshop wondered whether it would be better to wait for the end of several dispatches and correct only once. To isolate the matter it was reduced to one question, whether the last word was “abbaia”, and to a single score <i>w</i> common to all the evenings. The probability announced is the sigmoid of <i>w</i>. On four evenings the answer was yes three times and no once.</p>
+        <p>Starting from zero, one half is announced and one bit is spent per evening. After the first yes the difference is one half, and the correction pushes as if the answer were always yes. Over the whole group, called a <strong>batch</strong>, the frequency of yes is 3/4 and the difference is reduced to a quarter.</p>
+        <p class="prompt">Compare the correction after the first yes with the one on the batch. Predict which leaves the lower mean cost, then try Adam.</p>
         <figure class="panel lab" data-lesson="ottimizzatori">
-          <div class="strip">What examples guide the step? <span class="position"></span></div>
+          <div class="strip">One correction, three ways <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>Compare the first update of the stochastic descent, called SGD, using an example or the group average. Then compare SGD and Adam on the same four examples. Measure the result on the same data. <a href="../#ottimizzatori">Open the standalone lab</a></figcaption>
+          <figcaption>The mean cost starts from one bit. It falls to 0.952 after the first yes, to 0.975 with the batch and to 0.935 with Adam. With other data the order may change. <a href="../#ottimizzatori">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:ottimizzatori}}
-        <details data-depth="2" open><summary>From the error signal to the new prediction</summary>
-        <p>For a binary target <i>y</i>, the derivative of the loss in bits with respect to the score is (q − y)/ln 2. For a batch with a shared score, replace <i>y</i> by the mean target. SGD subtracts the gradient times the learning rate, here 0.2.</p>
-        <div class="sheet"><table>
-          <tr><th scope="col">Training data</th><th scope="col">Gradient</th><th scope="col">New weight</th></tr>
-          <tr><th scope="row">First yes</th><td>−0.7213</td><td>0.1443</td></tr>
-          <tr><th scope="row">Batch</th><td>−0.3607</td><td>0.0721</td></tr>
-        </table></div>
-        <p>The first step on the group brings the probability of yes to about 0.518. For a yes we spend 0.949 bits, for a no about 1.053. The weighted average drops to about 0.975 bits. Average progress is compatible with a worsening on one of the examples.</p>
+        {{figura:spinta}}
+        <p>The first yes went further because it happened to agree with the majority. Had the first evening been that of the no, the same correction would have pushed the wrong way, and the mean cost would have risen to 1.056 bits. The correction on the batch is shorter and does not depend on the evening drawn. Correcting after a few examples chosen at random is called stochastic gradient descent, or <strong>SGD</strong>.</p>
+        <details data-depth="2" open><summary>The numbers of the three corrections</summary>
+          <p>For an answer <i>y</i>, zero or one, the slope of the cost in bits is (<i>q</i> − <i>y</i>)/ln 2. For the batch <i>y</i> is replaced by the mean of the answers. The rate is 0.2.</p>
+          <div class="sheet"><table>
+            <thead><tr><th scope="col">Correction</th><th scope="col">Slope</th><th scope="col">New w</th><th scope="col">Mean cost</th></tr></thead><tbody>
+            <tr><th scope="row">First yes</th><td>−0.7213</td><td>0.1443</td><td>0.952</td></tr>
+            <tr><th scope="row">First no</th><td>0.7213</td><td>−0.1443</td><td>1.056</td></tr>
+            <tr><th scope="row">Batch</th><td>−0.3607</td><td>0.0721</td><td>0.975</td></tr>
+            <tr><th scope="row">Adam</th><td>−0.3607</td><td>0.2000</td><td>0.935</td></tr>
+            </tbody></table></div>
+          <p>The minimum is reached when the probability announced is 3/4, with <i>w</i> = ln 3, about 1.099. The cost is then 0.811 bits, the entropy of the answers, and no correction can go below it.</p>
         </details>
-        <details data-depth="3"><summary>Why does Adam take a different step?</summary>
-        <p>Adam keeps two moving averages per weight, one of gradients and one of squared gradients. After correcting for initialisation at zero, it divides the first by the square root of the second plus a small positive constant.</p>
-        <p>At the first step the two correct averages are <i>g</i> and <i>g²</i>. If <i>g</i> is far from zero, the ratio is close to +1 or −1. Here the new weight is about 0.2. A one-step comparison is not enough to choose the optimizer for a new task.</p>
+        <details data-depth="3"><summary>The correction of Adam</summary>
+          <p>For every weight Adam keeps a moving average of the slopes and one of their squares, corrects them for the start from zero and divides the first by the root of the second (<a href="{{fonte:arxiv1412_6980}}">Kingma and Ba</a>). At the first step the two averages are <i>g</i> and <i>g</i>², and the ratio is 1 or −1. The displacement equals the rate, whatever the size of the slope. The advantage observed here depends on a rate that is small compared with the distance from the minimum, and a single step does not allow one method to be preferred to another.</p>
         </details>
       </section>
       <section id="vettori">
-        <h2>Neighbours in what sentences?</h2>
-        <p>Previously we chose two coordinates for each word by hand. Now we will learn them from three dictionary cards. Both “cane” and “cani” are paired with “abbaia”, and “gatto” with “miagola”. Here the task is to associate each animal with a dictionary entry for its sound. Grammatical agreement comes later.</p>
-        <p>In the Word2Vec <em>skip-gram</em> model we predict a context word from an input word. The input word’s row in a table is its <strong>embedding</strong>. Take its dot product with each candidate context vector and pass the scores through softmax.</p>
+        <h2>The puppy and the cat</h2>
+        <p>There remained the table of rows, written by hand. If the error signal passes through the hidden layer it can also reach the input, and correct the coordinates of the word just read. The clerk wished to see it on the case that had stopped him. On the evenings that followed it had been read that the neighbour’s puppy, “cucciolo”, barked, as did the dog, “cane”, and that the cat, “gatto”, miaowed.</p>
+        <p>Set the hidden layer aside and ask every noun to predict the verb that accompanies it. Every noun has a row of two coordinates, every verb another. The score is the sum of the products of corresponding coordinates, and softmax turns it into a probability. This is the simplest form of the skip-gram model, proposed by Tomas Mikolov and his colleagues (<a href="{{fonte:arxiv1301_3781}}">Mikolov and others, 2013</a>; <a href="{{fonte:murphy1}}">Murphy, § 20.5.2.2</a>). The row of a word is called its <strong>embedding</strong>.</p>
+        <p class="prompt">Query “cucciolo” and follow the name of the nearest entry during the ten corrections. Note the step at which it changes.</p>
         <figure class="panel lab" data-lesson="vettori">
-          <div class="strip">A map built with examples <span class="position"></span></div>
+          <div class="strip">The rows found by the machine <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>Follow the coordinates of “cane”, “cani” and “gatto” as the model learns. Compare predictions before and after training. Find two words used in the same context. <a href="../#vettori">Open the standalone lab</a></figcaption>
+          <figcaption>At the start “cucciolo” is nearer to “gatto”. After ten corrections it is beside “cane” and the cost of “abbaia” has fallen from 1.074 to 0.170 bits. <a href="../#vettori">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:vettori}}
-        <p>The error on the observed context can now also change the input line. Words with similar uses receive similar corrections, but their distance depends on the initial data and weights. With only two contexts it would be risky to attribute to a coordinate the general meaning of “animal” or “plural”.</p>
+        {{figura:mappa}}
+        <p>The initial rows were arbitrary, and “cucciolo” lay 0.361 from “gatto” and 0.400 from “cane”. After ten corrections the distances are 1.818 and 0.284. Nobody had told the machine that a puppy may be a dog. The two entries had to predict the same verb and received corrections in the same direction.</p>
+        <p>The director asked what was gained by it. Suppose that the register contains “cane” four times with “abbaia” and four with “corre”, runs, “gatto” four times with “miagola” and four with “salta”, jumps, and “cucciolo” only twice, always with “abbaia”. If every noun has its own scores, separate from those of the others, the verbs never read after “cucciolo” remain equal. With rows of two coordinates, after twenty-five corrections “corre” receives 34.5% on average and “salta” 6.5%. The dog has given credit to the puppy.</p>
+        {{figura:prestito}}
+        <p>The credit has an expiry date. By continuing on the same eighteen pairs the machine learns that in the register the puppy barks and nothing else. After two hundred corrections “corre” is at 0.7%. As with the <a href="../apprendimento/#prova">curves that were too faithful</a>, it is the evenings kept aside that say when to stop.</p>
+        <details data-depth="3"><summary>What a coordinate means</summary>
+          <p>With one box for each entry every number has a single owner. In the rows that are learnt a word occupies all the coordinates and every coordinate serves all the words. The two manners are called local and distributed encoding (<a href="{{fonte:floreano}}">Floreano and Mattiussi, § 3.5</a>). It would be imprudent to read “animal” in the first coordinate and “barks” in the second. If the rows of the nouns and those of the verbs are rotated together the products stay the same, and with them all the predictions. The meaning lies in the relative positions, and these depend on the data and on the starting point.</p>
+        </details>
+        <p>By now the machine read the last two words of every dispatch, with rows it had found by itself. One evening the keeper wrote “i cani del vicino in fondo alla strada”, the neighbour’s dogs at the end of the street, and the telegraph broke off. In the window there remained “alla” and “strada”. Of the subject, which would have decided the verb, no trace was left. Widening the window meant adding knobs for every further word. The director asked whether the machine could not keep a note instead while it read.</p>
       </section>
       <section id="verifica">
-        <h2>Test the ideas</h2>
-        <p>Explain your reasoning before choosing an answer. If you get stuck, use the hint or open the worked solution.</p>
-        <div class="quiz" data-hint="What intervention changes the available representations?">
-          <h3>Basic · The limit of the line</h3>
-          <p>A perceptron misclassifies one of the four XOR inputs. Which change lets the model classify all four correctly?</p>
-          <div class="tools js"><button>A smaller step</button><button data-ok>Two comparisons with ReLU</button><button>More copies of the cards</button></div>
+        <h2>Exercises on the machine</h2>
+        <div class="quiz" data-hint="Draw the four corners and mark those that are lit.">
+          <h3>I. A table for the line</h3>
+          <p>Which of these rules is beyond the reach of a single perceptron?</p>
+          <div class="tools js"><button>Humidity high and temperature low</button><button data-ok>The two measurements are equal</button><button>At least one measurement is low</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Worked solution</summary><p>With the two positive differences the sum distinguishes equal and different commands. Repeating the data leaves the geometric limit unchanged.</p></details>
+          <details><summary>Worked solution</summary><p>The cards with equal measurements lie on a <a href="#xor">diagonal</a>. In the first rule a single card is lit, in the third a single one is unlit.</p></details>
         </div>
-        <div class="quiz" data-hint="Eliminate only negative values.">
-          <h3>Intermediate · The deleted signal</h3>
-          <p>If x = 0 and y = 1, which signals reach the sum after the two ReLU ?</p>
+        <div class="quiz" data-hint="Remove only the negative values.">
+          <h3>II. The middle layer</h3>
+          <p>If x = 0 and y = 1, which values leave the two ReLUs?</p>
           <div class="tools js"><button>(−1, 1)</button><button>(1, 0)</button><button data-ok>(0, 1)</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Worked solution</summary><p>The differences are −1 and 1. The first signal becomes zero, the second goes unchanged.</p></details>
+          <details><summary>Worked solution</summary><p>The differences are −1 and 1. The first becomes zero, the second passes. This can be checked in the <a href="#strati">lab</a>.</p></details>
         </div>
-        <div class="quiz" data-hint="Each exponential acquires the same factor.">
-          <h3>Intermediate · The same increase for everyone</h3>
-          <p>I'll add 2 to all the scores before softmax. How does the probability of “abbaia” change?</p>
-          <div class="tools js"><button data-ok>It stays the same</button><button>It rises</button><button>It falls</button></div>
+        <div class="quiz" data-hint="Every exponential gains the same factor.">
+          <h3>III. The same increase for all</h3>
+          <p>2 is added to all the scores before softmax. What happens to the probability of “abbaia”?</p>
+          <div class="tools js"><button data-ok>It stays the same</button><button>It increases</button><button>It decreases</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Worked solution</summary><p>The same factor exp(2) multiplies the numerator and every term in the denominator. It cancels out.</p></details>
+          <details><summary>Worked solution</summary><p>The factor exp(2) appears in the numerator and in every term of the <a href="#softmax">sum</a>, and cancels.</p></details>
         </div>
-        <div class="quiz" data-hint="Compare q to the average target.">
-          <h3>Advanced · A balanced batch</h3>
-          <p>With two yes and two no, what average gradient would we have at the initial zero score?</p>
+        <div class="quiz" data-hint="Compare the probability announced with the mean of the answers.">
+          <h3>IV. Two yes and two no</h3>
+          <p>With two yes and two no, what mean slope is found starting from w = 0?</p>
           <div class="tools js"><button>Positive</button><button data-ok>Zero</button><button>Negative</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Worked solution</summary><p>The derivatives of yes and no are compensated. Individual examples still have a loss of one bit each.</p></details>
+          <details><summary>Worked solution</summary><p>The announcement is 1/2 and so is the mean of the answers. The slopes cancel, although every evening still costs <a href="#ottimizzatore">one bit</a>.</p></details>
         </div>
         <div class="row js"><output id="score">0 of 4 solved</output><button id="retry">Retry exercises</button></div>
       </section>
       <section id="letture">
-        <h2>Further reading</h2>
-        <p>We learned to change the coordinates of a word. However, the fixed window predictor remains bound to the positions we pass on to him. If the subject slips out of the field of vision, he loses all direct track. In the next chapter we will entrust him with a new task, keep a note while he reads.</p>
+        <h2>A problem and the sources</h2>
         <div class="bridge">
-          <h3>Further challenge</h3>
-          <p>In a block y = x + F(x), branch F has zero derivative. How much gradient passes through?</p>
-          <details><summary>Check your reasoning</summary><p>The derivative of y with respect to x is one. The gradient passes unchanged through the shortcut. Compare with purely sequential layers.</p></details>
-          <p><a href="../mathematica/#voce-jacobiana">Glossary entry</a> · <a href="../visione/#resnet">Residual blocks</a></p>
+          <h3>Three levers</h3>
+          <p>The light must come on when an odd number of three levers is raised. Show that a single perceptron is not enough. Then build the rule with three intermediate perceptrons, which answer to “at least one”, “at least two” and “all three”.</p>
+          <details><summary>Compare your reasoning</summary><p>With the third lever kept down the rule of the four cards is found again, which no line can produce. With three intermediate perceptrons calculate the first answer, minus the second, plus the third. With zero, one, two and three levers raised the result is 0, 1, 0, 1. The light comes on when it reaches one half.</p></details>
+          <p><a href="../mathematica/#voce-softmax">Glossary entry</a> · <a href="../visione/#resnet">Networks with many layers</a></p>
         </div>
+        <h3>Historical notes and further reading</h3>
+        <p>The counts of the tables up to four levers were made again by enumeration and agree with those of the <a href="{{fonte:oeisSoglie}}">encyclopedia of integer sequences</a>. The machine with the knobs starts from zero and reads the cards in the order of the table. The repeated trials use initial weights between −1 and 1 and twenty thousand corrections on the batch with rate 0.5 for the hidden layer, weights between −0.3 and 0.3 and rate 0.75 for the credit given by the dog. The workshop, the pump and the dispatches are constructions of Eidra.</p>
         <ul class="sources">
-          <li><a href="{{fonte:mackay}}">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Chapters 39, 40 and 44. The neuron as a classifier, its limitations and learning in multilayer networks.</li>
-          <li><a href="{{fonte:murphy1}}">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. §§ 8.4, 10.3, 13.2–13.4 and 20.5. Stochastic descent, multiple classes, backpropagation and word vectors.</li>
-          <li><a href="{{fonte:murphy2}}">K. P. Murphy · <i>Probabilistic Machine Learning, Advanced Topics</i></a>. §§ 16.2.1–16.2.2 and 16.3.1. Linear layers, activation functions and multilayer networks.</li>
-          <li><a href="{{fonte:arxiv1301_3781}}">Mikolov and colleagues · Word2Vec</a></li>
-          <li><a href="{{fonte:arxiv1412_6980}}">Kingma and Ba · Adam</a></li>
+          <li><a href="{{fonte:markone1960}}"><i>Mark I Perceptron Operators’ Manual</i> (Cornell Aeronautical Laboratory, 1960)</a>. The units, the motors and training by error correction.</li>
+          <li><a href="{{fonte:rosenblatt1958}}">F. Rosenblatt · <i>The Perceptron, A Probabilistic Model for Information Storage and Organization in the Brain</i> (1958)</a>. The article that introduced the name.</li>
+          <li><a href="{{fonte:mackay}}">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Chapter 39 on the neuron as a classifier, chapter 40 on its capacity.</li>
+          <li><a href="{{fonte:floreano}}">D. Floreano, C. Mattiussi · <i>Bio-Inspired Artificial Intelligence</i></a>. § 3.5 on the encoding of signals, § 3.8 on hidden layers, § 3.11 on the Mark I.</li>
+          <li><a href="{{fonte:murphy1}}">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. § 10.2.5 on Rosenblatt’s rule, § 13.2 on layers, § 20.5.2 on word vectors.</li>
+          <li><a href="{{fonte:arxiv1301_3781}}">T. Mikolov and others · <i>Efficient Estimation of Word Representations in Vector Space</i> (2013)</a>. The skip-gram model.</li>
+          <li><a href="{{fonte:arxiv1412_6980}}">D. P. Kingma, J. Ba · <i>Adam, A Method for Stochastic Optimization</i></a>. The method of correction used in the lab.</li>
         </ul>
         <p><a href="#inizio">Back to the top</a> · <a href="../#libro">Book contents</a></p>
-        <nav class="step-nav" aria-label="Chapters"><a href="../testo/">08 · From text to prediction</a><a class="button primary" href="../memoria/">10 · Memory in a sequence</a></nav>
+        <nav class="step-nav" aria-label="Chapters"><a href="../testo/">08 · From text to prediction</a><a class="button primary" href="../memoria/">10 · The memory of a sequence</a></nav>
       </section>
     </article>
   </div>

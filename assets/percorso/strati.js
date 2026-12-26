@@ -257,7 +257,7 @@ lab({
 lab({
   id: 'vettori',
   name: copy.vettoriTitle,
-  control: [copy.queryWord, ['cane', 'cani', 'gatto']],
+  control: [copy.queryWord, ['cane', 'cucciolo', 'gatto']],
   intro: copy.vettoriIntro,
   question: copy.vettoriQuestion,
   instructions: copy.vettoriInstructions,
@@ -279,7 +279,7 @@ lab({
         [0.3, 0.1],
         [-0.3, -0.1],
       ];
-    const names = ['cane', 'cani', 'gatto'];
+    const names = ['cane', 'cucciolo', 'gatto'];
     return series(11, (step) => {
       const red = words.map((x) => softmax(out.map((w) => w[0] * x[0] + w[1] * x[1])));
       const z = words[idx],

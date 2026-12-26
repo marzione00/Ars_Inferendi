@@ -81,6 +81,14 @@ La regola n₁/N segue [Good](https://www.ling.upenn.edu/courses/cogs502/GoodTur
 
 La prova sui sette capitoli usa i manoscritti italiani del commit `45b62e8`, dalla sezione di apertura alle letture. Si tolgono formule, tabelle, segnaposto e barra di navigazione, si riducono le lettere in minuscolo e si considera parola ogni sequenza di lettere. Si ottengono 33.900 parole, 4.435 voci e 2.132 voci uniche. I mescolamenti sono duecento per ogni lunghezza del registro. Nell’ordine dei capitoli i primi sei annunciano 6,77% di parole nuove e il settimo ne contiene 8,50%.
 
+## Rosenblatt e la macchina delle manopole
+
+Le notizie sul Mark I seguono il [manuale d’uso](https://apps.dtic.mil/sti/tr/pdf/AD0236965.pdf) del Cornell Aeronautical Laboratory, datato 15 febbraio 1960, consultato attraverso un riassunto automatico. I sedici minuti per un giro sono ricavati dalla velocità indicata, circa un sedicesimo di giro al minuto alla tensione piena di 50 volt. I motori e i potenziometri sono descritti anche da Floreano e Mattiussi, § 3.11. Dell’[articolo del 1958](https://homepages.math.uic.edu/~lreyzin/papers/rosenblatt58.pdf) si è veduta soltanto l’apertura, e per il principio della correzione si segue Murphy, § 10.2.5.
+
+Le tabelle realizzabili da una somma pesata sono state enumerate con pesi interi fra −5 e 5 e sono 4, 14, 104 e 1.882 da una a quattro leve, come nella [successione A000609](https://oeis.org/A000609). Le 254 tabelle ottenibili con due percettroni intermedi e tre leve provengono dalla stessa enumerazione. La macchina delle manopole parte da zero, sposta ogni volta di una tacca e accende la spia quando il punteggio è almeno zero.
+
+Le prove sullo strato nascosto sono mille per ogni caso, con pesi iniziali fra −1 e 1, tasso 0,5 e ventimila correzioni sul gruppo. Le medie sul credito fra «cane» e «cucciolo» riguardano mille partenze fra −0,3 e 0,3, tasso 0,75 e diciotto coppie.
+
 ## Letture di raccordo
 
 Nell’[indice di MacKay](https://www.inference.org.uk/mackay/itila/toc.html) i capitoli 2 e 4 permettono di preparare il passaggio dalle distribuzioni ai codici. I capitoli 8–10 riguardano dipendenza e canali. Per le parti IV e VI si leggano insieme i capitoli 31, 33 e 43, dedicati rispettivamente ai modelli di Ising, ai metodi variazionali e alle macchine di Boltzmann. Il capitolo 41 offre il collegamento con l’apprendimento come inferenza. Per gli sviluppi moderni affiancare i due volumi di Murphy e il lavoro originale del modello discusso.

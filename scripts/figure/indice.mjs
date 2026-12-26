@@ -6,6 +6,7 @@ import { winds } from './vento.mjs';
 import { centres } from './centri.mjs';
 import { backward } from './ritroso.mjs';
 import { dispatches } from './dispacci.mjs';
+import { knobs } from './manopole.mjs';
 import { physics } from './fisica.mjs';
 import assert from 'node:assert/strict';
 import { escape } from '../../assets/solidi.js';
@@ -23,6 +24,7 @@ export const plates = {
   ...centres,
   ...backward,
   ...dispatches,
+  ...knobs,
   ...first,
   ...physics,
   ...chapters,
