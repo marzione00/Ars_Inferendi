@@ -1,4 +1,4 @@
-<meta name="description" content="Why one sets out to look for a document, how much a piece of news is worth before it is read, and when it is better to stop inquiring. The active inference of Karl Friston.">
+<meta name="description" content="How a room stays dry, why one sets out to look for a document, how much a piece of news is worth before it is read, and when it is better to stop inquiring. The active inference of Karl Friston.">
 <header class="cover">
     <div>
       <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; Chapter 15</p>
@@ -19,6 +19,8 @@
         <nav aria-label="Contents">
           <a href="#lettura">The flight of the owl</a>
           <a href="#umido">A room too damp</a>
+          <a href="#parete">Between the air and the notebook</a>
+          <a href="#omeostasi">The room that stays dry</a>
           <a href="#depositi">Two depots and a register</a>
           <a href="#indizio">The value of the first stage</a>
           <a href="#almanacco">The die and the almanac</a>
@@ -71,6 +73,56 @@
           <div class="eq">F = −E[log₂ P(o, s)] − H(Q) = KL(Q ∥ P(s)) + E[−log₂ P(o ∣ s)]</div>
           <p>In the first form the opening term takes the place of the mean energy of a body and the second that of its entropy, by the analogy met in the <a href="../informazione/#microstati">first chapter</a>. In the second one reads a price for the belief that had to be changed and one for the observation poorly explained. The equations are those of statistical physics. Here they describe the beliefs of an observer, and the authors warn against looking in them for the energy of the particles (box 3.2).</p>
         </details>
+      </section>
+      <section id="parete">
+        <h2>Between the air and the notebook</h2>
+        <p>The keeper seldom went out. Of the air she knew what the hygrometer told her, and over the air she had power only through the stove. Every morning she wrote “damp” or “dry” in a notebook. The director wished to know how much of that air had reached the paper.</p>
+        {{figura:parete}}
+        <p>The hygrometer was wrong once in ten, and once in ten the keeper was wrong in copying it. If the air is damp on half the days, the reading reveals 0.531 bits of it and the notebook 0.320. At every transcription something can be lost, and nothing is added.</p>
+        <p>Consider now only the mornings on which the hygrometer showed “damp”. In nine out of ten the notebook records “damp”, whether the air was really so or not. Once the reading is known, the air says nothing more about the notebook, nor the notebook about the air.</p>
+        <div class="formula-box"><div class="eq">I(<button type="button" data-term="The external states, here the air of the room.">X</button>; <button type="button" data-term="The internal states, here what the keeper has written in the notebook.">M</button> ∣ <button type="button" data-term="The blanket. The sensory state S is the reading of the hygrometer, the active state A is the stove, lit or unlit.">S, A</button>) = 0</div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
+        <p>The hygrometer and the stove form the <strong>Markov blanket</strong> of the keeper. The term comes from the studies of Judea Pearl and denotes the variables that, once known, make everything beyond them superfluous. Active inference distinguishes in it the sensory states, through which the world acts on the observer, and the active states, through which the observer acts on the world. A system able to maintain itself must be in some measure separate from what surrounds it, and the blanket expresses that separation in terms of probability (<a href="{{fonte:parr2022}}">Parr, Pezzulo and Friston, § 3.2</a>).</p>
+        <p class="prompt">Make the hygrometer worse until it is useless. Predict which of the three numbers stays still.</p>
+        <figure class="panel lab" data-lesson="parete">
+          <div class="strip">The air, the reading, the notebook <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>The slider is the error of the hygrometer. The error of the transcription stays at 10%. <a href="../#parete">Open the standalone lab</a></figcaption>
+        </figure>
+        {{nota:parete}}
+        <details data-depth="2" open><summary>Two errors of ten per cent</summary>
+          <p>The notebook disagrees with the air when only one of the two steps has gone wrong, with probability 2 · 0.1 · 0.9 = 0.18. The air is worth one bit, and of it there arrive</p>
+          <div class="eq">1 − H(0.1) ≈ 0.531<br>1 − H(0.18) ≈ 0.320</div>
+        </details>
+        <p>The property is statistical, and a blanket can be found even around a thermometer hung on the wall. In 2022 Jelle Bruineberg and three colleagues proposed two different names, one for the instrument of Pearl, the other for the real boundary that one would like to grant to an organism. The passage from the first to the second, in their judgement, needs assumptions that the mathematics alone does not provide (<a href="{{fonte:bruineberg2022}}">Bruineberg and others</a>).</p>
+      </section>
+      <section id="omeostasi">
+        <h2>The room that stays dry</h2>
+        <p>A dry room does not remain so by itself. In the depot the damp came in one night in seven, and without a stove it left just as slowly. After some weeks the damp mornings were one half.</p>
+        <p>The keeper, who now had an exact hygrometer, lit the stove at every reading of “damp”, and the next morning the room was dry. With this rule the damp mornings fall to one in eight. It is the frequency she expected.</p>
+        {{figura:veglia}}
+        <p>Let π be the frequency of the readings and P the prediction. The mean surprise of a morning is divided into two parts.</p>
+        <div class="formula-box"><div class="eq">E[−log₂ P(o)] = <button type="button" data-term="Entropy of the readings. It measures how much the room varies from one morning to the next.">H(π)</button> + <button type="button" data-term="Distance between what happens and what one expects.">KL(π ∥ P)</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
+        <p>Without a stove the keeper would pay 1.596 bits a morning. With the stove she pays 0.544, all of entropy, because the distance has vanished. The room varies less, and the prediction has come true.</p>
+        {{figura:regimi}}
+        <p>To keep within narrow limits what one depends on is called <strong>homeostasis</strong>. For the theory an organism lasts as long as its observations remain among those proper to it, and the most common example is the temperature of the body. The prediction is written in what that organism is, and action confirms it every day (§§ 3.3 and 10.10). When a system preserves by itself an order of this kind, one speaks of <strong>self-organisation</strong>.</p>
+        <p class="prompt">Compare the stove unlit, lit four times in seven and always lit. Read which of the two parts vanishes.</p>
+        <figure class="panel lab" data-lesson="omeostasi">
+          <div class="strip">Damp mornings and dry mornings <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>The damp always comes in one night in seven. What changes is how promptly it is driven out. <a href="../#omeostasi">Open the standalone lab</a></figcaption>
+        </figure>
+        {{nota:omeostasi}}
+        <details data-depth="2"><summary>From one night in seven to one morning in eight</summary>
+          <p>Let <i>r</i> be the probability that a damp room is dry the next morning. In the long run arrivals and departures balance, and the frequency <i>u</i> of the damp mornings satisfies</p>
+          <div class="eq">(1 − u) · 1/7 = u · r<br>u = 1 / (1 + 7r)</div>
+          <p>With <i>r</i> = 1/7 the damp mornings are 1/2, with <i>r</i> = 4/7 they are 1/5, with <i>r</i> = 1 they are 1/8.</p>
+        </details>
+        <details data-depth="3"><summary>A calm that has to be paid for</summary>
+          <p>The order of the room does not contradict the second law. The wood that is burnt gives up heat to the outside, and the <a href="../informazione/#microstati">entropy</a> missing from the keeper’s readings is more than made up for by that produced outside. A system of this kind lives by a continual exchange, far from equilibrium, and on the day the wood runs out it goes back to one half damp mornings.</p>
+          <p>To reduce mean surprise and to reduce entropy are two distinct ends, as the authors also warn (note 2 to ch. 3). The first depends on what one expects, the second only on what happens.</p>
+        </details>
+        <p>There is a well-known objection. A walled-up room, always dry, would cost 0.193 bits a morning. If only the surprise of the moment counted, a prudent creature would shut itself in the dark and never come out again. The answer of the theory is that one also lives by future observations, and that to reach the preferred ones it is often necessary to go and look for them.</p>
+        <p>Whoever lights the stove when the hygrometer shows “damp” makes a remedy. Whoever lights it before the rain prevents, and to do so must weigh readings not yet made. In physiology one then speaks of allostasis. At Mneme that kind of reckoning fell every morning to a messenger.</p>
       </section>
       <section id="depositi">
         <h2>Two depots and a register</h2>
@@ -206,10 +258,11 @@
           <p><a href="../mathematica/#voce-energia-libera">Glossary entry</a> · <a href="../azioni/#lettura">Learning from rewards</a> · <a href="../informazione/#lettura">Where the story had begun</a></p>
         </div>
         <h3>Historical notes and further reading</h3>
-        <p>From the 2016 study are taken the maze, the two moves, the starting counts and the order of magnitude of the preferences. Here the preferences are in bits and the reward is certain, so that every calculation can be done again by hand. Active inference has ambitions wider than those told here, and also includes the way an organism keeps itself alive. That part is left out of the chapter. The keeper, the messenger, the depots and the copyist belong to the story of Eidra.</p>
+        <p>From the 2016 study are taken the maze, the two moves, the starting counts and the order of magnitude of the preferences. Here the preferences are in bits and the reward is certain, so that every calculation can be done again by hand. The way an organism keeps itself alive is reduced to a room with two states and its keeper. The frequencies of the damp nights and the errors of the hygrometer are chosen for the example. The keeper, the messenger, the depots and the copyist belong to the story of Eidra.</p>
         <ul class="sources">
           <li><a href="{{fonte:friston2016}}">K. Friston, T. FitzGerald, F. Rigoli, P. Schwartenbeck, J. O’Doherty, G. Pezzulo · <i>Active Inference and Learning</i> (2016)</a>. § 2.3 on the two free energies, § 4 on the maze, § 5 on habits, § 6 on what the theory does not predict.</li>
-          <li><a href="{{fonte:parr2022}}">T. Parr, G. Pezzulo, K. J. Friston · <i>Active Inference</i> (2022)</a>. §§ 2.5–2.8 on perception, action and expected free energy, § 7.3 on the maze, § 10.7 on the comparison with utility.</li>
+          <li><a href="{{fonte:parr2022}}">T. Parr, G. Pezzulo, K. J. Friston · <i>Active Inference</i> (2022)</a>. §§ 2.5–2.8 on perception, action and expected free energy, §§ 3.2 and 3.3 on the Markov blanket and mean surprise, § 7.3 on the maze, § 10.10 on homeostasis, § 10.7 on the comparison with utility.</li>
+          <li><a href="{{fonte:bruineberg2022}}">J. Bruineberg, K. Dołęga, J. Dewhurst, M. Baltieri · <i>The Emperor’s New Markov Blankets</i> (2022)</a>. The difference between a statistical instrument and a real boundary.</li>
           <li><a href="{{fonte:mackay}}">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. § 33.1 on variational free energy, chapter 36 on the value of information in view of a choice.</li>
         </ul>
         <p><a href="#inizio">Back to the top</a> · <a href="../#libro">Book contents</a></p>

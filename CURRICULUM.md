@@ -53,7 +53,7 @@ Un rinvio ai libri accompagna il passaggio che sostiene e indica una sezione, po
 | 12 | Le quattro frasi di prova spedite con 43 cifre, il prezzo del modello, l’esperimento sul posto dell’ultima parola | MacKay, §§ 6.1 e 6.2 · M1, § 15.7.2 · M2, § 22.4.1 · PW, § 13.1 |
 | 13 | Il piccolo GPT misurato sulla memoria del 1946, la lunghezza alla quale la cache raggiunge i pesi, tutte le tabelle arrotondate da otto a due cifre | MacKay, § 28.3 · M1, §§ 13.6.2 e 15.6 · PW, § 24.1 |
 | 14 | L’effetto dello stesso giudice su una domanda nota e su una ignota, la soglia per astenersi, il valore del nastro | MacKay, cap. 36 · M1, §§ 5.1 e 15.7.2 · M2, § 35.3.4 · FM, §§ 1.19.3 e 6.6.3 |
-| 15 | Il labirinto con l’indizio ricalcolato in bit, la soglia che la curiosità non sposta, l’almanacco che distrae, i viaggi a vuoto dovuti all’abitudine | PPF, §§ 2.5–2.8, 7.3 e 10.7 · MacKay, § 33.1 e cap. 36 |
+| 15 | Quanto dell’aria arriva al quaderno attraverso la coperta di Markov, la sorpresa media di una stanza tenuta asciutta, il labirinto con l’indizio ricalcolato in bit, la soglia che la curiosità non sposta, l’almanacco che distrae, i viaggi a vuoto dovuti all’abitudine | PPF, §§ 2.5–2.8, 3.2, 3.3, 7.3, 10.7 e 10.10 · MacKay, § 33.1 e cap. 36 |
 
 Per le posizioni rotanti, le query raggruppate, la cache, LoRA, DPO, il recupero dei documenti e il campionamento nucleus i cinque libri non offrono una trattazione. I capitoli 12, 13 e 14 rinviano agli articoli originali.
 

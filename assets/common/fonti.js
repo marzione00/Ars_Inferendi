@@ -38,6 +38,7 @@ export const links = Object.freeze({
   elman1991: 'https://www.coli.uni-saarland.de/~crocker/Teaching/Connectionist/ML91-Elman.pdf',
   burks1946: 'https://www.cs.unc.edu/~adyilie/comp265/vonNeumann.html',
   friston2016: 'https://doi.org/10.1016/j.neubiorev.2016.06.022',
+  bruineberg2022: 'https://doi.org/10.1017/S0140525X21002351',
   parr2022: 'https://doi.org/10.7551/mitpress/12441.001.0001',
   thompson1997: 'https://gwern.net/doc/ai/1997-thompson.pdf',
   fisher1925: 'https://doi.org/10.1017/S0305004100009580',

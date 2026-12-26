@@ -4,7 +4,7 @@ Generato da `npm run inventory`. Le parti seguono il [progetto del libro](CURRIC
 
 ## Consistenza di una edizione
 
-Le due lingue hanno ciascuna una pagina iniziale, 15 capitoli e 8 percorsi complementari. I testi includono 92 esercizi di capitolo, 23 copertine e 237 figure interne. Ogni edizione offre 60 laboratori del libro e 24 complementari, per un totale di 84 con altrettante schede In bit. I 7 approfondimenti propongono 21 casi riproducibili.
+Le due lingue hanno ciascuna una pagina iniziale, 15 capitoli e 8 percorsi complementari. I testi includono 92 esercizi di capitolo, 23 copertine e 240 figure interne. Ogni edizione offre 62 laboratori del libro e 24 complementari, per un totale di 86 con altrettante schede In bit. I 7 approfondimenti propongono 21 casi riproducibili.
 
 La macchina ripropone bayes, regressione, alberi, gruppi, cnn, attenzione, completa. Il conteggio li include una volta sola. L’identificatore `vettori` indica due lezioni autonome, sugli embedding in `strati` e sulle matrici in `mathematica`. Per i rimandi si usa la coppia pagina e identificatore.
 
@@ -69,7 +69,7 @@ I confronti statici derivati dalle simulazioni riguardano bayes, mutua, teste, a
 | [Alla scala degli LLM](https://marzione00.github.io/Ars_Inferendi/scala/) · [EN](https://marzione00.github.io/Ars_Inferendi/en/scala/) | dimensioni, rope, cache, gqa, esperti, quantizzazione | quaranta, memoria, preventivo, lancette, ricalcolo, sorpasso, rastrelliera, turni, griglia, precisioni | bilancio |
 | [Imparare a scegliere](https://marzione00.github.io/Ars_Inferendi/azioni/) · [EN](https://marzione00.github.io/Ars_Inferendi/en/azioni/) | qlearning, corridoio, policy | scatole, partite, rotte, pazienza, scia, banchine, ottimismo, riferimenti, consiglieri, anticipo | — |
 | [Dal testo all’assistente](https://marzione00.github.io/Ars_Inferendi/assistente/) · [EN](https://marzione00.github.io/Ars_Inferendi/en/assistente/) | sft, lora, rlhf, dpo, rag, verifica | cellette, coperta, tiro, adattatore, lusinga, rapporto, schedario, verdetti, rifiuto, delegati | — |
-| [Agire per sapere](https://marzione00.github.io/Ars_Inferendi/curiosita/) · [EN](https://marzione00.github.io/Ars_Inferendi/en/curiosita/) | credenza, indizio, almanacco, abitudine | civetta, conca, stufa, moli, tappe, trequarti, dado, distrazione, mattine, ritardo, rovescio, impieghi | — |
+| [Agire per sapere](https://marzione00.github.io/Ars_Inferendi/curiosita/) · [EN](https://marzione00.github.io/Ars_Inferendi/en/curiosita/) | credenza, parete, omeostasi, indizio, almanacco, abitudine | civetta, conca, stufa, parete, veglia, regimi, moli, tappe, trequarti, dado, distrazione, mattine, ritardo, rovescio, impieghi | — |
 
 ### Strumenti trasversali
 

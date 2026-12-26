@@ -1,7 +1,19 @@
 // Il capitolo 15 viene ricalcolato da un modello esplicito, senza usare le formule del laboratorio.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { belief, confidence, dates, day, limit, wasted } from '../assets/percorso/curiosita.js';
+import { diary } from '../scripts/figure/messaggera.mjs';
+import {
+  belief,
+  carried,
+  confidence,
+  dates,
+  day,
+  limit,
+  room,
+  stoves,
+  wasted,
+  weeks,
+} from '../assets/percorso/curiosita.js';
 
 const near = (a, b, tol = 1e-9) => assert.ok(Math.abs(a - b) <= tol, a + ' ≠ ' + b);
 const log = Math.log2;
@@ -23,6 +35,61 @@ near(belief(0.75).total, 1);
 near(belief(0).total, 3);
 near(-log(7 / 8), 0.193, 5e-4);
 near(3 + log(7 / 8), 2.807, 5e-4);
+
+// La coperta. Le informazioni si ricavano dalla distribuzione congiunta di aria, lettura, quaderno
+// e stufa, che si accende quando il quaderno dice «umido».
+function mutual(joint, a, b, given = []) {
+  const mass = (keys) => {
+    const m = new Map();
+    for (const [state, p] of joint) {
+      const k = keys.map((i) => state[i]).join();
+      m.set(k, (m.get(k) ?? 0) + p);
+    }
+    return H([...m.values()]);
+  };
+  return mass([a, ...given]) + mass([b, ...given]) - mass([a, b, ...given]) - mass(given);
+}
+for (let v = 0; v <= 50; v += 5) {
+  const e = v / 100,
+    joint = [];
+  for (const x of [0, 1])
+    for (const s of [0, 1])
+      for (const m of [0, 1])
+        joint.push([[x, s, m, m], 0.5 * (x === s ? 1 - e : e) * (s === m ? 0.9 : 0.1)]);
+  near(mutual(joint, 0, 1), carried(e));
+  near(mutual(joint, 0, 2), carried(e, 0.1));
+  near(mutual(joint, 0, 2, [1, 3]), 0);
+  near(mutual(joint, 0, 2, [1]), 0);
+  assert.ok(carried(e, 0.1) <= carried(e) + 1e-12);
+}
+near(carried(0.1), 0.531, 5e-4);
+near(carried(0.1, 0.1), 0.32, 5e-4);
+near(carried(0.1, 0.1, 0.1), 0.198, 5e-4);
+near(carried(...Array(10).fill(0.1)), 0.008, 5e-4);
+
+// La stanza. A regime le frequenze coincidono con quelle raggiunte notte dopo notte.
+const means = stoves.map((dries, i) => {
+  const { damp, variety, distance, mean } = room(dries);
+  near(damp, [1 / 2, 1 / 5, 1 / 8][i]);
+  near(weeks(dries, 400).at(-1), damp);
+  near(mean, damp * 3 - (1 - damp) * log(7 / 8));
+  near(mean, variety + distance);
+  return mean;
+});
+near(means[0], 1.596, 5e-4);
+near(means[1], 0.754, 5e-4);
+near(means[2], 0.544, 5e-4);
+near(room(1).distance, 0);
+near(7 * (means[0] - means[2]), 7.369, 5e-4);
+const idle = diary(stoves[0]),
+  ready = diary(1);
+assert.deepEqual(
+  [idle, ready].map((days) => days.filter(Boolean).length),
+  [28, 7],
+);
+assert.ok(ready.every((x, i) => !x || !ready[i + 1]));
+near(diary(1 / 7, 200000).filter(Boolean).length / 200000, 1 / 2, 0.01);
+near(diary(1, 200000).filter(Boolean).length / 200000, 1 / 8, 0.005);
 
 // Tutti gli stati della giornata, il molo del nastro e la data della pioggia. Ogni prima tappa è
 // seguita dalla migliore seconda, scelta dopo l'osservazione.
@@ -160,9 +227,23 @@ for (const [dir, comma] of [
   ['en/', '.'],
 ]) {
   const html = readFileSync('dist/' + dir + 'curiosita/index.html', 'utf8');
-  for (const n of ['1.208', '1.415', '2.807', '0.193', '4.907', '5.907', '2.585', '0.141', '0.469'])
+  for (const n of [
+    '1.208',
+    '1.415',
+    '2.807',
+    '0.193',
+    '4.907',
+    '5.907',
+    '2.585',
+    '0.141',
+    '0.469',
+    '0.531',
+    '0.320',
+    '1.596',
+    '0.544',
+  ])
     assert.ok(html.includes(n.replace('.', comma)), n);
 }
 console.log(
-  'Capitolo 15 · 21 credenze, 210 giornate ricalcolate stato per stato, soglia, conteggi e piani del 2016 verificati.',
+  'Capitolo 15 · 21 credenze, 11 coperte, tre regimi della stanza, 210 giornate ricalcolate stato per stato, soglia, conteggi e piani del 2016 verificati.',
 );

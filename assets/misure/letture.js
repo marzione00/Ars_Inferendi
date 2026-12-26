@@ -648,6 +648,28 @@ const notes = {
       'If, having seen the lamp lit, the keeper declared herself certain of dry air, she would pay three bits, one of surprise and two of distance. The opposite certainty costs 1.415. Neither equals the belief at three quarters, which stops at one bit.',
     ],
   ),
+  parete: note(
+    ['8', '6'],
+    [
+      'Quanto sa una copia della copia?',
+      'Con un errore del 10% a ogni passaggio, la lettura porta 0,531 bit, il quaderno 0,320 e una terza copia 0,198. Dopo dieci passaggi ne restano 0,008. Ciascuna copia basta a coprire la precedente, e nessuna può restituire ciò che la precedente ha perduto.',
+    ],
+    [
+      'How much does a copy of the copy know?',
+      'With an error of 10% at every step, the reading carries 0.531 bits, the notebook 0.320 and a third copy 0.198. After ten steps 0.008 are left. Each copy is enough to cover the one before, and none can give back what the one before has lost.',
+    ],
+  ),
+  omeostasi: note(
+    ['4', '6'],
+    [
+      'Quanto costa una settimana senza legna?',
+      'A regime ogni mattina con la stufa spenta costa in media 1,596 bit, contro 0,544 con la stufa sempre pronta. In sette mattine sono 7,369 bit di sorpresa in più. Il conto riguarda la stanza già tornata a metà mattine umide.',
+    ],
+    [
+      'What does a week without wood cost?',
+      'In the long run every morning with the stove unlit costs on average 1.596 bits, against 0.544 with the stove always ready. Over seven mornings that is 7.369 bits of extra surprise. The account concerns the room already back to one half damp mornings.',
+    ],
+  ),
   indizio: note(
     ['36', '5'],
     [

@@ -80,7 +80,7 @@ export const chapters = [
   {
     path: 'curiosita',
     title: copy.actingToKnow,
-    labs: ['credenza', 'indizio', 'almanacco', 'abitudine'],
+    labs: ['credenza', 'parete', 'omeostasi', 'indizio', 'almanacco', 'abitudine'],
     question: copy.whenIsItWorthLooking,
   },
 ];

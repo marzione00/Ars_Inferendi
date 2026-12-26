@@ -347,6 +347,17 @@ const groups = {
     stage(2, 'bars', 'Costi', 'Costs'),
     stage(3, 'gate', 'Stufa', 'Stove'),
   ],
+  parete: [
+    stage(0, 'dial', 'Lettura', 'Reading'),
+    stage(1, 'readout', 'Quaderno', 'Notebook'),
+    stage(2, 'gate', 'Coperta', 'Blanket'),
+    stage(3, 'compare', 'Confronto', 'Compare'),
+  ],
+  omeostasi: [
+    stage(0, 'flow', 'Passaggi', 'Changes'),
+    stage(1, 'signal', 'Settimane', 'Weeks'),
+    stage(2, 'bars', 'Sorpresa', 'Surprise'),
+  ],
   indizio: [
     stage(0, 'lens', 'Informazione', 'Information'),
     stage(1, 'coins', 'Preferenza', 'Preference'),

@@ -22,7 +22,7 @@ La [macchina dell’inferenza](https://marzione00.github.io/Ars_Inferendi/macchi
 
 [Mathematica](https://marzione00.github.io/Ars_Inferendi/mathematica/) raccoglie sei lezioni, dalle probabilità all’inferenza. Cerca un termine in italiano o in inglese nel [glossario](https://marzione00.github.io/Ars_Inferendi/mathematica/#glossario). Nei 15 capitoli trovi anche un problema aperto con soluzione e un rimando al glossario prima delle letture.
 
-I [sei quaderni](https://marzione00.github.io/Ars_Inferendi/#quaderni) sono percorsi tematici autonomi. Si può passare da una simulazione alla teoria e alle fonti. I 24 nuovi esperimenti sono integrati nelle pagine e separati dal conteggio dei 60 laboratori della pagina iniziale.
+I [sei quaderni](https://marzione00.github.io/Ars_Inferendi/#quaderni) sono percorsi tematici autonomi. Si può passare da una simulazione alla teoria e alle fonti. I 24 nuovi esperimenti sono integrati nelle pagine e separati dal conteggio dei 62 laboratori della pagina iniziale.
 
 | Quaderno | Esperimenti | Legame con il libro |
 | --- | --- | --- |
@@ -38,7 +38,7 @@ I [sei quaderni](https://marzione00.github.io/Ars_Inferendi/#quaderni) sono perc
 
 ## Sette esperimenti in bit
 
-Le 84 schede **In bit** propongono una domanda, un calcolo e un rimando ai principi di MacKay e Murphy. Nella pagina iniziale e nella macchina si può entrare direttamente nei sette approfondimenti. I pulsanti sotto il diagramma ricaricano casi riproducibili. I valori nell’esempio a mano si riferiscono ai parametri indicati nel testo.
+Le 86 schede **In bit** propongono una domanda, un calcolo e un rimando ai principi di MacKay e Murphy. Nella pagina iniziale e nella macchina si può entrare direttamente nei sette approfondimenti. I pulsanti sotto il diagramma ricaricano casi riproducibili. I valori nell’esempio a mano si riferiscono ai parametri indicati nel testo.
 
 | Esperimento | Cosa si confronta | English |
 | --- | --- | --- |
@@ -52,7 +52,7 @@ Le 84 schede **In bit** propongono una domanda, un calcolo e un rimando ai princ
 
 Il modello linguistico usa un vocabolario italiano di 26 token e quattro frasi di prova. I costi proiettati su testi più lunghi sono scenari ipotetici. Gli esempi di CNN e di generazione usano distribuzioni discrete scelte per permettere il calcolo a mano.
 
-**English** · Each of the 84 **In bits** notes pairs a question with a worked example and a reading pointer. Use the buttons below the diagrams to reproduce the comparisons. The language model has an Italian vocabulary of 26 tokens and four test sentences. Longer-text costs are projections. The vision and generative examples use discrete distributions to make exact calculations possible.
+**English** · Each of the 86 **In bits** notes pairs a question with a worked example and a reading pointer. Use the buttons below the diagrams to reproduce the comparisons. The language model has an Italian vocabulary of 26 tokens and four test sentences. Longer-text costs are projections. The vision and generative examples use discrete distributions to make exact calculations possible.
 
 
 
@@ -76,9 +76,9 @@ L’[indice](https://marzione00.github.io/Ars_Inferendi/#libro) riunisce quindic
 | [12 · Un piccolo GPT in italiano](https://marzione00.github.io/Ars_Inferendi/gpt/#banco) | Completa una frase, ricostruisci un punteggio dai suoi 32 addendi e provane una con due complementi. |
 | [13 · Alla scala degli LLM](https://marzione00.github.io/Ars_Inferendi/scala/) | Confronta la cache con una lettura rifatta da capo e arrotonda i pesi finché la previsione si guasta. |
 | [14 · Dal testo all’assistente](https://marzione00.github.io/Ars_Inferendi/assistente/) | Sposta il peso del premio, cambia l’avviso consultato e giudica sette risposte. |
-| [15 · Agire per sapere](https://marzione00.github.io/Ars_Inferendi/curiosita/) | Cerca la credenza meno costosa, scegli la prima tappa e conta i viaggi a vuoto. |
+| [15 · Agire per sapere](https://marzione00.github.io/Ars_Inferendi/curiosita/) | Cerca la credenza meno costosa, tieni asciutta una stanza, scegli la prima tappa e conta i viaggi a vuoto. |
 
-Il selettore del livello di lettura regola l’apertura dei calcoli e delle dimostrazioni. Il testo, le formule e le soluzioni sono disponibili anche senza JavaScript. Le risposte ai 60 esercizi del libro restano nella pagina fino a quando la si chiude o ricarica. I 60 esercizi dei laboratori autonomi hanno un conteggio separato.
+Il selettore del livello di lettura regola l’apertura dei calcoli e delle dimostrazioni. Il testo, le formule e le soluzioni sono disponibili anche senza JavaScript. Le risposte ai 60 esercizi del libro restano nella pagina fino a quando la si chiude o ricarica. I 62 esercizi dei laboratori autonomi hanno un conteggio separato.
 
 Nei capitoli 2, 4, 11, 12, 13 e 14 il pulsante **Verifica** accanto a un risultato apre il laboratorio al passo corrispondente. Nel capitolo 9 puoi [rivelare le leve di XOR](https://marzione00.github.io/Ars_Inferendi/strati/#indizi) e misurare quanta incertezza rimane.
 
@@ -109,7 +109,7 @@ I capitoli distinguono misure sul decoder, esempi semplificati e stime di memori
 
 ## Tavole e simulazioni
 
-Le 23 copertine e le 237 figure interne per edizione sono disegni SVG. Le scene dei capitoli si trovano in [scripts/tavole.mjs](scripts/tavole.mjs), le copertine dei percorsi complementari in [scripts/atlante](scripts/atlante) e le figure interne in [scripts/figure](scripts/figure). Il comando `npm run build` ricostruisce tutte le pagine di lettura e i disegni. Le tavole e i simboli condividono la proiezione isometrica di [assets/solidi.js](assets/solidi.js). Curve e matrici restano sul piano per facilitare il confronto dei valori.
+Le 23 copertine e le 240 figure interne per edizione sono disegni SVG. Le scene dei capitoli si trovano in [scripts/tavole.mjs](scripts/tavole.mjs), le copertine dei percorsi complementari in [scripts/atlante](scripts/atlante) e le figure interne in [scripts/figure](scripts/figure). Il comando `npm run build` ricostruisce tutte le pagine di lettura e i disegni. Le tavole e i simboli condividono la proiezione isometrica di [assets/solidi.js](assets/solidi.js). Curve e matrici restano sul piano per facilitare il confronto dei valori.
 
 Nei laboratori seleziona un simbolo per passare alla fase corrispondente. La cornice ambra segue il calcolo. [assets/fasi.js](assets/fasi.js) associa ogni simbolo a un passo della simulazione. `npm test` controlla queste associazioni e verifica che le tavole pubblicate corrispondano alle sorgenti.
 
@@ -127,7 +127,7 @@ Le simulazioni usano JavaScript nel browser. In tre lezioni il codice Python equ
 
 Per riprodurre le verifiche di sviluppo usa Node.js 24, esegui `npm ci --ignore-scripts` e poi `npm run check`. Il formatter è l’unica dipendenza di sviluppo. Le verifiche eseguite prima della pubblicazione con `npm test` comprendono la parità fra le edizioni, i collegamenti, le risposte corrette, le geometrie di ogni fotogramma, le risorse distribuite e la politica di sicurezza.
 
-Il test percorre le impostazioni delle 60 lezioni e verifica la codifica e la ricostruzione di ogni sequenza binaria di lunghezza fra 1 e 12. Controlla inoltre il diario, i codici, la curva di entropia e il gradiente del predittore del capitolo 01. Il test della macchina confronta le stime su 2.020 configurazioni e verifica le probabilità di sei esempi linguistici contro il decoder. Le verifiche del libro coprono i collegamenti interni, gli esercizi e tutte le impostazioni delle sei animazioni supplementari, incluse le derivate numeriche dei due pesi.
+Il test percorre le impostazioni delle 62 lezioni e verifica la codifica e la ricostruzione di ogni sequenza binaria di lunghezza fra 1 e 12. Controlla inoltre il diario, i codici, la curva di entropia e il gradiente del predittore del capitolo 01. Il test della macchina confronta le stime su 2.020 configurazioni e verifica le probabilità di sei esempi linguistici contro il decoder. Le verifiche del libro coprono i collegamenti interni, gli esercizi e tutte le impostazioni delle sei animazioni supplementari, incluse le derivate numeriche dei due pesi.
 
 La suite controlla inoltre la separazione dei documenti, le proiezioni sul vocabolario, una derivata per ciascuna delle 15 matrici, la maschera causale, l’equivalenza con la cache, i filtri di campionamento e gli errori di quantizzazione.
 

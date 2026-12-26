@@ -1,11 +1,15 @@
 // Figure del quindicesimo capitolo. Le curve usano le funzioni del laboratorio.
 import {
   belief,
+  carried,
   confidence,
   dates,
   day,
   limit,
-  start,
+  room,
+  seep,
+  slip,
+  stoves,
   wasted,
 } from '../../assets/percorso/curiosita.js';
 import {
@@ -250,6 +254,107 @@ function stove() {
     gauge(570, 96, false) +
     label(570, 172, t('Asciutto', 'Dry'), amber, 18) +
     label(570, 206, t('0,193 bit', '0.193 bits'), paper, 20)
+  );
+}
+
+function wall() {
+  const box = (x, y, w, h, s, tone, size) => cell(x, y, w, h, s, tone, size);
+  return (
+    line(
+      [
+        [268, 34],
+        [268, 200],
+      ],
+      amber,
+      1.6,
+      dash,
+    ) +
+    line(
+      [
+        [486, 34],
+        [486, 200],
+      ],
+      amber,
+      1.6,
+      dash,
+    ) +
+    box(56, 92, 134, 52, t('Aria', 'Air'), 1, 20) +
+    box(302, 46, 150, 48, t('Igrometro', 'Hygrometer'), 2, 18) +
+    box(302, 142, 150, 48, t('Stufa', 'Stove'), 2, 18) +
+    box(536, 92, 134, 52, t('Quaderno', 'Notebook'), 1, 20) +
+    arrow(194, 106, 296, 74, ice) +
+    arrow(456, 74, 552, 90, ice) +
+    arrow(552, 148, 458, 166, amber) +
+    arrow(298, 166, 194, 134, amber) +
+    label(123, 226, 'X', dim, 18) +
+    label(377, 226, 'S, A', amber, 18) +
+    label(603, 226, 'M', dim, 18)
+  );
+}
+
+// Due serie di mattine, una per regola. Il seme è scelto perché le due medie cadano vicino a quelle
+// di regime, e la didascalia lo dichiara.
+export function diary(dries, length = 56) {
+  let seed = 1940,
+    damp = false;
+  return range(length, () => {
+    seed = (seed * 48271) % 2147483647;
+    damp = seed / 2147483647 < (damp ? 1 - dries : seep);
+    return damp;
+  });
+}
+function vigil() {
+  const strip = (y, dries, name, c) => {
+    const days = diary(dries);
+    return (
+      label(360, y - 12, name, c, 17) +
+      days
+        .map((damp, i) =>
+          rect(
+            52 + 11 * i,
+            damp ? y : y + 24,
+            8,
+            damp ? 40 : 16,
+            damp ? sea : ink,
+            damp ? ice : faint,
+          ),
+        )
+        .join('') +
+      label(
+        360,
+        y + 60,
+        days.filter(Boolean).length + t(' mattine umide su 56', ' damp mornings out of 56'),
+        paper,
+        16,
+      )
+    );
+  };
+  return (
+    strip(44, stoves[0], t('Stufa spenta', 'Stove unlit'), ice) +
+    strip(152, stoves[2], t('Stufa sempre pronta', 'Stove always ready'), amber)
+  );
+}
+
+function regimes() {
+  const names = [t('Spenta', 'Unlit'), t('4 volte su 7', '4 times in 7'), t('Sempre', 'Always')];
+  return (
+    stoves
+      .map((dries, i) => {
+        const { variety, distance, mean } = room(dries),
+          y = 34 + 54 * i,
+          k = 250;
+        return (
+          label(108, y + 25, names[i], paper, 17) +
+          rect(190, y, k * variety, 36, sea, ice) +
+          (distance > 1e-9 ? rect(190 + k * variety, y, k * distance, 36, bronze, amber) : '') +
+          label(190 + k * mean + 40, y + 25, decimal(Number(mean.toFixed(3))), paper, 18)
+        );
+      })
+      .join('') +
+    rect(232, 206, 16, 16, sea, ice) +
+    label(294, 220, t('Entropia', 'Entropy'), ice, 16) +
+    rect(400, 206, 16, 16, bronze, amber) +
+    label(464, 220, t('Distanza', 'Distance'), amber, 16)
   );
 }
 
@@ -618,6 +723,39 @@ export const journeys = {
       'The other way to lower the surprise. The prediction stays fixed at 7/8 and what the hygrometer shows changes.',
     ),
     stove,
+  ),
+  parete: figure(
+    t(
+      'L’aria agisce sull’igrometro e questo sul quaderno. La guardiana agisce sulla stufa e questa sull’aria. Nessuna freccia unisce direttamente aria e quaderno.',
+      'The air acts on the hygrometer and this on the notebook. The keeper acts on the stove and this on the air. No arrow joins air and notebook directly.',
+    ),
+    t(
+      'La coperta di Markov della guardiana, fra i due tratteggi. Tutto ciò che passa fra l’aria e il quaderno passa di là.',
+      'The Markov blanket of the keeper, between the two dashed lines. Everything that passes between the air and the notebook passes there.',
+    ),
+    wall,
+  ),
+  veglia: figure(
+    t(
+      'Con la stufa spenta 28 mattine umide su 56, spesso di seguito. Con la stufa sempre pronta 7 su 56, mai due di seguito.',
+      'With the stove unlit 28 damp mornings out of 56, often in a row. With the stove always ready 7 out of 56, never two in a row.',
+    ),
+    t(
+      'Otto settimane simulate con le due regole, scelte fra quelle che riproducono le frequenze di regime. Le barre alte sono le mattine umide.',
+      'Eight weeks simulated with the two rules, chosen among those that reproduce the long-run frequencies. The tall bars are the damp mornings.',
+    ),
+    vigil,
+  ),
+  regimi: figure(
+    t(
+      'La sorpresa media è 1,596 bit con la stufa spenta, 0,754 se si accende quattro volte su sette, 0,544 se si accende sempre.',
+      'The mean surprise is 1.596 bits with the stove unlit, 0.754 if it is lit four times in seven, 0.544 if it is always lit.',
+    ),
+    t(
+      'La sorpresa media di una mattina nei tre casi, in bit. Quando la previsione è vera resta la sola entropia.',
+      'The mean surprise of a morning in the three cases, in bits. When the prediction is true only the entropy is left.',
+    ),
+    regimes,
   ),
   moli: figure(
     t(

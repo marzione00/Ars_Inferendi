@@ -1,4 +1,4 @@
-<meta name="description" content="Perché si parte a cercare un documento, quanto vale una notizia prima di averla letta e quando conviene smettere di informarsi. L’inferenza attiva di Karl Friston.">
+<meta name="description" content="Come una stanza resta asciutta, perché si parte a cercare un documento, quanto vale una notizia prima di averla letta e quando conviene smettere di informarsi. L’inferenza attiva di Karl Friston.">
 <header class="cover">
     <div>
       <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; Capitolo 15</p>
@@ -19,6 +19,8 @@
         <nav aria-label="Indice">
           <a href="#lettura">Il volo della civetta</a>
           <a href="#umido">Una stanza troppo umida</a>
+          <a href="#parete">Fra l’aria e il quaderno</a>
+          <a href="#omeostasi">La stanza che resta asciutta</a>
           <a href="#depositi">Due depositi e un registro</a>
           <a href="#indizio">Il valore della prima tappa</a>
           <a href="#almanacco">Il dado e l’almanacco</a>
@@ -71,6 +73,56 @@
           <div class="eq">F = −E[log₂ P(o, s)] − H(Q) = KL(Q ∥ P(s)) + E[−log₂ P(o ∣ s)]</div>
           <p>Nella prima forma il termine iniziale ha il posto dell’energia media di un corpo e il secondo quello della sua entropia, secondo l’analogia incontrata nel <a href="../informazione/#microstati">primo capitolo</a>. Nella seconda si legge un prezzo per la credenza che si è dovuta cambiare e uno per l’osservazione spiegata male. Le equazioni sono quelle della fisica statistica. Qui descrivono le credenze di chi osserva, e gli autori avvertono di non cercarvi l’energia delle particelle (riquadro 3.2).</p>
         </details>
+      </section>
+      <section id="parete">
+        <h2>Fra l’aria e il quaderno</h2>
+        <p>La guardiana usciva di rado. Dell’aria sapeva quello che le diceva l’igrometro, e sull’aria aveva potere soltanto attraverso la stufa. Ogni mattina scriveva in un quaderno «umido» o «asciutto». Il direttore volle sapere quanto di quell’aria fosse arrivato fino alla carta.</p>
+        {{figura:parete}}
+        <p>L’igrometro sbagliava una volta su dieci, e una volta su dieci la guardiana sbagliava nel copiarlo. Se l’aria è umida metà dei giorni, la lettura ne rivela 0,531 bit e il quaderno 0,320. A ogni trascrizione qualcosa può andare perduto, e nulla si aggiunge.</p>
+        <p>Si considerino ora soltanto le mattine in cui l’igrometro segnava «umido». In nove su dieci il quaderno riporta «umido», che l’aria lo fosse davvero oppure no. Nota la lettura, l’aria non dice più nulla sul quaderno, né il quaderno sull’aria.</p>
+        <div class="formula-box"><div class="eq">I(<button type="button" data-term="Gli stati esterni, qui l’aria della stanza.">X</button>; <button type="button" data-term="Gli stati interni, qui ciò che la guardiana ha scritto nel quaderno.">M</button> ∣ <button type="button" data-term="La coperta. Lo stato sensoriale S è la lettura dell’igrometro, lo stato attivo A è la stufa accesa o spenta.">S, A</button>) = 0</div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
+        <p>L’igrometro e la stufa formano la <strong>coperta di Markov</strong> della guardiana. Il termine viene dagli studi di Judea Pearl e indica le variabili che, una volta note, rendono superfluo tutto ciò che sta oltre. L’inferenza attiva vi distingue gli stati sensoriali, attraverso i quali il mondo agisce su chi osserva, e gli stati attivi, attraverso i quali chi osserva agisce sul mondo. Un sistema capace di mantenersi deve essere in qualche misura separato da ciò che lo circonda, e la coperta esprime quella separazione in termini di probabilità (<a href="{{fonte:parr2022}}">Parr, Pezzulo e Friston, § 3.2</a>).</p>
+        <p class="prompt">Peggiora l’igrometro fino a renderlo inutile. Prevedi quale dei tre numeri resti fermo.</p>
+        <figure class="panel lab" data-lesson="parete">
+          <div class="strip">L’aria, la lettura, il quaderno <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>Il cursore è l’errore dell’igrometro. L’errore della trascrizione resta del 10%. <a href="../#parete">Apri il laboratorio separato</a></figcaption>
+        </figure>
+        {{nota:parete}}
+        <details data-depth="2" open><summary>Due errori del dieci per cento</summary>
+          <p>Il quaderno è in disaccordo con l’aria quando uno solo dei due passaggi ha sbagliato, con probabilità 2 · 0,1 · 0,9 = 0,18. L’aria vale un bit, e ne arrivano</p>
+          <div class="eq">1 − H(0,1) ≈ 0,531<br>1 − H(0,18) ≈ 0,320</div>
+        </details>
+        <p>La proprietà è statistica, e si trova una coperta anche intorno a un termometro appeso al muro. Nel 2022 Jelle Bruineberg e tre colleghi proposero due nomi diversi, l’uno per lo strumento di Pearl, l’altro per il confine reale che si vorrebbe riconoscere a un organismo. Il passaggio dal primo al secondo, a loro giudizio, richiede ipotesi che la matematica da sola non fornisce (<a href="{{fonte:bruineberg2022}}">Bruineberg e altri</a>).</p>
+      </section>
+      <section id="omeostasi">
+        <h2>La stanza che resta asciutta</h2>
+        <p>Una stanza asciutta non rimane tale da sé. Nel deposito l’umidità entrava una notte su sette, e senza stufa se ne andava con la stessa lentezza. Dopo qualche settimana le mattine umide erano la metà.</p>
+        <p>La guardiana, che ora aveva un igrometro esatto, accendeva la stufa a ogni lettura «umido», e la mattina seguente la stanza era asciutta. Con questa regola le mattine umide scendono a una su otto. È la frequenza che ella si aspettava.</p>
+        {{figura:veglia}}
+        <p>Sia π la frequenza delle letture e P la previsione. La sorpresa media di una mattina si divide in due parti.</p>
+        <div class="formula-box"><div class="eq">E[−log₂ P(o)] = <button type="button" data-term="Entropia delle letture. Misura quanto la stanza vari da una mattina all’altra.">H(π)</button> + <button type="button" data-term="Distanza fra ciò che accade e ciò che ci si aspetta.">KL(π ∥ P)</button></div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
+        <p>Senza stufa la guardiana pagherebbe 1,596 bit a mattina. Con la stufa ne paga 0,544, tutti di entropia, perché la distanza è scomparsa. La stanza varia meno, e la previsione è diventata vera.</p>
+        {{figura:regimi}}
+        <p>Mantenere entro limiti stretti ciò da cui si dipende si chiama <strong>omeostasi</strong>. Per la teoria un organismo dura finché le sue osservazioni restano fra quelle che gli sono proprie, e l’esempio più comune è la temperatura del corpo. La previsione è scritta in ciò che quell’organismo è, e l’azione la conferma ogni giorno (§§ 3.3 e 10.10). Quando un sistema conserva da sé un ordine di questo genere, si parla di <strong>autorganizzazione</strong>.</p>
+        <p class="prompt">Confronta la stufa spenta, accesa quattro volte su sette e accesa sempre. Leggi quale delle due parti si annulla.</p>
+        <figure class="panel lab" data-lesson="omeostasi">
+          <div class="strip">Mattine umide e mattine asciutte <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>L’umidità entra sempre una notte su sette. Cambia la prontezza con la quale viene scacciata. <a href="../#omeostasi">Apri il laboratorio separato</a></figcaption>
+        </figure>
+        {{nota:omeostasi}}
+        <details data-depth="2"><summary>Da una notte su sette a una mattina su otto</summary>
+          <p>Sia <i>r</i> la probabilità che una stanza umida sia asciutta la mattina seguente. A regime entrate e uscite si pareggiano, e la frequenza <i>u</i> delle mattine umide soddisfa</p>
+          <div class="eq">(1 − u) · 1/7 = u · r<br>u = 1 / (1 + 7r)</div>
+          <p>Con <i>r</i> = 1/7 le mattine umide sono 1/2, con <i>r</i> = 4/7 sono 1/5, con <i>r</i> = 1 sono 1/8.</p>
+        </details>
+        <details data-depth="3"><summary>Una quiete che si paga</summary>
+          <p>L’ordine della stanza non contraddice il secondo principio. La legna bruciata cede calore all’esterno, e l’<a href="../informazione/#microstati">entropia</a> che manca alle letture della guardiana è più che compensata da quella prodotta fuori. Un sistema del genere vive di uno scambio continuo, lontano dall’equilibrio, e il giorno in cui la legna finisce torna a metà mattine umide.</p>
+          <p>Ridurre la sorpresa media e ridurre l’entropia sono due fini distinti, come avvertono anche gli autori (nota 2 al cap. 3). La prima dipende da ciò che ci si aspetta, la seconda soltanto da ciò che accade.</p>
+        </details>
+        <p>Vi è un’obiezione nota. Una stanza murata, sempre asciutta, costerebbe 0,193 bit a mattina. Se contasse soltanto la sorpresa del momento, una creatura prudente si chiuderebbe al buio e non ne uscirebbe più. La risposta della teoria è che si vive anche di osservazioni future, e che per giungere a quelle preferite bisogna spesso andare a cercarle.</p>
+        <p>Chi accende la stufa quando l’igrometro segna «umido» rimedia. Chi la accende prima della pioggia previene, e per farlo deve pesare letture che non ha ancora fatto. In fisiologia si parla allora di allostasi. A Mneme quel genere di conto toccava ogni mattina a una messaggera.</p>
       </section>
       <section id="depositi">
         <h2>Due depositi e un registro</h2>
@@ -206,10 +258,11 @@
           <p><a href="../mathematica/#voce-energia-libera">Termine nel glossario</a> · <a href="../azioni/#lettura">Imparare dai premi</a> · <a href="../informazione/#lettura">Dove il racconto era cominciato</a></p>
         </div>
         <h3>Note storiche e letture</h3>
-        <p>Dello studio del 2016 si riprendono il labirinto, le due mosse, i conteggi di partenza e l’ordine di grandezza delle preferenze. Le preferenze sono qui in bit e il premio è certo, per poter rifare a mano ogni conto. L’inferenza attiva ha ambizioni più ampie di quelle raccontate qui, e comprende anche il mantenersi in vita di un organismo. Quella parte resta fuori dal capitolo. La guardiana, la messaggera, i depositi e il copista appartengono al racconto di Eidra.</p>
+        <p>Dello studio del 2016 si riprendono il labirinto, le due mosse, i conteggi di partenza e l’ordine di grandezza delle preferenze. Le preferenze sono qui in bit e il premio è certo, per poter rifare a mano ogni conto. Il mantenersi in vita di un organismo è ridotto a una stanza con due stati e alla sua guardiana. Le frequenze delle notti umide e gli errori dell’igrometro sono scelti per l’esempio. La guardiana, la messaggera, i depositi e il copista appartengono al racconto di Eidra.</p>
         <ul class="sources">
           <li><a href="{{fonte:friston2016}}">K. Friston, T. FitzGerald, F. Rigoli, P. Schwartenbeck, J. O’Doherty, G. Pezzulo · <i>Active Inference and Learning</i> (2016)</a>. § 2.3 per le due energie libere, § 4 per il labirinto, § 5 per le abitudini, § 6 per ciò che la teoria non prevede.</li>
-          <li><a href="{{fonte:parr2022}}">T. Parr, G. Pezzulo, K. J. Friston · <i>Active Inference</i> (2022)</a>. §§ 2.5–2.8 per la percezione, l’azione e l’energia libera attesa, § 7.3 per il labirinto, § 10.7 per il confronto con l’utilità.</li>
+          <li><a href="{{fonte:parr2022}}">T. Parr, G. Pezzulo, K. J. Friston · <i>Active Inference</i> (2022)</a>. §§ 2.5–2.8 per la percezione, l’azione e l’energia libera attesa, §§ 3.2 e 3.3 per la coperta di Markov e la sorpresa media, § 7.3 per il labirinto, § 10.10 per l’omeostasi, § 10.7 per il confronto con l’utilità.</li>
+          <li><a href="{{fonte:bruineberg2022}}">J. Bruineberg, K. Dołęga, J. Dewhurst, M. Baltieri · <i>The Emperor’s New Markov Blankets</i> (2022)</a>. La differenza fra uno strumento statistico e un confine reale.</li>
           <li><a href="{{fonte:mackay}}">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. § 33.1 per l’energia libera variazionale, capitolo 36 per il valore di un’informazione in vista di una scelta.</li>
         </ul>
         <p><a href="#inizio">Torna all’inizio</a> · <a href="../#libro">Indice del libro</a></p>

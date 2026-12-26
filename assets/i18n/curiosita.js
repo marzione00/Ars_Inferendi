@@ -70,6 +70,121 @@ export const copy = {
   surpriseOfReading: localize('Sorpresa della lettura', 'Surprise of the reading'),
   savedByTheStove: localize('Risparmio della stufa 2,807 bit', 'Saved by the stove 2.807 bits'),
 
+  reading: localize('Lettura', 'Reading'),
+  notebook: localize('Quaderno', 'Notebook'),
+  pareteTitle: localize('L’aria e il quaderno', 'The air and the notebook'),
+  pareteControl: localize('Errore dell’igrometro', 'Error of the hygrometer'),
+  pareteIntro: localize(
+    'L’aria muove l’igrometro e la guardiana copia la lettura. Fra l’aria e il quaderno non vi è altro passaggio.',
+    'The air moves the hygrometer and the keeper copies the reading. There is no other passage between the air and the notebook.',
+  ),
+  pareteQuestion: localize(
+    'Che cosa sa il quaderno dell’aria, oltre alla lettura?',
+    'What does the notebook know of the air beyond the reading?',
+  ),
+  pareteInstructions: localize(
+    'Porta l’errore da 10% a 0%, poi a 50%.',
+    'Bring the error from 10% to 0%, then to 50%.',
+  ),
+  pareteMath: localize(
+    'Aria umida metà dei giorni. La trascrizione sbaglia una volta su dieci, qualunque sia la lettura.',
+    'Damp air on half the days. The transcription is wrong once in ten, whatever the reading.',
+  ),
+  paretePrompt: localize(
+    'Se la lettura è nota, quanti bit dell’aria aggiunge il quaderno?',
+    'If the reading is known, how many bits about the air does the notebook add?',
+  ),
+  pareteMiddle: localize('0,320', '0.320'),
+  pareteExplanation: localize(
+    'Il quaderno dipende soltanto dalla lettura. Tenendola ferma resta il caso della trascrizione, che dell’aria ignora tutto.',
+    'The notebook depends on the reading alone. When this is held still the chance of the transcription is left, which knows nothing of the air.',
+  ),
+  readTheHygrometer: localize('Leggi l’igrometro', 'Read the hygrometer'),
+  readTheHygrometerBody: localize(
+    'La lettura è una copia imperfetta dell’aria. La barra mostra quante volte le due concordano.',
+    'The reading is an imperfect copy of the air. The bar shows how often the two agree.',
+  ),
+  copyTheReading: localize('Copia nel quaderno', 'Copy into the notebook'),
+  copyTheReadingBody: localize(
+    'La seconda copia aggiunge i propri errori ai primi. Due errori insieme si annullano.',
+    'The second copy adds its own errors to the first. Two errors together cancel out.',
+  ),
+  agreesWithAir: localize('Concorda con l’aria', 'Agrees with the air'),
+  informationOnAir: localize('Informazione sull’aria ', 'Information about the air '),
+  holdTheReading: localize('Tieni ferma la lettura', 'Hold the reading still'),
+  holdTheReadingBody: localize(
+    'Si guardano le sole mattine con lettura «umido». La probabilità di scrivere «umido» è la stessa con le due arie.',
+    'Only the mornings with the reading “damp” are looked at. The probability of writing “damp” is the same with either air.',
+  ),
+  writesDamp: localize('Scrive «umido» dopo «umido»', 'Writes “damp” after “damp”'),
+  dampAir: localize('Aria umida', 'Damp air'),
+  dryAir: localize('Aria asciutta', 'Dry air'),
+  nothingLeft: localize('I(X; M ∣ S) = 0 bit', 'I(X; M ∣ S) = 0 bits'),
+  compareTheThree: localize('Confronta i tre conti', 'Compare the three accounts'),
+  compareTheThreeBody: localize(
+    'Cambiando igrometro variano i primi due. Il terzo resta a zero, perché la lettura copre l’aria.',
+    'With a different hygrometer the first two vary. The third stays at zero, because the reading covers the air.',
+  ),
+  beyondReading: localize('Oltre la lettura', 'Beyond it'),
+
+  omeostasiTitle: localize('La stufa e le settimane', 'The stove and the weeks'),
+  omeostasiControl: localize('Stufa', 'Stove'),
+  stoveChoices: localize(
+    ['Spenta', 'Accesa 4 volte su 7', 'Accesa sempre'],
+    ['Unlit', 'Lit 4 times in 7', 'Always lit'],
+  ),
+  omeostasiIntro: localize(
+    'L’umidità entra una notte su sette. La stufa decide quanto in fretta se ne vada.',
+    'The damp comes in one night in seven. The stove decides how quickly it leaves.',
+  ),
+  omeostasiQuestion: localize(
+    'Quanto costa in media una mattina?',
+    'What does a morning cost on average?',
+  ),
+  omeostasiInstructions: localize(
+    'Confronta la stufa spenta con quella sempre accesa.',
+    'Compare the stove unlit with the stove always lit.',
+  ),
+  omeostasiMath: localize(
+    'Si parte da una stanza asciutta. La previsione della guardiana è 7/8 per «asciutto» e 1/8 per «umido».',
+    'One starts from a dry room. The keeper’s prediction is 7/8 for “dry” and 1/8 for “damp”.',
+  ),
+  omeostasiPrompt: localize(
+    'Quando la previsione coincide con le frequenze, a che cosa si riduce la sorpresa media?',
+    'When the prediction coincides with the frequencies, what does the mean surprise reduce to?',
+  ),
+  omeostasiAnswers: localize(
+    ['A zero', 'All’entropia', 'Alla distanza'],
+    ['To zero', 'To the entropy', 'To the distance'],
+  ),
+  omeostasiExplanation: localize(
+    'La distanza si annulla e resta l’entropia delle letture, 0,544 bit con una mattina umida su otto.',
+    'The distance vanishes and the entropy of the readings is left, 0.544 bits with one damp morning in eight.',
+  ),
+  nightlyChanges: localize('Da una mattina alla successiva', 'From one morning to the next'),
+  nightlyChangesBody: localize(
+    'La prima barra è l’umidità che entra, la seconda quella scacciata. Soltanto la seconda dipende dalla stufa.',
+    'The first bar is the damp that comes in, the second that driven out. Only the second depends on the stove.',
+  ),
+  becomesDamp: localize('Si inumidisce', 'Gets damp'),
+  becomesDry: localize('Si asciuga', 'Dries'),
+  probabilityPerNight: localize('Probabilità per notte', 'Probability per night'),
+  longRunDamp: localize('A regime mattine umide ', 'Damp mornings in the long run '),
+  threeWeeks: localize('Tre settimane', 'Three weeks'),
+  threeWeeksBody: localize(
+    'La probabilità di una mattina umida, a partire da una stanza asciutta. La linea ferma è la previsione.',
+    'The probability of a damp morning, starting from a dry room. The still line is the prediction.',
+  ),
+  dampMornings: localize('Mattine umide', 'Damp mornings'),
+  prediction: localize('Previsione', 'Prediction'),
+  meanSurprise: localize('La sorpresa media', 'The mean surprise'),
+  meanSurpriseBody: localize(
+    'L’entropia dice quanto la stanza varia, la distanza quanto si scosta dalla previsione.',
+    'The entropy says how much the room varies, the distance how far it departs from the prediction.',
+  ),
+  entropyShort: localize('Entropia', 'Entropy'),
+  meanShort: localize('Media', 'Mean'),
+
   indizioTitle: localize('La prima tappa', 'The first stage'),
   indizioControl: localize('Fiducia nel molo di levante', 'Confidence in the east quay'),
   indizioIntro: localize(

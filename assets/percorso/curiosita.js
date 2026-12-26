@@ -11,6 +11,31 @@ export function belief(q) {
   return { surprise: 1, distance, total: 1 + distance };
 }
 
+// Copie successive della stessa aria. Due errori insieme si annullano.
+export const slip = 0.1;
+export const chain = (...errors) => errors.reduce((p, e) => p * (1 - e) + (1 - p) * e, 0);
+export const carried = (...errors) => 1 - binaryEntropy(chain(...errors));
+
+// La stanza passa da asciutta a umida una notte su sette. La stufa decide il ritorno.
+export const seep = 1 / 7,
+  expected = [1 / 8, 7 / 8];
+export const stoves = [1 / 7, 4 / 7, 1];
+export function room(dries) {
+  const damp = seep / (seep + dries),
+    frequencies = [damp, 1 - damp];
+  const variety = binaryEntropy(damp),
+    distance = kl(frequencies, expected);
+  return { damp, variety, distance, mean: variety + distance };
+}
+export function weeks(dries, length = 22) {
+  const path = [0];
+  while (path.length < length) {
+    const p = path.at(-1);
+    path.push(p * (1 - dries) + (1 - p) * seep);
+  }
+  return path;
+}
+
 export const dates = Math.log2(30);
 // Una giornata ha due tappe e i depositi trattengono chi vi entra. Dopo il registro la seconda
 // tappa è sicura, dopo l'almanacco o il dado si sceglie il deposito più probabile.
@@ -92,6 +117,120 @@ lab({
           bit,
         ),
         copy.savedByTheStove,
+      ),
+    ];
+  },
+});
+
+lab({
+  id: 'parete',
+  name: copy.pareteTitle,
+  control: [copy.pareteControl, 0, 50, 5, 10, '%'],
+  intro: copy.pareteIntro,
+  question: copy.pareteQuestion,
+  instructions: copy.pareteInstructions,
+  formula: 'I(X; M ∣ S, A) = 0',
+  math: copy.pareteMath,
+  quiz: {
+    prompt: copy.paretePrompt,
+    answers: ['0', copy.pareteMiddle, '1'],
+    correct: 0,
+    reason: copy.pareteExplanation,
+  },
+  run: (v) => {
+    const error = v / 100,
+      reading = carried(error),
+      notebook = carried(error, slip);
+    return [
+      f(
+        copy.readTheHygrometer,
+        copy.readTheHygrometerBody,
+        bars([copy.reading], [1 - error], 0, copy.agreesWithAir),
+        copy.informationOnAir + bit(reading) + ' bit',
+      ),
+      f(
+        copy.copyTheReading,
+        copy.copyTheReadingBody,
+        bars(
+          [copy.reading, copy.notebook],
+          [1 - error, 1 - chain(error, slip)],
+          1,
+          copy.agreesWithAir,
+        ),
+        copy.informationOnAir + bit(notebook) + ' bit',
+      ),
+      f(
+        copy.holdTheReading,
+        copy.holdTheReadingBody,
+        bars([copy.dampAir, copy.dryAir], [1 - slip, 1 - slip], -1, copy.writesDamp),
+        copy.nothingLeft,
+      ),
+      f(
+        copy.compareTheThree,
+        copy.compareTheThreeBody,
+        bars(
+          [copy.reading, copy.notebook, copy.beyondReading],
+          [reading, notebook, 0],
+          2,
+          copy.informationInBits,
+          bit,
+        ),
+        bit(reading) + ' ≥ ' + bit(notebook) + ' bit',
+        { reading, notebook },
+      ),
+    ];
+  },
+});
+
+lab({
+  id: 'omeostasi',
+  name: copy.omeostasiTitle,
+  control: [copy.omeostasiControl, copy.stoveChoices],
+  intro: copy.omeostasiIntro,
+  question: copy.omeostasiQuestion,
+  instructions: copy.omeostasiInstructions,
+  formula: 'E[−log₂ P(o)] = H(π) + KL(π ∥ P)',
+  math: copy.omeostasiMath,
+  quiz: {
+    prompt: copy.omeostasiPrompt,
+    answers: copy.omeostasiAnswers,
+    correct: 1,
+    reason: copy.omeostasiExplanation,
+  },
+  run: (i) => {
+    const dries = stoves[i],
+      { damp, variety, distance, mean } = room(dries),
+      path = weeks(dries);
+    return [
+      f(
+        copy.nightlyChanges,
+        copy.nightlyChangesBody,
+        bars([copy.becomesDamp, copy.becomesDry], [seep, dries], 1, copy.probabilityPerNight),
+        copy.longRunDamp + pct(damp),
+      ),
+      f(
+        copy.threeWeeks,
+        copy.threeWeeksBody,
+        graph(
+          [path, path.map(() => expected[0])],
+          [copy.dampMornings, copy.prediction],
+          path.length - 1,
+          copy.dampMornings,
+        ),
+        copy.longRunDamp + pct(damp),
+      ),
+      f(
+        copy.meanSurprise,
+        copy.meanSurpriseBody,
+        bars(
+          [copy.entropyShort, copy.distance, copy.meanShort],
+          [variety, distance, mean],
+          2,
+          copy.costsInBits,
+          bit,
+        ),
+        bit(variety) + ' + ' + bit(distance) + ' = ' + bit(mean) + ' bit',
+        { damp, variety, distance, mean },
       ),
     ];
   },

@@ -57,7 +57,7 @@ for (const [i, { path, title, labs }] of chapters.entries()) {
   assert.deepEqual(matches(html, /data-demo="([^"]+)"/g), i < 7 ? [path] : []);
   for (const lab of labs) assert.ok(html.includes('href="../#' + lab + '"'));
   if (i >= 7) {
-    assert.equal(labs.length, path === 'curiosita' ? 4 : 6);
+    assert.equal(labs.length, 6);
     continue;
   }
   const d = demos[path];
