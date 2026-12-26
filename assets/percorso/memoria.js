@@ -1,7 +1,7 @@
 import { copy } from '../i18n/memoria.js';
 import { lab } from './registro.js';
 import { series, bits, softmax, logistic as sig, sum } from './decoder.js';
-import { C, G, frame as f, row, bars, graph, flow, fmt, pct, vec, text } from './grafica.js';
+import { frame as f, bars, graph, flow, fmt, pct, vec } from './grafica.js';
 
 const read = (h) => sig(3 * h);
 const cost = (h) => fmt(bits(read(h))) + ' bit';

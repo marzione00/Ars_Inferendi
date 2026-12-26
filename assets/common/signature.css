@@ -1,4 +1,4 @@
-/* Author and licence, at the bottom of every page; in the laboratories one line under the panels. */
+/* Autore e licenza in fondo a ogni pagina. */
 .signature {
   border-top: 1px solid var(--line);
   background: var(--deep, var(--surface));
@@ -32,29 +32,4 @@
 .signature div a {
   display: inline-block;
   padding: 4px 0;
-}
-.signature.slim {
-  flex: none;
-  font-size: 0.78rem;
-  line-height: 1;
-}
-.signature.slim a {
-  display: block;
-  padding: 7px 12px 6px;
-  text-align: center;
-  color: var(--muted);
-  text-decoration: none;
-}
-.signature.slim a:hover,
-.signature.slim a:focus-visible {
-  color: var(--gold);
-  text-decoration: underline;
-}
-.signature.slim a:focus-visible {
-  outline-offset: -3px;
-}
-@media (max-height: 480px) {
-  .signature.slim {
-    display: none;
-  }
 }

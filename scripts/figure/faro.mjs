@@ -19,7 +19,6 @@ import {
   scale,
   link,
   node,
-  tape,
   figure,
 } from './incisione.mjs';
 

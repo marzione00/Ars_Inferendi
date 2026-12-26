@@ -17,7 +17,6 @@ import {
   node,
   link,
   tape,
-  signal,
   figure,
 } from './incisione.mjs';
 function beacon() {

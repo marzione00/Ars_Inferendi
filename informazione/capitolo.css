@@ -229,7 +229,6 @@ article strong {
   color: var(--bright);
 }
 article section > p,
-article section > ol,
 article details > p,
 article ul {
   max-width: 70ch;
@@ -618,7 +617,6 @@ article .eq {
   color: var(--soft);
   font-size: 0.96rem;
 }
-.steps,
 .sources {
   padding-left: 1.45em;
 }
@@ -723,8 +721,6 @@ article li::marker {
   .reading-grid {
     padding-top: 20px;
     gap: 28px;
-  }
-  .reading-grid {
     display: block;
   }
   .rail {
@@ -738,6 +734,7 @@ article li::marker {
     z-index: 3;
     max-height: 76vh;
     overflow-y: auto;
+    border-bottom: 1px solid var(--line-2);
   }
   .ready .index:not([open]) .long-title {
     display: none;
@@ -769,9 +766,6 @@ article li::marker {
   }
   .ready article section + section {
     padding-top: 22px;
-  }
-  .ready .rail {
-    border-bottom: 1px solid var(--line-2);
   }
   .ready .prefs select {
     min-width: 132px;

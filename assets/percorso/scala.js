@@ -1,20 +1,16 @@
 import { closingQuote, locale } from '../i18n/locale.js';
 import { copy } from '../i18n/scala.js';
 import { lab } from './registro.js';
-import { series, bits, softmax, sum, tokens, run, evaluate, test, vocab, V, D } from './decoder.js';
-import { w, prompt, at, best } from './modello.js';
+import { series, softmax, sum, tokens, run, evaluate, test, vocab, V } from './decoder.js';
+import { w, at, best } from './modello.js';
 import {
   G,
   C,
-  T,
   M,
   frame as f,
-  row,
   bars,
-  grid,
   flow,
   fmt,
-  pct,
   vec,
   text,
   tile,
@@ -23,7 +19,7 @@ import {
   dot,
 } from './grafica.js';
 
-export const sizes = [
+const sizes = [
   [8, 256, 4096, 1e8],
   [8, 512, 4096, 1e8],
   [16, 512, 4096, 1e8],

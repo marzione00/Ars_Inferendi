@@ -418,7 +418,7 @@ const saved = [
   [3, 18],
   [4, 16],
 ];
-export function logistic() {
+function logistic() {
   let p = 0,
     q = 0;
   for (let i = 0; i < 40; i++) {

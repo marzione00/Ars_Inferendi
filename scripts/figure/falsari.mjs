@@ -7,12 +7,10 @@ import {
   dim,
   t,
   line,
-  rect,
   label,
   node,
   figure,
   dash,
-  rust,
   faint,
   decimal,
   axes,
@@ -149,7 +147,7 @@ function exam() {
     label(646, 226, t('Sequenze', 'Sequences'), dim, 16)
   );
 }
-export const truth = (x) => (bell(x, 2, 1) + bell(x, 8, 1)) / 2;
+const truth = (x) => (bell(x, 2, 1) + bell(x, 8, 1)) / 2;
 const total = (f) => series(1201, (i) => f(-5 + i / 60)).reduce((a, b) => a + b, 0) / 60;
 export const judge = (x, q) => truth(x) / (truth(x) + q(x));
 export const spread = (x) => bell(x, 5, 3.1);
@@ -402,7 +400,7 @@ export const steps = 60,
   own = 1 / 3;
 const beta = series(steps, (i) => 0.001 + (0.179 * i) / (steps - 1));
 export const kept = beta.reduce((a, b) => [...a, a.at(-1) * (1 - b)], [1]);
-export const fog = (x, A) => {
+const fog = (x, A) => {
   const v = Math.sqrt(A * own * own + 1 - A);
   return (bell(x, -Math.sqrt(A), v) + bell(x, Math.sqrt(A), v)) / 2;
 };

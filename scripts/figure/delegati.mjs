@@ -87,7 +87,7 @@ function covered() {
   );
 }
 
-export function drift(steps) {
+function drift(steps) {
   const out = [0];
   for (let i = 0; i < steps; i++) out.push(out[i] - (0.5 * (logistic(out[i]) - 1)) / Math.LN2);
   return out.map((b) => [-Math.log2(logistic(b)), -Math.log2(1 - logistic(b))]);
@@ -129,7 +129,7 @@ function adapter() {
   );
 }
 
-export const honest = (beta) => 1 / (1 + 3 ** (1 / beta));
+const honest = (beta) => 1 / (1 + 3 ** (1 / beta));
 function flattery() {
   const X = (b) => 116 + 122 * b,
     Y = (p) => 196 - 164 * p,

@@ -14,7 +14,6 @@ import {
   label,
   scale,
   link,
-  signal,
   wheel,
   figure,
 } from './incisione.mjs';

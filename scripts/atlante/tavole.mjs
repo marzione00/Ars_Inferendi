@@ -1,7 +1,6 @@
 import {
   plane,
   line,
-  oval,
   repeat as rep,
   text,
   plate,

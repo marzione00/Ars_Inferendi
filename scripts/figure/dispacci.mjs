@@ -5,7 +5,6 @@ import {
   amber,
   paper,
   ink,
-  copper,
   sea,
   bronze,
   dim,
@@ -19,7 +18,6 @@ import {
   figure,
 } from './incisione.mjs';
 
-const dash = 'stroke-dasharray="5 5"';
 const rust = '#d19573';
 const decimal = (value) => t(String(value).replace('.', ','), String(value)).replace('-', '−');
 const thousands = (n) => t(n.toLocaleString('de-DE'), n.toLocaleString('en-US'));

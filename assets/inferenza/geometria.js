@@ -6,7 +6,7 @@ export const distance = (p, q) => 2 * Math.abs(angle(q) - angle(p));
 
 // Dopo ogni prova la massa del conteggio k si ripartisce fra k e k+1.
 // Si procede a ritroso per conservare i valori del passo precedente.
-export function counts(p, n) {
+function counts(p, n) {
   const mass = Array(n + 1).fill(0);
   mass[0] = 1;
   for (let i = 1; i <= n; i++) {

@@ -1,23 +1,7 @@
 import { copy } from '../i18n/assistente.js';
 import { lab } from './registro.js';
-import { series, bits, softmax, logistic as sig } from './decoder.js';
-import {
-  C,
-  G,
-  T,
-  R,
-  M,
-  frame as f,
-  row,
-  bars,
-  graph,
-  flow,
-  fmt,
-  pct,
-  vec,
-  text,
-  rect,
-} from './grafica.js';
+import { series, bits, logistic as sig } from './decoder.js';
+import { C, G, T, R, frame as f, row, bars, flow, fmt, pct, vec, text } from './grafica.js';
 
 const hours = [copy.value9Am, copy.value10Am];
 lab({

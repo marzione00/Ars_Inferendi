@@ -284,7 +284,7 @@ function wake() {
     [0, 0.5, 1].map((v) => label(54, Y(v) + 6, decimal(v), paper, 16)).join('')
   );
 }
-export function docks(rule, { runs = 2000, length = 200, seed = 1952, p = [0.4, 0.6] } = {}) {
+function docks(rule, { runs = 2000, length = 200, seed = 1952, p = [0.4, 0.6] } = {}) {
   const rand = random(seed),
     best = new Array(length).fill(0);
   let gained = 0;

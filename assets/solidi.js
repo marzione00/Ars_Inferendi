@@ -1,10 +1,9 @@
 // Convenzione di Ars Programmandi. Assi x e y a 30°, quota z verso l'alto.
 // Le funzioni pure servono sia al browser sia al generatore delle tavole.
-export const cos30 = Math.sqrt(3) / 2;
+const cos30 = Math.sqrt(3) / 2;
 const n = (v) => Math.round(v * 10) / 10;
 export const repeat = (size, fn) => Array.from({ length: size }, (_, i) => fn(i)).join('');
-export const d = (points) =>
-  points.map(([x, y], i) => (i ? 'L' : 'M') + n(x) + ' ' + n(y)).join('');
+const d = (points) => points.map(([x, y], i) => (i ? 'L' : 'M') + n(x) + ' ' + n(y)).join('');
 export const line = (p, c = '#8f6b2f', w = 1.3, extra = '') =>
   '<path d="' + d(p) + '" fill="none" stroke="' + c + '" stroke-width="' + w + '" ' + extra + '/>';
 export const face = (p, fill, edge = '#8f6b2f', w = 1.2) =>

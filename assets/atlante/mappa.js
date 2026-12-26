@@ -4,7 +4,7 @@ import { notebooks } from './indice.js';
 const label = t('Quaderni', 'Notebooks');
 const machine = t('Macchina', 'Machine');
 const glossary = t('Glossario', 'Glossary');
-export const indexLink = `<a class="button" href="#quaderni">${t('6 quaderni', '6 notebooks')}</a>`;
+const indexLink = `<a class="button" href="#quaderni">${t('6 quaderni', '6 notebooks')}</a>`;
 export const toolsLink = `<a class="button" href="mathematica/">Mathematica</a>${indexLink}`;
 export const heading = t('Sei quaderni di modelli', 'Six model notebooks');
 export function shelf() {

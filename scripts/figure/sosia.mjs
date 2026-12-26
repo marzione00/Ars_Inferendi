@@ -22,13 +22,11 @@ import {
   dim,
   t,
   line,
-  repeat,
   rect,
   label,
   node,
   figure,
   dash,
-  rust,
   faint,
   decimal,
   thousands,
@@ -188,7 +186,7 @@ for (const s of train) {
     c[u[i]] = (c[u[i]] || 0) + 1;
   }
 }
-export function trigram(s) {
+function trigram(s) {
   const u = [0, ...tokens(s)];
   return u.slice(2).map((id, i) => {
     const c = table[u[i] + ',' + u[i + 1]] || {},
@@ -322,7 +320,7 @@ function ruler() {
   );
 }
 
-export function displaced(moves) {
+function displaced(moves) {
   const moved = { ...w, P: w.P.slice() };
   for (const [to, from] of moves)
     for (let j = 0; j < 32; j++) moved.P[to * 32 + j] = w.P[from * 32 + j];

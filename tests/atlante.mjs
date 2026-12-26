@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { initial, network, trainStep, forward } from '../assets/atlante/rete.js';
-import { manuscripts } from '../scripts/atlante/manoscritti.mjs';
 import {
   crabs,
   single,
@@ -16,7 +15,7 @@ import {
 } from '../scripts/figure/ombre.mjs';
 import { models, train } from '../assets/atlante/modelli.js';
 import { maths } from '../assets/atlante/matematica.js';
-import { volumes, machines } from '../assets/atlante/indice.js';
+import { volumes, machines, notebooks } from '../assets/atlante/indice.js';
 import { chapters } from '../assets/indice.js';
 import { glossary } from '../scripts/atlante/glossario.mjs';
 import { exercises } from '../scripts/atlante/esercizi.mjs';
@@ -36,11 +35,12 @@ for (const { path } of chapters) {
   assert.match(html, /class="bridge"/);
   assert.match(html, /mathematica\/#voce-/);
 }
-for (const { path, labs, title } of volumes) {
+for (const volume of volumes) {
+  const { path, labs, title } = volume;
   const html = book(path);
   const english = book('en/' + path);
   const eq = (doc) => Array.from(doc.matchAll(/<div class="eq">([^]*?)<\/div>/g), (m) => m[1]);
-  const written = manuscripts.has(path);
+  const written = notebooks.includes(volume);
   // Le formule dei manoscritti seguono la notazione locale e sono confrontate in revisione.mjs.
   if (path !== 'macchina' && !written) assert.deepEqual(eq(html), eq(english));
   const terms = [html, english].map((s) => (s.match(/data-term=/g) ?? []).length);

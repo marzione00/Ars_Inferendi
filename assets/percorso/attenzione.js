@@ -2,22 +2,7 @@ import { copy } from '../i18n/attenzione.js';
 import { lab } from './registro.js';
 import { series, bits, softmax, sum, tokens, run, evaluate, test, vocab } from './decoder.js';
 import { w, prompt, at } from './modello.js';
-import {
-  G,
-  C,
-  T,
-  M,
-  frame as f,
-  row,
-  bars,
-  grid,
-  flow,
-  fmt,
-  pct,
-  vec,
-  text,
-  tile,
-} from './grafica.js';
+import { C, frame as f, row, bars, grid, flow, fmt, vec, text, tile } from './grafica.js';
 
 const labels = prompt.split(' '),
   X = [
@@ -30,7 +15,7 @@ const key = ([a, b]) => [b, a],
   value = ([a, b]) => [a, 2 * b],
   dot = (x, y) => x[0] * y[0] + x[1] * y[1];
 export function attention(x = X, mask = true) {
-  const raw = x.map((q) => x.map((k, j) => dot(q, key(k)) / Math.SQRT2));
+  const raw = x.map((q) => x.map((k) => dot(q, key(k)) / Math.SQRT2));
   const weights = raw.map((r, i) => softmax(r.map((z, j) => (mask && j > i ? -Infinity : z))));
   const result = weights.map((p) => [0, 1].map((d) => sum(p.map((a, j) => a * value(x[j])[d]))));
   return { raw, weights, result };

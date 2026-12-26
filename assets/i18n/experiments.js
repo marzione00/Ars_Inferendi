@@ -420,7 +420,6 @@ export const copy = {
   first: localize('Prima', 'First'),
   none: localize('Nessuna', 'None'),
   corruptedCopies: localize('Copie disturbate', 'Corrupted copies'),
-  shuffled: localize('Mescolata', 'Shuffled'),
   alternating2: localize('Alternata', 'Alternating'),
   symbolOrder: localize('Ordine dei simboli', 'Symbol order'),
   outOf100: localize(' su 100', ' out of 100'),

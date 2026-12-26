@@ -286,7 +286,7 @@ function compass() {
     label(500, 38, t('La diga si insabbia', 'The breakwater silts up'), amber, 16)
   );
 }
-export const share = (x) => 1 / (1 + Math.exp(((x - 8) ** 2 - (x - 2) ** 2) / 8));
+const share = (x) => 1 / (1 + Math.exp(((x - 8) ** 2 - (x - 2) ** 2) / 8));
 function slope() {
   const X = (x) => 105 + 50 * x,
     Y = (p) => 196 - 160 * p;

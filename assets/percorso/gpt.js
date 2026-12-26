@@ -13,7 +13,6 @@ import {
   valid,
   vocab,
   V,
-  D,
   update,
   words,
   init,
@@ -23,7 +22,6 @@ import {
   C,
   G,
   T,
-  M,
   frame as f,
   row,
   bars,
@@ -191,7 +189,7 @@ lab({
   },
 });
 
-export function trainTrace(mode) {
+function trainTrace(mode) {
   const model = mode === 2 ? init() : structuredClone(w),
     batch = mode === 1 ? [train[0]] : train.filter((_, i) => i % 7 === 1);
   const records = series(6, (i) => {

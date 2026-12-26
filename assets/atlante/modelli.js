@@ -342,7 +342,7 @@ function auto(b) {
 }
 function vae(mu) {
   const kl = (mu * mu) / (2 * Math.LN2);
-  return [-1, 0, 1].map((e, i) =>
+  return [-1, 0, 1].map((e) =>
     step(
       'coins',
       'ε = ' + fmt(e),

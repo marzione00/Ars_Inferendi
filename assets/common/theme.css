@@ -1,6 +1,6 @@
-/* Colours, type and controls of the entry page and of the laboratories. The look follows SistemiLab, the
-   site of the course on computer architecture (see docs/componenti-di-terzi.md): warm black, amber, cyan for what is right,
-   cut corners. The light theme keeps shapes and hues with a paper background. */
+/* Colori, caratteri e comandi comuni a tutte le pagine. L'aspetto segue SistemiLab, il sito del corso di
+   architettura (vedi docs/componenti-di-terzi.md): nero caldo, ambra, azzurro per ciò che è corretto, angoli
+   tagliati. Il tema chiaro conserva forme e tinte su un fondo di carta. */
 :root {
   color-scheme: dark;
   --bg: #0c0b09;
@@ -22,20 +22,12 @@
   --on-cyan: #d9f4f8;
   --red: #ff6b5a;
   --red-bg: #2a1512;
-  --red-ink: #ffb3a8;
   --ink: #ece3cf;
   --soft: #c9bfa6;
   --muted: #a69a80;
   --bright: #fbf4e2;
   --grid: rgb(242 182 72 / 0.05);
   --glow: rgb(242 182 72 / 0.22);
-  --k-keyword: #f2b648;
-  --k-string: #a9d6a0;
-  --k-comment: #a69a80;
-  --k-number: #ffb3a8;
-  --k-function: #8fdcea;
-  --k-type: #5ad1e6;
-  --k-constant: #ffd98a;
   --title: 'Chakra Petch', 'Space Grotesk', system-ui, sans-serif;
   --sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
@@ -62,20 +54,12 @@
   --on-cyan: #0b3d47;
   --red: #a3271a;
   --red-bg: #fbe3de;
-  --red-ink: #8f2115;
   --ink: #221c10;
   --soft: #40372a;
   --muted: #5d523d;
   --bright: #14100a;
   --grid: rgb(118 78 0 / 0.05);
   --glow: rgb(118 78 0 / 0.14);
-  --k-keyword: #764e00;
-  --k-string: #2b5a24;
-  --k-comment: #5d523d;
-  --k-number: #8f2115;
-  --k-function: #0a5c6c;
-  --k-type: #0a5c6c;
-  --k-constant: #5b3a86;
 }
 * {
   box-sizing: border-box;
@@ -122,7 +106,6 @@ pre {
 }
 button,
 input,
-textarea,
 select {
   font: inherit;
   color: inherit;
@@ -164,7 +147,7 @@ button:disabled {
 .primary:hover:not(:disabled) {
   background: var(--gold-2);
 }
-/* The cut corners also cut the outline: the focus is drawn inside. */
+/* Gli angoli tagliati troncano anche il contorno, perciò il fuoco è disegnato all'interno. */
 .primary:focus-visible {
   outline: 3px solid var(--on-gold);
   outline-offset: -6px;
@@ -174,8 +157,7 @@ button:disabled {
   border-color: transparent;
   color: var(--soft);
 }
-input,
-textarea {
+input {
   background: var(--field);
   border: 1px solid var(--edge);
   border-radius: 0;
@@ -199,19 +181,7 @@ textarea {
   left: 8px;
   color: var(--on-gold);
 }
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-.symbol {
-  flex: none;
-  color: #f2bd59;
-}
-/* The stand of a symbol stays dark in both themes, because the symbols are drawn for a dark background. */
+/* La base di un simbolo resta scura nei due temi, perché i simboli sono disegnati per il fondo scuro. */
 .stand {
   flex: none;
   display: grid;
@@ -228,11 +198,8 @@ textarea {
   color: var(--gold);
   text-transform: uppercase;
 }
-.eyebrow.c {
-  color: var(--cyan);
-}
 
-/* Header */
+/* Testata */
 .top {
   display: flex;
   flex-wrap: wrap;
@@ -285,11 +252,6 @@ textarea {
 .top .quiet {
   margin-bottom: 6px;
 }
-.notice {
-  padding: 10px 20px;
-  background: var(--gold-bg);
-  border-bottom: 1px solid var(--gold);
-}
 .tools {
   display: flex;
   flex-wrap: wrap;
@@ -304,8 +266,7 @@ textarea {
 }
 @media (prefers-reduced-motion: no-preference) {
   button,
-  .button,
-  .card {
+  .button {
     transition:
       background 0.15s,
       border-color 0.15s,
@@ -338,7 +299,7 @@ textarea {
     white-space: nowrap;
   }
 }
-/* The same page in the other language. */
+/* Il collegamento alla guida. */
 .tongue {
   display: inline-flex;
   align-items: center;
@@ -369,7 +330,7 @@ textarea {
   }
 }
 
-/* On paper every page takes dark ink, whichever theme is on screen. */
+/* Sulla carta ogni pagina usa inchiostro scuro, qualunque sia il tema a schermo. */
 @media print {
   :root,
   :root[data-theme] {
@@ -396,13 +357,5 @@ textarea {
     --line-3: #aaa;
     --red: #a3271a;
     --red-bg: #fbe3de;
-    --red-ink: #8f2115;
-    --k-comment: #5d523d;
-    --k-constant: #5b3a86;
-    --k-function: #0a5c6c;
-    --k-keyword: #764e00;
-    --k-number: #8f2115;
-    --k-string: #2b5a24;
-    --k-type: #0a5c6c;
   }
 }

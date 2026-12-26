@@ -2,12 +2,11 @@ import { notebookArt } from '../figure/indice.mjs';
 import { lens } from '../../assets/misure/letture.js';
 import { tour } from '../../assets/misure/percorsi.js';
 import { notebookPage } from '../libro/capitolo.mjs';
-import { manuscripts } from './manoscritti.mjs';
 import { linksFor, sectionsFor } from './approfondimenti.mjs';
 import { header, prefs, footer } from '../libro/pagina.mjs';
 import { localize as t } from '../../assets/i18n/locale.js';
 import { escape } from '../../assets/solidi.js';
-import { volumes, machines } from '../../assets/atlante/indice.js';
+import { volumes, machines, notebooks } from '../../assets/atlante/indice.js';
 import { lessons as original } from '../../assets/lessons.js';
 import { traces, settings } from '../../assets/experiments.js';
 import { network } from '../../assets/atlante/rete.js';
@@ -183,7 +182,7 @@ function grade(path) {
 
 export function renderPage(volume, i, draw) {
   const { path, title, labs } = volume;
-  if (manuscripts.has(path))
+  if (notebooks.includes(volume))
     return {
       [root + path + '/index.html']: notebookPage(volume, draw, still),
       [root + path + '/tavola.svg']: cover(volume),
@@ -191,7 +190,7 @@ export function renderPage(volume, i, draw) {
   const guide = guides[path];
   const machinePage = path === 'macchina',
     mathPage = path === 'mathematica';
-  const next = volumes[i + 1] ?? volumes[0];
+  const next = volumes[i + 1];
   const sections = machinePage
     ? [[labs[0], t('Scegli un modello', 'Choose a model')]]
     : labs.map((id) => [id, name(id)]);
@@ -201,7 +200,7 @@ export function renderPage(volume, i, draw) {
   const html = `${header(volume, guide.ask, true)}
  <header class="cover">
  <div>
- <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> / ${i < 2 ? '' : '<a href="../#quaderni">' + t('Quaderni', 'Notebooks') + '</a> / '}${i < 2 ? t('Strumenti', 'Tools') : '0' + (i - 1)}</p>
+ <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> / ${t('Strumenti', 'Tools')}</p>
  <h1>${title}</h1>
  <p class="ask">${guide.ask}</p>
  <p class="lead">${guide.lead}</p>

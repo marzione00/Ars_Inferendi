@@ -1,5 +1,5 @@
 import { copy } from '../i18n/modello.js';
-import { unpack, tokens, run, vocab, series, V, D, sample } from './decoder.js';
+import { unpack, tokens, run, vocab, V, D, sample } from './decoder.js';
 import { weights } from './pesi.js';
 export const w = unpack(weights);
 export const prompt = 'il cane del vicino';

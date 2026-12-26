@@ -1,14 +1,12 @@
 // Figure del quindicesimo capitolo. Le curve usano le funzioni del laboratorio.
 import {
   belief,
-  carried,
   confidence,
   dates,
   day,
   limit,
   room,
   seep,
-  slip,
   stoves,
   wasted,
 } from '../../assets/percorso/curiosita.js';
@@ -23,7 +21,6 @@ import {
   t,
   line,
   oval,
-  repeat,
   rect,
   label,
   node,

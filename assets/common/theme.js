@@ -1,11 +1,11 @@
-// The theme chosen by the user, applied before the page is drawn. The first visit is dark.
+// Il tema scelto dal lettore si applica prima del disegno della pagina. La prima visita è scura.
 (() => {
   'use strict';
   let theme = null;
   try {
     theme = localStorage.getItem('lab-tema');
   } catch {
-    /* storage not available: system theme */
+    /* Memoria non disponibile: resta il tema scuro. */
   }
   if (theme === 'chiaro') document.documentElement.dataset.theme = theme;
 })();

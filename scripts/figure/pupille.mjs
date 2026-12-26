@@ -250,7 +250,7 @@ function pyramid() {
       .join('') +
     rows
       .map(
-        ([y, n], r) =>
+        ([y], r) =>
           series(17, (i) => (i >= r && i < 17 - r ? node(X(i), y, seen(r, i), 7) : '')).join('') +
           label(640, y + 6, [t('Ingressi', 'Inputs'), '3', '5', '7'][r], r ? ice : paper, 18),
       )
@@ -329,7 +329,7 @@ export function train(layers, skip, seed, { n = 6, m = 16, steps = 200, eta = 0.
   }
   return loss;
 }
-export const depths = [2, 5, 10, 20, 40];
+const depths = [2, 5, 10, 20, 40];
 let trials;
 export const towers = () =>
   (trials ??= [false, true].map((skip) =>
@@ -431,7 +431,7 @@ function way() {
   );
 }
 // Diciassette posizioni possibili dello scafo su sedici fotocellule.
-export const poses = series(17, (k) => series(16, (i) => Number(i >= k)));
+const poses = series(17, (k) => series(16, (i) => Number(i >= k)));
 export const spectrum = (() => {
   const n = 16,
     mean = series(n, (i) => poses.reduce((s, r) => s + r[i], 0) / poses.length);

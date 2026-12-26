@@ -56,7 +56,7 @@ export function month(wet) {
 // Non sostituire p a r nel gradiente: all'algoritmo è noto solo il campione.
 export const rate = 0.25;
 export const logit = (q) => Math.log(q / (1 - q));
-export const sigmoid = (w) => 1 / (1 + Math.exp(-w));
+const sigmoid = (w) => 1 / (1 + Math.exp(-w));
 export const cross = (p, q) =>
   (p === 0 ? 0 : p * surprise(q)) + (p === 1 ? 0 : (1 - p) * surprise(1 - q));
 export function model(w, r = rate) {

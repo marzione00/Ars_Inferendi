@@ -12,7 +12,6 @@ import {
   node,
   figure,
   dash,
-  rust,
   faint,
   decimal,
   thousands,
@@ -296,7 +295,7 @@ function bill() {
     [0, 0.5, 1].map((v) => label(78, Y(v) + 6, decimal(v), paper, 16)).join('')
   );
 }
-export const flocks = [16, 64, 256];
+const flocks = [16, 64, 256];
 export const idle = (N) =>
   run('caso' + N, { size: N, length: 256, merit: false, generations: 240, every: 6, seed: 5 });
 function lots() {
@@ -323,7 +322,7 @@ function lots() {
   );
 }
 // Blocchi di quattro posizioni. Quattro uni valgono quattro, altrimenti conviene avere zeri.
-export const lure = [3, 2, 1, 0, 4];
+const lure = [3, 2, 1, 0, 4];
 const count4 = (v) => (v & 1) + ((v >> 1) & 1) + ((v >> 2) & 1) + ((v >> 3) & 1);
 const snare = (words, o, W) => {
   let f = 0;

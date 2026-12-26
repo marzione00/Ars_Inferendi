@@ -2,13 +2,13 @@ import { binary, binaryEntropy, bits, entropy, kl } from '../common/informazione
 
 // Il banco permette di fissare la composizione del campione, indipendentemente
 // dal clima. Le frequenze condizionate sono le ipotesi del modello di Eidra.
-export const relay = Object.freeze({ dry: 0.1, rain: 0.3 });
+const relay = Object.freeze({ dry: 0.1, rain: 0.3 });
 export function bench(dry) {
   const wet = 100 - dry;
   return { dry, wet, falseHits: dry * relay.dry, hits: wet * relay.rain };
 }
 
-export function relayReading(prior, active = true) {
+function relayReading(prior, active = true) {
   const dry = active ? relay.dry : 1 - relay.dry;
   const rain = active ? relay.rain : 1 - relay.rain;
   const evidence = dry * (1 - prior) + rain * prior;

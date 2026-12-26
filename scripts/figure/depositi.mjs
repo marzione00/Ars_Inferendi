@@ -16,7 +16,6 @@ import {
   figure,
   dash,
   rust,
-  faint,
   decimal,
   thousands,
   axes,
@@ -26,7 +25,7 @@ import {
 } from './tratti.mjs';
 
 const ROOM = (4096 * 40) / 8;
-export const size = (b) => (18560 * b) / 8 + 15 * 4;
+const size = (b) => (18560 * b) / 8 + 15 * 4;
 function forty() {
   const X = (n) => 150 + n / 82;
   return (

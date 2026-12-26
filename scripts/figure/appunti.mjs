@@ -28,7 +28,7 @@ const plate = (s) => [...s].map((c) => (c === '1' ? 1 : -1));
 const H = plate('1000110001111111000110001'),
   N = plate('1000111001101011001110001');
 // Regola di Hebb e richiamo una lampada alla volta.
-export function recall(memories, start) {
+function recall(memories, start) {
   const x = [...start],
     w = (i, j) => (i === j ? 0 : memories.reduce((s, m) => s + m[i] * m[j], 0));
   for (let changed = true; changed; ) {
@@ -42,7 +42,7 @@ export function recall(memories, start) {
   }
   return x;
 }
-export const damaged = H.map((v, i) => ([3, 8, 14, 21].includes(i) ? -v : v));
+const damaged = H.map((v, i) => ([3, 8, 14, 21].includes(i) ? -v : v));
 function lamps(x, y, state, wrong = []) {
   return state
     .map((v, i) =>

@@ -1,4 +1,4 @@
-/* The entry page: five languages, each next to the same small program. The page of the credits uses it too. */
+/* La pagina iniziale, l'indice e le pagine di servizio. */
 .page {
   max-width: 1240px;
   margin: 0 auto;
@@ -39,6 +39,7 @@
 .credits h2 {
   margin: 34px 0 8px;
   font-size: 1.45rem;
+  scroll-margin-top: 16px;
 }
 .credits p,
 .credits li {
@@ -46,8 +47,7 @@
 }
 .credits p + p,
 .credits ul,
-.credits ul + p,
-.credits .wide + p {
+.credits ul + p {
   margin-top: 12px;
 }
 .credits ul {
@@ -70,31 +70,6 @@
 .licence strong {
   font: 600 1.25rem var(--title);
   color: var(--bright);
-}
-.credits .wide {
-  overflow-x: auto;
-  margin-top: 12px;
-}
-.credits table {
-  border-collapse: collapse;
-  width: 100%;
-  min-width: 520px;
-  font-size: 0.96rem;
-}
-.credits th,
-.credits td {
-  text-align: left;
-  vertical-align: top;
-  padding: 9px 16px 9px 0;
-  border-bottom: 1px solid var(--line);
-}
-.credits thead th {
-  color: var(--gold);
-  font-weight: 600;
-}
-.credits tbody th {
-  color: var(--bright);
-  font-weight: 600;
 }
 .lead {
   color: var(--soft);
@@ -147,7 +122,7 @@
   color: var(--bright);
   text-decoration: none;
 }
-/* The whole row opens the language, the program included; the same holds for the common lessons and the examples. */
+/* L'intera riga apre l'area, figura compresa. Lo stesso vale per il riquadro dei fondamenti. */
 .choices h2 a::after,
 .machine-path h2 a::after {
   content: '';
@@ -170,16 +145,6 @@
 .choices .use {
   color: var(--ink);
   font-weight: 600;
-}
-.choices pre {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  font-size: 0.86rem;
-  line-height: 1.6;
-  color: var(--soft);
-  padding: 10px 14px;
-  background: var(--deep) linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 28px 28px;
-  border: 1px solid var(--line);
 }
 .machine-path {
   position: relative;
@@ -205,12 +170,6 @@
   max-width: 84ch;
   color: var(--soft);
 }
-/* The six languages, over the link of the whole row. The marked one is that of the row. */
-.machine-path p.open-in {
-  margin-top: 12px;
-  font-size: 0.92rem;
-  color: var(--muted);
-}
 .machine-path ul.open-in {
   position: relative;
   display: flex;
@@ -231,8 +190,7 @@
   color: var(--ink);
   text-decoration: none;
 }
-.open-in a:hover,
-.open-in a.usual {
+.open-in a:hover {
   border-color: var(--gold);
   color: var(--gold);
 }
@@ -242,7 +200,7 @@
   font-size: 0.92rem;
   color: var(--muted);
 }
-/* The background is drawn by background.js on wide screens; the veil keeps the text legible. */
+/* Lo sfondo è disegnato da background.js sugli schermi larghi. Il velo mantiene leggibile il testo. */
 #sfondo,
 #sfondo-velo {
   position: fixed;
@@ -319,59 +277,4 @@
     font-size: 0.94rem;
     line-height: 1.45;
   }
-  .choices figure,
-  .samples {
-    display: none;
-  }
-}
-.credits .contents {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 18px;
-  margin-top: 18px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--line);
-}
-.credits .contents a {
-  padding: 4px 0;
-}
-.credits h2 {
-  scroll-margin-top: 16px;
-}
-.credits .uses {
-  display: grid;
-  gap: 14px;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  margin-top: 12px;
-}
-.credits .uses section {
-  padding: 14px 18px;
-  border: 1px solid var(--line);
-  background: var(--raised);
-}
-.credits .uses h3 {
-  margin: 0 0 6px;
-  font: 600 1.05rem var(--title);
-  color: var(--gold);
-}
-.credits .uses ul {
-  padding-left: 1.1em;
-  margin: 0;
-}
-.credits .uses li + li {
-  margin-top: 6px;
-}
-.credits .uses p {
-  margin-top: 8px;
-}
-.credits pre {
-  margin: 8px 0 14px;
-  padding: 12px 16px;
-  overflow-x: auto;
-  background: var(--field);
-  border: 1px solid var(--line);
-  font: 0.88rem/1.55 var(--mono);
-  color: var(--soft);
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
 }

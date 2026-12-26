@@ -10,7 +10,6 @@ import {
   rect,
   label,
   node,
-  repeat,
   figure,
   dash,
   rust,
@@ -29,7 +28,7 @@ export const first = [0, 0, 0, 1, 0, 1, 1, 1];
 export const second = [0, 0, 0, 0, 1, 1, 1, 1];
 
 // Galton 1907, tavola dei centili da 5 a 95.
-export const oxen = [
+const oxen = [
   1074, 1109, 1126, 1148, 1162, 1174, 1181, 1188, 1197, 1207, 1214, 1219, 1225, 1230, 1236, 1243,
   1254, 1267, 1293,
 ];
@@ -219,7 +218,7 @@ function street() {
     label(92, 26, t('Gradi', 'Degrees'), dim, 16)
   );
 }
-export const ruined = [1, 2, 10, 11],
+const ruined = [1, 2, 10, 11],
   sound = [5, 6, 7];
 function bend() {
   const X = (x) => 120 + 36 * x,

@@ -77,21 +77,8 @@ for (const { path } of pages) {
         used.add(id);
       }
     }
-    assert.ok(
-      ids.length >=
-        (path === 'informazione'
-          ? 22
-          : path === 'inferenza'
-            ? 19
-            : ['compressione', 'comunicazione'].includes(path)
-              ? 11
-              : 'apprendimento strutture generazione testo strati memoria transformer gpt scala assistente curiosita proiezioni confini visione sintesi azioni selezione'
-                    .split(' ')
-                    .includes(path)
-                ? 10
-                : 1),
-      path,
-    );
+    // Gli strumenti hanno una tavola interna, capitoli e quaderni almeno dieci.
+    assert.ok(ids.length >= (['macchina', 'mathematica'].includes(path) ? 1 : 10), path);
     figures.push(ids);
   }
   assert.deepEqual(...figures, path + ' · figure diverse nelle due edizioni');

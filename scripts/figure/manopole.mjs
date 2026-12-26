@@ -39,7 +39,7 @@ const axes = (x, y, w, h) =>
   );
 
 // Correzioni di Rosenblatt. La spia è accesa se ax + by + c è almeno zero.
-export function corrections(table, rounds) {
+function corrections(table, rounds) {
   const w = [0, 0, 0],
     out = [];
   for (let r = 0; r < rounds; r++)
@@ -51,7 +51,7 @@ export function corrections(table, rounds) {
   return out;
 }
 // Tabelle di due ingressi ottenute da una sola somma pesata.
-export const separable = (table) => {
+const separable = (table) => {
   const [a, b, c, d] = table;
   return !(a === d && b === c && a !== b);
 };
@@ -345,7 +345,7 @@ function push() {
 }
 
 // Lo stesso calcolo del laboratorio, passo dopo passo.
-export function rows(steps) {
+function rows(steps) {
   let w = [
       [0.2, 0.1],
       [-0.2, 0.1],

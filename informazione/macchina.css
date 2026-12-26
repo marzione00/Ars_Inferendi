@@ -95,12 +95,10 @@
 }
 #bar-b {
   background: var(--gold);
+  width: 100%;
 }
 #bar-a {
   width: 15.05%;
-}
-#bar-b {
-  width: 100%;
 }
 #modelli .cost-formula .eq {
   font-size: clamp(0.97rem, 3.8vw, 1.3rem);

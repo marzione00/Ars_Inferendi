@@ -3,7 +3,6 @@ import {
   ice,
   amber,
   paper,
-  copper,
   dim,
   t,
   line,

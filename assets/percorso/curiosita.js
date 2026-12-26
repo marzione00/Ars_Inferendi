@@ -5,15 +5,15 @@ import { binaryEntropy, kl } from '../common/informazione.js';
 import { bars, C, fmt, frame as f, G, graph, pct, row } from './grafica.js';
 
 // La lampada accesa rende tre volte più probabile l'aria umida.
-export const posterior = [0.75, 0.25];
+const posterior = [0.75, 0.25];
 export function belief(q) {
   const distance = kl([q, 1 - q], posterior);
   return { surprise: 1, distance, total: 1 + distance };
 }
 
 // Copie successive della stessa aria. Due errori insieme si annullano.
-export const slip = 0.1;
-export const chain = (...errors) => errors.reduce((p, e) => p * (1 - e) + (1 - p) * e, 0);
+const slip = 0.1;
+const chain = (...errors) => errors.reduce((p, e) => p * (1 - e) + (1 - p) * e, 0);
 export const carried = (...errors) => 1 - binaryEntropy(chain(...errors));
 
 // La stanza passa da asciutta a umida una notte su sette. La stufa decide il ritorno.

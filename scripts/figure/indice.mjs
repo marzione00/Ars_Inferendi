@@ -54,7 +54,7 @@ export const plates = {
   ...chapters,
   ...notebooks,
 };
-export function illustration(id, number) {
+function illustration(id, number) {
   const { alt, caption } = plates[id];
   const file = 'fig-' + id + '.svg';
   return `<figure class="woodcut"><a href="${file}"><img width="720" height="250" loading="lazy" decoding="async" src="${file}" alt="${escape(alt).replaceAll('"', '&quot;')}"></a><figcaption><strong>Fig. ${number}</strong> ${escape(caption)}</figcaption></figure>`;

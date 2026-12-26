@@ -4,7 +4,6 @@ import { series, bits, softmax, logistic as sig, sum } from './decoder.js';
 import {
   G,
   C,
-  T,
   R,
   M,
   frame as f,
