@@ -1,15 +1,15 @@
-<meta name="description" content="Dodici segnali richiedono sempre dodici bit? Due lampade si accendono sei volte ciascuna. Una segue un ritmo regolare, l’altra cambia in modo imprevedibile per chi guarda solo l’ultimo lampo. Proviamo a raccontare la loro storia a distanza.">
+<meta name="description" content="Il deposito di Mneme e il gemello di Shannon. Dai codici a prefisso alla codifica aritmetica, al prezzo di un modello e alla previsione di un registro ancora da scrivere.">
 <header class="cover">
     <div>
       <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; Capitolo 03</p>
       <h1>Prevedere<br><em>per comprimere</em></h1>
-      <p class="ask">Dodici segnali richiedono sempre dodici bit?</p>
-      <p class="lead">Due lampade si accendono sei volte ciascuna. Una segue un ritmo regolare, l’altra cambia in modo imprevedibile per chi guarda solo l’ultimo lampo. Proviamo a raccontare la loro storia a distanza.</p>
+      <p class="ask">Gli annali di Mneme · Il deposito ridotto</p>
+      <p class="lead">La disposizione del Consiglio raggiunse il contabile di Mneme mentre gli operai portavano via le ultime scaffalature dall’ala che egli stesso aveva fatto dismettere. D’ora innanzi l’archivio avrebbe dovuto conservare, per ogni strumento di Eidra, tutte le letture.</p>
       <div class="tools"><a class="button primary" href="#lettura">Inizia a leggere</a><a class="button" href="#laboratorio">Vai al laboratorio</a></div>
     </div>
     <figure class="clima">
       <img src="tavola.svg" width="640" height="286" alt="Una sequenza di dodici simboli alternati entra nel codificatore. Ne escono i sette bit 0101001.">
-      <figcaption><div><strong>Alternata</strong><span>12 simboli · 7 bit</span></div><div><strong>Mescolata</strong><span>12 simboli · 15 bit</span></div></figcaption>
+      <figcaption><div><strong>Nereide-7</strong><span>12 letture · 7 bit</span></div><div><strong>Vesper-3</strong><span>12 letture · 15 bit</span></div></figcaption>
     </figure>
   </header>
   <div class="reading-grid">
@@ -17,13 +17,16 @@
       <details class="index" open>
         <summary><span class="long-title">In questo capitolo</span><span class="short-title">Indice</span></summary>
         <nav aria-label="Indice">
-          <a href="#lettura">Un diario di luce</a>
-          <a href="#memoria">Che cosa viene dopo uno zero?</a>
-          <a href="#intervallo">Una sequenza dentro un numero</a>
-          <a href="#laboratorio">Ricostruire il messaggio</a>
-          <a href="#regola">Anche le istruzioni costano</a>
-          <a href="#prova">Ricordare e prevedere</a>
-          <a href="#verifica">Metti alla prova le idee</a>
+          <a href="#lettura">Markov e Shannon</a>
+          <a href="#deposito">Le tre strisce</a>
+          <a href="#mesi">Un codice per i mesi</a>
+          <a href="#memoria">Il taccuino delle transizioni</a>
+          <a href="#intervallo">La codifica aritmetica</a>
+          <a href="#laboratorio">La prova delle lampade</a>
+          <a href="#conto">Il prezzo di un taccuino</a>
+          <a href="#regola">Il quadro degli strumenti</a>
+          <a href="#prova">Il quadro successivo</a>
+          <a href="#verifica">Esercizi</a>
           <a href="../mathematica/">Mathematica</a>
           <a href="../mathematica/#glossario">Glossario</a>
           <a href="#letture">Per approfondire</a>
@@ -35,142 +38,208 @@
       <noscript><p>Puoi leggere il testo, le formule e le soluzioni anche senza JavaScript. Per muovere i diagrammi e avviare gli esperimenti, attivalo nel browser.</p></noscript>
 
       <section id="lettura">
-        <h2>Un diario di luce</h2>
-        <p>Dalla finestra del porto osservi un segnalatore. Ogni secondo segni uno zero se la lampada è spenta e un uno se è accesa. Dopo dodici secondi vuoi inviare la registrazione a una persona che si trova dall’altra parte della baia. Deve poter ricostruire ogni singolo istante.</p>
-        <p>Puoi dettare le dodici cifre. Oppure, se la sequenza è 010101010101, puoi dire «parti da zero e alterna». La seconda descrizione sembra più intelligente, ma quanto spazio occupa la parola «alterna»? E se il segnalatore sbaglia un colpo?</p>
-        {{figura:faro}}
-        <p>Per confrontare le descrizioni fissiamo un contratto. Il destinatario sa già che il messaggio ha dodici simboli. Conosce anche l’algoritmo che useremo. Deve ricevere soltanto i bit necessari a identificare la sequenza. Qualunque altra istruzione specifica per questo messaggio andrà pagata.</p>
+        <h2>Ventimila lettere e un lettore gemello</h2>
+        <p>Nel gennaio del 1913 Andrej Markov espose all’Accademia delle scienze di Pietroburgo i risultati di uno spoglio che doveva essergli costato molte ore di lavoro. Aveva trascritto le prime ventimila lettere dell’<i>Evgenij Onegin</i>, senza tener conto dei due segni che in russo non hanno suono proprio, e di ciascuna si era limitato a notare se fosse una vocale o una consonante. Del poema di Puškin rimaneva così una lunga successione di due soli simboli. Le vocali erano 8.638, poco più di quarantatré su cento.</p>
+        <p>Lo spoglio rispondeva a una questione di teoria delle probabilità. I teoremi sulle medie erano stati dimostrati dapprima per prove indipendenti, e Markov ne aveva cercato l’estensione al caso in cui ogni prova dipende dalla precedente. Nel poema la dipendenza si lasciava misurare. Soltanto 1.104 vocali ne seguivano un’altra, circa il 12,8% dei casi in cui si era appena letta una vocale. Dopo una consonante la frequenza saliva al 66,3%.</p>
+        {{figura:onegin}}
+        <p>Per chi debba trasmettere quella successione la differenza si traduce in un risparmio. A un destinatario che conosca soltanto la frequenza complessiva ogni simbolo costa in media <i>H₂(0,432)</i>, cioè 0,987 bit. Se gli è concesso di tener conto della lettera precedente, la media scende a circa 0,762 bit. È l’entropia condizionata che nel primo capitolo abbiamo calcolato per le fotografie dei magneti, pesando l’incertezza residua di ciascun caso secondo la sua frequenza.</p>
+        <div class="eq">0,432 · H₂(0,128) + 0,568 · H₂(0,663) ≈ 0,762 bit</div>
+        <h3>L’esperimento di Shannon</h3>
+        <p>Nel 1951 Claude Shannon affidò la previsione a una persona. A chi si prestava all’esperimento si nascondeva un brano di prosa inglese e si chiedeva di indovinarne la prima lettera. In una delle versioni della prova si continuava a tentare fino alla risposta esatta, poi si passava alla lettera seguente avendo sotto gli occhi quelle già scoperte. Al posto del testo si scriveva il numero dei tentativi. Poiché un lettore esperto indovina spesso al primo colpo, la nuova successione era composta in gran parte di uni.</p>
+        {{figura:gemelli}}
+        <p>Shannon osservò che nella riga dei numeri il testo era conservato per intero. Per ritrovarlo sarebbe bastato un gemello del primo lettore, disposto a ragionare in ogni circostanza esattamente come lui. Dinanzi al medesimo inizio di frase il gemello avrebbe proposto le stesse lettere nello stesso ordine, e il numero ricevuto gli avrebbe indicato a quale fermarsi. Fra gli uomini un simile gemello non si trova. Due apparecchi regolati allo stesso modo ne fanno invece le veci senza difficoltà, purché ciascuna previsione sia formulata prima di conoscere il simbolo a cui si riferisce.</p>
+      </section>
+      <section id="deposito">
+        <h2>Le tre strisce del contabile</h2>
+        <p>Il contabile di Mneme aveva dedicato la vita ai totali. Una scheda per mese e per stazione gli era sempre parsa sufficiente, e su quel presupposto aveva fatto approvare la riduzione dei locali. La <a href="../inferenza/#fisher-rao">disposizione agli archivisti</a> gli imponeva ora di conservare le singole letture. Prima di chiedere indietro le scaffalature volle rendersi conto di quanto spazio occorresse, e si fece portare le strisce di tre lampade.</p>
+        <p>La grande ruota passava due volte al giorno sopra il porto. A ogni passaggio la vedetta puntava il cannocchiale sulle stazioni e segnava uno se la lampada era accesa, zero se era spenta. Ciascuna striscia copriva sei giorni e conteneva quindi dodici cifre. A Nereide-7 la lampada si accendeva con l’alta marea. Il mare saliva e scendeva una volta al giorno, sicché dei due passaggi quotidiani uno lo trovava basso e l’altro alto. A Helion-9 segnalava la paratoia aperta. La terza lampada era collegata al relè del banco di Vesper-3, dove gli apprendisti facevano le loro prove senza badare agli orari della ruota.</p>
+        {{figura:marea}}
         <div class="sheet"><table>
-          <tr><th scope="col">Registrazione</th><th scope="col">Sequenza</th><th scope="col">Uno</th></tr>
-          <tr><th scope="row">Alternata</th><td>010101010101</td><td>6</td></tr>
-          <tr><th scope="row">A blocchi</th><td>000000111111</td><td>6</td></tr>
-          <tr><th scope="row">Mescolata</th><td>001101100011</td><td>6</td></tr>
-        </table></div>
-        <p>Se metti le cifre in un sacchetto e le mescoli, tutte le registrazioni diventano indistinguibili. L’entropia delle frequenze dei singoli simboli è un bit in ciascuna. Eppure osservare l’ultimo simbolo della prima riga ti aiuta moltissimo a prevedere il successivo.</p>
+          <thead><tr><th scope="col">Lampada</th><th scope="col">Striscia</th><th scope="col">Accensioni</th></tr></thead><tbody>
+          <tr><th scope="row">Nereide-7 · Alternata</th><td>010101010101</td><td>6</td></tr>
+          <tr><th scope="row">Helion-9 · A blocchi</th><td>000000111111</td><td>6</td></tr>
+          <tr><th scope="row">Vesper-3 · Mescolata</th><td>001101100011</td><td>6</td></tr>
+        </tbody></table></div>
+        <p>Secondo l’antico regolamento le tre strisce avrebbero dato luogo a tre schede identiche. Il numero sei è compatibile con 924 successioni diverse, e per ritrovare quella vera, quando si conosca soltanto il totale e tutte siano ugualmente probabili, mancherebbero log₂ 924 ≈ 9,852 bit. L’entropia calcolata sulla frequenza delle singole cifre vale un bit in ciascuna delle strisce. Le tre successioni differiscono per l’ordine, che nessuna delle due misure prende in considerazione.</p>
+        {{figura:faro}}
+        <p>Il contabile e la vedetta potevano intendersi in anticipo sulla lunghezza delle strisce e sul procedimento da seguire. Questi accordi, presi una volta per tutte, restavano fuori dal conto. Ogni altra cifra necessaria a distinguere una striscia dalle rimanenti andava trasmessa e avrebbe occupato il suo posto nel deposito.</p>
+      </section>
+      <section id="mesi">
+        <h2>Un codice per i mesi di Helion-9</h2>
+        <p>Il primo tentativo riguardò il registro delle piogge, del quale si conosceva già la legge. Nel <a href="../informazione/#compressione">primo capitolo</a> i mesi asciutti di Helion-9 erano stati ridotti a uno zero, mentre tutti gli altri richiedevano trentuno cifre. Con una pioggia ogni cento giorni la spesa media era di 8,809 bit al mese. Il contabile notò che fra i mesi piovosi la grande maggioranza conteneva una sola pioggia, e che per questi bastava indicarne la data.</p>
+        <p>Fissò allora tre inizi. Lo zero avrebbe continuato a significare un mese sereno. Le cifre 10 avrebbero annunciato una pioggia sola, seguita dal numero del giorno in cinque cifre, come sul nastro della chiusa. Dopo le cifre 11 si sarebbe trascritto il mese intero.</p>
+        {{figura:mesi}}
+        <div class="sheet"><table>
+          <thead><tr><th scope="col">Mese</th><th scope="col">Probabilità</th><th scope="col">Cifre</th><th scope="col">Prodotto</th></tr></thead><tbody>
+          <tr><th scope="row">Sereno</th><td>0,740</td><td>1</td><td>0,740</td></tr>
+          <tr><th scope="row">Una pioggia</th><td>0,224</td><td>7</td><td>1,569</td></tr>
+          <tr><th scope="row">Due o più</th><td>0,036</td><td>32</td><td>1,157</td></tr>
+        </tbody></table></div>
+        <p>La somma dei prodotti, eseguita prima degli arrotondamenti, è di circa <strong>3,465 bit al mese</strong>, meno di due quinti della spesa precedente. L’entropia di trenta giorni indipendenti vale 2,424 bit e segna il limite inferiore. Le parole del nuovo codice hanno lunghezze assai diverse e si possono tuttavia scrivere di seguito, senza lasciare spazi. Nessuna di esse è infatti l’inizio di un’altra, sicché chi legge riconosce la fine di ogni parola appena la raggiunge. Un codice con questa proprietà si dice <strong>a prefisso</strong>.</p>
+        <details data-depth="2" open><summary>Lo spazio occupato da una parola</summary>
+          <p>Si pensi a tutte le successioni di cifre che possono seguire. Metà di esse comincia con zero, un quarto con 10, un quarto con 11. Una parola di lunghezza <i>ℓ</i> se ne riserva dunque una frazione pari a 2<sup>−ℓ</sup>, che le altre parole devono lasciare libera. La somma delle frazioni non può superare uno. È la disuguaglianza dimostrata da Leon Kraft nel 1949. Assegnando una parola anche a ciascuno dei 2<sup>30</sup> registri completi, il codice del contabile occupa</p>
+          <div class="eq">2<sup>−1</sup> + 30 · 2<sup>−7</sup> + 2<sup>30</sup> · 2<sup>−32</sup> = 63/64</div>
+          <p>Il sessantaquattresimo rimasto corrisponde ai due numeri di cinque cifre ai quali non spetta alcuna data. Per accorciare una parola occorre prendere spazio altrove. Conviene farlo a spese dei mesi che si presentano di rado.</p>
+        </details>
+        <details data-depth="3"><summary>La lunghezza come energia</summary>
+          <p>Trascuriamo per un momento l’obbligo di usare lunghezze intere e cerchiamo quelle che rendono minima la media <i>∑ pᵢℓᵢ</i> con il vincolo che la somma di Kraft sia uguale a uno. Con un moltiplicatore <i>λ</i>, la derivata rispetto a <i>ℓᵢ</i> si annulla quando</p>
+          <div class="eq">pᵢ = λ ln(2) 2<sup>−ℓᵢ</sup> &nbsp; ⇒ &nbsp; ℓᵢ = −log₂ pᵢ</div>
+          <p>La seconda relazione si ottiene sommando la prima su tutti gli esiti, da cui <i>λ ln 2 = 1</i>. La lunghezza migliore è la sorpresa. Viceversa, chi sceglie le lunghezze adotta implicitamente la distribuzione <i>qᵢ = 2<sup>−ℓᵢ</sup>/Z</i>, dove <i>Z</i> è la somma di Kraft. È la distribuzione di Gibbs per livelli di energia proporzionali a <i>ℓᵢ</i>, con <i>βε = ln 2</i> per ogni cifra. La media delle lunghezze vale</p>
+          <div class="eq">L = H(P) + D<sub>KL</sub>(P ‖ Q) − log₂ Z</div>
+          <p>Nel codice dei mesi l’eccedenza sull’entropia è di 1,042 bit. Appena 0,023 dipendono dallo spazio inutilizzato, il resto dalla differenza fra le probabilità del clima e quelle sottintese dalle lunghezze.</p>
+        </details>
+        <p>Gran parte dell’eccedenza proviene proprio dai mesi sereni. La loro sorpresa è di 0,435 bit e per annunciarli occorre pur sempre una cifra. Finché a ogni mese spetta una parola separata, il conto si può chiudere soltanto su numeri interi. Il contabile provò a riunire i mesi in blocchi di due e di tre, e vide moltiplicarsi le voci della tabella. Per le lampade, della cui legge non sapeva nulla, una tabella non si poteva neppure cominciare.</p>
       </section>
       <section id="memoria">
-        <h2>Che cosa viene dopo uno zero?</h2>
-        <p>Leggi la prima riga a coppie sovrapposte. Prima 01, poi 10, poi ancora 01. Hai undici passaggi fra dodici cifre. Dopo uno zero trovi sempre un uno, sei volte. Dopo un uno trovi sempre uno zero, cinque volte. L’ultimo simbolo non ha un successore osservato.</p>
-        <p>Un modello con un solo passo di memoria conserva due quaderni. Nel primo annota che cosa è successo dopo uno zero. Nel secondo che cosa è successo dopo un uno. Per fare una previsione apre solo il quaderno indicato dall’ultima cifra letta.</p>
-        <p>C’è un ostacolo all’inizio della trasmissione. I due quaderni sono vuoti. Inoltre un esito mai apparso potrebbe comunque presentarsi. Se gli assegnassimo probabilità zero, il giorno in cui capitasse il suo costo informativo sarebbe infinito.</p>
-        <details data-depth="2" open><summary>Partire con due conteggi virtuali</summary>
-        <p>In ogni quaderno scriviamo inizialmente una tacca per zero e una per uno. Dopo <i>n</i> osservazioni di uno stesso contesto, di cui <i>k</i> seguite da uno, la regola di Laplace dà</p>
-        <div class="eq">Q(1 ∣ contesto) = (k + 1) / (n + 2)</div>
-        <p>Per la prima cifra, senza un contesto, usiamo ½. Anche la prima volta che apriamo ciascun quaderno otteniamo ½. Soltanto dopo aver previsto e letto il simbolo aggiungiamo una tacca. Aggiornare prima di prevedere permetterebbe al mittente di sbirciare una risposta che il destinatario non conosce.</p>
+        <h2>Il taccuino delle transizioni</h2>
+        <p>Il guardiano del faro di Nereide-7, richiesto di un parere, rispose che la sua striscia si poteva dettare in quattro parole. Per le altre due non aveva suggerimenti. Occorreva un procedimento che scoprisse da sé la regolarità, quando ve ne fosse una, e che il destinatario potesse seguire passo per passo.</p>
+        <p>Si leggano le cifre della prima striscia a coppie sovrapposte. A dodici letture corrispondono undici passaggi. Dopo uno zero si trova sempre un uno, sei volte su sei. Dopo un uno si trova sempre uno zero, cinque volte su cinque. L’ultima cifra non ha ancora un seguito. Come nello spoglio di Markov, basta tenere due conti separati, uno per ciascun simbolo precedente.</p>
+        <p>La vedetta e il contabile aprono dunque due taccuini ciascuno, in copie identiche. Sul primo si annota che cosa segue lo zero, sul secondo che cosa segue l’uno. Prima di ogni cifra si consulta il taccuino indicato da quella appena letta, se ne ricava una probabilità e soltanto dopo si registra il nuovo esito. Se la vedetta aggiornasse il conto prima di prevedere, si servirebbe di una notizia che al contabile non è ancora giunta.</p>
+        <details data-depth="2" open><summary>La previsione di un taccuino appena aperto</summary>
+          <p>Le frequenze osservate non bastano per cominciare, perché i taccuini sono vuoti. Più avanti darebbero probabilità nulla a un seguito mai incontrato, con un costo infinito il giorno in cui comparisse. Lo stesso inconveniente si presentava ai <a href="../inferenza/#limiti">collaudatori di Vesper-3</a> dopo venti silenzi consecutivi. La previsione bayesiana con distribuzione iniziale uniforme equivale a scrivere in anticipo una tacca per ciascuno dei due esiti. Dopo <i>n</i> osservazioni, delle quali <i>k</i> uguali a uno, si ha</p>
+          <div class="eq">Q(1 ∣ contesto) = (k + 1) / (n + 2)</div>
+          <p>Un taccuino nuovo assegna quindi un mezzo a entrambi gli esiti. Alla prima cifra della striscia, che non ha precedenti, si attribuisce ancora la probabilità di un mezzo.</p>
         </details>
+        {{figura:taccuini}}
         <figure class="panel compare" data-demo="compressione">
-          <div class="strip">Il quaderno delle transizioni</div>
+          <div class="strip">Il taccuino delle transizioni</div>
           <div class="interactive js"></div>
-          <figcaption>Avanza nel diario alternato. Ogni passo mostra la probabilità assegnata al simbolo prima di vederlo e la larghezza rimasta dopo averlo letto. Al quarto simbolo la previsione corretta sale a 2/3.</figcaption>
+          <figcaption>La striscia di Nereide-7, una cifra alla volta. In alto si legge la previsione formulata prima della cifra, in basso il tratto conservato dopo averla ricevuta. Alla quarta cifra la probabilità del simbolo esatto sale a 2/3. Il significato del tratto è spiegato nella sezione seguente.</figcaption>
         </figure>
       </section>
       <section id="intervallo">
-        <h2>Una sequenza dentro un numero</h2>
-        <p>Immagina un righello lungo un metro. Ogni possibile messaggio deve trovare posto da qualche parte sul righello. Assegniamo lo spazio in proporzione alla probabilità del messaggio. In questo modo le sequenze che il modello considera plausibili ottengono tratti larghi, facili da indicare con poche cifre.</p>
-        <p>All’inizio possiamo usare tutto l’intervallo da zero incluso a uno escluso. Lo tagliamo in due. A sinistra riserviamo spazio allo zero, a destra all’uno. Quando arriva il simbolo reale, cancelliamo la parte che non lo contiene. Al passo successivo dividiamo soltanto il tratto rimasto.</p>
-        <p>Questa è l’idea della <strong>codifica aritmetica</strong>. La probabilità decide dove tagliare. Il dato osservato decide quale parte conservare.</p>
-        <details data-depth="2" open><summary>Segui a mano le prime quattro cifre</summary>
-        <p>Il primo zero tiene la metà sinistra. Il successivo uno conserva la metà destra di quella metà. Siamo fra ¼ e ½. Il terzo simbolo è zero e apre per la prima volta il quaderno dell’uno. Conserviamo la metà sinistra, fra ¼ e ⅜.</p>
-        <p>Per il quarto simbolo torniamo al quaderno dello zero. Contiene già una transizione osservata verso uno. Riserviamo un terzo allo zero e due terzi all’uno. Arriva uno. Il limite inferiore avanza di un terzo del tratto disponibile.</p>
-        <div class="eq">Nuovo inizio = 1/4 + (3/8 − 1/4) / 3 = 7/24<br>Nuova ampiezza = 3/8 − 7/24 = 1/12</div>
-        <p>La probabilità del prefisso 0101 è ½ × ½ × ½ × ⅔ = 1/12. Coincide con la larghezza rimasta. È un controllo numerico che puoi ripetere a ogni passo.</p>
+        <h2>Una striscia in un solo numero</h2>
+        <p>Con le probabilità dei taccuini si può assegnare un costo a ogni cifra. Rimane da trovare un codice che quel costo lo paghi davvero, anche quando è una frazione di bit. L’idea è di rinunciare alle parole separate e di dare all’intera striscia un posto su un segmento lungo uno.</p>
+        <p>All’inizio il segmento è tutto disponibile, da zero incluso a uno escluso. Lo si divide in due parti proporzionali alle probabilità del primo simbolo, a sinistra quella dello zero e a destra quella dell’uno. Letta la cifra, si conserva la parte che le corrisponde e la si divide di nuovo secondo la previsione successiva. Le strisce che i taccuini giudicano probabili terminano su un tratto ampio, per indicare il quale bastano poche cifre binarie. Il procedimento si chiama <strong>codifica aritmetica</strong>. La divisione successiva dell’intervallo era stata concepita da Peter Elias all’inizio degli anni Sessanta. Nel 1976 Jorma Rissanen e Richard Pasco indicarono il modo di eseguirla con numeri di lunghezza limitata.</p>
+        {{figura:intervalli}}
+        <details data-depth="2" open><summary>Le prime quattro cifre a mano</summary>
+          <p>Lo zero iniziale conserva la metà sinistra. L’uno che segue è il primo esito del taccuino dello zero e conserva la metà destra di quella metà, fra ¼ e ½. La terza cifra è uno zero e inaugura il taccuino dell’uno. Ci troviamo fra ¼ e ⅜.</p>
+          <p>Per la quarta cifra si torna al taccuino dello zero, nel quale è già registrato un passaggio verso l’uno. Con le due tacche iniziali le probabilità sono un terzo per lo zero e due terzi per l’uno. Arriva un uno, perciò l’estremo sinistro avanza di un terzo del tratto.</p>
+          <div class="eq">Nuovo inizio = 1/4 + (3/8 − 1/4) / 3 = 7/24<br>Nuova ampiezza = 3/8 − 7/24 = 1/12</div>
+          <p>Il prodotto delle quattro previsioni, ½ × ½ × ½ × ⅔, vale anch’esso 1/12. L’ampiezza del tratto è sempre uguale alla probabilità che il modello assegna alle cifre lette fino a quel punto.</p>
         </details>
-        <div class="formula-box"><div class="eq"><button type="button" data-term="Costo ideale del messaggio in bit secondo il modello concordato.">L</button> = <button type="button" data-term="Trasforma il prodotto delle probabilità condizionate nella somma dei costi.">−log₂</button> <button type="button" data-term="Probabilità congiunta assegnata a tutte le cifre nell’ordine osservato.">Q(x₁,…,xₙ)</button></div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
-        <p>Se ogni simbolo dimezzasse il tratto disponibile servirebbe un bit per passo. Quando la previsione corretta vale 90%, conservi quasi tutto lo spazio e paghi solo circa 0,152 bit. Una previsione sbagliata fatta con troppa sicurezza può cancellare in un attimo il vantaggio accumulato.</p>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="Costo ideale della striscia in bit secondo il modello concordato.">L</button> = <button type="button" data-term="Trasforma il prodotto delle previsioni nella somma dei loro costi.">−log₂</button> <button type="button" data-term="Probabilità assegnata a tutte le cifre nell’ordine osservato. È l’ampiezza del tratto finale.">Q(x₁,…,xₙ)</button></div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
+        <p>Una cifra prevista con probabilità del 90% lascia intatti nove decimi del tratto e costa 0,152 bit. Se arriva invece l’altra, ne rimane un decimo e il costo è di 3,322 bit. Per compensare una sola previsione sbagliata con quella sicurezza occorrono quasi ventidue previsioni esatte.</p>
       </section>
       <section id="laboratorio">
-        <h2>Ricostruire il messaggio</h2>
-        <p class="prompt">Segui l’alternanza fino in fondo e premi Decodifica. Poi scegli la registrazione mescolata senza spostare il punto di lettura. Conta quanti bit effettivi hai inviato nei due casi.</p>
+        <h2>La prova delle tre lampade</h2>
+        <p>Il contabile fece codificare le tre strisce e pregò la vedetta di rispedirgli soltanto le cifre del codice. Munito dei propri taccuini vuoti, rifece in senso inverso tutte le divisioni. Le tre strisce ricomparvero senza un errore.</p>
+        <p class="prompt">Prima di avviare la prova, stabilisci quale striscia richiederà il codice più lungo e se qualcuna supererà le dodici cifre originarie. Segui poi l’alternanza fino in fondo, premi Decodifica e passa alla striscia mescolata senza spostare il punto di lettura.</p>
         <figure class="panel lab" data-lesson="compressione">
           <div class="strip">La lampada e il ricevitore <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>Ogni fotogramma mostra il codice che chiuderebbe il messaggio se terminasse in quel punto. I codici dei fotogrammi non vanno concatenati. La decodifica ricostruisce l’intero prefisso selezionato. <a href="../#compressione">Apri il laboratorio separato</a></figcaption>
+          <figcaption>Ogni fotogramma mostra il codice che chiuderebbe la striscia se terminasse in quel punto. I codici dei fotogrammi non vanno concatenati. La decodifica ricostruisce l’intero prefisso selezionato. <a href="../#compressione">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:compressione}}
         <div class="sheet"><table>
-          <tr><th scope="col">Diario</th><th scope="col">Costo ideale</th><th scope="col">Bit inviati</th></tr>
-          <tr><th scope="row">Alternato</th><td>6,392 bit</td><td>7</td></tr>
-          <tr><th scope="row">A blocchi</th><td>8,977 bit</td><td>10</td></tr>
-          <tr><th scope="row">Mescolato</th><td>14,036 bit</td><td>15</td></tr>
-        </table></div>
-        <p>La riga mescolata è più lunga dei dodici bit di partenza. Il modello insiste a cercare regolarità che, in questo breve campione, lo portano fuori strada. Anche con un algoritmo perfettamente reversibile si può finire per spendere più del necessario.</p>
-        <details data-depth="3"><summary>Perché sette cifre bastano</summary>
-        <p>Una stringa binaria di <i>m</i> cifre rappresenta un indice intero <i>j</i> e quindi un piccolo intervallo di estremi <i>j/2ᵐ</i> e <i>(j+1)/2ᵐ</i>, con estremo destro escluso. Il simulatore sceglie un intervallo binario interamente contenuto nel tratto finale.</p>
-        <p>Per la sequenza alternata il tratto finale va da circa 0,317123 a 0,329028. La stringa 0101001 vale 41 in base dieci. I suoi confini sono 41/128 e 42/128, ossia 0,3203125 e 0,328125. Entrambi cadono nel tratto desiderato.</p>
-        <p>Il ricevitore prende il punto medio dell’intervallino e ripete i tagli del mittente. Per ogni taglio sa da quale parte cade quel punto. Ricava così un simbolo e può aggiornare i quaderni in sincronia. L’esempio usa blocchi corti. Per flussi lunghi occorre riscalare l’intervallo per evitare che la precisione numerica si esaurisca.</p>
+          <thead><tr><th scope="col">Striscia</th><th scope="col">Costo ideale</th><th scope="col">Bit inviati</th></tr></thead><tbody>
+          <tr><th scope="row">Nereide-7 · Alternata</th><td>6,392 bit</td><td>7</td></tr>
+          <tr><th scope="row">Helion-9 · A blocchi</th><td>8,977 bit</td><td>10</td></tr>
+          <tr><th scope="row">Vesper-3 · Mescolata</th><td>14,036 bit</td><td>15</td></tr>
+        </tbody></table></div>
+        <p>La striscia di Vesper-3 era uscita dal codificatore più lunga di come vi era entrata. I taccuini avevano cercato una regola nelle prove degli apprendisti e a ogni passo l’avevano vista smentita. Il contabile, che non amava le sorprese, stabilì di premettere a ogni striscia una cifra. Lo zero avrebbe annunciato una striscia trascritta in chiaro, l’uno una striscia codificata. Le tre lunghezze divennero 8, 11 e 13. Il totale rimase di trentadue cifre, contro le trentasei originarie, e nessuna striscia poteva ormai superare di più di una cifra la propria trascrizione.</p>
+        {{figura:incastro}}
+        <details data-depth="3"><summary>Perché per Nereide-7 bastano sette cifre</summary>
+          <p>Una successione di <i>m</i> cifre binarie rappresenta un intero <i>j</i> e individua l’intervallo da <i>j/2ᵐ</i> incluso a <i>(j + 1)/2ᵐ</i> escluso. Il simulatore sceglie il più breve fra i codici il cui intervallo sia interamente contenuto nel tratto finale della striscia.</p>
+          <p>Per la striscia alternata il tratto va da circa 0,317123 a 0,329028. Il codice 0101001 vale 41 in base dieci. I suoi confini, 41/128 e 42/128, ossia 0,3203125 e 0,328125, cadono entrambi nel tratto. Con sei cifre l’intervallo sarebbe ampio 1/64, più dell’1/84 disponibile.</p>
+          <p>Il destinatario prende il punto medio dell’intervallo ricevuto e ripete le divisioni del mittente. A ogni passo il lato in cui cade il punto rivela una cifra, che gli permette di aggiornare i taccuini e di preparare la divisione successiva. Per successioni lunghe occorre ingrandire periodicamente il tratto, altrimenti gli estremi finirebbero per coincidere entro la precisione del calcolo.</p>
         </details>
-        <p>Quanto è costato in media ogni lampo? Dividi 6,392 per 12. Il modello ha speso circa <strong>0,533 bit per simbolo</strong> sull’alternanza. Il codice ne ha inviati 7/12, circa 0,583. La prima cifra misura la previsione su questo diario, la seconda include il costo di chiudere il codice. Ritroverai la stessa media delle sorprese nel <a href="../testo/#costo">costo di una frase</a>.</p>
+        <details data-depth="3"><summary>Qualche striscia deve allungarsi</summary>
+          <p>Le strisce di dodici cifre sono 2¹² = 4.096. Quelle più corte, compresa la striscia vuota, sono in tutto 1 + 2 + … + 2¹¹ = 4.095. Un codice che accorciasse ogni striscia dovrebbe assegnare lo stesso nome a due di esse, e il contabile non saprebbe più quale delle due restituire. Il risparmio su alcune successioni si paga su altre. A decidere del totale è la frequenza con cui si presentano le prime.</p>
+        </details>
+        <p>Ripartendo i 6,392 bit di Nereide-7 fra le dodici letture si trovano circa <strong>0,533 bit per lettura</strong>. Contando le cifre effettivamente spedite si ottengono 7/12, circa 0,583. Il primo numero giudica le previsioni su questa striscia, il secondo comprende l’arrotondamento necessario per chiudere il codice. Su una successione lunga i due valori si avvicinano. La medesima media delle sorprese servirà a misurare il <a href="../testo/#costo">costo di una frase</a>, quando al posto dei due taccuini vi sarà un modello del linguaggio.</p>
+      </section>
+      <section id="conto">
+        <h2>Il prezzo di un taccuino vuoto</h2>
+        <p>Una marea perfettamente regolare avrebbe potuto costare una sola cifra, quella iniziale. Il codice ne aveva richieste sette. Il contabile volle sapere a chi addebitare le altre, e la risposta gli venne dal conto della direttrice sulla taratura dei relè.</p>
+        <p>Consideriamo un solo taccuino, sul quale siano stati registrati <i>n</i> esiti, di cui <i>k</i> uguali a uno. Moltiplicando una dopo l’altra le previsioni si ottengono al numeratore i prodotti dei conteggi via via raggiunti e al denominatore 2 · 3 · … · (n + 1). L’ordine degli esiti si cancella. Il risultato è la stessa area che nel <a href="../inferenza/#limiti">secondo capitolo</a> serviva a normalizzare la densità del parametro incognito.</p>
+        <div class="eq">k! (n − k)! / (n + 1)!</div>
+        <p>Nella striscia di Nereide-7 il taccuino dello zero contiene sei esiti uguali e contribuisce con 1/7. Quello dell’uno ne contiene cinque e contribuisce con 1/6. Con la probabilità della prima cifra si ricostruisce l’intero costo su un foglio di carta. La striscia mescolata, nella quale i due taccuini registrano tre uni su sei e tre uni su cinque, si calcola allo stesso modo.</p>
+        <div class="eq">½ · 1/7 · 1/6 = 1/84 &nbsp; ⇒ &nbsp; log₂ 84 ≈ 6,392 bit<br>½ · 1/140 · 1/60 = 1/16.800 &nbsp; ⇒ &nbsp; log₂ 16.800 ≈ 14,036 bit</div>
+        <p>Per leggere il risultato conviene scomporre il logaritmo in due addendi.</p>
+        <div class="eq">log₂ (n + 1) + log₂ { n! / [k! (n − k)!] }</div>
+        <p>Il primo è il costo di comunicare quale fra gli <i>n + 1</i> valori possibili di <i>k</i> si sia verificato, quando siano tutti ugualmente probabili. Il secondo individua la posizione degli uni una volta che se ne conosca il numero, come log₂ Ω individuava la fotografia dei magneti dopo la lettura del quadrante. Una striscia regolare annulla il secondo termine e paga per intero il primo. Le sei cifre mancanti erano il prezzo della regola, che i taccuini avevano dovuto imparare durante la trasmissione.</p>
+        {{figura:conto}}
+        <p>Quel prezzo si versa quasi per intero all’inizio. Se la marea di Nereide-7 si mantiene regolare per 720 passaggi, corrispondenti a 360 giorni, il costo complessivo dell’alternanza sale appena a log₂(2 · 361 · 360) ≈ 17,988 bit, ossia 0,025 bit per lettura. Alla dodicesima lettura la spesa media era ventuno volte maggiore.</p>
       </section>
       <section id="regola">
-        <h2>Anche le istruzioni costano</h2>
-        <p>Supponi di poter scegliere un modello nuovo per ogni registrazione. Puoi costruirne uno che abbia imparato a memoria tutti i simboli. Alla domanda «cosa viene adesso?» risponderà sempre correttamente. Il costo ideale dei dati, dato quel modello, diventa zero. Dov’è finita l’informazione?</p>
-        <p>È entrata nelle istruzioni. Il destinatario deve riceverle per poter ricostruire la sequenza. Il principio della <strong>lunghezza minima di descrizione</strong>, o MDL, invita a fare il conto completo.</p>
+        <h2>Il quadro degli strumenti</h2>
+        <p>La disposizione del Consiglio conteneva una seconda richiesta. Insieme alle letture bisognava conservare l’indicazione degli apparecchi fuori servizio, perché da un relè fermo nessuno traesse più argomenti sul tempo. Su una parete di Mneme si trovava un quadro con dodici lampade, una per ogni strumento. Finché lo strumento era in funzione la lampada restava accesa. Alla fine di ogni mese se ne doveva registrare lo stato.</p>
+        <p>Il contabile esaminò due metodi. Con il primo, che chiameremo «memoria», si trascrivono le dodici lampade. Con il secondo si adotta la regola «sempre accese» e si comunicano soltanto le eccezioni. Una cifra iniziale annuncia il metodo prescelto. Le posizioni da 1 a 12 richiedono quattro cifre ciascuna, e il gruppo 0000, che non designa alcuna lampada, chiude l’elenco.</p>
+        {{figura:quadro}}
+        <p>Se è fermo soltanto il primo strumento, dopo la cifra del metodo si trasmettono 0001 e 0000. La spesa è di nove bit, contro i tredici della trascrizione. In questa contabilità una parte delle cifre descrive il modo di prevedere e un’altra le osservazioni che la previsione lascia in sospeso. Nel 1978 Rissanen propose di scegliere fra modelli diversi cercando la somma minima. Il criterio si chiama della <strong>lunghezza minima di descrizione</strong>, o MDL dalle iniziali inglesi.</p>
         <div class="formula-box"><div class="eq"><button type="button" data-term="Quanti bit servono per specificare il modello scelto.">L(M)</button> + <button type="button" data-term="Quanti bit servono per descrivere i dati una volta che il modello è noto.">L(dati ∣ M)</button> = <button type="button" data-term="Somma dei due costi per un codice esplicito, condiviso e decodificabile.">L totale</button></div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
-        <p>Proviamo un secondo contratto, indipendente dal precedente. Abbiamo dodici lampadine e possiamo scegliere fra due metodi. Un primo bit annuncia il metodo. Con «memoria» inviamo poi i dodici stati. Con «regola» supponiamo tutte le lampade accese e comunichiamo solo le posizioni spente.</p>
-        <p>Le posizioni da 1 a 12 entrano in quattro bit ciascuna. Usiamo 0000, che non indica nessuna lampadina, per chiudere l’elenco. Se manca solo la prima lampadina, la parte dopo il selettore è 0001 0000. In totale spendiamo nove bit.</p>
+        <p>Il primo addendo impedisce una scappatoia. Si può sempre costruire un modello che sappia a memoria la striscia da trasmettere e ne preveda ogni cifra con certezza. Il costo dei dati si riduce allora a zero. Il destinatario, per servirsene, deve però ricevere il modello, e con esso tutte le cifre che si credeva di avere risparmiato.</p>
         <figure class="panel lab" data-lesson="complessita">
           <div class="strip">La regola e le eccezioni <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>Con due lampadine spente i metodi pareggiano a 13 bit. Con tre, la lista costa 17 bit. La prova finale sposta le eccezioni all’altro estremo e verifica le previsioni prima di inviare correzioni. <a href="../#complessita">Apri il laboratorio separato</a></figcaption>
+          <figcaption>Con due lampade spente i metodi pareggiano a 13 bit. Con tre, l’elenco costa 17 bit. L’ultima fase sposta le eccezioni all’altra estremità del quadro e confronta le previsioni prima di inviare correzioni. <a href="../#complessita">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:complessita}}
+        {{figura:soglia}}
         <details data-depth="2" open><summary>La soglia dipende dal codice</summary>
-        <p>Per <i>k</i> posizioni spente il prezzo della regola è 1 + 4<i>k</i> + 4. La memoria costa sempre 1 + 12. Il pareggio si trova risolvendo 5 + 4<i>k</i> = 13, quindi <i>k</i> = 2.</p>
-        <p>Se sapessimo già che c’è esattamente una lampada spenta, basterebbe trasmettere una posizione. Il terminatore diventerebbe inutile. Cambiando quanto il destinatario conosce in anticipo cambiano i costi e talvolta anche il vincitore.</p>
+          <p>Con <i>k</i> lampade spente la regola costa una cifra per il metodo, quattro per ogni posizione e quattro per la chiusura. La memoria costa sempre tredici cifre.</p>
+          <div class="eq">1 + 4k + 4 = 13 &nbsp; ⇒ &nbsp; k = 2</div>
+          <p>Se il destinatario sapesse già che gli strumenti fermi sono esattamente uno, la chiusura diverrebbe superflua e basterebbe la posizione. Mutando ciò che è noto in anticipo mutano i costi e talvolta anche il metodo da preferire. Il confronto riguarda perciò una coppia di codici ben precisa.</p>
         </details>
       </section>
       <section id="prova">
-        <h2>Ricordare e prevedere</h2>
-        <p>Con tre eccezioni la memoria ha vinto la gara di compressione. Ora prova a prevedere una seconda fila. Le tre lampade spente sono passate dalle prime tre posizioni alle ultime tre. La memoria sbaglia sei volte. La regola «sempre acceso» sbaglia solo tre volte.</p>
-        <p>Il costo per descrivere una registrazione specifica e la qualità di una previsione futura rispondono a domande diverse. Per valutare la seconda teniamo da parte esempi che il modello non ha incontrato durante la sua costruzione. Nel tempo, una sola regola condivisa può anche distribuire il proprio costo su migliaia di messaggi.</p>
-        <details data-depth="3"><summary>Perché qualche messaggio deve allungarsi</summary>
-        <p>Esistono 2¹² = 4096 sequenze distinte di dodici bit. Anche concedendo la stringa vuota, le stringhe binarie più corte sono in totale 1 + 2 + … + 2¹¹ = 4095. Non bastano per assegnare un nome diverso a ciascuna sequenza.</p>
-        <p>In un codice a prefisso, che consente di riconoscere la fine di una parola senza un separatore esterno, accorciare anche una sola parola rispetto al codice uniforme di dodici bit richiede di allungarne altre. Ogni parola breve si riserva un intero ramo dell’albero binario. Il risparmio medio dipende da quanto spesso arrivano proprio i messaggi a cui abbiamo assegnato i rami brevi.</p>
-        </details>
+        <h2>Il quadro del mese successivo</h2>
+        <p>Alla fine del primo mese risultarono fermi i tre strumenti di sinistra. La memoria costava tredici cifre, la regola diciassette, e il contabile fece trascrivere il quadro per intero. Soddisfatto dell’esattezza del documento, propose di servirsene anche come previsione per il mese a venire, in modo da registrare in seguito soltanto le differenze.</p>
+        <p>Nel frattempo i tre strumenti furono riparati. Se ne guastarono altri tre, all’estremità opposta del quadro. La trascrizione del primo mese, usata come previsione del secondo, sbagliava sei lampade. La regola «sempre accese», che nel primo mese era parsa più costosa, ne sbagliava tre. Il documento più breve per descrivere un quadro si era rivelato una guida peggiore per il successivo.</p>
+        <p>Un solo quadro permette di confrontare due descrizioni. Per giudicare due previsioni occorrono quadri che non siano serviti a costruirle. Quando poi la stessa regola serve per molti mesi, il suo costo si versa una volta sola e si ripartisce fra tutti. Nella macchina del primo capitolo avevamo visto il costo sul diario diminuire mentre cresceva quello atteso su nuove giornate. Qui il medesimo pericolo si presenta sotto forma di una trascrizione troppo fedele.</p>
+        <h3>Una cifra scambiata</h3>
+        <p>Prima della chiusura dell’anno tutte le letture avevano trovato posto nei locali ridotti, e il contabile ne diede notizia al Consiglio con una certa solennità. Pochi giorni dopo gli fu riportata una striscia di Nereide-7 nella quale la marea sembrava essersi fermata. Il codice spedito dal faro era 0101001. Sulla scheda si leggeva 0001001.</p>
+        <p>Lungo la linea si era alterata la seconda cifra. Decodificata secondo le regole, la scheda dava 000000100010, con otto letture errate su dodici. In una striscia trasmessa in chiaro lo stesso disturbo avrebbe guastato una sola lettura, e chiunque conoscesse la marea se ne sarebbe accorto. Il contabile aveva eliminato con tanta cura le ripetizioni da privarsi anche di quelle che gli avrebbero permesso di riconoscere l’errore. Quante convenga restituirne, e in quale forma, è il problema del <a href="../comunicazione/">prossimo capitolo</a>.</p>
       </section>
       <section id="verifica">
-        <h2>Metti alla prova le idee</h2>
-        <p>Prima di scegliere, prova a motivare la risposta. Se sbagli, troverai un indizio. Puoi sempre aprire la soluzione per confrontare i passaggi.</p>
-        <div class="quiz" data-hint="Conta quante volte compare 00.">
-          <h3>Base · Due sequenze, stessi totali</h3>
-          <p>Che cosa distingue l’alternanza dai blocchi per un modello con un passo di memoria?</p>
-          <div class="tools js"><button>Il numero di zeri</button><button data-ok>Le transizioni</button><button>La lunghezza</button></div>
-          <p class="feedback" role="status"></p>
-          <details><summary>Soluzione ragionata</summary><p>L’alternanza non contiene 00. Il blocco iniziale di sei zeri lo contiene cinque volte. Le probabilità condizionate cambiano.</p></details>
-        </div>
-        <div class="quiz" data-hint="Aggiungi una tacca a ciascuna casella.">
-          <h3>Intermedio · Un contesto nuovo</h3>
-          <p>Dopo lo zero abbiamo visto tre uni e nessuno zero. Quanto vale Q(1 ∣ 0) con la regola di Laplace?</p>
+        <h2>Esercizi per l’archivio ridotto</h2>
+        <div class="quiz" data-hint="Aggiungi una tacca iniziale a ciascuno dei due esiti.">
+          <h3>I. Tre passaggi uguali</h3>
+          <p>Nel taccuino dello zero sono registrati tre passaggi verso l’uno e nessuno verso lo zero. Quanto vale la previsione Q(1 ∣ 0)?</p>
           <div class="tools js"><button>3/3</button><button>3/5</button><button data-ok>4/5</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Soluzione ragionata</summary><p>I conteggi diventano 4 per uno e 1 per zero. La somma è 5. Resta possibile anche lo zero.</p></details>
+          <details><summary>Soluzione ragionata</summary><p>Con le due tacche iniziali i conti diventano quattro per l’uno e uno per lo zero. La loro somma è cinque. Lo zero conserva la probabilità di un quinto.</p></details>
         </div>
-        <div class="quiz" data-hint="Conta anche l’inizio e la fine.">
-          <h3>Intermedio · Il prezzo di una lista</h3>
-          <p>Quanto costa comunicare tre eccezioni nel secondo contratto?</p>
+        <div class="quiz" data-hint="Somma lo spazio già occupato dalle tre parole.">
+          <h3>II. Una quarta parola</h3>
+          <p>Un codice comprende le parole 0, 10 e 11. Se ne può aggiungere una quarta conservando la proprietà di prefisso?</p>
+          <div class="tools js"><button>Sì, 01</button><button>Sì, 110</button><button data-ok>No, nessuna</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Soluzione ragionata</summary><p>Le tre parole occupano ½ + ¼ + ¼ = 1. Ogni altra successione comincia con una di esse. La parola 01 comincia con 0, la parola 110 con 11. Nel codice dei <a href="#mesi">mesi</a> gli stessi inizi sono seguiti da altre cifre in numero prestabilito.</p></details>
+        </div>
+        <div class="quiz" data-hint="Conta anche la cifra del metodo e il gruppo di chiusura.">
+          <h3>III. Tre strumenti fermi</h3>
+          <p>Quanto costa comunicare tre lampade spente con la regola «sempre accese»?</p>
           <div class="tools js"><button>12 bit</button><button>13 bit</button><button data-ok>17 bit</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Soluzione ragionata</summary><p>Un bit annuncia il metodo, dodici identificano le posizioni e quattro chiudono la lista. In questo caso la memoria costa meno.</p></details>
+          <details><summary>Soluzione ragionata</summary><p>Una cifra annuncia il metodo, dodici indicano le posizioni e quattro chiudono l’elenco. La <a href="#regola">trascrizione</a> del quadro ne richiede tredici.</p></details>
         </div>
-        <div class="quiz" data-hint="Che cosa sa già il ricevitore?">
-          <h3>Avanzato · Un modello troppo preciso</h3>
-          <p>Un modello ricorda il diario e assegna probabilità uno a ciascun simbolo corretto. Che cosa manca al conto?</p>
-          <div class="tools js"><button data-ok>Il prezzo del modello</button><button>Un bit per ogni zero</button><button>Un’altra estrazione</button></div>
+        <div class="quiz" data-hint="Moltiplica le previsioni ½, ⅔, ¾ e così via.">
+          <h3>IV. Sette letture uguali</h3>
+          <p>Un taccuino appena aperto registra sette esiti, tutti uguali a uno. Quale costo ideale assegna all’insieme?</p>
+          <div class="tools js"><button>0 bit</button><button data-ok>3 bit</button><button>7 bit</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Soluzione ragionata</summary><p>Il costo condizionato può essere nullo. Se il ricevitore non conosce il modello occorre ancora descriverglielo. È il primo addendo del criterio MDL.</p></details>
+          <details><summary>Soluzione ragionata</summary><p>Nel prodotto ½ · ⅔ · ¾ · … · ⅞ ogni numeratore si semplifica con il denominatore precedente e rimane ⅛. Il costo è log₂ 8 = 3 bit. È il primo addendo della <a href="#conto">scomposizione</a>, poiché la posizione degli uni è già determinata.</p></details>
         </div>
         <div class="row js"><output id="score">0 di 4 risolti</output><button id="retry">Ripeti gli esercizi</button></div>
       </section>
       <section id="letture">
-        <h2>Per approfondire</h2>
-        <p>Per comprimere conviene prevedere bene e condividere una regola economica. Nel capitolo seguente il percorso si inverte. Aggiungeremo di proposito qualche cifra perché il destinatario possa riconoscere gli errori del canale.</p>
+        <h2>Un problema e le fonti</h2>
         <div class="bridge">
-          <h3>Prova di approfondimento</h3>
-          <p>Un messaggio costa 40 bit più 12 di dizionario. Una seconda copia identica riutilizza il dizionario. Quanto costa in media ciascuna copia se invii comunque i due corpi?</p>
-          <details><summary>Confronta il ragionamento</summary><p>Paghi 92 bit per due copie, cioè 46 per copia. Nella lettura di MacKay controlla sempre quali informazioni il destinatario possiede già.</p></details>
+          <h3>Il codice di Helion-9 al porto</h3>
+          <p>A Nereide-7 piove un giorno su due. L’ufficio del porto adotta per i propri mesi di trenta giorni il codice preparato per Helion-9. Calcolare la spesa media e confrontarla con l’entropia del mese.</p>
+          <details><summary>Confronta il ragionamento</summary><p>Tutti i registri del mese hanno probabilità 2<sup>−30</sup>. Uno solo è sereno e trenta contengono una sola pioggia. Quasi tutti gli altri richiedono 32 cifre, sicché la media differisce da 32 per meno di un milionesimo. L’entropia vale 30 bit. L’eccedenza di circa due bit al mese è il prezzo di un codice adatto a un altro clima. La semplice trascrizione, senza cifre iniziali, raggiungerebbe il limite.</p></details>
           <p><a href="../mathematica/#voce-incrociata">Termine nel glossario</a> · <a href="../visione/#autoencoder">Compressione con perdita</a></p>
         </div>
+        <h3>Note storiche e letture</h3>
+        <p>Il contabile, le lampade e il quadro degli strumenti appartengono al racconto di Eidra. I conteggi di Markov sono quelli della sua memoria, mentre il calcolo in bit è stato aggiunto qui. I numeri dei tentativi nella figura sul lettore gemello sono stati scelti per illustrare il procedimento.</p>
         <ul class="sources">
+          <li><a href="{{fonte:markov1913}}">A. A. Markov · <i>An Example of Statistical Investigation of the Text Eugene Onegin Concerning the Connection of Samples in Chains</i> (1913)</a>. Traduzione inglese del 2006. Il conteggio delle vocali e le frequenze condizionate.</li>
+          <li><a href="{{fonte:shannon1951}}">C. E. Shannon · <i>Prediction and Entropy of Printed English</i> (1951)</a>. Gli esperimenti di previsione, il testo ridotto e il lettore gemello.</li>
+          <li><a href="{{fonte:shannon}}">C. E. Shannon · <i>A Mathematical Theory of Communication</i> (1948)</a>. Parte I, sorgenti con memoria e codifica in assenza di rumore.</li>
+          <li><a href="{{fonte:rissanen1976}}">J. Rissanen · <i>Generalized Kraft Inequality and Arithmetic Coding</i> (1976)</a>. La codifica aritmetica con numeri di lunghezza limitata.</li>
+          <li><a href="{{fonte:rissanen1978}}">J. Rissanen · <i>Modeling by Shortest Data Description</i> (1978)</a>. La scelta di un modello secondo la lunghezza della descrizione.</li>
           <li><a href="{{fonte:mackay}}">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Capitoli 4–6 e 28. Codifica della sorgente, codici di flusso e confronto fra modelli.</li>
           <li><a href="{{fonte:murphy1}}">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. §§ 6.1.3–6.1.5. Entropia congiunta, condizionata e perplessità.</li>
           <li><a href="{{fonte:murphy2}}">K. P. Murphy · <i>Probabilistic Machine Learning, Advanced Topics</i></a>. §§ 5.2.3–5.2.4 e capitolo 22. Insiemi tipici, entropia incrociata e modelli autoregressivi.</li>

@@ -1,5 +1,6 @@
 import { inferencePlates } from './vesper.mjs';
 import { chronicle } from './mneme.mjs';
+import { vaults } from './deposito.mjs';
 import { physics } from './fisica.mjs';
 import assert from 'node:assert/strict';
 import { escape } from '../../assets/solidi.js';
@@ -11,6 +12,7 @@ import { envelope } from './incisione.mjs';
 export const plates = {
   ...chronicle,
   ...inferencePlates,
+  ...vaults,
   ...first,
   ...physics,
   ...chapters,

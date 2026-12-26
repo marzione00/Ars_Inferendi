@@ -37,6 +37,12 @@ Il lavoro di [Fisher del 1925](https://doi.org/10.1017/S0305004100009580) riguar
 
 Per il nesso fra divergenza locale e metrica si segue il [§ 2.6 della versione 2022 di Polyanskiy e Wu](https://people.lids.mit.edu/yp/homepage/data/itbook-2022.pdf#page=56). La formula (3.2) di [Miyamoto e collaboratori](https://arxiv.org/abs/2304.14885) chiarisce come varia la distanza per più prove. Nel disegno si misura la distanza per una prova, mentre per l’errore si usano i conteggi della serie intera.
 
+## Markov, Shannon e Rissanen nel deposito di Mneme
+
+Lo [spoglio di Markov del 1913](https://doi.org/10.1017/S0269889706001074) riguarda ventimila lettere dell’*Evgenij Onegin*. Le vocali sono 8.638 e 1.104 ne seguono un’altra. Le entropie in bit calcolate nel terzo capitolo sono un’aggiunta didattica. L’esperimento di previsione e il lettore gemello provengono da [Shannon, 1951](https://doi.org/10.1002/j.1538-7305.1951.tb01366.x).
+
+L’idea di dividere successivamente l’intervallo si attribuisce a Peter Elias, secondo la testimonianza raccolta da Abramson nel 1963. I procedimenti praticabili con precisione limitata risalgono al 1976, con i lavori di [Rissanen](https://doi.org/10.1147/rd.203.0198) e di Pasco. Il criterio della descrizione più breve si trova in [Rissanen, 1978](https://doi.org/10.1016/0005-1098(78)90005-5). Le tre lampade, il codice dei mesi e il quadro degli strumenti sono costruzioni di Eidra.
+
 ## Letture di raccordo
 
 Nell’[indice di MacKay](https://www.inference.org.uk/mackay/itila/toc.html) i capitoli 2 e 4 permettono di preparare il passaggio dalle distribuzioni ai codici. I capitoli 8–10 riguardano dipendenza e canali. Per le parti IV e VI si leggano insieme i capitoli 31, 33 e 43, dedicati rispettivamente ai modelli di Ising, ai metodi variazionali e alle macchine di Boltzmann. Il capitolo 41 offre il collegamento con l’apprendimento come inferenza. Per gli sviluppi moderni affiancare i due volumi di Murphy e il lavoro originale del modello discusso.
