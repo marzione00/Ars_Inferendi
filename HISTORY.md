@@ -1,0 +1,34 @@
+# Le premesse storiche e la storia delle idee
+
+## Dalla testimonianza al problema
+
+Per ogni concetto nuovo si risale alla domanda alla quale rispondeva. Si cerca nel documento un passaggio preciso, si annotano i termini dell’autore e si identifica la difficoltà che rendeva insufficiente il procedimento precedente. Nel capitolo entrano i particolari che aiutano a capire la scelta di una grandezza, di un esperimento o di un’ipotesi. La biografia può aspettare quando lascia invariata la comprensione di quella scelta.
+
+Una fonte primaria stabilisce ciò che un autore scrisse. Per sostenere che un secondo autore ne fu influenzato serve un riscontro ulteriore, per esempio una citazione esplicita, uno scambio di lettere o una ricostruzione storiografica attendibile. Una somiglianza fra due formule autorizza a confrontarle. Da sola lascia aperta la questione della loro discendenza storica.
+
+## Scheda di lavoro per il primo capitolo
+
+| Elemento | Riscontro |
+| --- | --- |
+| Documento | C. E. Shannon, [A Mathematical Theory of Communication](https://doi.org/10.1002/j.1538-7305.1948.tb01338.x), 1948, prima parte. [Testo consultabile](https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf) |
+| Passaggio | Introduzione sul repertorio dei messaggi. Sezione 6 sul raggruppamento delle scelte, teorema 2 e figura 7. Sezione 7 sull’entropia di una sorgente |
+| Distinzione | Shannon caratterizza la misura media. La nostra derivazione del logaritmo a partire da due eventi indipendenti riguarda dapprima la sorpresa di un esito |
+| Esempio del libro | Il telegrafo a due livelli, i paesi di Porto e Rocca e il diario meteorologico sono ricostruzioni didattiche |
+| Rinvio | L’accenno di Shannon alla meccanica statistica può preparare il confronto con Gibbs. Va spiegato quali siano gli stati e in quali unità si esprima l’entropia |
+| Secondo documento | E. T. Jaynes, [Information Theory and Statistical Mechanics](https://doi.org/10.1103/PhysRev.106.620), 1957, pp. 620–630. Il problema della distribuzione da scegliere sotto vincoli merita una trattazione propria nella parte IV |
+
+### Esempio di apertura da discutere in redazione
+
+> Fra le caratteristiche di un telegrafo ve n’è una che si può studiare prima ancora di conoscere la lingua nella quale verranno redatti i dispacci. Fissata la durata della trasmissione, il numero dei segnali che l’apparecchio permette di distinguere pone un limite alla scelta del mittente. Se, per esempio, il tasto può trovarsi in ciascuno di cinque intervalli successivi in una delle due posizioni di riposo e di lavoro, il repertorio comprende trentadue sequenze, purché tutte siano ammesse e il ricevitore sappia riconoscerle senza errore.
+>
+> Nel saggio che pubblicò nel 1948, Claude Shannon prese le mosse dalla scelta del messaggio fra quelli possibili. A chi volesse descrivere il traffico effettivo della linea si presentava però un’altra circostanza. Anche disponendo dello stesso apparecchio, due stazioni potevano fare un uso assai diverso del loro repertorio, poiché alcuni messaggi si ripetevano con una regolarità che rendeva facile prevederli.
+
+Qui si passa al bollettino e al primo diagramma. La figura specifica che cosa si considera distinguibile e la successiva tabella delle frequenze motiva la differenza fra repertorio e probabilità.
+
+## Letture di raccordo
+
+Nell’[indice di MacKay](https://www.inference.org.uk/mackay/itila/toc.html) i capitoli 2 e 4 permettono di preparare il passaggio dalle distribuzioni ai codici. I capitoli 8–10 riguardano dipendenza e canali. Per le parti IV e VI si leggano insieme i capitoli 31, 33 e 43, dedicati rispettivamente ai modelli di Ising, ai metodi variazionali e alle macchine di Boltzmann. Il capitolo 41 offre il collegamento con l’apprendimento come inferenza. Per gli sviluppi moderni affiancare i due volumi di Murphy e il lavoro originale del modello discusso.
+
+## Conservazione delle fonti
+
+Si registra l’URL nel catalogo comune, si indica il passo consultato nel riferimento locale e si mantiene la stessa attribuzione nelle due lingue. Se esistono edizioni con paginazione diversa si preferisce un riferimento a sezione, figura o teorema. Una futura *Historia idearum* raccoglierà rimandi ai luoghi del libro dove ciascuna vicenda è ricostruita. La prima redazione rimane nel capitolo, così una rettifica storica ha una sola sede per lingua.

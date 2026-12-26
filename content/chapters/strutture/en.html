@@ -1,0 +1,175 @@
+<meta name="description" content="Do two distinct clusters make good classes? A greengrocer knows the name of every fruit. A courier knows only where the houses are. Both need to divide a collection into groups. What makes a good split for each of them?">
+<header class="cover">
+    <div>
+      <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; Chapter 06</p>
+      <h1>Splitting<br><em>and clustering</em></h1>
+      <p class="ask">Do two distinct clusters make good classes?</p>
+      <p class="lead">A greengrocer knows the name of every fruit. A courier knows only where the houses are. Both need to divide a collection into groups. What makes a good split for each of them?</p>
+      <div class="tools"><a class="button primary" href="#lettura">Start reading</a><a class="button" href="#laboratorio">Open the lab</a></div>
+    </div>
+    <figure class="clima">
+      <img src="tavola.svg" width="640" height="286" alt="Three apples to the left of the threshold of six centimeters, four pears and an apple on the right. On the avenue six houses are divided between two pickup points.">
+      <figcaption><div><strong>Tree</strong><span>How much does a question reveal?</span></div><div><strong>K-means</strong><span>How far are the centres?</span></div></figcaption>
+    </figure>
+  </header>
+  <div class="reading-grid">
+    <aside class="rail" aria-label="Chapter navigation">
+      <details class="index" open>
+        <summary><span class="long-title">In this chapter</span><span class="short-title">Contents</span></summary>
+        <nav aria-label="Contents">
+          <a href="#lettura">A basket and a street</a>
+          <a href="#domanda">Which question is worth more?</a>
+          <a href="#guadagno">Information gain</a>
+          <a href="#laboratorio">A tree with two leaves</a>
+          <a href="#gruppi">If the labels disappear</a>
+          <a href="#centri">One choice at a time</a>
+          <a href="#confronto">What structure did you discover?</a>
+          <a href="#verifica">Test the ideas</a>
+          <a href="../mathematica/">Mathematica</a>
+          <a href="../mathematica/#glossario">Glossary</a>
+          <a href="#letture">Further reading</a>
+        </nav>
+      </details>
+      {{preferenze}}
+    </aside>
+    <article>
+      <noscript><p>You can read the text, formulas and solutions without JavaScript. Enable it in your browser to animate the diagrams and run the experiments.</p></noscript>
+
+      <section id="lettura">
+        <h2>A basket and a street</h2>
+        <p>Eight pieces of fruit travel along a conveyor belt. You know the length of each and its label, apple or pear. Tomorrow you will have only a ruler. How well can you guess the labels?</p>
+        <p>In the afternoon the problem changes. You have to serve six houses along a road and you have room for two pickup points. You know the position of the families, but no one has determined which should belong to the first group and which to the second. You'll be the one to propose a subdivision.</p>
+        <p>The fruit labels guide our choice of rule. This is <strong>supervised learning</strong>. On the street there are no labels. In <strong>unsupervised learning</strong> we must decide what makes a group useful. Here we start by defining distance.</p>
+        <p>In order of increasing length we have three apples, a pear, an apple and three pears. The lengths run from four to eleven centimetres in steps of one centimetre.</p>
+      </section>
+      <section id="domanda">
+        <h2>Which question is worth more?</h2>
+        <p>Pick a fruit at random from the eight. Before you measure it, apple and pear are equally likely. You need one bit to learn the label. How much will a single yes-or-no question save?</p>
+        <p>Ask whether it is at most seven centimetres long. Four fruits go each way. The shorter group has three apples and a pear. The longer group has one apple and three pears.</p>
+        {{figura:frutti}}
+        <p>Lower the threshold to six centimetres. The branches are less balanced, but now a “yes” identifies an apple with certainty.</p>
+        <div class="sheet"><table>
+          <tr><th scope="col">Threshold</th><th scope="col">Up to the threshold</th><th scope="col">Above the threshold</th></tr>
+          <tr><th scope="row">6 cm</th><td>3 apples, 0 pears</td><td>1 apple, 4 pears</td></tr>
+          <tr><th scope="row">7 cm</th><td>3 apples, 1 pear</td><td>1 apple, 3 pears</td></tr>
+          <tr><th scope="row">8 cm</th><td>4 apples, 1 pear</td><td>0 apples, 3 pears</td></tr>
+        </table></div>
+        <p>An even split in the number of fruits need not tell us the most about their labels. Compare the uncertainty left after each question.</p>
+      </section>
+      <section id="guadagno">
+        <h2>Information gain</h2>
+        <p>At six centimetres, one branch holds three apples. The label costs zero bits there. In the other branch we still face a choice between one apple and four pears.</p>
+        <p><strong>The information gain</strong> is the initial entropy of the classes minus the average of the entropies in the two branches. The weights of this average are the fractions of fruits that follow each path.</p>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="Average reduction in uncertainty on the label, in bits per fruit.">G</button> = <button type="button" data-term="Entropy of the class before the measurement. Here are four apples and four pears.">H(Y)</button> − <button type="button" data-term="Medium uncertainty about the class after knowing the answer R to the question.">H(Y ∣ R)</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
+        <p>It's the same mutual information we used for the engine light. Here we estimate the distribution by counting the available examples. The number we get measures how much the question helps us on these eight fruits.</p>
+        <details data-depth="2" open><summary>Comparison between six and seven centimetres</summary>
+        <p>At the threshold of six centimetres the left branch has zero entropy. In the right one the apple share is 1/5. Its entropy is about 0.722 bits. We use the right branch in five out of eight cases.</p>
+        <div class="eq">H(after) = (3/8) × 0 + (5/8) × 0.722 ≈ 0.451<br>G(6) ≈ 1 − 0.451 = 0.549 bits</div>
+        <p>At the threshold of seven centimetres the two branches have mirror proportions, a quarter and three-quarters. The entropy of each is approximately 0.811 bits. The average remains 0.811 and the gain stops at 0.189 bits.</p>
+        </details>
+      </section>
+      <section id="laboratorio">
+        <h2>A tree with two leaves</h2>
+        <p class="prompt">Step through to the information gain. Move the threshold one centimetre at a time. Find two cuts with the same maximum gain. Do they make the same mistakes?</p>
+        <figure class="panel lab" data-lesson="alberi">
+          <div class="strip">Splitting the fruit <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>Both 6 and 8 cm give about 0.549 bits. With majority voting in each leaf, the first cut misses the 8 cm apple and the second misses the 7 cm pear. <a href="../#alberi">Open the standalone lab</a></figcaption>
+        </figure>
+        {{nota:alberi}}
+        <p>The first question is the root of a tree. The answers lead to two branches. If we stop here, the endpoints are called leaves. We could also ask a second question in the branch above six centimetres.</p>
+        <p>Split that branch at eight centimetres. Only pears remain above eight. At seven and eight we have one pear and one apple. One more cut fits today’s basket perfectly. Will the tree still work tomorrow?</p>
+        <figure class="panel compare" data-demo="strutture">
+          <div class="strip">The second delivery</div>
+          <div class="interactive js"></div>
+          <figcaption>Choose a threshold on the data of the first basket and compare it with a new illustrative basket, in which the fruit of 7 cm is an apple and that of 8 cm a pear. The model maintains the decisions learned about the first basket.</figcaption>
+        </figure>
+        <details data-depth="3"><summary>From entropy reduction to log loss</summary>
+        <p>Suppose each leaf returns as a probability the fraction of apples observed inside it. The average logarithmic loss of the examples of that leaf coincides with its empirical entropy. Weighing by the number of examples we get exactly the cost after division.</p>
+        <p>The gain is therefore the average bit saving on the sample used to choose the cut. If a leaf composed only of apples received a new pear, the model would assign it zero probability. Adding virtual counts is a way to avoid an infinite loss. After this change, the loss of training no longer exactly coincides with empirical entropy.</p>
+        </details>
+      </section>
+      <section id="gruppi">
+        <h2>If the labels disappear</h2>
+        <p>Six houses lie at kilometres 1, 2, 3, 6, 9 and 10 along a road. Each family uses the nearer of two pickup points. Where should we place them to minimise the sum of squared distances?</p>
+        <p>Other goals would suggest other costs. For total walking distance we would add distances directly. To protect the most remote family we might minimise the largest distance. With squared distances we can use <strong>K-means</strong>.</p>
+        <p><i>K</i> is the number of centres, two here. To see where the means come from, try serving just three houses.</p>
+        <details data-depth="2" open><summary>One pickup point for three houses</summary>
+        <p>For houses at kilometres 1, 2 and 3, a centre at 1 costs 0² + 1² + 2² = 5 km². Moving it to 2 cuts the cost to 1 + 0 + 1 = 2 km².</p>
+        <p>In general, with centre <i>c</i> and assigned positions <i>xᵢ</i>, the cost is the sum of (xᵢ − c)². Its derivative with respect to <i>c</i> is twice the sum of (c − xᵢ). It cancels when the centre coincides with the average.</p>
+        </details>
+      </section>
+      <section id="centri">
+        <h2>One choice at a time</h2>
+        <p>Given the centres, assign each family to the nearest one. Given the assignments, move each centre to the mean of its group. Repeat.</p>
+        <p>Start at kilometres 1 and 4. The boundary is 2.5. The first two houses go left and the other four go right. The centres move to 1.5 and 7, so the boundary moves to 4.25. The house at kilometre 3 now prefers the other centre.</p>
+        <figure class="panel lab" data-lesson="gruppi">
+          <div class="strip">The two pickup points <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>Start at 1 and 4 km, then at 6 and 10. The final costs are about 10.67 and 14.5 km² respectively. Both solutions are stable. Why do the updates stop? <a href="../#gruppi">Open the standalone lab</a></figcaption>
+        </figure>
+        {{nota:gruppi}}
+        <details data-depth="3"><summary>Why the cost goes down and where it can stop</summary>
+        <p>Holding the centres still, assigning each point to the nearest separately minimizes each term of the sum. Keeping the assignments fixed, choosing the averages minimizes the cost of each non-empty group. Neither trade increases the cost.</p>
+        <p>With the initial centres 6 and 10, the first four houses form a group of average 3. The other two averaged 9.5. The new frontier is 6.25. No house changes group. To really improve we should allow a centre and assignments to change together.</p>
+        <p>A stable configuration can have a higher cost than another solution. Try several starting points. If a group ends up empty, the algorithm needs a rule for choosing a new centre.</p>
+        </details>
+      </section>
+      <section id="confronto">
+        <h2>What structure did you discover?</h2>
+        <p>The tree used labels to choose a threshold. The two pickup points came from positions and a choice of distance. A cluster need not correspond to a category we want to predict.</p>
+        <p>To describe a house, send the index of its centre and then the signed offset from that centre. If small offsets are common, a suitable code can describe them cheaply. The centre coordinates and measurement precision must also be specified. A cost in km² alone does not determine a length in bits.</p>
+        <p>Describe the house at kilometre 3 with centres at 2 and 8⅓. Send just “first centre” and the receiver reconstructs 2, one kilometre off. To recover 3 exactly, also send the offset +1. The centres form a shared dictionary, like the <a href="../compressione/#regola">rules for the lamps</a>. Sending just the index gives lossy compression.</p>
+      </section>
+      <section id="verifica">
+        <h2>Test the ideas</h2>
+        <p>Explain your reasoning before choosing an answer. If you get stuck, use the hint or open the worked solution.</p>
+        <div class="quiz" data-hint="Are you uncertain about the label of an element already in the leaf?">
+          <h3>Basic · A pure leaf</h3>
+          <p>One leaf contains only pears. How much is the entropy of the class observed in the leaf worth?</p>
+          <div class="tools js"><button data-ok>0 bits</button><button>1 bit</button><button>Depends on the number of pears</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Worked solution</summary><p>Every fruit in the leaf has the same label. Its empirical probability is one and its surprise is zero.</p></details>
+        </div>
+        <div class="quiz" data-hint="Weigh the branches for how many fruits they contain.">
+          <h3>Intermediate · Branch weights</h3>
+          <p>A branch with three fruits has zero entropy. The other with five has entropy 0.722. How much is the average worth?</p>
+          <div class="tools js"><button>0.361</button><button data-ok>About 0.451</button><button>0.722</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Worked solution</summary><p>The average is (3 × 0 + 5 × 0.722) / 8. A simple average of the two numbers would implicitly give the same frequency to the branches.</p></details>
+        </div>
+        <div class="quiz" data-hint="It zeroes in on the sum of the residuals with sign.">
+          <h3>Intermediate · A single centre</h3>
+          <p>Where would you put one pickup point for houses at kilometres 3, 6 and 9 under squared distance?</p>
+          <div class="tools js"><button>3 km</button><button data-ok>6 km</button><button>9 km</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Worked solution</summary><p>The average is 18/3 = 6. The cost is 9 + 0 + 9 = 18 km² and increases in both directions.</p></details>
+        </div>
+        <div class="quiz" data-hint="Just an example with a lower cost.">
+          <h3>Advanced · A stable result</h3>
+          <p>Two initializations end with costs 10.67 and 14.5. What can we conclude?</p>
+          <div class="tools js"><button>The two costs are equivalent</button><button>Both are global minima</button><button data-ok>The second is suboptimal</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Worked solution</summary><p>The first solution proves that the second is suboptimal. To prove that the first is best, we would have to rule out every better solution.</p></details>
+        </div>
+        <div class="row js"><output id="score">0 of 4 solved</output><button id="retry">Retry exercises</button></div>
+      </section>
+      <section id="letture">
+        <h2>Further reading</h2>
+        <p>A useful split depends on what you want to predict or encode. Next we will learn intermediate representations from errors in a neural network.</p>
+        <div class="bridge">
+          <h3>Further challenge</h3>
+          <p>Two pure leaves contain one observation each. Is future classification certain?</p>
+          <details><summary>Check your reasoning</summary><p>Empirical entropy is zero, yet one new case can contradict the rule. Compare the threshold choice with Murphy’s discussion of trees.</p></details>
+          <p><a href="../mathematica/#voce-margine">Glossary entry</a> · <a href="../confini/">Forests and boosting</a></p>
+        </div>
+        <ul class="sources">
+          <li><a href="{{fonte:mackay}}">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Chapters 8, 20 and 22. Information, grouping and maximum likelihood.</li>
+          <li><a href="{{fonte:murphy1}}">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. §§ 6.3, 18.1 and 21.3. Mutual information, trees and K-means.</li>
+          <li><a href="{{fonte:murphy2}}">K. P. Murphy · <i>Probabilistic Machine Learning, Advanced Topics</i></a>. §§ 5.3 and 28.2. Statistical dependence and mixture models.</li>
+        </ul>
+        <p><a href="#inizio">Back to the top</a> · <a href="../#libro">Book contents</a></p>
+        <nav class="step-nav" aria-label="Chapters"><a href="../apprendimento/">05 · Learning from mistakes</a><a class="button primary" href="../generazione/">07 · From neurons to sequences</a></nav>
+      </section>
+    </article>
+  </div>

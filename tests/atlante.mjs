@@ -12,7 +12,7 @@ import { shelf } from '../assets/atlante/mappa.js';
 
 const near = (a, b, tol = 1e-10) => assert.ok(Math.abs(a - b) < tol, a + ' ≠ ' + b);
 const read = (file) => readFileSync(file, 'utf8');
-const book = (path) => read(path + '/index.html');
+const book = (path) => read('dist/' + path + '/index.html');
 const ids = (s) => Array.from(s.matchAll(/\bid="([^"]+)"/g), (m) => m[1]);
 const experiments = { neuroni: network, ...models, ...maths };
 assert.equal(new Set(volumes.flatMap((v) => v.labs)).size, 26);

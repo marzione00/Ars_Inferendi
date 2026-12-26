@@ -21,9 +21,15 @@ Includi URL, lingua, versione del browser, comportamento atteso e osservato, imp
 | Pubblicazione | Il controllo precede il deploy. GitHub Actions usa riferimenti a commit completi. Il checkout evita la persistenza delle credenziali. Il job di deploy riceve i permessi di pubblicazione. | Rivedi versioni e permessi a ogni aggiornamento. Tieni chiavi e dati riservati fuori dal repository e da tutte le cartelle pubblicate. |
 | Dipendenze | Nessun pacchetto a esecuzione nel sito. Prettier è uno strumento locale con versione e integrità bloccate. | Usa `npm ci --ignore-scripts`. Prima di cambiare il lockfile controlla provenienza, versione e necessità. |
 
+## Confine della compilazione
+
+La compilazione include le home, le risorse pubbliche, la documentazione di licenza, le due edizioni delle pagine e i rispettivi SVG. In `dist/` non entrano i manoscritti, gli script di compilazione, i test, i pacchetti di sviluppo o i metadati Git. I controlli verificano i nomi alla radice e percorrono le directory distribuite, rifiutando collegamenti simbolici e tipi inattesi.
+
+I manoscritti contengono HTML autorizzato dal progetto. Rivedi le modifiche con la stessa attenzione riservata ai moduli JavaScript. Il compilatore risolve soltanto direttive note e non valuta espressioni inserite nel testo. Per le figure usa valori numerici verificati e applica l’escape ai testi SVG e agli attributi. Mantieni i riferimenti bibliografici in HTTPS.
+
 ## Cosa verificano i test
 
-`node tests/security.mjs` controlla la policy, i tipi di file distribuiti, i collegamenti simbolici, le risorse attive, alcune API vietate, la configurazione minima del workflow e la gestione della memoria. `npm test` include questi controlli insieme a quelli numerici e bilingui. La verifica statica riconosce le convenzioni di questo progetto. Un controllo manuale del codice resta necessario, soprattutto per ogni uso di `innerHTML`, `insertAdjacentHTML`, URL e template SVG.
+Dopo `npm run build`, `node tests/security.mjs` controlla la policy, i tipi di file distribuiti, i collegamenti simbolici, le risorse attive, alcune API vietate, la configurazione minima del workflow e la gestione della memoria. `npm test` include questi controlli insieme a quelli numerici e bilingui. La verifica statica riconosce le convenzioni di questo progetto. Un controllo manuale del codice resta necessario, soprattutto per ogni uso di `innerHTML`, `insertAdjacentHTML`, URL e template SVG.
 
 Prima del rilascio prova il sito locale con storage disattivato. Controlla che il testo immesso nel GPT resti nella pagina, che il cambio di lingua non produca richieste a servizi di traduzione e che la console non mostri violazioni CSP. Ripeti un percorso di lettura e un laboratorio dopo il rilascio.
 

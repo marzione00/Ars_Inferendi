@@ -25,17 +25,10 @@ jobs:
           package-manager-cache: false
       - name: Verifica capitoli, laboratori e modello
         run: npm test
-      - name: Raccogli pagine, risorse e licenze
-        run: |
-          mkdir -p "$RUNNER_TEMP/sito"
-          cp -R index.html assets docs LICENSE CITATION.cff "$RUNNER_TEMP/sito/"
-          for pagina in */index.html; do
-            cp -R "$(dirname "$pagina")" "$RUNNER_TEMP/sito/"
-          done
       - name: Prepara il sito
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
-          path: ${{ runner.temp }}/sito
+          path: dist
 
   pubblica:
     needs: controlla

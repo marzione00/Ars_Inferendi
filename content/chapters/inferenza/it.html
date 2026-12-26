@@ -1,0 +1,190 @@
+<meta name="description" content="Un biscotto rotto tradisce il forno che lo ha cotto? Il forno B rompe il triplo dei biscotti, in proporzione. Eppure tra i pezzi rotti ne trovi di più del forno A. Per sciogliere il paradosso bisogna scegliere bene che cosa contare.">
+<header class="cover">
+    <div>
+      <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; Capitolo 02</p>
+      <h1>Indizi, cause<br><em>e probabilità</em></h1>
+      <p class="ask">Un biscotto rotto tradisce il forno che lo ha cotto?</p>
+      <p class="lead">Il forno B rompe il triplo dei biscotti, in proporzione. Eppure tra i pezzi rotti ne trovi di più del forno A. Per sciogliere il paradosso bisogna scegliere bene che cosa contare.</p>
+      <div class="tools"><a class="button primary" href="#lettura">Inizia a leggere</a><a class="button" href="#laboratorio">Vai al laboratorio</a></div>
+    </div>
+    <figure class="clima">
+      <img src="tavola.svg" width="640" height="286" alt="Due forni di un biscottificio. Otto biscotti rotti arrivano dal primo forno e sei dal secondo.">
+      <figcaption><div><strong>Forno A</strong><span>80 biscotti · 8 rotti</span></div><div><strong>Forno B</strong><span>20 biscotti · 6 rotti</span></div></figcaption>
+    </figure>
+  </header>
+  <div class="reading-grid">
+    <aside class="rail" aria-label="Navigazione del capitolo">
+      <details class="index" open>
+        <summary><span class="long-title">In questo capitolo</span><span class="short-title">Indice</span></summary>
+        <nav aria-label="Indice">
+          <a href="#lettura">Un vassoio senza etichette</a>
+          <a href="#condizione">Quale gruppo stai guardando?</a>
+          <a href="#regola">Ricostruire la regola di Bayes</a>
+          <a href="#laboratorio">Quando cambia il verdetto?</a>
+          <a href="#bit">Quanto pesa l’indizio in bit?</a>
+          <a href="#grafo">Un indizio che passa di mano</a>
+          <a href="#limiti">Il rischio di usare la tabella sbagliata</a>
+          <a href="#verifica">Metti alla prova le idee</a>
+          <a href="../mathematica/">Mathematica</a>
+          <a href="../mathematica/#glossario">Glossario</a>
+          <a href="#letture">Per approfondire</a>
+        </nav>
+      </details>
+      {{preferenze}}
+    </aside>
+    <article>
+      <noscript><p>Puoi leggere il testo, le formule e le soluzioni anche senza JavaScript. Per muovere i diagrammi e avviare gli esperimenti, attivalo nel browser.</p></noscript>
+
+      <section id="lettura">
+        <h2>Un vassoio senza etichette</h2>
+        <p>Al biscottificio chiude il turno del mattino. Sul banco sono rimasti cento biscotti, tutti della stessa forma. Il capoturno li ha mescolati prima di accorgersi che alcuni si sono spezzati. Ne raccogli uno a caso, ancora coperto dalla carta. Da quale forno sarà uscito?</p>
+        <p>Il registro dice che il forno A ha prodotto ottanta biscotti e il forno B venti. Se devi rischiare una risposta, scegli A. Hai ottanta possibilità su cento di indovinare. Ora apri la carta. Il biscotto è rotto.</p>
+        <p>Un collega indica subito il forno B. Ha ragione su un fatto importante. Fra i biscotti di A si rompe il 10%, fra quelli di B il 30%. Il danno è tre volte più frequente in B. Ma prima di telefonare al tecnico c’è ancora un conto da fare.</p>
+        <p>Immagina di poter riavvolgere il nastro trasportatore e di riportare ciascun biscotto al suo forno. Ecco il registro completo di questa infornata.</p>
+        <div class="sheet"><table>
+          <tr><th scope="col">Origine</th><th scope="col">Rotti</th><th scope="col">Interi</th><th scope="col">Totale</th></tr>
+          <tr><th scope="row">Forno A</th><td>8</td><td>72</td><td>80</td></tr>
+          <tr><th scope="row">Forno B</th><td>6</td><td>14</td><td>20</td></tr>
+          <tr><th scope="row">Totale</th><td>14</td><td>86</td><td>100</td></tr>
+        </table></div>
+        <p>Se copri con la mano la colonna degli interi, restano appena quattordici candidati. Otto vengono da A, sei da B. La nuova probabilità di A è 8/14, poco più del 57%. Hai ricevuto un indizio a favore di B, eppure <strong>A rimane l’origine più probabile</strong>.</p>
+      </section>
+      <section id="condizione">
+        <h2>Quale gruppo stai guardando?</h2>
+        <p>Parti dalla casella che contiene 8. Dividila prima per 80 e poi per 14. Il numeratore resta lo stesso. È il denominatore che decide quale domanda stai risolvendo.</p>
+        {{figura:biscotti}}
+        <p>Se sai che il biscotto viene da A, stai scegliendo fra ottanta pezzi. Se sai che è rotto, stai scegliendo fra quattordici. Chiameremo questa restrizione dello sguardo <strong>condizionamento</strong>. La barra verticale nella formula si legge «sapendo che».</p>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="Probabilità che sia rotto, sapendo che proviene da A. Guardi gli 80 pezzi di A.">P(R ∣ A)</button> = 8/80 ≠ <button type="button" data-term="Probabilità che venga da A, sapendo che è rotto. Guardi i 14 pezzi rotti.">P(A ∣ R)</button> = 8/14</div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
+        <p>Un modo per controllare il verso della barra è completare la frase «fra tutti i…» con quello che trovi alla sua destra. Fra tutti i biscotti rotti, quanti sono di A? È una domanda sensata anche se il forno non ha lasciato alcun segno visibile.</p>
+        <figure class="panel compare" data-demo="inferenza">
+          <div class="strip">Seleziona la popolazione</div>
+          <div class="interactive js"></div>
+          <figcaption>Ogni dischetto rappresenta un biscotto. Una fenditura indica il danno. Cambia il gruppo di riferimento e osserva quali pezzi restano accesi. La stessa casella della tabella può rispondere a domande diverse.</figcaption>
+        </figure>
+        <details data-depth="2" open><summary>La probabilità congiunta</summary>
+        <p>Scegli un biscotto fra tutti e cento. La probabilità che provenga da A <em>e</em> sia rotto è 8/100. Questa è la probabilità congiunta dei due eventi. Possiamo arrivare alla stessa casella in due ordini diversi.</p>
+        <div class="eq">P(A ∩ R) = P(A) P(R ∣ A)<br>= 0,80 × 0,10 = 0,08</div>
+        <div class="eq">P(A ∩ R) = P(R) P(A ∣ R)<br>= 0,14 × (8/14) = 0,08</div>
+        <p>Il simbolo ∩ indica che le due condizioni valgono insieme. Entrambe le strade devono avere lo stesso punto di arrivo. Uguagliando i prodotti e dividendo per la probabilità dell’indizio si ottiene la regola di Bayes, purché l’indizio abbia probabilità positiva.</p>
+        </details>
+      </section>
+      <section id="regola">
+        <h2>Ricostruire la regola di Bayes</h2>
+        <p>Un altro turno ha appena iniziato a produrre. Non puoi ancora contare i pezzi rotti, ma conosci le proporzioni di produzione e immagini che i tassi di rottura restino stabili. Come ricostruire la tabella senza averla davanti?</p>
+        <p>Assegna a ogni origine un peso iniziale. Si chiama <strong>probabilità a priori</strong> e indica quello che sai prima di aprire la carta. Moltiplica ogni peso per la probabilità del danno se quella fosse l’origine. Questa seconda quantità, vista come funzione dell’ipotesi a indizio fissato, si chiama <strong>verosimiglianza</strong>.</p>
+        <p>Per A ottieni 0,08. Per B ottieni 0,20 × 0,30 = 0,06. I due pesi sommano a 0,14, la probabilità di incontrare un biscotto rotto nell’intera produzione. Per trasformarli in quote fra i soli rotti, dividi ciascuno per 0,14. Questa operazione è la <strong>normalizzazione</strong>.</p>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="Probabilità a posteriori. È la quota di A dopo aver osservato il danno.">P(A ∣ R)</button> = <button type="button" data-term="Verosimiglianza. Se il biscotto viene da A, il danno ha probabilità 0,10.">P(R ∣ A)</button> · <button type="button" data-term="Probabilità a priori. La quota di A prima di aprire la carta è 0,80.">P(A)</button> / <button type="button" data-term="Evidenza. Si sommano i contributi di tutte le origini compatibili con il danno.">P(R)</button></div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
+        <p>La probabilità aggiornata si chiama <strong>a posteriori</strong>. La somma delle due posteriori è uno. È un buon controllo da eseguire ogni volta che usi Bayes.</p>
+      </section>
+      <section id="laboratorio">
+        <h2>Quando cambia il verdetto?</h2>
+        <p class="prompt">Riduci la produzione di A da 80 a 70 biscotti. Prima di avviare il diagramma, prova a dire se il forno più probabile cambierà. I tassi di rottura restano fissi.</p>
+        <figure class="panel lab" data-lesson="bayes">
+          <div class="strip">Il percorso dei biscotti <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>Con 70 pezzi di A ottieni 7 rotti contro 9 di B. La maggioranza passa a B. Con produzioni uguali, B fornisce tre quarti dei pezzi rotti. <a href="../#bayes">Apri il laboratorio separato</a></figcaption>
+        </figure>
+        {{nota:bayes}}
+        <figure class="panel readings" id="confronto" data-study="bayes">
+          <div class="strip">Un biscotto rotto, tre turni</div>
+          <p>Il forno B rompe il triplo dei biscotti in proporzione. In quale turno conviene comunque scommettere su A? La barra mostra la quota di A tra i biscotti rotti.</p>
+          {{confronto:bayes}}
+          <figcaption>Nel secondo turno A passa dal 70% al 43,8%. Nel terzo scende dall’80% al 57,1%. La rottura favorisce B in entrambi i turni. Solo nel secondo basta a ribaltare la scelta.</figcaption>
+        </figure>
+        <details data-depth="2" open><summary>La soglia del pareggio</summary>
+        <p>Chiamiamo <i>a</i> la quota prodotta da A. Il pareggio si verifica quando i due contributi sono uguali. Non serve calcolare il denominatore, perché è comune.</p>
+        <div class="eq">0,10 a = 0,30 (1 − a)<br>0,40 a = 0,30<br>a = 0,75</div>
+        <p>La soglia cade tra due posizioni del cursore. Con il 75% della produzione, A compensa esattamente il fatto che B rompa i biscotti tre volte più spesso. Su 200 pezzi avremmo 15 rotti da ciascun forno.</p>
+        </details>
+      </section>
+      <section id="bit">
+        <h2>Quanto pesa l’indizio in bit?</h2>
+        <p>Nel primo capitolo abbiamo usato il logaritmo per sommare sorprese. Qui ci permette di sommare prove a favore di un’ipotesi. Prima del danno, per ogni biscotto di B ce ne sono quattro di A. Dopo il danno il rapporto passa da 4 a 8/6, cioè 4/3.</p>
+        <p>L’indizio ha diviso per tre il vantaggio di A. Questa divisione diventa una sottrazione sulla scala dei bit. Se un secondo indizio indipendente, una volta fissato il forno, favorisse A di un fattore tre, torneremmo alla situazione iniziale.</p>
+        <details data-depth="3"><summary>Rapporti di probabilità e prove successive</summary>
+        <p>Dividendo le due formule di Bayes otteniamo un aggiornamento delle <em>odds</em>, il rapporto fra le probabilità delle ipotesi.</p>
+        <div class="eq">P(A ∣ R) / P(B ∣ R)<br>= [P(A) / P(B)] · [P(R ∣ A) / P(R ∣ B)]</div>
+        <p>In base due il vantaggio iniziale di A è log₂ 4 = 2 bit. L’indizio aggiunge log₂(1/3) ≈ −1,585 bit. Rimangono circa 0,415 bit a favore di A. Il segno indica la direzione dell’indizio. È una variazione del rapporto fra ipotesi, distinta dalla sorpresa dell’evento «rotto», che vale −log₂ 0,14 ≈ 2,84 bit.</p>
+        <p>Per una seconda osservazione devi usare la sua probabilità condizionata anche alla prima, a meno di indipendenza condizionata. Contare due volte la stessa fotografia del biscotto gonfierebbe artificialmente la fiducia.</p>
+        </details>
+        <p>Fai attenzione al segno. La sorpresa di un evento è sempre positiva o nulla. Il contributo di un indizio al logaritmo del rapporto fra due ipotesi può essere negativo. Se scambi A e B il contributo cambia segno, mentre la sorpresa di trovare il biscotto rotto rimane la stessa.</p>
+      </section>
+      <section id="grafo">
+        <h2>Un indizio che passa di mano</h2>
+        <p>Torniamo al meteo. In una terza città piove il 30% dei giorni. Una telecamera inquadra un passante e segnala la presenza di un ombrello. Chi guarda il monitor vuole sapere se fuori piove. Tra il tempo e il segnale c’è una variabile nascosta, la scelta del passante.</p>
+        <p>Con la pioggia otto passanti su dieci hanno l’ombrello. Con il sole lo porta uno su dieci. La telecamera sbaglia nel 10% dei casi in entrambe le direzioni. Supponiamo che, fissata la presenza dell’ombrello, l’accuratezza del rilevatore sia la stessa con qualunque tempo.</p>
+        <p>Ecco il significato delle frecce nel <strong>grafo</strong>. Il tempo determina le probabilità di vedere un ombrello. La presenza dell’ombrello determina le probabilità del segnale. Per ricostruire il tempo, percorriamo questa catena a ritroso.</p>
+        <details data-depth="2" open><summary>Due strade per un segnale positivo</summary>
+        <p>Con la pioggia il passante può avere l’ombrello e venire riconosciuto, oppure non averlo e provocare un falso allarme. Le due possibilità si escludono a vicenda. Per questo sommiamo i prodotti dei singoli percorsi.</p>
+        <div class="eq">P(sì ∣ pioggia) = 0,8 × 0,9 + 0,2 × 0,1 = 0,74<br>P(sì ∣ sole) = 0,1 × 0,9 + 0,9 × 0,1 = 0,18</div>
+        <p>Su mille passaggi rappresentativi ci aspettiamo 222 segnali positivi nei 300 passaggi sotto la pioggia e 126 negli altri 700. Dopo il segnale la probabilità di pioggia è 222/348, circa il 63,8%.</p>
+        </details>
+        <figure class="panel lab" data-lesson="grafi">
+          <div class="strip">Dal segnale alla pioggia <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>Segui prima le frecce del modello, poi quelle dell’inferenza. Alza l’errore al 50%. Un segnale casuale lascia intatto il 30% iniziale. Una telecamera perfetta lascia comunque incertezza sulla pioggia. <a href="../#grafi">Apri il laboratorio separato</a></figcaption>
+        </figure>
+        {{nota:grafi}}
+        <details data-depth="3"><summary>Eliminare una variabile nascosta</summary>
+        <p>Chiamiamo <i>T</i> il tempo, <i>O</i> l’ombrello e <i>S</i> il segnale. Le ipotesi del grafo permettono di scrivere la probabilità congiunta come prodotto di tre fattori.</p>
+        <div class="eq">P(t,o,s) = P(t) P(o ∣ t) P(s ∣ o)</div>
+        <p>Per ogni valore di <i>t</i> calcoliamo un messaggio <i>m(t) = ∑ₒ P(o ∣ t) P(s ∣ o)</i>. Abbiamo eliminato l’ombrello sommando sui suoi valori. Moltiplichiamo il messaggio per P(t) e normalizziamo. Questo calcolo, detto somma-prodotto, si riutilizza su catene e alberi senza elencare tutte le configurazioni globali.</p>
+        </details>
+      </section>
+      <section id="limiti">
+        <h2>Il rischio di usare la tabella sbagliata</h2>
+        <p>Se la telecamera si appanna quando piove, il segnale dipende dal meteo anche a parità di ombrello. La moltiplicazione che abbiamo fatto richiede allora una tabella più ricca. Un calcolo corretto può portare fuori strada quando il disegno dei collegamenti trascura una dipendenza.</p>
+        <p>Lo stesso accade al forno se qualcuno ha scelto apposta il biscotto più danneggiato. Il meccanismo di selezione è cambiato. Prima di credere a una probabilità aggiornata, chiediti come è arrivato fino a te il dato che stai usando.</p>
+      </section>
+      <section id="verifica">
+        <h2>Metti alla prova le idee</h2>
+        <p>Prima di scegliere, prova a motivare la risposta. Se sbagli, troverai un indizio. Puoi sempre aprire la soluzione per confrontare i passaggi.</p>
+        <div class="quiz" data-hint="Copri la colonna dei rotti.">
+          <h3>Base · La carta è intatta</h3>
+          <p>Quale frazione dei biscotti interi viene dal forno A?</p>
+          <div class="tools js"><button>72/80</button><button data-ok>72/86</button><button>80/100</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Soluzione ragionata</summary><p>Gli interi sono 72 + 14 = 86. Quelli di A sono 72. Il denominatore dipende da ciò che sappiamo.</p></details>
+        </div>
+        <div class="quiz" data-hint="Il danno favorisce davvero uno dei due forni?">
+          <h3>Intermedio · Due forni identici</h3>
+          <p>Entrambi rompono il 10% della produzione. A produce l’80%. Quanto vale P(A ∣ rotto)?</p>
+          <div class="tools js"><button>10%</button><button>50%</button><button data-ok>80%</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Soluzione ragionata</summary><p>Su 100 pezzi i rotti attesi sono 8 e 2. Il rapporto 8/10 riproduce la quota iniziale. La verosimiglianza è uguale sotto le due ipotesi.</p></details>
+        </div>
+        <div class="quiz" data-hint="Se sai che inverte, cosa significa un sì?">
+          <h3>Intermedio · Un segnale invertito</h3>
+          <p>Una telecamera inverte sempre la presenza dell’ombrello. Puoi risalire alla sua presenza reale?</p>
+          <div class="tools js"><button data-ok>Sempre</button><button>Mai</button><button>Solo se piove</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Soluzione ragionata</summary><p>Basta scambiare le due etichette. Resta l’incertezza sul meteo anche quando conosci perfettamente l’ombrello.</p></details>
+        </div>
+        <div class="quiz" data-hint="La seconda copia può essere diversa dalla prima?">
+          <h3>Avanzato · Due copie dello stesso fotogramma</h3>
+          <p>Il monitor mostra due volte una singola rilevazione positiva. Quanto vale ora la probabilità di pioggia?</p>
+          <div class="tools js"><button>30%</button><button data-ok>Circa 64%</button><button>Oltre 90%</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Soluzione ragionata</summary><p>Una copia certa non aggiunge una seconda osservazione indipendente. Rimangono i 222 casi di pioggia su 348 segnali positivi.</p></details>
+        </div>
+        <div class="row js"><output id="score">0 di 4 risolti</output><button id="retry">Ripeti gli esercizi</button></div>
+      </section>
+      <section id="letture">
+        <h2>Per approfondire</h2>
+        <p>Per fare inferenza devi dichiarare che cosa sapevi prima, come si forma l’indizio e quali alternative restano possibili. Nel prossimo capitolo useremo la previsione del simbolo successivo per inviare un messaggio più breve.</p>
+        <div class="bridge">
+          <h3>Prova di approfondimento</h3>
+          <p>Le ipotesi partono alla pari. Un indizio è tre volte più probabile sotto A. Quanto vale ora P(A)?</p>
+          <details><summary>Confronta il ragionamento</summary><p>I pesi passano da 1 e 1 a 3 e 1. Normalizzando trovi 3/4. Rileggi Bayes in MacKay distinguendo il rapporto di verosimiglianza dalla nuova probabilità.</p></details>
+          <p><a href="../mathematica/#voce-verosimiglianza">Termine nel glossario</a> · <a href="../macchina/#bayes">Macchina di Bayes</a></p>
+        </div>
+        <ul class="sources">
+          <li><a href="{{fonte:mackay}}">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Capitoli 2–3, 16 e 26. Inferenza, messaggi ed eliminazione delle variabili.</li>
+          <li><a href="{{fonte:murphy1}}">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. Capitoli 2 e 3, in particolare § 3.6. Distribuzioni e modelli grafici.</li>
+          <li><a href="{{fonte:murphy2}}">K. P. Murphy · <i>Probabilistic Machine Learning, Advanced Topics</i></a>. §§ 9.2–9.3. Propagazione delle credenze su catene e alberi.</li>
+        </ul>
+        <p><a href="#inizio">Torna all’inizio</a> · <a href="../#libro">Indice del libro</a></p>
+        <nav class="step-nav" aria-label="Capitoli"><a href="../informazione/">01 · Informazione, sorpresa ed entropia</a><a class="button primary" href="../compressione/">03 · Prevedere per comprimere</a></nav>
+      </section>
+    </article>
+  </div>

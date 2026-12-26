@@ -1,3 +1,4 @@
+import { links } from './common/fonti.js';
 import { isEnglish } from './i18n/locale.js';
 import { englishPages } from './i18n/pages.en.js';
 const italianPages = {
@@ -18,10 +19,10 @@ const italianPages = {
   fonti: [
     'Bibliografia',
     `<p>Le lezioni e i disegni di Ars Inferendi sono originali. I rimandi nelle schede indicano dove approfondire ciascun concetto.</p>
- <h2>Claude E. Shannon</h2><p><a href="https://doi.org/10.1002/j.1538-7305.1948.tb01338.x"><em>A Mathematical Theory of Communication</em></a>, Bell System Technical Journal, 1948. Sorgente, entropia e comunicazione in presenza di rumore.</p>
- <h2>David J. C. MacKay</h2><p><a href="https://www.inference.org.uk/mackay/itila/book.html"><em>Information Theory, Inference, and Learning Algorithms</em></a>, Cambridge University Press, 2003. Nei capitoli 2, 3 e 6 si passa dalla probabilità alla codifica. I capitoli 8–11 riguardano il canale. I capitoli 28, 41 e 44 collegano inferenza e apprendimento.</p>
- <h2>Kevin P. Murphy · Volume I</h2><p><a href="https://probml.github.io/pml-book/book1.html"><em>Probabilistic Machine Learning: An Introduction</em></a>, MIT Press, 2022. Per iniziare studia le sezioni 6.1–6.3. Per la parte sui modelli consulta i capitoli 8, 10, 11, 13, 18 e 21.</p>
- <h2>Kevin P. Murphy · Volume II</h2><p><a href="https://probml.github.io/pml-book/book2.html"><em>Probabilistic Machine Learning: Advanced Topics</em></a>, MIT Press, 2023. Il capitolo 5 approfondisce divergenza KL, entropia e informazione mutua. Il 9 tratta i messaggi nei grafi e il 22 i modelli autoregressivi.</p>
+ <h2>Claude E. Shannon</h2><p><a href="${links.shannon1948}"><em>A Mathematical Theory of Communication</em></a>, Bell System Technical Journal, 1948. Sorgente, entropia e comunicazione in presenza di rumore.</p>
+ <h2>David J. C. MacKay</h2><p><a href="${links.mackay}"><em>Information Theory, Inference, and Learning Algorithms</em></a>, Cambridge University Press, 2003. Nei capitoli 2, 3 e 6 si passa dalla probabilità alla codifica. I capitoli 8–11 riguardano il canale. I capitoli 28, 41 e 44 collegano inferenza e apprendimento.</p>
+ <h2>Kevin P. Murphy · Volume I</h2><p><a href="${links.murphy1}"><em>Probabilistic Machine Learning: An Introduction</em></a>, MIT Press, 2022. Per iniziare studia le sezioni 6.1–6.3. Per la parte sui modelli consulta i capitoli 8, 10, 11, 13, 18 e 21.</p>
+ <h2>Kevin P. Murphy · Volume II</h2><p><a href="${links.murphy2}"><em>Probabilistic Machine Learning: Advanced Topics</em></a>, MIT Press, 2023. Il capitolo 5 approfondisce divergenza KL, entropia e informazione mutua. Il 9 tratta i messaggi nei grafi e il 22 i modelli autoregressivi.</p>
  <h2>Architetture e assistenti</h2><p>Le letture alla fine di ciascuna tappa collegano gli esempi agli articoli originali. Consulta le sezioni su <a href="testo/#letture">tokenizzazione</a>, <a href="strati/#letture">rappresentazioni</a>, <a href="memoria/#letture">memoria</a>, <a href="transformer/#letture">Transformer</a>, <a href="gpt/#letture">piccoli modelli</a>, <a href="scala/#letture">efficienza</a> e <a href="assistente/#letture">preferenze e recupero di fonti</a>.</p>`,
   ],
   licenza: [

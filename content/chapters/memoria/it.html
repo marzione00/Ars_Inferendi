@@ -1,0 +1,215 @@
+<meta name="description" content="Come arriva il plurale dai cani fino al verbo? Leggi una parola per volta, poi coprila. Puoi tenere un appunto, decidere quando aggiornarlo oppure tornare a consultare le parole già lette. Seguiamo il costo di queste scelte in bit.">
+<header class="cover">
+    <div>
+      <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; Capitolo 10</p>
+      <h1>La memoria<br><em>di una sequenza</em></h1>
+      <p class="ask">Come arriva il plurale dai cani fino al verbo?</p>
+      <p class="lead">Leggi una parola per volta, poi coprila. Puoi tenere un appunto, decidere quando aggiornarlo oppure tornare a consultare le parole già lette. Seguiamo il costo di queste scelte in bit.</p>
+      <div class="tools"><a class="button primary" href="#lettura">Inizia a leggere</a><a class="button" href="#laboratorio">Vai al laboratorio</a></div>
+    </div>
+    <figure class="clima">
+      <img src="tavola.svg" width="640" height="286" alt="Quattro stazioni uguali ricevono, in ordine, «Il», «cane», «del» e «vicino». Lo stato di memoria passa da una stazione alla successiva.">
+      <figcaption><div><strong>Memoria</strong><span>Una traccia del passato</span></div><div><strong>Attenzione</strong><span>Una scelta fra più tracce</span></div></figcaption>
+    </figure>
+  </header>
+  <div class="reading-grid">
+    <aside class="rail" aria-label="Navigazione del capitolo">
+      <details class="index" open>
+        <summary><span class="long-title">In questo capitolo</span><span class="short-title">Indice</span></summary>
+        <nav aria-label="Indice">
+          <a href="#lettura">Un appunto sul margine</a>
+          <a href="#laboratorio">La stessa rete a ogni parola</a>
+          <a href="#ritorno">L’errore fa la strada inversa</a>
+          <a href="#lstm">Conservare e mostrare sono azioni diverse</a>
+          <a href="#gru">Due porte e un unico stato</a>
+          <a href="#riassunto">Due parole in ordine inverso</a>
+          <a href="#attenzione">Rileggere al momento giusto</a>
+          <a href="#verifica">Metti alla prova le idee</a>
+          <a href="../mathematica/">Mathematica</a>
+          <a href="../mathematica/#glossario">Glossario</a>
+          <a href="#letture">Per approfondire</a>
+        </nav>
+      </details>
+      {{preferenze}}
+    </aside>
+    <article>
+      <noscript><p>Puoi leggere il testo, le formule e le soluzioni anche senza JavaScript. Per muovere i diagrammi e avviare gli esperimenti, attivalo nel browser.</p></noscript>
+
+      <section id="lettura">
+        <h2>Un appunto sul margine</h2>
+        <p>«I cani del vicino…» Leggendo l’ultima parola hai appena incontrato un nome singolare. Se però devi completare la frase con «abbaia» o «abbaiano», il nome che conta è più indietro. Puoi infilare «in fondo alla strada» prima del verbo e la risposta resterà al plurale.</p>
+        <p>Facciamo una prova a coppie. Una persona legge a voce alta, l’altra prende un appunto. A ogni nuova parola può correggere quello che ha scritto, ma non aggiungere righe. Alla fine dovrà indicare con quale fiducia sceglierebbe il plurale. Quale appunto le converrebbe conservare?</p>
+        <p>Per questa prova basterebbe scrivere «plurale» e lasciarlo lì. Sapere <strong>quando</strong> scriverlo e <strong>quando</strong> ignorare un altro nome è la parte difficile. Cominceremo da un caso controllato, in cui siamo noi a consegnare alla rete il numero del soggetto. Poi introdurremo un indizio in direzione opposta.</p>
+      </section>
+      <section id="laboratorio">
+        <h2>La stessa rete a ogni parola</h2>
+        <p>Una rete neurale ricorrente, spesso abbreviata in <strong>RNN</strong>, riceve a ogni passo due ingressi. Uno rappresenta la parola appena letta. L’altro è il risultato che la rete aveva conservato al passo precedente. Chiamiamo questo appunto <strong>stato nascosto</strong> e lo indichiamo con <i>h</i>.</p>
+        {{figura:stati}}
+        <p>Nel primo esperimento lo stato contiene un solo numero. Partiamo da +1 per «cani» e da −1 per «cane». Per isolare l’effetto della distanza, trattiamo le parole intermedie come ingressi neutri. Anche «vicino» per il momento vale zero. La rete moltiplica l’appunto per 0,8, aggiunge l’ingresso e applica una curva che mantiene lo stato fra −1 e 1.</p>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="Lo stato dopo il passo t.">hₜ</button> = <button type="button" data-term="La tangente iperbolica conserva il segno e limita i valori estremi.">tanh</button> ( <button type="button" data-term="Quanto arriva dallo stato precedente.">0,8 hₜ₋₁</button> + <button type="button" data-term="Segnale della nuova parola. Vale zero nei passaggi neutri.">xₜ</button> )</div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
+        <p>Se disegni una casella per ciascun passo sembra di vedere molte reti in fila. In realtà il peso 0,8 è sempre lo stesso. Questa rappresentazione si chiama <strong>srotolamento nel tempo</strong>. La lunghezza del foglio può aumentare senza che aumenti il numero dei pesi.</p>
+        <p class="prompt">Prima di allungare la frase prova a indovinare se, con soli ingressi neutri, uno stato positivo possa mai diventare negativo.</p>
+        <figure class="panel lab" data-lesson="rnn">
+          <div class="strip">Una parola dopo l’altra <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>Aumenta la distanza dal soggetto. Segui il valore che passa da una casella alla successiva e confronta la fiducia nel verbo corretto a distanze diverse. <a href="../#rnn">Apri il laboratorio separato</a></figcaption>
+        </figure>
+        {{nota:rnn}}
+        <details data-depth="2" open><summary>Come leggere lo stato in bit</summary>
+        <p>Usiamo la sigmoide del capitolo sulla serra per convertire <i>3h</i> nella probabilità del plurale. Il singolare riceve la probabilità rimanente. Con «cani» il verbo corretto è «abbaiano», perciò la sua sorpresa è −log₂ σ(3h).</p>
+        <div class="sheet"><table>
+          <tr><th scope="col">Passi neutri</th><th scope="col">Stato</th><th scope="col">Probabilità</th><th scope="col">Bit</th></tr>
+          <tr><th scope="row">0</th><td>1</td><td>0,953</td><td>0,070</td></tr>
+          <tr><th scope="row">1</th><td>0,664</td><td>0,880</td><td>0,184</td></tr>
+          <tr><th scope="row">2</th><td>0,486</td><td>0,811</td><td>0,302</td></tr>
+          <tr><th scope="row">4</th><td>0,288</td><td>0,704</td><td>0,507</td></tr>
+        </table></div>
+        <p>Il valore resta positivo a ogni passo finito in aritmetica esatta. La risposta più probabile rimane quella corretta, ma la sorpresa aumenta. Con «cane» lo stato cambia segno e i due esiti si scambiano. Il costo del verbo corretto è lo stesso per simmetria.</p>
+        </details>
+        <h3>Quando la rete ricorda ma esita</h3>
+        <p>Immagina che metà delle frasi abbia il soggetto singolare e metà plurale. Chi vede soltanto «del vicino» ha bisogno in media di un bit per conoscere il numero del verbo. Chi legge il segno del nostro stato può ancora determinarlo perfettamente. Il mezzo bit speso dopo quattro passaggi dipende da come il modello traduce la traccia in fiducia. Sarebbe sbagliato concludere che abbia cancellato metà dell’informazione sul soggetto.</p>
+        <details data-depth="3"><summary>Una cancellatura vera, con un solo arrotondamento</summary>
+        <p>Dopo quattro parole neutre gli stati sono circa +0,288 e −0,288. Conserva solo l’intero più vicino prima di leggere il verbo. Entrambi gli stati diventano zero. Con soggetti equiprobabili, l’incertezza sul numero del verbo passa da zero a un bit. Stavolta nessuna regola che legga solo lo stato arrotondato può recuperare la distinzione. Ritroveremo questo rischio nella <a href="../scala/#precisione">quantizzazione</a>.</p>
+        </details>
+      </section>
+      <section id="ritorno">
+        <h2>L’errore fa la strada inversa</h2>
+        <p>Immaginiamo adesso di dover imparare il peso ricorrente. Alla fine della frase scopriamo il verbo corretto e misuriamo la perdita. Per capire quanto abbia contribuito la lettura del soggetto, la retropropagazione deve attraversare tutti i passaggi intermedi in senso inverso.</p>
+        <p>Isoliamo il problema con sei passaggi lineari uguali. Se ogni passaggio trasmette solo sei decimi di una variazione, alla prima casella arriverà una piccola parte del segnale finale. Se invece ciascuno lo moltiplica per 1,6, il segnale crescerà rapidamente.</p>
+        <figure class="panel lab" data-lesson="bptt">
+          <div class="strip">Sei passaggi all’indietro <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>Confronta i due fattori. Poi limita la norma del gradiente finale a uno. Distingui la grandezza del segnale calcolato da quella che arriverà all’aggiornamento dei pesi. <a href="../#bptt">Apri il laboratorio separato</a></figcaption>
+        </figure>
+        {{nota:bptt}}
+        <details data-depth="2" open><summary>Una moltiplicazione ripetuta</summary>
+        <p>Con una derivata finale pari a uno, risalendo sei passaggi il risultato è il prodotto dei sei fattori locali.</p>
+        <div class="eq">0,6⁶ ≈ 0,0467<br>1,6⁶ ≈ 16,7772</div>
+        <p>Il primo fenomeno si chiama attenuazione del gradiente, il secondo esplosione. Il <em>clipping</em> per norma ridimensiona un gradiente troppo grande mantenendone la direzione. In una dimensione mantiene il segno e limita il valore assoluto. Un gradiente già piccolo resta piccolo.</p>
+        </details>
+        <details data-depth="3"><summary>Il gradiente rispetto allo stato e quello rispetto al peso</summary>
+        <p>Per la prima RNN, scriviamo <i>hₜ = tanh(w hₜ₋₁ + xₜ)</i>. La derivata locale rispetto allo stato precedente contiene anche la pendenza della curva.</p>
+        <div class="eq">∂hₜ/∂hₜ₋₁ = w(1 − hₜ²)</div>
+        <p>Per passare dalla perdita finale a uno stato lontano moltiplichiamo questi fattori lungo il percorso. Per trovare la derivata rispetto al peso condiviso dobbiamo poi considerare ciascun punto in cui quel peso è stato usato.</p>
+        <div class="eq">∂L/∂w = ∑ₜ (∂L/∂hₜ)(1 − hₜ²) hₜ₋₁</div>
+        <p>Qui ∂L/∂hₜ include quanto torna dai passi successivi. La somma nasce perché cambiare un solo peso ne modifica contemporaneamente tutte le applicazioni.</p>
+        </details>
+      </section>
+      <section id="lstm">
+        <h2>Conservare e mostrare sono azioni diverse</h2>
+        <p>La persona che prende appunti propone di scrivere il numero del soggetto a matita e di coprirlo con la mano finché serve. Così può impedire a chi deve completare la frase di leggerlo, senza cancellarlo. Una rete <strong>LSTM</strong>, dall’inglese <em>Long Short-Term Memory</em>, distingue la memoria interna <i>c</i> dallo stato esposto <i>h</i>.</p>
+        <p>Tre porte regolano il passaggio dei valori. Quella di dimenticanza, <i>f</i>, stabilisce quanta memoria precedente conservare. Quella d’ingresso, <i>i</i>, dosa la nuova proposta <i>g</i>. Quella d’uscita, <i>o</i>, controlla quanto mostrare della memoria trasformata. Fra zero e uno ci sono tutti i gradi intermedi.</p>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="La memoria aggiornata.">cₜ</button> = <button type="button" data-term="Parte conservata della memoria precedente.">fₜ cₜ₋₁</button> + <button type="button" data-term="Parte della nuova proposta che entra nella cella.">iₜ gₜ</button> <br> <button type="button" data-term="Stato esposto al resto della rete.">hₜ</button> = <button type="button" data-term="La porta di uscita regola la lettura della memoria.">oₜ tanh(cₜ)</button></div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
+        <figure class="panel lab" data-lesson="lstm">
+          <div class="strip">Le porte della cella <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>Confronta la cancellazione della memoria con l’uscita nascosta. Leggi separatamente c e h. Prova poi a scrivere un indizio concorrente e osserva che cosa accade alla previsione. <a href="../#lstm">Apri il laboratorio separato</a></figcaption>
+        </figure>
+        {{nota:lstm}}
+        <details data-depth="2" open><summary>Quattro passi senza scrivere</summary>
+        <p>Partiamo da c = 1. Se la proposta è zero, ogni passo conserva il 95% della memoria precedente. Dopo quattro passi resta 0,95⁴ ≈ 0,815. Con la porta di uscita a 0,9 lo stato esposto vale 0,9 × tanh(0,815) ≈ 0,605. La probabilità del plurale arriva a circa 0,860 e la sorpresa scende a 0,218 bit rispetto ai 0,507 della prima rete alla stessa distanza.</p>
+        <p>Se blocchiamo soltanto l’uscita a zero otteniamo h = 0 e le due forme diventano equiprobabili. La memoria può essere ancora presente. Riaprendo l’uscita potremmo tornare a usarla.</p>
+        </details>
+        <p>In una LSTM addestrata, i valori delle porte dipendono in genere dalla parola corrente e dallo stato precedente attraverso pesi appresi e sigmoidi. Qui li fissiamo a mano, anche agli estremi, per osservare ogni effetto separatamente.</p>
+      </section>
+      <section id="gru">
+        <h2>Due porte e un unico stato</h2>
+        <p>Una <strong>GRU</strong>, o <em>Gated Recurrent Unit</em>, mantiene un solo stato. La porta di ripristino <i>r</i> regola quanto del passato entra nel calcolo di una nuova proposta. La porta di aggiornamento sceglie come mescolare la proposta e lo stato precedente. Qui chiamiamo <i>z</i> la quota del vecchio stato che conserviamo.</p>
+        <p>Con ingresso neutro, nel nostro esempio la proposta è tanh(rh). Se poniamo <i>r</i> a zero la proposta diventa zero. Una parte del vecchio valore può ancora passare lungo il percorso diretto.</p>
+        <figure class="panel lab" data-lesson="gru">
+          <div class="strip">Una memoria più compatta <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>Confronta i casi in cui azzeri r oppure z. Individua il percorso che resta disponibile per la traccia del soggetto e misura il costo del plurale. <a href="../#gru">Apri il laboratorio separato</a></figcaption>
+        </figure>
+        {{nota:gru}}
+        <details data-depth="2" open><summary>La prima parola neutra</summary>
+        <p>Con h iniziale uguale a 1, r = 0,5 e z = 0,8, la proposta vale tanh(0,5) ≈ 0,462. Il nuovo stato è una media pesata.</p>
+        <div class="eq">h′ = z h + (1 − z) tanh(rh)<br>≈ 0,8 × 1 + 0,2 × 0,462 ≈ 0,892</div>
+        <p>Con r = 0 e z invariato rimane 0,8. Con z = 0 e r invariato passa soltanto la proposta, circa 0,462.</p>
+        </details>
+        <details data-depth="3"><summary>Quanto costa una porta?</summary>
+        <p>In una versione standard con <i>d</i> coordinate in ingresso e <i>m</i> nello stato, ciascuna porta usa una matrice per l’ingresso, una per lo stato precedente e un vettore di costanti. Lo stesso vale per la proposta.</p>
+        <div class="eq">Parametri per trasformazione = m(d + m + 1)</div>
+        <p>Con una sola costante per unità e trasformazione, la LSTM impiega quattro trasformazioni e la GRU tre. Con d = m = 1 si ottengono rispettivamente 12 e 9 parametri, esclusa la lettura finale. Sono conteggi delle celle complete. Le prove con porte fissate a mano servono a isolare i meccanismi. Per confrontare le prestazioni occorre addestrare e valutare le reti sugli stessi dati.</p>
+        </details>
+      </section>
+      <section id="riassunto">
+        <h2>Due parole in ordine inverso</h2>
+        <p>Passiamo dalla scelta di un verbo alla traduzione di «cane nero» in «black dog». Qui l’uscita deve cominciare dal colore, che nell’originale arriva per ultimo. Una rete che legge l’ingresso, detta <strong>encoder</strong>, può affidare un riassunto finale a una seconda rete, il <strong>decoder</strong>, che produce una parola alla volta.</p>
+        <figure class="panel lab" data-lesson="encoder">
+          <div class="strip">Dal nome al colore e ritorno <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>Prova «cane nero» e «cane bianco». Confronta i riassunti quando la traccia del colore viene conservata o eliminata. In quale punto le due frasi diventano indistinguibili? <a href="../#encoder">Apri il laboratorio separato</a></figcaption>
+        </figure>
+        {{nota:encoder}}
+        <p>Se entrambi gli ingressi producono lo stesso riassunto e il decoder non riceve altri indizi, deve assegnare le stesse probabilità alle prime parole. Con i due colori equiprobabili, la scelta migliore costa in media un bit. Il secondo termine «dog» è invece certo nel nostro archivio. Questa volta abbiamo davvero perso una distinzione.</p>
+      </section>
+      <section id="attenzione">
+        <h2>Rileggere al momento giusto</h2>
+        <p>Lasciamo sul tavolo gli appunti intermedi dell’encoder. Prima di scegliere la prossima parola, il decoder può confrontare la propria richiesta con ciascun appunto. Produce un punteggio per posizione, trasforma i punteggi in pesi con la softmax e costruisce una media pesata dei valori disponibili. Questa operazione si chiama <strong>attenzione</strong>.</p>
+        <p>Nell’attenzione additiva, una piccola rete somma due segnali trasformati, uno dalla richiesta e uno da ciascun appunto. Applica poi una funzione non lineare e produce un punteggio. Il nome «additiva» descrive quel primo incontro fra i due segnali.</p>
+        <figure class="panel lab" data-lesson="additiva">
+          <div class="strip">Il soggetto e un nome concorrente <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>Torniamo al plurale. Il primo indizio lo favorisce, il secondo è neutro e il terzo suggerisce il singolare. Togli il primo e controlla se i pesi degli altri restano uguali. <a href="../#additiva">Apri il laboratorio separato</a></figcaption>
+        </figure>
+        {{nota:additiva}}
+        <details data-depth="2" open><summary>Tre appunti e una richiesta</summary>
+        <p>Per tenere i conti brevi fissiamo la richiesta a zero. Usiamo come chiavi e come valori gli stessi tre numeri +1, 0 e −1. I punteggi sono le tangenti iperboliche delle chiavi. Con la softmax otteniamo prima i pesi esponenziali, circa 2,142, 1 e 0,467. Dividendo per la loro somma assegniamo circa 0,593, 0,277 e 0,129 alle tre posizioni.</p>
+        <div class="eq">h ≈ 0,593 × 1 + 0,277 × 0 − 0,129 ≈ 0,464</div>
+        <p>Il peso di 0,593 riguarda la prima posizione. Per ottenere la probabilità del plurale occorre ancora calcolare σ(3h), circa 0,801. Tolto il primo appunto, la softmax ripartisce tutto il peso fra i due rimasti e la media diventa negativa, circa −0,318. Il costo del plurale sale da 0,320 a 1,847 bit. L’indizio concorrente prende il sopravvento.</p>
+        </details>
+      </section>
+      <section id="verifica">
+        <h2>Metti alla prova le idee</h2>
+        <p>Prima di scegliere, prova a motivare la risposta. Se sbagli, troverai un indizio. Puoi sempre aprire la soluzione per confrontare i passaggi.</p>
+        <div class="quiz" data-hint="Entrambe le probabilità superano la metà, ma i logaritmi sono diversi.">
+          <h3>Base · Una previsione meno sicura</h3>
+          <p>La probabilità del verbo corretto passa da 0,9 a 0,6. Cosa succede alla sorpresa?</p>
+          <div class="tools js"><button>Diminuisce</button><button data-ok>Aumenta</button><button>Resta uguale</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Soluzione ragionata</summary><p>Il costo passa da circa 0,152 a 0,737 bit. Il verbo preferito rimane lo stesso.</p></details>
+        </div>
+        <div class="quiz" data-hint="Confronta il prodotto con le soglie.">
+          <h3>Intermedio · I sei fattori</h3>
+          <p>Se ciascun fattore all’indietro vale 0,6, quale misura salva un segnale già attenuato?</p>
+          <div class="tools js"><button>Limitare la norma a 1</button><button>Limitare la norma a 2</button><button data-ok>Nessuna delle due</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Soluzione ragionata</summary><p>Il prodotto vale circa 0,047. Un limite superiore non lo aumenta.</p></details>
+        </div>
+        <div class="quiz" data-hint="Guarda quale porta compare soltanto nella formula di h.">
+          <h3>Intermedio · Una porta chiusa</h3>
+          <p>Quale porta della LSTM puoi chiudere per nascondere la memoria senza modificare direttamente il valore appena scritto?</p>
+          <div class="tools js"><button data-ok>Uscita</button><button>Ingresso</button><button>Dimenticanza</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Soluzione ragionata</summary><p>L’uscita regola la lettura. Se vale zero, h è nullo anche con c diverso da zero.</p></details>
+        </div>
+        <div class="quiz" data-hint="La somma degli esponenziali ora ha un termine in meno.">
+          <h3>Avanzato · Il nuovo denominatore</h3>
+          <p>Elimini una posizione con peso positivo senza cambiare i punteggi delle altre. Che succede ai pesi rimasti dopo la softmax?</p>
+          <div class="tools js"><button>Diminuiscono</button><button data-ok>Aumentano</button><button>Restano uguali</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Soluzione ragionata</summary><p>I numeratori restano uguali e il denominatore diminuisce. La somma dei pesi rimasti torna a uno.</p></details>
+        </div>
+        <div class="row js"><output id="score">0 di 4 risolti</output><button id="retry">Ripeti gli esercizi</button></div>
+      </section>
+      <section id="letture">
+        <h2>Per approfondire</h2>
+        <p>Nel prossimo capitolo ogni posizione potrà interrogare direttamente altre posizioni della stessa frase. Ritroveremo i punteggi, la loro trasformazione in pesi e la somma finale. Per prevedere il token successivo dovremo anche decidere con precisione quali parole lasciare visibili.</p>
+        <div class="bridge">
+          <h3>Prova di approfondimento</h3>
+          <p>Una porta conserva metà dello stato a ogni passo senza nuovi contributi. Quanto resta di 8 dopo tre passi?</p>
+          <details><summary>Confronta il ragionamento</summary><p>La sequenza è 8, 4, 2, 1. Una traccia attenuata può ancora distinguere due stati con precisione sufficiente. Nella lettura sulle LSTM individua anche il termine che aggiunge contenuto.</p></details>
+          <p><a href="../mathematica/#voce-stato">Termine nel glossario</a> · <a href="../mathematica/#vettori">Matrici e vettori</a></p>
+        </div>
+        <ul class="sources">
+          <li><a href="{{fonte:mackay}}">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Capitoli 8 e 44. Dipendenze fra variabili e apprendimento multistrato, utili per ragionare sui passaggi nel tempo.</li>
+          <li><a href="{{fonte:murphy1}}">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. §§ 15.2.3–15.2.7 e 15.4.3–15.4.4. Encoder e decoder, gradiente nel tempo, porte e attenzione.</li>
+          <li><a href="{{fonte:murphy2}}">K. P. Murphy · <i>Probabilistic Machine Learning, Advanced Topics</i></a>. §§ 16.2.7–16.2.8 e 16.3.4. Strati di attenzione e ricorrenti. Il § 29.2 offre un confronto con gli stati nascosti dei modelli di Markov.</li>
+          <li><a href="{{fonte:arxiv1409_0473}}">Bahdanau, Cho e Bengio · Attenzione nella traduzione</a></li>
+        </ul>
+        <p><a href="#inizio">Torna all’inizio</a> · <a href="../#libro">Indice del libro</a></p>
+        <nav class="step-nav" aria-label="Capitoli"><a href="../strati/">09 · Strati e rappresentazioni</a><a class="button primary" href="../transformer/">11 · Dentro il Transformer</a></nav>
+      </section>
+    </article>
+  </div>

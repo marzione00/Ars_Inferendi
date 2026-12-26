@@ -1,12 +1,10 @@
 // Le barre e i valori stampati provengono dagli stessi fotogrammi del laboratorio.
 // Ogni confronto ha una sola scala. La seconda misura, quando presente, è testuale.
 import assert from 'node:assert/strict';
-import { readFileSync, writeFileSync } from 'node:fs';
-import { chapters } from '../assets/indice.js';
 import { traces, settings } from '../assets/experiments.js';
 import { escapeText } from '../assets/common/diagram.js';
 
-const studies = {
+export const studies = {
   bayes: {
     cases: [50, 70, 80],
     label: (input) => ['A produce il ' + input + '%', 'A makes ' + input + '%'],
@@ -108,22 +106,6 @@ function rows(id, study, english) {
     })
     .join('\n');
 }
-for (const [id, study] of Object.entries(studies)) {
-  const { path } = chapters.find((c) => c.labs.includes(id));
-  for (const prefix of ['', 'en/']) {
-    const url = new URL('../' + prefix + path + '/index.html', import.meta.url);
-    const html = readFileSync(url, 'utf8');
-    const start = '<!-- ' + id + ' -->',
-      end = '<!-- /' + id + ' -->';
-    assert.ok(html.includes('data-study="' + id + '"'), path);
-    assert.equal(html.split(start).length, 2, path);
-    assert.equal(html.split(end).length, 2, path);
-    const replacement = start + '\n' + rows(id, study, prefix === 'en/') + '\n          ' + end;
-    const updated =
-      html.slice(0, html.indexOf(start)) + replacement + html.slice(html.indexOf(end) + end.length);
-    if (process.argv.includes('--check'))
-      assert.ok(html === updated, prefix + path + ' · npm run confronti');
-    else if (updated !== html) writeFileSync(url, updated);
-  }
+export function comparison(id, lang) {
+  return rows(id, studies[id], lang === 'en');
 }
-console.log('Confronti · 6 diagrammi in entrambe le lingue verificati sui calcoli dei laboratori.');

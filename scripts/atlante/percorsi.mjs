@@ -1,25 +1,6 @@
 import { localize as t } from '../../assets/i18n/locale.js';
 
-export const links = {
-  mackay: 'https://www.inference.org.uk/mackay/itila/book.html',
-  mml: 'https://mml-book.github.io/',
-  dl: 'https://www.deeplearningbook.org/contents/convnets.html',
-  ae: 'https://www.deeplearningbook.org/contents/autoencoders.html',
-  res: 'https://arxiv.org/abs/1512.03385',
-  vae: 'https://arxiv.org/abs/1312.6114',
-  gan: 'https://arxiv.org/abs/1406.2661',
-  ddpm: 'https://arxiv.org/abs/2006.11239',
-  q: 'https://www.gatsby.ucl.ac.uk/~dayan/papers/cjch.pdf',
-  pg: 'https://spinningup.openai.com/en/latest/spinningup/rl_intro3.html',
-  rl: 'https://arxiv.org/abs/2203.02155',
-  forest: 'https://scikit-learn.org/stable/modules/ensemble.html',
-  gauss: 'https://scikit-learn.org/stable/modules/mixture.html',
-  shannon: 'https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf',
-  chain: 'https://www.deeplearningbook.org/contents/mlp.html',
-  svm: 'https://scikit-learn.org/stable/modules/svm.html',
-  pca: 'https://scikit-learn.org/stable/modules/decomposition.html',
-};
-
+export { links } from '../../assets/common/fonti.js';
 export const guides = {
   macchina: {
     ask: t(

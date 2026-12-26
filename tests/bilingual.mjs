@@ -5,7 +5,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const read = (file) => readFileSync(file, 'utf8');
-const root = new URL('../', import.meta.url);
+const root = new URL('../dist/', import.meta.url);
 const collect = (html, re) => Array.from(html.matchAll(re), (match) => match[1]);
 function edition(language) {
   const script = fileURLToPath(new URL('edition.mjs', import.meta.url));

@@ -1,0 +1,219 @@
+<meta name="description" content="Riuscirà a scegliere il verbo senza aver mai letto la frase? Costruiamo un piccolo modello linguistico in italiano. Puoi leggerne il corpus per intero, ispezionare ogni contributo alla previsione e trovare una frase che lo mette in difficoltà.">
+<header class="cover">
+    <div>
+      <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; Capitolo 12</p>
+      <h1>Un piccolo GPT<br><em>in italiano</em></h1>
+      <p class="ask">Riuscirà a scegliere il verbo senza aver mai letto la frase?</p>
+      <p class="lead">Costruiamo un piccolo modello linguistico in italiano. Puoi leggerne il corpus per intero, ispezionare ogni contributo alla previsione e trovare una frase che lo mette in difficoltà.</p>
+      <div class="tools"><a class="button primary" href="#lettura">Inizia a leggere</a><a class="button" href="#banco">Prova il GPT</a></div>
+    </div>
+    <figure class="clima">
+      <img src="tavola.svg" width="640" height="286" alt="Il prefisso «il cane del vicino» attraversa due blocchi con due teste ciascuno. La parola con la probabilità più alta è «abbaia».">
+      <figcaption><div><strong>2 blocchi</strong><span>Due teste in ciascuno</span></div><div><strong>18.560 pesi</strong><span>26 possibili continuazioni</span></div></figcaption>
+    </figure>
+  </header>
+  <div class="reading-grid">
+    <aside class="rail" aria-label="Navigazione del capitolo">
+      <details class="index" open>
+        <summary><span class="long-title">In questo capitolo</span><span class="short-title">Indice</span></summary>
+        <nav aria-label="Indice">
+          <a href="#lettura">Un compito in tipografia</a>
+          <a href="#banco">Scrivi una frase</a>
+          <a href="#laboratorio">Un mondo di trentasei frasi</a>
+          <a href="#bersaglio">Chi prepara le risposte corrette?</a>
+          <a href="#calcolo">Da una riga di numeri a una parola</a>
+          <a href="#allenamento">Come sono stati trovati i pesi?</a>
+          <a href="#scelta">Chi decide la prossima parola?</a>
+          <a href="#limiti">Una frase di troppo</a>
+          {{indice-misure}}
+          <a href="#verifica">Metti alla prova le idee</a>
+          <a href="../mathematica/">Mathematica</a>
+          <a href="../mathematica/#glossario">Glossario</a>
+          <a href="#letture">Per approfondire</a>
+        </nav>
+      </details>
+      {{preferenze}}
+    </aside>
+    <article>
+      <noscript><p>Puoi leggere il testo, le formule e le soluzioni anche senza JavaScript. Per muovere i diagrammi e avviare gli esperimenti, attivalo nel browser.</p></noscript>
+
+      <section id="lettura">
+        <h2>Un compito in tipografia</h2>
+        <p>Il tipografo ha lasciato sul banco due strisce. La prima dice «il cane del vicino», la seconda «i cani del vicino». La parola successiva è caduta. Dovendo scegliere tra «abbaia» e «abbaiano», un lettore italiano sa dove guardare. Fra il nome e il verbo si è infilato un altro nome. Quale dei due conta?</p>
+        <p>Il modello a trigrammi dell’ottavo capitolo può tenere sul banco soltanto le <strong>ultime due parole</strong>. Vede «del vicino» in entrambi i casi. Un Transformer può tornare alla parola giusta. Avere accesso al soggetto e aver imparato a usarlo sono però due risultati diversi.</p>
+        <p>Proviamo a separarli. Togliamo dall’addestramento le due frasi complete. Lasciamo esempi come «il cane dei vicini abbaia» e «i gatti del vicino miagolano». Il materiale disponibile contiene i pezzi necessari, distribuiti fra righe diverse.</p>
+        <p class="prompt">Prima di guardare i punteggi, scegli una terza frase che possa ingannare una macchina abituata a frasi brevi. Tienila da parte per l’esperimento libero.</p>
+      </section>
+      <section id="banco">
+        <h2>Scrivi una frase</h2>
+        <p>Comincia con «il cane del vicino». Guarda la barra di «abbaia». Passa al plurale, poi prova «Frase lunga». Il grafico mostra i cinque candidati principali. Nell’ultima parte del pannello puoi leggere tutte le probabilità e i documenti usati.</p>
+        <div class="panel js" id="mini-gpt"></div>
+        <p>L’aggettivo <strong>generativo</strong> descrive un gesto preciso. Dopo aver scelto un token, lo aggiungiamo alla frase e chiediamo una nuova previsione. La sigla GPT sta per <em>Generative Pre-trained Transformer</em>. Qui usiamo una minuscola rete di quel tipo, già addestrata su un esercizio circoscritto. Non sa sostenere una conversazione e non consulta internet.</p>
+        <p>Il calcolo avviene nel browser. Puoi sostituire le parole con altre del corpus. Un simbolo sconosciuto è segnalato esplicitamente. Oltre sedici posizioni la prova conserva le ultime sedici e ne ricalcola la posizione a partire da zero. Frasi tanto lunghe sono già ben fuori dagli esempi di apprendimento.</p>
+      </section>
+      <section id="laboratorio">
+        <h2>Un mondo di trentasei frasi</h2>
+        <p>Combiniamo quattro soggetti con nove possibilità di espansione. Fra queste c’è anche l’assenza di un complemento. Il verbo è fissato dal soggetto. Il corpus è un esperimento controllato, con una grammatica molto più povera di quella di un libro.</p>
+        <div class="sheet"><table>
+          <tr><th scope="col">Insieme</th><th scope="col">Frasi</th><th scope="col">A che cosa serve</th></tr>
+          <tr><th scope="row">Addestramento</th><td>28</td><td>Modificare i pesi</td></tr>
+          <tr><th scope="row">Validazione</th><td>4</td><td>Seguire i progressi</td></tr>
+          <tr><th scope="row">Prova</th><td>4</td><td>Valutare alla fine</td></tr>
+        </table></div>
+        <p>Le frasi dello stesso insieme non sono copie esatte. Condividono però lo stesso stampo. Se la rete indovina i verbi delle quattro frasi di prova, abbiamo una prova di generalizzazione ad alcune combinazioni nuove di parole note. La capacità di leggere un romanzo rimane una domanda aperta.</p>
+        <p>Per poter leggere bisogna accordarsi sulle unità. Convertiamo in minuscolo, separiamo le parole e stacchiamo il punto. Riserviamo l’indice 0 all’inizio e l’indice 1 ai simboli sconosciuti. Poi numeriamo le voci nell’ordine della prima comparsa nelle ventotto frasi di addestramento.</p>
+        <figure class="panel lab" data-lesson="lessico">
+          <div class="strip">Il lessico del modello <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>Il singolare e il plurale hanno identificativi diversi. Prova anche «lupo». Se sostituisci «lupo» con «volpe», quale parte della stringa andrà perduta? <a href="../#lessico">Apri il laboratorio separato</a></figcaption>
+        </figure>
+        {{nota:lessico}}
+        <p>La sequenza «il cane del vicino» diventa 0, 2, 3, 6, 19. Il numero 19 identifica «vicino». Non implica che sia diciannove volte più importante dell’inizio. È l’indirizzo della riga da leggere in una tabella.</p>
+      </section>
+      <section id="bersaglio">
+        <h2>Chi prepara le risposte corrette?</h2>
+        <p>Per insegnare il compito a un bambino potresti coprire il testo con una striscia di carta e farla scivolare di una parola alla volta. Ogni volta che scopri una parola, ottieni anche la risposta corretta alla domanda precedente. Questo è un esempio di <strong>apprendimento auto-supervisionato</strong>. Il testo fornisce i bersagli.</p>
+        {{figura:bersagli}}
+        <figure class="panel lab" data-lesson="bersagli">
+          <div class="strip">La riga sfalsata <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>La prima posizione riceve soltanto il simbolo di inizio. Il punto è l’ultimo token da prevedere. Alla posizione di «vicino» la rete deve ancora indovinare il verbo. <a href="../#bersagli">Apri il laboratorio separato</a></figcaption>
+        </figure>
+        {{nota:bersagli}}
+        <p>Per risparmiare lavoro inseriamo più parole nello stesso calcolo. Ogni posizione riceve una maschera diversa. Le risposte nascoste sono disponibili per misurare gli errori, mentre l’attenzione di ciascuna riga si ferma prima del suo bersaglio. Durante questa misura forniamo sempre il prefisso corretto, anche se la previsione precedente era sbagliata.</p>
+        <details data-depth="2" open><summary>Perché sommare le sorprese</summary>
+        <p>Scomponi la probabilità della frase come prodotto di probabilità condizionate. Il logaritmo trasforma il prodotto in una somma. Includiamo il punto e trattiamo il segnale di inizio come già noto.</p>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="Costo ideale della frase completa in bit.">L</button> = −∑ₜ log₂ <button type="button" data-term="Probabilità del token realmente apparso, dato il prefisso corretto.">Q(xₜ ∣ x₁,…,xₜ₋₁)</button></div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
+        <p>Sommando questi costi su un insieme di testi e dividendo per il numero totale di bersagli si ottengono i bit medi per token. Una frase lunga pesa più di una corta sul risultato aggregato. Il confronto richiede la stessa segmentazione e gli stessi confini.</p>
+        </details>
+      </section>
+      <section id="calcolo">
+        <h2>Da una riga di numeri a una parola</h2>
+        <p>Invece di una sola scheda per parola, immagina due cassettiere. Nella prima cerchi la voce «vicino», nella seconda il suo posto nella frase. Trovi due strisce con 32 numeri ciascuna. Somma i numeri a coppie. La rete riceve sia l’identità della parola sia un indizio su dove si trova.</p>
+        <p>Ogni blocco combina le posizioni con due teste di attenzione, poi trasforma separatamente ogni riga con una rete interna. Le copie che percorrono i collegamenti residui tornano a sommarsi ai risultati. Dopo due blocchi e una normalizzazione finale, per la previsione ci interessa l’ultima riga.</p>
+        <figure class="panel lab" data-lesson="forward">
+          <div class="strip">Il viaggio dell’ultima posizione <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>Osserva come cambia la prima coordinata e dove compaiono le 26 possibilità. I colori sono relativi alla scala di ciascun passaggio. Per confrontare due righe usa i valori numerici. <a href="../#forward">Apri il laboratorio separato</a></figcaption>
+        </figure>
+        {{nota:forward}}
+        <details data-depth="2" open><summary>Ricostruisci il punteggio di «abbaia»</summary>
+        <p>Torna al banco con il singolare e apri «Ricostruisci un logit dai 32 pesi». La prima coordinata vale circa 1,98028. Il primo peso che la collega ad «abbaia» vale 0,43854. Il loro prodotto contribuisce per circa 0,86844.</p>
+        <div class="eq">z(abbaia) = ∑ᵢ hᵢ Uᵢ,₄ ≈ 7,02793</div>
+        <p>Sommando anche gli altri 31 contributi hai ottenuto un punteggio. Il suo esponenziale vale circa 1.127,69. La somma degli esponenziali di tutte le colonne è circa 1.161,65. Dividendo ottieni 0,97077. Osservare «abbaia» costa circa <strong>0,043 bit</strong>. Più sotto puoi controllare anche la colonna di «abbaiano».</p>
+        </details>
+        <details data-depth="3"><summary>Contare tutti i pesi</summary>
+        <p>Ci sono 26 righe di parole, 16 righe di posizione e 26 colonne di uscita, larghe 32. Le due tabelle lessicali qui sono distinte. Ciascun blocco possiede quattro proiezioni quadrate per l’attenzione e due proiezioni rettangolari per la rete interna.</p>
+        <div class="eq">32(26 + 16 + 26) = 2.176<br>4 × 32² + 2 × 32 × 64 = 8.192<br>2.176 + 2 × 8.192 = 18.560</div>
+        <p>In questa implementazione la normalizzazione sottrae la media della riga e divide per la radice della varianza più 0,00001. Non ha guadagni o traslazioni apprese. Le matrici sono prive di termini costanti. Lo strato espanso usa una GELU approssimata con una tangente iperbolica. Le due teste condividono la larghezza totale, con sedici coordinate ciascuna.</p>
+        </details>
+      </section>
+      <section id="allenamento">
+        <h2>Come sono stati trovati i pesi?</h2>
+        <p>All’inizio le matrici contenevano piccoli numeri casuali. Per 120 volte abbiamo estratto otto frasi di addestramento con reinserimento. Su ogni gruppo abbiamo calcolato gli errori, li abbiamo propagati a ritroso fino alle tabelle e abbiamo corretto i pesi con Adam. Il file caricato nel browser conserva il risultato finale. Ecco un estratto delle misure registrate, in bit per token.</p>
+        <div class="sheet"><table>
+          <tr><th scope="col">Aggiornamenti</th><th scope="col">Addestramento</th><th scope="col">Validazione</th></tr>
+          <tr><th scope="row">0</th><td>4,796</td><td>4,807</td></tr>
+          <tr><th scope="row">20</th><td>1,519</td><td>1,851</td></tr>
+          <tr><th scope="row">60</th><td>1,023</td><td>1,393</td></tr>
+          <tr><th scope="row">100</th><td>0,955</td><td>1,258</td></tr>
+          <tr><th scope="row">120</th><td>0,936</td><td>1,285</td></tr>
+        </table></div>
+        <p>Fra 100 e 120 la prima colonna di errori scende ancora. La seconda risale. Conserviamo il passo 120, scelto in anticipo per la dimostrazione, così puoi studiare anche questa divergenza. Con appena quattro frasi di validazione piccole differenze vanno interpretate con prudenza.</p>
+        <figure class="panel lab" data-lesson="addestramento">
+          <div class="strip">Altri cinque aggiornamenti, nel browser <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>Scegli una sola frase. La perdita sulla frase passa da circa 1,275 a 0,227 bit per token. La validazione peggiora da 1,285 a 1,508. Cambia gruppo e controlla se succede ancora. <a href="../#addestramento">Apri il laboratorio separato</a></figcaption>
+        </figure>
+        {{nota:addestramento}}
+        <figure class="panel readings" id="confronto" data-study="addestramento">
+          <div class="strip">Che cosa succede alle frasi escluse?</div>
+          <p>Riparti dagli stessi pesi e fai cinque aggiornamenti. Misura il costo sulle stesse quattro frasi di validazione. Prima di cominciare vale 1,285 bit per token.</p>
+          {{confronto:addestramento}}
+          <figcaption>Con una frase, il costo di validazione sale di circa 0,223 bit per token. Con questo gruppo di quattro scende di circa 0,116. È lo stesso rischio del <a href="../informazione/#macchina">diario di Rocca</a>. Migliorare sui dati appena letti può peggiorare la previsione su dati nuovi.</figcaption>
+        </figure>
+        <details data-depth="3"><summary>Quale funzione stiamo minimizzando?</summary>
+        <p>Nell’esperimento locale usiamo SGD con un passo di 0,035. Per ogni frase dividiamo la somma delle perdite per il numero dei suoi bersagli. Poi facciamo la media fra le frasi del gruppo. Questo garantisce lo stesso peso a ciascuna frase durante l’aggiornamento. Per tracciare il grafico torniamo invece al costo totale diviso per il numero di token.</p>
+        <p>Per una posizione con bersaglio k, la derivata del costo in bit rispetto al logit j è la differenza fra la probabilità e l’indicatore della risposta corretta, divisa per ln 2. Il segnale attraversa la proiezione finale, le due reti interne, le teste di attenzione e i collegamenti residui. Le correzioni delle righe di una stessa parola si sommano.</p>
+        </details>
+      </section>
+      <section id="scelta">
+        <h2>Chi decide la prossima parola?</h2>
+        <p>Se prendi sempre il massimo ripeterai lo stesso percorso a parità di ingresso e pesi. In alternativa puoi usare i numeri come ampiezze di intervalli su un righello lungo uno. Estrai un punto e leggi l’etichetta dell’intervallo in cui cade. Questo gesto era già nel capitolo sui ritmi.</p>
+        <figure class="panel lab" data-lesson="campionamento">
+          <div class="strip">Stessa estrazione, regole diverse <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>Dopo «il cane» esistono più continuazioni plausibili. Tieni fisso il punto 0,42. Confronta la probabilità assegnata dal modello con quella usata per l’estrazione. <a href="../#campionamento">Apri il laboratorio separato</a></figcaption>
+        </figure>
+        {{nota:campionamento}}
+        <details data-depth="2" open><summary>Temperatura e filtri</summary>
+        <p>La temperatura divide ogni logit per un numero positivo prima della softmax. Sotto uno amplifica le differenze, sopra uno le attenua. Il filtro top-k conserva i primi k candidati. Il filtro top-p ordina le probabilità e conserva il più breve elenco che raggiunge la massa richiesta. Dopo ciascun filtro ridistribuiamo la massa fra le voci rimaste.</p>
+        <p>Il banco tiene ferma l’estrazione fra un passo e l’altro per rendere ripetibile la prova. Per imitare estrazioni nuove puoi muovere il cursore prima di aggiungere ciascuna parola. Il costo in bit rimane quello del modello originario.</p>
+        </details>
+      </section>
+      <section id="limiti">
+        <h2>Una frase di troppo</h2>
+        <p>Il trigramma addestrato sui nostri stessi documenti ha visto «del vicino» seguito da due forme del miagolio. Per «abbaia» e «abbaiano», aggiungendo un conteggio virtuale per ciascuna delle 26 voci, assegna 1/28. Il verbo giusto costa circa 4,807 bit in entrambi i casi.</p>
+        <figure class="panel lab" data-lesson="completa">
+          <div class="strip">La risposta e la controprova <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>Scegli il prefisso con due complementi, «il cane dei vicini del vicino». Qui osserviamo un caso aggiuntivo costruito apposta, separato dalle quattro frasi di test. <a href="../#completa">Apri il laboratorio separato</a></figcaption>
+        </figure>
+        {{nota:completa}}
+        <p>Il piccolo GPT ha assegnato la probabilità più alta al verbo corretto in tutte e quattro le frasi di prova. Il costo sull’intero test, comprese le altre parole, è di circa 1,578 bit per token. Nella quinta frase, molto più lunga, la macchina mette un punto prima del verbo. Se il bersaglio è «abbaia», la probabilità scende a circa 0,00359. Servono <strong>8,122 bit</strong>, persino più dei 4,807 del trigramma.</p>
+        <p>Forse la rete ha imparato che a una certa distanza si incontra spesso un punto. Per controllarlo servono altre prove che cambino separatamente lunghezza, ordine e parole. Un singolo errore suggerisce l’ipotesi, ma lascia aperta la spiegazione.</p>
+      </section>
+      {{misure}}
+      <section id="verifica">
+        <h2>Metti alla prova le idee</h2>
+        <p>Prima di scegliere, prova a motivare la risposta. Se sbagli, troverai un indizio. Puoi sempre aprire la soluzione per confrontare i passaggi.</p>
+        <div class="quiz" data-hint="Confronta le due file sfalsate.">
+          <h3>Base · Il compito nascosto</h3>
+          <p>Nella frase «il cane abbaia .», quale posizione predice «abbaia»?</p>
+          <div class="tools js"><button>il</button><button data-ok>cane</button><button>abbaia</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Soluzione ragionata</summary><p>La riga del nome vede la frase fino a «cane» e prepara la distribuzione della posizione seguente.</p></details>
+        </div>
+        <div class="quiz" data-hint="Da dove viene il denominatore?">
+          <h3>Intermedio · Un peso preciso</h3>
+          <p>Hai calcolato il logit di «abbaia». Cos’altro serve per ottenere la sua probabilità?</p>
+          <div class="tools js"><button data-ok>Tutti gli altri logit</button><button>Soltanto la lunghezza</button><button>Il numero delle teste</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Soluzione ragionata</summary><p>La softmax normalizza su tutte le colonne del vocabolario. Un punteggio elevato può essere superato da un concorrente.</p></details>
+        </div>
+        <div class="quiz" data-hint="Guarda i due insiemi separatamente.">
+          <h3>Intermedio · Una copia in addestramento</h3>
+          <p>Il costo su una frase scende e quello di validazione sale. Cosa possiamo dire?</p>
+          <div class="tools js"><button>È migliorato su qualunque frase</button><button>Si è rotto il calcolo</button><button data-ok>Si è adattato alla frase</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Soluzione ragionata</summary><p>Il miglioramento osservato è locale. La divergenza richiede di verificare la generalizzazione su dati esclusi dalle correzioni.</p></details>
+        </div>
+        <div class="quiz" data-hint="Rileggi il soggetto senza predicato.">
+          <h3>Avanzato · Il verbo scomparso</h3>
+          <p>Il modello sceglie il punto con probabilità superiore al 96%. Il testo deve essere completo?</p>
+          <div class="tools js"><button>Sì, supera il 95%</button><button data-ok>No, il verbo può mancare</button><button>Sì, se usiamo il massimo</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Soluzione ragionata</summary><p>La probabilità è assegnata dalla rete sul proprio vocabolario. Nessuna soglia garantisce la buona formazione di una frase.</p></details>
+        </div>
+        <div class="row js"><output id="score">0 di 4 risolti</output><button id="retry">Ripeti gli esercizi</button></div>
+      </section>
+      <section id="letture">
+        <h2>Per approfondire</h2>
+        <p>Il tipografo può avere una buona previsione e un dubbio fondato sulla sua affidabilità. Ora allargheremo la rete. Anche quando il calcolo di un singolo token resta riconoscibile, conservare le informazioni di una conversazione lunga richiede spazio.</p>
+        <div class="bridge">
+          <h3>Prova di approfondimento</h3>
+          <p>Il primo token ha probabilità 1/2, il secondo dato il primo 1/8. Quanti bit per la coppia?</p>
+          <details><summary>Confronta il ragionamento</summary><p>La probabilità congiunta è 1/16. Somma uno e tre bit. La media è due bit per token. Tieni distinti il totale e la media leggendo i risultati del decoder.</p></details>
+          <p><a href="../mathematica/#voce-overfitting">Termine nel glossario</a> · <a href="../macchina/#completa">Generazione passo passo</a></p>
+        </div>
+        <ul class="sources">
+          <li><a href="{{fonte:mackay}}">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Capitoli 2, 6 e 44. Informazione, codifica di sequenze e reti multistrato.</li>
+          <li><a href="{{fonte:murphy1}}">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. §§ 13.3, 15.5 e 15.7. Retropropagazione, blocchi Transformer e modelli linguistici.</li>
+          <li><a href="{{fonte:murphy2}}">K. P. Murphy · <i>Probabilistic Machine Learning, Advanced Topics</i></a>. §§ 16.3.5 e 22.4–22.5. Modelli autoregressivi e Transformer.</li>
+          <li><a href="{{fonte:arxiv2305_07759}}">Eldan e Li · TinyStories e il ruolo dei corpus controllati</a></li>
+        </ul>
+        <p><a href="#inizio">Torna all’inizio</a> · <a href="../#libro">Indice del libro</a></p>
+        <nav class="step-nav" aria-label="Capitoli"><a href="../transformer/">11 · Dentro il Transformer</a><a class="button primary" href="../scala/">13 · Alla scala degli LLM</a></nav>
+      </section>
+    </article>
+  </div>

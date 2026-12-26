@@ -8,6 +8,14 @@ Laboratori in italiano e inglese per imparare teoria dell’informazione, infere
 
 **English** · Read [the book](https://marzione00.github.io/Ars_Inferendi/en/#libro), follow [the LLM track](https://marzione00.github.io/Ars_Inferendi/en/#percorso) or [try the tiny GPT](https://marzione00.github.io/Ars_Inferendi/en/gpt/#banco). Explanations and controls are available in both languages. The training sentences stay in Italian so that the two editions use the same model. See the [contributor checklist](CONTRIBUTING.md#english-contributor-checklist).
 
+## Il libro illustrato
+
+Le [otto tavole del primo capitolo](https://marzione00.github.io/Ars_Inferendi/informazione/#lettura) accompagnano il lettore dal tasto telegrafico alla previsione di una parola. Le altre venti pagine di lettura ospitano ciascuna una figura interna. Ogni tavola si apre a grandezza naturale e ha una didascalia nelle due edizioni.
+
+[Inventario](INVENTORY.md) · [Piano in otto parti](CURRICULUM.md) · [Architettura](ARCHITECTURE.md) · [Redazione](EDITORIAL.md) · [Storia delle idee](HISTORY.md) · [Matematica](MATHEMATICS.md) · [Disegno](VISUAL.md)
+
+**English** · The [illustrated first chapter](https://marzione00.github.io/Ars_Inferendi/en/informazione/#lettura) follows the argument from telegraph signals to next-word prediction. Select any plate for a full-size view. Run `npm run build` with Node.js 24 and serve `dist/` to preview both editions locally.
+
 ## Strumenti e quaderni
 
 La [macchina dell’inferenza](https://marzione00.github.io/Ars_Inferendi/macchina/#neuroni) confronta otto modelli con comandi comuni. Per la rete neurale scegli l’esito di una giornata e i due segnali meteorologici. Avanza fino al registro, verifica il gradiente di ogni peso e confronta i costi in bit prima e dopo un singolo passo. La rete ha pesi iniziali didattici. La scheda dedicata al piccolo GPT usa il decoder del libro.
@@ -99,13 +107,13 @@ I capitoli distinguono misure sul decoder, esempi semplificati e stime di memori
 
 ## Tavole e simulazioni
 
-Le 14 tavole del libro e le 7 copertine aggiuntive sono disegni SVG. Per le copertine aggiuntive usa `npm run atlante`. Per le 14 tavole del libro intervieni sulle scene in [scripts/tavole.mjs](scripts/tavole.mjs) e rigenerale con `npm run tavole`. Le tavole e i simboli condividono la proiezione isometrica di [assets/solidi.js](assets/solidi.js). Curve e matrici restano sul piano per facilitare il confronto dei valori.
+Le 21 copertine e le 28 figure interne per edizione sono disegni SVG. Le scene dei capitoli si trovano in [scripts/tavole.mjs](scripts/tavole.mjs), le copertine dei percorsi complementari in [scripts/atlante](scripts/atlante) e le figure interne in [scripts/figure](scripts/figure). Il comando `npm run build` ricostruisce tutte le pagine di lettura e i disegni. Le tavole e i simboli condividono la proiezione isometrica di [assets/solidi.js](assets/solidi.js). Curve e matrici restano sul piano per facilitare il confronto dei valori.
 
 Nei laboratori seleziona un simbolo per passare alla fase corrispondente. La cornice ambra segue il calcolo. [assets/fasi.js](assets/fasi.js) associa ogni simbolo a un passo della simulazione. `npm test` controlla queste associazioni e verifica che le tavole pubblicate corrispondano alle sorgenti.
 
 ## Esecuzione
 
-Il sito è statico. Per provarlo dalla cartella del progetto, esegui `python3 -m http.server 8000` e apri [localhost](http://localhost:8000/). Usa un server HTTP per caricare i moduli.
+Il sito è statico. Per provarlo dalla cartella del progetto, esegui `npm run build` con Node.js 24, poi `python3 -m http.server 8000 --bind 127.0.0.1 --directory dist` e apri [localhost](http://127.0.0.1:8000/). Usa un server HTTP per caricare i moduli.
 
 ## Pubblicazione su GitHub Pages
 
@@ -117,7 +125,7 @@ Le simulazioni usano JavaScript nel browser. In tre lezioni il codice Python equ
 
 Per riprodurre le verifiche di sviluppo usa Node.js 24, esegui `npm ci --ignore-scripts` e poi `npm run check`. Il formatter è l’unica dipendenza di sviluppo. Le verifiche eseguite prima della pubblicazione con `npm test` comprendono la parità fra le edizioni, i collegamenti, le risposte corrette, le geometrie di ogni fotogramma, le risorse distribuite e la politica di sicurezza.
 
-Con Node.js 20 o successivo esegui `npm test`. Il test percorre le impostazioni delle 56 lezioni e verifica la codifica e la ricostruzione di ogni sequenza binaria di lunghezza fra 1 e 12. Controlla inoltre il diario, i codici, la curva di entropia e il gradiente del predittore del capitolo 01. Il test della macchina confronta le stime su 2.020 configurazioni e verifica le probabilità di sei esempi linguistici contro il decoder. Le verifiche del libro coprono i collegamenti interni, gli esercizi e tutte le impostazioni delle sei animazioni supplementari, incluse le derivate numeriche dei due pesi.
+Il test percorre le impostazioni delle 56 lezioni e verifica la codifica e la ricostruzione di ogni sequenza binaria di lunghezza fra 1 e 12. Controlla inoltre il diario, i codici, la curva di entropia e il gradiente del predittore del capitolo 01. Il test della macchina confronta le stime su 2.020 configurazioni e verifica le probabilità di sei esempi linguistici contro il decoder. Le verifiche del libro coprono i collegamenti interni, gli esercizi e tutte le impostazioni delle sei animazioni supplementari, incluse le derivate numeriche dei due pesi.
 
 La suite controlla inoltre la separazione dei documenti, le proiezioni sul vocabolario, una derivata per ciascuna delle 15 matrici, la maschera causale, l’equivalenza con la cache, i filtri di campionamento e gli errori di quantizzazione.
 

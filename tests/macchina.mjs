@@ -18,7 +18,7 @@ import { run, vocab, tokens } from '../assets/percorso/decoder.js';
 import { w } from '../assets/percorso/modello.js';
 
 const near = (x, y, tol = 1e-10) => assert.ok(Math.abs(x - y) < tol, x + ' ≠ ' + y);
-const html = readFileSync(new URL('../informazione/index.html', import.meta.url), 'utf8');
+const html = readFileSync(new URL('../dist/informazione/index.html', import.meta.url), 'utf8');
 assert.match(html, /<input id="power"[^>]+step="any"/);
 assert.ok(surprise(0.01) > 6 && surprise(0.01) < 7);
 near(2 ** -surprise(0.01) * 128, 1.28);

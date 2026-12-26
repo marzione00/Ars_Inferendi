@@ -1,7 +1,8 @@
+import { notebookArt } from '../figure/indice.mjs';
 import { lens } from '../../assets/misure/letture.js';
 import { tour } from '../../assets/misure/percorsi.js';
 import { linksFor, sectionsFor } from './approfondimenti.mjs';
-import { readFileSync } from 'node:fs';
+import { header, prefs, footer } from '../libro/pagina.mjs';
 import { localize as t } from '../../assets/i18n/locale.js';
 import { escape } from '../../assets/solidi.js';
 import { volumes, machines } from '../../assets/atlante/indice.js';
@@ -17,7 +18,7 @@ import { glossary } from './glossario.mjs';
 import { cover } from './tavole.mjs';
 
 const root = t('', 'en/');
-const assets = t('../', '../../') + 'assets/';
+
 const sources = t('Letture guidate', 'Guided reading');
 const practice = t('Metti alla prova le idee', 'Test your understanding');
 const glossaryTitle = t('Glossario matematico', 'Mathematical glossary');
@@ -26,21 +27,6 @@ const custom = { ...maths, ...models, neuroni: network };
 const name = (id) => lessons[id]?.title ?? machines.find((m) => m[0] === id)[1];
 const nextLink = (url, title) => `<a href="../${url}">${title}</a>`;
 
-// Il guscio condiviso conserva CSP, preferenze, navigazione e licenza delle due edizioni.
-const base = readFileSync(root + 'strutture/index.html', 'utf8');
-const footer = base.slice(base.indexOf('<footer'));
-const prefs = base.slice(base.indexOf('<div class="prefs js">'), base.indexOf('</aside>'));
-function header({ path, title }, intro) {
-  return base
-    .slice(0, base.indexOf('<header class="cover">'))
-    .trimEnd()
-    .replaceAll('strutture/', path + '/')
-    .replace(' aria-current="location"', '')
-    .replace(/<title>.*?<\/title>/, `<title>${title} · Ars Inferendi</title>`)
-    .replace(/<meta name="description".*?>/, `<meta name="description" content="${intro}">`)
-    .replace('assets/libro.js', 'assets/atlante/studio.js')
-    .replace('</head>', `  <link rel="stylesheet" href="${assets}atlante/studio.css">\n</head>`);
-}
 function panel(id) {
   const experiment = custom[id];
   const [, options, max, , start] = experiment?.control ?? settings[id];
@@ -119,7 +105,7 @@ function concept(id) {
   const [key, it, en, symbol] = glossary.find(([key]) => key === terms[id]);
   return nextLink('mathematica/#voce-' + key, t(it, en) + ' · ' + symbol);
 }
-function topic(id, path) {
+function topic(id, path, draw) {
   const lesson = lessons[id];
   return `<section id="${id}">
  <h2>${lesson.title}</h2>
@@ -127,6 +113,7 @@ function topic(id, path) {
  ${panel(id)}
  ${lens(id, path)}
  ${theory(lesson, id)}
+${notebookArt(id) ? draw(id) : ''}
  <p class="concept">${t('Nel glossario', 'Glossary')} · ${concept(id)}</p>
  </section>`;
 }
@@ -146,7 +133,7 @@ const net = {
   ),
 };
 
-function machine() {
+function machine(draw) {
   return `${tour('../')}<nav data-machine aria-label="${t('Scegli un modello', 'Choose a model')}">${machines.map(([id, label]) => `<a href="#${id}">${label}</a>`).join('')}</nav>
  ${machines
    .map(([id, title, link]) => {
@@ -159,6 +146,7 @@ function machine() {
  <h2>${title}</h2><p>${lesson.lead}</p>
  ${panel(id)}
  ${theory(lesson, id)}
+${id === 'neuroni' ? draw(id) : ''}
  ${lens(id)}<p>${nextLink(link, t('Apri il capitolo', 'Read the chapter'))} · ${nextLink('mathematica/#glossario', glossaryTitle)}</p>
  </section>`;
    })
@@ -198,7 +186,7 @@ function grade(path) {
  <div class="row js"><output id="score">${t('0 di 4 risolti', '0 of 4 solved')}</output><button id="retry">${t('Ripeti gli esercizi', 'Try again')}</button></div></section>`;
 }
 
-export function renderPage(volume, i) {
+export function renderPage(volume, i, draw) {
   const { path, title, labs } = volume;
   const guide = guides[path];
   const machinePage = path === 'macchina',
@@ -210,7 +198,7 @@ export function renderPage(volume, i) {
   if (mathPage) sections.push(['glossario', glossaryTitle]);
   sections.push(...linksFor(path));
   sections.push(['verifica', practice], ['letture', sources]);
-  const html = `${header(volume, guide.ask)}
+  const html = `${header(volume, guide.ask, true)}
  <header class="cover">
  <div>
  <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> / ${i < 2 ? '' : '<a href="../#quaderni">' + t('Quaderni', 'Notebooks') + '</a> / '}${i < 2 ? t('Strumenti', 'Tools') : '0' + (i - 1)}</p>
@@ -231,7 +219,7 @@ export function renderPage(volume, i) {
  ${prefs}</aside>
  <article id="lettura">
  <noscript><p>${t('Le figure mostrano il risultato dell’esempio iniziale. Attiva JavaScript per cambiare i dati.', 'Figures show the result for the default example. Enable JavaScript to change the inputs.')}</p></noscript>
- ${machinePage ? machine() : labs.map((id) => topic(id, path)).join('\n')}
+ ${machinePage ? machine(draw) : labs.map((id) => topic(id, path, draw)).join('\n')}
 ${mathPage ? dictionary() : ''}
 ${sectionsFor(path)}
  ${grade(path)}

@@ -1,3 +1,4 @@
+import { binaryEntropy as entropy } from './common/informazione.js';
 import { escapeText } from './common/diagram.js';
 import { locale } from './i18n/locale.js';
 import { copy } from './i18n/experiments.js';
@@ -15,7 +16,7 @@ const fmt = (x, k = 2) => Number(x.toFixed(k)).toLocaleString(locale, { maximumF
 const pct = (x) => fmt(x * 100, 1) + '%';
 const f = (name, body, diagram, calc, measures) => ({ name, body, diagram, calc, measures });
 const log = Math.log2;
-export const entropy = (p) => (p <= 0 || p >= 1 ? 0 : -p * log(p) - (1 - p) * log(1 - p));
+export { entropy };
 const sigmoid = (x) => 1 / (1 + Math.exp(-x));
 const line = (x, y, a, b, c = edge, w = 2, d = '') =>
   `<line x1="${x}" y1="${y}" x2="${a}" y2="${b}" stroke="${c}" stroke-width="${w}" stroke-dasharray="${d || 'none'}" stroke-linecap="round"/>`;

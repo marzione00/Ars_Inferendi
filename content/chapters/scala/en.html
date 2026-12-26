@@ -1,0 +1,214 @@
+<meta name="description" content="Why does a long conversation take more memory? The model weights stay fixed as the conversation grows. Find out what the model stores at each step and how saving bits of memory can cost extra bits when predicting the next word.">
+<header class="cover">
+    <div>
+      <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; Chapter 13</p>
+      <h1>At the scale<br><em>of LLMs</em></h1>
+      <p class="ask">Why does a long conversation take more memory?</p>
+      <p class="lead">The model weights stay fixed as the conversation grows. Find out what the model stores at each step and how saving bits of memory can cost extra bits when predicting the next word.</p>
+      <div class="tools"><a class="button primary" href="#lettura">Start reading</a><a class="button" href="#laboratorio">Open the lab</a></div>
+    </div>
+    <figure class="clima">
+      <img src="tavola.svg" width="640" height="286" alt="A processor is connected to two memory banks, K for keys and V for values. The two desks retain keys and values for each position already developed.">
+      <figcaption><div><strong>Weights</strong><span>What the network has learned</span></div><div><strong>Cache</strong><span>What he has already calculated</span></div></figcaption>
+    </figure>
+  </header>
+  <div class="reading-grid">
+    <aside class="rail" aria-label="Chapter navigation">
+      <details class="index" open>
+        <summary><span class="long-title">In this chapter</span><span class="short-title">Contents</span></summary>
+        <nav aria-label="Contents">
+          <a href="#lettura">One model, two conversations</a>
+          <a href="#laboratorio">Counting weights</a>
+          <a href="#posizione">A clock for two words</a>
+          <a href="#cache">Preserve the work already done</a>
+          <a href="#gruppi">More queries, fewer keys</a>
+          <a href="#esperti">How many weights are active for one token?</a>
+          <a href="#precisione">Save bits, spend bits</a>
+          {{indice-misure}}
+          <a href="#verifica">Test the ideas</a>
+          <a href="../mathematica/">Mathematica</a>
+          <a href="../mathematica/#glossario">Glossary</a>
+          <a href="#letture">Further reading</a>
+        </nav>
+      </details>
+      {{preferenze}}
+    </aside>
+    <article>
+      <noscript><p>You can read the text, formulas and solutions without JavaScript. Enable it in your browser to animate the diagrams and run the experiments.</p></noscript>
+
+      <section id="lettura">
+        <h2>One model, two conversations</h2>
+        <p>Two people use the same language model. The first one asks to complete a sentence. The second pastes a story and asks what the protagonist is called. Before the first word of response arrives, the computer has already done much more work for the second person. Even continuing to write can cost him more.</p>
+        <p>To understand where the space goes, imagine stopping the program and opening two drawers. In the first there are the matrices that the model has learned. You can share between the two conversations. In the second you will find some intermediate results obtained by reading a precise text. The contents of this drawer depend on the request.</p>
+        {{figura:memoria}}
+        <p>LLM stands for <strong>large language model</strong>. Size alone cannot turn our tiny GPT into an assistant. We can, however, use its operations to estimate what happens as we add layers, widen the vectors and lengthen the context.</p>
+      </section>
+      <section id="laboratorio">
+        <h2>Counting weights</h2>
+        <p>Imagine a grid with a row for each vocabulary word and a column for each coordinate. With 4,096 possible tokens and vectors of 256 numbers, the sheet alone contains 1,048,576 cells. If each cell contains a 16-bit weight, each cell takes two bytes. In total there are 2,097,152 bytes, i.e. 2 MiB. A MiB equals 1,024 × 1,024 bytes.</p>
+        <p>Inside a block, four square matrices produce queries, keys and values and recombine the heads. A feed-forward network expands the vector and projects it back down. Here we assume a fourfold expansion and a shared input and output table. The tiny GPT used a twofold expansion and separate tables.</p>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="Approximate number of parameters of the dense model chosen.">N</button> ≈ <button type="button" data-term="A table with V rows and d columns, shared between input and output.">Vd</button> + <button type="button" data-term="Number of blocks.">L</button> × <button type="button" data-term="Four square matrices for attention and two rectangular for the next network.">12d²</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
+        <p class="prompt">Before changing the configuration, predict which terms double and which quadruple when you double the width and leave everything else fixed.</p>
+        <figure class="panel lab" data-lesson="dimensioni">
+          <div class="strip">The size of a dense model <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>Compare configurations and separate weight memory from the estimated work to train them. The account also reuses the input table for the output and neglects the small terms of the normalizations and the constant terms. <a href="../#dimensioni">Open the standalone lab</a></figcaption>
+        </figure>
+        {{nota:dimensioni}}
+        <details data-depth="2" open><summary>A quote for eight blocks</summary>
+        <p>Now add eight blocks of width 256. The first feed-forward matrix has 256 rows and 1,024 columns. The second has the transposed shape. Together they contain as many entries as eight square matrices of width 256.</p>
+        <div class="sheet"><table>
+          <tr><th scope="col">Component</th><th scope="col">Parameters</th><th scope="col">Space at 16 bits</th></tr>
+          <tr><th scope="row">Shared table</th><td>1,048,576</td><td>2 MiB</td></tr>
+          <tr><th scope="row">Attention, 8 blocks</th><td>2,097,152</td><td>4 MiB</td></tr>
+          <tr><th scope="row">Internal networks, 8 blocks</th><td>4,194,304</td><td>8 MiB</td></tr>
+          <tr><th scope="row">Estimated total</th><td>7,340,032</td><td>14 MiB</td></tr>
+        </table></div>
+        <p>If we were to train this model, we would also need space for activations, gradients and any data of the optimizer. An estimate of the weights alone can therefore be much lower than the necessary working memory.</p>
+        </details>
+        <details data-depth="3"><summary>Where does factor six come from</summary>
+        <p>For a large dense matrix, a forward pass takes about one multiplication and one addition per weight per token. The backward pass computes both weight and input gradients. Counting each matrix product as roughly another forward pass gives about six floating-point operations per weight per token.</p>
+        <div class="eq">C ≈ 6 N P</div>
+        <p>Here <i>P</i> counts all training tokens, including repetitions. The estimate omits attention scores between positions, which can be costly for long contexts. Translating operations into seconds requires measurements on the actual software and hardware.</p>
+        </details>
+      </section>
+      <section id="posizione">
+        <h2>A clock for two words</h2>
+        <p>Imagine drawing a small hand on the query and another on the key. When you move a token, its hand advances a fixed angle. If you move both of the same number of positions, the two hands continue to form the same angle.</p>
+        <p>Rotary position encoding, or <strong>RoPE</strong>, applies this idea to coordinate pairs. For two arrows of length one, the scalar product is the cosine of the angle between them. With a step of 30 degrees, two arrows initially identical and separated by three positions come to form a right angle. The scalar product is worth zero.</p>
+        <figure class="panel lab" data-lesson="rope">
+          <div class="strip">Distance in a pair of coordinates <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>Start with two vectors (1, 0). Compare the distances of zero, three and six steps. A full tour of this pair requires twelve steps. In models, multiple torques with different rotation speeds are used. <a href="../#rope">Open the standalone lab</a></figcaption>
+        </figure>
+        {{nota:rope}}
+        <details data-depth="3"><summary>The difference of indices in the product</summary>
+        <p>We call R(a) the matrix that rotates a column vector of an angle <i>a</i>. Transposing this matrix is equivalent to inverting rotation. Two rotations in the plane are composed by adding the angles.</p>
+        <div class="eq">(R(iθ)q)ᵀ R(jθ)k<br>= qᵀ R((j − i)θ) k</div>
+        <p>The dot product depends on the signed distance between the indices, provided the initial vectors are fixed. In a network the context can change the vectors too. The formula alone cannot guarantee good predictions at previously unseen distances.</p>
+        </details>
+      </section>
+      <section id="cache">
+        <h2>Preserve the work already done</h2>
+        <p>The model read “Il cane del vicino” and produced “abbaia”. To generate the next token, the new query must also compare with the keys of the previous four words. Should we recalculate them?</p>
+        <p>The causal mask offers us a shortcut. Adding a word at the bottom leaves the previous representations unchanged, if the weights, positions and the prefix remain the same. For each block we keep the old keys and old values in the <strong>KV cache</strong>. The old queries have already done their task.</p>
+        <p>The first reading of the text, called <em>prefill</em>, fills the cache. In the next generation we calculate the new keys and the new values and add them to those already present. With complete attention on the prefix, the new query should still consult a list that grows.</p>
+        <figure class="panel lab" data-lesson="cache">
+          <div class="strip">One more word <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>Compare the scores obtained by recomputing the prefix and by reusing the cache. Check the numerical difference as well as the winning word. The 16-bit memory figure is an estimate for that format. <a href="../#cache">Open the standalone lab</a></figcaption>
+        </figure>
+        {{nota:cache}}
+        <details data-depth="2" open><summary>The account for a sequence</summary>
+        <p>For each token and for each block you need a key and a value for each KV head. If both have 16 coordinates, there are two heads and two blocks, with two bytes per coordinate we get</p>
+        <div class="eq">2 × 16 × 2 × 2 × 2 = 256 bytes per token</div>
+        <p>For twelve positions it is 3,072 bytes of KV data alone. At the same length, two conversations with separate caches take up twice as much. The account neglects indices, reserved space and other management details.</p>
+        </details>
+      </section>
+      <section id="gruppi">
+        <h2>More queries, fewer keys</h2>
+        <p>We can leave eight different queries and provide two or more of them with the same collection of keys and values. Queries can still choose different attention weights because they look for different things.</p>
+        <p>In standard multi-head attention (<strong>MHA</strong>), each head has its own keys and values. With <strong>GQA</strong>, groups of query heads share keys and values. With <strong>MQA</strong>, all query heads share a single set. We compare twelve blocks, 1,024 positions and 64 coordinates per key or value, stored at 16 bits each.</p>
+        <div class="sheet"><table>
+          <tr><th scope="col">Method</th><th scope="col">Query heads</th><th scope="col">KV heads</th><th scope="col">Cache</th></tr>
+          <tr><th scope="row">MHA</th><td>8</td><td>8</td><td>24 MiB</td></tr>
+          <tr><th scope="row">GQA</th><td>8</td><td>2</td><td>6 MiB</td></tr>
+          <tr><th scope="row">MQA</th><td>8</td><td>1</td><td>3 MiB</td></tr>
+        </table></div>
+        <figure class="panel lab" data-lesson="gqa">
+          <div class="strip">A shared memory <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>Count the sets of keys and values and compare their memory requirements. The table estimates storage. Comparing predictive quality would require trained models evaluated on the same task. <a href="../#gqa">Open the standalone lab</a></figcaption>
+        </figure>
+        {{nota:gqa}}
+      </section>
+      <section id="esperti">
+        <h2>How many weights are active for one token?</h2>
+        <p>Until now, each token crossed the same internal network. In a <strong>mixture of experts</strong> we can set up multiple networks and entrust a small selector, the <em>router</em>, with the task of assigning them a score. The system executes the chosen networks and combines the results. The selection may change to the next token.</p>
+        <p>Suppose three experts have a million parameters each, with another million shared. All four million must be stored. With one expert active per token we use two million at a time. With two active experts we use three million.</p>
+        <figure class="panel lab" data-lesson="esperti">
+          <div class="strip">The work of every expert <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>Follow the assignments one token at a time. Count how often each expert is selected. If computation is distributed across devices, an overloaded expert can leave the others waiting. <a href="../#esperti">Open the standalone lab</a></figcaption>
+        </figure>
+        {{nota:esperti}}
+        <p>Frequent selection may reflect the text or the training process. To test whether an expert helps with plurals, design controlled examples and compare the predictions with and without its contribution.</p>
+      </section>
+      <section id="precisione">
+        <h2>Save bits, spend bits</h2>
+        <p>We can also reduce the space each weight occupies. A ruler marked only in tens of centimetres would record a measurement of 23 centimetres as 20. <strong>Quantisation</strong> applies similar rounding to the numbers in a matrix.</p>
+        <details data-depth="2" open><summary>A ruler for the whole matrix</summary>
+        <p>We choose a 4-bit symmetric grid with integer levels from −7 to 7. We leave a code unused to maintain symmetry. If the maximum absolute value is 0.7, the distance between the levels is 0.7/7 = 0.1. A weight of 0.23 becomes the entire 2 and is rebuilt as 0.2.</p>
+        <p>For 100 four-bit weights, the ideal packed size is 400 bits plus 32 bits for one scale. A single large weight can make the grid too coarse for the rest. Separate scales for smaller groups improve resolution at the cost of storing more scales.</p>
+        </details>
+        <figure class="panel lab" data-lesson="quantizzazione">
+          <div class="strip">Round the final projection <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>Compare the precisions on the same task. Only the final matrix is approximated. The ideal size of the packed data may differ from the memory the browser uses to simulate the calculation. <a href="../#quantizzazione">Open the standalone lab</a></figcaption>
+        </figure>
+        {{nota:quantizzazione}}
+        <figure class="panel readings" id="confronto" data-study="quantizzazione">
+          <div class="strip">Two measurements for one matrix</div>
+          <p>Bars show the packed size of the 832 output weights including four bytes for the scale. Δ compares prediction cost on the test set with the original weights.</p>
+          {{confronto:quantizzazione}}
+          <figcaption>Going from 4 to 2 bits per weight saves 208 bytes. Prediction cost rises by about 0.418 bits per token relative to the 4-bit version. The small gain at 8 bits over the original applies only to these four sentences.</figcaption>
+        </figure>
+        <p>Saving a bit per weight reduces storage. Adding one bit of mean surprise per token halves the geometric mean probability assigned to the observed tokens. To judge a trade-off, compare both quantities on a fixed task.</p>
+      </section>
+      {{misure}}
+      <section id="verifica">
+        <h2>Test the ideas</h2>
+        <p>Explain your reasoning before choosing an answer. If you get stuck, use the hint or open the worked solution.</p>
+        <div class="quiz" data-hint="Check how rows and columns change.">
+          <h3>Basic · A wider vector</h3>
+          <p>Double the side of a square matrix. How many cells does it contain compared to before?</p>
+          <div class="tools js"><button>Twice as much</button><button data-ok>Four times as much</button><button>Eight times as much</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Worked solution</summary><p>They double both dimensions. The product goes from d² to 4d².</p></details>
+        </div>
+        <div class="quiz" data-hint="Compare the relative angles.">
+          <h3>Intermediate · Two clock hands</h3>
+          <p>Both are two steps ahead. What happens to the scalar product if only the common rotation changes?</p>
+          <div class="tools js"><button data-ok>It stays the same</button><button>It doubles</button><button>It becomes zero</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Worked solution</summary><p>The common rotation retains lengths and angles between the two arrows.</p></details>
+        </div>
+        <div class="quiz" data-hint="It counts how many new positions are preserved.">
+          <h3>Intermediate · A longer cache</h3>
+          <p>At 256 bytes of KV cache per position, how much space do four extra tokens require?</p>
+          <div class="tools js"><button>256 bytes</button><button>512 bytes</button><button data-ok>1,024 bytes</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Worked solution</summary><p>Each token adds 256 bytes. The memory of the weights remains the same.</p></details>
+        </div>
+        <div class="quiz" data-hint="Remember the reconstruction scale.">
+          <h3>Advanced · A small matrix</h3>
+          <p>For eight 4-bit weights and a 32-bit scale how many bits do you ideally need?</p>
+          <div class="tools js"><button>32</button><button data-ok>64</button><button>128</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Worked solution</summary><p>The eight codes cost 32 bits and the scale 32 more. On matrices so small the scale weighs as much as the codes.</p></details>
+        </div>
+        <div class="row js"><output id="score">0 of 4 solved</output><button id="retry">Retry exercises</button></div>
+      </section>
+      <section id="letture">
+        <h2>Further reading</h2>
+        <p>To describe the cost of a model we now know how to distinguish the retained weights, those used for token and the memory of the conversation. There remains a question about his behavior. How do you teach a text generator to respond to a request and recognize when it lacks data?</p>
+        <div class="bridge">
+          <h3>Further challenge</h3>
+          <p>A block of 128 weights uses 4 bits per index and a 16-bit scale. How many bytes are needed without padding?</p>
+          <details><summary>Check your reasoning</summary><p>Compute (128 × 4 + 16)/8 = 66. In quantization reports check whether scales and metadata are included.</p></details>
+          <p><a href="../mathematica/#voce-quantizzazione">Glossary entry</a> · <a href="../proiezioni/#pca">Dimension reduction</a></p>
+        </div>
+        <ul class="sources">
+          <li><a href="{{fonte:mackay}}">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Chapters 2, 4 and 5. Information, lengths of code and representation of symbols.</li>
+          <li><a href="{{fonte:murphy1}}">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. §§ 15.5.3 and 15.6. Positions and efficiency in Transformers.</li>
+          <li><a href="{{fonte:murphy2}}">K. P. Murphy · <i>Probabilistic Machine Learning, Advanced Topics</i></a>. §§ 5.2.4 and 22.4–22.5. Cross-entropy, perplexity and language models.</li>
+          <li><a href="{{fonte:arxiv2104_09864}}">Su and colleagues · RoPE</a></li>
+          <li><a href="{{fonte:arxiv2305_13245}}">Ainslie and colleagues · GQA</a></li>
+          <li><a href="{{fonte:arxiv2401_04088}}">Jiang and colleagues · Mixtral of Experts</a></li>
+          <li><a href="{{fonte:arxiv2001_08361}}">Kaplan and colleagues · Cost of training estimates</a></li>
+        </ul>
+        <p><a href="#inizio">Back to the top</a> · <a href="../#libro">Book contents</a></p>
+        <nav class="step-nav" aria-label="Chapters"><a href="../gpt/">12 · A tiny GPT in Italian</a><a class="button primary" href="../assistente/">14 · From text to assistant</a></nav>
+      </section>
+    </article>
+  </div>

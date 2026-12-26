@@ -41,7 +41,9 @@ function expressions(html, italian) {
 }
 let matched = 0;
 for (const { path } of chapters) {
-  const [it, en] = ['', 'en/'].map((prefix) => readFileSync(prefix + path + '/index.html', 'utf8'));
+  const [it, en] = ['', 'en/'].map((prefix) =>
+    readFileSync('dist/' + prefix + path + '/index.html', 'utf8'),
+  );
   const original = expressions(it, true);
   assert.ok(original.length, path);
   assert.deepEqual(expressions(en, false), original, path);

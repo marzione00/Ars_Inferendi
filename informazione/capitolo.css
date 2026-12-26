@@ -729,6 +729,10 @@ article li::marker {
   }
   .rail {
     margin-bottom: 26px;
+    position: static;
+    max-height: none;
+  }
+  .ready .rail {
     position: sticky;
     top: 3px;
     z-index: 3;
@@ -1100,4 +1104,45 @@ article li::marker {
   margin: auto;
   stroke-linejoin: round;
   stroke-linecap: round;
+}
+
+/* Le incisioni restano leggibili anche su carta e senza script. */
+article figure.woodcut {
+  margin: 1.65rem 0 2.2rem;
+  break-inside: avoid;
+  border-block: 1px solid var(--line-2);
+}
+.woodcut a {
+  display: block;
+  cursor: zoom-in;
+}
+.woodcut img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.woodcut figcaption {
+  color: var(--soft);
+  font-size: 1rem;
+  line-height: 1.55;
+  padding: 0.8rem 0 1rem;
+}
+.woodcut figcaption strong {
+  font-family: var(--mono);
+  font-size: 0.91em;
+  color: var(--gold);
+  margin-right: 0.5rem;
+  white-space: nowrap;
+}
+@media print {
+  .woodcut img {
+    max-height: 62mm;
+    object-fit: contain;
+  }
+  .woodcut figcaption {
+    font-size: 10pt;
+  }
+  .woodcut figcaption strong {
+    color: inherit;
+  }
 }

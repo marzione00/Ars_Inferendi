@@ -1,3 +1,4 @@
+import { links } from '../common/fonti.js';
 export const englishPages = {
   guida: [
     'How to study',
@@ -21,10 +22,10 @@ export const englishPages = {
     'References',
     `
   <p>Ars Inferendi uses original lessons and drawings. The references in each lesson point to further reading.</p>
-  <h2>Claude E. Shannon</h2><p><a href="https://doi.org/10.1002/j.1538-7305.1948.tb01338.x"><em>A Mathematical Theory of Communication</em></a>, Bell System Technical Journal, 1948. Sources, entropy and communication in the presence of noise.</p>
-  <h2>David J. C. MacKay</h2><p><a href="https://www.inference.org.uk/mackay/itila/book.html"><em>Information Theory, Inference, and Learning Algorithms</em></a>, Cambridge University Press, 2003. Chapters 2, 3 and 6 connect probability, inference and compression. Chapters 8–11 cover noisy channels. See also the chapters on graphs and neural networks.</p>
-  <h2>Kevin P. Murphy · Volume I</h2><p><a href="https://probml.github.io/pml-book/book1.html"><em>Probabilistic Machine Learning: An Introduction</em></a>, MIT Press, 2022. Start with sections 6.1–6.3, then explore regression, classification, neural networks, trees and clustering.</p>
-  <h2>Kevin P. Murphy · Volume II</h2><p><a href="https://probml.github.io/pml-book/book2.html"><em>Probabilistic Machine Learning: Advanced Topics</em></a>, MIT Press, 2023. Chapter 5 explores KL divergence, entropy and mutual information.</p>
+  <h2>Claude E. Shannon</h2><p><a href="${links.shannon1948}"><em>A Mathematical Theory of Communication</em></a>, Bell System Technical Journal, 1948. Sources, entropy and communication in the presence of noise.</p>
+  <h2>David J. C. MacKay</h2><p><a href="${links.mackay}"><em>Information Theory, Inference, and Learning Algorithms</em></a>, Cambridge University Press, 2003. Chapters 2, 3 and 6 connect probability, inference and compression. Chapters 8–11 cover noisy channels. See also the chapters on graphs and neural networks.</p>
+  <h2>Kevin P. Murphy · Volume I</h2><p><a href="${links.murphy1}"><em>Probabilistic Machine Learning: An Introduction</em></a>, MIT Press, 2022. Start with sections 6.1–6.3, then explore regression, classification, neural networks, trees and clustering.</p>
+  <h2>Kevin P. Murphy · Volume II</h2><p><a href="${links.murphy2}"><em>Probabilistic Machine Learning: Advanced Topics</em></a>, MIT Press, 2023. Chapter 5 explores KL divergence, entropy and mutual information.</p>
   <h2>Architectures and assistants</h2><p>Each chapter ends with links to original research. See <a href="testo/#letture">tokenisation</a>, <a href="strati/#letture">representations</a>, <a href="memoria/#letture">memory</a>, <a href="transformer/#letture">attention</a>, <a href="gpt/#letture">generation</a>, <a href="scala/#letture">scaling</a> and <a href="assistente/#letture">assistants</a>.</p>`,
   ],
   licenza: [

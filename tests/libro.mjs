@@ -27,7 +27,7 @@ let quizzes = 0,
   states = 0;
 
 for (const [i, { path, title, labs }] of chapters.entries()) {
-  const page = new URL('../' + path + '/index.html', import.meta.url);
+  const page = new URL('../dist/' + path + '/index.html', import.meta.url);
   const html = readFileSync(page, 'utf8');
   assert.ok(html.includes('<title>' + title + ' · Ars Inferendi</title>'), path);
   const ids = matches(html, /\bid="([^"]+)"/g);

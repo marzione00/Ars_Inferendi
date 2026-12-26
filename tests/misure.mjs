@@ -27,7 +27,7 @@ const last = (lab, i, params) => lab.run(i, params).at(-1).measures;
 for (const edition of ['', 'en/']) {
   let n = 0;
   for (const { path, labs } of [...chapters, ...volumes]) {
-    const html = readFileSync(edition + path + '/index.html', 'utf8');
+    const html = readFileSync('dist/' + edition + path + '/index.html', 'utf8');
     assert.equal(
       html.split('class="bit-note"><summary><span>' + (edition ? 'In bits' : 'In bit') + '</span>')
         .length - 1,

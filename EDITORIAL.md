@@ -1,0 +1,33 @@
+# Scrivere una lezione di Ars Inferendi
+
+## Il lavoro del testo
+
+Ogni capitolo nasce da una difficoltà incontrata da chi studiava un fenomeno o cercava di costruire un apparecchio. Il lettore deve poter comprendere quella difficoltà prima che compaia il nome della teoria. L’apertura storica prepara l’esempio che verrà calcolato nella pagina. Quando la scelta di un esempio è nostra, lo si dichiara con naturalezza. La [guida storica](HISTORY.md) distingue documenti, ricostruzioni e analogie.
+
+Prima di scrivere, si fissa su un foglio il risultato che il lettore dovrà saper ricavare da solo. Si individua quindi il passaggio meno evidente e gli si dedica lo spazio necessario. Se una pagina precedente ha già introdotto una definizione, basta ricordarne il significato nella situazione presente e offrire un rimando alla dimostrazione. Una seconda spiegazione è utile se scioglie una difficoltà diversa.
+
+## Ritmo della prosa
+
+Un paragrafo segue un ragionamento. Una frase può riunire la causa e la conseguenza, concedere un’ipotesi e mostrarne il limite, oppure spiegare perché una grandezza prima trascurata sia divenuta necessaria. L’italiano ammette questa articolazione. Si rilegge ad alta voce per togliere incisi che allontanano il soggetto dal suo verbo e per restituire agli avverbi un riferimento preciso.
+
+Si evitano gli annunci di ciò che il testo sta per fare, le domande retoriche, i superlativi e gli inviti a immaginare quando basta descrivere. Le domande trovano posto negli esercizi e accanto a un comando quando invitano a formulare una previsione controllabile. Un riferimento al significato di un fatto richiede di precisare per chi e a quale fine esso sia rilevante.
+
+### Esempio di transizione dalla sorpresa alla media
+
+> Se conservassimo del diario di Rocca soltanto le pagine nelle quali è registrata la pioggia, ciascuna ci darebbe una notizia singolare e potremmo essere indotti a credere che da quella stazione giungano, di solito, notizie assai ricche d’informazione. Per giudicare il lavoro del telegrafista occorre tuttavia rimettere al loro posto anche le pagine che abbiamo tolto. Su cento bollettini egli ne trasmette, in media, novantanove che annunciano il sole, e il costo di ciascuno, per quanto piccolo, entra altrettante volte nel conto.
+>
+> Attribuendo ai due esiti i costi ideali ricavati dalle loro probabilità, alla pioggia spettano circa 6,64 bit e al sole poco più di un centesimo di bit per occorrenza. La somma relativa ai cento bollettini ammonta così a circa 8,08 bit. Dividendo per il numero dei giorni otteniamo la sorpresa media di un bollettino, che chiameremo entropia della sorgente.
+
+Il seguito deve chiarire il passaggio dal costo ideale al codice materialmente trasmesso. La tavola dei calendari mette in evidenza perché si raggruppino i giorni. La prova finale può cambiare il clima e chiedere al lettore di ricostruire il conto.
+
+## Tre profondità di lettura
+
+La pagina visibile al primo ingresso deve reggersi da sola. Il problema, l’argomento, le ipotesi indispensabili, il risultato e la sua portata restano nel testo principale. La prima apertura contiene il conto eseguibile a mano, con denominatore e unità. La seconda può ospitare una dimostrazione, un controesempio o una discussione delle approssimazioni. Una cautela che cambia il significato del risultato appartiene al testo principale.
+
+L’esperimento segue la formulazione di una previsione. La didascalia insegna a leggere la figura iniziale e il paragrafo successivo interpreta ciò che cambia variando un parametro. Una pagina stampata deve lasciare al lettore dati sufficienti per compiere almeno un controllo. I richiami storici, le immagini e le simulazioni prendono il posto delle ripetizioni che rendono superflue.
+
+## Seconda edizione e revisione
+
+La versione inglese viene redatta sullo stesso argomento e sullo stesso calcolo, rispettando la sintassi della lingua d’arrivo. Restano invariati corpus, semi, ordine delle alternative, simboli e rinvii. Si controllano separatamente numeri localizzati, note, didascalie e attribuzioni. Un esempio italiano usato dal modello può avere una glossa inglese.
+
+Alla fine si legge il capitolo senza comandi, poi con la simulazione ferma su un caso limite. Si annotano le conclusioni che l’esperimento consente, quelle che dipendono da un teorema e quelle che richiederebbero altri dati. Ogni salto logico emerso durante la lettura si corregge nel paragrafo che lo produce.

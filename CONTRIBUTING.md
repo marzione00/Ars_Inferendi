@@ -2,6 +2,8 @@
 
 Questo documento è il riferimento operativo per modificare una lezione, aggiungere un capitolo e preparare una pubblicazione. Si applica a entrambe le edizioni. La [politica di sicurezza](SECURITY.md) descrive i vincoli di pubblicazione e la gestione delle segnalazioni.
 
+Prima di iniziare consulta [inventario](INVENTORY.md), [piano del libro](CURRICULUM.md) e [architettura](ARCHITECTURE.md). Per le pagine di lettura segui le indicazioni su [prosa](EDITORIAL.md), [storia](HISTORY.md), [matematica](MATHEMATICS.md) e [illustrazioni](VISUAL.md).
+
 ## Preparare la modifica
 
 Usa Node.js 24 come nel flusso Pages. Esegui i comandi dalla radice.
@@ -9,10 +11,10 @@ Usa Node.js 24 come nel flusso Pages. Esegui i comandi dalla radice.
 ```sh
 npm ci --ignore-scripts
 npm run check
-python3 -m http.server 8000 --bind 127.0.0.1
+python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 ```
 
-Apri [Italiano](http://127.0.0.1:8000/) e [English](http://127.0.0.1:8000/en/). Per testare il prefisso di Pages, avvia lo stesso server dalla cartella che contiene il repository e aggiungi `/Ars_Inferendi/` all’indirizzo. I moduli ES richiedono un server HTTP.
+Apri [Italiano](http://127.0.0.1:8000/) e [English](http://127.0.0.1:8000/en/). Il server deve esporre la distribuzione generata. I moduli ES richiedono un server HTTP.
 
 Il sito usa soltanto risorse locali. Prettier è uno strumento di sviluppo con versione esatta e lockfile. `npm test` funziona con il solo Node. `npm run check` controlla anche la formattazione. Esegui `npm run format` per applicarla, poi ricontrolla le differenze.
 
@@ -21,13 +23,13 @@ Il sito usa soltanto risorse locali. Prettier è uno strumento di sviluppo con v
 | Responsabilità | Sorgenti e contratto |
 | --- | --- |
 | Struttura del libro | `assets/indice.js` contiene percorsi e associazioni capitolo–laboratori. Ogni ID è stabile e compare in un solo capitolo. |
-| Lettura senza JavaScript | `index.html`, `<capitolo>/index.html` e corrispondenti sotto `en/`. I capitoli contengono il testo, le formule e le soluzioni. La home interattiva e i laboratori richiedono JavaScript. |
+| Lettura senza JavaScript | `index.html` e `en/index.html` sono le home. I testi dei capitoli sono in `content/chapters/<percorso>/it.html` e `en.html`. Il modello di pagina comune si trova in `scripts/libro/pagina.mjs`. |
 | Lingua | `assets/i18n/locale.js` legge `html[lang]`. I cataloghi in `assets/i18n/` hanno lo stesso nome del modulo che li usa. La guida e le pagine di servizio sono in `assets/pages.js` e `assets/i18n/pages.en.js`. |
-| Motore e teoria | `assets/experiments.js`, `assets/lessons.js` e `assets/prove.js` contengono i fondamenti. `informazione/calcoli.js` espone i calcoli specifici del primo capitolo. |
+| Motore e teoria | `assets/experiments.js`, `assets/lessons.js` e `assets/prove.js` contengono i fondamenti. `informazione/calcoli.js` espone i calcoli specifici del primo capitolo. Le quantità in bit condivise sono in `assets/common/informazione.js`. |
 | Laboratori avanzati | `assets/percorso/registro.js` valida e registra le schede. `assets/percorso/indice.js` importa i moduli. Le fasi selezionabili sono in `assets/fasi.js`. |
 | GPT | `decoder.js` esegue il modello, `modello.js` prepara i dati e `banco.js` gestisce i controlli. Tutti e tre sono in `assets/percorso/`. |
 | Presentazione | `assets/app.js` instrada la home. `assets/libro.js` monta i laboratori del libro. `assets/lettura.js` gestisce livelli, formule, stampa ed esercizi. `assets/common/` contiene i comportamenti condivisi. |
-| Disegno | `assets/solidi.js`, `assets/pictures.js`, `assets/percorso/grafica.js` e `scripts/tavole.mjs`. I disegni di copertina sono generati per entrambe le lingue. |
+| Disegno | `assets/solidi.js`, `assets/pictures.js`, `assets/percorso/grafica.js`, `scripts/tavole.mjs` e `scripts/figure/`. I disegni di copertina sono generati per entrambe le lingue. |
 
 ## Regole di codice
 
@@ -39,7 +41,7 @@ Il sito usa soltanto risorse locali. Prettier è uno strumento di sviluppo con v
 
 ## Preparare una lezione bilingue
 
-Scrivi prima la domanda che il lettore deve saper risolvere. Scegli un esempio quotidiano e una piccola modifica che produca una conseguenza osservabile. Mostra una previsione prima del calcolo, il calcolo e l’interpretazione del risultato. Chiudi con un esercizio diverso dall’esempio guidato.
+Individua il problema storico che motiva la lezione e il conto che il lettore dovrà saper ripetere. Scegli un esempio quotidiano e una piccola modifica che produca una conseguenza osservabile. Mostra una previsione prima del calcolo, il calcolo e l’interpretazione del risultato. Chiudi con un esercizio diverso dall’esempio guidato.
 
 - **Intuitivo** presenta il problema, il diagramma, un caso concreto e il significato della misura.
 - **Matematico** apre i calcoli numerici, con simboli selezionabili, unità e ipotesi dichiarate. Usa `details[data-depth="2"]`.
@@ -83,9 +85,9 @@ Studia `assets/percorso/strati.js` e il catalogo omonimo. Per i moduli avanzati 
 
 ### Confronti riproducibili
 
-La [revisione didattica](docs/revisione-didattica.md) indica cosa verificare in ciascun capitolo. Per i confronti numerici, esponi i valori grezzi in `measures` nell’ultimo fotogramma. Non ricavarli dalle didascalie. Definisci i casi, la misura, la scala e le unità in `scripts/confronti.mjs`. Inserisci la figura `data-study` nella stessa sezione del laboratorio `data-lesson` e racchiudi le righe generate tra i commenti con il suo ID, come in `inferenza/index.html`. Scrivi domanda e interpretazione in entrambe le lingue fuori dai commenti.
+La [revisione didattica](docs/revisione-didattica.md) indica cosa verificare in ciascun capitolo. Per i confronti numerici, esponi i valori grezzi in `measures` nell’ultimo fotogramma. Non ricavarli dalle didascalie. Definisci i casi, la misura, la scala e le unità in `scripts/confronti.mjs`. Inserisci la figura `data-study` nella stessa sezione del laboratorio `data-lesson`. Nel punto in cui compaiono le righe usa il richiamo del confronto, per esempio `{{confronto:bayes}}`. Scrivi l’interpretazione nei due manoscritti.
 
-Esegui `npm run confronti` e controlla le differenze. Il comando aggiorna solo le righe dei diagrammi. Il testo resta leggibile senza JavaScript. Prova il comando **Verifica** da tastiera e torna indietro di un fotogramma. Dopo una modifica del modello, ricontrolla anche le conclusioni nel testo.
+Esegui `npm run build`. Il comando produce in `dist/` le due edizioni complete. Il testo resta leggibile senza JavaScript. Prova il comando **Verifica** da tastiera e torna indietro di un fotogramma. Dopo una modifica del modello, ricontrolla anche le conclusioni nel testo.
 
 `tests/revisione.mjs` confronta le formule in blocchi `.eq` fra le edizioni. Traduci solo le etichette discorsive e registrale in `labels`. Separa con spazi le coordinate delle coppie, ad esempio `(1, 0)`. Per i decimali usa `0,1` in italiano e `0.1` in inglese. Verifica a parte formule in linea, tabelle, unità e ipotesi del modello.
 
@@ -103,7 +105,7 @@ I 14 capitoli numerati e i 56 laboratori conservano gli identificatori di origin
 
 Scrivi l’esperimento con `control` e `run(value, params)`. Ogni parametro aggiuntivo ha chiave, etichetta, minimo, massimo, passo e valore iniziale. I fotogrammi espongono anche `icon`, un eventuale titolo breve `short` e i risultati grezzi in `measures`. Le fasi provengono da `assets/fasi.js` se la traccia è condivisa con il libro. Per le nuove simulazioni viene creato un comando per ogni fotogramma. Mantieni almeno due fasi anche nei casi limite. Le traduzioni editoriali delle pagine generate sono affiancate nei relativi moduli e usano `localize`. Le formule comuni si scrivono una volta.
 
-I file HTML e SVG di questi sette percorsi si rigenerano con `npm run atlante`. Il generatore riusa l’intestazione, le preferenze e il piè di pagina di `strutture/index.html` per l’italiano e della pagina corrispondente per l’inglese. Usa soltanto testi editoriali versionati e SVG generati dai moduli locali. Controlla eventuali modifiche a questi elementi comuni. Il comando `node scripts/atlante.mjs --check` confronta il risultato con i file versionati e viene eseguito anche su Pages.
+Questi sette percorsi condividono la cornice con i capitoli del libro. Esegui `npm run inventory` quando cambia la mappa. Il controllo `tests/build.mjs` verifica la riproducibilità e la corrispondenza delle figure nelle due lingue.
 
 Per ogni nuova lezione includi un esempio a mano, una condizione limite, la grandezza osservata e le sue unità. Spiega quali pesi sono scelti a mano, quali provengono da un modello e quale operazione è isolata. Aggiungi un esempio numerico a `tests/atlante.mjs` e verifica il collegamento al glossario. Per la rete confronta le sei derivate con differenze centrate sulla perdita in bit. Per i modelli generativi separa il termine KL, la perdita di classificazione e l’errore sul rumore. Un test numerico controlla l’implementazione. La revisione indipendente di testi, traduzioni e ipotesi richiede anche un lettore esterno.
 
@@ -114,7 +116,7 @@ Per ogni nuova lezione includi un esempio a mano, una condizione limite, la gran
 - Registra il percorso in `assets/misure/percorsi.js` e la simulazione in `assets/misure/indice.js`. Ogni caso riproducibile specifica etichetta, valore principale, parametri secondari da sostituire ai valori iniziali ed eventualmente l’indice del fotogramma. Quando manca l’indice si mostra l’ultimo fotogramma.
 - Conserva i numeri a piena precisione in `measures`. Arrotonda solo nel disegno e nel testo. Specifica la variabile casuale, la distribuzione, la base del logaritmo e cosa si condiziona. Distingui la media teorica dalla misura sul campione. Una differenza di perdita empirica può avere segno negativo.
 - Scrivi le due versioni del racconto, della derivazione e della prova con soluzione in `scripts/atlante/approfondimenti.mjs`. Usa le stesse ipotesi e le stesse formule. Collega l’esperimento a una sezione del libro e, se serve, all’articolo originale.
-- Rigenera con `npm run atlante`. Nei 14 capitoli scritti a mano sono gestiti da `scripts/atlante/capitoli.mjs` soltanto gli intervalli fra `<!-- misure -->` e `<!-- /misure -->`. Modifica i sorgenti delle schede, poi controlla che una seconda generazione lasci intatto il risultato.
+- Posiziona le note con `{{nota:id}}`. Se il capitolo ha approfondimenti, inserisci `{{indice-misure}}` nell’indice e `{{misure}}` nel corpo del capitolo. Il [contratto del manoscritto](ARCHITECTURE.md) descrive i richiami disponibili.
 - Verifica un’identità indipendente in `tests/misure.mjs`, i casi limite, i comandi da tastiera, la tavola statica e la parità fra lingue. Per il Transformer confronta la proiezione modificata con un intervento equivalente sulle colonne di V. I pesi in comune con il resto del sito devono rimanere invariati.
 
 
@@ -122,7 +124,7 @@ Per ogni nuova lezione includi un esempio a mano, una condizione limite, la gran
 
 Usa le variabili colore e i caratteri locali esistenti. Scegli una vista isometrica per oggetti e relazioni spaziali, un piano per scale, probabilità e confronti. Etichette, forme e testo devono comunicare anche senza colore. Associa una descrizione a ciascuna figura e un’etichetta a ogni controllo. Usa pulsanti nativi con focus visibile, espansioni accessibili e animazioni controllabili. Rispetta `prefers-reduced-motion`.
 
-Aggiorna `scripts/tavole.mjs` per modificare il disegno o le scritte nelle copertine. Esegui `npm run tavole` e versiona entrambi gli SVG. `npm run addestra` riscrive i pesi. Usalo solo se intendi cambiare o riprodurre il modello e documenta gli effetti sui risultati e sulle tavole.
+Aggiorna `scripts/tavole.mjs` per modificare il disegno o le scritte nelle copertine. Modifica le figure interne in `scripts/figure/`. Versiona le sorgenti e l’inventario. I prodotti di `npm run build` restano in `dist/`. `npm run addestra` riscrive i pesi. Usalo solo se intendi cambiare o riprodurre il modello e documenta gli effetti sui risultati e sulle tavole.
 
 ## Verifica prima di pubblicare
 
@@ -137,6 +139,6 @@ Il flusso `Pubblica` esegue `npm test` su `main` prima di distribuire il sito. L
 
 ## English contributor checklist
 
-Run `npm run atlante` after editing the machine, mathematics, notebooks or the In bits notes and simulations. The numbered chapters contain generated sections between the paired misure comments. Edit their sources in `assets/misure/` and `scripts/atlante/`. Check both editions and the worked examples with JavaScript disabled. Use Node.js 24. Run `npm ci --ignore-scripts`, then `npm run check`. The browser has no package dependencies. Edit both HTML editions and the matching modules in `assets/i18n/`. Keep chapter and lab IDs stable, use named fields in the lab registry and keep the answer index separate from translated strings. Use the same numerical model for both languages. The training corpus deliberately stays in Italian.
+Use Node.js 24. Run `npm ci --ignore-scripts` and `npm run check`. The build writes both editions to `dist/`. Serve that directory over HTTP. Edit `content/chapters/<path>/it.html` and `en.html` together. Shared templates live in `scripts/libro/`, with notebook sources in `scripts/atlante/` and diagrams in `scripts/figure/`. Run `npm run inventory` after changing the catalogue. Keep paths and anchors stable. Use one numerical model and preserve the Italian training data.
 
-Read the lesson at all three levels. Check the worked example, quiz, references, keyboard controls, motion settings and narrow layout. Regenerate cover art with `npm run tavole` and comparison rows with `npm run confronti` when needed. Test each **Inspect** button against its lab and review any numerical claims in the surrounding text. Preserve the licence and attribution. Follow [SECURITY.md](SECURITY.md) and review all changes before publication. Verify both live editions after deployment.
+Read the lesson at all three levels. Check the worked example, quiz, references, keyboard controls, motion settings and narrow layout. Rebuild with `npm run build`. Inspect the printed page and the static examples with JavaScript off. Test each **Inspect** button against its lab and review any numerical claims in the surrounding text. Preserve the licence and attribution. Follow [SECURITY.md](SECURITY.md) and review all changes before publication. Verify both live editions after deployment.

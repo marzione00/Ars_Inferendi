@@ -74,7 +74,7 @@ for (let q = 1; q <= 99; q++) {
   }
   near(model(w).q, rate, 1e-8);
 }
-const page = new URL('../informazione/index.html', import.meta.url);
+const page = new URL('../dist/informazione/index.html', import.meta.url);
 const html = readFileSync(page, 'utf8');
 const ids = Array.from(html.matchAll(/\bid="([^"]+)"/g), (m) => m[1]);
 assert.equal(new Set(ids).size, ids.length);

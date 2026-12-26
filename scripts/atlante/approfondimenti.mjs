@@ -1,3 +1,4 @@
+import { links } from '../../assets/common/fonti.js';
 import { localize as t } from '../../assets/i18n/locale.js';
 import { escape } from '../../assets/solidi.js';
 import { readings } from '../../assets/misure/letture.js';
@@ -39,7 +40,7 @@ const guides = {
   },
   ablazione: {
     books: [8, '15.4–15.5', 22],
-    ref: ['https://arxiv.org/abs/1706.03762', 'Vaswani et al. · Attention Is All You Need'],
+    ref: [links.arxiv1706_03762, 'Vaswani et al. · Attention Is All You Need'],
     ask: t(
       'Se una testa guarda quasi solo «cane», è lei a far scegliere «abbaia»?',
       'If a head looks almost entirely at “cane”, does it make the model choose “abbaia”?',
@@ -73,7 +74,7 @@ const guides = {
   },
   elbo: {
     books: [33, 6, '10, 21'],
-    ref: ['https://arxiv.org/abs/1312.6114', 'Kingma & Welling · Auto-Encoding Variational Bayes'],
+    ref: [links.vae, 'Kingma & Welling · Auto-Encoding Variational Bayes'],
     ask: t(
       'Che cosa paga un VAE quando comprime una traccia?',
       'What does a VAE pay to compress a trace?',
@@ -107,7 +108,7 @@ const guides = {
   },
   discriminatore: {
     books: [8, 6, 26],
-    ref: ['https://arxiv.org/abs/1406.2661', 'Goodfellow et al. · Generative Adversarial Nets'],
+    ref: [links.gan, 'Goodfellow et al. · Generative Adversarial Nets'],
     ask: t(
       'Puoi riconoscere una copia osservando soltanto la forma?',
       'Can you spot a copy just by looking at its shape?',
@@ -142,7 +143,7 @@ const guides = {
   inversa: {
     books: [9, 2, 25],
     ref: [
-      'https://arxiv.org/abs/2107.03006',
+      links.arxiv2107_03006,
       'Austin et al. · Structured Denoising Diffusion Models in Discrete State-Spaces',
     ],
     ask: t(

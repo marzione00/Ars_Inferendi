@@ -7,6 +7,7 @@ import { createProgress } from '../assets/common/progress.js';
 import { escapeText } from '../assets/common/diagram.js';
 
 const read = (path) => readFileSync(path, 'utf8');
+process.chdir('dist');
 const chapterDirs = [...chapters, ...volumes].map((entry) => entry.path);
 const htmlFiles = new Set(['index.html', ...chapterDirs.map((dir) => dir + '/index.html')]);
 for (const page of [...htmlFiles]) htmlFiles.add('en/' + page);
@@ -52,6 +53,11 @@ function checkPage(file) {
 
 // Controlla il perimetro esatto copiato dal workflow Pages.
 const folders = ['assets', 'docs', 'en', ...chapterDirs];
+assert.deepEqual(
+  readdirSync('.').sort(),
+  ['index.html', 'CITATION.cff', 'LICENSE', ...folders].sort(),
+);
+for (const file of ['CITATION.cff', 'LICENSE']) assert.ok(lstatSync(file).isFile());
 const publishedDirs = readdirSync('.').filter(
   (path) => lstatSync(path).isDirectory() && readdirSync(path).includes('index.html'),
 );
@@ -88,11 +94,13 @@ function examine(file) {
 for (const path of ['index.html', ...folders]) examine(path);
 assert.equal(htmlFiles.size, 0);
 
+process.chdir('..');
 const workflow = read('.github/workflows/pubblica.yml');
 assert.match(workflow, /permissions:\s+contents: read\s+concurrency:/);
 assert.match(workflow, /persist-credentials: false/);
 assert.match(workflow, /needs: controlla/);
 assert.match(workflow, /run: npm test/);
+assert.match(workflow, /path: dist\s/);
 for (const [, action] of workflow.matchAll(/\buses:\s+(\S+)/g)) {
   assert.match(action, /^actions\/[\w-]+@[0-9a-f]{40}$/);
 }

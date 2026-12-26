@@ -1,0 +1,215 @@
+<meta name="description" content="How does the plural in “dogs” reach the verb? Read one word, then cover it. You can keep a note, choose when to update it or look back at earlier words. We will measure the cost of each strategy in bits.">
+<header class="cover">
+    <div>
+      <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; Chapter 10</p>
+      <h1>Memory<br><em>in a sequence</em></h1>
+      <p class="ask">How does the plural in “dogs” reach the verb?</p>
+      <p class="lead">Read one word, then cover it. You can keep a note, choose when to update it or look back at earlier words. We will measure the cost of each strategy in bits.</p>
+      <div class="tools"><a class="button primary" href="#lettura">Start reading</a><a class="button" href="#laboratorio">Open the lab</a></div>
+    </div>
+    <figure class="clima">
+      <img src="tavola.svg" width="640" height="286" alt="Four identical stations receive “Il”, “cane”, “del” and “vicino” in that order. The memory state passes from one station to the next.">
+      <figcaption><div><strong>Memory</strong><span>A trace of the past</span></div><div><strong>Attention</strong><span>A choice between multiple tracks</span></div></figcaption>
+    </figure>
+  </header>
+  <div class="reading-grid">
+    <aside class="rail" aria-label="Chapter navigation">
+      <details class="index" open>
+        <summary><span class="long-title">In this chapter</span><span class="short-title">Contents</span></summary>
+        <nav aria-label="Contents">
+          <a href="#lettura">A note on the margin</a>
+          <a href="#laboratorio">The same network at every word</a>
+          <a href="#ritorno">Tracing the error backwards</a>
+          <a href="#lstm">Preserving and showing are different actions</a>
+          <a href="#gru">Two gates and a single state</a>
+          <a href="#riassunto">Two words in reverse order</a>
+          <a href="#attenzione">Re-reading at the right time</a>
+          <a href="#verifica">Test the ideas</a>
+          <a href="../mathematica/">Mathematica</a>
+          <a href="../mathematica/#glossario">Glossary</a>
+          <a href="#letture">Further reading</a>
+        </nav>
+      </details>
+      {{preferenze}}
+    </aside>
+    <article>
+      <noscript><p>You can read the text, formulas and solutions without JavaScript. Enable it in your browser to animate the diagrams and run the experiments.</p></noscript>
+
+      <section id="lettura">
+        <h2>A note on the margin</h2>
+        <p>“I cani del vicino…” means “The neighbour’s dogs…”. The last noun you read, “vicino”, is singular. To choose between “abbaia” (barks) and “abbaiano” (bark), you need the earlier noun, “cani” (dogs). Insert “in fondo alla strada” (at the end of the street) before the verb and you still need the plural.</p>
+        <p>Try this in pairs. One person reads aloud and the other keeps a single note. At each word the listener can revise the note but cannot add a line. What should the listener keep in order to predict a plural verb?</p>
+        <p>For this test it would be enough to write “plural” and leave it there. Knowing <strong>when to</strong> write it and <strong>when</strong> to ignore another name is the hard part. We will start with a controlled case, where we are the ones to deliver the subject number to the network. Then we'll introduce a clue in the opposite direction.</p>
+      </section>
+      <section id="laboratorio">
+        <h2>The same network at every word</h2>
+        <p>A recurrent neural network, often abbreviated to <strong>RNN</strong>, receives two inputs at each step. One represents the word just read. The other is the result that the network had kept at the previous step. We call this note <strong>hidden and</strong> indicate it with <i>h</i>.</p>
+        {{figura:stati}}
+        <p>Our first experiment uses a single number for the state. Start at +1 for “cani” and −1 for “cane”. To isolate the effect of distance we treat intervening words as neutral inputs. For now even “vicino” has value zero. The network multiplies the previous state by 0.8, adds the input and applies a curve that keeps the state between −1 and 1.</p>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="The state after step t.">hₜ</button> = <button type="button" data-term="The hyperbolic tangent retains the sign and limits the extreme values.">tanh</button> ( <button type="button" data-term="How much comes from the previous state.">0.8 hₜ₋₁</button> + <button type="button" data-term="Sign of the new word. It's worth zero in neutral passes.">xₜ</button> )</div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
+        <p>Draw one box per step. It looks like a chain of separate networks, but every box reuses the same weights. Only the input and the state change.</p>
+        <p class="prompt">Before stretching the sentence try to guess if, with only neutral inputs, a positive state can ever become negative.</p>
+        <figure class="panel lab" data-lesson="rnn">
+          <div class="strip">One word after another <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>Increase the distance from the subject. Follow the value that goes from one box to the next and compare trust in the correct verb at different distances. <a href="../#rnn">Open the standalone lab</a></figcaption>
+        </figure>
+        {{nota:rnn}}
+        <details data-depth="2" open><summary>From hidden state to bits</summary>
+        <p>We use the sigmoid of the chapter on the greenhouse to convert <i>3h</i> into the probability of the plural. The singular receives the remaining probability. With “cani”“cani” the correct verb “abbaiano” “abbaiano”, therefore its surprise is −log₂ σ(3h).</p>
+        <div class="sheet"><table>
+          <tr><th scope="col">Neutral steps</th><th scope="col">State</th><th scope="col">Probability</th><th scope="col">Bits</th></tr>
+          <tr><th scope="row">0</th><td>1</td><td>0.953</td><td>0.070</td></tr>
+          <tr><th scope="row">1</th><td>0.664</td><td>0.880</td><td>0.184</td></tr>
+          <tr><th scope="row">2</th><td>0.486</td><td>0.811</td><td>0.302</td></tr>
+          <tr><th scope="row">4</th><td>0.288</td><td>0.704</td><td>0.507</td></tr>
+        </table></div>
+        <p>The value remains positive at each finite step in exact arithmetic. The most likely answer remains the correct one, but the surprise increases. With “cane” the state changes sign and the two outcomes exchange. The cost of the correct verb is the same for symmetry.</p>
+        </details>
+        <h3>When the network remembers but hesitates</h3>
+        <p>Suppose singular and plural subjects are equally common. Seeing only “del vicino” leaves one bit of uncertainty about the verb’s number. In exact arithmetic, the sign of the state still reveals the number perfectly. The half-bit we pay after four steps reflects how the model turns the state into confidence. It does not mean that half the information about the subject has been erased.</p>
+        <details data-depth="3"><summary>Erase a distinction with a single rounding step</summary>
+        <p>After four neutral words the states are about +0.288 and −0.288. Round to the nearest integer just before predicting the verb. Both become zero. With equally likely subjects, uncertainty about the verb’s number rises from zero to one bit. No rule reading only the rounded state can recover the distinction. We will encounter this risk again in <a href="../scala/#precisione">quantisation</a>.</p>
+        </details>
+      </section>
+      <section id="ritorno">
+        <h2>Tracing the error backwards</h2>
+        <p>Now suppose we want to learn the recurrent weight. We see the correct verb and measure the loss at the end of the sentence. Backpropagation through time traces the error back through each step to the subject.</p>
+        <p>Isolate the effect with six identical linear steps. If each passes on just six tenths of a change, little signal reaches the first box. A factor of 1.6 makes the signal grow rapidly instead.</p>
+        <figure class="panel lab" data-lesson="bptt">
+          <div class="strip">Six steps backwards <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>Compare the two factors, then clip the final gradient norm to one. Distinguish the raw gradient from the value used to update the weight. <a href="../#bptt">Open the standalone lab</a></figcaption>
+        </figure>
+        {{nota:bptt}}
+        <details data-depth="2" open><summary>Repeated multiplication</summary>
+        <p>With a final derivative of one, going up six steps, the result is the product of the six local factors.</p>
+        <div class="eq">0.6⁶ ≈ 0.0467<br>1.6⁶ ≈ 16.7772</div>
+        <p>These are examples of <strong>vanishing</strong> and <strong>exploding gradients</strong>. Clipping limits an excessive gradient before the update. A gradient already below the threshold is unchanged.</p>
+        </details>
+        <details data-depth="3"><summary>The gradient with respect to the state and that with respect to the weight</summary>
+        <p>For the first RNN, write <i>hₜ = tanh(w hₜ₋₁ + xₜ)</i>. The derivative for a single step is</p>
+        <div class="eq">∂hₜ/∂hₜ₋₁ = w(1 − hₜ²)</div>
+        <p>To move from the final loss to a distant state we multiply these factors along the way. To find the derivative with respect to the shared weight we must then consider each point where that weight was used.</p>
+        <div class="eq">∂L/∂w = ∑ₜ (∂L/∂hₜ)(1 − hₜ²) hₜ₋₁</div>
+        <p>Here ∂L/∂hₜ includes how much comes back from the next steps. The sum is born because changing only one weight simultaneously modifies all the applications.</p>
+        </details>
+      </section>
+      <section id="lstm">
+        <h2>Preserving and showing are different actions</h2>
+        <p>Imagine writing the subject’s number in pencil. You can erase a fraction of the note, add a new observation, or cover it while keeping it intact. An <strong>LSTM</strong> (long short-term memory) separates the stored cell value <i>c</i> from the visible state <i>h</i>.</p>
+        <p>The forget gate <i>f</i> controls how much of the old memory survives. The input gate <i>i</i> controls how much of the candidate <i>g</i> is written. The output gate <i>o</i> controls how much the rest of the network sees.</p>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="The updated memory.">cₜ</button> = <button type="button" data-term="Preserved part of the previous memory.">fₜ cₜ₋₁</button> + <button type="button" data-term="Part of the new proposal entering the cell.">iₜ gₜ</button> <br> <button type="button" data-term="State exposed to the rest of the network.">hₜ</button> = <button type="button" data-term="The output gate adjusts the memory reading.">oₜ tanh(cₜ)</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
+        <figure class="panel lab" data-lesson="lstm">
+          <div class="strip">Cell gates <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>Compare memory deletion with hidden output. Read separately c and h. Then try to write a competing clue and observe what happens to the prediction. <a href="../#lstm">Open the standalone lab</a></figcaption>
+        </figure>
+        {{nota:lstm}}
+        <details data-depth="2" open><summary>Four steps without writing</summary>
+        <p>Let's start from c = 1. If the proposal is zero, each step retains 95% of the previous memory. After four steps it remains 0.95⁴ ≈ 0.815. With the output gate at 0.9 the visible state is 0.9 × tanh(0.815) ≈ 0.605. The probability of the plural comes to about 0.860 and the surprise drops to 0.218 bits compared to the 0.507 of the first network at the same distance.</p>
+        <p>Closing the output gate gives <i>h = 0</i>. The two forms are equally likely, but the memory may still be there. Reopening the gate can make it available again.</p>
+        </details>
+        <p>In a trained LSTM, gate values typically depend on the current word and previous state through learned weights and sigmoids. Here we fix them by hand, even at the extremes, to observe each effect separately.</p>
+      </section>
+      <section id="gru">
+        <h2>Two gates and a single state</h2>
+        <p>A <strong>GRU</strong>, or gated recurrent unit, keeps one state. Its reset gate <i>r</i> controls how much of the past enters the candidate calculation. The update gate mixes that candidate with the old state. Here <i>z</i> is the fraction of the old state we retain.</p>
+        <p>With neutral input the candidate is tanh(rh). Setting <i>r</i> to zero makes the candidate zero. Some of the old state can still pass through the direct path.</p>
+        <figure class="panel lab" data-lesson="gru">
+          <div class="strip">A more compact memory <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>Compare cases where you reset r or z. Identify the path that remains available for the subject track and measure the cost of the plural. <a href="../#gru">Open the standalone lab</a></figcaption>
+        </figure>
+        {{nota:gru}}
+        <details data-depth="2" open><summary>The first neutral word</summary>
+        <p>With initial h equal to 1, r = 0.5 and z = 0.8, the proposal is worth tanh(0.5) ≈ 0.462. The new state is a weighted average.</p>
+        <div class="eq">h′ = z h + (1 − z) tanh(rh)<br>≈ 0.8 × 1 + 0.2 × 0.462 ≈ 0.892</div>
+        <p>With r = 0 and z unchanged, 0.8 remains. With z = 0 and r unchanged, only the candidate, about 0.462, survives.</p>
+        </details>
+        <details data-depth="3"><summary>How much does a gate cost?</summary>
+        <p>In a standard version with <i>d</i> incoming coordinates and <i>m</i> in the state, each gate uses an input matrix, one for the previous state and a vector of constants. The same goes for the proposal.</p>
+        <div class="eq">Parameters per transformation = m(d + m + 1)</div>
+        <p>With one bias per unit per transformation, the LSTM uses four transformations and the GRU three. With d = m = 1, this gives 12 and 9 parameters respectively, excluding the final readout. These counts apply to full cells. The experiments use simplified examples.</p>
+        </details>
+      </section>
+      <section id="riassunto">
+        <h2>Two words in reverse order</h2>
+        <p>Let’s move from choosing a verb to the translation of “cane nero” into ‘black dog’. Here the output must begin with the colour, which in the original comes last. A network that reads the input, called an <strong>encoder</strong>, can entrust a final summary to a second network, the <strong>decoder</strong>, which produces one word at a time.</p>
+        <figure class="panel lab" data-lesson="encoder">
+          <div class="strip">From noun to colour and back <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>Try “cane nero” and “cane bianco”. Compare summaries when the colour track is preserved or deleted. Where do the two sentences become indistinguishable? <a href="../#encoder">Open the standalone lab</a></figcaption>
+        </figure>
+        {{nota:encoder}}
+        <p>If both inputs produce the same summary and the decoder has no other clues, it must predict the same distribution for the first word. With two equally likely colours, the best possible mean cost is one bit. The second word, “dog”, is certain. This time a distinction really has been lost.</p>
+      </section>
+      <section id="attenzione">
+        <h2>Re-reading at the right time</h2>
+        <p>We leave the intermediate notes of the encoder on the table. Before choosing the next word, the decoder can compare your request with each note. It produces a score per position, transforms scores into weights with softmax and builds a weighted average of the available values. This is called <strong>attention</strong>.</p>
+        <p>In additive attention, a small network adds up two transformed signals, one from the request and one from each note. Then apply a nonlinear function and produce a score. The name “additive” describes that first encounter between the two signals.</p>
+        <figure class="panel lab" data-lesson="additiva">
+          <div class="strip">The subject and a competing noun <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>Let's go back to the plural. The first clue favors it, the second is neutral and the third suggests the singular. Take off the first one and check if the weights of the others remain the same. <a href="../#additiva">Open the standalone lab</a></figcaption>
+        </figure>
+        {{nota:additiva}}
+        <details data-depth="2" open><summary>Three notes and a request</summary>
+        <p>Set the query to zero. Use +1, 0 and −1 as both keys and values. The scores are the hyperbolic tangents of the keys. Their exponentials are about 2.142, 1 and 0.467. Divide by the sum to get attention weights of about 0.593, 0.277 and 0.129.</p>
+        <div class="eq">h ≈ 0.593 × 1 + 0.277 × 0 − 0.129 ≈ 0.464</div>
+        <p>The weight of 0.593 concerns the first position. To obtain the probability of the plural, it is still necessary to calculate σ(3h), about 0.801. Removed the first note, the softmax distributes all the weight between the two remaining and the average becomes negative, about −0.318. The cost of the plural rises from 0.320 to 1.847 bits. The concurrent clue takes over.</p>
+        </details>
+      </section>
+      <section id="verifica">
+        <h2>Test the ideas</h2>
+        <p>Explain your reasoning before choosing an answer. If you get stuck, use the hint or open the worked solution.</p>
+        <div class="quiz" data-hint="Both probabilities exceed one half, but their logarithms differ.">
+          <h3>Basic · A less confident prediction</h3>
+          <p>The probability of the correct verb goes from 0.9 to 0.6. What happens to surprise?</p>
+          <div class="tools js"><button>It falls</button><button data-ok>It rises</button><button>It stays the same</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Worked solution</summary><p>The cost goes from about 0.152 to 0.737 bits. The favorite verb remains the same.</p></details>
+        </div>
+        <div class="quiz" data-hint="Compare the product to the thresholds.">
+          <h3>Intermediate · The six factors</h3>
+          <p>Each backward step multiplies a unit gradient by 0.6. After six steps, which clipping threshold can restore the weakened signal?</p>
+          <div class="tools js"><button>Clip the norm to 1</button><button>Clip the norm to 2</button><button data-ok>Neither</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Worked solution</summary><p>The product is worth about 0.047. An upper limit does not increase it.</p></details>
+        </div>
+        <div class="quiz" data-hint="Look which gate appears only in the formula of h.">
+          <h3>Intermediate · A closed gate</h3>
+          <p>Which LSTM gate can you close to hide memory without directly changing the value you just wrote?</p>
+          <div class="tools js"><button data-ok>Output</button><button>Input</button><button>Forget</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Worked solution</summary><p>The output regulates the reading. If it's worth zero, h is also null and void with c other than zero.</p></details>
+        </div>
+        <div class="quiz" data-hint="The sum of the exponentials now has one less term.">
+          <h3>Advanced · The new denominator</h3>
+          <p>You remove one position with positive weight, leaving all other scores unchanged. What happens to the remaining weights after softmax?</p>
+          <div class="tools js"><button>They decrease</button><button data-ok>They increase</button><button>They stay the same</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Worked solution</summary><p>The numerators remain the same and the denominator decreases. The sum of the remaining weights goes back to one.</p></details>
+        </div>
+        <div class="row js"><output id="score">0 of 4 solved</output><button id="retry">Retry exercises</button></div>
+      </section>
+      <section id="letture">
+        <h2>Further reading</h2>
+        <p>In the next chapter, each position can directly query other positions of the same sentence. We will find the scores, their transformation into weights and the final sum. To predict the next token we will also have to decide precisely which words to leave visible.</p>
+        <div class="bridge">
+          <h3>Further challenge</h3>
+          <p>A gate retains half the state per step with no new input. How much of 8 remains after three steps?</p>
+          <details><summary>Check your reasoning</summary><p>The sequence is 8, 4, 2, 1. An attenuated trace may still distinguish states given enough precision. In the LSTM reading identify the term that adds content too.</p></details>
+          <p><a href="../mathematica/#voce-stato">Glossary entry</a> · <a href="../mathematica/#vettori">Matrices and vectors</a></p>
+        </div>
+        <ul class="sources">
+          <li><a href="{{fonte:mackay}}">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Chapters 8 and 44. Dependencies between variables and multilayer learning, useful for reasoning about passages over time.</li>
+          <li><a href="{{fonte:murphy1}}">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. §§ 15.2.3–15.2.7 and 15.4.3–15.4.4. Encoder and decoder, gradient over time, gates and attention.</li>
+          <li><a href="{{fonte:murphy2}}">K. P. Murphy · <i>Probabilistic Machine Learning, Advanced Topics</i></a>. §§ 16.2.7–16.2.8 and 16.3.4. Layers of attention and recurring. § 29.2 offers a comparison with the hidden states of Markov's models.</li>
+          <li><a href="{{fonte:arxiv1409_0473}}">Bahdanau, Cho and Bengio · Attention in translation</a></li>
+        </ul>
+        <p><a href="#inizio">Back to the top</a> · <a href="../#libro">Book contents</a></p>
+        <nav class="step-nav" aria-label="Chapters"><a href="../strati/">09 · Layers and representations</a><a class="button primary" href="../transformer/">11 · Inside the Transformer</a></nav>
+      </section>
+    </article>
+  </div>

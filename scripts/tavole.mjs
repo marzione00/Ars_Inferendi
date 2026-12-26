@@ -1,6 +1,5 @@
 // Esegui "npm run tavole" per ricostruire le copertine. Nessuna libreria esterna.
-import { readFileSync, writeFileSync } from 'node:fs';
-import { chapters } from '../assets/indice.js';
+import { isEnglish } from '../assets/i18n/locale.js';
 import { inspect, prompt } from '../assets/percorso/modello.js';
 import { binary, encode } from '../assets/experiments.js';
 import {
@@ -1311,22 +1310,22 @@ function library() {
     ])
   );
 }
-const plates = [
-  coast,
-  ovens,
-  code,
-  radio,
-  time,
-  village,
-  greenhouse,
-  press,
-  switches,
-  railway,
-  mask,
-  decoder,
-  cache,
-  library,
-];
+const plates = {
+  informazione: coast,
+  inferenza: ovens,
+  compressione: code,
+  comunicazione: radio,
+  apprendimento: time,
+  strutture: village,
+  generazione: greenhouse,
+  testo: press,
+  strati: switches,
+  memoria: railway,
+  transformer: mask,
+  gpt: decoder,
+  scala: cache,
+  assistente: library,
+};
 // I due SVG hanno la stessa geometria e gli stessi dati del modello.
 const captions = new Map(
   Object.entries({
@@ -1343,14 +1342,8 @@ const captions = new Map(
     '97,08%': '97.08%',
   }),
 );
-function save(file, content) {
-  if (process.argv.includes('--check')) {
-    if (readFileSync(file, 'utf8') !== content)
-      throw new Error('Aggiorna la tavola ' + file.pathname);
-  } else writeFileSync(file, content);
-}
-for (const [i, draw] of plates.entries()) {
-  const chapter = chapters[i];
+export function chapterCover(chapter) {
+  const draw = plates[chapter.path];
   const svg =
     '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="286" viewBox="0 0 640 286" font-family="monospace" stroke-linejoin="round" stroke-linecap="round">\n<title>' +
     chapter.title +
@@ -1359,16 +1352,9 @@ for (const [i, draw] of plates.entries()) {
     '<rect width="640" height="286" fill="#0f0d0a"/><rect width="640" height="286" fill="url(#grid)"/>\n' +
     draw().replaceAll('><', '>\n<') +
     '\n</svg>\n';
-  const path = chapter.path + '/' + (i ? 'tavola' : 'paesaggio') + '.svg';
-  save(new URL('../' + path, import.meta.url), svg);
-  const title = readFileSync(
-    new URL('../en/' + chapter.path + '/index.html', import.meta.url),
-    'utf8',
-  ).match(/<title>(.+?) · Ars Inferendi<\/title>/)[1];
-  const english = svg
-    .replace('<title>' + chapter.title + '</title>', '<title>' + title + '</title>')
-    .replace(/>([^<>]+)<\/text>/g, (match, label) =>
-      captions.has(label) ? '>' + captions.get(label) + '</text>' : match,
-    );
-  save(new URL('../en/' + path, import.meta.url), english);
+  return isEnglish
+    ? svg.replace(/>([^<>]+)<\/text>/g, (match, label) =>
+        captions.has(label) ? '>' + captions.get(label) + '</text>' : match,
+      )
+    : svg;
 }

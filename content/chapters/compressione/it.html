@@ -1,0 +1,182 @@
+<meta name="description" content="Dodici segnali richiedono sempre dodici bit? Due lampade si accendono sei volte ciascuna. Una segue un ritmo regolare, l’altra cambia in modo imprevedibile per chi guarda solo l’ultimo lampo. Proviamo a raccontare la loro storia a distanza.">
+<header class="cover">
+    <div>
+      <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; Capitolo 03</p>
+      <h1>Prevedere<br><em>per comprimere</em></h1>
+      <p class="ask">Dodici segnali richiedono sempre dodici bit?</p>
+      <p class="lead">Due lampade si accendono sei volte ciascuna. Una segue un ritmo regolare, l’altra cambia in modo imprevedibile per chi guarda solo l’ultimo lampo. Proviamo a raccontare la loro storia a distanza.</p>
+      <div class="tools"><a class="button primary" href="#lettura">Inizia a leggere</a><a class="button" href="#laboratorio">Vai al laboratorio</a></div>
+    </div>
+    <figure class="clima">
+      <img src="tavola.svg" width="640" height="286" alt="Una sequenza di dodici simboli alternati entra nel codificatore. Ne escono i sette bit 0101001.">
+      <figcaption><div><strong>Alternata</strong><span>12 simboli · 7 bit</span></div><div><strong>Mescolata</strong><span>12 simboli · 15 bit</span></div></figcaption>
+    </figure>
+  </header>
+  <div class="reading-grid">
+    <aside class="rail" aria-label="Navigazione del capitolo">
+      <details class="index" open>
+        <summary><span class="long-title">In questo capitolo</span><span class="short-title">Indice</span></summary>
+        <nav aria-label="Indice">
+          <a href="#lettura">Un diario di luce</a>
+          <a href="#memoria">Che cosa viene dopo uno zero?</a>
+          <a href="#intervallo">Una sequenza dentro un numero</a>
+          <a href="#laboratorio">Ricostruire il messaggio</a>
+          <a href="#regola">Anche le istruzioni costano</a>
+          <a href="#prova">Ricordare e prevedere</a>
+          <a href="#verifica">Metti alla prova le idee</a>
+          <a href="../mathematica/">Mathematica</a>
+          <a href="../mathematica/#glossario">Glossario</a>
+          <a href="#letture">Per approfondire</a>
+        </nav>
+      </details>
+      {{preferenze}}
+    </aside>
+    <article>
+      <noscript><p>Puoi leggere il testo, le formule e le soluzioni anche senza JavaScript. Per muovere i diagrammi e avviare gli esperimenti, attivalo nel browser.</p></noscript>
+
+      <section id="lettura">
+        <h2>Un diario di luce</h2>
+        <p>Dalla finestra del porto osservi un segnalatore. Ogni secondo segni uno zero se la lampada è spenta e un uno se è accesa. Dopo dodici secondi vuoi inviare la registrazione a una persona che si trova dall’altra parte della baia. Deve poter ricostruire ogni singolo istante.</p>
+        <p>Puoi dettare le dodici cifre. Oppure, se la sequenza è 010101010101, puoi dire «parti da zero e alterna». La seconda descrizione sembra più intelligente, ma quanto spazio occupa la parola «alterna»? E se il segnalatore sbaglia un colpo?</p>
+        {{figura:faro}}
+        <p>Per confrontare le descrizioni fissiamo un contratto. Il destinatario sa già che il messaggio ha dodici simboli. Conosce anche l’algoritmo che useremo. Deve ricevere soltanto i bit necessari a identificare la sequenza. Qualunque altra istruzione specifica per questo messaggio andrà pagata.</p>
+        <div class="sheet"><table>
+          <tr><th scope="col">Registrazione</th><th scope="col">Sequenza</th><th scope="col">Uno</th></tr>
+          <tr><th scope="row">Alternata</th><td>010101010101</td><td>6</td></tr>
+          <tr><th scope="row">A blocchi</th><td>000000111111</td><td>6</td></tr>
+          <tr><th scope="row">Mescolata</th><td>001101100011</td><td>6</td></tr>
+        </table></div>
+        <p>Se metti le cifre in un sacchetto e le mescoli, tutte le registrazioni diventano indistinguibili. L’entropia delle frequenze dei singoli simboli è un bit in ciascuna. Eppure osservare l’ultimo simbolo della prima riga ti aiuta moltissimo a prevedere il successivo.</p>
+      </section>
+      <section id="memoria">
+        <h2>Che cosa viene dopo uno zero?</h2>
+        <p>Leggi la prima riga a coppie sovrapposte. Prima 01, poi 10, poi ancora 01. Hai undici passaggi fra dodici cifre. Dopo uno zero trovi sempre un uno, sei volte. Dopo un uno trovi sempre uno zero, cinque volte. L’ultimo simbolo non ha un successore osservato.</p>
+        <p>Un modello con un solo passo di memoria conserva due quaderni. Nel primo annota che cosa è successo dopo uno zero. Nel secondo che cosa è successo dopo un uno. Per fare una previsione apre solo il quaderno indicato dall’ultima cifra letta.</p>
+        <p>C’è un ostacolo all’inizio della trasmissione. I due quaderni sono vuoti. Inoltre un esito mai apparso potrebbe comunque presentarsi. Se gli assegnassimo probabilità zero, il giorno in cui capitasse il suo costo informativo sarebbe infinito.</p>
+        <details data-depth="2" open><summary>Partire con due conteggi virtuali</summary>
+        <p>In ogni quaderno scriviamo inizialmente una tacca per zero e una per uno. Dopo <i>n</i> osservazioni di uno stesso contesto, di cui <i>k</i> seguite da uno, la regola di Laplace dà</p>
+        <div class="eq">Q(1 ∣ contesto) = (k + 1) / (n + 2)</div>
+        <p>Per la prima cifra, senza un contesto, usiamo ½. Anche la prima volta che apriamo ciascun quaderno otteniamo ½. Soltanto dopo aver previsto e letto il simbolo aggiungiamo una tacca. Aggiornare prima di prevedere permetterebbe al mittente di sbirciare una risposta che il destinatario non conosce.</p>
+        </details>
+        <figure class="panel compare" data-demo="compressione">
+          <div class="strip">Il quaderno delle transizioni</div>
+          <div class="interactive js"></div>
+          <figcaption>Avanza nel diario alternato. Ogni passo mostra la probabilità assegnata al simbolo prima di vederlo e la larghezza rimasta dopo averlo letto. Al quarto simbolo la previsione corretta sale a 2/3.</figcaption>
+        </figure>
+      </section>
+      <section id="intervallo">
+        <h2>Una sequenza dentro un numero</h2>
+        <p>Immagina un righello lungo un metro. Ogni possibile messaggio deve trovare posto da qualche parte sul righello. Assegniamo lo spazio in proporzione alla probabilità del messaggio. In questo modo le sequenze che il modello considera plausibili ottengono tratti larghi, facili da indicare con poche cifre.</p>
+        <p>All’inizio possiamo usare tutto l’intervallo da zero incluso a uno escluso. Lo tagliamo in due. A sinistra riserviamo spazio allo zero, a destra all’uno. Quando arriva il simbolo reale, cancelliamo la parte che non lo contiene. Al passo successivo dividiamo soltanto il tratto rimasto.</p>
+        <p>Questa è l’idea della <strong>codifica aritmetica</strong>. La probabilità decide dove tagliare. Il dato osservato decide quale parte conservare.</p>
+        <details data-depth="2" open><summary>Segui a mano le prime quattro cifre</summary>
+        <p>Il primo zero tiene la metà sinistra. Il successivo uno conserva la metà destra di quella metà. Siamo fra ¼ e ½. Il terzo simbolo è zero e apre per la prima volta il quaderno dell’uno. Conserviamo la metà sinistra, fra ¼ e ⅜.</p>
+        <p>Per il quarto simbolo torniamo al quaderno dello zero. Contiene già una transizione osservata verso uno. Riserviamo un terzo allo zero e due terzi all’uno. Arriva uno. Il limite inferiore avanza di un terzo del tratto disponibile.</p>
+        <div class="eq">Nuovo inizio = 1/4 + (3/8 − 1/4) / 3 = 7/24<br>Nuova ampiezza = 3/8 − 7/24 = 1/12</div>
+        <p>La probabilità del prefisso 0101 è ½ × ½ × ½ × ⅔ = 1/12. Coincide con la larghezza rimasta. È un controllo numerico che puoi ripetere a ogni passo.</p>
+        </details>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="Costo ideale del messaggio in bit secondo il modello concordato.">L</button> = <button type="button" data-term="Trasforma il prodotto delle probabilità condizionate nella somma dei costi.">−log₂</button> <button type="button" data-term="Probabilità congiunta assegnata a tutte le cifre nell’ordine osservato.">Q(x₁,…,xₙ)</button></div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
+        <p>Se ogni simbolo dimezzasse il tratto disponibile servirebbe un bit per passo. Quando la previsione corretta vale 90%, conservi quasi tutto lo spazio e paghi solo circa 0,152 bit. Una previsione sbagliata fatta con troppa sicurezza può cancellare in un attimo il vantaggio accumulato.</p>
+      </section>
+      <section id="laboratorio">
+        <h2>Ricostruire il messaggio</h2>
+        <p class="prompt">Segui l’alternanza fino in fondo e premi Decodifica. Poi scegli la registrazione mescolata senza spostare il punto di lettura. Conta quanti bit effettivi hai inviato nei due casi.</p>
+        <figure class="panel lab" data-lesson="compressione">
+          <div class="strip">La lampada e il ricevitore <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>Ogni fotogramma mostra il codice che chiuderebbe il messaggio se terminasse in quel punto. I codici dei fotogrammi non vanno concatenati. La decodifica ricostruisce l’intero prefisso selezionato. <a href="../#compressione">Apri il laboratorio separato</a></figcaption>
+        </figure>
+        {{nota:compressione}}
+        <div class="sheet"><table>
+          <tr><th scope="col">Diario</th><th scope="col">Costo ideale</th><th scope="col">Bit inviati</th></tr>
+          <tr><th scope="row">Alternato</th><td>6,392 bit</td><td>7</td></tr>
+          <tr><th scope="row">A blocchi</th><td>8,977 bit</td><td>10</td></tr>
+          <tr><th scope="row">Mescolato</th><td>14,036 bit</td><td>15</td></tr>
+        </table></div>
+        <p>La riga mescolata è più lunga dei dodici bit di partenza. Il modello insiste a cercare regolarità che, in questo breve campione, lo portano fuori strada. Anche con un algoritmo perfettamente reversibile si può finire per spendere più del necessario.</p>
+        <details data-depth="3"><summary>Perché sette cifre bastano</summary>
+        <p>Una stringa binaria di <i>m</i> cifre rappresenta un indice intero <i>j</i> e quindi un piccolo intervallo di estremi <i>j/2ᵐ</i> e <i>(j+1)/2ᵐ</i>, con estremo destro escluso. Il simulatore sceglie un intervallo binario interamente contenuto nel tratto finale.</p>
+        <p>Per la sequenza alternata il tratto finale va da circa 0,317123 a 0,329028. La stringa 0101001 vale 41 in base dieci. I suoi confini sono 41/128 e 42/128, ossia 0,3203125 e 0,328125. Entrambi cadono nel tratto desiderato.</p>
+        <p>Il ricevitore prende il punto medio dell’intervallino e ripete i tagli del mittente. Per ogni taglio sa da quale parte cade quel punto. Ricava così un simbolo e può aggiornare i quaderni in sincronia. L’esempio usa blocchi corti. Per flussi lunghi occorre riscalare l’intervallo per evitare che la precisione numerica si esaurisca.</p>
+        </details>
+        <p>Quanto è costato in media ogni lampo? Dividi 6,392 per 12. Il modello ha speso circa <strong>0,533 bit per simbolo</strong> sull’alternanza. Il codice ne ha inviati 7/12, circa 0,583. La prima cifra misura la previsione su questo diario, la seconda include il costo di chiudere il codice. Ritroverai la stessa media delle sorprese nel <a href="../testo/#costo">costo di una frase</a>.</p>
+      </section>
+      <section id="regola">
+        <h2>Anche le istruzioni costano</h2>
+        <p>Supponi di poter scegliere un modello nuovo per ogni registrazione. Puoi costruirne uno che abbia imparato a memoria tutti i simboli. Alla domanda «cosa viene adesso?» risponderà sempre correttamente. Il costo ideale dei dati, dato quel modello, diventa zero. Dov’è finita l’informazione?</p>
+        <p>È entrata nelle istruzioni. Il destinatario deve riceverle per poter ricostruire la sequenza. Il principio della <strong>lunghezza minima di descrizione</strong>, o MDL, invita a fare il conto completo.</p>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="Quanti bit servono per specificare il modello scelto.">L(M)</button> + <button type="button" data-term="Quanti bit servono per descrivere i dati una volta che il modello è noto.">L(dati ∣ M)</button> = <button type="button" data-term="Somma dei due costi per un codice esplicito, condiviso e decodificabile.">L totale</button></div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
+        <p>Proviamo un secondo contratto, indipendente dal precedente. Abbiamo dodici lampadine e possiamo scegliere fra due metodi. Un primo bit annuncia il metodo. Con «memoria» inviamo poi i dodici stati. Con «regola» supponiamo tutte le lampade accese e comunichiamo solo le posizioni spente.</p>
+        <p>Le posizioni da 1 a 12 entrano in quattro bit ciascuna. Usiamo 0000, che non indica nessuna lampadina, per chiudere l’elenco. Se manca solo la prima lampadina, la parte dopo il selettore è 0001 0000. In totale spendiamo nove bit.</p>
+        <figure class="panel lab" data-lesson="complessita">
+          <div class="strip">La regola e le eccezioni <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>Con due lampadine spente i metodi pareggiano a 13 bit. Con tre, la lista costa 17 bit. La prova finale sposta le eccezioni all’altro estremo e verifica le previsioni prima di inviare correzioni. <a href="../#complessita">Apri il laboratorio separato</a></figcaption>
+        </figure>
+        {{nota:complessita}}
+        <details data-depth="2" open><summary>La soglia dipende dal codice</summary>
+        <p>Per <i>k</i> posizioni spente il prezzo della regola è 1 + 4<i>k</i> + 4. La memoria costa sempre 1 + 12. Il pareggio si trova risolvendo 5 + 4<i>k</i> = 13, quindi <i>k</i> = 2.</p>
+        <p>Se sapessimo già che c’è esattamente una lampada spenta, basterebbe trasmettere una posizione. Il terminatore diventerebbe inutile. Cambiando quanto il destinatario conosce in anticipo cambiano i costi e talvolta anche il vincitore.</p>
+        </details>
+      </section>
+      <section id="prova">
+        <h2>Ricordare e prevedere</h2>
+        <p>Con tre eccezioni la memoria ha vinto la gara di compressione. Ora prova a prevedere una seconda fila. Le tre lampade spente sono passate dalle prime tre posizioni alle ultime tre. La memoria sbaglia sei volte. La regola «sempre acceso» sbaglia solo tre volte.</p>
+        <p>Il costo per descrivere una registrazione specifica e la qualità di una previsione futura rispondono a domande diverse. Per valutare la seconda teniamo da parte esempi che il modello non ha incontrato durante la sua costruzione. Nel tempo, una sola regola condivisa può anche distribuire il proprio costo su migliaia di messaggi.</p>
+        <details data-depth="3"><summary>Perché qualche messaggio deve allungarsi</summary>
+        <p>Esistono 2¹² = 4096 sequenze distinte di dodici bit. Anche concedendo la stringa vuota, le stringhe binarie più corte sono in totale 1 + 2 + … + 2¹¹ = 4095. Non bastano per assegnare un nome diverso a ciascuna sequenza.</p>
+        <p>In un codice a prefisso, che consente di riconoscere la fine di una parola senza un separatore esterno, accorciare anche una sola parola rispetto al codice uniforme di dodici bit richiede di allungarne altre. Ogni parola breve si riserva un intero ramo dell’albero binario. Il risparmio medio dipende da quanto spesso arrivano proprio i messaggi a cui abbiamo assegnato i rami brevi.</p>
+        </details>
+      </section>
+      <section id="verifica">
+        <h2>Metti alla prova le idee</h2>
+        <p>Prima di scegliere, prova a motivare la risposta. Se sbagli, troverai un indizio. Puoi sempre aprire la soluzione per confrontare i passaggi.</p>
+        <div class="quiz" data-hint="Conta quante volte compare 00.">
+          <h3>Base · Due sequenze, stessi totali</h3>
+          <p>Che cosa distingue l’alternanza dai blocchi per un modello con un passo di memoria?</p>
+          <div class="tools js"><button>Il numero di zeri</button><button data-ok>Le transizioni</button><button>La lunghezza</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Soluzione ragionata</summary><p>L’alternanza non contiene 00. Il blocco iniziale di sei zeri lo contiene cinque volte. Le probabilità condizionate cambiano.</p></details>
+        </div>
+        <div class="quiz" data-hint="Aggiungi una tacca a ciascuna casella.">
+          <h3>Intermedio · Un contesto nuovo</h3>
+          <p>Dopo lo zero abbiamo visto tre uni e nessuno zero. Quanto vale Q(1 ∣ 0) con la regola di Laplace?</p>
+          <div class="tools js"><button>3/3</button><button>3/5</button><button data-ok>4/5</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Soluzione ragionata</summary><p>I conteggi diventano 4 per uno e 1 per zero. La somma è 5. Resta possibile anche lo zero.</p></details>
+        </div>
+        <div class="quiz" data-hint="Conta anche l’inizio e la fine.">
+          <h3>Intermedio · Il prezzo di una lista</h3>
+          <p>Quanto costa comunicare tre eccezioni nel secondo contratto?</p>
+          <div class="tools js"><button>12 bit</button><button>13 bit</button><button data-ok>17 bit</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Soluzione ragionata</summary><p>Un bit annuncia il metodo, dodici identificano le posizioni e quattro chiudono la lista. In questo caso la memoria costa meno.</p></details>
+        </div>
+        <div class="quiz" data-hint="Che cosa sa già il ricevitore?">
+          <h3>Avanzato · Un modello troppo preciso</h3>
+          <p>Un modello ricorda il diario e assegna probabilità uno a ciascun simbolo corretto. Che cosa manca al conto?</p>
+          <div class="tools js"><button data-ok>Il prezzo del modello</button><button>Un bit per ogni zero</button><button>Un’altra estrazione</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Soluzione ragionata</summary><p>Il costo condizionato può essere nullo. Se il ricevitore non conosce il modello occorre ancora descriverglielo. È il primo addendo del criterio MDL.</p></details>
+        </div>
+        <div class="row js"><output id="score">0 di 4 risolti</output><button id="retry">Ripeti gli esercizi</button></div>
+      </section>
+      <section id="letture">
+        <h2>Per approfondire</h2>
+        <p>Per comprimere conviene prevedere bene e condividere una regola economica. Nel capitolo seguente il percorso si inverte. Aggiungeremo di proposito qualche cifra perché il destinatario possa riconoscere gli errori del canale.</p>
+        <div class="bridge">
+          <h3>Prova di approfondimento</h3>
+          <p>Un messaggio costa 40 bit più 12 di dizionario. Una seconda copia identica riutilizza il dizionario. Quanto costa in media ciascuna copia se invii comunque i due corpi?</p>
+          <details><summary>Confronta il ragionamento</summary><p>Paghi 92 bit per due copie, cioè 46 per copia. Nella lettura di MacKay controlla sempre quali informazioni il destinatario possiede già.</p></details>
+          <p><a href="../mathematica/#voce-incrociata">Termine nel glossario</a> · <a href="../visione/#autoencoder">Compressione con perdita</a></p>
+        </div>
+        <ul class="sources">
+          <li><a href="{{fonte:mackay}}">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Capitoli 4–6 e 28. Codifica della sorgente, codici di flusso e confronto fra modelli.</li>
+          <li><a href="{{fonte:murphy1}}">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. §§ 6.1.3–6.1.5. Entropia congiunta, condizionata e perplessità.</li>
+          <li><a href="{{fonte:murphy2}}">K. P. Murphy · <i>Probabilistic Machine Learning, Advanced Topics</i></a>. §§ 5.2.3–5.2.4 e capitolo 22. Insiemi tipici, entropia incrociata e modelli autoregressivi.</li>
+        </ul>
+        <p><a href="#inizio">Torna all’inizio</a> · <a href="../#libro">Indice del libro</a></p>
+        <nav class="step-nav" aria-label="Capitoli"><a href="../inferenza/">02 · Indizi, cause e probabilità</a><a class="button primary" href="../comunicazione/">04 · Il segnale e il rumore</a></nav>
+      </section>
+    </article>
+  </div>

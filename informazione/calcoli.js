@@ -1,7 +1,7 @@
 import { copy } from '../assets/i18n/calcoli.js';
-import { entropy } from '../assets/experiments.js';
+import { binaryEntropy as entropy, bits as surprise } from '../assets/common/informazione.js';
 
-export const surprise = (p) => (p === 0 ? Infinity : Math.log2(1 / p));
+export { surprise };
 export function parts(p) {
   return [p, 1 - p].map((probability) => ({
     probability,

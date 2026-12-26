@@ -1,3 +1,4 @@
+import { bits } from '../common/informazione.js';
 // Decoder causale. Matrici in ordine di riga. Ogni operazione registra il
 // proprio aggiunto solo quando si richiede il gradiente. Nessuna libreria esterna.
 export const D = 32,
@@ -38,7 +39,7 @@ export const softmax = (a) => {
   return r.map((x) => x / z);
 };
 export const logistic = (x) => 1 / (1 + Math.exp(-x));
-export const bits = (p) => -Math.log2(p);
+export { bits };
 export function random(seed = 42) {
   return () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
 }

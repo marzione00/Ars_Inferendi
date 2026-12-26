@@ -1,12 +1,8 @@
-import { sum, bits } from '../percorso/decoder.js';
+export { entropy, binary, binaryEntropy as h, kl } from '../common/informazione.js';
+import { binary } from '../common/informazione.js';
 import { fmt, pct, text, line, dot, G, C, T, M } from '../percorso/grafica.js';
 import { tile3 } from '../solidi.js';
 
-// Le distribuzioni sono finite. Un evento impossibile sotto p non pesa nella media.
-export const entropy = (p) => sum(p.map((x) => (x ? x * bits(x) : 0)));
-export const binary = (p) => [1 - p, p];
-export const h = (p) => entropy(binary(p));
-export const kl = (p, q) => sum(p.map((x, i) => (x ? x * Math.log2(x / q[i]) : 0)));
 export const bit = (v) => fmt(v, 4) + ' bit';
 export const param = (key, name, max, start, min = 0, step = 1) => ({
   key,

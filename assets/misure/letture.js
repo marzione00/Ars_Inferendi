@@ -1,10 +1,11 @@
+import { links } from '../common/fonti.js';
 import { localize as t } from '../i18n/locale.js';
 import { escapeText } from '../common/diagram.js';
 
 const books = [
-  ['MacKay', 'https://www.inference.org.uk/mackay/itila/toc.html'],
-  ['Murphy I', 'https://probml.github.io/pml-book/book1.html'],
-  ['Murphy II', 'https://probml.github.io/pml-book/book2.html'],
+  ['MacKay', links.indiceMacKay],
+  ['Murphy I', links.murphy1],
+  ['Murphy II', links.murphy2],
 ];
 export function readings(chapters) {
   return chapters

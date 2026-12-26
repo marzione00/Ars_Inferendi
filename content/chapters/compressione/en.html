@@ -1,0 +1,182 @@
+<meta name="description" content="Do twelve signals always take twelve bits? Two lamps each flash six times. One follows a regular rhythm. The other is hard to predict if you can see only the previous flash. How many bits does it take to describe each sequence to someone far away?">
+<header class="cover">
+    <div>
+      <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; Chapter 03</p>
+      <h1>Prediction<br><em>and compression</em></h1>
+      <p class="ask">Do twelve signals always take twelve bits?</p>
+      <p class="lead">Two lamps each flash six times. One follows a regular rhythm. The other is hard to predict if you can see only the previous flash. How many bits does it take to describe each sequence to someone far away?</p>
+      <div class="tools"><a class="button primary" href="#lettura">Start reading</a><a class="button" href="#laboratorio">Open the lab</a></div>
+    </div>
+    <figure class="clima">
+      <img src="tavola.svg" width="640" height="286" alt="A sequence of twelve alternate symbols enters the encoder. The seven bits 0101001 come out.">
+      <figcaption><div><strong>Alternating</strong><span>12 symbols · 7 bits</span></div><div><strong>Shuffled</strong><span>12 symbols · 15 bits</span></div></figcaption>
+    </figure>
+  </header>
+  <div class="reading-grid">
+    <aside class="rail" aria-label="Chapter navigation">
+      <details class="index" open>
+        <summary><span class="long-title">In this chapter</span><span class="short-title">Contents</span></summary>
+        <nav aria-label="Contents">
+          <a href="#lettura">A diary of flashes</a>
+          <a href="#memoria">What comes after a zero?</a>
+          <a href="#intervallo">A sequence inside a number</a>
+          <a href="#laboratorio">Reconstructing the message</a>
+          <a href="#regola">Instructions also cost bits</a>
+          <a href="#prova">Remember and predict</a>
+          <a href="#verifica">Test the ideas</a>
+          <a href="../mathematica/">Mathematica</a>
+          <a href="../mathematica/#glossario">Glossary</a>
+          <a href="#letture">Further reading</a>
+        </nav>
+      </details>
+      {{preferenze}}
+    </aside>
+    <article>
+      <noscript><p>You can read the text, formulas and solutions without JavaScript. Enable it in your browser to animate the diagrams and run the experiments.</p></noscript>
+
+      <section id="lettura">
+        <h2>A diary of flashes</h2>
+        <p>From a harbour window you watch a signal lamp. Every second you write 0 for off and 1 for on. After twelve seconds you need to send your record across the bay. The receiver must be able to reconstruct every flash.</p>
+        <p>You could dictate all twelve digits. For 010101010101 you might instead say “start at zero and alternate”. How much space does the instruction “alternate” take? What if the sender misses a beat?</p>
+        {{figura:faro}}
+        <p>Agree on the rules first. The receiver knows the message length and the algorithm. We count every bit needed to identify this particular sequence, including any extra instructions.</p>
+        <div class="sheet"><table>
+          <tr><th scope="col">Recording</th><th scope="col">Sequence</th><th scope="col">Ones</th></tr>
+          <tr><th scope="row">Alternating</th><td>010101010101</td><td>6</td></tr>
+          <tr><th scope="row">In blocks</th><td>000000111111</td><td>6</td></tr>
+          <tr><th scope="row">Shuffled</th><td>001101100011</td><td>6</td></tr>
+        </table></div>
+        <p>Shake the digits in a bag. All three bags now look alike. Each contains six ones and six zeros, giving an empirical single-symbol entropy of one bit. Yet in the first sequence the last symbol is an excellent clue to the next.</p>
+      </section>
+      <section id="memoria">
+        <h2>What comes after a zero?</h2>
+        <p>Read the first line in overlapping pairs. First 01, then 10, then again 01. You have eleven steps in twelve digits. After a zero you always find a one, six times. After one you always find a zero, five times. The last symbol does not have an observed successor.</p>
+        <p>A model with one step of memory keeps two notebooks. One records what followed a zero, the other what followed a one. To make a prediction, open the notebook named by the last digit.</p>
+        <p>Both notebooks start empty. Even later, an unseen outcome may still occur. If we give it probability zero, its cost will be infinite when it does occur.</p>
+        <details data-depth="2" open><summary>Start with two virtual counts</summary>
+        <p>Give each notebook one initial tally for zero and one for one. After <i>n</i> observations of a context, of which <i>k</i> were followed by one, Laplace’s rule gives</p>
+        <div class="eq">Q(1 ∣ context) = (k + 1) / (n + 2)</div>
+        <p>Use ½ for the first digit. Each new notebook also starts at ½. Predict first, read the symbol, then update the counts. Updating earlier would give the sender information the receiver does not yet have.</p>
+        </details>
+        <figure class="panel compare" data-demo="compressione">
+          <div class="strip">The Transitions Notebook</div>
+          <div class="interactive js"></div>
+          <figcaption>Advance in the alternating diary. Each step shows the probability assigned to the symbol before seeing it and the width left after reading it. On the fourth symbol the correct prediction rises to 2/3.</figcaption>
+        </figure>
+      </section>
+      <section id="intervallo">
+        <h2>A sequence inside a number</h2>
+        <p>Imagine a metre ruler. Every possible message needs a place on it. Allocate space in proportion to probability. Likely messages get wide intervals, easy to specify with a few binary digits.</p>
+        <p>Start with the interval from zero inclusive to one exclusive. Reserve the left part for zero and the right part for one. When the symbol arrives, keep its part. At the next step subdivide only that interval.</p>
+        <p>This is the idea of <strong>arithmetic coding</strong>. The probability decides where to cut. The observed data decides which part to preserve.</p>
+        <details data-depth="2" open><summary>Follow the first four digits by hand</summary>
+        <p>The first zero keeps the left half. The next one keeps the right half of that half. We are between ¼ and ½. The third symbol is zero. This is our first prediction following a one. We keep the left half, between ¼ and ⅜.</p>
+        <p>For digit four reopen the zero notebook. We have already seen one transition from zero to one. Reserve one third of the width for zero and two thirds for one. A one arrives, so the lower endpoint moves right by one third of the width.</p>
+        <div class="eq">New start = 1/4 + (3/8 − 1/4) / 3 = 7/24<br>New width = 3/8 − 7/24 = 1/12</div>
+        <p>The probability of the prefix 0101 is ½ × ½ × ½ × ⅔ = 1/12. It coincides with the remaining width. It's a numerical control that you can repeat at every step.</p>
+        </details>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="Ideal cost of the message in bits according to the agreed template.">L</button> = <button type="button" data-term="Turn the product of conditional probabilities into the sum of costs.">−log₂</button> <button type="button" data-term="Joint probability assigned to all digits in the observed order.">Q(x₁,…,xₙ)</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
+        <p>Halving the interval costs one bit. If the observed symbol had probability 90%, you keep almost the entire interval and pay about 0.152 bits. A single overconfident mistake can wipe out your savings.</p>
+      </section>
+      <section id="laboratorio">
+        <h2>Reconstructing the message</h2>
+        <p class="prompt">Run the alternating sequence to the end and decode it. Switch to the shuffled recording at the same step. How many bits did you send in each case?</p>
+        <figure class="panel lab" data-lesson="compressione">
+          <div class="strip">The lamp and the receiver <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>Each frame shows the code that would close the message if it ended at that point. Frame codes should not be chained. The decoding reconstructs the entire selected prefix. <a href="../#compressione">Open the standalone lab</a></figcaption>
+        </figure>
+        {{nota:compressione}}
+        <div class="sheet"><table>
+          <tr><th scope="col">Diary</th><th scope="col">Ideal cost</th><th scope="col">Bits sent</th></tr>
+          <tr><th scope="row">Alternating</th><td>6.392 bits</td><td>7</td></tr>
+          <tr><th scope="row">In blocks</th><td>8.977 bits</td><td>10</td></tr>
+          <tr><th scope="row">Shuffled</th><td>14.036 bits</td><td>15</td></tr>
+        </table></div>
+        <p>Encoding the shuffled sequence takes more than the original twelve bits. The model looks for patterns that lead it astray on this sample. A lossless algorithm can still make a message longer.</p>
+        <details data-depth="3"><summary>Why seven digits are enough</summary>
+        <p>A binary string of <i>m</i> digits represents an integer <i>j</i>. It identifies the interval from <i>j/2ᵐ</i> up to but excluding <i>(j+1)/2ᵐ</i>. The simulator chooses a binary interval entirely inside the final interval.</p>
+        <p>The alternating sequence ends with an interval from about 0.317123 to 0.329028. The binary string 0101001 represents 41. Its endpoints are 41/128 and 42/128, or 0.3203125 and 0.328125. Both lie inside the required interval.</p>
+        <p>The receiver takes the midpoint and repeats the sender’s cuts. At each cut, the side containing that point reveals a symbol. Both notebooks stay in sync. For long streams we rescale intervals to avoid running out of precision.</p>
+        </details>
+        <p>What was the mean cost per flash? Divide 6.392 by 12. The model spent about <strong>0.533 bits per symbol</strong> on the alternating sequence. The code sent 7/12, about 0.583. The first figure scores the predictions on this diary. The second includes the cost of finishing the code. We will use the same mean surprise to <a href="../testo/#costo">score a sentence</a>.</p>
+      </section>
+      <section id="regola">
+        <h2>Instructions also cost bits</h2>
+        <p>Suppose we can choose a fresh model for each recording. We could build one that memorises the entire sequence. Every prediction would be certain and correct. The ideal cost of the data given that model would be zero. Where did the information go?</p>
+        <p>Into the instructions. The receiver needs them to reconstruct the sequence. The <strong>minimum description length</strong> principle, or MDL, asks us to count both costs.</p>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="How many bits do you need to specify the model you choose.">L(M)</button> + <button type="button" data-term="How many bits do you need to describe data once the model is known.">L(data ∣ M)</button> = <button type="button" data-term="Sum of the two costs for an explicit, shared and decodable code.">L(total)</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
+        <p>Try a different code for twelve lamps. The first bit selects a method. With “memory” send all twelve states. With “rule” assume every lamp is on and list the positions of those that are off.</p>
+        <p>Each position from 1 to 12 fits in four bits. Reserve 0000 to mark the end of the list. If only the first lamp is off, send 0001 0000 after the selector. The total is nine bits.</p>
+        <figure class="panel lab" data-lesson="complessita">
+          <div class="strip">The rule and exceptions <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>With two bulbs off the methods draw at 13 bits. With three, the list costs 17 bits. The final test moves the exceptions to the other extreme and checks the predictions before sending corrections. <a href="../#complessita">Open the standalone lab</a></figcaption>
+        </figure>
+        {{nota:complessita}}
+        <details data-depth="2" open><summary>The threshold depends on the code</summary>
+        <p>With <i>k</i> lamps off, the rule costs 1 + 4<i>k</i> + 4 bits. Memory always costs 1 + 12. Solving 5 + 4<i>k</i> = 13 gives a tie at <i>k</i> = 2.</p>
+        <p>If we already know that there is exactly one lamp off, it would be enough to transmit a position. The terminator would become useless. Changing what the recipient knows in advance changes the costs and sometimes even the winner.</p>
+        </details>
+      </section>
+      <section id="prova">
+        <h2>Remember and predict</h2>
+        <p>With three exceptions, memory wins on the first row. Now predict a second row. The three unlit lamps have moved from the first three positions to the last three. Memory makes six mistakes. The “always on” rule makes three.</p>
+        <p>Describing a particular recording and predicting a new one are different tasks. To measure predictive performance, set aside examples before fitting the model. A shared rule can spread its own cost over thousands of messages.</p>
+        <details data-depth="3"><summary>Why must some messages get longer?</summary>
+        <p>There are 2¹² = 4096 distinct sequences of twelve bits. Even if we allow the empty string, there are only 1 + 2 + … + 2¹¹ = 4095 shorter strings. A lossless code cannot shorten every input.</p>
+        <p>In a prefix code, no codeword starts with another complete codeword. Shorten even one of the twelve-bit words and you reserve an entire branch of the binary tree for it. Some other words must get longer. The mean saving depends on how often the short words occur.</p>
+        </details>
+      </section>
+      <section id="verifica">
+        <h2>Test the ideas</h2>
+        <p>Explain your reasoning before choosing an answer. If you get stuck, use the hint or open the worked solution.</p>
+        <div class="quiz" data-hint="Count how many times it appears 00.">
+          <h3>Basic · Two sequences, same total</h3>
+          <p>What distinguishes alternation from blocks for a model with one step of memory?</p>
+          <div class="tools js"><button>Number of zeros</button><button data-ok>Transitions</button><button>Length</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Worked solution</summary><p>The alternation does not contain 00. The initial block of six zeros contains it five times. Conditional probabilities change.</p></details>
+        </div>
+        <div class="quiz" data-hint="Add a notch to each box.">
+          <h3>Intermediate · A new context</h3>
+          <p>We have seen three ones and no zeros after a zero. What is Q(1 ∣ 0) under Laplace’s rule?</p>
+          <div class="tools js"><button>3/3</button><button>3/5</button><button data-ok>4/5</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Worked solution</summary><p>The counts become 4 for one and 1 for zero. The sum is 5. Zero remains possible too.</p></details>
+        </div>
+        <div class="quiz" data-hint="It also counts the beginning and the end.">
+          <h3>Intermediate · The price of a list</h3>
+          <p>How much does it cost to communicate three exceptions in the second contract?</p>
+          <div class="tools js"><button>12 bits</button><button>13 bits</button><button data-ok>17 bits</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Worked solution</summary><p>One bit announces the method, twelve identify the positions and four close the list. In this case, memory costs less.</p></details>
+        </div>
+        <div class="quiz" data-hint="What does the receiver already know?">
+          <h3>Advanced · A model that is too precise</h3>
+          <p>A model memorises the diary and assigns probability one to every correct symbol. Which cost is missing?</p>
+          <div class="tools js"><button data-ok>The price of the model</button><button>One bit for each zero</button><button>Another sample</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Worked solution</summary><p>The data may cost zero bits given the model. If the receiver does not already know the model, we must describe it too. That is the first term in the MDL sum.</p></details>
+        </div>
+        <div class="row js"><output id="score">0 of 4 solved</output><button id="retry">Retry exercises</button></div>
+      </section>
+      <section id="letture">
+        <h2>Further reading</h2>
+        <p>A good predictor and a compact shared rule can save bits. In the next chapter we deliberately add redundancy so the receiver can correct errors on a noisy channel.</p>
+        <div class="bridge">
+          <h3>Further challenge</h3>
+          <p>A message costs 40 bits plus a 12-bit dictionary. A second identical copy reuses the dictionary. What is the average cost per copy if both bodies are sent?</p>
+          <details><summary>Check your reasoning</summary><p>You pay 92 bits for two copies, hence 46 per copy. When reading MacKay, check what the receiver already knows.</p></details>
+          <p><a href="../mathematica/#voce-incrociata">Glossary entry</a> · <a href="../visione/#autoencoder">Lossy compression</a></p>
+        </div>
+        <ul class="sources">
+          <li><a href="{{fonte:mackay}}">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Chapters 4–6 and 28. Source encoding, stream codes and comparison between models.</li>
+          <li><a href="{{fonte:murphy1}}">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. §§ 6.1.3–6.1.5. Joint entropy, conditional entropy and perplexity.</li>
+          <li><a href="{{fonte:murphy2}}">K. P. Murphy · <i>Probabilistic Machine Learning, Advanced Topics</i></a>. §§ 5.2.3–5.2.4 and Chapter 22. Typical sets, cross-entropy and autoregressive models.</li>
+        </ul>
+        <p><a href="#inizio">Back to the top</a> · <a href="../#libro">Book contents</a></p>
+        <nav class="step-nav" aria-label="Chapters"><a href="../inferenza/">02 · Clues, causes and probability</a><a class="button primary" href="../comunicazione/">04 · Signal and noise</a></nav>
+      </section>
+    </article>
+  </div>

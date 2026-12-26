@@ -1,0 +1,32 @@
+import assert from 'node:assert/strict';
+import { escape } from '../../assets/solidi.js';
+import { first } from './primo.mjs';
+import { chapters } from './capitoli.mjs';
+import { notebooks } from './quaderni.mjs';
+import { envelope } from './incisione.mjs';
+
+export const plates = { ...first, ...chapters, ...notebooks };
+export function illustration(id, number) {
+  const { alt, caption } = plates[id];
+  const file = 'fig-' + id + '.svg';
+  return `<figure class="woodcut"><a href="${file}"><img width="720" height="250" loading="lazy" decoding="async" src="${file}" alt="${escape(alt).replaceAll('"', '&quot;')}"></a><figcaption><strong>Fig. ${number}</strong> ${escape(caption)}</figcaption></figure>`;
+}
+export function illustrations(prefix, add) {
+  const used = new Set();
+  return {
+    page(path, number) {
+      let position = 0;
+      return (id) => {
+        assert.ok(Object.hasOwn(plates, id) && !used.has(id), 'Figura assente o duplicata · ' + id);
+        used.add(id);
+        const item = plates[id];
+        add(prefix + path + '/fig-' + id + '.svg', envelope(escape(item.alt), item.art()));
+        return illustration(id, number + '.' + ++position);
+      };
+    },
+    verify() {
+      assert.deepEqual(used, new Set(Object.keys(plates)));
+    },
+  };
+}
+export const notebookArt = (id) => Object.hasOwn(notebooks, id);

@@ -1,0 +1,81 @@
+# Inventario di Ars Inferendi
+
+Generato da `npm run inventory`. Le parti seguono il [progetto del libro](CURRICULUM.md). Gli indirizzi portano alle pagine attuali, che conservano la propria numerazione.
+
+## Consistenza di una edizione
+
+Le due lingue hanno ciascuna una pagina iniziale, 14 capitoli e 7 percorsi complementari. I testi includono 84 esercizi di capitolo, 21 copertine e 28 figure interne. Ogni edizione offre 56 laboratori del libro e 20 complementari, per un totale di 76 con altrettante schede In bit. I 7 approfondimenti propongono 21 casi riproducibili.
+
+La macchina ripropone bayes, regressione, alberi, gruppi, cnn, attenzione, completa. Il conteggio li include una volta sola. L’identificatore `vettori` indica due lezioni autonome, sugli embedding in `strati` e sulle matrici in `mathematica`. Per i rimandi si usa la coppia pagina e identificatore.
+
+I confronti statici derivati dalle simulazioni riguardano bayes, mutua, teste, addestramento, quantizzazione, rag. I fotogrammi, il simbolo del sito e i disegni incorporati nei laboratori restano fuori dal conteggio delle figure interne.
+
+### 1 · Scelta e incertezza
+
+| Pagina | Laboratori nel registro | Figure interne | Misure in bit |
+| --- | --- | --- | --- |
+| [Informazione, sorpresa ed entropia](https://marzione00.github.io/Ars_Inferendi/informazione/) · [EN](https://marzione00.github.io/Ars_Inferendi/en/informazione/) | bit, entropia | telegramma, scelta, gradini, contributi, calendario, conti, correzione, caratteri | — |
+
+### 2 · Sorgenti e codici
+
+| Pagina | Laboratori nel registro | Figure interne | Misure in bit |
+| --- | --- | --- | --- |
+| [Prevedere per comprimere](https://marzione00.github.io/Ars_Inferendi/compressione/) · [EN](https://marzione00.github.io/Ars_Inferendi/en/compressione/) | compressione, complessita | faro | — |
+
+### 3 · Rumore e comunicazione
+
+| Pagina | Laboratori nel registro | Figure interne | Misure in bit |
+| --- | --- | --- | --- |
+| [Il segnale e il rumore](https://marzione00.github.io/Ars_Inferendi/comunicazione/) · [EN](https://marzione00.github.io/Ars_Inferendi/en/comunicazione/) | canale, mutua | ripetizione | — |
+
+### 4 · Inferenza e fisica statistica
+
+| Pagina | Laboratori nel registro | Figure interne | Misure in bit |
+| --- | --- | --- | --- |
+| [Indizi, cause e probabilità](https://marzione00.github.io/Ars_Inferendi/inferenza/) · [EN](https://marzione00.github.io/Ars_Inferendi/en/inferenza/) | bayes, grafi | biscotti | — |
+
+### 5 · Apprendimento dai dati
+
+| Pagina | Laboratori nel registro | Figure interne | Misure in bit |
+| --- | --- | --- | --- |
+| [Imparare dagli errori](https://marzione00.github.io/Ars_Inferendi/apprendimento/) · [EN](https://marzione00.github.io/Ars_Inferendi/en/apprendimento/) | regressione, classificazione | scatole | — |
+| [Dividere e raggruppare](https://marzione00.github.io/Ars_Inferendi/strutture/) · [EN](https://marzione00.github.io/Ars_Inferendi/en/strutture/) | alberi, gruppi | frutti | — |
+| [Margini, foreste e correzioni](https://marzione00.github.io/Ars_Inferendi/confini/) · [EN](https://marzione00.github.io/Ars_Inferendi/en/confini/) | svm, foresta, boosting | svm | — |
+| [Proiezioni e miscele](https://marzione00.github.io/Ars_Inferendi/proiezioni/) · [EN](https://marzione00.github.io/Ars_Inferendi/en/proiezioni/) | pca, miscela | pca | — |
+
+### 6 · Reti e modelli generativi
+
+| Pagina | Laboratori nel registro | Figure interne | Misure in bit |
+| --- | --- | --- | --- |
+| [Dai neuroni alle sequenze](https://marzione00.github.io/Ars_Inferendi/generazione/) · [EN](https://marzione00.github.io/Ars_Inferendi/en/generazione/) | rete, generazione | serra | — |
+| [Strati e rappresentazioni](https://marzione00.github.io/Ars_Inferendi/strati/) · [EN](https://marzione00.github.io/Ars_Inferendi/en/strati/) | derivata, xor, mlp, softmax, ottimizzatori, vettori | interruttori | — |
+| [Come vede una rete](https://marzione00.github.io/Ars_Inferendi/visione/) · [EN](https://marzione00.github.io/Ars_Inferendi/en/visione/) | cnn, resnet, autoencoder | cnn | pooling |
+| [Imparare a generare](https://marzione00.github.io/Ars_Inferendi/sintesi/) · [EN](https://marzione00.github.io/Ars_Inferendi/en/sintesi/) | vae, gan, diffusione | diffusione | elbo, discriminatore, inversa |
+
+### 7 · Linguaggio e memoria
+
+| Pagina | Laboratori nel registro | Figure interne | Misure in bit |
+| --- | --- | --- | --- |
+| [Dal testo alla previsione](https://marzione00.github.io/Ars_Inferendi/testo/) · [EN](https://marzione00.github.io/Ars_Inferendi/en/testo/) | ngrammi, smoothing, bpe, matrici, duplicati, perplessita | verbo | — |
+| [La memoria di una sequenza](https://marzione00.github.io/Ars_Inferendi/memoria/) · [EN](https://marzione00.github.io/Ars_Inferendi/en/memoria/) | rnn, bptt, lstm, gru, encoder, additiva | stati | — |
+| [Dentro il Transformer](https://marzione00.github.io/Ars_Inferendi/transformer/) · [EN](https://marzione00.github.io/Ars_Inferendi/en/transformer/) | qkv, attenzione, causalita, teste, blocco, famiglie | maschera | ablazione |
+| [Un piccolo GPT in italiano](https://marzione00.github.io/Ars_Inferendi/gpt/) · [EN](https://marzione00.github.io/Ars_Inferendi/en/gpt/) | lessico, bersagli, forward, addestramento, campionamento, completa | bersagli | contesto |
+
+### 8 · Scala, decisioni e assistenti
+
+| Pagina | Laboratori nel registro | Figure interne | Misure in bit |
+| --- | --- | --- | --- |
+| [Alla scala degli LLM](https://marzione00.github.io/Ars_Inferendi/scala/) · [EN](https://marzione00.github.io/Ars_Inferendi/en/scala/) | dimensioni, rope, cache, gqa, esperti, quantizzazione | memoria | bilancio |
+| [Imparare a scegliere](https://marzione00.github.io/Ars_Inferendi/azioni/) · [EN](https://marzione00.github.io/Ars_Inferendi/en/azioni/) | qlearning, policy | policy | — |
+| [Dal testo all’assistente](https://marzione00.github.io/Ars_Inferendi/assistente/) · [EN](https://marzione00.github.io/Ars_Inferendi/en/assistente/) | sft, lora, rlhf, dpo, rag, verifica | schedario | — |
+
+### Strumenti trasversali
+
+| Pagina | Laboratori nel registro | Figure interne | Misure in bit |
+| --- | --- | --- | --- |
+| [La macchina dell’inferenza](https://marzione00.github.io/Ars_Inferendi/macchina/) · [EN](https://marzione00.github.io/Ars_Inferendi/en/macchina/) | neuroni, bayes, regressione, alberi, gruppi, cnn, attenzione, completa | neuroni | — |
+| [Mathematica](https://marzione00.github.io/Ars_Inferendi/mathematica/) · [EN](https://marzione00.github.io/Ars_Inferendi/en/mathematica/) | probabilita, vettori, gradiente, ottimizzazione, logaritmi, statistica | gradiente | — |
+
+## Interventi sulle sorgenti
+
+I manoscritti conservano l’ordine dei paragrafi e dei richiami. Intestazioni, preferenze, licenza e navigazione delle pagine di lettura provengono dal modello condiviso. Un’unica compilazione produce le due edizioni, i confronti e le figure. Le due home mantengono il proprio HTML. La mappa dei moduli e i limiti della migrazione sono in [ARCHITECTURE.md](ARCHITECTURE.md).
