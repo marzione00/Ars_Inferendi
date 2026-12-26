@@ -310,7 +310,9 @@ lab({
           ][j],
           row(criterion, j, 70) +
             row(
-              flags.map((v, l) => (l > j ? '…' : v === null ? 'n.d.' : v ? copy.yes : 'No')),
+              flags.map((v, l) =>
+                l > j ? '…' : v === null ? copy.notApplicable : v ? copy.yes : 'No',
+              ),
               j,
               155,
               ok === false ? R : G,

@@ -44,7 +44,7 @@
         {{figura:quanti}}
         <p>Assegnato il numero dei livelli, occorreva disporli in modo che la potenza media del rumore fosse la minore possibile. Lloyd separò la questione in due parti. Se i livelli sono già scelti, ogni tensione va attribuita al più vicino, e il confine fra due livelli cade a metà strada. Se sono già scelti i confini, il livello migliore di ciascun intervallo è il suo baricentro. Per dimostrarlo egli trattò la probabilità come una massa distribuita lungo l’asse delle tensioni e il rumore come un momento d’inerzia.</p>
         <p>Le due condizioni si rincorrono, perché spostando i livelli si spostano i confini. Uno dei metodi proposti consisteva nell’applicarle a turno. Il lavoro fu stampato soltanto nel 1982, con una nota in cui l’autore spiegava che i calcoli numerici non erano mai stati condotti a termine. Nel frattempo il procedimento era stato ritrovato da altri per dividere in gruppi osservazioni di ogni genere. Nel 1967 James MacQueen aveva dato a una sua variante il nome di K-means, rimasto poi all’intera famiglia.</p>
-        <p>Il contabile di Mneme incontrò le due parti della questione in due fasci di schede. Nel primo il confine si poteva scegliere con l’aiuto dei nomi. Nel secondo i nomi mancavano.</p>
+        <p>Il contabile di Mneme incontrò le due parti della questione in due fasci di schede. Nell’uno il confine si poteva scegliere con l’aiuto dei nomi. Nell’altro i nomi mancavano.</p>
       </section>
       <section id="domanda">
         <h2>Otto schede riconosciute</h2>
@@ -94,7 +94,7 @@
         <p>Nulla vieta di interrogare di nuovo uno dei gruppi. Oltre le sei tacche rimangono cinque schede, una di Helion-9 e quattro di Nereide-7. Per questo ramo la soglia migliore è otto, con un guadagno di 0,322 bit. Tre schede di Nereide-7 restano da sole, e insieme rimangono quelle con sette e con otto tacche. Una terza domanda, a sette tacche, separa anche queste. Tutte e otto le schede si trovano ora sotto il proprio nome.</p>
         {{figura:albero}}
         <p>Ogni domanda è stata scelta per il vantaggio immediato, senza esaminare quelle che l’avrebbero seguita. Una ricerca dell’albero migliore fra tutti diventa presto impraticabile, e i programmi più usati si contentano di questo modo di procedere (<a href="{{fonte:murphy1}}">Murphy, § 18.1.2</a>).</p>
-        <p>Alcune settimane dopo un guardiano del porto riconobbe altre otto schede, con le stesse letture da quattro a undici tacche. Questa volta la scheda con sette tacche era di Helion-9 e quella con otto di Nereide-7. L’albero con tre domande le sbagliò entrambe. La sola soglia di sette tacche, che nel primo fascio commetteva due errori, nel secondo non ne commise alcuno.</p>
+        <p>Alcune settimane dopo un guardiano del porto riconobbe un secondo fascio di otto schede, con le stesse letture da quattro a undici tacche. Questa volta la scheda con sette tacche era di Helion-9 e quella con otto di Nereide-7. L’albero con tre domande le sbagliò entrambe. La sola soglia di sette tacche, che nel primo fascio commetteva due errori, nel secondo non ne commise alcuno.</p>
         <figure class="panel compare" data-demo="strutture">
           <div class="strip">Il secondo fascio riconosciuto</div>
           <div class="interactive js"></div>
@@ -114,7 +114,7 @@
       </section>
       <section id="gruppi">
         <h2>Una cifra per temperatura</h2>
-        <p>Il secondo fascio non portava nomi, e nessuno ne riconobbe la scrittura. Vi erano segnate le temperature dell’alba. Il direttore voleva che una copia fosse conservata al faro, ma la linea era occupata per quasi tutta la notte dalle schede protette. Concesse una sola cifra per temperatura.</p>
+        <p>Rimaneva il fascio senza nomi, del quale nessuno aveva riconosciuto la scrittura. Vi erano segnate le temperature dell’alba. Il direttore voleva che una copia fosse conservata al faro, ma la linea era occupata per quasi tutta la notte dalle schede protette. Concesse una sola cifra per temperatura.</p>
         <p>Con una cifra si può scegliere fra due valori concordati in anticipo. Chi riceve zero scrive il primo, chi riceve uno il secondo. Ogni copia sarà sbagliata di qualche grado, ed è il problema di Lloyd. Il contabile cominciò da sei schede, con 1, 2, 3, 6, 9 e 10 gradi. Cercava i due valori per i quali la somma dei quadrati degli scarti fosse la più piccola.</p>
         <p>I valori di riferimento si chiamano <strong>centri</strong>, e le schede che adoperano il medesimo centro formano un gruppo. Nessun nome guida la divisione. In questo caso si parla di <strong>apprendimento non supervisionato</strong>, e tutto dipende dalla misura con cui si confrontano due temperature. Il quadrato dello scarto è una scelta. Con i valori assoluti il centro migliore sarebbe la mediana. Se contasse soltanto l’errore più grande, converrebbe il punto medio fra gli estremi.</p>
         <details data-depth="2" open><summary>Un centro per tre schede</summary>
@@ -206,7 +206,7 @@
           <div class="eq">[(6 − 2)² − (6 − 8,33)²] / (2σ² ln 2) ≈ 4,28</div>
           <p>Sono 4,28 bit, pari a una probabilità del 95,1%. Per la scheda da 3 gradi il peso è di 11,14 bit nella direzione opposta. Se ogni scheda contribuisce alle medie in proporzione a queste probabilità si ottiene una versione graduale di K-means (<a href="{{fonte:mackay}}">MacKay, § 20.2</a>). Con campane sempre più strette le probabilità tendono a zero e a uno, e si ritorna alle assegnazioni nette.</p>
         </details>
-        <p>L’albero aveva avuto un nome per ogni scheda, i centri nessuno. Al faro si presentava ormai un caso intermedio. A fine giornata si sapeva se una previsione era stata giusta, ma nessuno indicava quali distinzioni sarebbe convenuto fare lungo il cammino. Il direttore volle sapere se una macchina potesse formarle da sé, correggendole a partire dall’errore finale. È il problema del prossimo capitolo.</p>
+        <p>L’albero aveva avuto un nome per ogni scheda, i centri nessuno. Al faro si presentava ormai un caso intermedio. A fine giornata si sapeva se una previsione era stata giusta, ma nessuno indicava quali distinzioni sarebbe convenuto fare lungo il cammino. Il direttore volle sapere se una macchina potesse formarle da sé, correggendole a partire dall’errore finale. Se ne occupa il <a href="../generazione/">prossimo capitolo</a>.</p>
       </section>
       <section id="verifica">
         <h2>Esercizi sulle schede</h2>

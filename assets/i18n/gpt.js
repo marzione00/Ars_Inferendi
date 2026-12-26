@@ -118,12 +118,12 @@ export const copy = {
   campionamentoTitle: localize('Un numero e cinque regole', 'One number and five rules'),
   chooseTheMostLikelyTokenAfter: localize(
     'Scegli la voce più probabile dopo «',
-    'Choose the most probable entry after «',
+    'Choose the most probable entry after “',
   ),
   column: localize('Colonna ', 'Column '),
   comparisonOnTheOnlyExpectedVerb: localize(
     'Costo del solo verbo atteso «',
-    'Cost of the expected verb alone, «',
+    'Cost of the expected verb alone, “',
   ),
   completaAnswers: localize(
     ['Le pendenze', 'I pesi', 'La frase già scritta'],
@@ -159,7 +159,7 @@ export const copy = {
   ),
   completaTitle: localize('Quattro successi e un punto', 'Four successes and a full stop'),
   contextIlCane: localize('Contesto · il cane', 'Context · il cane'),
-  contributionsFor: localize('Contributi per «', 'Contributions for «'),
+  contributionsFor: localize('Contributi per «', 'Contributions for “'),
   draw: localize('Estrai', 'Draw'),
   eachCellIsTheProductOf: localize(
     'Ogni cella è il prodotto di una coordinata finale per il peso che la unisce alla voce più probabile. La loro somma è il punteggio.',
@@ -244,7 +244,7 @@ export const copy = {
   readInReverse: localize('Leggi al contrario', 'Read in reverse'),
   readTheInitialWeights: localize('Leggi i pesi iniziali', 'Read the initial weights'),
   reconstructedSequence: localize('Sequenza ricostruita', 'Reconstructed sequence'),
-  result: localize('Esce «', 'Result «'),
+  result: localize('Esce «', 'Result “'),
   rule: localize('Regola', 'Rule'),
 
   separateDocuments: localize('Frasi tenute separate', 'Sentences kept separate'),
@@ -277,7 +277,7 @@ export const copy = {
   ),
   theTrigramReceivesTheSameDocuments: localize(
     '». I trigrammi usano le stesse frasi, le stesse 26 voci e una tacca per ciascuna.',
-    '». The trigrams use the same sentences, the same 26 entries and one tally for each.',
+    '”. The trigrams use the same sentences, the same 26 entries and one tally for each.',
   ),
   theTwoHeadsCanCombineThe: localize(
     'Le due teste leggono le parole fino alla posizione corrente.',
@@ -310,5 +310,5 @@ export const copy = {
       `A copy of the weights is corrected. Amber gives the cost on ${count === 1 ? 'one training sentence' : count + ' training sentences'}, blue that on the four sentences for checking.`,
   ),
   withStartToken: localize('Con inizio · ', 'With start token · '),
-  write: localize('Scrivi «', 'Write «'),
+  write: localize('Scrivi «', 'Write “'),
 };

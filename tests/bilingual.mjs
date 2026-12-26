@@ -112,12 +112,21 @@ for (const folder of [
   'assets/i18n',
 ]) {
   const dir = new URL(folder + '/', root);
-  for (const name of readdirSync(dir).filter((file) => file.endsWith('.js') && file !== 'pesi.js'))
+  for (const name of readdirSync(dir).filter(
+    (file) => file.endsWith('.js') && file !== 'pesi.js',
+  )) {
+    const source = read(new URL(name, dir));
     assert.doesNotMatch(
-      read(new URL(name, dir)),
+      source,
       /[êëîïôœûç]|\b(?:les|des|avec|dans|chaque|deux|leur|Carré|Rond)\b/,
       folder + '/' + name,
     );
+    // I testi inglesi usano le virgolette inglesi.
+    for (const [, english] of source.matchAll(
+      /\b(?:localize|t)\(\s*'(?:[^'\\]|\\.)*',\s*'((?:[^'\\]|\\.)*)'/g,
+    ))
+      assert.doesNotMatch(english, /[«»]/, folder + '/' + name);
+  }
 }
 // Verifica anche le stringhe dei controller DOM, non eseguiti nei processi numerici.
 for (const folder of ['assets', 'assets/percorso', 'informazione']) {

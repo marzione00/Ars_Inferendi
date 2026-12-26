@@ -1,3 +1,4 @@
+import { openingQuote, closingQuote } from '../i18n/locale.js';
 import { copy } from '../i18n/banco.js';
 import { vocab, tokens, train, test, valid, V, D, CAP, bits } from './decoder.js';
 import { w, choices, at, inspect, rank, methods } from './modello.js';
@@ -161,9 +162,10 @@ export function banco(root) {
       : top(r.p, 5, copy.predictionBeforeChoice, r.id);
     $('#chosen').textContent = end
       ? copy.lastTokenFullStop
-      : '«' +
+      : openingQuote +
         r.word +
-        '» · Q = ' +
+        closingQuote +
+        ' · Q = ' +
         pct(r.p[r.id]) +
         ' · ' +
         fmt(bits(r.p[r.id])) +
@@ -171,7 +173,7 @@ export function banco(root) {
         pct(r.dist[r.id]);
     $('#append').disabled = end || r.id < 2 || full;
     $('#undo').disabled = !history.length;
-    $('#append').textContent = end ? copy.endOfSentence : copy.append + r.word + '»';
+    $('#append').textContent = end ? copy.endOfSentence : copy.append + r.word + closingQuote;
     $('#probs-table').replaceChildren(
       table(
         ['Token', 'Logit', 'Q', copy.choice],

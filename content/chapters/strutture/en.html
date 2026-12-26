@@ -44,7 +44,7 @@
         {{figura:quanti}}
         <p>Given the number of levels, they had to be placed so that the mean power of the noise was as small as possible. Lloyd divided the question into two parts. If the levels have already been chosen, every voltage should be assigned to the nearest one, and the boundary between two levels falls halfway. If the boundaries have already been chosen, the best level for each interval is its centre of mass. To prove it he treated probability as a mass spread along the voltage axis, and the noise as a moment of inertia.</p>
         <p>The two conditions chase each other, since moving the levels moves the boundaries. One of the methods he proposed was to apply them in turn. The work was printed only in 1982, with a note in which the author explained that the numerical calculations had never been completed. In the meantime the procedure had been rediscovered by others as a way of dividing observations of every kind into groups. In 1967 James MacQueen had given a variant of his own the name of K-means, which later passed to the whole family.</p>
-        <p>The clerk of Mneme met the two parts of the question in two bundles of cards. In the first the boundary could be chosen with the help of names. In the second there were no names.</p>
+        <p>The clerk of Mneme met the two parts of the question in two bundles of cards. In one the boundary could be chosen with the help of names. In the other there were no names.</p>
       </section>
       <section id="domanda">
         <h2>Eight cards recognised</h2>
@@ -94,7 +94,7 @@
         <p>Nothing prevents us from questioning one of the groups again. Above six notches there remain five cards, one from Helion-9 and four from Nereide-7. For this branch the best threshold is eight, with a gain of 0.322 bits. Three Nereide-7 cards are left on their own, and those with seven and eight notches stay together. A third question, at seven notches, separates these as well. All eight cards now lie under their own name.</p>
         {{figura:albero}}
         <p>Each question was chosen for its immediate advantage, without examining those that would follow it. A search for the best tree of all soon becomes impracticable, and the programs most widely used are content with this way of proceeding (<a href="{{fonte:murphy1}}">Murphy, § 18.1.2</a>).</p>
-        <p>Some weeks later a harbour keeper recognised eight more cards, with the same readings from four to eleven notches. This time the card with seven notches was from Helion-9 and the one with eight from Nereide-7. The tree with three questions got both of them wrong. The threshold at seven notches alone, which made two errors on the first bundle, made none on the second.</p>
+        <p>Some weeks later a harbour keeper recognised a second bundle of eight cards, with the same readings from four to eleven notches. This time the card with seven notches was from Helion-9 and the one with eight from Nereide-7. The tree with three questions got both of them wrong. The threshold at seven notches alone, which made two errors on the first bundle, made none on the second.</p>
         <figure class="panel compare" data-demo="strutture">
           <div class="strip">The second bundle recognised</div>
           <div class="interactive js"></div>
@@ -114,7 +114,7 @@
       </section>
       <section id="gruppi">
         <h2>One digit per temperature</h2>
-        <p>The second bundle bore no names, and nobody recognised the handwriting. It recorded the temperatures at dawn. The director wanted a copy to be kept at the lighthouse, but the line was taken up for most of the night by the protected cards. He allowed a single digit for each temperature.</p>
+        <p>There remained the bundle without names, whose handwriting nobody had recognised. It recorded the temperatures at dawn. The director wanted a copy to be kept at the lighthouse, but the line was taken up for most of the night by the protected cards. He allowed a single digit for each temperature.</p>
         <p>With one digit it is possible to choose between two values agreed beforehand. Whoever receives zero writes the first, whoever receives one writes the second. Every copy will be wrong by a few degrees, and this is Lloyd’s problem. The clerk began with six cards, showing 1, 2, 3, 6, 9 and 10 degrees. He was looking for the two values that make the sum of the squared residuals smallest.</p>
         <p>The reference values are called <strong>centres</strong>, and the cards that use the same centre form a cluster. No name guides the division. In this case we speak of <strong>unsupervised learning</strong>, and everything depends on the measure by which two temperatures are compared. The square of the residual is a choice. With absolute values the best centre would be the median. If only the largest error counted, the midpoint between the extremes would be preferable.</p>
         <details data-depth="2" open><summary>One centre for three cards</summary>
@@ -206,7 +206,7 @@
           <div class="eq">[(6 − 2)² − (6 − 8.33)²] / (2σ² ln 2) ≈ 4.28</div>
           <p>That is 4.28 bits, equal to a probability of 95.1%. For the card with 3 degrees the weight is 11.14 bits in the opposite direction. If every card contributes to the means in proportion to these probabilities, the result is a gradual version of K-means (<a href="{{fonte:mackay}}">MacKay, § 20.2</a>). With narrower and narrower bells the probabilities tend to zero and to one, and we return to clear-cut assignments.</p>
         </details>
-        <p>The tree had had a name for every card, the centres none. An intermediate case was now arising at the lighthouse. At the end of the day it was known whether a prediction had been right, but nobody indicated which distinctions it would have been best to make along the way. The director wished to know whether a machine could form them by itself, correcting them from the final error. This is the problem of the next chapter.</p>
+        <p>The tree had had a name for every card, the centres none. An intermediate case was now arising at the lighthouse. At the end of the day it was known whether a prediction had been right, but nobody indicated which distinctions it would have been best to make along the way. The director wished to know whether a machine could form them by itself, correcting them from the final error. The <a href="../generazione/">next chapter</a> takes up the question.</p>
       </section>
       <section id="verifica">
         <h2>Exercises on the cards</h2>

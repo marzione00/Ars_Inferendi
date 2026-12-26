@@ -43,7 +43,7 @@
         {{figura:quaranta}}
         <p>A Mneme il problema si presentò rovesciato. La macchina esisteva e il Consiglio ne voleva una assai più grande, capace di leggere tutti i registri dell’anello. Il contabile domandò quanti scaffali occorressero. Il capo officina gli rispose con due cifre, una per la macchina e una per ogni persona che l’avrebbe interrogata.</p>
         {{figura:memoria}}
-        <p>I modelli linguistici di grandi dimensioni si indicano con la sigla <strong>LLM</strong>, da <i>large language model</i>. Nessuna soglia separa i grandi dai piccoli. Le operazioni sono quelle dei due capitoli precedenti, e per questo se ne può fare il preventivo.</p>
+        <p>I modelli linguistici di grandi dimensioni si indicano con la sigla <strong>LLM</strong>, da <i>large language model</i>. Nessuna soglia separa i grandi dai piccoli. Le operazioni sono quelle dei <a href="../transformer/">due capitoli precedenti</a>, e per questo se ne può fare il preventivo.</p>
       </section>
       <section id="laboratorio">
         <h2>Un preventivo</h2>
@@ -75,7 +75,7 @@
       </section>
       <section id="posizione">
         <h2>Due lancette</h2>
-        <p>Restava il difetto scoperto alla fine del <a href="../gpt/#limiti">capitolo precedente</a>. La macchina aveva imparato a memoria i numeri dei posti e al sesto metteva un punto. Un orologiaio dell’officina propose di scrivere il posto con una lancetta. La query e la chiave di ogni parola ruotano di un angolo proporzionale al loro numero d’ordine, e il prodotto fra due frecce dipende soltanto dall’angolo che le separa.</p>
+        <p>Restava il difetto scoperto alla fine del <a href="../gpt/#limiti">capitolo precedente</a>. La macchina aveva imparato a memoria i numeri dei posti e al settimo metteva un punto. Un orologiaio dell’officina propose di scrivere il posto con una lancetta. La query e la chiave di ogni parola ruotano di un angolo proporzionale al loro numero d’ordine, e il prodotto fra due frecce dipende soltanto dall’angolo che le separa.</p>
         {{figura:lancette}}
         <p>Il metodo si chiama <strong>RoPE</strong>, da <i>rotary position embedding</i>, e fu pubblicato nel 2021 (<a href="{{fonte:arxiv2104_09864}}">Su e altri</a>). Con un passo di 30 gradi due frecce uguali, a tre posti di distanza, formano un angolo retto, ai posti 0 e 3 come ai posti 40 e 43. I modelli usano molte coppie di coordinate, ciascuna con la propria velocità. Una sola tornerebbe al punto di partenza dopo dodici posti.</p>
         <p class="prompt">Cambia la distanza e poi fa’ avanzare insieme le due frecce. Cerca una seconda distanza che dia prodotto zero.</p>

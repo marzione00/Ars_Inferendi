@@ -1,3 +1,4 @@
+import { closingQuote } from '../i18n/locale.js';
 import { copy } from '../i18n/gpt.js';
 import { lab } from './registro.js';
 import {
@@ -175,7 +176,7 @@ lab({
       f(
         copy.projectOntoVocabulary,
         copy.eachCellIsTheProductOf,
-        text(260, 34, copy.contributionsFor + vocab[j] + '»') +
+        text(260, 34, copy.contributionsFor + vocab[j] + closingQuote) +
           tile(terms) +
           text(260, 210, copy.sumOfThe32Terms, C),
         'z = ' + fmt(sum(terms), 6),
@@ -263,7 +264,7 @@ lab({
       f(
         copy.draw,
         copy.walkTheEntriesInDescendingProbability,
-        top(a.dist, 5, copy.result + a.word + '»', a.id),
+        top(a.dist, 5, copy.result + a.word + closingQuote, a.id),
         fmt(bits(a.p[a.id])) + copy.bitsAccordingToTheGpt,
       ),
     ];
@@ -310,7 +311,7 @@ lab({
       const a = inspect(s);
       frames.push(
         f(
-          copy.write + a.word + '»',
+          copy.write + a.word + closingQuote,
           copy.chooseTheMostLikelyTokenAfter +
             s +
             '». ' +

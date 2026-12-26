@@ -95,11 +95,11 @@ export const copy = {
   ),
   theTwoPartDescriptionIsAn: localize(
     'La descrizione a due parti è un esempio di MDL. Per giudicare le previsioni future misuriamo separatamente gli errori su dati nuovi. Nel confronto bayesiano si pesa la verosimiglianza su tutti i parametri usando la distribuzione iniziale.',
-    'The two-part description is an example of MDL. To judge future predictions we separately measure errors on new data. In the Bayesian comparison, the likelihood is weighed on all parameters using the initial distribution.',
+    'The two-part description is an example of MDL. To judge future predictions we separately measure errors on new data. In the Bayesian comparison the likelihood is averaged over all the parameters, weighted by the prior distribution.',
   ),
   weUseAPreciseTeachingCode: localize(
     'Usiamo un codice didattico preciso. Un bit identifica il metodo. La memoria aggiunge i dodici stati. La regola elenca le posizioni spente con quattro bit per posizione e termina con 0000. La lunghezza del blocco è nota a entrambi. Altri codici darebbero costi differenti.',
-    'We use a precise teaching code. One bit identifies the method. The memory adds the twelve states. The rule lists the positions turned off with four bits per position and ends with 0000. The block length is known to both. Other codes would give different costs.',
+    'We use one particular code, chosen for teaching. One bit identifies the method. The memory adds the twelve states. The rule lists the unlit positions with four bits each and ends with 0000. The block length is known to both. Other codes would give different costs.',
   ),
   totalDescriptionLengthModelBitsMessage: localize(
     'Descrizione totale = bit del modello + bit del messaggio dato il modello',
@@ -107,11 +107,11 @@ export const copy = {
   ),
   changeTheNumberOfLightsOff: localize(
     'Cambia il numero di luci spente. Confronta la regola e la memoria sul primo blocco e su quello di prova, con le eccezioni spostate.',
-    'Change the number of lights off. Compare the rule and memory on the first and test blocks, with the exceptions moved.',
+    'Change the number of unlit lamps. Compare the rule and the memory on the first block and on the test block, where the exceptions have moved.',
   ),
   twoDevicesDescribeAStripOf: localize(
     'Due dispositivi descrivono una striscia di dodici lampadine. Il primo prevede sempre acceso. Il secondo può salvare l’intera striscia in memoria. Sul primo esempio la memoria è perfetta. Quanto costa inviare anche le istruzioni?',
-    'Two devices describe a strip of twelve bulbs. The first always involves on. The second can save the entire strip in memory. On the first example, the memory is perfect. How much does it cost to send instructions?',
+    'Two devices describe a strip of twelve bulbs. The first always predicts that they are lit. The second can store the whole strip in memory. On the first example the memory is perfect. What does it cost to send the instructions as well?',
   ),
   isItWorthMemorisingEveryException: localize(
     'Vale la pena memorizzare ogni eccezione?',
@@ -274,14 +274,14 @@ export const copy = {
   ),
   theGapIsNegativeSoThe: localize(
     'Lo scarto è negativo, quindi il gradiente è negativo. Sottraendolo aumenti il peso.',
-    'The gap is negative, so the gradient is negative. Subtracting it increases weight.',
+    'The residual is negative, so the gradient is negative. Subtracting it increases the weight.',
   ),
   itRises: localize('Aumenta', 'It rises'),
   itStaysTheSame2: localize('Resta identico', 'It stays the same'),
   itFalls: localize('Diminuisce', 'It falls'),
   theEstimateIsTooLowAnd: localize(
     'La stima è troppo bassa e x è positivo. Con un piccolo passo come cambia w?',
-    'The estimate is too low and x is positive. With a small step how does it change w?',
+    'The estimate is too low and x is positive. With a small step, how does w change?',
   ),
   thisLossIsInSquareDigits: localize(
     'Questa perdita è il quadrato di un numero di cifre. Per interpretarla come costo informativo occorre un modello del rumore e una precisione di lettura. La prossima lezione parte direttamente dalle probabilità.',
@@ -328,15 +328,15 @@ export const copy = {
   ),
   xIsTheEngineAndY: localize(
     'X è il motore e Y la spia. H(X | Y) è l’incertezza che rimane in media quando conosci Y. La differenza è l’informazione mutua. Qui i due stati sono equiprobabili e le inversioni sono simmetriche, quindi I = 1 − H₂(p).',
-    'X is the engine and Y is the indicator. H(X ∣ Y) is the uncertainty left about X once you have seen Y.',
+    'X is the engine and Y is the indicator. H(X ∣ Y) is the uncertainty that remains on average once you know Y. The difference is the mutual information. Here the two states are equally likely and the flips are symmetric, so I = 1 − H₂(p).',
   ),
   try1050And100Reversals: localize(
     'Prova il 10%, il 50% e il 100% di inversioni. Confronta quanto sai prima e dopo aver guardato la spia.',
-    'Try 10%, 50% and 100% reversals. Compare how much you know before and after watching the indicator.',
+    'Try 10%, 50% and 100% flips. Compare how much you know before and after looking at the indicator.',
   ),
   anEngineRunsHalfTheTime: localize(
     'Un motore è acceso per metà del tempo. Una spia segnala il suo stato, ma a volte lo inverte. Se la spia sbaglia sempre, puoi comunque usarla. Basta leggere il significato opposto.',
-    'An engine runs half the time. An indicator reports its state, but it sometimes shows the opposite. How much does seeing it light up tell you?',
+    'An engine runs half the time. An indicator reports its state, but sometimes shows the opposite. If the indicator is always wrong you can still use it. Just read it the other way round.',
   ),
   whatDoesAMachineSIndicator: localize(
     'Quanto rivela la spia di un macchinario?',
@@ -360,11 +360,11 @@ export const copy = {
   ),
   toProtectABitYouSent: localize(
     'Per proteggere un bit hai inviato tre bit. La compressione elimina ridondanza prevedibile, la protezione del canale ne introduce di controllata.',
-    'To protect a bit you sent three bits. The compression eliminates predictable redundancy, the protection of the channel introduces it of controll.',
+    'To protect one bit you sent three. Compression removes predictable redundancy, channel protection adds redundancy in a controlled way.',
   ),
   ifTheThreeBitFlipsAre: localize(
     'Se le tre inversioni sono indipendenti e ciascuna ha probabilità p, gli errori decisivi sono due oppure tre. Due inversioni possono colpire tre coppie diverse. Tutte e tre insieme hanno probabilità p³.',
-    'If the three bit flips are independent and each has probability p, the decisive errors are two or three. Two bit flips can affect three different pairs. All three together have p³ odds.',
+    'If the three bit flips are independent and each has probability p, the decisive errors are two or three. Two bit flips can affect three different pairs. All three together have probability p³.',
   ),
   pFinalError3p1P: localize('P(errore finale) = 3p²(1−p) + p³', 'P(final error) = 3p²(1−p) + p³'),
   changeWhichCopiesGetCorruptedFollow: localize(
@@ -373,7 +373,7 @@ export const copy = {
   ),
   aSensorSends1ToSay: localize(
     'Un sensore invia 1 per dire che una porta è aperta. Un disturbo può trasformarlo in 0. Se lo stesso segnale viaggia tre volte, il destinatario può scegliere la risposta più frequente.',
-    'A sensor sends 1 to say that a door is open. A disorder can turn it into 0. If the same signal travels three times, the recipient can choose the most frequent response.',
+    'A sensor sends 1 to say that a door is open. Noise can turn it into 0. If the same signal is sent three times, the recipient can choose the most frequent answer.',
   ),
   canYouRecoverASignalAfter: localize(
     'Come recuperi un segnale che si è capovolto?',
@@ -386,7 +386,7 @@ export const copy = {
   ),
   theEntropyOfTheSingleFrequencies: localize(
     'L’entropia delle frequenze singole è uguale. Cambiano le transizioni, quindi le previsioni del modello con memoria.',
-    'The entropy of the single frequencies is the same. Change the transitions, then the predictions of the model with memory.',
+    'The entropy of the single frequencies is the same. The transitions differ, and with them the predictions of the model with memory.',
   ),
   theModelUsesThePreviousSymbol: localize(
     'Il modello usa il simbolo precedente',
@@ -396,15 +396,15 @@ export const copy = {
   theSymbolCountChanges: localize('Cambia il numero di simboli', 'The symbol count changes'),
   whyDoesTheOrderCountEven: localize(
     'Perché l’ordine conta, anche con lo stesso numero di zeri e di uni?',
-    'Why does the order count, even with the same number of zeros and uni?',
+    'Why does the order matter, even with the same number of zeros and ones?',
   ),
   theRecipientKnowsTheLengthAnd: localize(
     'Il destinatario conosce la lunghezza e la regola. Per ogni prefisso mostriamo il codice che lo chiude in quel momento. Il numero intero di bit può superare il costo ideale, e una previsione inadatta può allungare il messaggio.',
-    'The recipient knows the length and the rule. For each prefix we show the code that closes it at that time. The whole number of bits can exceed the ideal cost, and an unsuitable prediction can lengthen the message.',
+    'The recipient knows the length and the rule. For each prefix we show the code that closes it at that point. The whole number of bits can exceed the ideal cost, and an unsuitable prediction can lengthen the message.',
   ),
   qIsThePredictionMadeBefore: localize(
     'q è la previsione fatta prima di leggere il simbolo. Dopo ciascun 0 o 1 contiamo separatamente gli esiti successivi. Partiamo con un conteggio virtuale per esito, la regola di Laplace. La codifica aritmetica restringe un intervallo in proporzione alla probabilità osservata. Un codice binario individua un intervallo ancora più piccolo al suo interno.',
-    'q is the prediction made before reading the symbol. After each 0 or 1 we count the subsequent results separately. We start with a virtual count by outcome, the Laplace rule. Arithmetic encoding narrows a range in proportion to the probability observed. A binary code detects an even smaller range within it.',
+    'q is the prediction made before reading the symbol. After each 0 or 1 we count separately the outcomes that follow. We start with one virtual count per outcome, Laplace’s rule. Arithmetic coding narrows an interval in proportion to the probability of the symbol observed. A binary code picks out a still smaller interval inside it.',
   ),
   idealCostSumOfLogQ: localize(
     'Costo ideale = somma di −log₂ q(simbolo | passato)',
@@ -416,7 +416,7 @@ export const copy = {
   ),
   aLampTurnsOnAndOff: localize(
     'Una lampada si accende e si spegne. Scrivi 1 quando è accesa e 0 quando è spenta. Se l’alternanza è regolare puoi prevedere il prossimo segnale osservando l’ultimo. Anche un ricevitore lontano può imparare la stessa regola.',
-    'A lamp turns on and off. Write 1 when it is on and 0 when it is turned off. If the alternation is regular you can predict the next signal by looking at the last. Even a distant receiver can learn the same rule.',
+    'A lamp turns on and off. Write 1 when it is on and 0 when it is off. If the alternation is regular you can predict the next signal by looking at the last. A distant receiver can learn the same rule.',
   ),
   doTwelveSymbolsAlwaysRequireTwelve: localize(
     'Dodici simboli richiedono sempre dodici bit?',
@@ -467,11 +467,11 @@ export const copy = {
   ),
   theProbabilityDescribesWhatMightHappen: localize(
     'La probabilità descrive ciò che potrebbe accadere. L’entropia riassume quanto resta da indovinare. In un classificatore con due classi vale lo stesso ragionamento.',
-    'The probability describes what might happen. Entropy summarizes what remains to be guessed. In a classister with two classes the same reasoning applies.',
+    'The probability describes what might happen. Entropy summarises what remains to be guessed. The same reasoning applies to a classifier with two classes.',
   ),
   hIsEntropyMultiplyTheSurprise: localize(
     'H è l’entropia. Moltiplica la sorpresa di ciascun esito per la sua probabilità e somma. Un esito impossibile contribuisce zero alla media. La curva raggiunge 1 bit quando testa e croce sono equiprobabili.',
-    'H is entropy. Multiply the surprise of each outcome by its probability, then add. An impossible outcome contributes zero to the average.',
+    'H is entropy. Multiply the surprise of each outcome by its probability, then add. An impossible outcome contributes zero to the average. The curve reaches 1 bit when heads and tails are equally likely.',
   ),
   setTheProbabilityOfHeadsTo: localize(
     'Sposta la probabilità di testa al 50%, poi al 95%. Confronta la sorpresa della singola croce con la media su molti lanci.',
@@ -500,7 +500,7 @@ export const copy = {
   ),
   theLetterPIsTheProbability: localize(
     'La lettera p indica la probabilità assegnata all’esito prima di osservarlo. Il logaritmo in base due conta quanti dimezzamenti servono per passare da 1 a p. Un esito con probabilità 1/8 vale 3 bit. Ogni risposta qui vale un bit perché elimina esattamente metà delle alternative equiprobabili.',
-    'The letter p is the probability assigned to the outcome before you observe it. The base-two logarithm counts the halvings needed to get from 1 to p. A certain outcome costs zero bits.',
+    'The letter p is the probability assigned to the outcome before you observe it. The base-two logarithm counts the halvings needed to get from 1 to p. An outcome with probability 1/8 costs 3 bits. Every answer here is worth one bit because it rules out exactly half of the equally likely alternatives.',
   ),
   surpriseLogP: localize('Sorpresa = −log₂ p', 'Surprise = −log₂ p'),
   chooseADrawerAndPressStep: localize(
@@ -509,7 +509,7 @@ export const copy = {
   ),
   youHaveEightIdenticalDrawersAnd: localize(
     'Hai otto cassetti identici e una sola chiave. Una persona sa dov’è e può rispondere solo sì o no. Chiedi se la chiave è in un cassetto con numero maggiore di quattro. Dopo la risposta restano quattro possibilità.',
-    'You have eight identical drawers and one key. A person knows where he is and can only answer yes or no. Ask if the key is in a drawer with more than four. After the answer, there are four possibilities left.',
+    'You have eight identical drawers and one key. Someone knows where it is and can only answer yes or no. Ask whether the key is in a drawer numbered above four. After the answer four possibilities remain.',
   ),
   whichDrawerHoldsTheKey: localize(
     'Quale cassetto contiene la chiave?',
@@ -518,7 +518,7 @@ export const copy = {
   theFirstBit: localize('Il primo bit', 'The first bit'),
   followTheSignalAndTheGradient: localize(
     'Segui il segnale e il gradiente in una rete. Genera una sequenza a partire dalle probabilità apprese.',
-    'Follow the signal and the gradient through a network. Generate a new rhythm from a recording.',
+    'Follow the signal and the gradient through a network. Generate a sequence from the probabilities learnt.',
   ),
   whereDoesTheNextPredictionCome: localize(
     'Come nasce la previsione successiva?',
@@ -544,7 +544,7 @@ export const copy = {
   structures: localize('Strutture', 'Structures'),
   moveALineComparePredictionsAnd: localize(
     'Muovi una retta, confronta due previsioni e scegli come dividere i dati in un albero.',
-    'Move a line, compare predictions and decide how to split a basket of fruit.',
+    'Move a line, compare two predictions and choose how to split the data in a tree.',
   ),
   howDoesAMachineLearnFrom: localize(
     'Come impara una macchina dai suoi errori?',

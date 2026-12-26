@@ -68,7 +68,7 @@ export const copy = {
   testErrorsRule: localize('Errori di prova · regola ', 'Test errors · rule '),
   theExceptionsHavePassedToThe: localize(
     'Le eccezioni sono passate all’altro estremo. Prima di inviare correzioni, confronta le previsioni con il nuovo blocco.',
-    'The exceptions have passed to the other extreme. Before sending corrections, compare the predictions with the new block.',
+    'The exceptions have moved to the other end. Before sending corrections, compare the predictions with the new block.',
   ),
   testBothPredictions: localize('Prova entrambe le previsioni', 'Test both predictions'),
   theLookupTableIsShorter: localize('La memoria è più corta', 'The lookup table is shorter'),
@@ -79,14 +79,14 @@ export const copy = {
   ruleAndCorrections: localize('Regola e correzioni', 'Rule and corrections'),
   theRuleUsesOneBitOf: localize(
     'La regola usa un bit di scelta, quattro bit per ogni luce spenta e quattro per terminare. La memoria usa un bit di scelta e dodici bit di dati.',
-    'The rule uses one bit of choice, four bits for each light turned off and four to finish. Memory uses a bit of choice and twelve bits of data.',
+    'The rule uses one choice bit, four bits for each unlit lamp and four to close the list. The memory uses one choice bit and twelve bits of data.',
   ),
   includeTheCostOfTheModel: localize('Paga anche il modello', 'Include the cost of the model'),
   memory0: localize(' · memoria 0', ' · memory 0'),
   initialErrorsRule: localize('Errori iniziali · regola ', 'Initial errors · rule '),
   memoryRetainsAllValuesTheRule: localize(
     'La memoria conserva tutti i valori. La regola prevede sempre 1 e trasmette le posizioni in cui deve correggersi.',
-    'Memory retains all values. The rule always provides for 1 and transmits the positions in which it must correct itself.',
+    'The memory stores every value. The rule always predicts 1 and sends the positions where it must be corrected.',
   ),
   compareTwoStrategies: localize('Confronta due strategie', 'Compare two strategies'),
   testOnFreshData: localize('Prova su dati nuovi', 'Test on fresh data'),

@@ -1,4 +1,4 @@
-import { locale } from '../i18n/locale.js';
+import { closingQuote, locale } from '../i18n/locale.js';
 import { copy } from '../i18n/scala.js';
 import { lab } from './registro.js';
 import { series, bits, softmax, sum, tokens, run, evaluate, test, vocab, V, D } from './decoder.js';
@@ -162,7 +162,9 @@ lab({
     const { ids, next, err } = cachedCheck(n);
     return series(3, (j) =>
       f(
-        [copy.readThePrefix, copy.append + vocab[ids.at(-1)] + '»', copy.numericalCheck][j],
+        [copy.readThePrefix, copy.append + vocab[ids.at(-1)] + closingQuote, copy.numericalCheck][
+          j
+        ],
         [
           copy.storeKeysAndValuesForEach,
           copy.theDecoderOnlyProjectsTheAdded + n + copy.keyProjectionsAndAsManyValues,

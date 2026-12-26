@@ -6,7 +6,7 @@ export const copy = {
     ' e normalizza fra i prescelti. Pesi ',
     ' and normalises among those chosen. Weights ',
   ),
-  append: localize('Aggiungi «', 'Append «'),
+  append: localize('Aggiungi «', 'Append “'),
   approximation6np: localize('Approssimazione · 6NP', 'Approximation · 6NP'),
   architecture: localize('Architettura', 'Architecture'),
   attention: localize('Attenzione', 'Attention'),

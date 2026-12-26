@@ -188,7 +188,7 @@ export const copy = {
   perplexity: localize('Perplessità', 'Perplexity'),
   probability: localize('Probabilità', 'Probability'),
   pseudocount: localize('Conteggio virtuale α', 'Pseudocount α'),
-  read: localize('Leggi «', 'Read «'),
+  read: localize('Leggi «', 'Read “'),
   reconnectTheSymbolsWhileMaintainingThe: localize(
     'Ricongiungi i simboli mantenendo gli spazi. La sequenza originale è intatta.',
     'Join the symbols again, keeping the spaces. The original sequence is intact.',

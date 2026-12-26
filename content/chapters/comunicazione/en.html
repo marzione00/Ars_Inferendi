@@ -131,7 +131,7 @@
           <tr><th scope="row">Compressed, three copies</th><td>21</td><td>0.21%</td></tr>
         </tbody></table></div>
         {{figura:prezzo}}
-        <p>The clerk read the third line twice. The card, compressed and protected, took up one digit less than the original strip, which had been sent without any defence. The repetitions removed in the previous chapter were those the tide produced on its own account. The four digits added had been chosen with the error to be recognised in view.</p>
+        <p>The clerk read the third line twice. The card, compressed and protected, took up one digit less than the original strip, which had been sent without any defence. The repetitions removed in the <a href="../compressione/#memoria">previous chapter</a> were those the tide produced on its own account. The four digits added had been chosen with the error to be recognised in view.</p>
         <details data-depth="3"><summary>Counting the wrong cards</summary>
           <p>With the four checks a card is saved if there is at most one flip. The complementary probability is</p>
           <div class="eq">1 − 0.99¹¹ − 11 · 0.01 · 0.99¹⁰ ≈ 0.0052</div>
@@ -204,7 +204,7 @@
         <details data-depth="3"><summary>The energy needed for a bit</summary>
           <p>With a fixed power we may widen the band. The noise collected increases and the ratio <i>P/N</i> becomes small. Since the natural logarithm of <i>1 + u</i> is almost equal to <i>u</i> when <i>u</i> is near zero, the capacity tends to a finite value.</p>
           <div class="eq">W log₂[1 + P/(kTW)] → P / (kT ln 2)</div>
-          <p>Dividing the power by the greatest number of bits per second gives the least energy received per bit, <i>kT ln 2</i>. At 300 kelvin this is about 2.87 · 10<sup>−21</sup> joules. It is the factor that converted Shannon’s entropy into Gibbs’ in the first chapter, multiplied by the temperature. The result applies to a line with thermal noise, no limit on bandwidth and codes of unlimited length. In telecommunications it is expressed by the ratio of the energy per bit to the density of the noise, which cannot fall below ln 2, about −1.59 decibels (<a href="{{fonte:polyanskiyWu}}">Polyanskiy and Wu, § 21.1</a>).</p>
+          <p>Dividing the power by the greatest number of bits per second gives the least energy received per bit, <i>kT ln 2</i>. At 300 kelvin this is about 2.87 · 10<sup>−21</sup> joules. It is the factor that converted Shannon’s entropy into Gibbs’ in the <a href="../informazione/#equilibrio">first chapter</a>, multiplied by the temperature. The result applies to a line with thermal noise, no limit on bandwidth and codes of unlimited length. In telecommunications it is expressed by the ratio of the energy per bit to the density of the noise, which cannot fall below ln 2, about −1.59 decibels (<a href="{{fonte:polyanskiyWu}}">Polyanskiy and Wu, § 21.1</a>).</p>
         </details>
       </section>
       <section id="limiti">
@@ -255,7 +255,7 @@
         <h2>A problem and the sources</h2>
         <div class="bridge">
           <h3>The other two strips</h3>
-          <p>In the previous chapter the strip from Helion-9 was reduced to ten digits, and that from Vesper-3 was sent in full with an opening digit, making thirteen in all. Determine how many check digits each requires to repair an isolated flip.</p>
+          <p>In the <a href="../compressione/">previous chapter</a> the strip from Helion-9 was reduced to ten digits, and that from Vesper-3 was sent in full with an opening digit, making thirteen in all. Determine how many check digits each requires to repair an isolated flip.</p>
           <details><summary>Check your reasoning</summary><p>For ten digits four checks are enough, since 2⁴ = 16 exceeds 10 + 4 + 1 = 15. The dispatch takes fourteen digits. For thirteen digits four checks would give 16 situations against the 18 to be distinguished. Five are needed, giving 32 ≥ 19, and eighteen digits are sent. Three copies would have taken thirty and thirty-nine respectively.</p></details>
           <p><a href="../mathematica/#voce-mutua">Glossary entry</a> · <a href="../mathematica/#probabilita">Probability</a></p>
         </div>
@@ -269,7 +269,7 @@
           <li><a href="{{fonte:nyquist1928}}">H. Nyquist · <i>Thermal Agitation of Electric Charge in Conductors</i> (1928)</a>. The derivation from thermal equilibrium.</li>
           <li><a href="{{fonte:shannon1949}}">C. E. Shannon · <i>Communication in the Presence of Noise</i> (1949)</a>. Capacity as a function of bandwidth and power.</li>
           <li><a href="{{fonte:mackay}}">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. § 1.2 on repetition and Hamming codes, §§ 9.5 and 10.3 on capacity and the theorem, §§ 11.3 and 11.4 on the Gaussian channel and interleaving.</li>
-          <li><a href="{{fonte:polyanskiyWu}}">Y. Polyanskiy, Y. Wu · <i>Information Theory — From Coding to Learning</i> (2022)</a>. § 18.2 on codes chosen at random and § 21.1 on the least energy.</li>
+          <li><a href="{{fonte:polyanskiyWu}}">Y. Polyanskiy, Y. Wu · <i>Information Theory: From Coding to Learning</i> (2022)</a>. § 18.2 on codes chosen at random and § 21.1 on the least energy.</li>
           <li><a href="{{fonte:floreano}}">D. Floreano, C. Mattiussi · <i>Bio-Inspired Artificial Intelligence</i> (2008)</a>. § 1.16. Analogue and digital signals, noise and capacity.</li>
           <li><a href="{{fonte:murphy1}}">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. §§ 6.1.4 and 6.3. Conditional entropy and mutual information.</li>
           <li><a href="{{fonte:murphy2}}">K. P. Murphy · <i>Probabilistic Machine Learning, Advanced Topics</i></a>. §§ 5.3 and 5.5. Properties of mutual information and error-correcting codes.</li>

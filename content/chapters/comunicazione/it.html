@@ -131,7 +131,7 @@
           <tr><th scope="row">Compressa, tre copie</th><td>21</td><td>0,21%</td></tr>
         </tbody></table></div>
         {{figura:prezzo}}
-        <p>Il contabile lesse la terza riga due volte. La scheda compressa e protetta occupava una cifra in meno della striscia originaria, che partiva indifesa. Le ripetizioni tolte nel capitolo precedente erano quelle che la marea produceva per proprio conto. Le quattro cifre aggiunte erano state scelte in vista dell’errore da riconoscere.</p>
+        <p>Il contabile lesse la terza riga due volte. La scheda compressa e protetta occupava una cifra in meno della striscia originaria, che partiva indifesa. Le ripetizioni tolte nel <a href="../compressione/#memoria">capitolo precedente</a> erano quelle che la marea produceva per proprio conto. Le quattro cifre aggiunte erano state scelte in vista dell’errore da riconoscere.</p>
         <details data-depth="3"><summary>Il conto delle schede errate</summary>
           <p>Con i quattro controlli la scheda si salva se le inversioni sono al più una. La probabilità complementare è</p>
           <div class="eq">1 − 0,99¹¹ − 11 · 0,01 · 0,99¹⁰ ≈ 0,0052</div>
@@ -204,7 +204,7 @@
         <details data-depth="3"><summary>L’energia necessaria per un bit</summary>
           <p>Con una potenza fissata si può allargare la banda. Il rumore raccolto aumenta e il rapporto <i>P/N</i> diventa piccolo. Poiché per <i>u</i> vicino a zero il logaritmo naturale di <i>1 + u</i> è quasi uguale a <i>u</i>, la capacità tende a un valore finito.</p>
           <div class="eq">W log₂[1 + P/(kTW)] → P / (kT ln 2)</div>
-          <p>Dividendo la potenza per il numero massimo di bit al secondo si ottiene la minima energia ricevuta per bit, <i>kT ln 2</i>. A 300 kelvin sono circa 2,87 · 10<sup>−21</sup> joule. È il fattore che nel primo capitolo convertiva l’entropia di Shannon in quella di Gibbs, moltiplicato per la temperatura. Il risultato riguarda una linea con rumore termico, senza limiti di banda e con codici di lunghezza illimitata. Nelle telecomunicazioni lo si esprime col rapporto fra l’energia per bit e la densità del rumore, che non può scendere sotto ln 2, circa −1,59 decibel (<a href="{{fonte:polyanskiyWu}}">Polyanskiy e Wu, § 21.1</a>).</p>
+          <p>Dividendo la potenza per il numero massimo di bit al secondo si ottiene la minima energia ricevuta per bit, <i>kT ln 2</i>. A 300 kelvin sono circa 2,87 · 10<sup>−21</sup> joule. È il fattore che nel <a href="../informazione/#equilibrio">primo capitolo</a> convertiva l’entropia di Shannon in quella di Gibbs, moltiplicato per la temperatura. Il risultato riguarda una linea con rumore termico, senza limiti di banda e con codici di lunghezza illimitata. Nelle telecomunicazioni lo si esprime col rapporto fra l’energia per bit e la densità del rumore, che non può scendere sotto ln 2, circa −1,59 decibel (<a href="{{fonte:polyanskiyWu}}">Polyanskiy e Wu, § 21.1</a>).</p>
         </details>
       </section>
       <section id="limiti">
@@ -255,7 +255,7 @@
         <h2>Un problema e le fonti</h2>
         <div class="bridge">
           <h3>Le altre due strisce</h3>
-          <p>Nel capitolo precedente la striscia di Helion-9 era stata ridotta a dieci cifre e quella di Vesper-3 spedita in chiaro con una cifra iniziale, per un totale di tredici. Determinare quante cifre di controllo richieda ciascuna per riparare un’inversione isolata.</p>
+          <p>Nel <a href="../compressione/">capitolo precedente</a> la striscia di Helion-9 era stata ridotta a dieci cifre e quella di Vesper-3 spedita in chiaro con una cifra iniziale, per un totale di tredici. Determinare quante cifre di controllo richieda ciascuna per riparare un’inversione isolata.</p>
           <details><summary>Confronta il ragionamento</summary><p>Per dieci cifre bastano quattro controlli, poiché 2⁴ = 16 è maggiore di 10 + 4 + 1 = 15. La spedizione è di quattordici cifre. Per tredici cifre quattro controlli darebbero 16 situazioni contro le 18 da distinguere. Ne occorrono cinque, che danno 32 ≥ 19, e si spediscono diciotto cifre. Tre copie ne avrebbero richieste rispettivamente trenta e trentanove.</p></details>
           <p><a href="../mathematica/#voce-mutua">Termine nel glossario</a> · <a href="../mathematica/#probabilita">Probabilità</a></p>
         </div>
@@ -269,7 +269,7 @@
           <li><a href="{{fonte:nyquist1928}}">H. Nyquist · <i>Thermal Agitation of Electric Charge in Conductors</i> (1928)</a>. La derivazione dall’equilibrio termico.</li>
           <li><a href="{{fonte:shannon1949}}">C. E. Shannon · <i>Communication in the Presence of Noise</i> (1949)</a>. La capacità in funzione della banda e della potenza.</li>
           <li><a href="{{fonte:mackay}}">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. § 1.2 per i codici di ripetizione e di Hamming, §§ 9.5 e 10.3 per la capacità e il teorema, §§ 11.3 e 11.4 per il canale gaussiano e l’interlacciamento.</li>
-          <li><a href="{{fonte:polyanskiyWu}}">Y. Polyanskiy, Y. Wu · <i>Information Theory — From Coding to Learning</i> (2022)</a>. § 18.2 per i codici scelti a caso e § 21.1 per l’energia minima.</li>
+          <li><a href="{{fonte:polyanskiyWu}}">Y. Polyanskiy, Y. Wu · <i>Information Theory: From Coding to Learning</i> (2022)</a>. § 18.2 per i codici scelti a caso e § 21.1 per l’energia minima.</li>
           <li><a href="{{fonte:floreano}}">D. Floreano, C. Mattiussi · <i>Bio-Inspired Artificial Intelligence</i> (2008)</a>. § 1.16. Segnali analogici e digitali, rumore e capacità.</li>
           <li><a href="{{fonte:murphy1}}">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. §§ 6.1.4 e 6.3. Entropia condizionata e informazione mutua.</li>
           <li><a href="{{fonte:murphy2}}">K. P. Murphy · <i>Probabilistic Machine Learning, Advanced Topics</i></a>. §§ 5.3 e 5.5. Proprietà dell’informazione mutua e codici correttori.</li>

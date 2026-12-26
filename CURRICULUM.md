@@ -75,7 +75,8 @@ I testi si trovano in `content/notebooks`, una pagina per lingua, e adoperano le
 
 ### Ordine di lavoro
 
-1. Una rilettura continua dei quattordici capitoli e dei sei quaderni, per i rimandi e le ripetizioni.
-2. Il riscontro sugli originali delle fonti rimaste, cioè Pearson 1894 e 1901, il manuale del Mark I, l’articolo di Boser, Guyon e Vapnik e la scheda di Oberwolfach.
+1. Il riscontro sugli originali delle fonti rimaste, cioè Pearson 1894 e 1901, il manuale del Mark I, l’articolo di Boser, Guyon e Vapnik e la scheda di Oberwolfach.
+
+La rilettura continua dei quattordici capitoli, dei sei quaderni e dei testi dei laboratori è stata compiuta sull’italiano. L’inglese dei laboratori è stato letto accanto all’italiano. Quello dei capitoli è stato confrontato blocco per blocco nella struttura, nei numeri, nei collegamenti e nel numero delle frasi.
 
 Lo stato del riscontro di ogni fonte è indicato nella [guida storica](HISTORY.md).

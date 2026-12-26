@@ -323,11 +323,11 @@ function auto(b) {
       ['table', 'chip', 'compare'][i],
       [t('Dati', 'Data'), t('Codice', 'Code'), t('Ritorno', 'Decode')][i],
       [
-        t('Due pixel entrano insieme.', 'Two pixels enter together.'),
+        t('Due letture entrano insieme.', 'Two readings enter together.'),
         t('Invia solo la loro media.', 'Send only their mean.'),
         t(
-          'Copia la media su entrambi i pixel. La differenza fra i pixel è persa.',
-          'Copy the mean to both pixels. The difference between pixels is lost.',
+          'Copia la media su entrambe le letture. La differenza fra le due è persa.',
+          'Copy the mean to both readings. The difference between the two is lost.',
         ),
       ][i],
       flow(
@@ -568,7 +568,7 @@ export const models = {
   miscela: slider(mixture, t('Temperatura x', 'Temperature x'), 0, 10, 0.5, 5, ' °C'),
   cnn: slider(scan, t('Colonne scure', 'Dark columns'), 1, 5, 1, 3),
   resnet: slider(residual, t('Fattore k', 'Factor k'), -1, 1, 0.1, 0),
-  autoencoder: slider(auto, t('Secondo pixel', 'Second pixel'), 0, 8, 1, 6),
+  autoencoder: slider(auto, t('Seconda lettura', 'Second reading'), 0, 8, 1, 6),
   vae: slider(vae, t('Media μ', 'Mean μ'), -2, 2, 0.25, 1),
   gan: slider(gan, t('Posizione θ', 'Location θ'), -3, 3, 0.25, -1),
   diffusione: slider(diffusion, t('Errore su ε', 'Error in ε'), -0.5, 0.5, 0.05, 0.2),

@@ -1,3 +1,4 @@
+import { closingQuote } from '../i18n/locale.js';
 import { copy } from '../i18n/testo.js';
 import { lab } from './registro.js';
 import { series, bits, sum } from './decoder.js';
@@ -299,7 +300,7 @@ lab({
         p = (a + 1) / (b + 10);
       z += bits(p);
       return f(
-        copy.read + w + '»',
+        copy.read + w + closingQuote,
         copy.useOnlyWhatPrecedesThisPosition,
         row(doc, i, 53) +
           '<g transform="translate(0 39)">' +

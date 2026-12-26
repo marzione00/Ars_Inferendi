@@ -1,6 +1,7 @@
 import { localize } from './locale.js';
 
 export const copy = {
+  notApplicable: localize('n.d.', 'n/a'),
   aAndB22Parameters: localize('A e B · 2 + 2 parametri', 'A and B · 2 + 2 parameters'),
   absent: localize('assente', 'absent'),
   addTheBranches: localize('Somma i due rami', 'Add the branches'),
@@ -313,7 +314,7 @@ export const copy = {
   ),
   verificaMath: localize(
     'La sigla n.d. indica un giudizio che non si applica o non si può dare. Non conta come errore.',
-    'The letters n.d. mark a judgement that does not apply or cannot be given. It does not count as an error.',
+    'The letters n/a mark a judgement that does not apply or cannot be given. It does not count as an error.',
   ),
   verificaPrompt: localize(
     'L’avviso non nomina la domenica. Che cosa si può dire?',

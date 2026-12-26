@@ -7,7 +7,7 @@ export const copy = {
   ),
 
   choice: localize('Scelta', 'Choice'),
-  append: localize('Aggiungi «', 'Append «'),
+  append: localize('Aggiungi «', 'Append “'),
   endOfSentence: localize('Fine della frase', 'End of sentence'),
   bitsAfterTheRule: localize(' bit · dopo la regola ', ' bits · after the rule '),
   lastTokenFullStop: localize('Ultimo token · punto', 'Last token · full stop'),

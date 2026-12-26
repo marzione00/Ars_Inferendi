@@ -128,7 +128,7 @@
         {{figura:classifica}}
         <p>The ranking, however, neglects the distances. A first place won with 97% counts as much as one won with 30%. The <a href="../compressione/#intervallo">interval code</a> uses the whole probabilities. One starts from the segment between zero and one, divides it among the 26 entries and keeps the part of the word observed. At the next word that part is divided, and so on as far as the full stop.</p>
         {{figura:intervallo}}
-        <p>The length of the last segment is the probability of the whole sentence. To indicate it one needs as many binary digits as the bits of its cost, rounded up, plus one. The first sentence costs 9.929 bits and is sent with 11 digits. The four together require 43. In characters of eight digits they took up 912, and 120 when five digits were written for each of the twenty-four entries.</p>
+        <p>The length of the last segment is the probability of the whole sentence. To indicate it one needs as many binary digits as the bits of its cost, rounded up, plus one. The first sentence costs 9.929 bits and is sent with 11 digits. The four together require 43. In characters of eight digits they took up 912, and 120 when five digits were written for each of the twenty-four words, full stops included.</p>
         {{figura:bolletta}}
         <p>The better the machine predicts the less is sent, and the calculation of prediction is the same as that of compression. Lowering the mean cost of a word by one bit removes one digit from the line for every word of the dispatch.</p>
         <details data-depth="2" open><summary>The price of the machine</summary>

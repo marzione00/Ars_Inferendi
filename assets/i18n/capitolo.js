@@ -46,7 +46,7 @@ export const copy = {
   ),
   atTheTopOfTheCurve: localize(
     'Alla sommità della curva entrambi gli esiti valgono un bit. Con due possibilità non si può avere più incertezza.',
-    'At the top of the curve both outcomes are worth a bit. With two possibilities you can not have more uncertainty.',
+    'At the top of the curve both outcomes are worth a bit. With two possibilities there can be no greater uncertainty.',
   ),
   theOnlyPossibleMessageIsCertain: localize(
     'L’unico messaggio possibile è certo. L’esito impossibile non compare nella media.',
@@ -55,7 +55,7 @@ export const copy = {
   ofInformation: localize(' di informazione.', ' of information.'),
   addUpTheTwoProductsBefore: localize(
     'Somma i due prodotti. Prima di ricevere il bollettino ti aspetti in media ',
-    'Add up the two products. Before receiving the bulletin you expect on average ',
+    'Add up the two products. Before receiving the report you expect on average ',
   ),
   multiplyAnySurprisesByTheLikelihood: localize(
     'Moltiplica ogni sorpresa per la probabilità di incontrarla. La barra mostra il peso dei due contributi.',
