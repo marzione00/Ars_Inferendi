@@ -55,6 +55,10 @@ for (const { path } of pages) {
     const dir = lang + path + '/';
     const html = read(dir + 'index.html');
     assert.doesNotMatch(html, /\{\{|\}\}|<!-- misure:/);
+    if (path === 'informazione') {
+      assert.ok(html.includes('src="paesaggio.svg?v=' + revision + '"'));
+      assert.ok(html.includes('capitolo.css?v=' + revision + '"'));
+    }
     const ids = [];
     for (const [block] of html.matchAll(/<figure class="woodcut">[\s\S]*?<\/figure>/g)) {
       const [, id, version] = block.match(/src="fig-([a-z-]+)\.svg\?v=([0-9a-f]{16})"/);
@@ -73,7 +77,7 @@ for (const { path } of pages) {
         used.add(id);
       }
     }
-    assert.ok(ids.length >= (path === 'informazione' ? 17 : 1), path);
+    assert.ok(ids.length >= (path === 'informazione' ? 22 : 1), path);
     figures.push(ids);
   }
   assert.deepEqual(...figures, path + ' · figure diverse nelle due edizioni');

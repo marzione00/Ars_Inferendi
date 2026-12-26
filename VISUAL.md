@@ -4,7 +4,7 @@
 
 Scegliere prima il gesto che il lettore deve poter seguire. Nel telegrafo la pressione sul tasto cambia il segnale ricevuto. Nei calendari trenta celle mostrano il costo di segnalare l’eccezione. Nell’immagine della convoluzione fra la griglia e la risposta compare il filtro, in modo che si possa rifare a mano la sottrazione. Una figura è riuscita quando il lettore sa indicare quale elemento del conto è cambiato.
 
-Il primo capitolo alterna diciassette figure interne, la copertina e le simulazioni. Le altre pagine hanno una prima tavola interna. Nelle revisioni successive la densità segue la complessità delle operazioni. Una sequenza di trasformazioni merita più disegni nello stesso capitolo, disposti accanto al paragrafo corrispondente. Si evita di raccoglierli in una galleria separata.
+Il primo capitolo alterna ventidue figure interne, la copertina e le simulazioni. Le altre pagine hanno una prima tavola interna. Nelle revisioni successive la densità segue la complessità delle operazioni. Una sequenza di trasformazioni merita più disegni nello stesso capitolo, disposti accanto al paragrafo corrispondente. Si evita di raccoglierli in una galleria separata.
 
 ## Grammatica grafica
 
@@ -16,6 +16,10 @@ Il primo capitolo alterna diciassette figure interne, la copertina e le simulazi
 | Studiare un esperimento | Esempio statico e animazione governata dal lettore | Si possono ricostruire gli ingressi e il risultato anche su carta |
 
 Fondo bruno quasi nero, tratto rame, carta avorio, azzurro e ocra per le due famiglie di elementi. Riprendere i colori da `assets/solidi.js`. La griglia resta appena percepibile. Per distinguere stati si usano anche posizione, contorno, altezza o simboli. Evitare bagliori, superfici lucide, ombre decorative e campiture che suggeriscano una grandezza quantitativa priva di scala.
+
+## Eidra e le sue stazioni
+
+La copertina e le tavole di Eidra condividono le costruzioni di `scripts/figure/eidra.mjs`. La rete orbitale, il canale, i registri e gli apparecchi si trovano in `scripts/figure/mneme.mjs`. La geometria serve a riconoscere i luoghi. Per confrontare quantità si torna al piano, come nei calendari del sommario. Il lettore del nastro e la sua illustrazione usano lo stesso codice di `informazione/archivio.js`.
 
 ## Produzione
 

@@ -1,3 +1,4 @@
+import { readArchive, archiveDay } from './archivio.js';
 import { locale, localize as t } from '../assets/i18n/locale.js';
 import { magnetReading, portChannel } from './calcoli.js';
 
@@ -78,4 +79,66 @@ export function mountReceiver() {
       read();
     };
   read();
+}
+
+// Avanza da sinistra a destra senza dedurre la data dalle cifre ancora coperte.
+export function mountArchive(stop) {
+  const panel = document.querySelector('#datario');
+  const sample = panel.querySelector('#archive-sample');
+  const next = panel.querySelector('#archive-next');
+  const previous = panel.querySelector('#archive-back');
+  const reset = panel.querySelector('#archive-reset');
+  const grid = panel.querySelector('.archive-month');
+  const cells = readArchive(archiveDay, 0).candidates.map((day) => {
+    const cell = document.createElement('span');
+    cell.textContent = String(day);
+    return cell;
+  });
+  grid.replaceChildren(...cells);
+  let length = 0;
+  function show(n) {
+    length = n;
+    const { digits, candidates, allowed, uncertainty } = readArchive(Number(sample.value), length);
+    const count = candidates.length;
+    previous.disabled = reset.disabled = length === 0;
+    next.disabled = length === digits.length;
+    cells.forEach((cell, i) => cell.classList.toggle('excluded', !candidates.includes(i + 1)));
+    panel.querySelector('#archive-prefix').textContent = digits;
+    const range =
+      count === 1
+        ? t('Giorno ', 'Day ') + candidates[0]
+        : t(
+            `Date possibili dal giorno ${candidates[0]} al giorno ${candidates.at(-1)}`,
+            `Possible days range from ${candidates[0]} to ${candidates.at(-1)}`,
+          );
+    panel.querySelector('#archive-candidates').textContent =
+      range +
+      t('. Incertezza residua di ', '. The remaining uncertainty is ') +
+      bits(uncertainty) +
+      '.';
+    const result = panel.querySelector('#archive-verdict');
+    if (allowed === count)
+      result.textContent = t(
+        'La pioggia precede il giorno 13. Il custode poteva aprire la chiusa.',
+        'It rained before day 13. The keeper was entitled to open the gate.',
+      );
+    else if (allowed === 0)
+      result.textContent = t(
+        'Prima del giorno 13 non era piovuto. Il custode doveva attendere.',
+        'There had been no rain before day 13. The keeper had to wait.',
+      );
+    else
+      result.textContent = t(
+        `In ${allowed} casi su ${count} la pioggia precede il giorno 13.`,
+        `In ${allowed} cases out of ${count} the rain falls before day 13.`,
+      );
+  }
+  function move(n) {
+    stop();
+    show(n);
+  }
+  sample.onchange = reset.onclick = () => move(0);
+  next.onclick = () => move(length + 1);
+  previous.onclick = () => move(length - 1);
+  show(0);
 }

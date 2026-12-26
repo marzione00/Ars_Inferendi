@@ -3,12 +3,12 @@
     <div>
       <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; Chapter 01</p>
       <h1>Information,<br><em>surprise and entropy</em></h1>
-      <p class="ask">Heat, the telegraph and two weather stations</p>
-      <p class="lead">Every morning the lighthouse at Nereide-7 and the towers of Helion-9 each transmit a single word. The two operators use the same signal for rain, yet the clerk who keeps the records has good reason to attach a different weight to each report.</p>
+      <p class="ask">The Annals of Mneme</p>
+      <p class="lead">For a hundred and seventeen years the cities of Eidra had sent their evening weather reports to a government that had ceased to exist. When the Water Council asked the orbital archive for the Helion-9 diary covering the first month of home rule, a single number came back.</p>
       <div class="tools"><a class="button primary" href="#lettura">Start reading</a><a class="button" href="#macchina">Try the machine</a></div>
     </div>
     <figure class="clima">
-      <img src="paesaggio.svg" width="640" height="286" alt="Nereide-7’s lighthouse and boats in the rain. On the right, the sun shines on the towers of Helion-9.">
+      <img src="paesaggio.svg" width="640" height="286" alt="Beneath the ringed planet, the lighthouse at Nereide-7 stands over the sea and the citadel of Helion-9 rises from the dry terraces of Eidra.">
       <figcaption><div><strong>Nereide-7</strong><span>Rain on <b>50%</b> of days</span></div><div><strong>Helion-9</strong><span>Rain on <b>1%</b> of days</span></div></figcaption>
     </figure>
   </header>
@@ -18,6 +18,7 @@
         <summary><span class="long-title">In this chapter</span><span class="short-title">Contents</span></summary>
         <nav aria-label="Contents">
           <a href="#lettura">From heat to telegraphy</a>
+          <a href="#mneme">The archive of Eidra</a>
           <a href="#bit">Choice and the bit</a>
           <a href="#sorpresa">Surprise</a>
           <a href="#entropia">Shannon entropy</a>
@@ -29,6 +30,7 @@
           <a href="#modelli">The cost of a model</a>
           <a href="#macchina">The inference machine</a>
           <a href="#parole">The next word</a>
+          <a href="#nastro">The sluice register</a>
           <a href="#verifica">Problems</a>
           <a href="#letture">Problem and reading</a>
           <a href="../mathematica/">Mathematica</a>
@@ -55,8 +57,17 @@
         {{figura:telegramma}}
         <p>Two choices in each interval give 2 × 2 × 2 × 2 × 2 = 32 sequences. Another five ticks bring the repertoire to 32 × 32 = 1,024 sequences. The time has doubled while the number of possible messages has grown by a factor of thirty-two. In 1928 Ralph Hartley proposed taking the logarithm of the number of possibilities to obtain a measure that would grow in proportion to the duration of a transmission under these conditions.</p>
         <p>Twenty years later, in <i>A Mathematical Theory of Communication</i>, Claude Shannon also considered the unequal frequencies of messages and the dependencies between successive symbols. He recognised in his measure of uncertainty a form familiar from statistical mechanics. We can examine the extent of that kinship by following a measurement from the instrument that records it to the person who reads the report.</p>
+      </section>
+      <section id="mneme">
+        <h2>The archive of Eidra</h2>
+        <p>Of the institutions that survived the dissolution of the government of the Inner Worlds, the longest lived was the weather office of a small moon called Eidra. On the evening the last governor sailed for the capital, the keeper of the Nereide-7 lighthouse wondered where to send the day’s observations. Pending further instructions, he addressed them as usual to Mneme, the great wheel that passed twice a day above the harbour. The operators in the towers of Helion-9 and on the plateau of Vesper-3 did the same.</p>
+        {{figura:mneme}}
+        <p>By the time the cities had drawn up laws of their own, the instructions had yet to arrive. Each city, however, had an interest in knowing how much rain had fallen in the other territories, since the division of the water depended on it. They agreed to keep Mneme in orbit and to share the expense in proportion to the space their respective records occupied in the vaults of the ring.</p>
+        <p>Under the first water compact, the keeper at Helion-9 had to wait until the morning after the first rain of the month before raising the sluice gate. A curious piece of evidence had survived from those early days. Every year at dawn on the thirteenth day the children of the glasshouse district launched little paper boats to commemorate the first opening of the gate.</p>
+        {{figura:chiuse}}
+        <p>When the compact came up for renewal, the glasshouse delegates cited that first opening as a precedent. They claimed the right to draw water on the thirteenth whatever the weather. The reservoir delegates held that it must already have rained. In answer to the Council’s inquiry the archive supplied the total number of rainy days in that thirty-day month. There had been one.</p>
         <h3>The records at Nereide-7 and Helion-9</h3>
-        <p>Our imaginary stations allow just two entries, “rain” and “sun”. The mechanism that produces this sequence of reports, together with its probability law, is a <strong>source</strong>. On average it rains on one day in two at Nereide-7 and one in a hundred at Helion-9. For the time being we shall take successive days to be independent and assume that both operators and the recipient know the respective probabilities.</p>
+        <p>To trace the history of the missing entry we must go back to the days when the cities were deciding their shares of the expense. Only two entries were allowed in the evening report, “rain” and “sun”. The mechanism that produces this sequence of reports, together with its probability law, is a <strong>source</strong>. On average it rains on one day in two at Nereide-7 and one in a hundred at Helion-9. For the time being we shall take successive days to be independent and assume that both operators and the recipient know the respective probabilities.</p>
         <figure class="panel" id="climi">
           <div class="strip">Probability in 100 squares <span class="position">Each square represents 1%</span></div>
           <div class="atlas">
@@ -66,7 +77,7 @@
           <div class="tools pad js" aria-label="Message received" role="group"><button data-weather="rain" aria-pressed="true">It is raining today</button><button data-weather="sun" aria-pressed="false">It is sunny today</button></div>
           <figcaption id="atlas-text" aria-live="polite">Blue squares represent rain and amber squares sunshine. In Helion-9 only one in a hundred is blue. The squares illustrate probability, without specifying the order of the days.</figcaption>
         </figure>
-        <p>A farmer whose fields are at Nereide-7 may care chiefly about the first dispatch. Our calculation concerns the rarity of the news for someone who already knows the climate. We can study this property of a weather report and of an instrument reading by the same means.</p>
+        <p>A Nereide-7 fisherman who had laid his nets out to dry had excellent reasons to care about rain at the harbour and little reason to take an interest in a shower at Helion-9. The clerk at Mneme, who had to find room for every report, had an interest in how often each item of news recurred. His was the problem Shannon had singled out in the study of communication.</p>
       </section>
       <section id="bit">
         <h2>Measuring a choice</h2>
@@ -163,6 +174,7 @@
       </section>
       <section id="microstati">
         <h2>Six ways to obtain the same reading</h2>
+        <p>For over a century the monthly summaries at Mneme had served students of the climate well. The Council’s inquiry revealed a limitation. Thirty different diaries agreed with a total of one rainy day, just as many arrangements of the molecules of a body can agree with a single temperature reading. A small experiment brings out the resemblance between the two problems.</p>
         <p>Let us return to the thermometer problem on a scale small enough to draw every component. Four idealised magnets are fixed to a bench, numbered from left to right. Each has two possible orientations. We shall write 1 for an upward arrow and 0 for a downward arrow. We neglect interactions between the magnets and assume that, in the absence of an external field, their orientations at equilibrium are independent and equally likely.</p>
         {{figura:magneti}}
         <p>A photograph on which we can read all four arrows records a <strong>microstate</strong> of the model. A second instrument has a single pointer which indicates how many magnets point upwards. Call its reading <i>K</i>. When the pointer reads two, the photograph might show 1100, 1010, or any of the four other arrangements with two ones. These six photographs belong to the same <strong>macrostate</strong>, defined by the instrument reading.</p>
@@ -227,7 +239,8 @@
       </section>
       <section id="laboratorio">
         <h2>From a probability law to a diary</h2>
-        <p>At Vesper-3, the third station in the network, rain falls on one day in four on average. Its report has exactly the distribution of the arrow in the field of the preceding example. Each occurrence of rain carries two bits and each sunny day log₂(4/3) ≈ 0.415 bits. Weighting by the respective probabilities gives about 0.811 bits per observation. Both experiments yield this value even though the probabilities arise for quite different reasons.</p>
+        <p>On the plateau of Vesper-3 rain falls on one day in four on average. Its report has exactly the distribution of the arrow in the field of the preceding example. Each occurrence of rain carries two bits and each sunny day log₂(4/3) ≈ 0.415 bits. Weighting by the respective probabilities gives about 0.811 bits per observation. Both experiments yield this value even though the probabilities arise for quite different reasons.</p>
+        <p>The settlement plans drawn up by the Water Office of the Inner Worlds allowed Vesper-3 two thousand five hundred rainy days in every ten thousand. The figure passed from one plan to the next. In dry years the settlers cited it in support of their claims for a reduction in rents. The Office had multiplied the probability of one quarter by the number of days. The result was an average over many possible histories of the colony. The people of Vesper-3 lived through just one of them.</p>
         <figure class="panel" id="weather">
           <div class="strip">Uncertainty before the message</div>
           <div class="pad js">
@@ -280,6 +293,11 @@
       </section>
       <section id="compressione">
         <h2>Sending the record</h2>
+        <p>It was the delegation from Helion-9 that had proposed keeping a monthly count of rainy days at Mneme. Their engineers needed the figure to plan the size of the reservoirs. When it was pointed out that the sequence of events would be lost, the delegates replied that no engineer of theirs had ever asked for it.</p>
+        {{figura:sommario}}
+        <p>Suppose successive days are independent and the climate is constant. Choose any one day of the month. The probability of rain on that day and sunshine on the other twenty-nine is 0.01 × 0.99<sup>29</sup>. The product is the same wherever the chosen day falls. Given that it rained just once, each of the thirty diaries therefore has probability 1/30. Writing <i>D</i> for the date and <i>K</i> for the number of rainy days, the uncertainty remaining in the case before the Council is</p>
+        <div class="eq">H(D | K = 1) = log₂ 30 ≈ 4.907 bits</div>
+        <p>The summary has erased precisely the distinction between these diaries. It would have been possible to save space while retaining the means of reconstructing every one of them. We can work out the cost of a simple scheme that also covers months in which it rains more than once.</p>
         <p>The Helion-9 office could reserve one digit for each day, writing zero for sunshine and one for rain. Even a month of uninterrupted sunshine would then cost thirty digits. Instead, we agree with the recipient that an initial zero means “thirty days of sunshine”. If the record contains at least one rainy day, the operator sends a one followed by the complete record.</p>
         {{figura:calendario}}
         <figure class="panel" id="codebook">
@@ -343,11 +361,12 @@
       </section>
       <section id="modelli">
         <h2>The price of a prediction</h2>
-        <p>Two new call signs appear in the duty log at Helion-9, <strong>Nyx</strong> and <strong>Kade</strong>. Nyx, who spent years at the Nereide-7 lighthouse, prepares her code on the assumption of two equally probable outcomes. Kade has consulted earlier records and gives rain a probability of one in a hundred. To conduct the comparison free of the rounding involved in codewords, we charge each operator the ideal cost of the observed outcome under the forecast made in advance. We shall again assume a perfect line.</p>
+        <p>In the sixth year of home rule the cost of storage was the subject of a long dispute among the cities. The surviving papers include an account of a trial entrusted to two operators at Helion-9, <strong>Nyx</strong> and <strong>Kade</strong>. Nyx, who spent years at the Nereide-7 lighthouse, prepares her code on the assumption of two equally probable outcomes. Kade has consulted earlier records and gives rain a probability of one in a hundred. To conduct the comparison free of the rounding involved in codewords, we charge each operator the ideal cost of the observed outcome under the forecast made in advance. We shall again assume a perfect line.</p>
+        {{figura:cabina}}
         <p>It rains on their first day. Nyx spends one bit and Kade almost seven. A long spell of sunshine follows, during which each new entry costs Nyx one bit and Kade only 0.0145. By the end of day seven Kade’s bill, about 6.73 bits, has fallen below Nyx’s.</p>
         {{figura:conti}}
         <figure class="panel" id="sfida">
-          <div class="strip">The bills account <span class="position" id="contest-label">Day 1</span></div>
+          <div class="strip">The two accounts <span class="position" id="contest-label">Day 1</span></div>
           <div class="pad">
             <div class="contestant"><span>Nyx · 50% rain</span><b id="bill-a">1 bit</b></div>
             <div class="balance"><i id="bar-a"></i></div>
@@ -472,7 +491,31 @@
           <div class="eq">Q(a,b) = Q(a) Q(b | a)<br>−log₂ Q(a,b) = −log₂ Q(a) − log₂ Q(b | a)</div>
           <p>Applying the rule to each new word gives the cost of the entire sequence. Division by the number of tokens scored gives the mean loss <i>b</i> in bits per token. Perplexity <i>2<sup>b</sup></i> is the number of equally probable alternatives that would yield the same mean cost. Comparing models requires the same test text and comparable counting units.</p>
         </details>
-        <p>At the beginning of the chapter the operator could count the available signals before learning the language of the dispatches. To economise in sending a text, the operator now has reason to exploit what earlier words tell us about their successors. Conditional probability also serves the recipient who wishes to reason back from a report to the phenomenon that produced it. This is the problem of <a href="../inferenza/">inference</a> taken up in the next chapter.</p>
+        <p>The weather offices of Eidra had a much smaller vocabulary. Yet even here there was a distinction that the designers of Mneme came to appreciate too late. One could forecast the average cost of a century of observations with great precision and have lost the means of saying what had happened on a particular day of that century.</p>
+      </section>
+      <section id="nastro">
+        <h2>The sluice register</h2>
+        <p>The Council’s first useful lead came from a note in the margin of Nyx’s report. In drawing up the accounts for the trial she had charged the office at Vesper-3 for the supply of tapes to the date recorders at the sluices. That office had been responsible for servicing the instruments since before home rule. Once a year it collected the used tapes to check the running of the clocks. At Vesper-3 a weather report could be discarded, but a calibration tape had to be kept for the life of the supply contract. The Council learnt with some surprise that the contract was still in force.</p>
+        <p>At the first rain of each month the instrument at Helion-9 stamped a number on its tape. It gave the count of whole days since the beginning of the month. It recorded zero on the first day and twenty-nine on the last. Five binary digits were reserved for each date, enough to distinguish thirty-two possibilities. Two numbers, thirty and thirty-one, went unused.</p>
+        <p>Of the thirty dates consistent with the summary, twelve would support the reservoir delegates’ account. If it had rained on any day from the first to the twelfth, the keeper would have been entitled to open the gate on the morning of the thirteenth under the rain clause. Reading from left to right, the five positions have weights 16, 8, 4, 2 and 1. Each time a one appears, add the weight of its position to the count of elapsed days.</p>
+        <figure class="panel" id="datario">
+          <div class="strip">The Helion-9 register <span id="archive-prefix" class="position" aria-live="polite" aria-atomic="true">·····</span></div>
+          <div class="pad">
+            <div class="js"><label for="archive-sample">Record</label><select id="archive-sample"><option value="12">The sluice tape</option><option value="8">Trial for day 8</option><option value="23">Trial for day 23</option></select></div>
+            <div class="archive-month js" aria-hidden="true"></div>
+            <div class="tools js"><button id="archive-back">Back</button><button class="primary" id="archive-next">Read one digit</button><button id="archive-reset">Start over</button></div>
+            <div class="archive-result" role="status" aria-atomic="true">
+              <p id="archive-candidates">Possible days range from 1 to 30. The remaining uncertainty is 4.907 bits.</p>
+              <p id="archive-verdict">In 12 cases out of 30 the rain falls before day 13.</p>
+            </div>
+          </div>
+          <figcaption>Dates still possible remain highlighted. The double rule after day 12 marks the distinction the Council cares about. Reading can stop as soon as every remaining date gives the same answer.</figcaption>
+        </figure>
+        <p>The first two digits, 01, left the dates from the ninth to the sixteenth open. When the third lamp stayed dark, the eight days dwindled to four, from the ninth to the twelfth. The clerk could now draw up the minutes, although two digits had yet to be read and the uncertainty about the date still amounted to log₂ 4 = 2 bits.</p>
+        {{figura:nastro}}
+        <p>The tape read 01011. Adding 8 + 2 + 1 gave eleven whole days elapsed. It had rained at Helion-9 on the twelfth day and the keeper had raised the gate the following morning. The original opening complied with the compact. To obtain water on a fixed date the glasshouse delegates would have to negotiate a new clause.</p>
+        <p>The minutes for that year give the dispatch in full. The clerk, who could have managed with the first three digits, took care to enter the last two as well. A plan of the canal accompanies the copy sent to the schools of the glasshouse district. It marks the spot where the children used to launch their paper boats.</p>
+        <p>The Council’s conclusion rests on the assumption that the recorder worked properly. Had condensation occasionally closed the contact, even a faultless reading of the tape would leave some doubt about the rain. Reasoning from an instrument reading back to the event that might have produced it is the problem of <a href="../inferenza/">inference</a> that we shall take up in the next chapter.</p>
       </section>
       <section id="verifica">
         <h2>Problems on records and signals</h2>
@@ -515,7 +558,7 @@
           <p><a href="../mathematica/#voce-sorpresa">Glossary entry</a> · <a href="../mathematica/#logaritmi">Logarithms</a></p>
         </div>
         <h3>Historical notes and reading</h3>
-        <p>The stations at Nereide-7, Helion-9 and Vesper-3, the operators Nyx and Kade, the magnetic bench and the two-part dispatch were devised for this chapter. The original works allow us to compare the problems from which physicists and engineers set out.</p>
+        <p>Eidra, the archive of Mneme and the water dispute belong to the story. The records of Nyx and Kade and the magnetic bench were also devised for this chapter. The documents below allow us to compare the problems from which physicists and engineers set out.</p>
         <ul class="sources">
           <li>R. Clausius, <a href="{{fonte:clausius}}">writings on the theory of heat</a>. The second excerpt, from 1865, introduces the name “entropy”.</li>
           <li>L. Boltzmann, <a href="{{fonte:boltzmann}}">the 1877 paper on the second law and probability</a>, translated by K. Sharp and F. Matschinsky. Compare the counting argument in Section I with the thermodynamic interpretation in Section V.</li>

@@ -4,7 +4,7 @@ Generato da `npm run inventory`. Le parti seguono il [progetto del libro](CURRIC
 
 ## Consistenza di una edizione
 
-Le due lingue hanno ciascuna una pagina iniziale, 14 capitoli e 7 percorsi complementari. I testi includono 84 esercizi di capitolo, 21 copertine e 37 figure interne. Ogni edizione offre 56 laboratori del libro e 20 complementari, per un totale di 76 con altrettante schede In bit. I 7 approfondimenti propongono 21 casi riproducibili.
+Le due lingue hanno ciascuna una pagina iniziale, 14 capitoli e 7 percorsi complementari. I testi includono 84 esercizi di capitolo, 21 copertine e 42 figure interne. Ogni edizione offre 56 laboratori del libro e 20 complementari, per un totale di 76 con altrettante schede In bit. I 7 approfondimenti propongono 21 casi riproducibili.
 
 La macchina ripropone bayes, regressione, alberi, gruppi, cnn, attenzione, completa. Il conteggio li include una volta sola. L’identificatore `vettori` indica due lezioni autonome, sugli embedding in `strati` e sulle matrici in `mathematica`. Per i rimandi si usa la coppia pagina e identificatore.
 
@@ -14,7 +14,7 @@ I confronti statici derivati dalle simulazioni riguardano bayes, mutua, teste, a
 
 | Pagina | Laboratori nel registro | Figure interne | Misure in bit |
 | --- | --- | --- | --- |
-| [Informazione, sorpresa ed entropia](https://marzione00.github.io/Ars_Inferendi/informazione/) · [EN](https://marzione00.github.io/Ars_Inferendi/en/informazione/) | bit, entropia | calore, telegramma, scelta, gradini, contributi, magneti, molteplicita, registro, fluttuazioni, livelli, calendario, archivio, linea, conti, correzione, caratteri, accordo | — |
+| [Informazione, sorpresa ed entropia](https://marzione00.github.io/Ars_Inferendi/informazione/) · [EN](https://marzione00.github.io/Ars_Inferendi/en/informazione/) | bit, entropia | calore, telegramma, mneme, chiuse, scelta, gradini, contributi, magneti, molteplicita, registro, fluttuazioni, livelli, sommario, calendario, archivio, linea, cabina, conti, correzione, caratteri, accordo, nastro | — |
 
 ### 2 · Sorgenti e codici
 

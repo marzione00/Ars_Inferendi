@@ -1,3 +1,4 @@
+import { archiveDay } from './archivio.js';
 import { copy } from '../assets/i18n/calcoli.js';
 import { binaryEntropy as entropy, bits as surprise } from '../assets/common/informazione.js';
 
@@ -47,7 +48,7 @@ export function diary(samples, p) {
   return { sums, rain, news, h: entropy(p) };
 }
 export function month(wet) {
-  const raw = '0'.repeat(11) + (wet ? '1' : '0') + '0'.repeat(18);
+  const raw = '0'.repeat(archiveDay - 1) + (wet ? '1' : '0') + '0'.repeat(30 - archiveDay);
   return { raw, code: wet ? '1' + raw : '0' };
 }
 

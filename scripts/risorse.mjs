@@ -7,7 +7,9 @@ import { join } from 'node:path';
 export function resourceRevision() {
   const hash = createHash('sha256');
   for (const dir of ['assets', 'informazione', 'scripts/figure']) {
-    const files = readdirSync(dir, { recursive: true }).filter((name) => /\.m?js$/.test(name));
+    const files = readdirSync(dir, { recursive: true }).filter((name) =>
+      /\.(?:m?js|css)$/.test(name),
+    );
     for (const name of files.sort()) {
       hash.update(dir + '/' + name.replaceAll('\\', '/') + '\0');
       hash.update(readFileSync(join(dir, name))).update('\0');
@@ -21,7 +23,7 @@ export function resourceRevision() {
 export function versionResources(file, source, revision) {
   if (file.endsWith('.html')) {
     return source.replace(
-      /(?:\bsrc="[\w./-]+\.js|\b(?:href|src)="fig-[a-z-]+\.svg)(?=")/g,
+      /(?:\bsrc="[\w./-]+\.js|\bhref="[\w./-]+\.css|\b(?:href|src)="(?:fig-[a-z-]+|paesaggio)\.svg)(?=")/g,
       '$&?v=' + revision,
     );
   }

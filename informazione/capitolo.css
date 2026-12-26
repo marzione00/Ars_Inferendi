@@ -1227,3 +1227,54 @@ article figure.woodcut {
     font-size: 22pt;
   }
 }
+
+/* Sei giorni per riga. La doppia linea segue il dodicesimo. */
+#archive-prefix {
+  font: 600 1.15rem var(--mono);
+  letter-spacing: 0.22em;
+}
+.archive-month {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 5px;
+  margin: 1.15rem auto;
+  max-width: 430px;
+}
+.archive-month span {
+  font: 600 1rem/2 var(--mono);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  color: var(--cyan);
+  background: var(--cyan-bg);
+  border: 1px solid currentColor;
+}
+.archive-month span:nth-child(n + 13) {
+  color: var(--gold);
+  background: var(--gold-bg);
+}
+.archive-month::before {
+  content: '';
+  grid-column: 1 / -1;
+  grid-row: 3;
+  border-top: 3px double var(--soft);
+}
+.archive-month span.excluded {
+  color: var(--muted);
+  border-color: var(--line);
+  background: transparent;
+  text-decoration: line-through;
+  font-weight: normal;
+}
+.archive-result {
+  margin-top: 0.9rem;
+}
+#archive-verdict {
+  font-weight: 600;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .archive-month span {
+    transition:
+      color 0.2s,
+      background-color 0.2s;
+  }
+}

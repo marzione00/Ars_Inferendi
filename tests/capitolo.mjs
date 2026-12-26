@@ -1,3 +1,4 @@
+import { archiveCode, archiveDay, readArchive } from '../informazione/archivio.js';
 import { tokenReading } from '../informazione/esempi.js';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
@@ -128,6 +129,30 @@ near(tokenReading('il cane del vicino', 'abbaia').cost, 0.042798443, 1e-6);
 near(tokenReading('i cani del vicino', 'abbaia').cost, 8.98122619, 1e-6);
 assert.equal(tokenReading('il cane dei vicini del vicino', 'abbaia').top, '.');
 
+// Il datario numera da zero e scarta le due parole che non sono date.
+assert.equal(archiveCode(archiveDay), '01011');
+assert.equal(month(true).raw.indexOf('1') + 1, archiveDay);
+assert.throws(() => archiveCode(31), RangeError);
+assert.throws(() => readArchive(1, 6), RangeError);
+for (let day = 1; day <= 30; day++) {
+  for (let n = 0; n <= 5; n++) {
+    const { digits, candidates, allowed, uncertainty } = readArchive(day, n);
+    const width = 2 ** (5 - n),
+      start = Math.floor((day - 1) / width) * width;
+    const expected = Array.from({ length: Math.min(width, 30 - start) }, (_, i) => start + i + 1);
+    assert.deepEqual(candidates, expected);
+    assert.equal(digits.slice(n), '·'.repeat(5 - n));
+    assert.equal(allowed, expected.filter((d) => d <= 12).length);
+    near(uncertainty, Math.log2(expected.length));
+  }
+}
+assert.equal(readArchive(archiveDay, 2).allowed, 4);
+assert.deepEqual(readArchive(archiveDay, 3), {
+  digits: '010··',
+  candidates: [9, 10, 11, 12],
+  allowed: 4,
+  uncertainty: 2,
+});
 const page = new URL('../dist/informazione/index.html', import.meta.url);
 const html = readFileSync(page, 'utf8');
 const ids = Array.from(html.matchAll(/\bid="([^"]+)"/g), (m) => m[1]);
@@ -139,6 +164,7 @@ for (const [, url] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
 assert.equal((html.match(/data-ok/g) || []).length, 4);
 for (const id of [
   'lettura',
+  'mneme',
   'bit',
   'sorpresa',
   'entropia',
@@ -150,6 +176,7 @@ for (const id of [
   'modelli',
   'macchina',
   'parole',
+  'nastro',
   'verifica',
   'letture',
 ]) {
@@ -157,5 +184,5 @@ for (const id of [
 }
 assert.equal((html.match(/class="quiz" data-hint=/g) || []).length, 4);
 console.log(
-  'Capitolo 01 · 16 microstati, 101 canali, 8 percorsi, 101 probabilità, 10.000 estrazioni, due codifiche e 99 addestramenti verificati.',
+  'Capitolo 01 · 180 letture del datario, 16 microstati, 101 canali, 8 percorsi, 101 probabilità, 10.000 estrazioni, due codifiche e 99 addestramenti verificati.',
 );

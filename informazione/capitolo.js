@@ -1,4 +1,4 @@
-import { mountBench, mountReceiver } from './banco.js';
+import { mountBench, mountReceiver, mountArchive } from './banco.js';
 import { locale } from '../assets/i18n/locale.js';
 import { copy } from '../assets/i18n/capitolo.js';
 import { mountMachine } from './macchina.js';
@@ -351,4 +351,5 @@ illustrate(stop);
 
 mountBench({ play, stop });
 mountReceiver();
+mountArchive(stop);
 reader(stop, terms);

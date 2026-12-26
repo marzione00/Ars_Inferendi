@@ -3,12 +3,12 @@
     <div>
       <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; Capitolo 01</p>
       <h1>Informazione,<br><em>sorpresa ed entropia</em></h1>
-      <p class="ask">Il calore, il telegrafo e due stazioni meteorologiche</p>
-      <p class="lead">Ogni mattina il faro di Nereide-7 e le torri di Helion-9 trasmettono un bollettino di una sola parola. Per annunciare la pioggia i due telegrafisti battono lo stesso segnale, eppure chi tiene il registro delle due stazioni ha buone ragioni per attribuire a quelle notizie un peso diverso.</p>
+      <p class="ask">Gli annali di Mneme</p>
+      <p class="lead">Da centodiciassette anni le città di Eidra spedivano ogni sera il bollettino del tempo a un governo che aveva cessato di esistere. Quando il Consiglio delle Acque chiese all’archivio orbitale il diario di Helion-9 per il primo mese dell’autonomia, ricevette in risposta un numero solo.</p>
       <div class="tools"><a class="button primary" href="#lettura">Inizia a leggere</a><a class="button" href="#macchina">Prova la macchina</a></div>
     </div>
     <figure class="clima">
-      <img src="paesaggio.svg" width="640" height="286" alt="Il faro e le barche di Nereide-7 sotto la pioggia. A destra, le torri di Helion-9 al sole.">
+      <img src="paesaggio.svg" width="640" height="286" alt="Sotto il gigante ad anelli, il faro di Nereide-7 sul mare e la cittadella di Helion-9 sulle terrazze aride di Eidra.">
       <figcaption><div><strong>Nereide-7</strong><span>Pioggia nel <b>50%</b> dei giorni</span></div><div><strong>Helion-9</strong><span>Pioggia nell’<b>1%</b> dei giorni</span></div></figcaption>
     </figure>
   </header>
@@ -18,6 +18,7 @@
         <summary><span class="long-title">In questo capitolo</span><span class="short-title">Indice</span></summary>
         <nav aria-label="Indice">
           <a href="#lettura">Dal calore al telegrafo</a>
+          <a href="#mneme">L’archivio di Eidra</a>
           <a href="#bit">La scelta e il bit</a>
           <a href="#sorpresa">La sorpresa</a>
           <a href="#entropia">L’entropia di Shannon</a>
@@ -29,6 +30,7 @@
           <a href="#modelli">Il costo del modello</a>
           <a href="#macchina">La macchina dell’inferenza</a>
           <a href="#parole">La parola successiva</a>
+          <a href="#nastro">Il nastro della chiusa</a>
           <a href="#verifica">Esercizi</a>
           <a href="#letture">Problema e letture</a>
           <a href="../mathematica/">Mathematica</a>
@@ -55,8 +57,17 @@
         {{figura:telegramma}}
         <p>Con due scelte per ciascun intervallo si formano 2 × 2 × 2 × 2 × 2 = 32 sequenze. Altre cinque battute di orologio portano il repertorio a 32 × 32 = 1.024 sequenze. Il tempo è raddoppiato, mentre il numero dei messaggi possibili si è moltiplicato per trentadue. Per ottenere una misura che crescesse nella stessa proporzione del tempo, Ralph Hartley propose nel 1928 di prendere il logaritmo del numero di scelte possibili.</p>
         <p>Vent’anni dopo, nella <i>Teoria matematica della comunicazione</i>, Claude Shannon prese in esame anche le diverse frequenze con cui i messaggi si presentano e le dipendenze fra i simboli che li compongono. La misura di incertezza alla quale giunse aveva una forma che egli stesso riconobbe nella meccanica statistica. Per comprendere la portata di questa parentela conviene seguire una misura dal momento in cui lo strumento la registra fino a quando il destinatario ne legge il resoconto.</p>
+      </section>
+      <section id="mneme">
+        <h2>L’archivio di Eidra</h2>
+        <p>Fra le istituzioni che sopravvissero alla fine del governo dei Mondi Interni, la più longeva fu l’ufficio meteorologico di una piccola luna, Eidra. La sera in cui l’ultimo governatore s’imbarcò per la capitale, il guardiano del faro di Nereide-7 si domandò a chi dovesse ormai mandare le osservazioni della giornata. Nell’attesa di nuove disposizioni le trasmise, come d’abitudine, a Mneme, la grande ruota che passava due volte al giorno sopra il porto. Dalle torri di Helion-9 e dall’altopiano di Vesper-3 fecero altrettanto.</p>
+        {{figura:mneme}}
+        <p>Le disposizioni tardarono tanto che le città finirono per darsi leggi proprie. Per regolare la distribuzione dell’acqua, tuttavia, ciascuna aveva interesse a conoscere le piogge cadute nei territori delle altre. Convennero perciò di mantenere in funzione Mneme, dividendosi la spesa in ragione dello spazio che i rispettivi registri avrebbero occupato nei depositi dell’anello.</p>
+        <p>Il primo patto delle acque autorizzava il custode di Helion-9 a sollevare la paratoia del bacino soltanto a partire dal mattino successivo alla prima pioggia del mese. Dell’antica usanza sopravviveva una testimonianza singolare. Ogni anno, all’alba del tredicesimo giorno, i ragazzi delle serre mettevano in acqua piccole imbarcazioni di carta, a ricordo della prima apertura della chiusa.</p>
+        {{figura:chiuse}}
+        <p>Alla vigilia del rinnovo del patto, i delegati delle serre invocarono quella prima apertura come precedente per ottenere l’acqua il giorno tredici, qualunque fosse stato il tempo. I delegati del bacino sostennero che doveva aver già piovuto. Alla richiesta del Consiglio, l’archivio restituì il totale delle giornate di pioggia in quel mese di trenta giorni. Ce n’era stata una.</p>
         <h3>I registri di Nereide-7 e di Helion-9</h3>
-        <p>Le nostre stazioni immaginarie ammettono soltanto due voci, «pioggia» e «sole». Questo bollettino, considerato insieme alla legge con cui si succedono le sue voci, costituisce una <strong>sorgente</strong>. A Nereide-7 piove, in media, un giorno su due, a Helion-9 uno su cento. Per ora supporremo che le giornate siano indipendenti e che entrambe le stazioni conoscano, come il destinatario, le probabilità del proprio clima.</p>
+        <p>Quando le città si accordarono sulla ripartizione delle spese, il bollettino della sera ammetteva due sole voci, «pioggia» e «sole». Questo bollettino, considerato insieme alla legge con cui si succedono le sue voci, costituisce una <strong>sorgente</strong>. A Nereide-7 piove, in media, un giorno su due, a Helion-9 uno su cento. Per ora supporremo che le giornate siano indipendenti e che entrambe le stazioni conoscano, come il destinatario, le probabilità del proprio clima.</p>
         <figure class="panel" id="climi">
           <div class="strip">La probabilità in 100 posti <span class="position">Ogni posto vale l’1%</span></div>
           <div class="atlas">
@@ -66,7 +77,7 @@
           <div class="tools pad js" aria-label="Messaggio ricevuto" role="group"><button data-weather="rain" aria-pressed="true">Oggi piove</button><button data-weather="sun" aria-pressed="false">Oggi c’è il sole</button></div>
           <figcaption id="atlas-text" aria-live="polite">In azzurro i casi di pioggia, in ambra quelli di sole. A Helion-9 la pioggia occupa un solo posto su cento. I quadrati rappresentano probabilità, non un calendario.</figcaption>
         </figure>
-        <p>Un agricoltore che abbia i campi a Nereide-7 può attribuire importanza soprattutto al primo dispaccio. Il calcolo che ci occupa riguarda un’altra proprietà del messaggio, la rarità della notizia per chi conosce già il clima. Questa precisazione consente di studiare insieme il bollettino meteorologico e l’indicazione di uno strumento fisico.</p>
+        <p>Un pescatore di Nereide-7 che avesse steso ad asciugare le reti avrebbe avuto ottime ragioni per curarsi della pioggia al porto e per disinteressarsi di quella caduta a Helion-9. Il contabile di Mneme, che doveva trovare posto per tutti i bollettini, aveva invece interesse a sapere quanto spesso si ripetesse ciascuna notizia. A lui si presentava il problema che Shannon aveva isolato nello studio della comunicazione.</p>
       </section>
       <section id="bit">
         <h2>La misura di una scelta</h2>
@@ -163,6 +174,7 @@
       </section>
       <section id="microstati">
         <h2>Sei modi di ottenere la stessa lettura</h2>
+        <p>Per oltre un secolo il sommario di Mneme aveva servito egregiamente chi studiava il clima. La domanda del Consiglio ne mise in luce un limite. Al totale di una giornata piovosa corrispondevano trenta diari differenti, proprio come a una stessa temperatura possono corrispondere molte disposizioni delle molecole. La somiglianza fra i due problemi appare con particolare chiarezza in un esperimento di piccole dimensioni.</p>
         <p>Torniamo al problema del termometro, riducendo il numero dei componenti fino a poterli disegnare tutti. Sul banco sono fissati quattro piccoli magneti ideali, numerati da sinistra a destra, ciascuno dei quali ammette due orientamenti. La freccia verso l’alto varrà 1 e quella verso il basso 0. Trascuriamo le interazioni fra i magneti e, in assenza di campo esterno, supponiamo che all’equilibrio i due orientamenti siano equiprobabili e indipendenti.</p>
         {{figura:magneti}}
         <p>Una fotografia che permetta di leggere separatamente le frecce descrive un <strong>microstato</strong> del nostro modello. Un secondo strumento ha una sola lancetta, che indica quanti magneti sono rivolti verso l’alto. Chiameremo <i>K</i> questa lettura. Se la lancetta segna due, la fotografia potrebbe mostrare 1100, oppure 1010, oppure ancora una delle altre quattro disposizioni con due unità. Le sei fotografie hanno in comune il medesimo <strong>macrostato</strong>, definito dalla lettura dello strumento.</p>
@@ -227,7 +239,8 @@
       </section>
       <section id="laboratorio">
         <h2>Dalla legge di probabilità al diario</h2>
-        <p>A Vesper-3, la terza stazione della rete, piove in media un giorno su quattro. Il bollettino di questa stazione ha la stessa distribuzione della freccia sottoposta al campo dell’esempio precedente. A ogni pioggia spettano due bit, a ogni giornata serena log₂(4/3) ≈ 0,415 bit. Moltiplicando per le rispettive probabilità si ottengono circa 0,811 bit per osservazione. Il valore è comune ai due esperimenti pur essendo assai diverse le ragioni che determinano le probabilità.</p>
+        <p>Sull’altopiano di Vesper-3 piove in media un giorno su quattro. Il bollettino di questa stazione ha la stessa distribuzione della freccia sottoposta al campo dell’esempio precedente. A ogni pioggia spettano due bit, a ogni giornata serena log₂(4/3) ≈ 0,415 bit. Moltiplicando per le rispettive probabilità si ottengono circa 0,811 bit per osservazione. Il valore è comune ai due esperimenti pur essendo assai diverse le ragioni che determinano le probabilità.</p>
+        <p>Nei piani di popolamento dei Mondi Interni, la Direzione delle Acque aveva assegnato a Vesper-3, per ogni diecimila giorni, duemilacinquecento giornate di pioggia. La cifra passò di piano in piano, e se ne fecero forti i coloni che reclamavano una riduzione dei canoni nelle annate asciutte. Nel calcolo della Direzione si era moltiplicata la probabilità di un quarto per il numero dei giorni. La cifra così ottenuta esprimeva una media su molte storie possibili della colonia. Di quelle storie, gli abitanti di Vesper-3 ne vivevano una sola.</p>
         <figure class="panel" id="weather">
           <div class="strip">L’incertezza prima del messaggio</div>
           <div class="pad js">
@@ -280,6 +293,11 @@
       </section>
       <section id="compressione">
         <h2>La spedizione del registro</h2>
+        <p>Era stata la delegazione di Helion-9 a proporre che Mneme conservasse, per ogni mese, il numero delle giornate piovose. Le occorreva quel dato per dimensionare i bacini. A chi obiettava che in tal modo si sarebbe perduta la successione degli avvenimenti, i delegati avevano risposto che nessuno dei loro ingegneri ne aveva mai fatto richiesta.</p>
+        {{figura:sommario}}
+        <p>Supponiamo ancora che le giornate siano indipendenti e il clima costante. Scegliamo una data del mese. La probabilità che piova in quella data e che gli altri ventinove giorni siano sereni vale 0,01 × 0,99<sup>29</sup>. Il prodotto è lo stesso per tutte le posizioni. Sapendo che ha piovuto una sola volta, ciascuno dei trenta diari ha dunque probabilità 1/30. Se <i>D</i> indica la data e <i>K</i> il numero di giorni di pioggia, l’incertezza rimasta nel caso sottoposto al Consiglio è</p>
+        <div class="eq">H(D | K = 1) = log₂ 30 ≈ 4,907 bit</div>
+        <p>Il sommario ha cancellato proprio la distinzione fra questi diari. Sarebbe stato possibile risparmiare spazio conservando la facoltà di ricostruirli tutti. Vediamo quanto sarebbe costata una prima soluzione, applicabile anche ai mesi in cui piove più volte.</p>
         <p>L’ufficio di Helion-9 potrebbe riservare una cifra a ciascun giorno del mese, ponendo zero per il sole e uno per la pioggia. Si spenderebbero trenta cifre anche per dire che il tempo è rimasto sempre sereno. Concordiamo invece con il destinatario che uno zero in apertura significhi «trenta giorni di sole» e che, quando il registro contiene almeno una giornata piovosa, lo preceda un uno e lo si trasmetta per intero.</p>
         {{figura:calendario}}
         <figure class="panel" id="codebook">
@@ -343,7 +361,8 @@
       </section>
       <section id="modelli">
         <h2>Il prezzo di una previsione</h2>
-        <p>Nel registro di servizio di Helion-9 compaiono due nuovi nominativi, <strong>Nyx</strong> e <strong>Kade</strong>. Nyx, che ha lavorato per anni al faro di Nereide-7, prepara il codice sulla base di due esiti equiprobabili. Kade ha consultato i vecchi registri e assegna alla pioggia una probabilità di un centesimo. Per seguire il confronto senza dipendere dagli arrotondamenti delle parole di codice, addebiteremo a ciascuno il costo ideale dell’esito osservato, calcolato con la previsione che aveva formulato in anticipo. Supporremo di nuovo che la linea sia perfetta.</p>
+        <p>Nel sesto anno dell’autonomia il costo dei depositi fu oggetto di una lunga controversia fra le città. Fra i documenti di quel tempo si conserva il resoconto di una prova affidata a due telegrafisti di Helion-9, <strong>Nyx</strong> e <strong>Kade</strong>. Nyx, che ha lavorato per anni al faro di Nereide-7, prepara il codice sulla base di due esiti equiprobabili. Kade ha consultato i vecchi registri e assegna alla pioggia una probabilità di un centesimo. Per seguire il confronto senza dipendere dagli arrotondamenti delle parole di codice, addebiteremo a ciascuno il costo ideale dell’esito osservato, calcolato con la previsione che aveva formulato in anticipo. Supporremo di nuovo che la linea sia perfetta.</p>
+        {{figura:cabina}}
         <p>Il loro primo giorno di servizio piove. Nyx spende un bit, Kade quasi sette. Segue un lungo periodo di bel tempo, durante il quale ogni nuova registrazione costa a Nyx un bit e a Kade appena 0,0145. Già alla fine del settimo giorno il conto di Kade, circa 6,73 bit, è inferiore a quello di Nyx.</p>
         {{figura:conti}}
         <figure class="panel" id="sfida">
@@ -472,7 +491,31 @@
           <div class="eq">Q(a,b) = Q(a) Q(b | a)<br>−log₂ Q(a,b) = −log₂ Q(a) − log₂ Q(b | a)</div>
           <p>Applicando la regola a ogni nuova parola si ottiene il costo dell’intera sequenza. Dividendo per il numero dei token valutati si ricava la perdita media <i>b</i> in bit per token. La perplessità <i>2<sup>b</sup></i> è il numero di alternative equiprobabili che darebbero lo stesso costo medio. Per confrontare due modelli occorrono lo stesso testo di prova e unità di conteggio confrontabili.</p>
         </details>
-        <p>All’inizio del capitolo il telegrafista poteva calcolare il proprio repertorio prima di conoscere la lingua dei dispacci. Per risparmiare nella trasmissione di un testo gli conviene ora tener conto di quanto le parole già ricevute permettano di prevedere le successive. La stessa probabilità condizionata serve al destinatario che, letto il bollettino, voglia risalire al fenomeno che lo ha prodotto. È il problema dell’<a href="../inferenza/">inferenza</a> al quale è dedicato il prossimo capitolo.</p>
+        <p>Il linguaggio dei bollettini di Eidra era assai più povero di quello di queste frasi. Eppure anche nel suo piccolo repertorio vi era una distinzione di cui i progettisti di Mneme si erano accorti troppo tardi. Si poteva prevedere con grande precisione la spesa media di un secolo d’osservazioni e aver perduto la possibilità di dire che cosa fosse accaduto in un certo giorno di quel secolo.</p>
+      </section>
+      <section id="nastro">
+        <h2>Il nastro della chiusa</h2>
+        <p>Fu una nota a margine del resoconto di Nyx a mettere il segretario del Consiglio sulle tracce della data perduta. Nel registrare le spese della prova, la telegrafista aveva addebitato all’ufficio di Vesper-3 la fornitura dei nastri per i datari delle chiuse. Fin dai tempi dei Mondi Interni quell’ufficio provvedeva alla manutenzione degli strumenti e ritirava ogni anno i nastri usati per controllare la marcia degli orologi. A Vesper-3 i bollettini si potevano anche distruggere, ma un nastro di collaudo si doveva conservare finché avesse avuto corso il contratto di fornitura. Il Consiglio apprese con qualche meraviglia che quel contratto era tuttora in vigore.</p>
+        <p>Il datario di Helion-9 scattava alla prima pioggia del mese, imprimendo sul nastro il numero dei giorni interi trascorsi dall’inizio del mese. Per il primo giorno segnava dunque zero, per l’ultimo ventinove. A ciascuna data erano riservate cinque cifre binarie, che permettevano di distinguere trentadue casi. I due numeri eccedenti, trenta e trentuno, rimanevano inutilizzati.</p>
+        <p>Dei trenta giorni compatibili con il sommario, dodici avrebbero dato ragione ai delegati del bacino. Se la data fosse caduta fra il primo e il dodicesimo giorno, al mattino del tredici il custode avrebbe già potuto aprire la chiusa in virtù della pioggia. Si legge il nastro da sinistra a destra. Alle cinque posizioni corrispondono, nell’ordine, i valori 16, 8, 4, 2 e 1. Ogni volta che si incontra un uno si aggiunge il valore della posizione al conto dei giorni trascorsi.</p>
+        <figure class="panel" id="datario">
+          <div class="strip">Il datario di Helion-9 <span id="archive-prefix" class="position" aria-live="polite" aria-atomic="true">·····</span></div>
+          <div class="pad">
+            <div class="js"><label for="archive-sample">Documento</label><select id="archive-sample"><option value="12">Nastro della chiusa</option><option value="8">Prova del giorno 8</option><option value="23">Prova del giorno 23</option></select></div>
+            <div class="archive-month js" aria-hidden="true"></div>
+            <div class="tools js"><button id="archive-back">Indietro</button><button class="primary" id="archive-next">Leggi una cifra</button><button id="archive-reset">Da capo</button></div>
+            <div class="archive-result" role="status" aria-atomic="true">
+              <p id="archive-candidates">Giorni possibili da 1 a 30. Incertezza residua di 4,907 bit.</p>
+              <p id="archive-verdict">In 12 casi su 30 la pioggia precede il giorno 13.</p>
+            </div>
+          </div>
+          <figcaption>Le date ancora possibili rimangono in rilievo. La doppia linea dopo il giorno 12 separa le due risposte che interessano al Consiglio. Si può interrompere la lettura appena tutte le date rimaste danno la stessa risposta.</figcaption>
+        </figure>
+        <p>Le prime due cifre, 01, lasciavano aperte le date dal 9 al 16. Quando la terza lampada rimase spenta, gli otto giorni si ridussero a quattro, dal 9 al 12. Il segretario poté allora stendere il verbale, benché restassero da leggere due cifre e l’incertezza sulla data fosse ancora di log₂ 4 = 2 bit.</p>
+        {{figura:nastro}}
+        <p>Il nastro recava 01011. All’inizio della giornata erano dunque trascorsi 8 + 2 + 1 = 11 giorni interi. A Helion-9 era piovuto il dodicesimo giorno, e il custode aveva sollevato la paratoia la mattina seguente. La vecchia apertura era dunque conforme al patto. Per ottenere l’acqua a una data fissa, i delegati delle serre avrebbero dovuto negoziare una clausola nuova.</p>
+        <p>Nei verbali di quell’anno è trascritto il dispaccio per intero. Il segretario, cui sarebbero bastate le prime tre cifre, volle che vi figurassero anche le ultime due. Alla copia destinata alle scuole delle serre è unita la pianta del canale con l’indicazione del punto dal quale si usava mettere in acqua le barche di carta.</p>
+        <p>La conclusione del Consiglio presuppone che il datario funzionasse a dovere. Se il contatto scattava talvolta per la condensa, anche una lettura impeccabile del nastro lasciava un dubbio sulla pioggia. Risalire dall’indicazione dello strumento al fenomeno che può averla prodotta è il problema dell’<a href="../inferenza/">inferenza</a> che incontreremo nel prossimo capitolo.</p>
       </section>
       <section id="verifica">
         <h2>Esercizi sul registro e sulla linea</h2>
@@ -515,7 +558,7 @@
           <p><a href="../mathematica/#voce-sorpresa">Termine nel glossario</a> · <a href="../mathematica/#logaritmi">Logaritmi</a></p>
         </div>
         <h3>Note storiche e letture</h3>
-        <p>Le stazioni di Nereide-7, Helion-9 e Vesper-3, i telegrafisti Nyx e Kade, il banco dei magneti e il dispaccio in due parti sono esempi costruiti per questo capitolo. I testi originali consentono di confrontare le diverse domande da cui presero le mosse i fisici e gli ingegneri.</p>
+        <p>Eidra, l’archivio di Mneme e la controversia delle acque appartengono al racconto. Anche i registri di Nyx e Kade e il banco dei magneti sono esempi costruiti per questo capitolo. I documenti che seguono consentono di confrontare le domande da cui presero le mosse i fisici e gli ingegneri.</p>
         <ul class="sources">
           <li>R. Clausius, <a href="{{fonte:clausius}}">scritti sulla teoria del calore</a>. Nel secondo estratto, del 1865, si trova la proposta del termine «entropia».</li>
           <li>L. Boltzmann, <a href="{{fonte:boltzmann}}">memoria del 1877 sul secondo principio e la probabilità</a>, traduzione di K. Sharp e F. Matschinsky. Nelle sezioni I e V si confrontino il conteggio delle disposizioni e la sua interpretazione termodinamica.</li>
