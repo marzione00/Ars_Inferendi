@@ -1,4 +1,5 @@
 import { locale, localize as t } from '../i18n/locale.js';
+import { mountDial } from './quadrante.js';
 import { relayChannel, inquiry, days, opening, evidenceSteps, threshold } from './calcoli.js';
 
 const percent = new Intl.NumberFormat(locale, { style: 'percent', maximumFractionDigits: 2 })
@@ -267,6 +268,7 @@ export function mountInquiry(stop) {
     ['ricezione', receiver],
     ['fascicolo', caseFile],
     ['officina', notebook],
+    ['quadrante', mountDial],
   ]) {
     const panel = document.getElementById(id);
     if (!panel) continue;

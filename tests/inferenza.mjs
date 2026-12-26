@@ -8,7 +8,8 @@ import {
   days,
   evidenceSteps,
 } from '../assets/inferenza/calcoli.js';
-import { binaryEntropy } from '../assets/common/informazione.js';
+import { compareCalibrations, distance, fisher } from '../assets/inferenza/geometria.js';
+import { binaryEntropy, binary, kl } from '../assets/common/informazione.js';
 
 function near(a, b, tolerance = 1e-11) {
   assert.ok(Math.abs(a - b) < tolerance, `${a} ≠ ${b}`);
@@ -114,4 +115,63 @@ near(threshold(6, 14).prediction, 7 / 22);
 near(threshold(0, 8).prediction, 0.1);
 console.log(
   'Capitolo 02 · 101 distribuzioni iniziali, 150 letture del fascicolo e 8 tarature verificate.',
+);
+
+// Confronto indipendente con la formula chiusa della binomiale e
+// con la variazione totale. La distanza rimane riferita a una prova.
+function mass(p, n, k) {
+  let coefficient = 1;
+  for (let i = 1; i <= k; i++) coefficient *= (n + 1 - i) / i;
+  return coefficient * p ** k * (1 - p) ** (n - k);
+}
+for (const n of [1, 25, 100]) {
+  for (let i = 1; i < 100; i++) {
+    const p = i / 100,
+      q = (100 - i) / 100;
+    const trial = compareCalibrations(p, q, n);
+    const pmf = trial.first;
+    pmf.forEach((v, k) => near(v, mass(p, n, k)));
+    near(
+      pmf.reduce((sum, v) => sum + v, 0),
+      1,
+    );
+    const tv = pmf.reduce((sum, v, k) => sum + Math.abs(v - trial.second[k]), 0) / 2;
+    near(trial.error, (1 - tv) / 2);
+    near(compareCalibrations(q, p, n).error, trial.error);
+    near(compareCalibrations(p, p, n).error, 0.5);
+    near(trial.arc, distance(p, q));
+    if (i !== 50) near(trial.arc, 2 * Math.acos(Math.sqrt(p * q) + Math.sqrt((1 - p) * (1 - q))));
+  }
+}
+for (const p of [0.01, 0.1, 0.25, 0.5, 0.75, 0.9, 0.99]) {
+  const h = 1e-5;
+  near(distance(p - h, p + h) / (2 * h), Math.sqrt(fisher(p)), 2e-6);
+  near(distance(p, 0.75), distance(1 - p, 0.25));
+  const local =
+    ((kl(binary(p), binary(p + h)) + kl(binary(p), binary(p - h))) * Math.LN2) / (h * h);
+  near(local / fisher(p), 1, 3e-6);
+}
+near(distance(0.25, 0.5), Math.PI / 6);
+near(distance(0.01, 0.06), 0.2945992840177759);
+near(distance(0.45, 0.5), 0.10016742116156);
+for (const [p, q, wrong] of [
+  [0.01, 0.06, 0.06799298946001839],
+  [0.45, 0.5, 0.3077640844994378],
+]) {
+  near(compareCalibrations(p, q, 100).error, wrong);
+  near(compareCalibrations(p, q, 1).error, 0.475);
+  const mid = compareCalibrations(p, q, 25).error;
+  assert.ok(wrong < mid && mid < 0.475);
+}
+for (const args of [
+  [0, 0.5, 1],
+  [0.3, 1, 1],
+  [0.15, 0.8, 0],
+  [0.5, 0.4, 101],
+  [0.2, 0.7, 1.5],
+]) {
+  assert.throws(() => compareCalibrations(...args), RangeError);
+}
+console.log(
+  'Fisher–Rao · 297 coppie di distribuzioni, distanza, errore medio e limite locale della divergenza verificati.',
 );

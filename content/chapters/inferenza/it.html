@@ -27,6 +27,7 @@
           <a href="#grafo">Un indizio indiretto</a>
           <a href="#inchiesta">Il fascicolo di Helion-9</a>
           <a href="#limiti">Imparare la taratura</a>
+          <a href="#fisher-rao">Geometria dell’informazione</a>
           <a href="#verifica">Esercizi</a>
           <a href="../mathematica/">Mathematica</a>
           <a href="../mathematica/#glossario">Glossario</a>
@@ -260,6 +261,69 @@
         </figure>
         <p>Per sei scatti su venti la previsione bayesiana con la distribuzione iniziale scelta è 7/22, circa il 31,82%. La stima che rende più probabile il registro osservato, detta di <strong>massima verosimiglianza</strong>, vale invece 6/20. È la stessa frequenza alla quale tendeva la macchina del primo capitolo, quando cercava di ridurre il costo medio della descrizione dei dati. Con venti silenzi consecutivi le due regole darebbero rispettivamente 1/22 e zero. Al primo scatto successivo la seconda previsione comporterebbe un costo ideale infinito.</p>
         <p>Il nuovo calcolo si riferisce a una prossima prova. Per rivedere la vicenda della chiusa tenendo conto anche dell’incertezza della taratura si dovrebbero considerare entrambi i tassi incogniti. Un solo apparecchio aveva attraversato quegli undici giorni, e una sua eventuale tendenza a scattare troppo spesso li avrebbe riguardati tutti. In tal caso si fa la media del prodotto delle verosimiglianze sull’incertezza dei parametri comuni. Sostituire in ogni fattore la rispettiva media potrebbe dare un altro risultato.</p>
+      </section>
+      <section id="fisher-rao">
+        <h2>La distanza fra due tarature</h2>
+        <p>Nel 1925 Ronald Fisher dedicò una memoria al problema di stabilire con quale precisione si potesse stimare una grandezza incognita a partire da un campione. Una parte della risposta dipende dalla sensibilità della legge delle osservazioni alle variazioni di quella grandezza. Vent’anni più tardi, Calyampudi Radhakrishna Rao riconobbe nella misura d’informazione di Fisher un modo per graduare una scala. Su quella scala si poteva misurare la distanza fra due leggi di probabilità.</p>
+        <p>Fra le carte della direttrice di Vesper-3 si conservava un foglio destinato agli apprendisti. In alto erano disegnati due relè, provvisti di un coperchio che nascondeva la vite di regolazione. Per ciascun relè il maestro sceglieva a sorte, con una moneta equa, una delle due posizioni segnate sulla vite. All’apprendista spettava di riconoscere la posizione dal numero di scatti ottenuti in cento prove indipendenti, tutte sotto la stessa pioggia artificiale.</p>
+        <p>Il primo relè scattava nell’1% oppure nel 6% delle prove, il secondo nel 45% oppure nel 50%. In entrambi i casi le due tarature differivano di cinque punti percentuali. Il maestro concedeva molto più tempo a chi riceveva il secondo relè.</p>
+        {{figura:overlap}}
+        <p>Per intendere il motivo di quella concessione basta scorrere i registri. Dal primo apparecchio, regolato all’1%, si ottenevano spesso cento silenzi di seguito. Con la vite al 6% un simile verbale era assai raro. Dal secondo, invece, anche un collaudatore scrupoloso poteva riportare quarantasette scatti con l’una o con l’altra regolazione.</p>
+        <p>Per ogni conteggio l’apprendista sceglieva la taratura sotto la quale quel conteggio era più frequente. A parità di frequenza poteva scegliere a sorte. Su molte serie di cento prove, con questa regola avrebbe sbagliato nel <strong>6,80%</strong> dei casi col primo apparecchio e nel <strong>30,78%</strong> col secondo.</p>
+        <details data-depth="2" open><summary>Il conto per un registro senza scatti</summary>
+          <p>Alla prima taratura il silenzio ha probabilità 0,99. Per cento silenzi consecutivi si moltiplica quel numero cento volte. Ripetendo il conto con la seconda taratura si trova</p>
+          <div class="eq">0,99¹⁰⁰ ≈ 0,3660 &nbsp; &nbsp; 0,94¹⁰⁰ ≈ 0,0021</div>
+          <p>Il registro vuoto depone dunque a favore dell’1%. Per ottenere la frequenza complessiva degli errori si ripete il confronto per ogni possibile numero di scatti. Ogni volta si sbaglia nei casi della colonna più bassa. Poiché la moneta assegna alle due tarature lo stesso peso, l’errore medio è metà della somma delle altezze comuni.</p>
+        </details>
+        <h3>Il quadrante di Vesper-3</h3>
+        <p>Fissata la pioggia artificiale, a ogni posizione della vite corrisponde una coppia di probabilità, una per il silenzio e una per lo scatto. La <strong>geometria dell’informazione</strong> prende per punti queste distribuzioni. Qui basta una sola coordinata, la probabilità di scatto <i>p</i>, poiché quella del silenzio vale sempre <i>1 − p</i>.</p>
+        <p>Da un registro di cento prove al successivo, il numero degli scatti oscilla attorno alla media. La misura consueta di queste oscillazioni, detta deviazione standard, vale cinque scatti quando la taratura è al 50% e appena uno, all’incirca, quando è all’1%. Vicino allo zero e all’unità le oscillazioni si fanno più piccole e uno spostamento della vite, a parità di punti percentuali, si riconosce più facilmente. L’<strong>informazione di Fisher</strong> stabilisce quanto allargare le divisioni della scala in ciascun punto. La <strong>distanza di Fisher–Rao</strong> si ottiene sommando lungo il percorso le lunghezze di queste piccole divisioni.</p>
+        {{figura:dial}}
+        <p>Per un apparecchio che ammette due soli esiti, la scala si può incidere su un quarto di circonferenza. I cinque punti fra l’1% e il 6% occupano un arco lungo circa 0,295. Fra il 45% e il 50% la stessa differenza occupa appena 0,100. Queste lunghezze si riferiscono alla legge di una prova. L’errore dell’apprendista dipende anche da quante prove gli sono concesse.</p>
+        <figure class="panel relay-study" id="quadrante">
+          <div class="strip">Il banco degli apprendisti</div>
+          <div class="pad">
+            <div class="tools js" role="group" aria-label="Coppie di tarature"><button type="button" data-pair="1,6" aria-pressed="true">1% · 6%</button><button type="button" data-pair="45,50" aria-pressed="false">45% · 50%</button><button type="button" data-pair="94,99" aria-pressed="false">94% · 99%</button><button type="button" data-pair="10,30" aria-pressed="false">10% · 30%</button></div>
+            <div class="fisher-rates js">
+              <div><label for="rate-p">Prima taratura p</label><output id="value-p" for="rate-p">1%</output><input id="rate-p" type="range" min="1" max="99" value="1"></div>
+              <div><label for="rate-q">Seconda taratura q</label><output id="value-q" for="rate-q">6%</output><input id="rate-q" type="range" min="1" max="99" value="6"></div>
+            </div>
+            <div class="tools js" role="group" aria-labelledby="sample-label"><span id="sample-label">Prove per registro</span><button type="button" data-size="1" aria-pressed="false">1</button><button type="button" data-size="25" aria-pressed="false">25</button><button type="button" data-size="100" aria-pressed="true">100</button></div>
+            <div class="fisher-plots js">
+              <svg class="dial" viewBox="0 0 320 220" role="img" aria-labelledby="dial-label"></svg>
+              <svg class="frequencies" viewBox="0 0 320 220" role="img" aria-labelledby="counts-label"></svg>
+            </div>
+            <div class="file-data" role="status" aria-atomic="true">
+              <p>Punti percentuali di scarto <b class="gap">5</b></p>
+              <p>Distanza per una prova <b class="arc">0,295</b></p>
+              <p>Errore medio <b class="risk">6,80%</b></p>
+            </div>
+            <details class="scale-reading"><summary>La graduazione locale</summary>
+              <p>Per una prova, l’informazione di Fisher nella coordinata p vale 1/[p(1 − p)]. La sua radice quadrata dà la lunghezza di una divisione per unità di probabilità, nelle immediate vicinanze di p. Un valore grande indica tacche più distanti.</p>
+              <p class="local-scale" role="status">J(p) ≈ 101,01 · J(q) ≈ 17,73</p>
+            </details>
+          </div>
+          <figcaption>Confronta le prime due coppie, prima con cento prove e poi con una sola. Il quadrante conserva la stessa scala. Gli assi del grafico si adattano ai conteggi più probabili. Nel calcolo dell’errore entrano tutti i conteggi, anche quelli fuori campo.</figcaption>
+        </figure>
+        <p>Con una sola prova l’apprendista commette in media il 47,5% di errori in entrambi i confronti. Gli basta scegliere la probabilità maggiore quando sente lo scatto e la minore quando il relè tace. È la ripetizione delle prove a far emergere la differenza che aveva indotto il maestro a concedere più tempo.</p>
+        <details data-depth="2" open><summary>Come si incidono le tacche</summary>
+          <p>Si disegnino due segmenti perpendicolari di lunghezze 2√(1 − p) e 2√p. Usati come coordinate individuano un punto del quadrante, poiché la somma dei quadrati delle lunghezze vale quattro. La probabilità del 25% dà un’altezza pari a uno, metà del raggio. La lancetta forma quindi un angolo di 30° con l’orizzontale. Per il 50% le coordinate sono uguali e l’angolo è di 45°.</p>
+          <div class="eq">x = 2√(1 − p) &nbsp; &nbsp; y = 2√p<br>x² + y² = 4</div>
+          <p>La lunghezza dell’arco è il prodotto del raggio per l’angolo espresso in radianti. Fra il 25% e il 50% si percorrono 15°, ossia π/12 radianti. Sul quadrante di raggio due la distanza è dunque π/6, circa 0,524.</p>
+        </details>
+        <details data-depth="3"><summary>Dall’informazione di Fisher al costo in bit</summary>
+          <p>Si consideri la derivata rispetto a <i>p</i> del logaritmo naturale della probabilità dell’esito osservato. Per lo scatto vale 1/p, per il silenzio −1/(1 − p). La media dei quadrati di queste due derivate, ciascuna con il proprio peso, dà l’informazione di Fisher per una prova nella coordinata <i>p</i>.</p>
+          <div class="eq">J(p) = p / p² + (1 − p) / (1 − p)²<br>= 1 / [p(1 − p)] &nbsp; &nbsp; 0 &lt; p &lt; 1</div>
+          <p>Per passare dal quadrato di una lunghezza alla lunghezza si estrae la radice. Il tratto infinitesimo misura perciò √J(p) |dp|. Integrando si ritrova l’arco del disegno.</p>
+          <div class="eq">ds² = J(p) dp²<br>d(p, q) = 2 |arcsin √q − arcsin √p|</div>
+          <p>Scriviamo <i>Pₚ</i> per la legge del relè. Se le due tarature sono molto vicine e <i>p</i> rimane fissato all’interno dell’intervallo, la divergenza di Kullback e Leibler misura il sovraccosto medio in bit di chi usa la seconda legge per descrivere esiti della prima.</p>
+          <div class="eq">D₂(Pₚ ∥ Pₚ₊ₕ) = J(p) h² / (2 ln 2) + o(h²)</div>
+          <p>Il termine finale diventa trascurabile rispetto a h² quando h tende a zero. La distanza d è simmetrica e non si misura in bit. È il suo quadrato, diviso per 2 ln 2, ad approssimare localmente il sovraccosto. Per una serie di n prove indipendenti l’informazione di Fisher si moltiplica per n e la distanza fra le leggi delle due serie per √n.</p>
+        </details>
+        <details><summary>Una prova per l’apprendista</summary>
+          <p>Un tecnico inverte i fili e fa segnare al contatore i silenzi. Le tarature dell’1% e del 6% diventano il 99% e il 94%. L’incarico è divenuto più difficile?</p>
+          <p><strong>Soluzione.</strong> In cento prove, a k scatti corrispondono esattamente 100 − k silenzi. Si leggono le medesime colonne in ordine inverso e l’errore resta invariato. Sul quadrante lo scambio delle coordinate riflette i due punti rispetto alla diagonale e conserva la lunghezza dell’arco.</p>
+        </details>
         <h3>Una disposizione per gli archivisti</h3>
         <p>Nella copia del patto che tornò a Vesper-3 la data del primo temporale rimase in bianco. Il Consiglio fece iscrivere accanto al giorno dodici la dicitura suggerita dalla direttrice. Per l’avvenire dispose che, insieme ai totali mensili, si conservassero le singole letture e l’ora in cui ogni apparecchio veniva posto fuori servizio. Al contabile di Mneme, che aveva appena ottenuto una riduzione dei locali di deposito, fu lasciata la cura di trovare il posto per le nuove carte. È il problema del <a href="../compressione/">prossimo capitolo</a>.</p>
       </section>
@@ -307,11 +371,16 @@
         </div>
         <h3>Note storiche e letture</h3>
         <p>Il tavolo si trova nella memoria di Bayes. I tre lanci colorati e la versione a due urne sono ricostruzioni didattiche. La direttrice di Vesper-3, i collaudi e gli atti del Consiglio appartengono al racconto di Eidra.</p>
+        <p>Il banco degli apprendisti e il suo quadrante sono costruzioni didattiche di Eidra. Le tarature sono state scelte per confrontare due differenze di cinque punti percentuali.</p>
         <ul class="sources">
           <li><a href="{{fonte:bayes1763}}">T. Bayes, R. Price · <i>An Essay towards solving a Problem in the Doctrine of Chances</i> (1763)</a>. Lettera di Price a Canton, parte II, postulati, proposizioni 9 e 10 e scolio.</li>
           <li><a href="{{fonte:laplace1774}}">P.-S. Laplace · <i>Mémoire sur la probabilité des causes par les événements</i> (1774)</a>. Sezione II, l’urna e il problema inverso. Il principio iniziale corrisponde qui al caso di cause equiprobabili.</li>
           <li><a href="{{fonte:gibbs}}">J. W. Gibbs · <i>Elementary Principles in Statistical Mechanics</i> (1902)</a>. Capitolo IV, distribuzione canonica.</li>
           <li><a href="{{fonte:shannon}}">C. E. Shannon · <i>A Mathematical Theory of Communication</i> (1948)</a>. Parte II, incertezza residua e canale discreto con rumore.</li>
+          <li><a href="{{fonte:fisher1925}}">R. A. Fisher · <i>Theory of Statistical Estimation</i> (1925)</a>. Informazione e precisione di una stima.</li>
+          <li><a href="{{fonte:rao1945}}">C. R. Rao · <i>Information and the Accuracy Attainable in the Estimation of Statistical Parameters</i> (1945)</a>. Ristampa del 1992. La distanza fra popolazioni.</li>
+          <li><a href="{{fonte:polyanskiyWu}}">Y. Polyanskiy, Y. Wu · <i>Information Theory — From Coding to Learning</i> (2022)</a>. § 2.6, formula (2.33) e osservazione 2.3. Comportamento locale della divergenza e metrica di Fisher–Rao.</li>
+          <li><a href="{{fonte:miyamoto}}">H. K. Miyamoto et al. · <i>On Closed-Form Expressions for the Fisher–Rao Distance</i></a>. § 3.1, formule (3.1) e (3.2). Per il quadrante si pone n = 1.</li>
           <li><a href="{{fonte:mackay}}">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Capitoli 2, 3 e 8 per l’inferenza e la dipendenza, 16 e 26 per i messaggi, 36 per le decisioni.</li>
           <li><a href="{{fonte:murphy1}}">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. Probabilità condizionata, modelli grafici e teoria della decisione.</li>
           <li><a href="{{fonte:murphy2}}">K. P. Murphy · <i>Probabilistic Machine Learning, Advanced Topics</i></a>. Inferenza esatta e propagazione dei messaggi sugli alberi.</li>

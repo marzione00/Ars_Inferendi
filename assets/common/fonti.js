@@ -3,6 +3,10 @@ export const links = Object.freeze({
   bayes1763: 'https://www2.isye.gatech.edu/isyebayes/bank/Bayesessay.pdf',
   laplace1774:
     'https://fr.wikisource.org/wiki/%C5%92uvres_compl%C3%A8tes_de_Laplace/M%C3%A9moire_sur_la_probabilit%C3%A9_des_causes_par_les_%C3%A9v%C3%A9nements',
+  fisher1925: 'https://doi.org/10.1017/S0305004100009580',
+  rao1945: 'https://gwern.net/doc/statistics/1992-rao.pdf',
+  polyanskiyWu: 'https://people.lids.mit.edu/yp/homepage/data/itbook-2022.pdf',
+  miyamoto: 'https://arxiv.org/abs/2304.14885',
   mackay: 'https://www.inference.org.uk/mackay/itila/book.html',
   mml: 'https://mml-book.github.io/',
   dl: 'https://www.deeplearningbook.org/contents/convnets.html',

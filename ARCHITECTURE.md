@@ -18,7 +18,7 @@ Il libro ha due edizioni statiche. Un capitolo ha un indirizzo stabile, due mano
 
 Le sezioni del libro e quelle dei quaderni hanno forme editoriali differenti. Il modello di pagina e il meccanismo che registra i file sono comuni. I moduli sotto `assets/` possono essere importati dal generatore. Il browser non importa moduli da `scripts/`.
 
-Il modello di Vesper-3 si trova in `assets/inferenza/calcoli.js`. Il generatore delle figure, i laboratori della pagina iniziale e le tre simulazioni del secondo capitolo importano i calcoli dallo stesso modulo. Il pannello `fascicolo` distingue lo scatto isolato dal primo scatto e conserva la data di apertura quando si sposta il cursore. In `tests/inferenza.mjs` una seconda enumerazione moltiplica le probabilità giorno per giorno per verificare tutti i trenta calendari.
+Il modello di Vesper-3 si trova in `assets/inferenza/calcoli.js`. Il generatore delle figure, i laboratori della pagina iniziale e i primi tre pannelli del secondo capitolo importano i calcoli dallo stesso modulo. Il pannello `fascicolo` distingue lo scatto isolato dal primo scatto e conserva la data di apertura quando si sposta il cursore. In `tests/inferenza.mjs` una seconda enumerazione moltiplica le probabilità giorno per giorno per verificare tutti i trenta calendari. Per il banco degli apprendisti, `assets/inferenza/geometria.js` calcola le leggi dei conteggi e la distanza. Le tavole e il pannello richiamano i medesimi disegni da `assets/inferenza/quadrante.js`.
 
 ## Compilazione
 

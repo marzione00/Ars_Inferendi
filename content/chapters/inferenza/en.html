@@ -27,6 +27,7 @@
           <a href="#grafo">Indirect evidence</a>
           <a href="#inchiesta">The Helion-9 file</a>
           <a href="#limiti">Learning the rates</a>
+          <a href="#fisher-rao">Information geometry</a>
           <a href="#verifica">Problems</a>
           <a href="../mathematica/">Mathematica</a>
           <a href="../mathematica/#glossario">Glossary</a>
@@ -260,6 +261,69 @@
         </figure>
         <p>With six signals in twenty trials the Bayesian prediction under the chosen prior is 7/22, about 31.82%. The estimate that makes the observed record most probable, the <strong>maximum likelihood</strong> estimate, is 6/20. This is the same frequency approached by the machine of the first chapter when it sought to reduce the mean cost of describing the data. After twenty consecutive silences the two rules would give 1/22 and zero respectively. The first subsequent signal would have infinite ideal cost under the second prediction.</p>
         <p>This new calculation concerns one further trial. To reopen the sluice inquiry allowing for uncertain calibration, both unknown rates would have to be considered. A single instrument had served throughout those eleven days. Any tendency it had to trip too often would have affected the entire period. In that case we average the product of likelihoods over the uncertainty in the shared parameters. Substituting the separate averages in each factor could give a different result.</p>
+      </section>
+      <section id="fisher-rao">
+        <h2>The distance between two settings</h2>
+        <p>In a paper published in 1925 Ronald Fisher considered how precisely an unknown quantity could be estimated from a sample. Part of the answer lies in how sensitive the law of the observations is to changes in that quantity. Twenty years later Calyampudi Radhakrishna Rao saw in Fisher’s measure of information a way of marking out a scale on which one could measure the distance between two probability laws.</p>
+        <p>Among the papers of the director at Vesper-3 was a sheet of instructions for apprentices. At the top were drawings of two relays, each with a cover concealing its adjusting screw. For each relay the instructor tossed a fair coin to choose between two positions marked on the screw. The apprentice had to identify the setting from the number of signals recorded in a hundred independent trials under the same artificial rain.</p>
+        <p>The first relay gave a signal in either 1% or 6% of trials, the second in either 45% or 50%. The two settings differed by five percentage points in each case. The instructor allowed considerably more time to the apprentice who drew the second relay.</p>
+        {{figura:overlap}}
+        <p>The records suggest a reason for this allowance. When the first instrument was set at 1%, a hundred trials would quite often pass in silence. At 6% such a record was exceedingly rare. With the second instrument, on the other hand, even the most careful apprentice might bring back a tally of forty-seven signals at either setting.</p>
+        <p>For each count the apprentice chose the setting under which that count was more likely, tossing a coin to break a tie. Over many runs of a hundred trials this rule would give the wrong answer in <strong>6.80%</strong> of runs with the first instrument and in <strong>30.78%</strong> with the second.</p>
+        <details data-depth="2" open><summary>A record without a single signal</summary>
+          <p>At the first setting the probability of silence is 0.99. For a hundred successive silences we multiply a hundred factors of 0.99. Repeating the calculation at the other setting gives</p>
+          <div class="eq">0.99¹⁰⁰ ≈ 0.3660 &nbsp; &nbsp; 0.94¹⁰⁰ ≈ 0.0021</div>
+          <p>An empty record therefore favours the 1% setting. To calculate the overall error rate, repeat the comparison for each possible count. In each case the errors come from the shorter bar. Since the coin gives equal weight to the two settings, the mean error is half the sum of the common heights.</p>
+        </details>
+        <h3>The dial at Vesper-3</h3>
+        <p>For a given artificial rainfall each position of the screw specifies a pair of probabilities, one for silence and one for a signal. In <strong>information geometry</strong> these distributions are the points of the space we study. Here one coordinate suffices, the probability <i>p</i> of a signal, since the probability of silence is always <i>1 − p</i>.</p>
+        <p>Across records of a hundred trials the count fluctuates about its mean. The usual measure of these fluctuations, the standard deviation, is five signals at the 50% setting and only about one at the 1% setting. Towards either end the fluctuations are smaller and a change of the same number of percentage points is easier to detect. <strong>Fisher information</strong> tells us how far apart to set the divisions of the scale at each point. Adding up the lengths of those tiny divisions along the way gives the <strong>Fisher–Rao distance</strong>.</p>
+        {{figura:dial}}
+        <p>For an instrument with only two possible outcomes the scale can be engraved on a quarter circle. The five percentage points from 1% to 6% occupy an arc of length about 0.295. From 45% to 50% the same difference takes up only 0.100. These lengths refer to the law of a single trial. The apprentice’s error rate also depends on the number of trials allowed.</p>
+        <figure class="panel relay-study" id="quadrante">
+          <div class="strip">The apprentices’ bench</div>
+          <div class="pad">
+            <div class="tools js" role="group" aria-label="Pairs of settings"><button type="button" data-pair="1,6" aria-pressed="true">1% · 6%</button><button type="button" data-pair="45,50" aria-pressed="false">45% · 50%</button><button type="button" data-pair="94,99" aria-pressed="false">94% · 99%</button><button type="button" data-pair="10,30" aria-pressed="false">10% · 30%</button></div>
+            <div class="fisher-rates js">
+              <div><label for="rate-p">First setting p</label><output id="value-p" for="rate-p">1%</output><input id="rate-p" type="range" min="1" max="99" value="1"></div>
+              <div><label for="rate-q">Second setting q</label><output id="value-q" for="rate-q">6%</output><input id="rate-q" type="range" min="1" max="99" value="6"></div>
+            </div>
+            <div class="tools js" role="group" aria-labelledby="sample-label"><span id="sample-label">Trials per record</span><button type="button" data-size="1" aria-pressed="false">1</button><button type="button" data-size="25" aria-pressed="false">25</button><button type="button" data-size="100" aria-pressed="true">100</button></div>
+            <div class="fisher-plots js">
+              <svg class="dial" viewBox="0 0 320 220" role="img" aria-labelledby="dial-label"></svg>
+              <svg class="frequencies" viewBox="0 0 320 220" role="img" aria-labelledby="counts-label"></svg>
+            </div>
+            <div class="file-data" role="status" aria-atomic="true">
+              <p>Percentage point gap <b class="gap">5</b></p>
+              <p>Single-trial distance <b class="arc">0.295</b></p>
+              <p>Mean error <b class="risk">6.80%</b></p>
+            </div>
+            <details class="scale-reading"><summary>The local scale</summary>
+              <p>For a single trial the Fisher information in the coordinate p is 1/[p(1 − p)]. Its square root gives the length per unit change in probability in the immediate neighbourhood of p. A large value means the marks are farther apart.</p>
+              <p class="local-scale" role="status">J(p) ≈ 101.01 · J(q) ≈ 17.73</p>
+            </details>
+          </div>
+          <figcaption>Compare the first two pairs with a hundred trials and then with just one. The dial keeps the same scale. The graph adjusts its axes to the most likely counts. The calculation of the error includes every count, even those outside the frame.</figcaption>
+        </figure>
+        <p>With a single trial the apprentice makes errors in 47.5% of cases in either comparison. A signal favours the higher setting and silence the lower one. Repeated trials bring out the difference that prompted the instructor to allow more time.</p>
+        <details data-depth="2" open><summary>Marking out the scale</summary>
+          <p>Take two perpendicular segments of lengths 2√(1 − p) and 2√p. Used as coordinates, they locate a point on the dial, since the sum of their squares is four. A probability of 25% gives a height of one, half the radius. The pointer therefore makes an angle of 30° with the horizontal. At 50% the coordinates are equal and the angle is 45°.</p>
+          <div class="eq">x = 2√(1 − p) &nbsp; &nbsp; y = 2√p<br>x² + y² = 4</div>
+          <p>The length of an arc is its radius times the angle in radians. Between 25% and 50% the pointer sweeps through 15°, or π/12 radians. On a dial of radius two the distance is therefore π/6, about 0.524.</p>
+        </details>
+        <details data-depth="3"><summary>From Fisher information to a cost in bits</summary>
+          <p>Take the derivative with respect to <i>p</i> of the natural logarithm of the probability of the observed outcome. It is 1/p for a signal and −1/(1 − p) for silence. Squaring these derivatives and averaging with the corresponding probabilities gives the Fisher information for one trial in the coordinate <i>p</i>.</p>
+          <div class="eq">J(p) = p / p² + (1 − p) / (1 − p)²<br>= 1 / [p(1 − p)] &nbsp; &nbsp; 0 &lt; p &lt; 1</div>
+          <p>To recover a length from its square we take the square root. A small element of arc therefore has length √J(p) |dp|. Integration gives the arc on the dial.</p>
+          <div class="eq">ds² = J(p) dp²<br>d(p, q) = 2 |arcsin √q − arcsin √p|</div>
+          <p>Let <i>Pₚ</i> denote the law of the relay. Consider two nearby settings, with <i>p</i> fixed in the interior of the interval. The Kullback–Leibler divergence measures the mean extra cost in bits of using the second law to describe outcomes drawn from the first.</p>
+          <div class="eq">D₂(Pₚ ∥ Pₚ₊ₕ) = J(p) h² / (2 ln 2) + o(h²)</div>
+          <p>The last term becomes negligible compared with h² as h tends to zero. The distance d is symmetric and has no units of bits. Its square divided by 2 ln 2 gives a local approximation to the extra cost. For a series of n independent trials the Fisher information is multiplied by n and the distance between the laws of the two series by √n.</p>
+        </details>
+        <details><summary>An exercise for the apprentice</summary>
+          <p>A technician reverses the leads so that the counter registers silences. The settings of 1% and 6% become 99% and 94%. Has the task become harder?</p>
+          <p><strong>Solution.</strong> In a hundred trials, k signals correspond to exactly 100 − k silences. The same bars appear in reverse order and the error rate is unchanged. On the dial, exchanging the coordinates reflects the two points in the diagonal and preserves the arc length.</p>
+        </details>
         <h3>An instruction to the archivists</h3>
         <p>In the copy of the compact returned to Vesper-3 the date of the first shower was left blank. Against the twelfth the Council entered the wording suggested by the director. Henceforth the individual readings and the time each instrument went out of service were to be preserved along with the monthly totals. The clerk at Mneme, who had just secured a reduction in the size of the vaults, was left to find room for the additional records. This is the problem of the <a href="../compressione/">next chapter</a>.</p>
       </section>
@@ -307,11 +371,16 @@
         </div>
         <h3>Historical notes and reading</h3>
         <p>The table appears in Bayes’s paper. The three coloured throws and the two-urn version are teaching examples. The director at Vesper-3, the tests and the Council records belong to the story of Eidra.</p>
+        <p>The apprentices’ bench and its dial are teaching devices invented for Eidra. The settings were chosen to compare two gaps of five percentage points.</p>
         <ul class="sources">
           <li><a href="{{fonte:bayes1763}}">T. Bayes, R. Price · <i>An Essay towards solving a Problem in the Doctrine of Chances</i> (1763)</a>. Price’s letter to Canton, Part II, postulates, propositions 9 and 10 and the scholium.</li>
           <li><a href="{{fonte:laplace1774}}">P.-S. Laplace · <i>Mémoire sur la probabilité des causes par les événements</i> (1774)</a>. Section II, the urn and the inverse problem. The opening principle corresponds here to equally probable causes.</li>
           <li><a href="{{fonte:gibbs}}">J. W. Gibbs · <i>Elementary Principles in Statistical Mechanics</i> (1902)</a>. Chapter IV, the canonical distribution.</li>
           <li><a href="{{fonte:shannon}}">C. E. Shannon · <i>A Mathematical Theory of Communication</i> (1948)</a>. Part II, equivocation and the discrete noisy channel.</li>
+          <li><a href="{{fonte:fisher1925}}">R. A. Fisher · <i>Theory of Statistical Estimation</i> (1925)</a>. Information and the precision of an estimate.</li>
+          <li><a href="{{fonte:rao1945}}">C. R. Rao · <i>Information and the Accuracy Attainable in the Estimation of Statistical Parameters</i> (1945)</a>. Reprinted in 1992. Distance between populations.</li>
+          <li><a href="{{fonte:polyanskiyWu}}">Y. Polyanskiy, Y. Wu · <i>Information Theory — From Coding to Learning</i> (2022)</a>. Section 2.6, equation (2.33) and Remark 2.3. Local behaviour of divergence and the Fisher–Rao metric.</li>
+          <li><a href="{{fonte:miyamoto}}">H. K. Miyamoto et al. · <i>On Closed-Form Expressions for the Fisher–Rao Distance</i></a>. Section 3.1, equations (3.1) and (3.2). The dial takes n = 1.</li>
           <li><a href="{{fonte:mackay}}">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Chapters 2, 3 and 8 on inference and dependence, 16 and 26 on messages, 36 on decisions.</li>
           <li><a href="{{fonte:murphy1}}">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. Conditional probability, graphical models and decision theory.</li>
           <li><a href="{{fonte:murphy2}}">K. P. Murphy · <i>Probabilistic Machine Learning, Advanced Topics</i></a>. Exact inference and message passing on trees.</li>

@@ -22,6 +22,8 @@ import {
   t,
 } from './incisione.mjs';
 import { sky, giant, trace, group, cupola, spire, rim } from './eidra.mjs';
+import { angle, compareCalibrations } from '../../assets/inferenza/geometria.js';
+import { dial, histogram } from '../../assets/inferenza/quadrante.js';
 import { evidencePlates } from './indizi.mjs';
 
 const drop = (x, y, k = 1) =>
@@ -313,7 +315,90 @@ function council() {
   );
 }
 
+// Le tacche della ghiera corrispondono a variazioni uguali di probabilità.
+// Sul piano della piastra l'angolo va da 0 a π/2 prima della proiezione.
+function instrument() {
+  const p = plane(177, 129, 0.96);
+  const point = (v, r, z) => [-12 + r * Math.sin(angle(v)), 9 - r * Math.cos(angle(v)), z];
+  let s =
+    p.base(183, 155, 'wood', 0) +
+    p.disc(-12, 9, 0, 66, 12, 'brass') +
+    p.ring(-12, 9, 12, 60, ink, amber);
+  s += repeat(21, (i) =>
+    p.wire([point(i / 20, i % 5 ? 49 : 44, 13), point(i / 20, 57, 13)], paper, 1.4),
+  );
+  s +=
+    p.wire([[-12, 9, 14], point(0.1, 50, 14)], ice, 3) +
+    p.wire([[-12, 9, 14], point(0.3, 50, 14)], amber, 3);
+  s += p.disc(-12, 9, 13, 7, 5, 'teal');
+  for (const [x, y, tone, color] of [
+    [-71, -56, 'teal', ice],
+    [71, 55, 'brass', amber],
+  ]) {
+    s +=
+      p.disc(x, y, 0, 13, 13, tone) +
+      p.ring(x, y, 13, 9, ink, color) +
+      p.wire(
+        [
+          [x - 6, y, 14],
+          [x + 6, y, 14],
+        ],
+        color,
+        2,
+      );
+  }
+  return (
+    s +
+    link(340, 398, 117) +
+    group('translate(390 16)', dial({ p: 0.1, q: 0.3 })) +
+    label(145, 232, 'p = 10%', ice, 19) +
+    label(251, 232, 'q = 30%', amber, 19)
+  );
+}
+
+function pairedCounts() {
+  return (
+    trace('M360 24V226', dim) +
+    [
+      [0.01, 0.06],
+      [0.45, 0.5],
+    ]
+      .map(([p, q], i) => {
+        const x = 35 + i * 342;
+        return (
+          label(x + 93, 36, Math.round(p * 100) + '%', ice, 22) +
+          label(x + 202, 36, Math.round(q * 100) + '%', amber, 22) +
+          group('translate(' + x + ' 39) scale(.91)', histogram(compareCalibrations(p, q, 100)))
+        );
+      })
+      .join('')
+  );
+}
+
 export const inferencePlates = {
+  overlap: figure(
+    t(
+      'Su cento prove, gli scatti si raggruppano attorno a uno e sei nel primo confronto, a quarantacinque e cinquanta nel secondo.',
+      'In a hundred trials, signal counts cluster around one and six on the left, and forty-five and fifty on the right.',
+    ),
+    t(
+      'Per ciascun conteggio si sovrappongono le due colonne. La parte color sabbia appartiene a entrambe, l’azzurro e l’ocra mostrano quanto sporge la più alta. Gli assi si adattano alle due coppie di tarature.',
+      'The two bars for each count are superimposed. Sand marks their common height. Blue or ochre shows how far the taller bar extends beyond it. Each pair has its own scales.',
+    ),
+    pairedCounts,
+  ),
+  dial: figure(
+    t(
+      'Un quadrante di Vesper-3 con due indici al 10 e al 30 per cento. Le tacche si infittiscono verso la metà della scala.',
+      'A Vesper-3 dial with pointers at 10 and 30 per cent. The marks are closer together near the middle of the scale.',
+    ),
+    t(
+      'Le tacche procedono di cinque punti percentuali alla volta. Il cerchietto pieno segna la prima taratura, l’anello la seconda. Il tratto chiaro dell’arco misura la distanza di Fisher–Rao per una sola prova.',
+      'Each step on the dial is five percentage points. The solid dot marks the first setting and the ring the second. The pale arc measures the Fisher–Rao distance for one trial.',
+    ),
+    instrument,
+  ),
+
   ...evidencePlates,
   table: figure(
     t(

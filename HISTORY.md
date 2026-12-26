@@ -31,6 +31,12 @@ La [memoria di Bayes comunicata da Price nel 1763](https://www2.isye.gatech.edu/
 
 Nella [memoria di Laplace del 1774](https://fr.wikisource.org/wiki/%C5%92uvres_compl%C3%A8tes_de_Laplace/M%C3%A9moire_sur_la_probabilit%C3%A9_des_causes_par_les_%C3%A9v%C3%A9nements) la sezione II tratta il rapporto sconosciuto fra biglietti di due colori. Il capitolo riduce l’esempio a due urne scelte con uguale probabilità. Nel collaudo di Vesper-3 le proporzioni iniziali sono disuguali e occorre tenerne conto. I tre lanci colorati, la moneta e il fascicolo del Consiglio sono ricostruzioni didattiche o episodi di Eidra.
 
+## Fisher e Rao nel laboratorio di Vesper-3
+
+Il lavoro di [Fisher del 1925](https://doi.org/10.1017/S0305004100009580) riguarda la precisione della stima. [Rao nel 1945](https://gwern.net/doc/statistics/1992-rao.pdf) usa la forma quadratica dell’informazione per misurare la distanza fra popolazioni. I relè e il quadrante sono un esempio originale. La rappresentazione su un quarto di circonferenza è specifica di una legge con due esiti.
+
+Per il nesso fra divergenza locale e metrica si segue il [§ 2.6 della versione 2022 di Polyanskiy e Wu](https://people.lids.mit.edu/yp/homepage/data/itbook-2022.pdf#page=56). La formula (3.2) di [Miyamoto e collaboratori](https://arxiv.org/abs/2304.14885) chiarisce come varia la distanza per più prove. Nel disegno si misura la distanza per una prova, mentre per l’errore si usano i conteggi della serie intera.
+
 ## Letture di raccordo
 
 Nell’[indice di MacKay](https://www.inference.org.uk/mackay/itila/toc.html) i capitoli 2 e 4 permettono di preparare il passaggio dalle distribuzioni ai codici. I capitoli 8–10 riguardano dipendenza e canali. Per le parti IV e VI si leggano insieme i capitoli 31, 33 e 43, dedicati rispettivamente ai modelli di Ising, ai metodi variazionali e alle macchine di Boltzmann. Il capitolo 41 offre il collegamento con l’apprendimento come inferenza. Per gli sviluppi moderni affiancare i due volumi di Murphy e il lavoro originale del modello discusso.
