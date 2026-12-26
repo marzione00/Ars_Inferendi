@@ -15,14 +15,15 @@ import { models } from '../../assets/atlante/modelli.js';
 import { exercises } from './esercizi.mjs';
 import { lessons } from './testi.mjs';
 import { guides, links } from './percorsi.mjs';
-import { glossary } from './glossario.mjs';
+import { entries } from '../glossario/voci.mjs';
 import { cover } from './tavole.mjs';
 
 const root = t('', 'en/');
 
 const sources = t('Letture guidate', 'Guided reading');
 const practice = t('Metti alla prova le idee', 'Test your understanding');
-const glossaryTitle = t('Glossario matematico', 'Mathematical glossary');
+const glossaryTitle = t('Glossario e indici', 'Glossary and indexes');
+const entry = (id) => entries.find((e) => e.id === terms[id]);
 const forward = t('Continua', 'Continue');
 const custom = { ...maths, ...models, neuroni: network };
 const name = (id) => lessons[id]?.title ?? machines.find((m) => m[0] === id)[1];
@@ -56,18 +57,17 @@ function panel(id) {
 }
 function theory({ eq, math, limit }, id) {
   const expression = escape(eq).replaceAll(' · ', '<br>').replace(/ {3,}/g, '<br>');
-  const term = glossary.find(([key]) => key === terms[id]);
+  const term = entry(id);
   let formula = '<div class="eq">' + expression + '</div>';
   if (term) {
-    const [, it, en, , definition, translation] = term;
-    const hint = t(definition, translation);
+    const hint = t(...term.text);
     formula =
       '<div class="formula-box">' +
       formula +
       '<div class="lookup-term js"><button type="button" aria-pressed="false" data-term="' +
       hint +
       '">' +
-      t(it, en) +
+      t(...term.title) +
       '</button> <span class="gloss">' +
       t('Seleziona il termine per leggere la definizione.', 'Select the term for its definition.') +
       '</span></div></div>';
@@ -96,8 +96,8 @@ const terms = {
   cnn: 'vettore',
 };
 function concept(id) {
-  const [key, it, en, symbol] = glossary.find(([key]) => key === terms[id]);
-  return nextLink('mathematica/#voce-' + key, t(it, en) + ' · ' + symbol);
+  const { id: key, title, symbol } = entry(id);
+  return nextLink('glossario/#' + key, t(...title) + ' · ' + symbol);
 }
 function topic(id, path, draw) {
   const lesson = lessons[id];
@@ -141,24 +141,10 @@ function machine(draw) {
  ${panel(id)}
  ${theory(lesson, id)}
 ${id === 'neuroni' ? draw(id) : ''}
- ${lens(id)}<p>${nextLink(link, t('Apri il capitolo', 'Read the chapter'))} · ${nextLink('mathematica/#glossario', glossaryTitle)}</p>
+ ${lens(id)}<p>${nextLink(link, t('Apri il capitolo', 'Read the chapter'))} · ${nextLink('glossario/', glossaryTitle)}</p>
  </section>`;
    })
    .join('\n')}`;
-}
-function dictionary() {
-  return `<section id="glossario">
- <h2>${glossaryTitle}</h2>
- <p>${t('Cerca in entrambe le lingue, anche per simbolo. Ogni termine porta a un esempio.', 'Search in either language or by symbol. Every entry links to an example.')}</p>
- <div class="lookup js"><label for="cerca">${t('Cerca', 'Search')}</label><input type="search" id="cerca" maxlength="100"><output id="matches" for="cerca"></output></div>
- <div class="lexicon">${glossary
-   .map(
-     ([id, it, en, s, def, english, path]) => `<details id="voce-${id}" data-alias="${t(en, it)}">
- <summary>${t(it, en)} · <code>${s}</code></summary>
- <p>${t(def, english)} ${nextLink(path, t('Vai all’esempio', 'See example'))}</p></details>`,
-   )
-   .join('\n')}</div>
- </section>`;
 }
 function grade(path) {
   const levels = t(
@@ -188,16 +174,14 @@ export function renderPage(volume, i, draw) {
       [root + path + '/tavola.svg']: cover(volume),
     };
   const guide = guides[path];
-  const machinePage = path === 'macchina',
-    mathPage = path === 'mathematica';
+  const machinePage = path === 'macchina';
   const next = volumes[i + 1];
   const sections = machinePage
     ? [[labs[0], t('Scegli un modello', 'Choose a model')]]
     : labs.map((id) => [id, name(id)]);
-  if (mathPage) sections.push(['glossario', glossaryTitle]);
   sections.push(...linksFor(path));
   sections.push(['verifica', practice], ['letture', sources]);
-  const html = `${header(volume, guide.ask, true)}
+  const html = `${header(volume, guide.ask, 'notebook')}
  <header class="cover">
  <div>
  <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> / ${t('Strumenti', 'Tools')}</p>
@@ -205,7 +189,7 @@ export function renderPage(volume, i, draw) {
  <p class="ask">${guide.ask}</p>
  <p class="lead">${guide.lead}</p>
  <div class="tools"><a class="button primary" href="#${labs[0]}">${machinePage ? t('Apri la macchina', 'Open the machine') : t('Inizia a leggere', 'Start reading')}</a>
- <a class="button" href="${mathPage ? '#glossario' : '../mathematica/#glossario'}">${glossaryTitle}</a></div>
+ <a class="button" href="../glossario/">${glossaryTitle}</a></div>
  </div>
  <figure class="clima"><img src="tavola.svg" alt="${name(labs[0])} · ${guide.caption.join(' → ')}" width="640" height="286"><figcaption>${guide.caption.map((label) => `<div><strong>${label}</strong></div>`).join('')}</figcaption></figure>
  </header>
@@ -219,7 +203,6 @@ export function renderPage(volume, i, draw) {
  <article id="lettura">
  <noscript><p>${t('Le figure mostrano il risultato dell’esempio iniziale. Attiva JavaScript per cambiare i dati.', 'Figures show the result for the default example. Enable JavaScript to change the inputs.')}</p></noscript>
  ${machinePage ? machine(draw) : labs.map((id) => topic(id, path, draw)).join('\n')}
-${mathPage ? dictionary() : ''}
 ${sectionsFor(path)}
  ${grade(path)}
  <section id="letture"><h2>${sources}</h2>

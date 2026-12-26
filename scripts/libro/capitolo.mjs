@@ -50,5 +50,7 @@ function manuscript(folder, chapter, draw, still) {
   assert.equal(seen.has('misure') && seen.has('indice-misure'), nav.length > 0);
   for (const id of labs) if (Object.hasOwn(studies, id)) assert.ok(seen.has('confronto:' + id), id);
   if (still) for (const id of labs) assert.ok(seen.has('fotogramma:' + id), id);
-  return header(chapter, meta[1], Boolean(still)) + '\n' + body + '</main>\n' + footer;
+  return (
+    header(chapter, meta[1], still ? 'notebook' : 'chapter') + '\n' + body + '</main>\n' + footer
+  );
 }

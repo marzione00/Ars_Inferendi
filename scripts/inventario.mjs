@@ -1,6 +1,6 @@
 // Il conteggio distingue una lezione dalla sua presenza in più punti del libro.
 import assert from 'node:assert/strict';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { chapters } from '../assets/indice.js';
 import { volumes } from '../assets/atlante/indice.js';
 import { routes } from '../assets/misure/percorsi.js';
@@ -29,6 +29,9 @@ const sections = [
   ['Scala, decisioni e assistenti', ['scala', 'azioni', 'assistente', 'curiosita']],
   ['Strumenti trasversali', ['macchina', 'mathematica']],
 ];
+const glossary = read('dist/glossario/index.html'),
+  entries = glossary.split('class="entry"').length - 1,
+  drawings = readdirSync('dist/glossario').filter((name) => name.endsWith('.svg')).length;
 let quizzes = 0,
   figures = 0,
   presets = 0;
@@ -68,7 +71,7 @@ const output = [
   '',
   '## Consistenza di una edizione',
   '',
-  `Le due lingue hanno ciascuna una pagina iniziale, ${chapters.length} capitoli e ${volumes.length} percorsi complementari. I testi includono ${quizzes} esercizi di capitolo, ${pages.length} copertine e ${figures} figure interne. Ogni edizione offre ${bookLabs.length} laboratori del libro e ${total - bookLabs.length} complementari, per un totale di ${total} con altrettante schede In bit. I ${routes.length} approfondimenti propongono ${presets} casi riproducibili.`,
+  `Le due lingue hanno ciascuna una pagina iniziale, ${chapters.length} capitoli e ${volumes.length} percorsi complementari. I testi includono ${quizzes} esercizi di capitolo, ${pages.length} copertine e ${figures} figure interne. Ogni edizione offre ${bookLabs.length} laboratori del libro e ${total - bookLabs.length} complementari, per un totale di ${total} con altrettante schede In bit. I ${routes.length} approfondimenti propongono ${presets} casi riproducibili. Il glossario conta ${entries} voci e ${drawings} disegni.`,
   '',
   'La macchina ripropone ' +
     reused.join(', ') +
@@ -81,7 +84,7 @@ const output = [
   ...table,
   '## Sorgenti',
   '',
-  'Capitoli e quaderni provengono dai manoscritti in `content`. Intestazioni, preferenze, licenza e navigazione delle pagine di lettura provengono dal modello condiviso. Un’unica compilazione produce le due edizioni, i confronti e le figure. Le due home hanno un proprio HTML. La mappa dei moduli è in [ARCHITECTURE.md](ARCHITECTURE.md).',
+  'Capitoli e quaderni provengono dai manoscritti in `content`, il glossario da `scripts/glossario`. Intestazioni, preferenze, licenza e navigazione delle pagine di lettura provengono dal modello condiviso. Un’unica compilazione produce le due edizioni, i confronti e le figure. Le due home hanno un proprio HTML. La mappa dei moduli è in [ARCHITECTURE.md](ARCHITECTURE.md).',
   '',
 ].join('\n');
 if (process.argv.includes('--check'))

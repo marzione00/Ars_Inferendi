@@ -11,6 +11,7 @@ Il libro ha due edizioni statiche. Un capitolo ha un indirizzo stabile, due mano
 | Corpo dei capitoli | `content/chapters/<percorso>/it.html` e `en.html` | Prosa, formule, esercizi e rimandi in posizione |
 | Corpo dei quaderni | `content/notebooks/<percorso>/it.html` e `en.html` | Le stesse direttive, con `{{fotogramma:…}}` per ogni laboratorio |
 | Macchina e Mathematica | `scripts/atlante/` | Pagine costruite da sezioni, guide ed esercizi |
+| Glossario e indici | `scripts/glossario/` | Una pagina per lingua, con un disegno o più passi per ogni voce |
 | Cornice delle pagine di lettura | `scripts/libro/pagina.mjs` | Metadati, stili, navigazione, preferenze, licenza |
 | Calcoli e interazione | `assets/` e `informazione/` | Risultati numerici e controlli locali |
 | Copertine e figure | `scripts/tavole.mjs`, `scripts/atlante/`, `scripts/figure/` | SVG locali per lingua |
@@ -42,6 +43,14 @@ La prima riga contiene la descrizione in un elemento `meta`. Seguono la copertin
 | `{{confronto:bayes}}` | Righe calcolate dalla simulazione, nella figura del confronto |
 | `{{indice-misure}}` e `{{misure}}` | Coppia richiesta nelle pagine con approfondimenti |
 | `{{fonte:shannon1948}}` | URL del riferimento bibliografico, riutilizzabile |
+
+## Glossario e indici
+
+Le voci si trovano in `scripts/glossario/voci-*.mjs`. Ogni riga riporta identificatore, titoli, simbolo, sezioni in cui il termine viene spiegato, voci vicine, testo e didascalia nelle due lingue. I disegni stanno nei moduli accanto e usano le costruzioni di `forme.mjs`. Una voce che descrive un procedimento ha `steps`, cioè una didascalia per passo, al posto della didascalia unica. L’identificatore è anche l’ancora della pagina e resta stabile.
+
+`indici.mjs` legge i manoscritti e ne ricava i titoli delle sezioni, l’indice analitico e l’indice dei nomi. Per un termine che compare nel testo in più forme si aggiunge un’espressione in `forms`, per una persona una riga in `people`. I vecchi indirizzi `mathematica/#voce-…` conducono alla voce corrispondente.
+
+## Regole comuni ai manoscritti
 
 Una chiave ignota o ripetuta, salvo le fonti riutilizzabili, interrompe il lavoro. La serie di figure e la loro geometria devono coincidere in italiano e inglese. La macchina e Mathematica scelgono la propria figura in `scripts/atlante/render.mjs`, dallo stesso registro di disegni.
 

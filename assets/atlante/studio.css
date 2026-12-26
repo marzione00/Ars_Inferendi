@@ -97,28 +97,6 @@ article section.mode {
   font: 500 1rem/1.5 var(--mono);
   color: var(--cyan);
 }
-.lookup {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-.lookup input {
-  background: var(--field);
-  border: 1px solid var(--line-2);
-  min-width: 6em;
-  padding: 8px;
-  flex: 1;
-}
-.lookup output,
-.lexicon code {
-  color: var(--cyan);
-  font: 500 1rem var(--mono);
-}
-.lexicon details {
-  margin: 8px 0;
-  scroll-margin-top: 24px;
-}
 @media screen {
   .ready .still {
     display: none;
@@ -148,8 +126,7 @@ article section.mode {
   [data-machine] {
     display: none;
   }
-  .mode[hidden],
-  .lexicon details[hidden] {
+  .mode[hidden] {
     display: block !important;
   }
 }

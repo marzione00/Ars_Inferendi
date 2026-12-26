@@ -17,7 +17,6 @@ import { models, train } from '../assets/atlante/modelli.js';
 import { maths } from '../assets/atlante/matematica.js';
 import { volumes, machines, notebooks } from '../assets/atlante/indice.js';
 import { chapters } from '../assets/indice.js';
-import { glossary } from '../scripts/atlante/glossario.mjs';
 import { exercises } from '../scripts/atlante/esercizi.mjs';
 import { traces } from '../assets/experiments.js';
 import { shelf } from '../assets/atlante/mappa.js';
@@ -33,7 +32,7 @@ for (const [id] of machines) assert.ok(traces[id] || experiments[id]);
 for (const { path } of chapters) {
   const html = book(path);
   assert.match(html, /class="bridge"/);
-  assert.match(html, /mathematica\/#voce-/);
+  assert.match(html, /glossario\/#[a-z-]+/);
 }
 for (const volume of volumes) {
   const { path, labs, title } = volume;
@@ -63,7 +62,6 @@ for (const volume of volumes) {
   assert.equal(html.split('class="still"').length - 1, labs.length);
   assert.doesNotMatch(html, /undefined|NaN|Infinity/);
 }
-for (const [id] of glossary) assert.ok(ids(book('mathematica')).includes('voce-' + id));
 for (const [, path, hash] of shelf().matchAll(/href="([a-z]+)\/(?:#([a-z0-9-]+))?"/g)) {
   const html = book(path);
   if (hash) assert.ok(ids(html).includes(hash), path + '#' + hash);
@@ -171,9 +169,7 @@ console.log(
     derivatives +
     ' derivate, ' +
     Object.keys(experiments).length +
-    ' simulazioni, ' +
-    glossary.length +
-    ' voci e ' +
+    ' simulazioni e ' +
     4 * volumes.length +
     ' esercizi.',
 );

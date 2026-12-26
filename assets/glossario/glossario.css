@@ -1,0 +1,266 @@
+/* Glossario e indici. A sinistra le parole, a destra il disegno. */
+.opening-glossary h1 {
+  margin: 14px 0 12px;
+  font-size: clamp(2rem, 4.35vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1.06;
+}
+.opening-glossary .eyebrow a {
+  color: var(--soft);
+  text-decoration: none;
+}
+.opening-glossary .lead {
+  max-width: 76ch;
+}
+.finder {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  margin-top: 22px;
+  padding: 10px 0;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line-2);
+}
+.kinds,
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.kinds [aria-current] {
+  color: var(--gold);
+  border-color: var(--gold);
+  background: var(--gold-bg);
+}
+.filters {
+  margin-top: 10px;
+}
+.filters input {
+  flex: 1 1 180px;
+  max-width: 420px;
+  min-height: 42px;
+}
+.filters select {
+  flex: 0 1 300px;
+  min-width: 0;
+}
+.filters output {
+  margin-left: auto;
+  font: 500 0.9rem var(--mono);
+  color: var(--cyan);
+}
+.panel-list {
+  margin-top: 26px;
+}
+.panel-list h2 {
+  font-size: 1.7rem;
+}
+.panel-list .note {
+  max-width: 76ch;
+  margin-top: 8px;
+  color: var(--soft);
+}
+.letters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin-top: 12px;
+}
+.letters a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  min-height: 36px;
+  color: var(--gold);
+  font: 600 1.05rem var(--title);
+  text-decoration: none;
+  border: 1px solid transparent;
+}
+.letters a:hover {
+  border-color: var(--gold);
+}
+.initial {
+  margin-top: 28px;
+  font: 600 1.7rem var(--title);
+  color: var(--gold);
+}
+.entry,
+.initial {
+  scroll-margin-top: 132px;
+}
+.entry {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: 16px 34px;
+  align-items: start;
+  margin-top: 14px;
+  padding: 22px;
+  background: var(--surface);
+  border: 1px solid var(--line-2);
+}
+.entry:target {
+  border-color: var(--gold);
+  box-shadow: 0 0 22px var(--glow);
+}
+.entry h3 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+.entry h3 a {
+  color: var(--bright);
+  text-decoration: none;
+}
+.entry h3 a:hover {
+  color: var(--gold);
+}
+.other {
+  margin-top: 3px;
+  color: var(--muted);
+}
+.other code {
+  color: var(--cyan);
+  font: 500 0.95rem var(--mono);
+  overflow-wrap: anywhere;
+}
+.definition {
+  margin-top: 12px;
+  line-height: 1.66;
+}
+.entry dl {
+  margin: 14px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.entry dt {
+  margin-top: 8px;
+  font: 500 0.78rem/1.6 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+.entry dd {
+  margin: 0;
+}
+.panel-list ul {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  padding: 0;
+  list-style: none;
+}
+.panel-list li {
+  margin: 0;
+}
+.panel-list li a {
+  display: inline-block;
+  padding: 5px 0;
+}
+.panel-list small {
+  color: var(--muted);
+}
+.model {
+  border: 1px solid var(--line-2);
+  background: var(--deep);
+}
+.model img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.model figcaption {
+  padding: 10px 14px 12px;
+  color: var(--soft);
+  font-size: 0.98rem;
+  line-height: 1.5;
+  border-top: 1px solid var(--line);
+}
+.stages {
+  padding-left: 1.4em;
+}
+.ready .stages {
+  min-height: 4.5em;
+  padding: 0;
+  list-style: none;
+}
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-top: 1px solid var(--line);
+}
+.stepper output {
+  margin-left: auto;
+  color: var(--cyan);
+  font: 500 0.95rem var(--mono);
+}
+.line {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 8fr);
+  gap: 2px 24px;
+  align-items: baseline;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--line);
+}
+.line strong {
+  color: var(--bright);
+}
+.line li strong {
+  color: var(--gold);
+  font-weight: 600;
+}
+.nothing {
+  margin-top: 30px;
+  color: var(--soft);
+}
+/* L'attributo hidden prevale sulle griglie. */
+.entry[hidden],
+.line[hidden],
+.letters [hidden] {
+  display: none;
+}
+@media (max-width: 860px) {
+  .entry {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 16px 14px;
+  }
+  .line {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .finder {
+    position: static;
+  }
+  .entry,
+  .initial {
+    scroll-margin-top: 12px;
+  }
+  .filters select {
+    flex-basis: 100%;
+  }
+  .filters label {
+    flex-basis: 100%;
+  }
+  .filters input {
+    max-width: none;
+  }
+}
+@media print {
+  .panel-list {
+    display: block !important;
+  }
+  .finder,
+  .letters,
+  .stepper {
+    display: none !important;
+  }
+  .stages li {
+    display: list-item !important;
+  }
+  .entry {
+    grid-template-columns: 3fr 2fr;
+    break-inside: avoid;
+  }
+}

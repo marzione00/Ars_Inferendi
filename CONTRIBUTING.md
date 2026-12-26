@@ -101,14 +101,16 @@ I 15 capitoli numerati e i 62 laboratori conservano i propri identificatori. I p
 | `assets/atlante/rete.js` | Passaggio in avanti, derivate e singolo aggiornamento dei sei pesi. I pesi immutabili consentono il riavvolgimento. |
 | `assets/atlante/popolazione.js` | Copia, incrocio e selezione di nastri binari. Serve ai due laboratori e alle figure del quaderno sulla selezione. |
 | `assets/atlante/matematica.js`, `modelli.js` e `curve.js` | Esempi e diagrammi. I metodi ricevono un valore e restituiscono fotogrammi senza leggere il DOM. |
-| `assets/atlante/studio.js` | Selezione della scheda, registro dei pesi e ricerca testuale nel glossario. La ricerca rimane locale. |
-| `scripts/atlante/` | Testi ed esercizi della macchina e di Mathematica, glossario, approfondimenti, copertine dei percorsi. |
+| `assets/atlante/studio.js` | Selezione della scheda e registro dei pesi. |
+| `assets/glossario/` | Ricerca, filtri, parti della pagina e passi dei disegni nel glossario. La ricerca rimane locale. |
+| `scripts/atlante/` | Testi ed esercizi della macchina e di Mathematica, approfondimenti, copertine dei percorsi. |
+| `scripts/glossario/` | Voci, disegni e indici del glossario. La struttura è descritta in [ARCHITECTURE.md](ARCHITECTURE.md). |
 
 Scrivi l’esperimento con `control` e `run(value, params)`. Ogni parametro aggiuntivo ha chiave, etichetta, minimo, massimo, passo e valore iniziale. I fotogrammi espongono anche `icon`, un eventuale titolo breve `short` e i risultati grezzi in `measures`. Le fasi provengono da `assets/fasi.js` se la traccia è condivisa con il libro. Per le nuove simulazioni viene creato un comando per ogni fotogramma. Mantieni almeno due fasi anche nei casi limite. Le traduzioni editoriali delle pagine generate sono affiancate nei relativi moduli e usano `localize`. Le formule comuni si scrivono una volta.
 
 Questi otto percorsi condividono la cornice con i capitoli del libro. Esegui `npm run inventory` quando cambia la mappa. Il controllo `tests/build.mjs` verifica la riproducibilità e la corrispondenza delle figure nelle due lingue.
 
-Per ogni nuova lezione includi un esempio a mano, una condizione limite, la grandezza osservata e le sue unità. Spiega quali pesi sono scelti a mano, quali provengono da un modello e quale operazione è isolata. Aggiungi un esempio numerico a `tests/atlante.mjs` e verifica il collegamento al glossario. Per la rete confronta le sei derivate con differenze centrate sulla perdita in bit. Per i modelli generativi separa il termine KL, la perdita di classificazione e l’errore sul rumore. Un test numerico controlla l’implementazione. La revisione indipendente di testi, traduzioni e ipotesi richiede anche un lettore esterno.
+Per ogni nuova lezione includi un esempio a mano, una condizione limite, la grandezza osservata e le sue unità. Spiega quali pesi sono scelti a mano, quali provengono da un modello e quale operazione è isolata. Aggiungi un esempio numerico a `tests/atlante.mjs` e verifica il collegamento al glossario. Se la lezione introduce un termine nuovo, aggiungi la voce con il suo disegno. `tests/glossario.mjs` controlla rinvii, numeri e margini nelle due lingue. Per la rete confronta le sei derivate con differenze centrate sulla perdita in bit. Per i modelli generativi separa il termine KL, la perdita di classificazione e l’errore sul rumore. Un test numerico controlla l’implementazione. La revisione indipendente di testi, traduzioni e ipotesi richiede anche un lettore esterno.
 
 ### Schede In bit e approfondimenti
 

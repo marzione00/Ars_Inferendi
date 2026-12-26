@@ -35,6 +35,10 @@ Dove una distinzione dipende dal colore, la ripete un tratteggio, una forma o un
 
 Fondo bruno quasi nero, tratto rame, carta avorio, azzurro e ocra per le due famiglie di elementi. Riprendere i colori da `assets/solidi.js`. La griglia resta appena percepibile. Per distinguere stati si usano anche posizione, contorno, altezza o simboli. Evitare bagliori, superfici lucide, ombre decorative e campiture che suggeriscano una grandezza quantitativa priva di scala.
 
+## I disegni del glossario
+
+Misurano 480 × 300 e adoperano `scripts/glossario/forme.mjs`, con colonne, tavole di celle, nodi, rilievi e un quadro piano per le curve. Ogni grandezza stampata è calcolata dalle funzioni del sito o dall’esempio del capitolo. Le colonne e i rilievi si dispongono da sé fra i margini. Quando i passi sono più d’uno, il piano d’appoggio rimane fermo e cambia soltanto ciò che il passo descrive.
+
 ## Eidra e le sue stazioni
 
 La copertina e le tavole di Eidra condividono le costruzioni di `scripts/figure/eidra.mjs`. La rete orbitale, il canale, i registri e gli apparecchi si trovano in `scripts/figure/mneme.mjs`. La geometria serve a riconoscere i luoghi. Per confrontare quantità si torna al piano, come nei calendari del sommario. Il lettore del nastro e la sua illustrazione usano lo stesso codice di `informazione/archivio.js`.

@@ -4,7 +4,7 @@ Generato da `npm run inventory`. Le parti seguono il [progetto del libro](CURRIC
 
 ## Consistenza di una edizione
 
-Le due lingue hanno ciascuna una pagina iniziale, 15 capitoli e 8 percorsi complementari. I testi includono 92 esercizi di capitolo, 23 copertine e 240 figure interne. Ogni edizione offre 62 laboratori del libro e 24 complementari, per un totale di 86 con altrettante schede In bit. I 7 approfondimenti propongono 21 casi riproducibili.
+Le due lingue hanno ciascuna una pagina iniziale, 15 capitoli e 8 percorsi complementari. I testi includono 92 esercizi di capitolo, 23 copertine e 240 figure interne. Ogni edizione offre 62 laboratori del libro e 24 complementari, per un totale di 86 con altrettante schede In bit. I 7 approfondimenti propongono 21 casi riproducibili. Il glossario conta 130 voci e 184 disegni.
 
 La macchina ripropone bayes, regressione, alberi, gruppi, cnn, attenzione, completa. Il conteggio li include una volta sola. L’identificatore `vettori` indica due lezioni autonome, sugli embedding in `strati` e sulle matrici in `mathematica`. Per i rimandi si usa la coppia pagina e identificatore.
 
@@ -80,4 +80,4 @@ I confronti statici derivati dalle simulazioni riguardano bayes, mutua, teste, a
 
 ## Sorgenti
 
-Capitoli e quaderni provengono dai manoscritti in `content`. Intestazioni, preferenze, licenza e navigazione delle pagine di lettura provengono dal modello condiviso. Un’unica compilazione produce le due edizioni, i confronti e le figure. Le due home hanno un proprio HTML. La mappa dei moduli è in [ARCHITECTURE.md](ARCHITECTURE.md).
+Capitoli e quaderni provengono dai manoscritti in `content`, il glossario da `scripts/glossario`. Intestazioni, preferenze, licenza e navigazione delle pagine di lettura provengono dal modello condiviso. Un’unica compilazione produce le due edizioni, i confronti e le figure. Le due home hanno un proprio HTML. La mappa dei moduli è in [ARCHITECTURE.md](ARCHITECTURE.md).

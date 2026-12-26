@@ -22,7 +22,7 @@ Le tavole interne accompagnano i passaggi del conto. Sono ventidue nel primo cap
 
 La [macchina dell’inferenza](https://marzione00.github.io/Ars_Inferendi/macchina/#neuroni) confronta otto modelli con comandi comuni. Per la rete neurale scegli l’esito di una giornata e i due segnali meteorologici. Avanza fino al registro, verifica il gradiente di ogni peso e confronta i costi in bit prima e dopo un singolo passo. La rete ha pesi iniziali didattici. La scheda dedicata al piccolo GPT usa il decoder del libro.
 
-[Mathematica](https://marzione00.github.io/Ars_Inferendi/mathematica/) raccoglie sei lezioni, dalle probabilità all’inferenza. Cerca un termine in italiano o in inglese nel [glossario](https://marzione00.github.io/Ars_Inferendi/mathematica/#glossario). Nei 15 capitoli trovi anche un problema aperto con soluzione e un rimando al glossario prima delle letture.
+[Mathematica](https://marzione00.github.io/Ars_Inferendi/mathematica/) raccoglie sei lezioni, dalle probabilità all’inferenza. Il [glossario](https://marzione00.github.io/Ars_Inferendi/glossario/) spiega 130 termini in italiano e in inglese. Ogni voce ha un disegno isometrico, i rimandi alle sezioni del libro e, quando descrive un procedimento, i passi da scorrere. La stessa pagina contiene l’indice analitico e l’indice dei nomi. Nei 15 capitoli trovi anche un problema aperto con soluzione e un rimando al glossario prima delle letture.
 
 I [sei quaderni](https://marzione00.github.io/Ars_Inferendi/#quaderni) sono percorsi tematici autonomi. Si può passare da una simulazione alla teoria e alle fonti. I loro diciassette esperimenti, i sei di Mathematica e la rete neurale della macchina sono integrati nelle pagine e non rientrano nel conteggio dei 62 laboratori della pagina iniziale.
 
@@ -35,7 +35,7 @@ I [sei quaderni](https://marzione00.github.io/Ars_Inferendi/#quaderni) sono perc
 | [Imparare a scegliere](https://marzione00.github.io/Ars_Inferendi/azioni/) | Q-learning, premi lontani, policy gradient | Il merito di una scelta e RLHF |
 | [Popolazioni che imparano](https://marzione00.github.io/Ars_Inferendi/selezione/) | Mutazione, incrocio | Bit acquisiti per selezione |
 
-**English** · Explore the [inference machine](https://marzione00.github.io/Ars_Inferendi/en/macchina/), [Mathematica](https://marzione00.github.io/Ars_Inferendi/en/mathematica/), the [glossary](https://marzione00.github.io/Ars_Inferendi/en/mathematica/#glossario) and the [six notebooks](https://marzione00.github.io/Ars_Inferendi/en/#quaderni). The experiments isolate specific operations. The generative examples use scalar calculations and simulated populations for teaching. They do not train image generators.
+**English** · Explore the [inference machine](https://marzione00.github.io/Ars_Inferendi/en/macchina/), [Mathematica](https://marzione00.github.io/Ars_Inferendi/en/mathematica/), the [glossary](https://marzione00.github.io/Ars_Inferendi/en/glossario/), with a drawing for each of its 130 terms, and the [six notebooks](https://marzione00.github.io/Ars_Inferendi/en/#quaderni). The experiments isolate specific operations. The generative examples use scalar calculations and simulated populations for teaching. They do not train image generators.
 
 ## Sette esperimenti in bit
 

@@ -5,12 +5,13 @@ import { volumes } from '../../assets/atlante/indice.js';
 import { renderPage } from '../atlante/render.mjs';
 import { chapterCover } from '../tavole.mjs';
 import { chapterPage } from './capitolo.mjs';
+import { glossaryPage } from '../glossario/pagina.mjs';
 import { prefix, lang } from './pagina.mjs';
 
 export function render() {
   const files = new Map();
   function add(name, source) {
-    assert.ok(/^(en\/)?[a-z]+\/[a-z-]+\.(html|svg)$/.test(name) && !files.has(name), name);
+    assert.ok(/^(en\/)?[a-z]+\/[a-z][a-z0-9-]*\.(html|svg)$/.test(name) && !files.has(name), name);
     assert.doesNotMatch(source, /\b(?:NaN|undefined|Infinity)\b/, name);
     files.set(name, source);
   }
@@ -28,6 +29,8 @@ export function render() {
       renderPage(volume, i, figures.page(volume.path, i < 2 ? ['M', 'A'][i] : 'Q' + (i - 1))),
     ))
       add(file, source);
+  for (const [file, source] of Object.entries(glossaryPage()))
+    add(prefix + 'glossario/' + file, source);
   figures.verify();
   console.log(lang + ' · ' + chapters.length + ' capitoli, ' + volumes.length + ' percorsi');
   return files;

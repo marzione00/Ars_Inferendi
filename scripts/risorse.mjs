@@ -6,7 +6,7 @@ import { join } from 'node:path';
 // dipendenze indirette. L'ordine di lettura non deve dipendere dal filesystem.
 export function resourceRevision() {
   const hash = createHash('sha256');
-  for (const dir of ['assets', 'informazione', 'scripts/figure']) {
+  for (const dir of ['assets', 'informazione', 'scripts/figure', 'scripts/glossario']) {
     const files = readdirSync(dir, { recursive: true }).filter((name) =>
       /\.(?:m?js|css)$/.test(name),
     );
@@ -24,7 +24,7 @@ export function resourceRevision() {
 export function versionResources(file, source, revision) {
   if (file.endsWith('.html')) {
     return source.replace(
-      /(?:\bsrc="[\w./-]+\.js|\bhref="[\w./-]+\.css|\b(?:href|src)="(?:fig-[a-z-]+|paesaggio|tavola)\.svg)(?=")/g,
+      /(?:\bsrc="[\w./-]+\.js|\bhref="[\w./-]+\.css|\b(?:href|src)="(?:fig-[a-z-]+|voce-[a-z0-9-]+|paesaggio|tavola)\.svg)(?=")/g,
       '$&?v=' + revision,
     );
   }

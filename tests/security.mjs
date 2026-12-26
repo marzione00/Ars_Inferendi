@@ -8,7 +8,7 @@ import { escapeText } from '../assets/common/diagram.js';
 
 const read = (path) => readFileSync(path, 'utf8');
 process.chdir('dist');
-const chapterDirs = [...chapters, ...volumes].map((entry) => entry.path);
+const chapterDirs = [...[...chapters, ...volumes].map((entry) => entry.path), 'glossario'];
 const htmlFiles = new Set(['index.html', ...chapterDirs.map((dir) => dir + '/index.html')]);
 for (const page of [...htmlFiles]) htmlFiles.add('en/' + page);
 

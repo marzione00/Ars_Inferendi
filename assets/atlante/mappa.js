@@ -5,7 +5,7 @@ const label = t('Quaderni', 'Notebooks');
 const machine = t('Macchina', 'Machine');
 const glossary = t('Glossario', 'Glossary');
 const indexLink = `<a class="button" href="#quaderni">${t('6 quaderni', '6 notebooks')}</a>`;
-export const toolsLink = `<a class="button" href="mathematica/">Mathematica</a>${indexLink}`;
+export const toolsLink = `<a class="button" href="mathematica/">Mathematica</a><a class="button" href="glossario/">${glossary}</a>${indexLink}`;
 export const heading = t('Sei quaderni di modelli', 'Six model notebooks');
 export function shelf() {
   const topics = [
@@ -37,7 +37,7 @@ export function shelf() {
   return `<div class="crumb"><a href="#libro">${t('Indice del libro', 'Book contents')}</a><span>/</span>${label}</div>
  <h1>${heading}</h1>
  <p class="lead">${t('Scegli una domanda oppure segui i quaderni in ordine. Per ogni modello puoi osservare il calcolo e verificare una previsione.', 'Pick a question or read the notebooks in order. Each model lets you follow a calculation and check a prediction.')}</p>
- <div class="tools map-links"><a class="button primary" href="macchina/">${machine}</a><a class="button" href="mathematica/">Mathematica</a><a class="button" href="mathematica/#glossario">${glossary}</a></div>
+ <div class="tools map-links"><a class="button primary" href="macchina/">${machine}</a><a class="button" href="mathematica/">Mathematica</a><a class="button" href="glossario/">${glossary}</a></div>
  <ol class="shelf">${notebooks
    .map(
      ({ path, title, labs }, i) => `<li>

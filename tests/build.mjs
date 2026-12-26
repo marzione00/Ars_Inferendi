@@ -9,6 +9,7 @@ import { bits, entropy, binaryEntropy, kl } from '../assets/common/informazione.
 import { links } from '../assets/common/fonti.js';
 import { resourceRevision } from '../scripts/risorse.mjs';
 import { plates } from '../scripts/figure/indice.mjs';
+import { entries } from '../scripts/glossario/voci.mjs';
 
 assert.equal(bits(0), Infinity);
 assert.equal(bits(1), 0);
@@ -84,10 +85,13 @@ for (const { path } of pages) {
   assert.deepEqual(...figures, path + ' · figure diverse nelle due edizioni');
 }
 assert.deepEqual(used, new Set(Object.keys(plates)));
-assert.equal([...files.keys()].filter((k) => k.endsWith('.html')).length, (pages.length + 1) * 2);
+assert.equal([...files.keys()].filter((k) => k.endsWith('.html')).length, (pages.length + 2) * 2);
 assert.equal(
   [...files.keys()].filter((k) => k.endsWith('.svg') && !k.endsWith('mark.svg')).length,
-  (pages.length + used.size) * 2,
+  (pages.length +
+    used.size +
+    entries.reduce((n, { drawing }) => n + (drawing.steps?.length ?? 1), 0)) *
+    2,
 );
 console.log(
   'Edizioni riproducibili · ' + pages.length + ' percorsi e ' + used.size + ' figure per lingua.',

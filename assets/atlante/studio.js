@@ -49,29 +49,12 @@ if (switcher) {
   window.addEventListener('hashchange', choose);
   choose();
 }
-const search = document.querySelector('#cerca');
-if (search) {
-  const entries = Array.from(document.querySelectorAll('.lexicon details'));
-  const norm = (s) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
-  function filter() {
-    const q = norm(search.value);
-    for (const box of entries) {
-      box.hidden = !norm(box.textContent + ' ' + box.dataset.alias).includes(q);
-    }
-    document.querySelector('#matches').textContent =
-      entries.filter((box) => !box.hidden).length + ' / ' + entries.length;
-  }
-  search.addEventListener('input', filter);
-  function reveal() {
-    const target = entries.find((entry) => '#' + entry.id === location.hash);
-    if (!target) return;
-    search.value = '';
-    filter();
-    target.open = true;
-    target.scrollIntoView();
-  }
-  window.addEventListener('hashchange', reveal);
-  filter();
-  reveal();
+// Il glossario ha una pagina propria. I vecchi indirizzi della sezione vi conducono.
+function forward() {
+  const [found, entry] = location.hash.match(/^#(?:voce-([a-z-]+)|glossario)$/) ?? [];
+  if (found && location.pathname.includes('/mathematica/'))
+    location.replace('../glossario/' + (entry ? '#' + entry : ''));
 }
+window.addEventListener('hashchange', forward);
+forward();
 reader(stop);

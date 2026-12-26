@@ -24,11 +24,18 @@ const location = {
   generazione: 'rete',
   curiosita: '',
 };
+// Capitoli, quaderni e glossario condividono la testata e differiscono per modulo e foglio di stile.
+const kinds = {
+  chapter: ['libro'],
+  notebook: ['atlante/studio', 'atlante/studio'],
+  glossary: ['glossario/glossario', 'glossario/glossario'],
+};
 
-export function header({ path, title }, intro, notebook = false) {
+export function header({ path, title }, intro, kind = 'chapter') {
   const first = path === 'informazione',
     special = t('', root + 'informazione/');
-  const active = notebook ? null : (location[path] ?? 'percorso');
+  const active = kind === 'chapter' ? (location[path] ?? 'percorso') : null;
+  const [script, sheet] = kinds[kind];
   const styles = [
     ...['common/fonts', 'common/theme', 'common/signature', 'home/home', 'ars'].map(
       (s) => assets + s,
@@ -37,7 +44,7 @@ export function header({ path, title }, intro, notebook = false) {
     first ? special + 'macchina' : assets + 'libro',
     ...(path === 'inferenza' ? [assets + 'inferenza/banco'] : []),
   ];
-  const module = first ? special + 'capitolo' : assets + (notebook ? 'atlante/studio' : 'libro');
+  const module = first ? special + 'capitolo' : assets + script;
   const it = root + path + '/',
     en = root + 'en/' + path + '/';
   return `<!doctype html>
@@ -60,7 +67,7 @@ export function header({ path, title }, intro, notebook = false) {
   ${styles.map((href) => `<link rel="stylesheet" href="${href}.css">`).join('\n  ')}
   <script defer src="${assets}common/background.js"></script>
   <script type="module" src="${module}.js"></script>
-${notebook ? `  <link rel="stylesheet" href="${assets}atlante/studio.css">\n` : ''}</head>
+${sheet ? `  <link rel="stylesheet" href="${assets}${sheet}.css">\n` : ''}</head>
 <body id="inizio">
 <a class="skip" href="#lettura">${t('Vai al testo', 'Skip to text')}</a>
 <header class="top">
@@ -89,7 +96,7 @@ export const prefs = `<div class="prefs js">
       </div>`;
 export const footer = `<footer class="signature"><div>
   <p><strong>Marzio De Corato</strong> · ${t('Licenza', 'Licence')} <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.${lang}">CC BY-NC-SA 4.0</a></p>
-  <nav aria-label="${t('Informazioni sul sito', 'About the site')}"><a href="../#licenza">${t('Licenza e riuso', 'Licence and reuse')}</a><a href="../#fonti">${t('Bibliografia', 'References')}</a><a href="../#dati">${t('Dati e riservatezza', 'Data and privacy')}</a><a href="https://github.com/marzione00/Ars_Inferendi">${t('Codice del sito', 'Source code')}</a></nav>
+  <nav aria-label="${t('Informazioni sul sito', 'About the site')}"><a href="../glossario/">${t('Glossario', 'Glossary')}</a><a href="../#licenza">${t('Licenza e riuso', 'Licence and reuse')}</a><a href="../#fonti">${t('Bibliografia', 'References')}</a><a href="../#dati">${t('Dati e riservatezza', 'Data and privacy')}</a><a href="https://github.com/marzione00/Ars_Inferendi">${t('Codice del sito', 'Source code')}</a></nav>
 </div></footer>
 </body>
 </html>
