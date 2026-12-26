@@ -404,8 +404,8 @@ export const physics = {
       'Thirty bits at fixed length, about 8.81 for the monthly code and 2.42 bits of entropy.',
     ),
     t(
-      'Cifre per trenta giorni indipendenti di Rocca. La barra centrale è una lunghezza media effettiva. L’ultima misura l’entropia del blocco di trenta giorni.',
-      'Bits for thirty independent days at Rocca. The middle bar is an actual mean length. The bottom bar measures the entropy of the thirty-day block.',
+      'Cifre per trenta giorni indipendenti di Helion-9. La barra centrale è una lunghezza media effettiva. L’ultima misura l’entropia del blocco di trenta giorni.',
+      'Bits for thirty independent days at Helion-9. The middle bar is an actual mean length. The bottom bar measures the entropy of the thirty-day block.',
     ),
     archive,
   ),
@@ -415,8 +415,8 @@ export const physics = {
       'In one hundred transmissions we expect 45 zeros and 45 ones intact, with five errors in each direction.',
     ),
     t(
-      'A sinistra si leggono le cifre inviate da Porto, a destra quelle ricevute. Le diagonali tratteggiate contano le inversioni attese su cento trasmissioni con probabilità di errore del 10%.',
-      'Porto sends the digits on the left and the receiver records those on the right. Dashed diagonals count expected flips in a hundred transmissions at a 10% error rate.',
+      'A sinistra si leggono le cifre inviate da Nereide-7, a destra quelle ricevute. Le diagonali tratteggiate contano le inversioni attese su cento trasmissioni con probabilità di errore del 10%.',
+      'Nereide-7 sends the digits on the left and the receiver records those on the right. Dashed diagonals count expected flips in a hundred transmissions at a 10% error rate.',
     ),
     channel,
   ),

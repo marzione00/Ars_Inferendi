@@ -4,12 +4,12 @@
       <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; Capitolo 01</p>
       <h1>Informazione,<br><em>sorpresa ed entropia</em></h1>
       <p class="ask">Il calore, il telegrafo e due stazioni meteorologiche</p>
-      <p class="lead">Ogni mattina da Porto e da Rocca parte un bollettino di una sola parola. Per annunciare la pioggia i due telegrafisti battono lo stesso segnale, eppure chi tiene il registro delle due stazioni ha buone ragioni per attribuire a quelle notizie un peso diverso.</p>
+      <p class="lead">Ogni mattina il faro di Nereide-7 e le torri di Helion-9 trasmettono un bollettino di una sola parola. Per annunciare la pioggia i due telegrafisti battono lo stesso segnale, eppure chi tiene il registro delle due stazioni ha buone ragioni per attribuire a quelle notizie un peso diverso.</p>
       <div class="tools"><a class="button primary" href="#lettura">Inizia a leggere</a><a class="button" href="#macchina">Prova la macchina</a></div>
     </div>
     <figure class="clima">
-      <img src="paesaggio.svg" width="640" height="286" alt="Il faro e le barche di Porto sotto la pioggia. A destra, le torri di Rocca al sole.">
-      <figcaption><div><strong>Porto</strong><span>Pioggia nel <b>50%</b> dei giorni</span></div><div><strong>Rocca</strong><span>Pioggia nell’<b>1%</b> dei giorni</span></div></figcaption>
+      <img src="paesaggio.svg" width="640" height="286" alt="Il faro e le barche di Nereide-7 sotto la pioggia. A destra, le torri di Helion-9 al sole.">
+      <figcaption><div><strong>Nereide-7</strong><span>Pioggia nel <b>50%</b> dei giorni</span></div><div><strong>Helion-9</strong><span>Pioggia nell’<b>1%</b> dei giorni</span></div></figcaption>
     </figure>
   </header>
   <div class="reading-grid">
@@ -55,18 +55,18 @@
         {{figura:telegramma}}
         <p>Con due scelte per ciascun intervallo si formano 2 × 2 × 2 × 2 × 2 = 32 sequenze. Altre cinque battute di orologio portano il repertorio a 32 × 32 = 1.024 sequenze. Il tempo è raddoppiato, mentre il numero dei messaggi possibili si è moltiplicato per trentadue. Per ottenere una misura che crescesse nella stessa proporzione del tempo, Ralph Hartley propose nel 1928 di prendere il logaritmo del numero di scelte possibili.</p>
         <p>Vent’anni dopo, nella <i>Teoria matematica della comunicazione</i>, Claude Shannon prese in esame anche le diverse frequenze con cui i messaggi si presentano e le dipendenze fra i simboli che li compongono. La misura di incertezza alla quale giunse aveva una forma che egli stesso riconobbe nella meccanica statistica. Per comprendere la portata di questa parentela conviene seguire una misura dal momento in cui lo strumento la registra fino a quando il destinatario ne legge il resoconto.</p>
-        <h3>I registri di Porto e di Rocca</h3>
-        <p>Le nostre stazioni immaginarie ammettono soltanto due voci, «pioggia» e «sole». Questo bollettino, considerato insieme alla legge con cui si succedono le sue voci, costituisce una <strong>sorgente</strong>. A Porto piove, in media, un giorno su due, a Rocca uno su cento. Per ora supporremo che le giornate siano indipendenti e che entrambe le stazioni conoscano, come il destinatario, le probabilità del proprio clima.</p>
+        <h3>I registri di Nereide-7 e di Helion-9</h3>
+        <p>Le nostre stazioni immaginarie ammettono soltanto due voci, «pioggia» e «sole». Questo bollettino, considerato insieme alla legge con cui si succedono le sue voci, costituisce una <strong>sorgente</strong>. A Nereide-7 piove, in media, un giorno su due, a Helion-9 uno su cento. Per ora supporremo che le giornate siano indipendenti e che entrambe le stazioni conoscano, come il destinatario, le probabilità del proprio clima.</p>
         <figure class="panel" id="climi">
           <div class="strip">La probabilità in 100 posti <span class="position">Ogni posto vale l’1%</span></div>
           <div class="atlas">
-            <div><h3>Porto</h3><div class="hundred" aria-hidden="true"></div><p>50 pioggia · 50 sole</p><output id="port-cost"></output></div>
-            <div><h3>Rocca</h3><div class="hundred" aria-hidden="true"></div><p>1 pioggia · 99 sole</p><output id="rock-cost"></output></div>
+            <div><h3>Nereide-7</h3><div class="hundred" aria-hidden="true"></div><p>50 pioggia · 50 sole</p><output id="port-cost"></output></div>
+            <div><h3>Helion-9</h3><div class="hundred" aria-hidden="true"></div><p>1 pioggia · 99 sole</p><output id="rock-cost"></output></div>
           </div>
           <div class="tools pad js" aria-label="Messaggio ricevuto" role="group"><button data-weather="rain" aria-pressed="true">Oggi piove</button><button data-weather="sun" aria-pressed="false">Oggi c’è il sole</button></div>
-          <figcaption id="atlas-text" aria-live="polite">In azzurro i casi di pioggia, in ambra quelli di sole. A Rocca la pioggia occupa un solo posto su cento. I quadrati rappresentano probabilità, non un calendario.</figcaption>
+          <figcaption id="atlas-text" aria-live="polite">In azzurro i casi di pioggia, in ambra quelli di sole. A Helion-9 la pioggia occupa un solo posto su cento. I quadrati rappresentano probabilità, non un calendario.</figcaption>
         </figure>
-        <p>Un agricoltore che abbia i campi a Porto può attribuire importanza soprattutto al primo dispaccio. Il calcolo che ci occupa riguarda un’altra proprietà del messaggio, la rarità della notizia per chi conosce già il clima. Questa precisazione consente di studiare insieme il bollettino meteorologico e l’indicazione di uno strumento fisico.</p>
+        <p>Un agricoltore che abbia i campi a Nereide-7 può attribuire importanza soprattutto al primo dispaccio. Il calcolo che ci occupa riguarda un’altra proprietà del messaggio, la rarità della notizia per chi conosce già il clima. Questa precisazione consente di studiare insieme il bollettino meteorologico e l’indicazione di uno strumento fisico.</p>
       </section>
       <section id="bit">
         <h2>La misura di una scelta</h2>
@@ -100,24 +100,24 @@
           <p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p>
         </div>
         {{figura:gradini}}
-        <p>Per la pioggia di Porto il conto dà un bit. Per quella di Rocca bisogna trovare l’esponente al quale elevare 2 per ottenere 100. Poiché 2⁶ = 64 e 2⁷ = 128, il risultato cadrà fra sei e sette.</p>
-        <div class="eq">I(pioggia a Rocca) = log₂ 100 ≈ 6,644 bit</div>
-        <p>Il sole di Rocca, con probabilità 99/100, porta appena log₂(100/99) ≈ 0,0145 bit. La linea può annunciare entrambi gli esiti con una cifra binaria. Il numero di battute dell’apparato e la sorpresa del destinatario si sono dunque separati.</p>
+        <p>Per la pioggia di Nereide-7 il conto dà un bit. Per quella di Helion-9 bisogna trovare l’esponente al quale elevare 2 per ottenere 100. Poiché 2⁶ = 64 e 2⁷ = 128, il risultato cadrà fra sei e sette.</p>
+        <div class="eq">I(pioggia a Helion-9) = log₂ 100 ≈ 6,644 bit</div>
+        <p>Il sole di Helion-9, con probabilità 99/100, porta appena log₂(100/99) ≈ 0,0145 bit. La linea può annunciare entrambi gli esiti con una cifra binaria. Il numero di battute dell’apparato e la sorpresa del destinatario si sono dunque separati.</p>
         <figure class="panel" id="dimezza">
           <div class="strip">La scala dei dimezzamenti <span class="position" id="halves">3 bit</span></div>
           <div class="pad">
             <div id="halves-grid" class="js" aria-hidden="true"></div>
             <div class="row"><label for="power">Probabilità dell’esito</label><output id="fraction" for="power">1/8</output></div>
             <input id="power" class="js" type="range" min="0" max="7" step="any" value="3" aria-label="Sorpresa in bit">
-            <div class="tools js"><button id="twice">Raddoppia</button><button id="half" class="primary">Dimezza</button><button id="hundredth">Rocca · 1%</button></div>
+            <div class="tools js"><button id="twice">Raddoppia</button><button id="half" class="primary">Dimezza</button><button id="hundredth">Helion-9 · 1%</button></div>
             <p id="half-note" role="status">Con 16 caselle su 128 la probabilità è 1/8. Servono tre dimezzamenti e la sorpresa è di 3 bit.</p>
           </div>
-          <figcaption>Il rettangolo intero rappresenta la certezza. Ogni casella vale 1/128. Prova il pulsante di Rocca per vedere dove cade l’1% tra il sesto e il settimo dimezzamento.</figcaption>
+          <figcaption>Il rettangolo intero rappresenta la certezza. Ogni casella vale 1/128. Prova il pulsante di Helion-9 per vedere dove cade l’1% tra il sesto e il settimo dimezzamento.</figcaption>
         </figure>
         <details data-depth="2" open><summary>L’addizione delle sorprese</summary>
           <p>Se due stazioni sono indipendenti, la probabilità di ricevere insieme due particolari bollettini è il prodotto delle singole probabilità. Il logaritmo trasforma questa moltiplicazione nell’addizione richiesta per tenere un conto comune.</p>
           <div class="eq">P(A e B) = P(A) · P(B)<br>−log₂ [P(A) · P(B)] = I(A) + I(B)</div>
-          <p>Con questa ulteriore ipotesi, la notizia che piove sia a Porto sia a Rocca ha probabilità 1/200 e sorpresa pari a circa 7,644 bit. Una perturbazione comune alle due città imporrebbe di rivedere il prodotto.</p>
+          <p>Con questa ulteriore ipotesi, la notizia che piove sia a Nereide-7 sia a Helion-9 ha probabilità 1/200 e sorpresa pari a circa 7,644 bit. Una perturbazione comune alle due città imporrebbe di rivedere il prodotto.</p>
         </details>
         <details data-depth="3"><summary>Unicità della misura puntuale</summary>
           <p>Sia <i>f(p)</i> continua per 0 &lt; p ≤ 1 e tale che <i>f(pq) = f(p) + f(q)</i>, con <i>f(½) = 1</i>. Posto <i>g(t) = f(2<sup>−t</sup>)</i> per <i>t ≥ 0</i>, si ha <i>g(s + t) = g(s) + g(t)</i> e <i>g(1) = 1</i>. Di qui, per addizione ripetuta, <i>g(m) = m</i> e <i>n g(m/n) = m</i> per interi <i>m ≥ 0</i> e <i>n &gt; 0</i>.</p>
@@ -126,8 +126,8 @@
       </section>
       <section id="entropia">
         <h2>L’entropia di una sorgente</h2>
-        <p>Se conservassimo del diario di Rocca soltanto le pagine nelle quali è registrata la pioggia, ciascuna ci darebbe una notizia singolare e potremmo essere indotti a credere che da quella stazione giungano di solito notizie assai ricche d’informazione. Per giudicare il lavoro del telegrafista occorre tuttavia rimettere al loro posto anche le pagine che abbiamo tolto. Su cento bollettini egli ne trasmette, in media, novantanove che annunciano il sole, e il costo di ciascuno, per quanto piccolo, entra altrettante volte nel conto.</p>
-        <p>In cento giorni con una sola pioggia, ai 6,644 bit del temporale si aggiungono dunque circa 1,435 bit per le novantanove giornate serene. Ripartendo il totale di 8,079 bit fra i cento giorni si ottengono 0,08079 bit per bollettino. A Porto il conto dà sempre un bit al giorno, qualunque sia il tempo.</p>
+        <p>Se conservassimo del diario di Helion-9 soltanto le pagine nelle quali è registrata la pioggia, ciascuna ci darebbe una notizia singolare e potremmo essere indotti a credere che da quella stazione giungano di solito notizie assai ricche d’informazione. Per giudicare il lavoro del telegrafista occorre tuttavia rimettere al loro posto anche le pagine che abbiamo tolto. Su cento bollettini egli ne trasmette, in media, novantanove che annunciano il sole, e il costo di ciascuno, per quanto piccolo, entra altrettante volte nel conto.</p>
+        <p>In cento giorni con una sola pioggia, ai 6,644 bit del temporale si aggiungono dunque circa 1,435 bit per le novantanove giornate serene. Ripartendo il totale di 8,079 bit fra i cento giorni si ottengono 0,08079 bit per bollettino. A Nereide-7 il conto dà sempre un bit al giorno, qualunque sia il tempo.</p>
         {{figura:contributi}}
         <p>Abbiamo scelto un diario le cui frequenze riproducono esattamente le probabilità del clima. Per calcolare la media attesa prima che il diario sia scritto si attribuisce alla sorpresa di ciascun esito un peso pari alla sua probabilità. Questa media prende il nome di <strong>entropia di Shannon</strong>. Con <i>X</i> indichiamo la variabile casuale «tempo di oggi», con <i>x</i> uno dei valori che essa può assumere.</p>
         <div class="formula-box">
@@ -137,8 +137,8 @@
           <p class="gloss" aria-live="polite">Seleziona un termine per esplorare la media.</p>
         </div>
         <figure class="panel" id="weights">
-          <div class="strip">Dentro il calcolo <span class="position" id="weight-count">Rocca</span></div>
-          <div class="pad js"><label for="where">Probabilità di pioggia</label> <select id="where"><option value="1">Rocca · 1%</option><option value="50">Porto · 50%</option><option value="25">Terza città · 25%</option></select></div>
+          <div class="strip">Dentro il calcolo <span class="position" id="weight-count">Helion-9</span></div>
+          <div class="pad js"><label for="where">Probabilità di pioggia</label> <select id="where"><option value="1">Helion-9 · 1%</option><option value="50">Nereide-7 · 50%</option><option value="25">Vesper-3 · 25%</option></select></div>
           <table>
           <thead><tr><th>Esito</th><th>Peso<br>P(x)</th><th>Sorpresa<br>in bit</th><th>Prodotto<br>in bit</th></tr></thead>
           <tbody><tr><th>Pioggia</th><td>0,01</td><td>6,644</td><td>0,0664</td></tr><tr><th>Sole</th><td>0,99</td><td>0,0145</td><td>0,0144</td></tr></tbody>
@@ -147,7 +147,7 @@
           <div class="weight-strip" aria-hidden="true"><div></div><div></div></div>
           <p class="frame js" id="weight-note" role="status"></p>
           <div class="bar tools js"></div>
-          <figcaption>La barra divide la media fra il contributo della pioggia, in azzurro, e quello del sole, in ambra. A Rocca la pioggia rappresenta l’1% dei casi e circa l’82% dell’entropia. I calcoli usano i valori prima dell’arrotondamento.</figcaption>
+          <figcaption>La barra divide la media fra il contributo della pioggia, in azzurro, e quello del sole, in ambra. A Helion-9 la pioggia rappresenta l’1% dei casi e circa l’82% dell’entropia. I calcoli usano i valori prima dell’arrotondamento.</figcaption>
         </figure>
         <details data-depth="2" open><summary>La sorgente binaria e gli eventi impossibili</summary>
           <p>Per una sorgente discreta si somma sui valori possibili. Quando gli esiti sono due, basta assegnare al primo probabilità <i>p</i> perché al secondo spetti <i>1 − p</i>. Indicheremo con <i>H₂</i> la funzione così ottenuta.</p>
@@ -227,13 +227,13 @@
       </section>
       <section id="laboratorio">
         <h2>Dalla legge di probabilità al diario</h2>
-        <p>Prendiamo una terza stazione nella quale piova un giorno su quattro. Il suo bollettino ha la stessa distribuzione della freccia sottoposta al campo dell’esempio precedente. A ogni pioggia spettano due bit, a ogni giornata serena log₂(4/3) ≈ 0,415 bit. Moltiplicando per le rispettive probabilità si ottengono circa 0,811 bit per osservazione. Il valore è comune ai due esperimenti pur essendo assai diverse le ragioni che determinano le probabilità.</p>
+        <p>A Vesper-3, la terza stazione della rete, piove in media un giorno su quattro. Il bollettino di questa stazione ha la stessa distribuzione della freccia sottoposta al campo dell’esempio precedente. A ogni pioggia spettano due bit, a ogni giornata serena log₂(4/3) ≈ 0,415 bit. Moltiplicando per le rispettive probabilità si ottengono circa 0,811 bit per osservazione. Il valore è comune ai due esperimenti pur essendo assai diverse le ragioni che determinano le probabilità.</p>
         <figure class="panel" id="weather">
           <div class="strip">L’incertezza prima del messaggio</div>
           <div class="pad js">
             <div class="row"><label for="chance">Probabilità di pioggia</label><output id="chance-out" for="chance">25%</output></div>
             <input id="chance" type="range" min="0" max="100" value="25" step="1">
-            <div class="tools presets"><button data-p="1">Rocca · 1%</button><button data-p="25">25%</button><button data-p="50">Porto · 50%</button><button data-p="99">99%</button></div>
+            <div class="tools presets"><button data-p="1">Helion-9 · 1%</button><button data-p="25">Vesper-3 · 25%</button><button data-p="50">Nereide-7 · 50%</button><button data-p="99">99%</button></div>
           </div>
           <div class="gridpaper">
             <svg id="entropy-chart" viewBox="0 0 480 210" role="img" aria-label="Entropia binaria in funzione della probabilità di pioggia, massima al 50 per cento">
@@ -271,16 +271,16 @@
           <figcaption id="daily">Gli ultimi 30 esiti usano P per la pioggia e S per il sole. La linea azzurra mostra i bit medi per giorno, quella tratteggiata il valore atteso. Cambiando la probabilità si ricalcola lo stesso diario con le stesse estrazioni.</figcaption>
         </figure>
         <p class="js transfer"><button id="take-diary">Porta il diario nella macchina</button> <span id="copy-label">Copia le osservazioni già raccolte.</span></p>
-        <p>Con la regolazione di Porto si può prevedere l’intero andamento del tracciato senza conoscere una sola delle estrazioni, dato che ogni giornata costa un bit. A Rocca, finché dura il bel tempo, la linea rimane vicina allo zero. La prima pioggia produce un salto tanto più vistoso quanto più breve è il diario che la precede. Dopo trenta giorni la probabilità di avere ancora il registro interamente asciutto è quasi tre su quattro. Questo fatto suggerisce un modo economico di spedirlo.</p>
+        <p>Con la regolazione di Nereide-7 si può prevedere l’intero andamento del tracciato senza conoscere una sola delle estrazioni, dato che ogni giornata costa un bit. A Helion-9, finché dura il bel tempo, la linea rimane vicina allo zero. La prima pioggia produce un salto tanto più vistoso quanto più breve è il diario che la precede. Dopo trenta giorni la probabilità di avere ancora il registro interamente asciutto è quasi tre su quattro. Questo fatto suggerisce un modo economico di spedirlo.</p>
         <details data-depth="2" open><summary>Le fluttuazioni della media osservata</summary>
-          <p>Con due giorni di sole e uno di pioggia alla terza stazione si ottiene una media di (0,415 + 0,415 + 2)/3 ≈ 0,943 bit. Se <i>r</i> è la frazione di giorni piovosi e <i>p</i> la probabilità di pioggia, la media osservata si può scrivere</p>
+          <p>Con due giorni di sole e uno di pioggia a Vesper-3 si ottiene una media di (0,415 + 0,415 + 2)/3 ≈ 0,943 bit. Se <i>r</i> è la frazione di giorni piovosi e <i>p</i> la probabilità di pioggia, la media osservata si può scrivere</p>
           <div class="eq">−r log₂ p − (1 − r) log₂(1 − p)</div>
           <p>Per 0 &lt; p &lt; 1, con prove indipendenti e la stessa legge ogni giorno, la legge dei grandi numeri assicura che <i>r</i> converge a <i>p</i> quasi certamente. La media converge quindi a <i>H₂(p)</i>. Durante questo avvicinamento uno scarto può anche aumentare per un tratto.</p>
         </details>
       </section>
       <section id="compressione">
         <h2>La spedizione del registro</h2>
-        <p>L’ufficio di Rocca potrebbe riservare una cifra a ciascun giorno del mese, ponendo zero per il sole e uno per la pioggia. Si spenderebbero trenta cifre anche per dire che il tempo è rimasto sempre sereno. Concordiamo invece con il destinatario che uno zero in apertura significhi «trenta giorni di sole» e che, quando il registro contiene almeno una giornata piovosa, lo preceda un uno e lo si trasmetta per intero.</p>
+        <p>L’ufficio di Helion-9 potrebbe riservare una cifra a ciascun giorno del mese, ponendo zero per il sole e uno per la pioggia. Si spenderebbero trenta cifre anche per dire che il tempo è rimasto sempre sereno. Concordiamo invece con il destinatario che uno zero in apertura significhi «trenta giorni di sole» e che, quando il registro contiene almeno una giornata piovosa, lo preceda un uno e lo si trasmetta per intero.</p>
         {{figura:calendario}}
         <figure class="panel" id="codebook">
           <div class="strip">Due modi di spedire un mese</div>
@@ -296,14 +296,14 @@
         <p>Chi riceve il primo segno conosce già la lunghezza del dispaccio, sicché due mesi consecutivi si possono leggere senza interporre un separatore. Il prezzo di questa convenzione è una cifra in più nei mesi in cui piove almeno una volta. Poiché abbiamo supposto i giorni indipendenti, la probabilità di un mese asciutto è 0,99<sup>30</sup> ≈ 0,740. Per ottenere la lunghezza media si pagano una cifra ogni mese e altre trenta soltanto con la probabilità complementare.</p>
         <div class="eq">L = 1 + 30 (1 − 0,99<sup>30</sup>) ≈ 8,809 bit</div>
         {{figura:archivio}}
-        <p>In media spendiamo circa 0,294 bit al giorno. L’entropia giornaliera di Rocca era appena 0,0808 bit. Il margine rimasto dipende in parte dall’aver trattato allo stesso modo un mese con una sola pioggia e un mese con trenta temporali, eventi le cui probabilità differiscono enormemente. Nel <a href="../compressione/">capitolo sulla compressione</a> si vedrà come assegnare lunghezze diverse anche a questi registri.</p>
+        <p>In media spendiamo circa 0,294 bit al giorno. L’entropia giornaliera di Helion-9 era appena 0,0808 bit. Il margine rimasto dipende in parte dall’aver trattato allo stesso modo un mese con una sola pioggia e un mese con trenta temporali, eventi le cui probabilità differiscono enormemente. Nel <a href="../compressione/">capitolo sulla compressione</a> si vedrà come assegnare lunghezze diverse anche a questi registri.</p>
         <details data-depth="3"><summary>Un limite per la lunghezza media</summary>
           <p>Per una sorgente discreta finita con simboli indipendenti e identicamente distribuiti, la sorpresa di un blocco di <i>n</i> simboli è la somma delle singole sorprese. La sua media è dunque <i>nH(X)</i>. Se <i>Lₙ</i> è la minima lunghezza media di un codice binario a prefisso per il blocco, vale</p>
           <div class="eq">H(X) ≤ Lₙ / n &lt; H(X) + 1/n</div>
           <p>Per il limite superiore basta arrotondare per eccesso le sorprese dei blocchi di probabilità positiva. La somma dei termini 2<sup>−lunghezza</sup> è allora al più uno, condizione che per il teorema di Kraft permette di costruire il codice. Si è aggiunto meno di un bit per blocco. Per il limite inferiore, normalizzando quegli stessi termini di un qualsiasi codice a prefisso si ottiene una distribuzione sulla quale applicare la <a href="#modelli">disuguaglianza di Gibbs</a>.</p>
         </details>
         <h3>Una sorgente che ricorda il giorno precedente</h3>
-        <p>Una stazione che alternasse rigorosamente sole e pioggia dopo aver scelto a sorte il primo giorno avrebbe, per ciascuna data considerata isolatamente, le probabilità di Porto. Tuttavia basterebbe comunicare il primo esito a chi conoscesse la regola per consentirgli di compilare il registro di tutto l’anno.</p>
+        <p>Una stazione che alternasse rigorosamente sole e pioggia dopo aver scelto a sorte il primo giorno avrebbe, per ciascuna data considerata isolatamente, le probabilità di Nereide-7. Tuttavia basterebbe comunicare il primo esito a chi conoscesse la regola per consentirgli di compilare il registro di tutto l’anno.</p>
         <figure class="panel" id="ordine">
           <div class="strip">Conta anche l’ordine <span class="position">8 giorni</span></div>
           <div class="pad">
@@ -312,19 +312,19 @@
             <div class="tools js"><button id="second-sequence">Altra sequenza</button><button id="first-only" aria-pressed="false">Conosci solo il primo giorno</button></div>
             <p id="sequence-result" role="status">Con la moneta ogni mattina restano due possibilità. Con l’alternanza, dopo il primo bollettino il resto è certo.</p>
           </div>
-          <figcaption>P indica pioggia e S sole. A Porto la prima moneta è equa. Nella prima riga ne lanciamo una indipendente ogni giorno. Nella seconda, il tempo cambia sempre. Chi riceve i messaggi conosce la regola.</figcaption>
+          <figcaption>P indica pioggia e S sole. A Nereide-7 la prima moneta è equa. Nella prima riga ne lanciamo una indipendente ogni giorno. Nella seconda, il tempo cambia sempre. Chi riceve i messaggi conosce la regola.</figcaption>
         </figure>
         <p>L’incertezza del secondo giorno, una volta noto il primo, è nulla nella serie alternata e vale un bit in quella indipendente. Su otto giorni l’entropia dell’intero registro è rispettivamente di uno e di otto bit. Per le sorgenti con memoria diventa essenziale precisare quanto del passato sia già disponibile a chi deve prevedere il simbolo successivo.</p>
       </section>
       <section id="canale">
         <h2>Il segnale all’altro capo della linea</h2>
-        <p>Finora il destinatario ha sempre letto il segnale che l’operatore intendeva trasmettere. Torniamo al singolo bollettino di Porto e ammettiamo che un disturbo possa scambiare le due cifre con probabilità <i>δ</i>, indipendentemente da quella inviata. Poniamo 1 per la pioggia e 0 per il sole. Distingueremo il simbolo <i>X</i> all’ingresso della linea dalla cifra <i>Y</i> che il ricevitore registra.</p>
+        <p>Finora il destinatario ha sempre letto il segnale che l’operatore intendeva trasmettere. Torniamo al singolo bollettino di Nereide-7 e ammettiamo che un disturbo possa scambiare le due cifre con probabilità <i>δ</i>, indipendentemente da quella inviata. Poniamo 1 per la pioggia e 0 per il sole. Distingueremo il simbolo <i>X</i> all’ingresso della linea dalla cifra <i>Y</i> che il ricevitore registra.</p>
         {{figura:linea}}
         <p>Su cento trasmissioni, per un errore medio del dieci per cento, ci attendiamo che dei cinquanta uni inviati ne arrivino quarantacinque e che cinque zeri si trasformino in uni. Fra i cinquanta uni ricevuti, quarantacinque provengono quindi da un uno e cinque da uno zero. Chi legge un uno ha ancora un’incertezza di <i>H₂(0,1)</i> bit sull’originale. La scrittura <i>P(X = 1 | Y = 1)</i> esprime la probabilità che sia stato inviato un uno, sapendo che si è ricevuto un uno. Fra i bollettini appena contati essa vale 45/50, cioè il 90%. Per lo zero il ragionamento è simmetrico.</p>
-        <p>Come nel calcolo delle fotografie compatibili con una lettura, sottraendo dall’incertezza iniziale quella che rimane in media dopo la ricezione, si ottiene l’<strong>informazione mutua</strong> fra il segnale inviato e quello ricevuto. Nel caso particolare di Porto la sorgente è equiprobabile e il canale è simmetrico, perciò</p>
+        <p>Come nel calcolo delle fotografie compatibili con una lettura, sottraendo dall’incertezza iniziale quella che rimane in media dopo la ricezione, si ottiene l’<strong>informazione mutua</strong> fra il segnale inviato e quello ricevuto. Nel caso particolare di Nereide-7 la sorgente è equiprobabile e il canale è simmetrico, perciò</p>
         <div class="eq">I(X; Y) = H(X) − H(X | Y) = 1 − H₂(δ)</div>
         <figure class="panel" id="ricevitore">
-          <div class="strip">Il ricevitore di Porto</div>
+          <div class="strip">Il ricevitore di Nereide-7</div>
           <div class="pad">
             <div class="js"><div class="row"><label for="noise">Probabilità di inversione</label><output for="noise" id="flip-rate">10%</output></div>
               <input id="noise" type="range" min="0" max="100" step="1" value="10">
@@ -337,47 +337,47 @@
         </figure>
         <p>All’estremo destro della scala il ricevitore inverte tutte le cifre. Chi conosce il guasto ripristina il testo con una seconda inversione e recupera un bit intero per simbolo. La perdita completa si ha a metà corsa, quando ogni cifra ricevuta ha uguale probabilità di provenire da uno zero o da un uno. In tutte e tre le situazioni, linea integra, inversione casuale a metà e inversione certa, il registro di arrivo contiene in media altrettanti zeri che uni. A distinguerle è la relazione fra i due registri.</p>
         <details data-depth="3"><summary>Dall’informazione mutua alla capacità</summary>
-          <p>Per un canale senza memoria la capacità <i>C</i> è il massimo di <i>I(X; Y)</i> al variare della distribuzione d’ingresso. Invertendo i ruoli di <i>X</i> e <i>Y</i> nella formula si ottiene <i>H(Y) − H(Y | X)</i>. A ingresso noto l’incertezza riguarda soltanto l’inversione, quindi <i>H(Y | X) = H₂(δ)</i>. Il primo termine non può superare un bit e lo raggiunge per ingressi equiprobabili. In questo caso il valore misurato a Porto è dunque anche la capacità, in bit per uso del canale.</p>
-          <p>Per Rocca l’ingresso grezzo è sbilanciato. L’uscita vale uno con probabilità <i>0,01(1 − δ) + 0,99δ</i>. Con <i>δ = 0,1</i> la differenza <i>H₂(0,108) − H₂(0,1)</i> è circa 0,025 bit per uso. Il <a href="../comunicazione/">capitolo sulla comunicazione</a> riprenderà la distinzione fra comprimere alla sorgente e aggiungere ridondanza per proteggere il segnale.</p>
+          <p>Per un canale senza memoria la capacità <i>C</i> è il massimo di <i>I(X; Y)</i> al variare della distribuzione d’ingresso. Invertendo i ruoli di <i>X</i> e <i>Y</i> nella formula si ottiene <i>H(Y) − H(Y | X)</i>. A ingresso noto l’incertezza riguarda soltanto l’inversione, quindi <i>H(Y | X) = H₂(δ)</i>. Il primo termine non può superare un bit e lo raggiunge per ingressi equiprobabili. In questo caso il valore misurato a Nereide-7 è dunque anche la capacità, in bit per uso del canale.</p>
+          <p>Per Helion-9 l’ingresso grezzo è sbilanciato. L’uscita vale uno con probabilità <i>0,01(1 − δ) + 0,99δ</i>. Con <i>δ = 0,1</i> la differenza <i>H₂(0,108) − H₂(0,1)</i> è circa 0,025 bit per uso. Il <a href="../comunicazione/">capitolo sulla comunicazione</a> riprenderà la distinzione fra comprimere alla sorgente e aggiungere ridondanza per proteggere il segnale.</p>
         </details>
       </section>
       <section id="modelli">
         <h2>Il prezzo di una previsione</h2>
-        <p>All’ufficio di Rocca prendono servizio due nuovi telegrafisti. Anna, abituata al clima di Porto, prepara il codice sulla base di due esiti equiprobabili. Bruno ha consultato i vecchi registri e assegna alla pioggia una probabilità di un centesimo. Per seguire il confronto senza dipendere dagli arrotondamenti delle parole di codice, addebiteremo a ciascuno il costo ideale dell’esito osservato, calcolato con la previsione che aveva formulato in anticipo. Supporremo di nuovo che la linea sia perfetta.</p>
-        <p>Il loro primo giorno di servizio piove. Anna spende un bit, Bruno quasi sette. Segue un lungo periodo di bel tempo, durante il quale ogni nuova registrazione costa ad Anna un bit e a Bruno appena 0,0145. Già alla fine del settimo giorno il conto di Bruno, circa 6,73 bit, è inferiore a quello di Anna.</p>
+        <p>Nel registro di servizio di Helion-9 compaiono due nuovi nominativi, <strong>Nyx</strong> e <strong>Kade</strong>. Nyx, che ha lavorato per anni al faro di Nereide-7, prepara il codice sulla base di due esiti equiprobabili. Kade ha consultato i vecchi registri e assegna alla pioggia una probabilità di un centesimo. Per seguire il confronto senza dipendere dagli arrotondamenti delle parole di codice, addebiteremo a ciascuno il costo ideale dell’esito osservato, calcolato con la previsione che aveva formulato in anticipo. Supporremo di nuovo che la linea sia perfetta.</p>
+        <p>Il loro primo giorno di servizio piove. Nyx spende un bit, Kade quasi sette. Segue un lungo periodo di bel tempo, durante il quale ogni nuova registrazione costa a Nyx un bit e a Kade appena 0,0145. Già alla fine del settimo giorno il conto di Kade, circa 6,73 bit, è inferiore a quello di Nyx.</p>
         {{figura:conti}}
         <figure class="panel" id="sfida">
           <div class="strip">Il conto dei bollettini <span class="position" id="contest-label">Giorno 1</span></div>
           <div class="pad">
-            <div class="contestant"><span>Anna · pioggia al 50%</span><b id="bill-a">1 bit</b></div>
+            <div class="contestant"><span>Nyx · pioggia al 50%</span><b id="bill-a">1 bit</b></div>
             <div class="balance"><i id="bar-a"></i></div>
-            <div class="contestant"><span>Bruno · pioggia all’1%</span><b id="bill-b">6,644 bit</b></div>
+            <div class="contestant"><span>Kade · pioggia all’1%</span><b id="bill-b">6,644 bit</b></div>
             <div class="balance"><i id="bar-b"></i></div>
             <div class="js">
               <label for="horizon">Quanti giorni confronti?</label>
               <input id="horizon" type="range" min="1" max="100" step="1" value="1">
               <div class="tools"><button data-days="1">Oggi</button><button data-days="7">Una settimana</button><button data-days="100">100 giorni</button></div>
             </div>
-            <p id="contest-result" role="status">Oggi il modello di Anna paga meno bit.</p>
+            <p id="contest-result" role="status">Oggi il modello di Nyx paga meno bit.</p>
           </div>
           <figcaption>Le barre confrontano i totali sullo stesso diario. La scala si adatta al totale più alto. È un esempio costruito con una sola pioggia in cento giorni.</figcaption>
         </figure>
         <h3>La legge dei dati e quella del modello</h3>
-        <p>Nel calcolo dell’entropia la probabilità di un esito interveniva due volte. Stabiliva quanto l’esito sarebbe costato e con quale frequenza quel costo avrebbe contribuito alla media. La vicenda di Anna e Bruno ci obbliga a separare le due funzioni. Il clima <i>P</i> fornisce i pesi della media, mentre la previsione <i>Q</i> determina il costo da addebitare ogni volta. Il risultato prende il nome di <strong>entropia incrociata</strong>.</p>
+        <p>Nel calcolo dell’entropia la probabilità di un esito interveniva due volte. Stabiliva quanto l’esito sarebbe costato e con quale frequenza quel costo avrebbe contribuito alla media. La vicenda di Nyx e Kade ci obbliga a separare le due funzioni. Il clima <i>P</i> fornisce i pesi della media, mentre la previsione <i>Q</i> determina il costo da addebitare ogni volta. Il risultato prende il nome di <strong>entropia incrociata</strong>.</p>
         <div class="formula-box cost-formula">
           <div class="eq" aria-label="Entropia incrociata di P e Q uguale alla somma su x di P di x per meno il logaritmo in base due di Q di x">
             <button type="button" data-term="Il costo medio atteso di Q sui bollettini prodotti da P, in bit per giorno.">H(P,Q)</button> =
             <button type="button" data-term="4">∑<sub>x</sub></button>
-            <button type="button" data-term="Il peso nella media viene dal clima. A Rocca è 0,01 per la pioggia e 0,99 per il sole.">P(x)</button> ·
-            <button type="button" data-term="Il modello determina il costo di un esito. Anna assegna ½ a entrambi e paga sempre un bit.">[−log₂ Q(x)]</button>
+            <button type="button" data-term="Il peso nella media viene dal clima. A Helion-9 è 0,01 per la pioggia e 0,99 per il sole.">P(x)</button> ·
+            <button type="button" data-term="Il modello determina il costo di un esito. Nyx assegna ½ a entrambi e paga sempre un bit.">[−log₂ Q(x)]</button>
           </div>
           <p class="gloss" aria-live="polite">Seleziona un termine per scoprire che ruolo hanno il clima e il modello.</p>
         </div>
-        <p>Con la legge corretta Bruno spende in media <i>H(P)</i>. L’eccedenza del costo atteso di Anna su questa cifra, circa 0,919 bit al giorno, misura la conseguenza di aver usato il modello di Porto per descrivere Rocca. Per due distribuzioni qualsiasi, questa eccedenza si chiama <strong>divergenza di Kullback e Leibler</strong> e si indica con <i>D<sub>KL</sub>(P ‖ Q)</i>. L’ordine delle distribuzioni importa, poiché cambiare il clima sul quale si giudica una previsione cambia i pesi della media.</p>
+        <p>Con la legge corretta Kade spende in media <i>H(P)</i>. L’eccedenza del costo atteso di Nyx su questa cifra, circa 0,919 bit al giorno, misura la conseguenza di aver usato il modello di Nereide-7 per descrivere Helion-9. Per due distribuzioni qualsiasi, questa eccedenza si chiama <strong>divergenza di Kullback e Leibler</strong> e si indica con <i>D<sub>KL</sub>(P ‖ Q)</i>. L’ordine delle distribuzioni importa, poiché cambiare il clima sul quale si giudica una previsione cambia i pesi della media.</p>
         <details data-depth="2" open><summary>Il costo che si può risparmiare</summary>
           <p>Sottraendo le due medie termine a termine, il costo in eccesso per l’esito <i>x</i> è log₂ P(x) − log₂ Q(x). La media di questa differenza dà</p>
           <div class="eq">D<sub>KL</sub>(P ‖ Q) = ∑<sub>x</sub> P(x) log₂ [P(x) / Q(x)]<br>H(P,Q) = H(P) + D<sub>KL</sub>(P ‖ Q)</div>
-          <p>Una singola differenza può avere segno negativo, come accadde il primo giorno ad Anna. La media presa rispetto a <i>P</i> è sempre maggiore o uguale a zero. La conclusione riguarda il costo atteso, anche quando il diario a disposizione è troppo breve per metterlo in evidenza.</p>
+          <p>Una singola differenza può avere segno negativo, come accadde il primo giorno a Nyx. La media presa rispetto a <i>P</i> è sempre maggiore o uguale a zero. La conclusione riguarda il costo atteso, anche quando il diario a disposizione è troppo breve per metterlo in evidenza.</p>
         </details>
         <details data-depth="3"><summary>La disuguaglianza di Gibbs e il limite dei codici</summary>
           <p>Sugli esiti con <i>P(x) &gt; 0</i> supponiamo anche <i>Q(x) &gt; 0</i>, altrimenti la divergenza è infinita. La curva del logaritmo naturale giace al di sotto della sua tangente in 1. Sostituendo <i>u = Q(x)/P(x)</i> nella disuguaglianza <i>ln u ≤ u − 1</i> e moltiplicando per <i>P(x)</i>, si trova per somma</p>
@@ -387,17 +387,17 @@
       </section>
       <section id="macchina">
         <h2>Imparare da un registro incompleto</h2>
-        <p>Bruno godeva di un vantaggio che di rado si concede a un programma di apprendimento. Conosceva la legge che avrebbe prodotto anche i bollettini futuri. Alla nostra macchina diamo soltanto <i>n</i> pagine del registro, sulle quali compaiono <i>k</i> piogge. La frazione <i>r = k/n</i> è il dato disponibile e <i>q</i> la probabilità che la macchina si propone di assegnare alla pioggia. Il valore vero <i>p</i> resta a disposizione del lettore per giudicare l’esperimento.</p>
-        <p>Per una prima prova si può scegliere il diario della terza città, con una pioggia su quattro giorni, e una stima iniziale del 50%. Nel corso di un giro la macchina legge i dati, valuta il costo, calcola in quale direzione convenga muovere il suo unico peso e propone una correzione. Il comando <strong>Applica</strong> permette di distinguere la proposta dalla modifica effettiva del peso.</p>
+        <p>Kade godeva di un vantaggio che di rado si concede a un programma di apprendimento. Conosceva la legge che avrebbe prodotto anche i bollettini futuri. Alla nostra macchina diamo soltanto <i>n</i> pagine del registro, sulle quali compaiono <i>k</i> piogge. La frazione <i>r = k/n</i> è il dato disponibile e <i>q</i> la probabilità che la macchina si propone di assegnare alla pioggia. Il valore vero <i>p</i> resta a disposizione del lettore per giudicare l’esperimento.</p>
+        <p>Per una prima prova si può scegliere il diario di Vesper-3, con una pioggia su quattro giorni, e una stima iniziale del 50%. Nel corso di un giro la macchina legge i dati, valuta il costo, calcola in quale direzione convenga muovere il suo unico peso e propone una correzione. Il comando <strong>Applica</strong> permette di distinguere la proposta dalla modifica effettiva del peso.</p>
         {{figura:correzione}}
         <figure class="panel" id="predictor">
           <div class="strip">Macchina dell’inferenza <span class="position" id="phase">Fase 1 di 6</span></div>
           <div class="machine-top js">
             <div><label for="sample">Diario</label><select id="sample">
-              <option value="rocca">Rocca · 1 su 100</option>
-              <option value="porto">Porto · 50 su 100</option>
-              <option value="quattro">Terza città · 1 su 4</option>
-              <option value="insolito">Rocca · 1 su 10</option>
+              <option value="rocca">Helion-9 · 1 su 100</option>
+              <option value="porto">Nereide-7 · 50 su 100</option>
+              <option value="quattro">Vesper-3 · 1 su 4</option>
+              <option value="insolito">Helion-9 · 1 su 10</option>
               <option value="diario" disabled>Il tuo diario</option>
               </select></div>
             <div class="page-choice" role="group" aria-label="Pagina da esaminare"><button id="page-rain" aria-pressed="true">Pioggia</button><button id="page-sun" aria-pressed="false">Sole</button></div>
@@ -429,8 +429,8 @@
           <figcaption>Ogni costo è in bit per giorno. Le barre hanno la stessa scala. La prima usa il diario. Nella seconda, l’azzurro indica l’incertezza del clima e l’ambra il costo aggiuntivo della previsione. Il clima è visibile a te per il confronto. Solo i conteggi del diario guidano la correzione. Con «Pioggia» e «Sole» esamini due pagine dello stesso diario senza alterare i conteggi.</figcaption>
         </figure>
         <h3>Il rischio di imparare troppo da dieci giorni</h3>
-        <p>Nel breve diario di Rocca che contiene una pioggia su dieci giorni, la frequenza della pioggia è dieci volte maggiore della probabilità che l’ha prodotta. Facciamo partire il modello proprio dall’1%, ossia dalla previsione esatta. Al primo aggiornamento la stima cresce. Il costo sul diario diminuisce, mentre aumenta il costo che ci attendiamo su nuove giornate dello stesso clima.</p>
-        <p class="js transfer"><button id="anomaly">Imposta questa prova</button> <span>Rocca · Un temporale in 10 giorni · Stima iniziale 1%</span></p>
+        <p>Nel breve diario di Helion-9 che contiene una pioggia su dieci giorni, la frequenza della pioggia è dieci volte maggiore della probabilità che l’ha prodotta. Facciamo partire il modello proprio dall’1%, ossia dalla previsione esatta. Al primo aggiornamento la stima cresce. Il costo sul diario diminuisce, mentre aumenta il costo che ci attendiamo su nuove giornate dello stesso clima.</p>
+        <p class="js transfer"><button id="anomaly">Imposta questa prova</button> <span>Helion-9 · Un temporale in 10 giorni · Stima iniziale 1%</span></p>
         <p>Il vantaggio di disporre di un clima artificiale è che possiamo calcolare direttamente entrambe le medie. Di fronte a registri veri si riservano osservazioni indipendenti per valutare la capacità di <strong>generalizzare</strong> e si tiene separata la prova finale dai dati sui quali si sono scelte le regolazioni del modello.</p>
         <details data-depth="2" open><summary>Il criterio di apprendimento</summary>
           <p>Raggruppando le <i>k</i> pagine di pioggia e le <i>n − k</i> di sole e dividendo il costo per <i>n</i> si ottiene la perdita media sul campione.</p>
@@ -485,24 +485,24 @@
         </div>
         <div class="quiz" data-hint="Il secondo simbolo è determinato dal primo.">
           <h3>II. Una copia di servizio</h3>
-          <p>Ogni bollettino di Porto viene trasmesso in duplice copia, senza errori. Il destinatario conosce la convenzione. Qual è l’entropia della coppia ricevuta?</p>
+          <p>Ogni bollettino di Nereide-7 viene trasmesso in duplice copia, senza errori. Il destinatario conosce la convenzione. Qual è l’entropia della coppia ricevuta?</p>
           <div class="tools js"><button>0 bit</button><button data-ok>1 bit</button><button>2 bit</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Soluzione ragionata</summary><p>Il repertorio utile comprende 00 e 11, entrambi con probabilità ½. L’entropia della coppia è un bit. Il secondo simbolo ha entropia condizionata nulla, come il secondo giorno nella <a href="#ordine">serie alternata</a>.</p></details>
         </div>
         <div class="quiz" data-hint="Scambiare le etichette delle due uscite trasforma una linea nell’altra.">
           <h3>III. Due ricevitori difettosi</h3>
-          <p>Una linea inverte il 10% dei simboli di Porto e una seconda il 90%, in entrambi i casi indipendentemente dal simbolo. Quale trasmette più informazione per uso?</p>
+          <p>Una linea inverte il 10% dei simboli di Nereide-7 e una seconda il 90%, in entrambi i casi indipendentemente dal simbolo. Quale trasmette più informazione per uso?</p>
           <div class="tools js"><button>La prima</button><button>La seconda</button><button data-ok>Si equivalgono</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Soluzione ragionata</summary><p>Sulla seconda linea si possono invertire sistematicamente le uscite. Rimane il 10% di errori. In formula, <i>H₂(0,9) = H₂(0,1)</i>. In entrambi i casi il <a href="#ricevitore">ricevitore</a> acquista circa 0,531 bit per uso.</p></details>
         </div>
         <div class="quiz" data-hint="Pondera il costo della pioggia con la frequenza di una volta su quattro.">
           <h3>IV. Due pronostici di sole</h3>
-          <p>Alla terza stazione piove un giorno su quattro. Due programmi assegnano alla pioggia rispettivamente l’1% e il 25%. Entrambi sceglierebbero il sole come esito più probabile. Quale ha il minore costo medio atteso?</p>
+          <p>A Vesper-3 piove un giorno su quattro. Due programmi assegnano alla pioggia rispettivamente l’1% e il 25%. Entrambi sceglierebbero il sole come esito più probabile. Quale ha il minore costo medio atteso?</p>
           <div class="tools js"><button>Il primo</button><button data-ok>Il secondo</button><button>Stesso costo</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Soluzione ragionata</summary><p>Il primo spende circa 0,25 × 6,644 + 0,75 × 0,0145 = 1,672 bit al giorno. Il secondo, usando la legge corretta, spende circa 0,811 bit. La differenza fra i due costi è la <a href="#modelli">divergenza</a> introdotta nel confronto fra Anna e Bruno.</p></details>
+          <details><summary>Soluzione ragionata</summary><p>Il primo spende circa 0,25 × 6,644 + 0,75 × 0,0145 = 1,672 bit al giorno. Il secondo, usando la legge corretta, spende circa 0,811 bit. La differenza fra i due costi è la <a href="#modelli">divergenza</a> introdotta nel confronto fra Nyx e Kade.</p></details>
         </div>
         <div class="row js"><output id="score">0 di 4 risolti</output><button id="retry">Ripeti gli esercizi</button></div>
       </section>
@@ -515,7 +515,7 @@
           <p><a href="../mathematica/#voce-sorpresa">Termine nel glossario</a> · <a href="../mathematica/#logaritmi">Logaritmi</a></p>
         </div>
         <h3>Note storiche e letture</h3>
-        <p>Le stazioni di Porto e Rocca, il banco dei magneti e il dispaccio in due parti sono esempi costruiti per questo capitolo. I testi originali consentono di confrontare le diverse domande da cui presero le mosse i fisici e gli ingegneri.</p>
+        <p>Le stazioni di Nereide-7, Helion-9 e Vesper-3, i telegrafisti Nyx e Kade, il banco dei magneti e il dispaccio in due parti sono esempi costruiti per questo capitolo. I testi originali consentono di confrontare le diverse domande da cui presero le mosse i fisici e gli ingegneri.</p>
         <ul class="sources">
           <li>R. Clausius, <a href="{{fonte:clausius}}">scritti sulla teoria del calore</a>. Nel secondo estratto, del 1865, si trova la proposta del termine «entropia».</li>
           <li>L. Boltzmann, <a href="{{fonte:boltzmann}}">memoria del 1877 sul secondo principio e la probabilità</a>, traduzione di K. Sharp e F. Matschinsky. Nelle sezioni I e V si confrontino il conteggio delle disposizioni e la sua interpretazione termodinamica.</li>

@@ -224,7 +224,7 @@ function cost() {
       const x = 66 + i * 337;
       const loss = (n) => bits(q) + (n - 1) * bits(1 - q);
       return (
-        label(x + 143, 39, (i ? 'Bruno' : 'Anna') + ' · Q = ' + fmt(q), paper) +
+        label(x + 143, 39, (i ? 'Kade' : 'Nyx') + ' · Q = ' + fmt(q), paper) +
         line(
           [
             [x, 63],
@@ -334,8 +334,8 @@ export const first = {
       'Binary entropy for rain probabilities of 50, 10 and 1 percent.',
     ),
     t(
-      'Contributi alla sorpresa media della pioggia, in azzurro, e del sole, in ocra. A Rocca la rarità della pioggia ne riduce il peso nella media.',
-      'Rain contributes the blue portion of mean surprise and sunshine the ochre portion. Rare rainfall carries little weight in the average at Rocca.',
+      'Contributi alla sorpresa media della pioggia, in azzurro, e del sole, in ocra. A Helion-9 la rarità della pioggia ne riduce il peso nella media.',
+      'Rain contributes the blue portion of mean surprise and sunshine the ochre portion. Rare rainfall carries little weight in the average at Helion-9.',
     ),
     balance,
   ),
@@ -352,8 +352,8 @@ export const first = {
   ),
   conti: figure(
     t(
-      'Costo cumulato in cento giorni. Anna spende cento bit e Bruno circa otto.',
-      'Cumulative cost over a hundred days. Anna spends a hundred bits and Bruno about eight.',
+      'Costo cumulato in cento giorni. Nyx spende cento bit e Kade circa otto.',
+      'Cumulative cost over a hundred days. Nyx spends a hundred bits and Kade about eight.',
     ),
     t(
       'La prima giornata è piovosa, le altre novantanove sono serene. Le due scale verticali vanno da zero a cento bit e consentono di confrontare i costi cumulati.',

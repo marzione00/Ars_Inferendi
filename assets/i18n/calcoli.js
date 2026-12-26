@@ -2,6 +2,6 @@ import { localize } from './locale.js';
 
 export const copy = {
   yourDiary: localize('Il tuo diario', 'Your diary'),
-  tenDaysInRocca: localize('Rocca in dieci giorni', 'Ten days in Rocca'),
-  fourDays: localize('Quattro giorni', 'Four days'),
+  shortDiary: localize('Helion-9 in dieci giorni', 'Ten days at Helion-9'),
+  fourDays: localize('Vesper-3 in quattro giorni', 'Four days at Vesper-3'),
 };

@@ -14,7 +14,7 @@ Si evitano gli annunci di ciò che il testo sta per fare, le domande retoriche, 
 
 ### Esempio di transizione dalla sorpresa alla media
 
-> Se conservassimo del diario di Rocca soltanto le pagine nelle quali è registrata la pioggia, ciascuna ci darebbe una notizia singolare e potremmo essere indotti a credere che da quella stazione giungano, di solito, notizie assai ricche d’informazione. Per giudicare il lavoro del telegrafista occorre tuttavia rimettere al loro posto anche le pagine che abbiamo tolto. Su cento bollettini egli ne trasmette, in media, novantanove che annunciano il sole, e il costo di ciascuno, per quanto piccolo, entra altrettante volte nel conto.
+> Se conservassimo del diario di Helion-9 soltanto le pagine nelle quali è registrata la pioggia, ciascuna ci darebbe una notizia singolare e potremmo essere indotti a credere che da quella stazione giungano, di solito, notizie assai ricche d’informazione. Per giudicare il lavoro del telegrafista occorre tuttavia rimettere al loro posto anche le pagine che abbiamo tolto. Su cento bollettini egli ne trasmette, in media, novantanove che annunciano il sole, e il costo di ciascuno, per quanto piccolo, entra altrettante volte nel conto.
 >
 > Attribuendo ai due esiti i costi ideali ricavati dalle loro probabilità, alla pioggia spettano circa 6,64 bit e al sole poco più di un centesimo di bit per occorrenza. La somma relativa ai cento bollettini ammonta così a circa 8,08 bit. Dividendo per il numero dei giorni otteniamo la sorpresa media di un bollettino, che chiameremo entropia della sorgente.
 

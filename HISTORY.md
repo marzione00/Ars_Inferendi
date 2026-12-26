@@ -13,7 +13,7 @@ Una fonte primaria stabilisce ciò che un autore scrisse. Per sostenere che un s
 | Documento | C. E. Shannon, [A Mathematical Theory of Communication](https://doi.org/10.1002/j.1538-7305.1948.tb01338.x), 1948, prima parte. [Testo consultabile](https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf) |
 | Passaggio | Introduzione sul repertorio dei messaggi. Sezione 6 sul raggruppamento delle scelte, teorema 2 e figura 7. Sezione 7 sull’entropia di una sorgente |
 | Distinzione | Shannon caratterizza la misura media. La nostra derivazione del logaritmo a partire da due eventi indipendenti riguarda dapprima la sorpresa di un esito |
-| Esempio del libro | Il telegrafo a due livelli, i paesi di Porto e Rocca e il diario meteorologico sono ricostruzioni didattiche |
+| Esempio del libro | Il telegrafo a due livelli, le stazioni Nereide-7, Helion-9 e Vesper-3 e il diario meteorologico sono ricostruzioni didattiche |
 | Rinvio | L’accenno di Shannon alla meccanica statistica può preparare il confronto con Gibbs. Va spiegato quali siano gli stati e in quali unità si esprima l’entropia |
 | Secondo documento | E. T. Jaynes, [Information Theory and Statistical Mechanics](https://doi.org/10.1103/PhysRev.106.620), 1957, pp. 620–630. Il problema della distribuzione da scegliere sotto vincoli merita una trattazione propria nella parte IV |
 

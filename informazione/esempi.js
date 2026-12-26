@@ -52,9 +52,9 @@ function words() {
   set('#token-math', copy.logQ + verb + copy.contextLog + f(q, 7) + ') ≈ ' + bit(cost, 4));
 }
 function ladder(k) {
-  const rocca = !Number.isInteger(k);
-  const p = rocca ? 0.01 : 2 ** -k;
-  const fraction = rocca ? '1/100' : k ? '1/' + 2 ** k : '1';
+  const isHundredth = !Number.isInteger(k);
+  const p = isHundredth ? 0.01 : 2 ** -k;
+  const fraction = isHundredth ? '1/100' : k ? '1/' + 2 ** k : '1';
   $('#power').value = k;
   $('#power').setAttribute('aria-valuetext', fraction + ' · ' + bit(k));
   set('#halves', bit(k));
@@ -69,12 +69,12 @@ function ladder(k) {
   );
   $('#twice').disabled = k === 0;
   $('#half').disabled = k === 7;
-  set('#twice', rocca ? copy.goTo164 : copy.double);
-  set('#half', rocca ? copy.goTo1128 : copy.halve);
-  $('#hundredth').setAttribute('aria-pressed', String(rocca));
+  set('#twice', isHundredth ? copy.goTo164 : copy.double);
+  set('#half', isHundredth ? copy.goTo1128 : copy.halve);
+  $('#hundredth').setAttribute('aria-pressed', String(isHundredth));
   set(
     '#half-note',
-    rocca
+    isHundredth
       ? copy.oneCentCoversAWholeBox
       : k === 0
         ? copy.theOutcomeIsCertainYouHave
@@ -89,7 +89,7 @@ function ladder(k) {
 function compare() {
   const n = Number($('#horizon').value);
   const [a, b] = contest(n);
-  const lead = a < b ? 'Anna' : 'Bruno';
+  const lead = a < b ? 'Nyx' : 'Kade';
   $('#horizon').setAttribute('aria-valuetext', n === 1 ? copy.oneDay : n + copy.days);
   set('#contest-label', copy.day2 + n);
   for (const [id, v] of [
@@ -110,7 +110,7 @@ function compare() {
       lead +
       copy.spent +
       bit(Math.abs(a - b)) +
-      copy.lessOnAverageAnnaPays1 +
+      copy.dailyCostComparison +
       bit(b / n, 4) +
       '.',
   );

@@ -4,12 +4,12 @@
       <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; Chapter 01</p>
       <h1>Information,<br><em>surprise and entropy</em></h1>
       <p class="ask">Heat, the telegraph and two weather stations</p>
-      <p class="lead">Every morning the stations at Porto and Rocca send a single word. The two operators use the same signal for rain, yet the clerk who keeps the records has good reason to attach a different weight to each report.</p>
+      <p class="lead">Every morning the lighthouse at Nereide-7 and the towers of Helion-9 each transmit a single word. The two operators use the same signal for rain, yet the clerk who keeps the records has good reason to attach a different weight to each report.</p>
       <div class="tools"><a class="button primary" href="#lettura">Start reading</a><a class="button" href="#macchina">Try the machine</a></div>
     </div>
     <figure class="clima">
-      <img src="paesaggio.svg" width="640" height="286" alt="Porto’s lighthouse and boats in the rain. On the right, the sun shines on the towers of Rocca.">
-      <figcaption><div><strong>Porto</strong><span>Rain on <b>50%</b> of days</span></div><div><strong>Rocca</strong><span>Rain on <b>1%</b> of days</span></div></figcaption>
+      <img src="paesaggio.svg" width="640" height="286" alt="Nereide-7’s lighthouse and boats in the rain. On the right, the sun shines on the towers of Helion-9.">
+      <figcaption><div><strong>Nereide-7</strong><span>Rain on <b>50%</b> of days</span></div><div><strong>Helion-9</strong><span>Rain on <b>1%</b> of days</span></div></figcaption>
     </figure>
   </header>
   <div class="reading-grid">
@@ -55,18 +55,18 @@
         {{figura:telegramma}}
         <p>Two choices in each interval give 2 × 2 × 2 × 2 × 2 = 32 sequences. Another five ticks bring the repertoire to 32 × 32 = 1,024 sequences. The time has doubled while the number of possible messages has grown by a factor of thirty-two. In 1928 Ralph Hartley proposed taking the logarithm of the number of possibilities to obtain a measure that would grow in proportion to the duration of a transmission under these conditions.</p>
         <p>Twenty years later, in <i>A Mathematical Theory of Communication</i>, Claude Shannon also considered the unequal frequencies of messages and the dependencies between successive symbols. He recognised in his measure of uncertainty a form familiar from statistical mechanics. We can examine the extent of that kinship by following a measurement from the instrument that records it to the person who reads the report.</p>
-        <h3>The records at Porto and Rocca</h3>
-        <p>Our imaginary stations allow just two entries, “rain” and “sun”. The mechanism that produces this sequence of reports, together with its probability law, is a <strong>source</strong>. On average it rains on one day in two at Porto and one in a hundred at Rocca. For the time being we shall take successive days to be independent and assume that both operators and the recipient know the respective probabilities.</p>
+        <h3>The records at Nereide-7 and Helion-9</h3>
+        <p>Our imaginary stations allow just two entries, “rain” and “sun”. The mechanism that produces this sequence of reports, together with its probability law, is a <strong>source</strong>. On average it rains on one day in two at Nereide-7 and one in a hundred at Helion-9. For the time being we shall take successive days to be independent and assume that both operators and the recipient know the respective probabilities.</p>
         <figure class="panel" id="climi">
           <div class="strip">Probability in 100 squares <span class="position">Each square represents 1%</span></div>
           <div class="atlas">
-            <div><h3>Porto</h3><div class="hundred" aria-hidden="true"></div><p>50 rainy days · 50 sunny days</p><output id="port-cost"></output></div>
-            <div><h3>Rocca</h3><div class="hundred" aria-hidden="true"></div><p>1 rainy day · 99 sunny days</p><output id="rock-cost"></output></div>
+            <div><h3>Nereide-7</h3><div class="hundred" aria-hidden="true"></div><p>50 rainy days · 50 sunny days</p><output id="port-cost"></output></div>
+            <div><h3>Helion-9</h3><div class="hundred" aria-hidden="true"></div><p>1 rainy day · 99 sunny days</p><output id="rock-cost"></output></div>
           </div>
           <div class="tools pad js" aria-label="Message received" role="group"><button data-weather="rain" aria-pressed="true">It is raining today</button><button data-weather="sun" aria-pressed="false">It is sunny today</button></div>
-          <figcaption id="atlas-text" aria-live="polite">Blue squares represent rain and amber squares sunshine. In Rocca only one in a hundred is blue. The squares illustrate probability, without specifying the order of the days.</figcaption>
+          <figcaption id="atlas-text" aria-live="polite">Blue squares represent rain and amber squares sunshine. In Helion-9 only one in a hundred is blue. The squares illustrate probability, without specifying the order of the days.</figcaption>
         </figure>
-        <p>A farmer whose fields are at Porto may care chiefly about the first dispatch. Our calculation concerns the rarity of the news for someone who already knows the climate. We can study this property of a weather report and of an instrument reading by the same means.</p>
+        <p>A farmer whose fields are at Nereide-7 may care chiefly about the first dispatch. Our calculation concerns the rarity of the news for someone who already knows the climate. We can study this property of a weather report and of an instrument reading by the same means.</p>
       </section>
       <section id="bit">
         <h2>Measuring a choice</h2>
@@ -100,24 +100,24 @@
           <p class="gloss" aria-live="polite">Select a term to read its meaning.</p>
         </div>
         {{figura:gradini}}
-        <p>Rain at Porto carries one bit. For rain at Rocca we need the power of 2 that yields 100. Since 2⁶ = 64 and 2⁷ = 128, the answer must lie between six and seven.</p>
-        <div class="eq">I(rain in Rocca) = log₂ 100 ≈ 6.644 bits</div>
-        <p>Sunshine at Rocca, with probability 99/100, carries only log₂(100/99) ≈ 0.0145 bits. The line can announce either outcome with one binary digit. The number of strokes of the apparatus and the recipient’s surprise have now parted company.</p>
+        <p>Rain at Nereide-7 carries one bit. For rain at Helion-9 we need the power of 2 that yields 100. Since 2⁶ = 64 and 2⁷ = 128, the answer must lie between six and seven.</p>
+        <div class="eq">I(rain in Helion-9) = log₂ 100 ≈ 6.644 bits</div>
+        <p>Sunshine at Helion-9, with probability 99/100, carries only log₂(100/99) ≈ 0.0145 bits. The line can announce either outcome with one binary digit. The number of strokes of the apparatus and the recipient’s surprise have now parted company.</p>
         <figure class="panel" id="dimezza">
           <div class="strip">Successive halvings <span class="position" id="halves">3 bits</span></div>
           <div class="pad">
             <div id="halves-grid" class="js" aria-hidden="true"></div>
             <div class="row"><label for="power">Probability of outcome</label><output id="fraction" for="power">1/8</output></div>
             <input id="power" class="js" type="range" min="0" max="7" step="any" value="3" aria-label="Surprise in bits">
-            <div class="tools js"><button id="twice">Double</button><button id="half" class="primary">Halve</button><button id="hundredth">Rocca · 1%</button></div>
+            <div class="tools js"><button id="twice">Double</button><button id="half" class="primary">Halve</button><button id="hundredth">Helion-9 · 1%</button></div>
             <p id="half-note" role="status">With 16 boxes out of 128 the probability is 1/8. You need three halvings and the surprise is 3 bits.</p>
           </div>
-          <figcaption>The whole rectangle represents certainty. Each box is worth 1/128. Try the Rocca button to see where 1% falls between the sixth and seventh halvings.</figcaption>
+          <figcaption>The whole rectangle represents certainty. Each box is worth 1/128. Try the Helion-9 button to see where 1% falls between the sixth and seventh halvings.</figcaption>
         </figure>
         <details data-depth="2" open><summary>Adding surprises</summary>
           <p>If two stations are independent, the probability of a particular pair of reports is the product of their individual probabilities. The logarithm turns the product into the sum required for a joint account.</p>
           <div class="eq">P(A and B) = P(A) · P(B)<br>−log₂ [P(A) · P(B)] = I(A) + I(B)</div>
-          <p>With this additional assumption, rain in both Porto and Rocca has probability 1/200 and carries about 7.644 bits. A weather front common to both towns would give us reason to reconsider the product.</p>
+          <p>With this additional assumption, rain in both Nereide-7 and Helion-9 has probability 1/200 and carries about 7.644 bits. A weather front common to both towns would give us reason to reconsider the product.</p>
         </details>
         <details data-depth="3"><summary>Uniqueness of the pointwise measure</summary>
           <p>Let <i>f(p)</i> be continuous for 0 &lt; p ≤ 1, with <i>f(pq) = f(p) + f(q)</i> and <i>f(½) = 1</i>. Set <i>g(t) = f(2<sup>−t</sup>)</i> for <i>t ≥ 0</i>. Then <i>g(s + t) = g(s) + g(t)</i> and <i>g(1) = 1</i>. Repeated addition gives <i>g(m) = m</i> and <i>n g(m/n) = m</i> for integers <i>m ≥ 0</i> and <i>n &gt; 0</i>.</p>
@@ -126,8 +126,8 @@
       </section>
       <section id="entropia">
         <h2>The entropy of a source</h2>
-        <p>If we kept only the pages that record rain in the Rocca diary, every page would contain remarkable news. From such a collection we might conclude that Rocca generally sends very informative reports. To assess the operator’s work we must restore the missing pages. On average, ninety-nine of every hundred reports announce sunshine, and the small cost of each has to enter the account just as often.</p>
-        <p>In a record of a hundred days with a single shower, the ninety-nine sunny days add about 1.435 bits to the 6.644 bits for the shower. Dividing the total of 8.079 bits by a hundred gives 0.08079 bits per report. At Porto the cost is always one bit a day, whatever the weather.</p>
+        <p>If we kept only the pages that record rain in the Helion-9 diary, every page would contain remarkable news. From such a collection we might conclude that Helion-9 generally sends very informative reports. To assess the operator’s work we must restore the missing pages. On average, ninety-nine of every hundred reports announce sunshine, and the small cost of each has to enter the account just as often.</p>
+        <p>In a record of a hundred days with a single shower, the ninety-nine sunny days add about 1.435 bits to the 6.644 bits for the shower. Dividing the total of 8.079 bits by a hundred gives 0.08079 bits per report. At Nereide-7 the cost is always one bit a day, whatever the weather.</p>
         {{figura:contributi}}
         <p>We chose a diary whose frequencies reproduce the climate probabilities exactly. To compute the expected average before the diary is written, we weight the surprise of each outcome by its probability. This expectation is the <strong>Shannon entropy</strong>. The capital letter <i>X</i> denotes the random variable “today’s weather” and the lower-case <i>x</i> one of its possible values.</p>
         <div class="formula-box">
@@ -137,8 +137,8 @@
           <p class="gloss" aria-live="polite">Select a term to explore the average.</p>
         </div>
         <figure class="panel" id="weights">
-          <div class="strip">Inside the calculation <span class="position" id="weight-count">Rocca</span></div>
-          <div class="pad js"><label for="where">Probability of rain</label> <select id="where"><option value="1">Rocca · 1%</option><option value="50">Porto · 50%</option><option value="25">Third city · 25%</option></select></div>
+          <div class="strip">Inside the calculation <span class="position" id="weight-count">Helion-9</span></div>
+          <div class="pad js"><label for="where">Probability of rain</label> <select id="where"><option value="1">Helion-9 · 1%</option><option value="50">Nereide-7 · 50%</option><option value="25">Vesper-3 · 25%</option></select></div>
           <table>
           <thead><tr><th>Outcome</th><th>Weight<br>P(x)</th><th>Surprise<br>in bits</th><th>Product<br>in bits</th></tr></thead>
           <tbody><tr><th>Rain</th><td>0.01</td><td>6.644</td><td>0.0664</td></tr><tr><th>Sunshine</th><td>0.99</td><td>0.0145</td><td>0.0144</td></tr></tbody>
@@ -147,7 +147,7 @@
           <div class="weight-strip" aria-hidden="true"><div></div><div></div></div>
           <p class="frame js" id="weight-note" role="status"></p>
           <div class="bar tools js"></div>
-          <figcaption>The bar splits the mean into the contribution from rain in blue and sunshine in amber. In Rocca, rain accounts for 1% of days and about 82% of the entropy. Calculations use unrounded values.</figcaption>
+          <figcaption>The bar splits the mean into the contribution from rain in blue and sunshine in amber. In Helion-9, rain accounts for 1% of days and about 82% of the entropy. Calculations use unrounded values.</figcaption>
         </figure>
         <details data-depth="2" open><summary>Binary sources and impossible events</summary>
           <p>For a discrete source the sum runs over the possible values. With just two outcomes, giving the first probability <i>p</i> fixes the probability of the second at <i>1 − p</i>. We denote the resulting function by <i>H₂</i>.</p>
@@ -227,13 +227,13 @@
       </section>
       <section id="laboratorio">
         <h2>From a probability law to a diary</h2>
-        <p>Consider a third station where rain falls on one day in four. Its report has exactly the distribution of the arrow in the field of the preceding example. Each occurrence of rain carries two bits and each sunny day log₂(4/3) ≈ 0.415 bits. Weighting by the respective probabilities gives about 0.811 bits per observation. Both experiments yield this value even though the probabilities arise for quite different reasons.</p>
+        <p>At Vesper-3, the third station in the network, rain falls on one day in four on average. Its report has exactly the distribution of the arrow in the field of the preceding example. Each occurrence of rain carries two bits and each sunny day log₂(4/3) ≈ 0.415 bits. Weighting by the respective probabilities gives about 0.811 bits per observation. Both experiments yield this value even though the probabilities arise for quite different reasons.</p>
         <figure class="panel" id="weather">
           <div class="strip">Uncertainty before the message</div>
           <div class="pad js">
             <div class="row"><label for="chance">Probability of rain</label><output id="chance-out" for="chance">25%</output></div>
             <input id="chance" type="range" min="0" max="100" value="25" step="1">
-            <div class="tools presets"><button data-p="1">Rocca · 1%</button><button data-p="25">25%</button><button data-p="50">Porto · 50%</button><button data-p="99">99%</button></div>
+            <div class="tools presets"><button data-p="1">Helion-9 · 1%</button><button data-p="25">Vesper-3 · 25%</button><button data-p="50">Nereide-7 · 50%</button><button data-p="99">99%</button></div>
           </div>
           <div class="gridpaper">
             <svg id="entropy-chart" viewBox="0 0 480 210" role="img" aria-label="Binary entropy depending on the probability of rain, maximum at 50%">
@@ -271,16 +271,16 @@
           <figcaption id="daily">The last 30 reports use R for rain and S for sunshine. The blue line shows the mean bits per day and the dashed line the expected value. Changing the probability reuses the same random draws.</figcaption>
         </figure>
         <p class="js transfer"><button id="take-diary">Use this diary in the machine</button> <span id="copy-label">Copy the observations already collected.</span></p>
-        <p>At the Porto setting we can predict the entire trace without knowing a single draw, since every day costs one bit. At Rocca the line stays close to zero as long as the weather is fine. The first rainfall produces a jump whose size depends on how short the record was before it arrived. After thirty days the chance of a wholly dry record is still nearly three in four. This suggests an economical way of sending it.</p>
+        <p>At the Nereide-7 setting we can predict the entire trace without knowing a single draw, since every day costs one bit. At Helion-9 the line stays close to zero as long as the weather is fine. The first rainfall produces a jump whose size depends on how short the record was before it arrived. After thirty days the chance of a wholly dry record is still nearly three in four. This suggests an economical way of sending it.</p>
         <details data-depth="2" open><summary>Fluctuations of the observed mean</summary>
-          <p>Two sunny days and one rainy day at the third station yield a mean of (0.415 + 0.415 + 2)/3 ≈ 0.943 bits. Writing <i>r</i> for the fraction of rainy days and <i>p</i> for the probability of rain, we can express the observed mean as</p>
+          <p>Two sunny days and one rainy day at Vesper-3 yield a mean of (0.415 + 0.415 + 2)/3 ≈ 0.943 bits. Writing <i>r</i> for the fraction of rainy days and <i>p</i> for the probability of rain, we can express the observed mean as</p>
           <div class="eq">−r log₂ p − (1 − r) log₂(1 − p)</div>
           <p>For 0 &lt; p &lt; 1 and independent trials with the same law each day, the law of large numbers ensures that <i>r</i> converges almost surely to <i>p</i>. The average therefore converges to <i>H₂(p)</i>. During this approach the discrepancy may grow for a while.</p>
         </details>
       </section>
       <section id="compressione">
         <h2>Sending the record</h2>
-        <p>The Rocca office could reserve one digit for each day, writing zero for sunshine and one for rain. Even a month of uninterrupted sunshine would then cost thirty digits. Instead, we agree with the recipient that an initial zero means “thirty days of sunshine”. If the record contains at least one rainy day, the operator sends a one followed by the complete record.</p>
+        <p>The Helion-9 office could reserve one digit for each day, writing zero for sunshine and one for rain. Even a month of uninterrupted sunshine would then cost thirty digits. Instead, we agree with the recipient that an initial zero means “thirty days of sunshine”. If the record contains at least one rainy day, the operator sends a one followed by the complete record.</p>
         {{figura:calendario}}
         <figure class="panel" id="codebook">
           <div class="strip">Two ways to ship a month</div>
@@ -296,14 +296,14 @@
         <p>The first digit tells the recipient how long the dispatch will be, so two months can be read in succession without a separator. The price of this convention is one extra digit in wet months. Since the days are independent, the chance of a dry month is 0.99<sup>30</sup> ≈ 0.740. We pay for one digit every month and for thirty more only with the complementary probability.</p>
         <div class="eq">L = 1 + 30 (1 − 0.99<sup>30</sup>) ≈ 8.809 bits</div>
         {{figura:archivio}}
-        <p>This scheme uses about 0.294 bits per day on average. Rocca’s daily entropy was only 0.0808 bits. Part of the gap comes from treating a month with a single shower just like one with thirty storms, although their probabilities differ enormously. The <a href="../compressione/">chapter on compression</a> develops ways to give different lengths to these records as well.</p>
+        <p>This scheme uses about 0.294 bits per day on average. Helion-9’s daily entropy was only 0.0808 bits. Part of the gap comes from treating a month with a single shower just like one with thirty storms, although their probabilities differ enormously. The <a href="../compressione/">chapter on compression</a> develops ways to give different lengths to these records as well.</p>
         <details data-depth="3"><summary>A bound on the mean length</summary>
           <p>For a finite discrete source of independent, identically distributed symbols, the surprise of a block of <i>n</i> symbols is the sum of the individual surprises. Its mean is therefore <i>nH(X)</i>. If <i>Lₙ</i> is the minimum expected length of a binary prefix code for the block, then</p>
           <div class="eq">H(X) ≤ Lₙ / n &lt; H(X) + 1/n</div>
           <p>For the upper bound, round the surprises of the positive-probability blocks up to the next integer whenever necessary. The sum of 2<sup>−length</sup> over the blocks is at most one, so Kraft’s theorem guarantees a prefix code with these lengths. The rounding adds less than one bit per block. For the lower bound, normalise these terms for any prefix code to obtain a distribution to which <a href="#modelli">Gibbs’ inequality</a> applies.</p>
         </details>
         <h3>A source with a memory of yesterday</h3>
-        <p>A station that alternated sunshine and rain strictly after choosing the first day by a fair toss would have the same probabilities as Porto on any date considered in isolation. Yet anyone who knew the rule could fill in the entire year’s record upon receiving the first report.</p>
+        <p>A station that alternated sunshine and rain strictly after choosing the first day by a fair toss would have the same probabilities as Nereide-7 on any date considered in isolation. Yet anyone who knew the rule could fill in the entire year’s record upon receiving the first report.</p>
         <figure class="panel" id="ordine">
           <div class="strip">The order also counts <span class="position">8 days</span></div>
           <div class="pad">
@@ -312,19 +312,19 @@
             <div class="tools js"><button id="second-sequence">Another sequence</button><button id="first-only" aria-pressed="false">Reveal only the first day</button></div>
             <p id="sequence-result" role="status">With the coin every morning there are two possibilities left. With the alternation, after the first bulletin the rest is certain.</p>
           </div>
-          <figcaption>R means rain and S means sunshine. In Porto we start with a fair coin. The first row uses a new independent toss every day. In the second the weather always alternates. The receiver knows the rule.</figcaption>
+          <figcaption>R means rain and S means sunshine. In Nereide-7 we start with a fair coin. The first row uses a new independent toss every day. In the second the weather always alternates. The receiver knows the rule.</figcaption>
         </figure>
         <p>Once the first day is known, the uncertainty of the second is zero in the alternating series and one bit in the independent series. The entropies of the full eight-day records are one and eight bits respectively. For a source with memory we must specify how much of the past is available to the person predicting the next symbol.</p>
       </section>
       <section id="canale">
         <h2>The signal at the far end of the line</h2>
-        <p>So far the recipient has always read the signal the operator intended to send. Return to a single Porto report and suppose a disturbance flips a digit with probability <i>δ</i>, independently of which digit was sent. Write 1 for rain and 0 for sunshine. We shall distinguish the symbol <i>X</i> at the input of the line from the digit <i>Y</i> registered by the receiver.</p>
+        <p>So far the recipient has always read the signal the operator intended to send. Return to a single Nereide-7 report and suppose a disturbance flips a digit with probability <i>δ</i>, independently of which digit was sent. Write 1 for rain and 0 for sunshine. We shall distinguish the symbol <i>X</i> at the input of the line from the digit <i>Y</i> registered by the receiver.</p>
         {{figura:linea}}
         <p>With a ten per cent error rate we expect forty-five of the fifty ones sent in a hundred transmissions to arrive intact, and five zeros to turn into ones. Of the fifty ones received, forty-five therefore came from a one and five from a zero. After reading a one, the recipient still has <i>H₂(0.1)</i> bits of uncertainty about the original. The expression <i>P(X = 1 | Y = 1)</i> denotes the probability that a one was sent given that a one arrived. In the account above this is 45/50, or 90%. The calculation for a zero is symmetric.</p>
-        <p>As in the example of photographs consistent with a reading, we subtract the average uncertainty left after reception from the initial uncertainty. The difference is the <strong>mutual information</strong> between the sent and received symbols. In the particular case of Porto the source is uniform and the channel symmetric, so</p>
+        <p>As in the example of photographs consistent with a reading, we subtract the average uncertainty left after reception from the initial uncertainty. The difference is the <strong>mutual information</strong> between the sent and received symbols. In the particular case of Nereide-7 the source is uniform and the channel symmetric, so</p>
         <div class="eq">I(X; Y) = H(X) − H(X | Y) = 1 − H₂(δ)</div>
         <figure class="panel" id="ricevitore">
-          <div class="strip">The Porto receiver</div>
+          <div class="strip">The Nereide-7 receiver</div>
           <div class="pad">
             <div class="js"><div class="row"><label for="noise">Probability of a flip</label><output for="noise" id="flip-rate">10%</output></div>
               <input id="noise" type="range" min="0" max="100" step="1" value="10">
@@ -337,47 +337,47 @@
         </figure>
         <p>At the right-hand end of the scale the receiver reverses every digit. A recipient who knows the fault reverses the digits again and recovers a full bit per symbol. Complete loss occurs halfway along the scale, when either received digit is equally likely to have come from a zero or a one. A perfect line, a line that flips with probability one half, and a line that always flips all deliver equal proportions of zeros and ones on average. What distinguishes them is the relation between the two records.</p>
         <details data-depth="3"><summary>From mutual information to capacity</summary>
-          <p>The capacity <i>C</i> of a memoryless channel is the maximum of <i>I(X; Y)</i> over input distributions. Interchanging <i>X</i> and <i>Y</i> in the formula gives <i>H(Y) − H(Y | X)</i>. Given the input, the only uncertainty concerns the flip, so <i>H(Y | X) = H₂(δ)</i>. The first term cannot exceed one bit and reaches it with equally probable inputs. For this channel the value measured at Porto is therefore also its capacity, in bits per channel use.</p>
-          <p>Rocca’s raw input is biased. A one arrives with probability <i>0.01(1 − δ) + 0.99δ</i>. At <i>δ = 0.1</i> the difference <i>H₂(0.108) − H₂(0.1)</i> is about 0.025 bits per use. The <a href="../comunicazione/">chapter on communication</a> returns to the distinction between compressing at the source and adding redundancy to protect the signal.</p>
+          <p>The capacity <i>C</i> of a memoryless channel is the maximum of <i>I(X; Y)</i> over input distributions. Interchanging <i>X</i> and <i>Y</i> in the formula gives <i>H(Y) − H(Y | X)</i>. Given the input, the only uncertainty concerns the flip, so <i>H(Y | X) = H₂(δ)</i>. The first term cannot exceed one bit and reaches it with equally probable inputs. For this channel the value measured at Nereide-7 is therefore also its capacity, in bits per channel use.</p>
+          <p>Helion-9’s raw input is biased. A one arrives with probability <i>0.01(1 − δ) + 0.99δ</i>. At <i>δ = 0.1</i> the difference <i>H₂(0.108) − H₂(0.1)</i> is about 0.025 bits per use. The <a href="../comunicazione/">chapter on communication</a> returns to the distinction between compressing at the source and adding redundancy to protect the signal.</p>
         </details>
       </section>
       <section id="modelli">
         <h2>The price of a prediction</h2>
-        <p>Two new operators arrive at Rocca. Anna, accustomed to Porto’s climate, prepares her code on the assumption of two equally probable outcomes. Bruno has consulted earlier records and gives rain a probability of one in a hundred. To conduct the comparison free of the rounding involved in codewords, we charge each operator the ideal cost of the observed outcome under the forecast made in advance. We shall again assume a perfect line.</p>
-        <p>It rains on their first day. Anna spends one bit and Bruno almost seven. A long spell of sunshine follows, during which each new entry costs Anna one bit and Bruno only 0.0145. By the end of day seven Bruno’s bill, about 6.73 bits, has fallen below Anna’s.</p>
+        <p>Two new call signs appear in the duty log at Helion-9, <strong>Nyx</strong> and <strong>Kade</strong>. Nyx, who spent years at the Nereide-7 lighthouse, prepares her code on the assumption of two equally probable outcomes. Kade has consulted earlier records and gives rain a probability of one in a hundred. To conduct the comparison free of the rounding involved in codewords, we charge each operator the ideal cost of the observed outcome under the forecast made in advance. We shall again assume a perfect line.</p>
+        <p>It rains on their first day. Nyx spends one bit and Kade almost seven. A long spell of sunshine follows, during which each new entry costs Nyx one bit and Kade only 0.0145. By the end of day seven Kade’s bill, about 6.73 bits, has fallen below Nyx’s.</p>
         {{figura:conti}}
         <figure class="panel" id="sfida">
           <div class="strip">The bills account <span class="position" id="contest-label">Day 1</span></div>
           <div class="pad">
-            <div class="contestant"><span>Anna · 50% rain</span><b id="bill-a">1 bit</b></div>
+            <div class="contestant"><span>Nyx · 50% rain</span><b id="bill-a">1 bit</b></div>
             <div class="balance"><i id="bar-a"></i></div>
-            <div class="contestant"><span>Bruno · 1% rain</span><b id="bill-b">6.644 bits</b></div>
+            <div class="contestant"><span>Kade · 1% rain</span><b id="bill-b">6.644 bits</b></div>
             <div class="balance"><i id="bar-b"></i></div>
             <div class="js">
               <label for="horizon">How many days do you compare?</label>
               <input id="horizon" type="range" min="1" max="100" step="1" value="1">
               <div class="tools"><button data-days="1">Today</button><button data-days="7">One week</button><button data-days="100">100 days</button></div>
             </div>
-            <p id="contest-result" role="status">Anna’s model pays fewer bits today.</p>
+            <p id="contest-result" role="status">Nyx’s model pays fewer bits today.</p>
           </div>
           <figcaption>The bars compare the totals on the same diary. The scale fits the highest total. We chose a diary with one rainy day out of a hundred.</figcaption>
         </figure>
         <h3>The law of the data and the law of the model</h3>
-        <p>In computing entropy we used the probability of an outcome twice. It determined how much the outcome cost and how often that cost entered the average. Anna and Bruno’s experience obliges us to separate these roles. The climate <i>P</i> supplies the weights for the average, while the forecast <i>Q</i> determines the charge on each occasion. The resulting expectation is called <strong>cross-entropy</strong>.</p>
+        <p>In computing entropy we used the probability of an outcome twice. It determined how much the outcome cost and how often that cost entered the average. Nyx and Kade’s experience obliges us to separate these roles. The climate <i>P</i> supplies the weights for the average, while the forecast <i>Q</i> determines the charge on each occasion. The resulting expectation is called <strong>cross-entropy</strong>.</p>
         <div class="formula-box cost-formula">
           <div class="eq" aria-label="Cross-entropy of P and Q equal to the sum on x of P of x times the negative base-two logarithm of Q of x">
             <button type="button" data-term="The expected average cost of Q on bulletins produced by P, in bits per day.">H(P,Q)</button> =
             <button type="button" data-term="4">∑<sub>x</sub></button>
-            <button type="button" data-term="The average weight comes from the climate. In Rocca it is 0.01 for rain and 0.99 for the sun.">P(x)</button> ·
-            <button type="button" data-term="The model determines the cost of an outcome. Anna assigns ½ to both and always pays a bit.">[−log₂ Q(x)]</button>
+            <button type="button" data-term="The average weight comes from the climate. In Helion-9 it is 0.01 for rain and 0.99 for the sun.">P(x)</button> ·
+            <button type="button" data-term="The model determines the cost of an outcome. Nyx assigns ½ to both and always pays a bit.">[−log₂ Q(x)]</button>
           </div>
           <p class="gloss" aria-live="polite">Select a term to find out what role the climate and model have.</p>
         </div>
-        <p>With the correct law Bruno pays <i>H(P)</i> on average. Anna’s expected excess of about 0.919 bits a day measures the consequence of using Porto’s model to describe Rocca. For any two distributions this excess is called the <strong>Kullback–Leibler divergence</strong>, written <i>D<sub>KL</sub>(P ‖ Q)</i>. The order of the distributions matters because changing the climate on which a forecast is judged changes the weights in the average.</p>
+        <p>With the correct law Kade pays <i>H(P)</i> on average. Nyx’s expected excess of about 0.919 bits a day measures the consequence of using Nereide-7’s model to describe Helion-9. For any two distributions this excess is called the <strong>Kullback–Leibler divergence</strong>, written <i>D<sub>KL</sub>(P ‖ Q)</i>. The order of the distributions matters because changing the climate on which a forecast is judged changes the weights in the average.</p>
         <details data-depth="2" open><summary>The cost that can be saved</summary>
           <p>Subtracting the two expectations term by term gives an excess charge of log₂ P(x) − log₂ Q(x) for outcome <i>x</i>. Averaging the difference yields</p>
           <div class="eq">D<sub>KL</sub>(P ‖ Q) = ∑<sub>x</sub> P(x) log₂ [P(x) / Q(x)]<br>H(P,Q) = H(P) + D<sub>KL</sub>(P ‖ Q)</div>
-          <p>An individual difference may be negative, as Anna found on the first day. Its average under <i>P</i> is always non-negative. This is a statement about expected cost even when the available diary is too short to show it.</p>
+          <p>An individual difference may be negative, as Nyx found on the first day. Its average under <i>P</i> is always non-negative. This is a statement about expected cost even when the available diary is too short to show it.</p>
         </details>
         <details data-depth="3"><summary>Gibbs’ inequality and the coding bound</summary>
           <p>On outcomes with <i>P(x) &gt; 0</i> assume also <i>Q(x) &gt; 0</i>, since otherwise the divergence is infinite. The natural logarithm lies below its tangent at 1. Substitute <i>u = Q(x)/P(x)</i> in <i>ln u ≤ u − 1</i>, multiply by <i>P(x)</i> and sum to obtain</p>
@@ -387,17 +387,17 @@
       </section>
       <section id="macchina">
         <h2>Learning from an incomplete record</h2>
-        <p>Bruno enjoyed an advantage rarely granted to a learning algorithm. He knew the law that would generate future reports. Our machine receives just <i>n</i> pages of the record, with <i>k</i> occurrences of rain. The fraction <i>r = k/n</i> is the available evidence and <i>q</i> the probability the machine proposes to assign to rain. The true value <i>p</i> is available to the reader for assessing the experiment.</p>
-        <p>For a first trial select the third town, with one rainy day in four, and an initial estimate of 50%. During a cycle the machine reads the data, evaluates the cost, determines which way to move its single weight and proposes a correction. The <strong>Apply</strong> button lets us separate the proposal from the actual change of weight.</p>
+        <p>Kade enjoyed an advantage rarely granted to a learning algorithm. He knew the law that would generate future reports. Our machine receives just <i>n</i> pages of the record, with <i>k</i> occurrences of rain. The fraction <i>r = k/n</i> is the available evidence and <i>q</i> the probability the machine proposes to assign to rain. The true value <i>p</i> is available to the reader for assessing the experiment.</p>
+        <p>For a first trial select the Vesper-3 diary, with one rainy day in four, and an initial estimate of 50%. During a cycle the machine reads the data, evaluates the cost, determines which way to move its single weight and proposes a correction. The <strong>Apply</strong> button lets us separate the proposal from the actual change of weight.</p>
         {{figura:correzione}}
         <figure class="panel" id="predictor">
           <div class="strip">The inference machine <span class="position" id="phase">Stage 1 of 6</span></div>
           <div class="machine-top js">
             <div><label for="sample">Diary</label><select id="sample">
-              <option value="rocca">Rocca · 1 in 100</option>
-              <option value="porto">Porto · 50 in 100</option>
-              <option value="quattro">Third city · 1 in 4</option>
-              <option value="insolito">Rocca · 1 in 10</option>
+              <option value="rocca">Helion-9 · 1 in 100</option>
+              <option value="porto">Nereide-7 · 50 in 100</option>
+              <option value="quattro">Vesper-3 · 1 in 4</option>
+              <option value="insolito">Helion-9 · 1 in 10</option>
               <option value="diario" disabled>Your diary</option>
               </select></div>
             <div class="page-choice" role="group" aria-label="Page to inspect"><button id="page-rain" aria-pressed="true">Rain</button><button id="page-sun" aria-pressed="false">Sunshine</button></div>
@@ -429,8 +429,8 @@
           <figcaption>Each cost is in bits per day. The bars use the same scale. The first uses the diary. In the second, blue shows the uncertainty of the climate and amber the extra cost of the prediction.</figcaption>
         </figure>
         <h3>The risk of learning too much from ten days</h3>
-        <p>In the short Rocca diary with one rainy day in ten, rain is ten times as frequent as its underlying probability. Start the model at precisely 1%, the correct forecast. Its first update raises the estimate. The cost on the diary falls while the expected cost on new days from the same climate rises.</p>
-        <p class="js transfer"><button id="anomaly">Set up this test</button> <span>Rocca · One storm in 10 days · Initial estimate 1%</span></p>
+        <p>In the short Helion-9 diary with one rainy day in ten, rain is ten times as frequent as its underlying probability. Start the model at precisely 1%, the correct forecast. Its first update raises the estimate. The cost on the diary falls while the expected cost on new days from the same climate rises.</p>
+        <p class="js transfer"><button id="anomaly">Set up this test</button> <span>Helion-9 · One storm in 10 days · Initial estimate 1%</span></p>
         <p>The advantage of an artificial climate is that we can calculate both averages directly. With real records we reserve independent observations to assess <strong>generalisation</strong> and keep the final test separate from the data used to choose the model settings.</p>
         <details data-depth="2" open><summary>The learning criterion</summary>
           <p>Group the <i>k</i> rainy pages and the <i>n − k</i> sunny pages and divide their cost by <i>n</i> to obtain the sample mean loss.</p>
@@ -485,24 +485,24 @@
         </div>
         <div class="quiz" data-hint="The first symbol determines the second.">
           <h3>II. A duplicate for the files</h3>
-          <p>Each Porto report is sent twice in all, without error. The recipient knows the convention. What is the entropy of the pair received?</p>
+          <p>Each Nereide-7 report is sent twice in all, without error. The recipient knows the convention. What is the entropy of the pair received?</p>
           <div class="tools js"><button>0 bits</button><button data-ok>1 bit</button><button>2 bits</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Worked solution</summary><p>The repertoire consists of 00 and 11, each of probability ½. The pair has entropy one bit. The second symbol has zero conditional entropy, like the second day in the <a href="#ordine">alternating series</a>.</p></details>
         </div>
         <div class="quiz" data-hint="Exchanging the labels of the outputs turns one line into the other.">
           <h3>III. Two faulty receivers</h3>
-          <p>One line flips 10% of Porto’s symbols and another flips 90%, in both cases independently of the symbol. Which carries more information per use?</p>
+          <p>One line flips 10% of Nereide-7’s symbols and another flips 90%, in both cases independently of the symbol. Which carries more information per use?</p>
           <div class="tools js"><button>The first</button><button>The second</button><button data-ok>They are equal</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Worked solution</summary><p>Reverse all the outputs on the second line and 10% errors remain. In symbols, <i>H₂(0.9) = H₂(0.1)</i>. In both cases the <a href="#ricevitore">receiver</a> gains about 0.531 bits per use.</p></details>
         </div>
         <div class="quiz" data-hint="Weight the cost of rain by its frequency of one in four.">
           <h3>IV. Two forecasts of sunshine</h3>
-          <p>At the third station it rains on one day in four. Two programs assign probabilities of 1% and 25% to rain. Both would choose sunshine as the more probable outcome. Which has the smaller expected cost?</p>
+          <p>At Vesper-3 it rains on one day in four. Two programs assign probabilities of 1% and 25% to rain. Both would choose sunshine as the more probable outcome. Which has the smaller expected cost?</p>
           <div class="tools js"><button>The first</button><button data-ok>The second</button><button>Equal cost</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Worked solution</summary><p>The first spends about 0.25 × 6.644 + 0.75 × 0.0145 = 1.672 bits per day. The second uses the correct law and spends about 0.811 bits. The difference is the <a href="#modelli">divergence</a> introduced in the comparison between Anna and Bruno.</p></details>
+          <details><summary>Worked solution</summary><p>The first spends about 0.25 × 6.644 + 0.75 × 0.0145 = 1.672 bits per day. The second uses the correct law and spends about 0.811 bits. The difference is the <a href="#modelli">divergence</a> introduced in the comparison between Nyx and Kade.</p></details>
         </div>
         <div class="row js"><output id="score">0 of 4 solved</output><button id="retry">Retry exercises</button></div>
       </section>
@@ -515,7 +515,7 @@
           <p><a href="../mathematica/#voce-sorpresa">Glossary entry</a> · <a href="../mathematica/#logaritmi">Logarithms</a></p>
         </div>
         <h3>Historical notes and reading</h3>
-        <p>The stations at Porto and Rocca, the magnetic bench and the two-part dispatch were devised for this chapter. The original works allow us to compare the problems from which physicists and engineers set out.</p>
+        <p>The stations at Nereide-7, Helion-9 and Vesper-3, the operators Nyx and Kade, the magnetic bench and the two-part dispatch were devised for this chapter. The original works allow us to compare the problems from which physicists and engineers set out.</p>
         <ul class="sources">
           <li>R. Clausius, <a href="{{fonte:clausius}}">writings on the theory of heat</a>. The second excerpt, from 1865, introduces the name “entropy”.</li>
           <li>L. Boltzmann, <a href="{{fonte:boltzmann}}">the 1877 paper on the second law and probability</a>, translated by K. Sharp and F. Matschinsky. Compare the counting argument in Section I with the thermodynamic interpretation in Section V.</li>

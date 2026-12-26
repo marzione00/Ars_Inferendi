@@ -19,9 +19,9 @@ export const copy = {
   onTheFirstDayWeHave: localize('Il primo giorno c’è ', 'On the first day we have '),
   revealOnlyTheFirstDay: localize('Conosci solo il primo giorno', 'Reveal only the first day'),
   revealAllDays: localize('Mostra tutti i giorni', 'Reveal all days'),
-  lessOnAverageAnnaPays1: localize(
-    ' in meno. In media Anna paga 1 bit al giorno e Bruno ',
-    ' less. On average Anna pays 1 bit per day and Bruno ',
+  dailyCostComparison: localize(
+    ' in meno. In media Nyx paga 1 bit al giorno e Kade ',
+    ' less. On average Nyx pays 1 bit per day and Kade ',
   ),
   spent: localize(' ha speso ', ' spent '),
   ofSunshine: localize(' di sole. ', ' of sunshine. '),

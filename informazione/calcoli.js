@@ -66,10 +66,10 @@ export function model(w, r = rate) {
 }
 
 export const examples = {
-  rocca: { name: 'Rocca', p: 0.01, rain: 1, n: 100, wet: true },
-  porto: { name: 'Porto', p: 0.5, rain: 50, n: 100, wet: true },
+  rocca: { name: 'Helion-9', p: 0.01, rain: 1, n: 100, wet: true },
+  porto: { name: 'Nereide-7', p: 0.5, rain: 50, n: 100, wet: true },
   quattro: { name: copy.fourDays, p: 0.25, rain: 1, n: 4, wet: true },
-  insolito: { name: copy.tenDaysInRocca, p: 0.01, rain: 1, n: 10, wet: true },
+  insolito: { name: copy.shortDiary, p: 0.01, rain: 1, n: 10, wet: true },
 };
 export function observation(data, p, n) {
   if (!n) return null;

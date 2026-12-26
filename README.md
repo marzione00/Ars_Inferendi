@@ -10,7 +10,7 @@ Laboratori in italiano e inglese per imparare teoria dell’informazione, infere
 
 ## Il libro illustrato
 
-Le [diciassette tavole del primo capitolo](https://marzione00.github.io/Ars_Inferendi/informazione/#lettura) accompagnano il lettore dallo scambio di calore alla previsione di una parola. Nel [banco dei magneti](https://marzione00.github.io/Ars_Inferendi/informazione/#microstati) si contano i microstati compatibili con una misura. Il [ricevitore di Porto](https://marzione00.github.io/Ars_Inferendi/informazione/#canale) mostra come il rumore incida sull’informazione mutua. Le altre venti pagine di lettura ospitano ciascuna una figura interna. Ogni tavola si apre a grandezza naturale e ha una didascalia nelle due edizioni.
+Le [diciassette tavole del primo capitolo](https://marzione00.github.io/Ars_Inferendi/informazione/#lettura) accompagnano il lettore dallo scambio di calore alla previsione di una parola. Nel [banco dei magneti](https://marzione00.github.io/Ars_Inferendi/informazione/#microstati) si contano i microstati compatibili con una misura. Il [ricevitore di Nereide-7](https://marzione00.github.io/Ars_Inferendi/informazione/#canale) mostra come il rumore incida sull’informazione mutua. Le altre venti pagine di lettura ospitano ciascuna una figura interna. Ogni tavola si apre a grandezza naturale e ha una didascalia nelle due edizioni.
 
 [Inventario](INVENTORY.md) · [Piano in otto parti](CURRICULUM.md) · [Architettura](ARCHITECTURE.md) · [Redazione](EDITORIAL.md) · [Storia delle idee](HISTORY.md) · [Matematica](MATHEMATICS.md) · [Disegno](VISUAL.md)
 

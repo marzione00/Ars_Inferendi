@@ -7,7 +7,7 @@ import { remainingCards } from '../assets/common/clues.js';
 // Nelle formule cambiano soltanto le etichette e la notazione locale dei decimali.
 // Riconosci le coppie della funzione s PRIMA di normalizzare i decimali italiani.
 const labels = new Map([
-  ['pioggia a Rocca', 'rain in Rocca'],
+  ['pioggia a Helion-9', 'rain in Helion-9'],
   ['A e B', 'A and B'],
   ['Media su n giorni', 'Mean over n days'],
   ['sì ∣ pioggia', 'yes ∣ rain'],

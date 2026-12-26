@@ -35,12 +35,12 @@ const notes = {
   entropia: note(
     [4, 6],
     [
-      'Mille giorni a Rocca',
-      'Per mille giornate indipendenti a Rocca il totale atteso è dieci volte la sorpresa della pioggia più novecentonovanta volte quella del sole, circa 81 bit. Questa cifra riguarda la media su tutti i diari possibili. Un particolare diario può discostarsene sensibilmente.',
+      'Mille giorni a Helion-9',
+      'Per mille giornate indipendenti a Helion-9 il totale atteso è dieci volte la sorpresa della pioggia più novecentonovanta volte quella del sole, circa 81 bit. Questa cifra riguarda la media su tutti i diari possibili. Un particolare diario può discostarsene sensibilmente.',
     ],
     [
-      'A thousand days at Rocca',
-      'For a thousand independent days at Rocca the expected total is ten times the surprise of rain plus nine hundred and ninety times the surprise of sunshine, about 81 bits. This is an average over all possible diaries. An individual record may depart considerably from it.',
+      'A thousand days at Helion-9',
+      'For a thousand independent days at Helion-9 the expected total is ten times the surprise of rain plus nine hundred and ninety times the surprise of sunshine, about 81 bits. This is an average over all possible diaries. An individual record may depart considerably from it.',
     ],
   ),
   bayes: note(

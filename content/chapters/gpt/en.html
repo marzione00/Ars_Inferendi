@@ -130,7 +130,7 @@
           <div class="strip">What happens to sentences kept aside?</div>
           <p>Start from the same weights and take five steps. Measure the cost on the same four validation sentences. Before the updates it is 1.285 bits per token.</p>
           {{confronto:addestramento}}
-          <figcaption>With one sentence, validation cost rises by about 0.223 bits per token. With this particular batch of four it falls by about 0.116. Remember the <a href="../informazione/#macchina">Rocca diary</a>. Fitting the data we just saw more closely can make predictions on fresh data worse.</figcaption>
+          <figcaption>With one sentence, validation cost rises by about 0.223 bits per token. With this particular batch of four it falls by about 0.116. Remember the <a href="../informazione/#macchina">Helion-9 diary</a>. Fitting the data we just saw more closely can make predictions on fresh data worse.</figcaption>
         </figure>
         <details data-depth="3"><summary>Which function are we minimizing?</summary>
         <p>The local experiment uses SGD with a learning rate of 0.035. For each sentence we divide the total loss by its number of targets, then average the sentence means. Each sentence thus has equal weight in the update. The graph reports total cost divided by total token count.</p>

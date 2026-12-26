@@ -87,12 +87,12 @@ export const copy = {
   back: localize('Indietro', 'Back'),
   pause: localize('Pausa', 'Pause'),
   sunshineAppearsInAmberItFills: localize(
-    'In ambra il sole. A Porto occupa metà dei posti, a Rocca ben 99. Il sole vale 1 bit a Porto e solo 0,0145 a Rocca.',
-    'Sunshine appears in amber. It fills half the squares in Porto and 99 in Rocca. Sunshine carries 1 bit in Porto and just 0.0145 bits in Rocca.',
+    'In ambra il sole. A Nereide-7 occupa metà dei posti, a Helion-9 ben 99. Il sole vale 1 bit a Nereide-7 e solo 0,0145 a Helion-9.',
+    'Sunshine appears in amber. It fills half the squares in Nereide-7 and 99 in Helion-9. Sunshine carries 1 bit in Nereide-7 and just 0.0145 bits in Helion-9.',
   ),
   rainAppearsInBlueItFills: localize(
-    'In azzurro la pioggia. A Porto occupa metà dei posti, a Rocca uno solo. La stessa notizia vale 1 bit a Porto e circa 6,644 a Rocca. I quadrati rappresentano probabilità, non un calendario.',
-    'Rain appears in blue. It fills half the squares in Porto and just one in Rocca. The same report carries 1 bit in Porto and about 6.644 bits in Rocca. The squares represent probabilities, without specifying the order of the days.',
+    'In azzurro la pioggia. A Nereide-7 occupa metà dei posti, a Helion-9 uno solo. La stessa notizia vale 1 bit a Nereide-7 e circa 6,644 a Helion-9. I quadrati rappresentano probabilità, non un calendario.',
+    'Rain appears in blue. It fills half the squares in Nereide-7 and just one in Helion-9. The same report carries 1 bit in Nereide-7 and about 6.644 bits in Helion-9. The squares represent probabilities, without specifying the order of the days.',
   ),
   theSummationRepeatsTheCalculationFor: localize(
     'La sommatoria ripete il calcolo per ogni esito e somma i risultati. Qui ci sono due addendi, uno per la pioggia e uno per il sole nella stessa città.',
