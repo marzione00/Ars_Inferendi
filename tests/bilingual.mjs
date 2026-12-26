@@ -103,6 +103,22 @@ for (const { path, title } of [{ path: '' }, ...en.chapters, ...en.volumes]) {
     /\b(?:Imparare|Inizia a leggere|Soluzione ragionata|La probabilità|Capitolo|Vai al testo|undefined|NaN)\b/,
   );
 }
+// I laboratori usano soltanto le due lingue del libro. Queste parole e questi segni sono francesi.
+for (const folder of [
+  'assets',
+  'assets/atlante',
+  'assets/misure',
+  'assets/percorso',
+  'assets/i18n',
+]) {
+  const dir = new URL(folder + '/', root);
+  for (const name of readdirSync(dir).filter((file) => file.endsWith('.js') && file !== 'pesi.js'))
+    assert.doesNotMatch(
+      read(new URL(name, dir)),
+      /[êëîïôœûç]|\b(?:les|des|avec|dans|chaque|deux|leur|Carré|Rond)\b/,
+      folder + '/' + name,
+    );
+}
 // Verifica anche le stringhe dei controller DOM, non eseguiti nei processi numerici.
 for (const folder of ['assets', 'assets/percorso', 'informazione']) {
   const dir = new URL(folder + '/', root);

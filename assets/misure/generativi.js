@@ -119,35 +119,35 @@ function game(percent, { rate = 4 } = {}) {
   const q = percent / 100,
     info = judge(q);
   const { mix, real, remaining, js } = info;
-  // Objectif réduit après optimisation de D. Mise à jour du logit de Bernoulli.
+  // Obiettivo ridotto dopo l'ottimizzazione di D. Si aggiorna il logit della Bernoulli.
   const slope =
     q > 0 && q < 1 ? 0.5 * q * (1 - q) * Math.log2((q * mix[0]) / ((1 - q) * mix[1])) : 0;
   const next = q === 0 || q === 1 ? q : logistic(Math.log(q / (1 - q)) - rate * slope);
-  const labels = [t('Rond', 'Circle'), t('Carré', 'Square')];
+  const labels = [t('Cerchio', 'Circle'), t('Quadrato', 'Square')];
   return [
     step(
-      t('Sources', 'Sources'),
+      t('Origini', 'Sources'),
       'choice',
-      t('Deux ateliers, deux formes', 'Two workshops, two shapes'),
+      t('Due atelier, due forme', 'Two workshops, two shapes'),
       t(
-        'L’atelier réel livre autant de carrés que de ronds. Le générateur règle la part de carrés. Une pièce équitable choisit l’atelier avant chaque livraison.',
+        'L’atelier vero consegna tanti quadrati quanti cerchi. Il generatore regola la quota di quadrati. Una moneta equa sceglie l’atelier prima di ogni consegna.',
         'The real workshop ships as many squares as circles. The generator controls its fraction of squares. A fair coin selects the workshop for each delivery.',
       ),
       bars(
         ['P(○)', 'P(□)', 'Q(○)', 'Q(□)'],
         [0.5, 0.5, 1 - q, q],
         3,
-        t('Probabilités par atelier', 'Probabilities by workshop'),
+        t('Probabilità per atelier', 'Probabilities by workshop'),
       ),
       'H(C) = 1 bit · Q(□) = ' + pct(q),
       { q },
     ),
     step(
-      t('Mélange', 'Mixture'),
+      t('Miscela', 'Mixture'),
       'stack',
-      t('Efface les étiquettes', 'Remove the labels'),
+      t('Togli le etichette', 'Remove the labels'),
       t(
-        'Mélange les deux livraisons à parts égales. Pour chaque forme, la partie azur vient du réel et la partie ocre du générateur. Leur longueur totale donne la fréquence de cette forme.',
+        'Mescola le due consegne in parti uguali. Per ogni forma la parte azzurra viene dall’atelier vero e la parte ocra dal generatore. La loro lunghezza complessiva dà la frequenza di quella forma.',
         'Mix the two deliveries equally. Within each shape blue represents real items and ochre generated ones. Their combined length gives the frequency of that shape.',
       ),
       text(260, 30, 'M = (P + Q) / 2') +
