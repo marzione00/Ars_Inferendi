@@ -1,5 +1,5 @@
 import { renderDiagram } from './common/diagram.js';
-import { agree, locale } from './i18n/locale.js';
+import { agree, locale, minus } from './i18n/locale.js';
 import { copy } from './i18n/libro.js';
 import { assembly } from './fasi.js';
 import { cronometro } from './percorso/misura.js';
@@ -98,14 +98,14 @@ export function attach(panel, custom) {
       const key = input.dataset.option;
       const spec = custom.params.find((item) => item.key === key);
       input.value = params[key];
-      const shown = spec.labels?.[params[key]] ?? params[key].toLocaleString(locale);
+      const shown = spec.labels?.[params[key]] ?? minus(params[key].toLocaleString(locale));
       input.previousElementSibling.textContent = shown;
       input.setAttribute('aria-valuetext', shown);
     }
     custom?.inspect?.(panel, s, pos);
     field.value = value;
     if (display) {
-      display.textContent = agree(value.toLocaleString(locale) + suffix);
+      display.textContent = agree(minus(value.toLocaleString(locale)) + suffix);
       field.setAttribute('aria-valuetext', display.textContent);
     }
     for (const b of panel.querySelectorAll('[data-mode]'))

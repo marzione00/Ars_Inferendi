@@ -1,6 +1,6 @@
 import { escapeText } from '../common/diagram.js';
 import { copy } from '../i18n/grafica.js';
-import { agree } from '../i18n/locale.js';
+import { agree, minus } from '../i18n/locale.js';
 import { tile3 } from '../solidi.js';
 // Diagrammi calcolati a partire dallo stato della simulazione.
 import { series } from './decoder.js';
@@ -11,7 +11,9 @@ export const G = 'var(--gold)',
   M = 'var(--muted)',
   F = 'var(--surface)';
 export const fmt = (x, k = 3) =>
-  Number.isFinite(x) ? Number(x.toFixed(k)).toString().replace('.', copy.decimalSeparator) : '∞';
+  Number.isFinite(x)
+    ? minus(Number(x.toFixed(k)).toString().replace('.', copy.decimalSeparator))
+    : '∞';
 export const pct = (x) => fmt(100 * x, 2) + '%';
 export const vec = (a) => '[' + Array.from(a, (x) => fmt(x, 2)).join('  ') + ']';
 export const frame = (name, body, diagram, calc, measures) => ({

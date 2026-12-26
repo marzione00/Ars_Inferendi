@@ -229,7 +229,7 @@ function oja(mode) {
         .join('') +
       line(150, 115, X(w[0]), Y(w[1]), G, 3) +
       dot(X(w[0]), Y(w[1]), G, 6) +
-      text(390, 62, k ? 'x = (' + x.join(', ') + ')' : 'x = ?', C, 18) +
+      text(390, 62, k ? 'x = (' + x.map((value) => fmt(value)).join(', ') + ')' : 'x = ?', C, 18) +
       text(390, 107, k ? 'y = ' + fmt(y) : 'y = ?', C, 18) +
       text(390, 152, 'w = (' + fmt(w[0]) + ', ' + fmt(w[1]) + ')', G, 18);
     return step(
@@ -345,7 +345,7 @@ function vae(mu) {
   return [-1, 0, 1].map((e, i) =>
     step(
       'coins',
-      'ε = ' + e,
+      'ε = ' + fmt(e),
       t(
         'La linea verticale segue il codice estratto. Cambia la realizzazione del rumore. Il costo KL riguarda l’intera distribuzione e rimane identico nei tre casi.',
         'The vertical line tracks the sampled code. Change the draw of the noise. The KL cost concerns the entire distribution and stays fixed in these three cases.',
@@ -357,7 +357,7 @@ function vae(mu) {
         domain: [-5, 5],
         labels: ['p · μ = 0', 'q · μ = ' + fmt(mu)],
       }),
-      'z = ' + fmt(mu) + ' + (' + e + ') = ' + fmt(mu + e) + ' · KL = ' + fmt(kl) + ' bit',
+      'z = ' + fmt(mu) + ' + (' + fmt(e) + ') = ' + fmt(mu + e) + ' · KL = ' + fmt(kl) + ' bit',
       { z: mu + e, kl },
     ),
   );

@@ -110,7 +110,7 @@ lab({
         t ? copy.memoryMultipliedByFReceivesThe : copy.subjectIsPluralDistinguishMemoryC,
         flow(
           [copy.keepF, copy.addIG, copy.exposeO],
-          [fmt(forget), -i, fmt(o)],
+          [fmt(forget), fmt(-i), fmt(o)],
           t ? 2 : 0,
           'c = ' + fmt(c) + '    h = ' + fmt(h),
         ),

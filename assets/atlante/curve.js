@@ -1,4 +1,4 @@
-import { line, text, dot, G, C, M } from '../percorso/grafica.js';
+import { line, text, dot, fmt, G, C, M } from '../percorso/grafica.js';
 import { series } from '../percorso/decoder.js';
 
 // Due densità a varianza comune. Manteniamo fissa la scala, anche se la
@@ -14,7 +14,7 @@ export function bells({ means, sd, position, domain, labels }) {
       11,
       (i) =>
         line(x(lo + tick * i), 180, x(lo + tick * i), 186) +
-        text(x(lo + tick * i), 206, lo + tick * i, M, 15),
+        text(x(lo + tick * i), 206, fmt(lo + tick * i), M, 15),
     ).join('');
   const curves = means
     .map((mu, i) => {

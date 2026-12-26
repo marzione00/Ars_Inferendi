@@ -1,8 +1,9 @@
-import { agree, locale } from './i18n/locale.js';
+import { agree, locale, minus } from './i18n/locale.js';
 import { copy } from './i18n/prove.js';
 import { encode } from './experiments.js';
 
-const fmt = (x, n = 3) => Number(x.toFixed(n)).toLocaleString(locale, { maximumFractionDigits: n });
+const fmt = (x, n = 3) =>
+  minus(Number(x.toFixed(n)).toLocaleString(locale, { maximumFractionDigits: n }));
 const pct = (x) => fmt(100 * x, 2) + '%';
 const A = 'var(--gold)',
   B = 'var(--cyan)',

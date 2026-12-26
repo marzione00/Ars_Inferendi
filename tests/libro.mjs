@@ -93,9 +93,9 @@ const gradients = [
 near(gradients[0], 0.164416, 1e-6);
 near(gradients[1], -0.662913, 1e-6);
 for (const [i, g] of gradients.entries()) {
-  const values = demos.generazione.show(0.01, i).calc.match(/-?\d+,\d+/g);
+  const values = demos.generazione.show(0.01, i).calc.match(/−?\d+,\d+/g);
   assert.equal(values.length, 2);
-  for (const v of values) near(Number(v.replace(',', '.')), g, 2e-6);
+  for (const v of values) near(Number(v.replace(',', '.').replace('−', '-')), g, 2e-6);
 }
 assert.equal(symmetry(2).sweep, 1359);
 console.log(

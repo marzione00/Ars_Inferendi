@@ -1,7 +1,7 @@
 import { localize as t } from '../i18n/locale.js';
 import { plane } from '../solidi.js';
 import { series, sum } from '../percorso/decoder.js';
-import { text, rect, bars, G, C, T, M } from '../percorso/grafica.js';
+import { text, rect, bars, fmt, G, C, T, M } from '../percorso/grafica.js';
 import { step, param, bit, h } from './strumenti.js';
 
 const images = series(12, (i) => {
@@ -121,7 +121,7 @@ function scan(pixels, diff, cell) {
       const ty = 76 + 95 * i;
       return (
         text(368, ty - 22, i ? 'Δy · [−1, +1]ᵀ' : 'Δx · [−1, +1]', C, 20) +
-        text(368, ty + 13, pixels[j] + ' − ' + pixels[cell] + ' = ' + diff[i][cell], G, 23)
+        text(368, ty + 13, pixels[j] + ' − ' + pixels[cell] + ' = ' + fmt(diff[i][cell]), G, 23)
       );
     })
     .join('');
@@ -163,7 +163,7 @@ function run(index, { window = 2, activation = 1, pixel = 6 } = {}) {
         'Move the Pixel slider. Ochre marks the starting point and blue marks its two neighbours. At the right and bottom boundaries reuse the starting point when a neighbour is missing.',
       ),
       scan(source[0], diff, pixel - 1),
-      'Δx = ' + diff[0][pixel - 1] + ' · Δy = ' + diff[1][pixel - 1],
+      'Δx = ' + fmt(diff[0][pixel - 1]) + ' · Δy = ' + fmt(diff[1][pixel - 1]),
       { ...x, pixel, dx: diff[0][pixel - 1], dy: diff[1][pixel - 1] },
     ),
     step(

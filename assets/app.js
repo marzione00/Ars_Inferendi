@@ -4,7 +4,7 @@ import { toolsLink, heading, shelf } from './atlante/mappa.js';
 import { renderDiagram } from './common/diagram.js';
 import { createProgress } from './common/progress.js';
 import { setupTheme } from './common/appearance.js';
-import { agree, locale } from './i18n/locale.js';
+import { agree, locale, minus } from './i18n/locale.js';
 import { copy } from './i18n/app.js';
 import { assembly } from './fasi.js';
 import { cronometro } from './percorso/misura.js';
@@ -169,7 +169,7 @@ function lab(id) {
   function show() {
     const s = frames[pos];
     follow(frames, pos);
-    if (!select) $('#value').textContent = agree(value.toLocaleString(locale) + suffix);
+    if (!select) $('#value').textContent = agree(minus(value.toLocaleString(locale)) + suffix);
     const py = python(id, value, pos);
     if (py) {
       $('#python').replaceChildren(

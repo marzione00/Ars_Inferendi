@@ -1,7 +1,7 @@
 import { bench, camera } from './inferenza/calcoli.js';
 import { binaryEntropy as entropy } from './common/informazione.js';
 import { escapeText } from './common/diagram.js';
-import { agree, locale } from './i18n/locale.js';
+import { agree, locale, minus } from './i18n/locale.js';
 import { copy } from './i18n/experiments.js';
 import { drawers, tile3 } from './solidi.js';
 // Funzioni pure. La traccia si può ricalcolare, riavvolgere e confrontare.
@@ -13,7 +13,8 @@ const gold = 'var(--gold)',
   edge = 'var(--line-2)',
   base = 'var(--surface)';
 const list = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
-const fmt = (x, k = 2) => Number(x.toFixed(k)).toLocaleString(locale, { maximumFractionDigits: k });
+const fmt = (x, k = 2) =>
+  minus(Number(x.toFixed(k)).toLocaleString(locale, { maximumFractionDigits: k }));
 const pct = (x) => fmt(x * 100, 1) + '%';
 const f = (name, body, diagram, calc, measures) => ({
   name,

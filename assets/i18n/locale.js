@@ -12,3 +12,9 @@ export const agree = (text) =>
     : text;
 export const openingQuote = localize('«', '“');
 export const closingQuote = localize('»', '”');
+// I numeri negativi mostrati al lettore portano il segno meno tipografico. Uno zero arrotondato
+// per difetto lo perde.
+export const minus = (number) =>
+  String(number)
+    .replace(/^-(?=0(?:[.,]0+)?$)/, '')
+    .replace(/^-/, '−');

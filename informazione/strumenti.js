@@ -1,4 +1,4 @@
-import { agree, locale } from '../assets/i18n/locale.js';
+import { agree, locale, minus } from '../assets/i18n/locale.js';
 import { copy } from '../assets/i18n/strumenti.js';
 // I sei strumenti condividono la proiezione delle tavole del libro.
 import {
@@ -17,7 +17,7 @@ const p = plane(80, 73),
 const pin = (x, y, r, c = ice) => oval(x, y, r, r, c, ink, 0.9);
 const base = () => p.base(70, 62, 'plate', 16);
 const number = (v, n = 3) =>
-  Number(v.toFixed(n)).toLocaleString(locale, { maximumFractionDigits: n });
+  minus(Number(v.toFixed(n)).toLocaleString(locale, { maximumFractionDigits: n }));
 const percent = (v) => number(v * 100, 3) + '%';
 const svg = (body) =>
   '<svg viewBox="0 0 160 118" aria-hidden="true" focusable="false" stroke-linecap="round" stroke-linejoin="round">' +

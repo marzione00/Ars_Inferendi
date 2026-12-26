@@ -60,6 +60,12 @@ function summarize(id, control, simulate, extended = false) {
       for (const field of ['name', 'body', 'diagram', 'calc']) {
         assert.ok(frame[field]?.length, id + ' ' + field);
         assert.doesNotMatch(frame[field], /NaN|undefined|Infinity|<script\b|style\s*=/, id);
+        // I numeri negativi portano il segno meno tipografico e lo zero non ha segno.
+        assert.doesNotMatch(
+          frame[field].replace(/<[^>]+>/g, '|'),
+          /(?:^|[\s(=[|,·])-\d|−0(?![\d.,])/,
+          id,
+        );
         // Le frasi composte dal programma seguono l'inglese anche nelle virgolette e nel plurale.
         if (language === 'en')
           assert.doesNotMatch(

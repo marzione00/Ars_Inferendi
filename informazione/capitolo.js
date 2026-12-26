@@ -1,5 +1,5 @@
 import { mountBench, mountReceiver, mountArchive } from './banco.js';
-import { agree, locale } from '../assets/i18n/locale.js';
+import { agree, locale, minus } from '../assets/i18n/locale.js';
 import { copy } from '../assets/i18n/capitolo.js';
 import { mountMachine } from './macchina.js';
 import { illustrate } from './esempi.js';
@@ -13,7 +13,8 @@ const all = (s, node = document) => Array.from(node.querySelectorAll(s));
 const set = (s, v) => {
   $(s).textContent = v;
 };
-const fmt = (x, n = 3) => Number(x.toFixed(n)).toLocaleString(locale, { maximumFractionDigits: n });
+const fmt = (x, n = 3) =>
+  minus(Number(x.toFixed(n)).toLocaleString(locale, { maximumFractionDigits: n }));
 const bits = (x, n) => (Number.isFinite(x) ? agree(fmt(x, n) + ' bit') : copy.impossible);
 const terms = [
   copy.iXIsTheBitSurprise,
