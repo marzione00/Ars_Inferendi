@@ -37,7 +37,7 @@ Fondo bruno quasi nero, tratto rame, carta avorio, azzurro e ocra per le due fam
 
 ## I disegni del glossario
 
-Misurano 480 × 300 e adoperano `scripts/glossario/forme.mjs`, con colonne, tavole di celle, nodi, rilievi e un quadro piano per le curve. Ogni grandezza stampata è calcolata dalle funzioni del sito o dall’esempio del capitolo. Le colonne e i rilievi si dispongono da sé fra i margini. Quando i passi sono più d’uno, il piano d’appoggio rimane fermo e cambia soltanto ciò che il passo descrive.
+Misurano 480 × 300 e adoperano `scripts/glossario/forme.mjs`, con colonne, tavole di celle, nodi, rilievi e un quadro piano per le curve. Le grandezze stampate sono calcolate durante la compilazione o riprendono un risultato già verificato nel capitolo. Le colonne e i rilievi si dispongono da sé fra i margini. Quando i passi sono più d’uno, il piano d’appoggio rimane fermo e cambia soltanto ciò che il passo descrive.
 
 ## Eidra e le sue stazioni
 

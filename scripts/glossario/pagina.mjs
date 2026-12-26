@@ -127,7 +127,7 @@ export function glossaryPage() {
  <header class="opening-glossary">
  <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> / ${t('Strumenti', 'Tools')}</p>
  <h1>${title}</h1>
- <p class="lead">${intro} ${t('I valori scritti nei disegni sono quelli degli esempi dei capitoli.', 'The values written in the drawings are those of the examples in the chapters.')}</p>
+ <p class="lead">${intro} ${t('I disegni riprendono, dove possibile, gli esempi dei capitoli.', 'Where possible the drawings take up the examples of the chapters.')}</p>
  </header>
  <div class="finder" id="lettura">
  <nav class="kinds" aria-label="${t('Parti della pagina', 'Parts of the page')}">${shown.map(({ id, name }) => `<a class="button" href="#${id}">${name}</a>`).join('')}</nav>
