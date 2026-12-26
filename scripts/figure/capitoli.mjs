@@ -80,16 +80,6 @@ function repetition() {
       .join('') + label(454, 36, t('Inversione', 'Flip'), amber, 19)
   );
 }
-function continuations() {
-  return (
-    tape(58, 54, ['del', 'vicino'], 120) +
-    link(331, 433, 78) +
-    tape(58, 146, ['cane', 'del', 'vicino'], 87, (i) => i === 0) +
-    link(331, 433, 170) +
-    label(549, 83, '1 / 4  ·  2 bit', paper, 25) +
-    label(549, 176, '1 / 2  ·  1 bit', ice, 25)
-  );
-}
 function switches() {
   return repeat(4, (i) => {
     const p = plane(100 + 173 * i, 136, 0.92);
@@ -274,17 +264,6 @@ export const chapters = {
       'The two unchanged copies allow the receiver to recover the transmitted bit by majority vote.',
     ),
     repetition,
-  ),
-  verbo: figure(
-    t(
-      'Nel piccolo corpus la probabilità di abbaia cresce da un quarto a un mezzo.',
-      'In the small corpus the probability of abbaia rises from a quarter to a half.',
-    ),
-    t(
-      'Fra le continuazioni osservate, la conoscenza del soggetto dimezza le alternative equiprobabili per il verbo «abbaia».',
-      'Among observed continuations, knowing the subject halves the equally likely alternatives for the verb “abbaia”.',
-    ),
-    continuations,
   ),
   interruttori: figure(
     t(

@@ -166,7 +166,7 @@ lab({
               180,
               G,
             ),
-          out.length + ' token · ' + display(pair.join('')) + copy.joinsTheVocabulary,
+          out.length + copy.tokens + ' · ' + display(pair.join('')) + copy.joinsTheVocabulary,
         ),
       );
       a = out;
@@ -176,7 +176,7 @@ lab({
         copy.reconstruct,
         copy.reconnectTheSymbolsWhileMaintainingThe,
         row(a.map(display), [], 65) + text(260, 162, a.join(''), C, 28),
-        a.join('') === src ? copy.identicalText + a.length + ' token' : copy.difference,
+        a.join('') === src ? copy.identicalText + a.length + copy.tokens : copy.difference,
       ),
     );
     return events;

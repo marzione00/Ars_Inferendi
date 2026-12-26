@@ -12,6 +12,9 @@ export const links = Object.freeze({
   rumelhart1986:
     'https://www.cri.minesparis.psl.eu/people/silber/cours/2025/nlp/bib/RumelhartDE1986.pdf',
   baydin2018: 'https://arxiv.org/pdf/1502.05767',
+  good1953: 'https://www.ling.upenn.edu/courses/cogs502/GoodTuring1953.pdf',
+  goodturing2021:
+    'https://oa.tib.eu/renate/server/api/core/bitstreams/5a70c9d0-1ab6-420c-93df-395ab80a4d88/content',
   fisher1925: 'https://doi.org/10.1017/S0305004100009580',
   rao1945: 'https://gwern.net/doc/statistics/1992-rao.pdf',
   markov1913: 'https://doi.org/10.1017/S0269889706001074',

@@ -75,6 +75,12 @@ L’esperimento sulle strisce simmetriche segue [l’articolo di Rumelhart, Hint
 
 Le duecento prove sono state eseguite con la perdita quadratica, 64 strisce per passaggio, pesi iniziali uniformi fra −0,3 e 0,3 e il generatore moltiplicativo dei laboratori (16.807, modulo 2³¹ − 1, semi 13.007 · n con n da 1 a 200). Una prova è riuscita quando ogni striscia cade dalla parte giusta del 50%. Le prove riuscite entro 20.000 passaggi sono 193, con mediana 2.327. Con le due unità inizializzate allo stesso modo nessuna riesce. La figura dei pesi ricalcola la seconda prova, che termina dopo 1.359 passaggi.
 
+## Good, Turing e il registro dei dispacci
+
+La regola n₁/N segue [Good](https://www.ling.upenn.edu/courses/cogs502/GoodTuring1953.pdf), *Biometrika*, dicembre 1953, che ne attribuisce l’idea a Turing. Per i giornali americani l’articolo dà 43.989 parole, 6.001 voci e 3.025 voci comparse più di una volta. Le 2.976 voci uniche del capitolo sono ottenute per differenza. L’origine a Bletchley Park segue la [scheda divulgativa di Oberwolfach](https://oa.tib.eu/renate/server/api/core/bitstreams/5a70c9d0-1ab6-420c-93df-395ab80a4d88/content). Entrambi i documenti sono stati consultati attraverso riassunti automatici.
+
+La prova sui sette capitoli usa i manoscritti italiani del commit `45b62e8`, dalla sezione di apertura alle letture. Si tolgono formule, tabelle, segnaposto e barra di navigazione, si riducono le lettere in minuscolo e si considera parola ogni sequenza di lettere. Si ottengono 33.900 parole, 4.435 voci e 2.132 voci uniche. I mescolamenti sono duecento per ogni lunghezza del registro. Nell’ordine dei capitoli i primi sei annunciano 6,77% di parole nuove e il settimo ne contiene 8,50%.
+
 ## Letture di raccordo
 
 Nell’[indice di MacKay](https://www.inference.org.uk/mackay/itila/toc.html) i capitoli 2 e 4 permettono di preparare il passaggio dalle distribuzioni ai codici. I capitoli 8–10 riguardano dipendenza e canali. Per le parti IV e VI si leggano insieme i capitoli 31, 33 e 43, dedicati rispettivamente ai modelli di Ising, ai metodi variazionali e alle macchine di Boltzmann. Il capitolo 41 offre il collegamento con l’apprendimento come inferenza. Per gli sviluppi moderni affiancare i due volumi di Murphy e il lavoro originale del modello discusso.

@@ -1,15 +1,15 @@
-<meta name="description" content="Who is barking, one dog or several? The last word of a line is missing at the print shop. We have four sentences in the archive to guide our guesses. Each time, we measure how many bits it costs to learn what the author actually wrote.">
+<meta name="description" content="How much probability to reserve for a word never read. From the rule of Turing and Good to n-grams, word fragments, perplexity and bits per byte.">
 <header class="cover">
     <div>
       <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; Chapter 08</p>
       <h1>From text<br><em>to prediction</em></h1>
-      <p class="ask">Who is barking, one dog or several?</p>
-      <p class="lead">The last word of a line is missing at the print shop. We have four sentences in the archive to guide our guesses. Each time, we measure how many bits it costs to learn what the author actually wrote.</p>
+      <p class="ask">The Annals of Mneme · The register of dispatches</p>
+      <p class="lead">Every evening the lighthouse sent a dispatch. The director wanted a machine to anticipate its words, so that fewer digits need be sent. Half of the entries in the register appeared there only once, and the next dispatch would bring new ones.</p>
       <div class="tools"><a class="button primary" href="#lettura">Start reading</a><a class="button" href="#laboratorio">Open the lab</a></div>
     </div>
     <figure class="clima">
-      <img src="tavola.svg" width="640" height="286" alt="Next to the press, the forms “abbaia” and “abbaiano” compete for space after “Il cane del vicino”">
-      <figcaption><div><strong>Context</strong><span>The words you can read</span></div><div><strong>Surprise</strong><span>The cost of the hidden</span></div></figcaption>
+      <img src="tavola.svg" width="640" height="286" alt="Beside the press, the forms “abbaia” and “abbaiano” compete for the space after “Il cane del vicino”.">
+      <figcaption><div><strong>Context</strong><span>The words already read</span></div><div><strong>Reserve</strong><span>The share of new words</span></div></figcaption>
     </figure>
   </header>
   <div class="reading-grid">
@@ -17,14 +17,15 @@
       <details class="index" open>
         <summary><span class="long-title">In this chapter</span><span class="short-title">Contents</span></summary>
         <nav aria-label="Contents">
-          <a href="#lettura">A folded note</a>
-          <a href="#laboratorio">Count the continuations</a>
-          <a href="#ignoto">An unseen verb</a>
-          <a href="#token">How a model sets type</a>
-          <a href="#tabella">From boxes to vectors</a>
-          <a href="#prova">Tomorrow’s sentence</a>
-          <a href="#costo">How many bits to read?</a>
-          <a href="#verifica">Test the ideas</a>
+          <a href="#lettura">The species never seen</a>
+          <a href="#laboratorio">Four dispatches</a>
+          <a href="#riserva">How much to hold in reserve</a>
+          <a href="#ignoto">One tally for each</a>
+          <a href="#token">The lead type</a>
+          <a href="#tabella">An address for every word</a>
+          <a href="#prova">The dispatch copied twice</a>
+          <a href="#costo">The bill for a dispatch</a>
+          <a href="#verifica">Exercises</a>
           <a href="../mathematica/">Mathematica</a>
           <a href="../mathematica/#glossario">Glossary</a>
           <a href="#letture">Further reading</a>
@@ -36,175 +37,213 @@
       <noscript><p>You can read the text, formulas and solutions without JavaScript. Enable it in your browser to animate the diagrams and run the experiments.</p></noscript>
 
       <section id="lettura">
-        <h2>A folded note</h2>
-        <p>Fold a sheet so that only “del vicino” (the neighbour’s) remains visible. Should the line end in “abbaia” (barks) or “abbaiano” (bark)? And what if the dog is asleep?</p>
-        <p>There are two separate questions. Is the subject singular or plural? And what is it doing? Unfold the sheet one word at a time and see which question each word helps you answer.</p>
+        <h2>The species never seen</h2>
+        <p>During the war the operators of the German navy chose from a book the groups of three letters with which to set the machine before each message. At Bletchley Park a count was kept of them. Some groups recurred often, many had appeared only once, others never. To give these last a probability of zero meant ruling them out for ever, and Alan Turing looked for a rule that would reserve part of the total for them (<a href="{{fonte:goodturing2021}}">Oberwolfach, 2021</a>).</p>
+        <p>Irving John Good, who had worked with him, published it in December 1953 in an article on the frequencies of species, with the warning that a large part of the credit belonged to Turing. The question was asked there of moths caught with a lamp, of chess openings and of words. Given a collection, the aim was to know what part of the population belonged to species that did not figure in the collection (<a href="{{fonte:good1953}}">Good, 1953</a>).</p>
+        <p>One of the examples was a count of American newspapers. It contained 43,989 words, repetitions included, and 6,001 different entries. Almost half of the entries, 2,976, were found there only once. After forty thousand words the vocabulary was still open.</p>
+        {{figura:rango}}
+        <p>The <a href="../generazione/#contesto">register of evening dispatches</a> looked the same. A few words came back every evening, a great many once a year. The director wished a machine to predict the next word, since a word that has been predicted costs few digits. The clerk began with a case that could be checked by hand.</p>
+      </section>
+      <section id="laboratorio">
+        <h2>Four dispatches</h2>
+        <p>The lighthouse had to send a dispatch even when there was nothing to report. On those evenings the keeper described what he could hear from the window. The clerk copied four of these messages, in lower case and without punctuation.</p>
         <div class="sheet"><table>
-          <tr><th scope="col">Start</th><th scope="col">Shared part</th><th scope="col">Last word</th></tr>
+          <thead><tr><th scope="col">Beginning</th><th scope="col">Common part</th><th scope="col">Last word</th></tr></thead><tbody>
           <tr><th scope="row">il cane</th><td>del vicino</td><td>abbaia</td></tr>
           <tr><th scope="row">i cani</th><td>del vicino</td><td>abbaiano</td></tr>
           <tr><th scope="row">il cane</th><td>del vicino</td><td>dorme</td></tr>
           <tr><th scope="row">i cani</th><td>del vicino</td><td>dormono</td></tr>
-        </table></div>
-        <p>A collection of texts is called a <strong>corpus</strong>. Ours is small enough to check by hand. Count each occurrence separately, even if a word appears on several lines.</p>
-        <p>A probabilistic language model must distribute the probability among the possible continuations. We can therefore judge him even when no one can guess with certainty the missing word. For now we know the answer on the sheet and we cover it specifically to do the experiment.</p>
-      </section>
-      <section id="laboratorio">
-        <h2>Count the continuations</h2>
-        <p>Draw a word at random from the twenty word occurrences. “Abbaia” appears once, so the unigram model gives it probability 1/20.</p>
-        <p>Now we read “vicino” and count only the words that follow it. There are four different continuations and among these appears once “abbaia”. The probability rises to 1/4. We also look at “del.” In our archive each “vicino” is preceded by “del”, so the list does not change.</p>
-        {{figura:verbo}}
-        <p>A group of <i>n</i> consecutive words is an <strong>n-gram</strong>. With a word of context and one to predict we have a bigram. In a trigram model, the group of three includes the two visible words and the one to be predicted. The third remains covered until the model has assigned the odds.</p>
-        <p class="prompt">Before continuing, count the examples that remain if you make “cane” visible. How many endings do you still have to distinguish?</p>
+          </tbody></table></div>
+        <p>A collection of texts to be studied is called a <strong>corpus</strong>. This one contains twenty words and ten different entries, which make up its <strong>vocabulary</strong>. (The Italian lines say that the neighbour’s dog, or dogs, are barking or sleeping.) The poorest prediction ignores what comes before. Among twenty words “abbaia” appears once, and at any point of the sentence it is given 1/20. The model is called a unigram.</p>
+        <p>If “vicino” has just been read, four continuations remain, each observed once, and the probability rises to 1/4. Adding “del” gains nothing, since in the corpus “vicino” is always preceded by “del”. The third word back is “cane” or “cani”, and it halves the possibilities. This is the <a href="../generazione/#contesto">memory</a> of the notebooks, measured in words. A group of <i>n</i> consecutive words is called an <strong>n-gram</strong>. A trigram model reads two and predicts the third.</p>
+        {{figura:seguiti}}
+        <p class="prompt">Count how many continuations remain once “cane” becomes visible. Then widen the context from zero to three words and look for the first step at which “abbaiano” disappears.</p>
         <figure class="panel lab" data-lesson="ngrammi">
           <div class="strip">The window on the text <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>Widen the context from zero to three words. When does “abbaiano” disappear from the possible endings for the singular subject? Check the denominator at that step. <a href="../#ngrammi">Open the standalone lab</a></figcaption>
+          <figcaption>With no words of context, one, two and three, the probability of “abbaia” is 1/20, 1/4, 1/4 and 1/2. <a href="../#ngrammi">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:ngrammi}}
-        <details data-depth="2" open><summary>When an extra word is worth a bit</summary>
-        <p>Here are the ideal costs for “abbaia”. The base-two logarithm tells us how many bits each prediction costs.</p>
-        <div class="sheet"><table>
-          <tr><th scope="col">Visible words</th><th scope="col">Probability</th><th scope="col">Bits</th></tr>
-          <tr><th scope="row">None</th><td>1/20</td><td>4.322</td></tr>
-          <tr><th scope="row">vicino</th><td>1/4</td><td>2</td></tr>
-          <tr><th scope="row">del vicino</th><td>1/4</td><td>2</td></tr>
-          <tr><th scope="row">cane del vicino</th><td>1/2</td><td>1</td></tr>
-        </table></div>
-        <p>The third word saves us one bit. Two possibilities remain, “abbaia” and “dorme”, each with probability ½. In a different collection of sentences dogs might almost always sleep, giving the remaining prediction a different average cost.</p>
+        <details data-depth="2" open><summary>A word worth one bit</summary>
+          <div class="sheet"><table>
+            <thead><tr><th scope="col">Visible words</th><th scope="col">Probability</th><th scope="col">Bits</th></tr></thead><tbody>
+            <tr><th scope="row">None</th><td>1/20</td><td>4.322</td></tr>
+            <tr><th scope="row">vicino</th><td>1/4</td><td>2</td></tr>
+            <tr><th scope="row">del vicino</th><td>1/4</td><td>2</td></tr>
+            <tr><th scope="row">cane del vicino</th><td>1/2</td><td>1</td></tr>
+            </tbody></table></div>
+          <p>The third word saves one bit. The second bit remains to be paid. Knowing that there is only one dog does not say whether it is asleep.</p>
         </details>
-        <details data-depth="3"><summary>From saving on a line to mutual information</summary>
-        <p>Choose one of four equally likely rows. Call the verb <i>V</i> and the subject noun <i>S</i>. The ending “del vicino” is fixed. Before reading the subject, four verbs are equally likely. Afterwards, two remain, whichever subject you read.</p>
-        <div class="eq">H(V) = 2 bits<br>H(V ∣ S) = 1 bit<br>I(V,S) = H(V) − H(V ∣ S) = 1 bit</div>
-        <p>Here the individual gain coincides with the average gain for the symmetry of the archive. In general, the first can also be negative. The non-negativeness of mutual information concerns the average calculated with the actual distribution. An estimated pattern on little data can even get worse on average on new phrases when we widen the window.</p>
+        <details data-depth="3"><summary>The information carried by the subject</summary>
+          <p>Draw one of the four lines at random and write <i>S</i> for the subject and <i>V</i> for the verb. Before the subject is read there are four equally likely verbs, afterwards there are two.</p>
+          <div class="eq">I(V,S) = H(V) − H(V ∣ S) = 2 − 1 = 1</div>
+          <p>The symmetry of the corpus makes the saving on every line coincide with the mean, one bit. In general a single word of context may even make the one that follows more surprising. It is the mean, calculated with the true probabilities, that is never negative.</p>
+        </details>
+      </section>
+      <section id="riserva">
+        <h2>How much to hold in reserve</h2>
+        <p>On the fifth evening the dispatch ended with “corre”, runs. No count had foreseen it. A probability of zero would have meant an <a href="../informazione/#sorpresa">infinite cost</a>, and the director asked what share of the total should be set aside.</p>
+        <p>Turing’s rule makes use of the entries that have appeared only once. To see the reason, take a word out of the register, look whether the same entry is still found in the rest, and put it back in its place. When the trial is repeated for all the words, the entry is missing from the rest exactly when it appeared only once. In any register, then, a novelty occurs as many times as there are entries found once.</p>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="Total probability that the next word has never been seen.">P₀</button> ≈ <button type="button" data-term="Number of entries that have appeared only once.">n₁</button> / <button type="button" data-term="Number of words in the register, repetitions included.">N</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
+        <p>In the four dispatches the entries found once are the four verbs. The reserve is 4 words in 20, one fifth. For Good’s newspapers it was 2,976 in 43,989, about 6.8%.</p>
+        {{figura:riserva}}
+        <p>We have tried the rule on a real register, the words of the first seven chapters of this book in the Italian edition. There are 33,900 of them, with 4,435 entries, of which 2,132 appear once. When the words are shuffled and half of them taken, the rule announces 9.7% of new words on average. In the other half 9.7% are indeed found. These are means over two hundred shuffles, and in a single case the two figures differ by about 0.3 points.</p>
+        {{figura:crescita}}
+        <p>When the order of the chapters is respected the result is worse. The first six announce 6.8% of new words, the seventh contains 8.5%. The rule supposes that the register and what follows it are drawn from the same urn, and a chapter on the lighthouse lamp opens another. The first dispatch of the storm season, too, would have caught the machine unprepared.</p>
+        <details data-depth="3"><summary>The entries seen a few times</summary>
+          <p>The same trial can be made with the entries that appeared twice, three times and so on. When one of their words is taken out, one fewer remains in the rest. The entries seen <i>r</i> times are together entitled to a probability proportional to the words belonging to entries seen <i>r</i> + 1 times, and each of them to a corrected count.</p>
+          <div class="eq">r* = (r + 1) nᵣ₊₁ / nᵣ</div>
+          <div class="sheet"><table>
+            <thead><tr><th scope="col">Times</th><th scope="col">Entries in the seven chapters</th><th scope="col">Corrected count</th></tr></thead><tbody>
+            <tr><th scope="row">1</th><td>2,132</td><td>0.66</td></tr>
+            <tr><th scope="row">2</th><td>703</td><td>1.50</td></tr>
+            <tr><th scope="row">3</th><td>352</td><td>2.57</td></tr>
+            <tr><th scope="row">4</th><td>226</td><td>3.65</td></tr>
+            </tbody></table></div>
+          <p>Every rare entry gives up part of its own count, and this is how the reserve is built up. In the four dispatches the formula fails. The entries seen once and those seen twice are four and four, and the corrected count of the former would rise to 2. Good recommended smoothing the succession of counts before making use of it (<a href="{{fonte:good1953}}">§ 3</a>).</p>
         </details>
       </section>
       <section id="ignoto">
-        <h2>An unseen verb</h2>
-        <p>A fifth line ends with “corre” (runs). This verb is missing from our four examples. A pure counting model gives it probability zero, which makes the surprise infinite.</p>
-        <p>Add a <strong>pseudocount</strong> α to each outcome. This form of <strong>smoothing</strong> reserves some probability for unseen events. We used the same idea for the two drum beats.</p>
-        <div class="formula-box"><div class="eq"><button type="button" data-term="Estimated probability of the word w after context c.">Q(w ∣ c)</button> = <button type="button" data-term="How many times has w followed c, plus the virtual count.">[N(c,w) + α]</button> / <button type="button" data-term="Number of continuations following c, plus α for each of the V entries admitted.">[N(c) + αV]</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
+        <h2>One tally for each</h2>
+        <p>The reserve says how much to set aside. It remains to establish whom it is for and from which rows to take it. The clerk first tried the method of the notebooks. He fixed a list of five verbs, the four already read and “corre”, and gave each the same amount α in advance. The operation is called <strong>smoothing</strong>.</p>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="Probability assigned to the word w after the context c.">Q(w ∣ c)</button> = [<button type="button" data-term="How many times w has appeared after c.">N(c,w)</button> + α] / [<button type="button" data-term="How many words have been read after c.">N(c)</button> + α<button type="button" data-term="Number of entries allowed. Here there are five.">V</button>]</div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
+        <p class="prompt">Start without initial tallies, then add one for each entry. Check that what “corre” gains exactly offsets what the other four lose.</p>
         <figure class="panel lab" data-lesson="smoothing">
           <div class="strip">A share for “corre” <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>Start with no pseudocounts. Add one to each entry. Does the gain for “corre” make up for the extra cost of familiar words? <a href="../#smoothing">Open the standalone lab</a></figcaption>
+          <figcaption>With one tally for each entry the counts add up to nine. “Corre” receives 1/9, the others 2/9 each. With α = 0 the cost of “corre” is infinite. <a href="../#smoothing">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:smoothing}}
-        <details data-depth="2" open><summary>Where does the probability come from?</summary>
-        <p>With α = 1 the total count is nine. Each familiar verb gets two counts and “corre” gets one. Each familiar verb gives up 1/4 − 2/9 = 1/36 of its probability. Together they free exactly 1/9 for the new verb.</p>
-        <p>Very large pseudocounts would make all five verbs nearly equally likely. To choose the amount of smoothing, measure the cost on separate validation sentences.</p>
+        {{figura:quote}}
+        <p>The method treats every context alike, and this is its defect. After “del” the word “vicino” has been read four times, and nothing else. After “del vicino” four different words have been read on four evenings, and every evening brought a novelty. A reasonable reserve ought to be small in the first case and large in the second. With one tally for each of the ten entries of the vocabulary the opposite happens. The entries never seen at that point receive 9/14 after “del” and 6/14 after “del vicino”.</p>
+        <details data-depth="3"><summary>Mixing context and register</summary>
+          <p>The frequency observed in the context can also be combined with that of the whole register, giving the second a weight λ.</p>
+          <div class="eq">Q(w ∣ c) = (1 − λ) f(w ∣ c) + λ f(w)</div>
+          <p>With λ = 1/5, after “del vicino” the word “abbaia” receives 0.8 · 1/4 + 0.2 · 1/20 = 0.21, and costs 2.252 bits. After “del” the word “vicino” receives 0.8 · 1 + 0.2 · 1/5 = 0.84, and costs 0.252 bits. The known entries thus support one another from context to context. Those absent from the register still need the reserve.</p>
+          <p>A Bayesian version chooses λ context by context. In place of the overall frequency it then uses the number of different contexts in which the word has appeared, so that an entry tied to a single companion is not proposed everywhere (<a href="{{fonte:murphy2}}">Murphy, § 3.7.3</a>).</p>
         </details>
       </section>
       <section id="token">
-        <h2>How a model sets type</h2>
-        <p>The typesetter could set “cane” with four separate letters or with a single block. A third option is a block for “can” and a separate final vowel. The same block would also work for “cani”.</p>
-        <p>In <strong>byte pair encoding</strong> (BPE), we count adjacent symbol pairs and merge non-overlapping occurrences of a frequent pair. Each new symbol can take part in the next merge. Our variant starts from characters and counts spaces too.</p>
+        <h2>The lead type</h2>
+        <p>The reserve announces that a new word is about to arrive. Which word it is still has to be said. The clerk had “corre” set letter by letter, with a closing sign. With 26 letters and a space, all equally likely, every sign costs log₂ 27, about 4.755 bits. The announcement costs 2.322 and the six signs 28.529. In all this makes 30.851 bits for a word of five letters.</p>
+        <p>The known words pay their share. Their probability is reduced to four fifths, and each costs 0.322 bits more.</p>
+        {{figura:annuncio}}
+        <p>New words, however, are seldom new throughout. Anyone who has read “cane”, dog, recognises a good part of “cani”, dogs. The archive’s printing shop already kept the most frequent groups of letters cast in a single block, and the clerk adopted its method. The units handed to the model, whether letters, fragments or whole words, are called <strong>tokens</strong>. A procedure for choosing them, devised by Philip Gage in 1994 to compress data, merges at each step the most frequent pair of neighbouring signs. It is known as BPE, for <i>byte pair encoding</i> (<a href="{{fonte:murphy1}}">Murphy, § 1.5.4.4</a>). Rico Sennrich and his colleagues later adapted it to the translation of rare words (<a href="{{fonte:arxiv1508_07909}}">Sennrich, Haddow and Birch</a>).</p>
+        <p class="prompt">In “cane cani cane” the pairs “c a” and “a n” appear three times each. In a tie the one met first is chosen. Predict the first two merges, then check that the sentence can be put together again with its spaces.</p>
         <figure class="panel lab" data-lesson="bpe">
-          <div class="strip">Characters become blocks <span class="position"></span></div>
+          <div class="strip">The letters become blocks <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>In “cane cani cane”, both “c a” and “a n” occur three times. Break the tie by choosing the first pair encountered. Follow two merges, then reconstruct the text without inserting extra spaces. <a href="../#bpe">Open the standalone lab</a></figcaption>
+          <figcaption>The first two merges produce “ca” and then “can”. The common part emerges from the counts, without any notion of grammar. <a href="../#bpe">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:bpe}}
-        <p>The first two mergers produce “ca” and then “can”. The method found a common part without knowing the grammar. It could also combine a space with a word. To use the method on new texts, the order of the fusions learned on the training texts is preserved.</p>
-        <p>If a verb splits into two tokens, what does it cost to predict it? Suppose the first token has probability 1/2 and the second has conditional probability 1/4 given the first. The probability of that path is 1/8, so the costs add to 1 + 2 = 3 bits.</p>
+        {{figura:fusioni}}
+        <p>The order of the merges is kept and applied to later texts. A word divided into pieces is predicted one piece at a time, and the costs are added. If the first has probability 1/2 and the second, given the first, 1/4, the word costs 1 + 2 = 3 bits.</p>
       </section>
       <section id="tabella">
-        <h2>From boxes to vectors</h2>
-        <p>To switch from token to numbers, we assign an address to each item. Address 2 may indicate “cani”. It would be strange to assume that “cani” is worth twice as much “cane” just because the latter has address 1.</p>
-        <p>Prepare three slots for “cane”, “cani” and “vicino”. Write 1 in the chosen slot and 0 in the others. This ordered list is a <strong>vector</strong>. With a single 1 and zeros everywhere else, it is called <em>one-hot</em>.</p>
+        <h2>An address for every word</h2>
+        <p>To make use of the <a href="../generazione/#avanti">device with stages</a> the tokens had to be turned into numbers. Giving each entry its place in the list is not enough. If “cane” is entry 1 and “cani” entry 2, the double has no meaning. One box is therefore prepared for each entry, with 1 written in the box chosen and 0 in the others. An ordered list of numbers is called a <strong>vector</strong>, and this one, with a single one, is called <strong>one-hot</strong>.</p>
+        <p>Multiplying the vector by a table of numbers gives the row of the entry chosen. The work is reduced to looking something up, and the numbers in the row become the input of the next stage.</p>
+        <p class="prompt">Select “cani” and observe which rows are multiplied by zero. Change the word and check which numbers reach the output.</p>
         <figure class="panel lab" data-lesson="matrici">
-          <div class="strip">Choose a row <span class="position"></span></div>
+          <div class="strip">Choosing a row <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>Select “cani” and see which rows are multiplied by zero. Change the word and follow the sum. <a href="../#matrici">Open the standalone lab</a></figcaption>
+          <figcaption>The three entries have the rows (1, 0), (1, 1) and (0, 1), chosen by us. A network can find them during training. <a href="../#matrici">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:matrici}}
-        <details data-depth="2" open><summary>Matrix multiplication by hand</summary>
-        <p>A matrix is a table of numbers. Give the three tokens the rows (1, 0), (1, 1) and (0, 1). Multiply each row by the corresponding entry of the one-hot vector and add the results.</p>
-        <div class="eq">(0, 1, 0) E<br>= 0 × (1, 0) + 1 × (1, 1) + 0 × (0, 1)<br>= (1, 1)</div>
-        <p>Basically, just read the second line. We chose the coordinates to show the mechanism. A network can learn them during training.</p>
+        <details data-depth="2" open><summary>The product in full</summary>
+          <p>Each row of the table E is weighted by the number in the corresponding box, and the columns are added.</p>
+          <div class="eq">(0, 1, 0) E = 0 · (1, 0) + 1 · (1, 1) + 0 · (0, 1) = (1, 1)</div>
+          <p>A vector of three numbers, multiplied by a table of three rows and two columns, returns one of two.</p>
         </details>
+        {{figura:prospetto}}
       </section>
       <section id="prova">
-        <h2>Tomorrow’s sentence</h2>
-        <p>The editor wants to know how well the system will work tomorrow. If the test sentence is already in the archive, the model can benefit from seeing the answer in advance.</p>
-        <p>We separate the documents <strong>before</strong> counting and check if there are copies straddling the two groups. To isolate the effect we keep the dictionary of ten words fixed and add a notch per voice. We only measure “abbaia” after “del vicino”.</p>
+        <h2>The dispatch copied twice</h2>
+        <p>The director wished to know how the machine would manage with the next day’s dispatches. The clerk covered the last word of the first dispatch and had it predicted. The outcome was flattering, until the lookout pointed out that the dispatch was already in the register. The verb had contributed to its own prediction.</p>
+        <p>The documents are separated before counting, and copies must be looked for too. The same message might be in the archive twice, once in the keeper’s hand and once in that of a copyist. This is the rule of the <a href="../apprendimento/#prova">evenings kept aside</a>, applied to texts.</p>
         <figure class="panel lab" data-lesson="duplicati">
           <div class="strip">The duplicate in the archive <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>Compare the cost of the verb when the test sentence is also present among the examples and when it is excluded. The model uses the same rule in both cases. <a href="../#duplicati">Open the standalone lab</a></figcaption>
+          <figcaption>With ten entries and one tally each, “abbaia” after “del vicino” receives 1/13 if the dispatch is left out of the register and 1/7 if it has stayed in it. The cost passes from 3.700 to 2.807 bits. <a href="../#duplicati">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:duplicati}}
-        <p>Without the test sentence, the probability is (0 + 1)/(3 + 10) = 1/13. With the copy, it becomes (1 + 1)/(4 + 10) = 1/7. The cost falls from 3.700 to 2.807 bits because part of the answer leaked into the training data.</p>
+        {{figura:copia}}
+        <p>The difference of 0.893 bits measures the answer supplied together with the question. On a dispatch that was really new the advantage would not be repeated.</p>
       </section>
       <section id="costo">
-        <h2>How many bits to read?</h2>
-        <p>Use all four sentences again. Read “il cane del vicino abbaia” from left to right, pausing before each word. Sum the five surprises and divide by five. This mean cost per token is an empirical <strong>cross-entropy</strong>. Raising two to that power gives the <strong>perplexity</strong>.</p>
-        <div class="formula-box"><div class="eq"><button type="button" data-term="Average cost in bits per token.">L</button> = <button type="button" data-term="The minus sign makes the cost positive. N is the number of tokens evaluated.">−(1/N)</button> <button type="button" data-term="Each qᵢ is the probability assigned to the token that we then read.">∑ log₂ qᵢ</button> <br> <button type="button" data-term="Perplexity, the equivalent number of equally likely options.">PPL</button> = <button type="button" data-term="Two raised to the mean cost in bits per token.">2<sup>L</sup></button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
+        <h2>The bill for a dispatch</h2>
+        <p>It remained to calculate the expense of a whole message. “Il cane del vicino abbaia” is read from left to right, stopping before each word, and the five surprises are added. The total divided by five is the mean cost per token, an empirical measure of the <a href="../apprendimento/#colore">cross-entropy</a>. Raising two to that number gives the <strong>perplexity</strong>, that is, the number of equally likely alternatives that would cost as much.</p>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="Mean cost, in bits per token.">L</button> = −(1/N) ∑ log₂ <button type="button" data-term="Probability assigned to the token that then appeared.">qᵢ</button> &nbsp; &nbsp; <button type="button" data-term="Perplexity.">PPL</button> = 2<sup>L</sup></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
+        <p class="prompt">Compare the predictions with and without context. Find the word for which the context saves most.</p>
         <figure class="panel lab" data-lesson="perplessita">
-          <div class="strip">Cost of the whole line <span class="position"></span></div>
+          <div class="strip">The bill for the whole line <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>Compare predictions with and without context. Look at how much the first token costs, then look for the word the context helps the most. <a href="../#perplessita">Open the standalone lab</a></figcaption>
+          <figcaption>With one tally for each of the ten entries the unigram spends 15.721 bits and the trigram 12.129. The first word costs both of them the same. <a href="../#perplessita">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:perplessita}}
-        <details data-depth="2" open><summary>The same line in two units of measurement</summary>
-        <p>With one pseudocount for each of the ten words, the initial probability of “il” is 3/30. The trigram model then uses one preceding word and, as soon as possible, two. The remaining probabilities are 3/12, 3/12, 3/12 and 2/14.</p>
-        <div class="sheet"><table>
-          <tr><th scope="col">Model</th><th scope="col">Total bits</th><th scope="col">Bits per token</th><th scope="col">Perplexity</th></tr>
-          <tr><th scope="row">Unigram</th><td>15.721</td><td>3.144</td><td>8.84</td></tr>
-          <tr><th scope="row">Trigram</th><td>12.129</td><td>2.426</td><td>5.37</td></tr>
-        </table></div>
-        <p>A perplexity of four means the same average cost as choosing among four equally likely options. The actual vocabulary may be much larger, with unequal probabilities.</p>
+        {{figura:spesa}}
+        <details data-depth="2" open><summary>Tokens and bytes</summary>
+          <div class="sheet"><table>
+            <thead><tr><th scope="col">Model</th><th scope="col">Total bits</th><th scope="col">Bits per token</th><th scope="col">Perplexity</th><th scope="col">Bits per byte</th></tr></thead><tbody>
+            <tr><th scope="row">Unigram</th><td>15.721</td><td>3.144</td><td>8.84</td><td>0.629</td></tr>
+            <tr><th scope="row">Trigram</th><td>12.129</td><td>2.426</td><td>5.37</td><td>0.485</td></tr>
+            </tbody></table></div>
+          <p>The line takes up 25 bytes, spaces included. Two models that divide the text differently have different numbers of tokens, and their perplexities cannot be compared. The bits per byte of the same original can (<a href="{{fonte:murphy1}}">Murphy, § 6.1.5</a>).</p>
+          <p>The number of words is taken as known and the vocabulary as already shared. Whoever receives a compressed file must be able to reconstruct these as well.</p>
         </details>
-        <p>To compare different segmentations we use the same text, including spaces, and the same end criterion. Here we know the number of words in advance and we do not charge a final symbol. The line occupies 25 bytes in UTF-8. The trigram spends about 12.129/25 = 0.485 bits per byte versus 0.629 of the unigram. These are ideal costs with dictionary and model already shared. A compressed file must also allow the recipient to reconstruct the text.</p>
-        <p>The trigram saved about 3.59 bits over the whole line. Divide by five to get 0.718 bits per token. To compare perplexities, take a ratio instead. Indeed 2<sup>0.718</sup> ≈ 1.65, about 8.84/5.37. This sentence was already in the archive. For a test of future predictions, return to the <a href="#prova">experiment without duplicates</a>.</p>
+        <p>The dispatch examined was in the register, and the bill holds as a description of what had already been read. A prediction calls for the separation of the previous section.</p>
+        <p>On another evening the keeper wrote that the neighbour’s puppy, “cucciolo”, was asleep. For the machine “cucciolo” was a new entry, with no relation to “cane”, and everything it had learnt about dogs was of no use. The rows of the table had been written by hand. Had the machine found them, two entries with the same neighbours might have received similar rows. This is the subject of the next chapter.</p>
       </section>
       <section id="verifica">
-        <h2>Test the ideas</h2>
-        <p>Explain your reasoning before choosing an answer. If you get stuck, use the hint or open the worked solution.</p>
-        <div class="quiz" data-hint="It also counts the word to be predicted.">
-          <h3>Basic · The fold in the paper</h3>
-          <p>What is the smallest order of n-gram that includes “cani” when you predict the verb after “i cani del vicino” dogs”?</p>
+        <h2>Exercises on the register</h2>
+        <div class="quiz" data-hint="Count the words from the subject to the verb, then add the one to be predicted.">
+          <h3>I. As far as the subject</h3>
+          <p>What is the smallest order of n-gram that includes “cani” when the verb after “i cani del vicino” is predicted?</p>
           <div class="tools js"><button>2</button><button>3</button><button data-ok>4</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Worked solution</summary><p>The group contains “cani”, “del”, “vicino” and the verb. Three context words and one target make a four-gram.</p></details>
+          <details><summary>Worked solution</summary><p>The group contains “cani”, “del”, “vicino” and the verb. Three words of context are needed and one to be predicted. Check it in the <a href="#laboratorio">window on the text</a>.</p></details>
         </div>
-        <div class="quiz" data-hint="Add two notches to each outcome.">
-          <h3>Intermediate · Pseudocounts</h3>
-          <p>Given four observations and five possible outcomes, what probability does “corre” get when α = 2 and it has never appeared?</p>
-          <div class="tools js"><button>2/9</button><button data-ok>2/14</button><button>1/5</button></div>
+        <div class="quiz" data-hint="Which entries would become a novelty if they were taken out?">
+          <h3>II. A register of sixty words</h3>
+          <p>In a register of 60 words 12 entries appear once and 9 twice. What reserve does Turing’s rule indicate?</p>
+          <div class="tools js"><button>3/20</button><button data-ok>1/5</button><button>7/20</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Worked solution</summary><p>The four observations and ten pseudocounts give a total of fourteen. The two for “corre” give 2/14 = 1/7.</p></details>
+          <details><summary>Worked solution</summary><p>The number of entries found once is divided by the number of words, 12/60 = 1/5. The entries that appeared twice serve for the <a href="#riserva">corrected count</a> of the former.</p></details>
         </div>
-        <div class="quiz" data-hint="Conditional probabilities multiply.">
-          <h3>Intermediate · A split text</h3>
-          <p>Two tokens cost 1 and 3 bits respectively. How much does the sequence cost?</p>
+        <div class="quiz" data-hint="The probabilities of the pieces are multiplied.">
+          <h3>III. A word in two pieces</h3>
+          <p>Two tokens cost 1 and 3 bits. What does the sequence cost?</p>
           <div class="tools js"><button>2 bits</button><button>3 bits</button><button data-ok>4 bits</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Worked solution</summary><p>Add the costs to get 4 bits. Dividing by two gives the mean cost of 2 bits per token.</p></details>
+          <details><summary>Worked solution</summary><p>The costs are added, since the probabilities are <a href="#token">multiplied</a>. The value 2 is the mean per token.</p></details>
         </div>
-        <div class="quiz" data-hint="The same word can take up multiple positions.">
-          <h3>Advanced · Comparison of dictionaries</h3>
-          <p>Two models divide the same text differently. What measure allows you to compare the ideal cost with equal boundaries and reconstructed text?</p>
+        <div class="quiz" data-hint="Look for a denominator that does not depend on the tokens.">
+          <h3>IV. Two vocabularies</h3>
+          <p>Two models divide the same text differently. Which measure allows their cost to be compared?</p>
           <div class="tools js"><button data-ok>Bits per byte</button><button>Perplexity per token</button><button>Number of tokens</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Worked solution</summary><p>By dividing the total cost by bytes of the same original, the denominator is common to the two models.</p></details>
+          <details><summary>Worked solution</summary><p>The bytes of the original are the same for both. The <a href="#costo">perplexity</a> concerns tokens that have different lengths in the two cases.</p></details>
         </div>
         <div class="row js"><output id="score">0 of 4 solved</output><button id="retry">Retry exercises</button></div>
       </section>
       <section id="letture">
-        <h2>Further reading</h2>
-        <p>The predictor of counts knows how to use a context that he has already encountered in the same form. How could he take advantage of a similar phrase in which “cane” was replaced by ‘puppy’? We will try to learn the coordinates of the table, so that one experience with one word can help with another.</p>
+        <h2>A problem and the sources</h2>
         <div class="bridge">
-          <h3>Further challenge</h3>
-          <p>On identical tokens mean cost falls from three bits to two. How does perplexity change?</p>
-          <details><summary>Check your reasoning</summary><p>It goes from 2³ to 2², or eight to four. Before comparing papers check how each splits the text.</p></details>
+          <h3>The fifth evening</h3>
+          <p>Add to the register the dispatch “il cane del vicino corre”. Find the new reserve and the cost of announcing another new word. Then calculate the reserve if the fifth dispatch is instead a copy of the first.</p>
+          <details><summary>Compare your reasoning</summary><p>The words become 25 and the entries found once five. The reserve stays at 1/5 and the announcement still costs 2.322 bits. If the fifth dispatch repeats the first, “abbaia” appears twice and the entries found once fall to three. The reserve is 3/25 and the announcement costs 3.059 bits. A copy makes the vocabulary seem more closed than it is.</p></details>
           <p><a href="../mathematica/#voce-perplessita">Glossary entry</a> · <a href="../mathematica/#logaritmi">Bits and logarithms</a></p>
         </div>
+        <h3>Historical notes and further reading</h3>
+        <p>For the count of American newspapers the number of entries found once is obtained by subtraction from Good’s data. The trial on the seven chapters uses the version of the text published on 26 December 2026, without formulas, tables and navigation, and treats every sequence of letters as a word. The dispatches, the register and the archive’s printing shop are constructions of Eidra.</p>
         <ul class="sources">
-          <li><a href="{{fonte:mackay}}">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Chapters 2, 3 and 6. Probability, inference and encoding of sequences.</li>
-          <li><a href="{{fonte:murphy1}}">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. §§ 6.1.2–6.1.5, 7.2 and 15.7. Cross-entropy, perplexity, matrix products and language models.</li>
-          <li><a href="{{fonte:murphy2}}">K. P. Murphy · <i>Probabilistic Machine Learning, Advanced Topics</i></a>. §§ 5.2.4, 5.4.1 and 22.4.1. Perplexity, lossless compression and text generation.</li>
-          <li><a href="{{fonte:arxiv1508_07909}}">Sennrich, Haddow and Birch · Rare word segmentation with BPE</a></li>
+          <li><a href="{{fonte:good1953}}">I. J. Good · <i>The Population Frequencies of Species and the Estimation of Population Parameters</i> (1953)</a>. Sections 1–3 on the rule, § 8 on moths, newspapers and chess.</li>
+          <li><a href="{{fonte:goodturing2021}}"><i>The Enigma behind the Good–Turing Formula</i> (Oberwolfach, 2021)</a>. The origin of the rule at Bletchley Park.</li>
+          <li><a href="{{fonte:arxiv1508_07909}}">R. Sennrich, B. Haddow, A. Birch · <i>Neural Machine Translation of Rare Words with Subword Units</i></a>. Word fragments.</li>
+          <li><a href="{{fonte:mackay}}">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. § 18.2 on word frequencies and elementary language models.</li>
+          <li><a href="{{fonte:polyanskiyWu}}">Y. Polyanskiy, Y. Wu · <i>Information Theory: From Coding to Learning</i></a>. § 10.2 on Zipf’s law.</li>
+          <li><a href="{{fonte:murphy1}}">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. § 1.5.4 on preparing texts, § 6.1.5 on perplexity.</li>
+          <li><a href="{{fonte:murphy2}}">K. P. Murphy · <i>Probabilistic Machine Learning, Advanced Topics</i></a>. § 3.7.3 on mixing contexts.</li>
         </ul>
         <p><a href="#inizio">Back to the top</a> · <a href="../#libro">Book contents</a></p>
         <nav class="step-nav" aria-label="Chapters"><a href="../generazione/">07 · From neurons to sequences</a><a class="button primary" href="../strati/">09 · Layers and representations</a></nav>

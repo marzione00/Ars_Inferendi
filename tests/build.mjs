@@ -85,7 +85,7 @@ for (const { path } of pages) {
             ? 19
             : ['compressione', 'comunicazione'].includes(path)
               ? 11
-              : ['apprendimento', 'strutture', 'generazione'].includes(path)
+              : ['apprendimento', 'strutture', 'generazione', 'testo'].includes(path)
                 ? 10
                 : 1),
       path,

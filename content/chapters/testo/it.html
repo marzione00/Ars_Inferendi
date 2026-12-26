@@ -1,15 +1,15 @@
-<meta name="description" content="Chi abbaia, il cane o i cani? In tipografia è scomparsa l’ultima parola di una riga. Proviamo a ricostruirla con quattro frasi d’archivio. A ogni tentativo misureremo quanto ci costa scoprire che cosa aveva scritto davvero l’autore.">
+<meta name="description" content="Quanta probabilità riservare a una parola mai letta. Dalla regola di Turing e Good agli n-grammi, ai frammenti di parola, alla perplessità e ai bit per byte.">
 <header class="cover">
     <div>
       <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; Capitolo 08</p>
       <h1>Dal testo<br><em>alla previsione</em></h1>
-      <p class="ask">Chi abbaia, il cane o i cani?</p>
-      <p class="lead">In tipografia è scomparsa l’ultima parola di una riga. Proviamo a ricostruirla con quattro frasi d’archivio. A ogni tentativo misureremo quanto ci costa scoprire che cosa aveva scritto davvero l’autore.</p>
+      <p class="ask">Gli annali di Mneme · Il registro dei dispacci</p>
+      <p class="lead">Ogni sera il faro inviava un dispaccio. Il direttore voleva che una macchina ne anticipasse le parole, così da spedire meno cifre. Metà delle voci del registro vi compariva una volta sola, e il dispaccio seguente ne avrebbe portate di nuove.</p>
       <div class="tools"><a class="button primary" href="#lettura">Inizia a leggere</a><a class="button" href="#laboratorio">Vai al laboratorio</a></div>
     </div>
     <figure class="clima">
       <img src="tavola.svg" width="640" height="286" alt="Accanto al torchio, le forme «abbaia» e «abbaiano» competono per lo spazio dopo «Il cane del vicino».">
-      <figcaption><div><strong>Contesto</strong><span>Le parole che puoi leggere</span></div><div><strong>Sorpresa</strong><span>Il costo di quella nascosta</span></div></figcaption>
+      <figcaption><div><strong>Contesto</strong><span>Le parole già lette</span></div><div><strong>Riserva</strong><span>La parte delle parole nuove</span></div></figcaption>
     </figure>
   </header>
   <div class="reading-grid">
@@ -17,14 +17,15 @@
       <details class="index" open>
         <summary><span class="long-title">In questo capitolo</span><span class="short-title">Indice</span></summary>
         <nav aria-label="Indice">
-          <a href="#lettura">Un biglietto piegato</a>
-          <a href="#laboratorio">Contare le continuazioni</a>
-          <a href="#ignoto">Un verbo mai visto</a>
-          <a href="#token">La tipografia del modello</a>
-          <a href="#tabella">Dalle caselle ai vettori</a>
-          <a href="#prova">La frase del giorno dopo</a>
-          <a href="#costo">Quanti bit per leggere?</a>
-          <a href="#verifica">Metti alla prova le idee</a>
+          <a href="#lettura">Le specie mai viste</a>
+          <a href="#laboratorio">Quattro dispacci</a>
+          <a href="#riserva">Quanto tenere in serbo</a>
+          <a href="#ignoto">Una tacca per ciascuno</a>
+          <a href="#token">I caratteri di piombo</a>
+          <a href="#tabella">Un indirizzo per ogni parola</a>
+          <a href="#prova">Il dispaccio ricopiato</a>
+          <a href="#costo">Il conto di un dispaccio</a>
+          <a href="#verifica">Esercizi</a>
           <a href="../mathematica/">Mathematica</a>
           <a href="../mathematica/#glossario">Glossario</a>
           <a href="#letture">Per approfondire</a>
@@ -36,175 +37,213 @@
       <noscript><p>Puoi leggere il testo, le formule e le soluzioni anche senza JavaScript. Per muovere i diagrammi e avviare gli esperimenti, attivalo nel browser.</p></noscript>
 
       <section id="lettura">
-        <h2>Un biglietto piegato</h2>
-        <p>Piegando un foglio lasci visibili soltanto le parole «del vicino». La riga continua con «abbaia» o con «abbaiano»? Adesso sposta la piega di una parola verso sinistra. Se leggi «cani del vicino», la scelta diventa facile. Rimane però un dubbio. Chi ha detto che i cani stiano abbaiando? Potrebbero anche dormire.</p>
-        <p>Queste due incertezze si possono separare. Una riguarda il numero grammaticale, singolare o plurale. L’altra riguarda l’azione. Nell’archivio della tipografia ci sono appena quattro frasi. Le abbiamo messe in minuscolo e abbiamo tolto la punteggiatura.</p>
+        <h2>Le specie mai viste</h2>
+        <p>Durante la guerra gli operatori della marina tedesca sceglievano da un libro i gruppi di tre lettere con cui regolare la macchina prima di ogni messaggio. A Bletchley Park se ne teneva il conto. Alcuni gruppi ricorrevano spesso, molti erano comparsi una volta sola, altri mai. Attribuire a questi ultimi una probabilità nulla voleva dire escluderli per sempre, e Alan Turing cercò una regola per riservare loro una parte del totale (<a href="{{fonte:goodturing2021}}">Oberwolfach, 2021</a>).</p>
+        <p>Irving John Good, che aveva lavorato con lui, la pubblicò nel dicembre del 1953 in un articolo sulle frequenze delle specie, avvertendo che gran parte del merito spettava a Turing. La questione vi era posta per le falene catturate con una lampada, per le aperture degli scacchi e per le parole. Data una raccolta, si voleva sapere quale parte della popolazione appartenesse a specie che nella raccolta non figuravano (<a href="{{fonte:good1953}}">Good, 1953</a>).</p>
+        <p>Uno degli esempi era uno spoglio di giornali americani. Conteneva 43.989 parole, contando anche le ripetizioni, e 6.001 voci diverse. Quasi la metà delle voci, 2.976, vi si trovava una volta sola. Dopo quarantamila parole il vocabolario era ancora aperto.</p>
+        {{figura:rango}}
+        <p>Il <a href="../generazione/#contesto">registro dei dispacci serali</a> aveva lo stesso aspetto. Poche parole tornavano ogni sera, moltissime una volta l’anno. Il direttore desiderava che una macchina prevedesse la parola seguente, perché una parola prevista costa poche cifre. Il contabile cominciò da un caso che si potesse controllare a mano.</p>
+      </section>
+      <section id="laboratorio">
+        <h2>Quattro dispacci</h2>
+        <p>Il faro doveva inviare un dispaccio anche quando non vi era nulla da riferire. In quelle sere il guardiano descriveva ciò che udiva dalla finestra. Il contabile copiò quattro di questi messaggi, in minuscolo e senza punteggiatura.</p>
         <div class="sheet"><table>
-          <tr><th scope="col">Inizio</th><th scope="col">Parte comune</th><th scope="col">Ultima parola</th></tr>
+          <thead><tr><th scope="col">Inizio</th><th scope="col">Parte comune</th><th scope="col">Ultima parola</th></tr></thead><tbody>
           <tr><th scope="row">il cane</th><td>del vicino</td><td>abbaia</td></tr>
           <tr><th scope="row">i cani</th><td>del vicino</td><td>abbaiano</td></tr>
           <tr><th scope="row">il cane</th><td>del vicino</td><td>dorme</td></tr>
           <tr><th scope="row">i cani</th><td>del vicino</td><td>dormono</td></tr>
-        </table></div>
-        <p>Un insieme di testi raccolti per studiare la lingua si chiama <strong>corpus</strong>. Il nostro è abbastanza piccolo da poterlo controllare a mano. In tutto contiene venti occorrenze di parole. Se conti una sola volta ogni parola diversa, trovi invece dieci voci. Queste formano il <strong>vocabolario</strong>.</p>
-        <p>Un modello linguistico probabilistico deve distribuire la probabilità fra le possibili continuazioni. Possiamo quindi giudicarlo anche quando nessuno sa indovinare con certezza la parola mancante. Per ora conosciamo la risposta sul foglio e la copriamo apposta per fare l’esperimento.</p>
-      </section>
-      <section id="laboratorio">
-        <h2>Contare le continuazioni</h2>
-        <p>Cominciamo da un modello che pesca una parola a caso fra tutte le venti occorrenze. «Abbaia» compare una volta sola. La sua probabilità è 1/20. Questo modello si chiama <strong>unigramma</strong>. Per lui la stessa parola ha la stessa probabilità in qualunque punto della frase.</p>
-        <p>Ora leggiamo «vicino» e contiamo soltanto le parole che lo seguono. Ci sono quattro continuazioni diverse e fra queste compare una volta «abbaia». La probabilità sale a 1/4. Guardiamo anche «del». Nel nostro archivio ogni «vicino» è preceduto da «del», perciò l’elenco non cambia.</p>
-        {{figura:verbo}}
-        <p>Un gruppo di <i>n</i> parole consecutive è un <strong>n-gramma</strong>. Con una parola di contesto e una da prevedere abbiamo un bigramma. In un modello a trigrammi il gruppo di tre comprende le due parole visibili e quella da prevedere. La terza rimane coperta fino a quando il modello ha assegnato le probabilità.</p>
-        <p class="prompt">Prima di proseguire, conta gli esempi che rimangono se rendi visibile «cane». Quanti finali devi ancora distinguere?</p>
+          </tbody></table></div>
+        <p>Una raccolta di testi da studiare si chiama <strong>corpus</strong>. Questo contiene venti parole e dieci voci diverse, che ne formano il <strong>vocabolario</strong>. La previsione più povera ignora ciò che precede. Fra venti parole «abbaia» compare una volta, e in qualunque punto della frase le si assegna 1/20. Il modello si chiama unigramma.</p>
+        <p>Se si è appena letto «vicino» restano quattro seguiti, ciascuno osservato una volta, e la probabilità sale a 1/4. Aggiungendo «del» non si guadagna nulla, perché nel corpus «vicino» è sempre preceduto da «del». La terza parola a ritroso è «cane» oppure «cani», e dimezza le possibilità. È la <a href="../generazione/#contesto">memoria</a> dei taccuini, misurata in parole. Un gruppo di <i>n</i> parole consecutive si chiama <strong>n-gramma</strong>. Un modello a trigrammi ne legge due e prevede la terza.</p>
+        {{figura:seguiti}}
+        <p class="prompt">Conta quanti seguiti restano se diventa visibile «cane». Allarga poi il contesto da zero a tre parole e cerca il primo passaggio in cui «abbaiano» scompare.</p>
         <figure class="panel lab" data-lesson="ngrammi">
           <div class="strip">La finestra sul testo <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>Allarga il contesto da zero a tre parole. Cerca il primo passaggio in cui «abbaiano» scompare fra le possibili continuazioni di «il cane del vicino». <a href="../#ngrammi">Apri il laboratorio separato</a></figcaption>
+          <figcaption>Con nessuna, una, due e tre parole di contesto la probabilità di «abbaia» è 1/20, 1/4, 1/4 e 1/2. <a href="../#ngrammi">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:ngrammi}}
-        <details data-depth="2" open><summary>Quando una parola in più vale un bit</summary>
-        <p>Per il finale «abbaia» troviamo questi costi ideali. Il logaritmo in base due misura la sorpresa della parola rivelata.</p>
-        <div class="sheet"><table>
-          <tr><th scope="col">Parole visibili</th><th scope="col">Probabilità</th><th scope="col">Bit</th></tr>
-          <tr><th scope="row">Nessuna</th><td>1/20</td><td>4,322</td></tr>
-          <tr><th scope="row">vicino</th><td>1/4</td><td>2</td></tr>
-          <tr><th scope="row">del vicino</th><td>1/4</td><td>2</td></tr>
-          <tr><th scope="row">cane del vicino</th><td>1/2</td><td>1</td></tr>
-        </table></div>
-        <p>La terza parola ci fa risparmiare un bit. Restano «abbaia» e «dorme», una possibilità su due ciascuna. In un altro archivio i cani potrebbero dormire quasi sempre e quel che resta da prevedere avrebbe un costo medio diverso.</p>
+        <details data-depth="2" open><summary>Una parola che vale un bit</summary>
+          <div class="sheet"><table>
+            <thead><tr><th scope="col">Parole visibili</th><th scope="col">Probabilità</th><th scope="col">Bit</th></tr></thead><tbody>
+            <tr><th scope="row">Nessuna</th><td>1/20</td><td>4,322</td></tr>
+            <tr><th scope="row">vicino</th><td>1/4</td><td>2</td></tr>
+            <tr><th scope="row">del vicino</th><td>1/4</td><td>2</td></tr>
+            <tr><th scope="row">cane del vicino</th><td>1/2</td><td>1</td></tr>
+            </tbody></table></div>
+          <p>La terza parola fa risparmiare un bit. Il secondo bit resta da pagare. Sapere che si parla di un cane solo non dice se dorma.</p>
         </details>
-        <details data-depth="3"><summary>Dal risparmio su una riga all’informazione mutua</summary>
-        <p>Scegli una delle quattro righe con uguale probabilità. Chiama <i>V</i> il verbo e <i>S</i> il nome del soggetto. La coda «del vicino» è fissa. Prima di leggere il soggetto ci sono quattro verbi equiprobabili. Dopo averlo letto ne restano due, qualunque sia il soggetto.</p>
-        <div class="eq">H(V) = 2 bit<br>H(V ∣ S) = 1 bit<br>I(V,S) = H(V) − H(V ∣ S) = 1 bit</div>
-        <p>Qui il guadagno individuale coincide con quello medio per la simmetria dell’archivio. In generale il primo può anche essere negativo. La non negatività dell’informazione mutua riguarda la media calcolata con la distribuzione effettiva. Un modello stimato su pochi dati può anche peggiorare in media su frasi nuove quando allarghiamo la finestra.</p>
+        <details data-depth="3"><summary>L’informazione portata dal soggetto</summary>
+          <p>Si estragga a caso una delle quattro righe e si indichi con <i>S</i> il soggetto e con <i>V</i> il verbo. Prima di leggere il soggetto i verbi equiprobabili sono quattro, dopo sono due.</p>
+          <div class="eq">I(V,S) = H(V) − H(V ∣ S) = 2 − 1 = 1</div>
+          <p>La simmetria del corpus fa coincidere il risparmio di ogni riga con quello medio, un bit. In generale una singola parola di contesto può anche rendere più sorprendente quella che segue. È la media, calcolata con le probabilità vere, a non essere mai negativa.</p>
+        </details>
+      </section>
+      <section id="riserva">
+        <h2>Quanto tenere in serbo</h2>
+        <p>La quinta sera il dispaccio terminò con «corre». Nessun conteggio lo prevedeva. Una probabilità nulla avrebbe comportato un <a href="../informazione/#sorpresa">costo infinito</a>, e il direttore domandò quanta parte del totale convenisse tenere da parte.</p>
+        <p>La regola di Turing si serve delle voci comparse una volta sola. Per vederne la ragione si tolga dal registro una parola, si guardi se nel resto la medesima voce si trova ancora, e la si rimetta al suo posto. Ripetendo la prova per tutte le parole, la voce manca dal resto precisamente quando compariva una volta sola. In ogni registro la novità si presenta dunque tante volte quante sono le voci uniche.</p>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="Probabilità complessiva che la prossima parola non sia mai stata vista.">P₀</button> ≈ <button type="button" data-term="Numero delle voci comparse una volta sola.">n₁</button> / <button type="button" data-term="Numero delle parole del registro, ripetizioni comprese.">N</button></div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
+        <p>Nei quattro dispacci le voci uniche sono i quattro verbi. La riserva è di 4 parole su 20, un quinto. Per i giornali di Good era di 2.976 su 43.989, circa il 6,8%.</p>
+        {{figura:riserva}}
+        <p>Abbiamo messo alla prova la regola su un registro vero, le parole dei primi sette capitoli di questo libro nell’edizione italiana. Sono 33.900, con 4.435 voci, delle quali 2.132 compaiono una volta. Mescolate le parole e presane la metà, la regola annuncia in media il 9,7% di parole nuove. Nell’altra metà se ne trova proprio il 9,7%. Sono medie di duecento mescolamenti, e nel singolo caso le due cifre differiscono di circa 0,3 punti.</p>
+        {{figura:crescita}}
+        <p>Rispettando l’ordine dei capitoli il risultato peggiora. I primi sei annunciano il 6,8% di parole nuove, il settimo ne contiene l’8,5%. La regola suppone che il registro e il seguito siano estratti dalla medesima urna, e un capitolo sulla lampada del faro ne apre un’altra. Anche il primo dispaccio della stagione delle tempeste avrebbe colto la macchina impreparata.</p>
+        <details data-depth="3"><summary>Le voci viste poche volte</summary>
+          <p>La stessa prova si può fare con le voci comparse due volte, tre volte e così via. Tolta una parola di queste, nel resto ne rimane una di meno. Alle voci viste <i>r</i> volte spetta nel complesso una probabilità proporzionale alle parole che appartengono a voci viste <i>r</i> + 1 volte, e a ciascuna un conteggio corretto.</p>
+          <div class="eq">r* = (r + 1) nᵣ₊₁ / nᵣ</div>
+          <div class="sheet"><table>
+            <thead><tr><th scope="col">Volte</th><th scope="col">Voci nei sette capitoli</th><th scope="col">Conteggio corretto</th></tr></thead><tbody>
+            <tr><th scope="row">1</th><td>2.132</td><td>0,66</td></tr>
+            <tr><th scope="row">2</th><td>703</td><td>1,50</td></tr>
+            <tr><th scope="row">3</th><td>352</td><td>2,57</td></tr>
+            <tr><th scope="row">4</th><td>226</td><td>3,65</td></tr>
+            </tbody></table></div>
+          <p>Ogni voce rara cede una parte del proprio conteggio, ed è così che si costituisce la riserva. Nei quattro dispacci la formula fallisce. Le voci viste una volta e quelle viste due volte sono quattro e quattro, e il conteggio corretto delle prime salirebbe a 2. Good raccomandava di regolarizzare la successione dei conteggi prima di servirsene (<a href="{{fonte:good1953}}">§ 3</a>).</p>
         </details>
       </section>
       <section id="ignoto">
-        <h2>Un verbo mai visto</h2>
-        <p>Arriva una quinta riga che finisce con «corre». Il verbo manca dal nostro elenco. Per studiare questo caso fissiamo prima della prova un vocabolario ridotto alle quattro continuazioni note più «corre». Ora il modello può nominare l’esito, ma gli assegna ancora probabilità zero dopo «del vicino». Il costo ideale di osservarlo sarebbe infinito.</p>
-        <p>Possiamo riservare un po’ di probabilità agli imprevisti aggiungendo a ogni esito lo stesso conteggio virtuale <i>α</i>. È una forma di <strong>smoothing</strong>. Ritroviamo le tacche virtuali usate per i due colpi della batteria, stavolta con cinque possibilità.</p>
-        <div class="formula-box"><div class="eq"><button type="button" data-term="Probabilità stimata della parola w dopo il contesto c.">Q(w ∣ c)</button> = <button type="button" data-term="Quante volte w ha seguito c, più il conteggio virtuale.">[N(c,w) + α]</button> / <button type="button" data-term="Numero di continuazioni osservate dopo c, più α per ciascuna delle V voci ammesse.">[N(c) + αV]</button></div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
+        <h2>Una tacca per ciascuno</h2>
+        <p>La riserva indica quanto accantonare. Rimane da stabilire a chi destinarlo e a quali righe toglierlo. Il contabile provò dapprima il metodo dei taccuini. Fissò un elenco di cinque verbi, i quattro già letti e «corre», e diede a ciascuno la stessa quantità α in anticipo. In inglese l’operazione si chiama <strong>smoothing</strong>.</p>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="Probabilità assegnata alla parola w dopo il contesto c.">Q(w ∣ c)</button> = [<button type="button" data-term="Quante volte w è comparsa dopo c.">N(c,w)</button> + α] / [<button type="button" data-term="Quante parole sono state lette dopo c.">N(c)</button> + α<button type="button" data-term="Numero delle voci ammesse. Qui sono cinque.">V</button>]</div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
+        <p class="prompt">Parti senza tacche iniziali, poi aggiungine una per voce. Controlla che il guadagno di «corre» compensi esattamente ciò che perdono le altre quattro.</p>
         <figure class="panel lab" data-lesson="smoothing">
           <div class="strip">Una quota per «corre» <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>Parti senza conteggi virtuali. Aggiungine uno per voce. Controlla se il guadagno di «corre» compensa esattamente ciò che perdono le altre quattro parole. <a href="../#smoothing">Apri il laboratorio separato</a></figcaption>
+          <figcaption>Con una tacca per voce i conteggi sommano a nove. «Corre» riceve 1/9, le altre 2/9 ciascuna. Con α = 0 il costo di «corre» è infinito. <a href="../#smoothing">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:smoothing}}
-        <details data-depth="2" open><summary>Da dove viene la probabilità?</summary>
-        <p>Con α = 1 abbiamo nove tacche in tutto. Ogni verbo già presente ne riceve due, «corre» una. Ciascuno dei quattro verbi scende da 1/4 a 2/9 e cede 1/36. Le quattro quote sommano a 1/9, proprio la quota del nuovo verbo.</p>
-        <p>Un conteggio virtuale molto grande renderebbe le cinque possibilità quasi uguali. Per scegliere quanto attenuare le differenze possiamo confrontare più valori su un insieme di frasi di validazione, riservando altre frasi per la prova finale.</p>
+        {{figura:quote}}
+        <p>Il metodo tratta allo stesso modo tutti i contesti, e questo è il suo difetto. Dopo «del» si è letto quattro volte «vicino», e null’altro. Dopo «del vicino» si sono lette quattro parole diverse in quattro sere, e ogni sera ha portato una novità. Una riserva ragionevole dovrebbe essere piccola nel primo caso e grande nel secondo. Con una tacca per ognuna delle dieci voci del vocabolario accade il contrario. Alle voci mai viste in quel punto toccano 9/14 dopo «del» e 6/14 dopo «del vicino».</p>
+        <details data-depth="3"><summary>Mescolare contesto e registro</summary>
+          <p>Si può anche combinare la frequenza osservata nel contesto con quella dell’intero registro, dando alla seconda un peso λ.</p>
+          <div class="eq">Q(w ∣ c) = (1 − λ) f(w ∣ c) + λ f(w)</div>
+          <p>Con λ = 1/5, dopo «del vicino» la parola «abbaia» riceve 0,8 · 1/4 + 0,2 · 1/20 = 0,21, e costa 2,252 bit. Dopo «del» la parola «vicino» riceve 0,8 · 1 + 0,2 · 1/5 = 0,84, e costa 0,252 bit. Le voci note si sostengono così a vicenda, da un contesto all’altro. A quelle assenti dal registro serve ancora la riserva.</p>
+          <p>Una versione bayesiana sceglie λ contesto per contesto. In luogo della frequenza complessiva adopera poi il numero dei contesti diversi in cui la parola si è presentata, sicché una voce legata a un solo compagno non viene proposta ovunque (<a href="{{fonte:murphy2}}">Murphy, § 3.7.3</a>).</p>
         </details>
       </section>
       <section id="token">
-        <h2>La tipografia del modello</h2>
-        <p>Il tipografo può comporre «cane» usando quattro lettere mobili o un unico blocco. Potrebbe anche preparare il blocco «can» e tenere a parte l’ultima vocale, così da riutilizzare i primi tre caratteri per «cani». Ciascuna unità che consegniamo al modello si chiama <strong>token</strong>.</p>
-        <p>Nel metodo BPE, dall’inglese <em>byte pair encoding</em>, si contano coppie di simboli adiacenti e si fondono le occorrenze non sovrapposte di una coppia molto frequente. Il nuovo simbolo può partecipare alla fusione successiva. Nella variante del laboratorio partiamo dai caratteri e contiamo anche gli spazi.</p>
+        <h2>I caratteri di piombo</h2>
+        <p>La riserva annuncia che sta per arrivare una parola nuova. Quale sia, bisogna ancora dirlo. Il contabile fece comporre «corre» lettera per lettera, con un segno di chiusura. Con 26 lettere e uno spazio, tutti equiprobabili, ogni segno costa log₂ 27, circa 4,755 bit. L’annuncio ne costa 2,322 e i sei segni 28,529. In tutto fanno 30,851 bit per una parola di cinque lettere.</p>
+        <p>Le parole note pagano la loro parte. La loro probabilità si riduce ai quattro quinti, e ciascuna costa 0,322 bit in più.</p>
+        {{figura:annuncio}}
+        <p>Le parole nuove, però, lo sono di rado per intero. Chi abbia letto «cane» riconosce buona parte di «cani». La tipografia dell’archivio teneva già fusi in un solo blocco i gruppi di lettere più frequenti, e il contabile ne adottò il metodo. Le unità consegnate al modello, lettere, frammenti o parole intere, si chiamano <strong>token</strong>. Un procedimento per sceglierle, ideato da Philip Gage nel 1994 per comprimere i dati, fonde a ogni passo la coppia di segni vicini più frequente. Porta il nome di BPE, dall’inglese <i>byte pair encoding</i> (<a href="{{fonte:murphy1}}">Murphy, § 1.5.4.4</a>). Rico Sennrich e i suoi colleghi lo adattarono in seguito alla traduzione delle parole rare (<a href="{{fonte:arxiv1508_07909}}">Sennrich, Haddow e Birch</a>).</p>
+        <p class="prompt">In «cane cani cane» le coppie «c a» e «a n» compaiono tre volte ciascuna. A parità si sceglie quella incontrata prima. Prevedi le prime due fusioni, poi controlla che la frase si ricomponga con i suoi spazi.</p>
         <figure class="panel lab" data-lesson="bpe">
           <div class="strip">I caratteri diventano blocchi <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>In «cane cani cane» le coppie «c a» e «a n» compaiono tre volte ciascuna. A parità scegliamo quella incontrata prima. Segui le prime due fusioni, poi ricomponi la frase senza inserire spazi aggiuntivi. <a href="../#bpe">Apri il laboratorio separato</a></figcaption>
+          <figcaption>Le prime due fusioni producono «ca» e poi «can». La parte comune emerge dai conteggi, senza alcuna nozione di grammatica. <a href="../#bpe">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:bpe}}
-        <p>Le prime due fusioni producono «ca» e poi «can». Il metodo ha trovato una parte comune senza conoscere la grammatica. Potrebbe unire anche uno spazio con una parola. Per usare il metodo su testi nuovi si conserva l’ordine delle fusioni imparato sui testi di addestramento.</p>
-        <p>Se il verbo è diviso in pezzi, quanto costa prevederlo? Supponi di assegnare probabilità 1/2 al primo pezzo e poi 1/4 al secondo, dato il primo. Per arrivare allo stesso confine finale la probabilità del percorso è 1/8 e il costo è 1 + 2 = 3 bit.</p>
+        {{figura:fusioni}}
+        <p>L’ordine delle fusioni si conserva e si applica ai testi seguenti. Una parola divisa in pezzi si prevede un pezzo alla volta, e i costi si sommano. Se il primo ha probabilità 1/2 e il secondo, dato il primo, 1/4, la parola costa 1 + 2 = 3 bit.</p>
       </section>
       <section id="tabella">
-        <h2>Dalle caselle ai vettori</h2>
-        <p>Per passare dai token ai numeri, assegniamo un indirizzo a ogni voce. L’indirizzo 2 può indicare «cani». Sarebbe strano dedurne che «cani» vale il doppio di «cane» solo perché quest’ultimo ha l’indirizzo 1.</p>
-        <p>Prepariamo invece tre caselle, una per «cane», una per «cani» e una per «vicino». Scriviamo 1 nella casella scelta e 0 nelle altre. Questa lista ordinata di numeri è un <strong>vettore</strong>. Quando contiene un solo 1 e tutti gli altri elementi sono zero, si chiama <em>one-hot</em>.</p>
+        <h2>Un indirizzo per ogni parola</h2>
+        <p>Per servirsi dell’<a href="../generazione/#avanti">apparecchio a stadi</a> occorreva trasformare i token in numeri. Assegnare a ogni voce il suo posto nell’elenco non basta. Se «cane» è la voce 1 e «cani» la voce 2, il doppio non significa nulla. Si prepara allora una casella per voce, si scrive 1 in quella scelta e 0 nelle altre. Una lista ordinata di numeri si chiama <strong>vettore</strong>, e questa, con un solo uno, si dice <strong>one-hot</strong>.</p>
+        <p>Moltiplicando il vettore per una tabella di numeri si ottiene la riga della voce scelta. Il lavoro si riduce a una consultazione, e i numeri della riga diventano l’ingresso dello stadio seguente.</p>
+        <p class="prompt">Seleziona «cani» e osserva quali righe vengono moltiplicate per zero. Cambia parola e verifica quali numeri arrivano in uscita.</p>
         <figure class="panel lab" data-lesson="matrici">
-          <div class="strip">Scegli una riga <span class="position"></span></div>
+          <div class="strip">Scegliere una riga <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>Seleziona «cani» e osserva quali righe del prospetto vengono moltiplicate per zero. Cambia parola e verifica quali coordinate arrivano in uscita. <a href="../#matrici">Apri il laboratorio separato</a></figcaption>
+          <figcaption>Le tre voci hanno le righe (1, 0), (1, 1) e (0, 1), scelte da noi. Una rete può trovarle durante l’addestramento. <a href="../#matrici">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:matrici}}
-        <details data-depth="2" open><summary>Un prodotto di matrice a mano</summary>
-        <p>Una matrice è una tabella di numeri. Assegniamo alle tre voci le righe (1, 0), (1, 1) e (0, 1). Per moltiplicare il vettore riga di «cani» per la matrice, pesiamo ciascuna riga con il numero della casella corrispondente e sommiamo per colonna.</p>
-        <div class="eq">(0, 1, 0) E<br>= 0 × (1, 0) + 1 × (1, 1) + 0 × (0, 1)<br>= (1, 1)</div>
-        <p>In pratica basta leggere la seconda riga. Abbiamo scelto noi le coordinate per mostrare il meccanismo. Una rete può impararle durante l’addestramento.</p>
+        <details data-depth="2" open><summary>Il prodotto per esteso</summary>
+          <p>Si pesa ogni riga della tabella E con il numero della casella corrispondente e si somma per colonne.</p>
+          <div class="eq">(0, 1, 0) E = 0 · (1, 0) + 1 · (1, 1) + 0 · (0, 1) = (1, 1)</div>
+          <p>Un vettore di tre numeri, moltiplicato per una tabella di tre righe e due colonne, ne restituisce uno di due.</p>
         </details>
+        {{figura:prospetto}}
       </section>
       <section id="prova">
-        <h2>La frase del giorno dopo</h2>
-        <p>Il caporedattore vuole sapere come andrà il sistema domani. Se il foglio piegato è già nell’archivio da cui abbiamo ricavato i conteggi, il suo verbo ha contribuito alla propria previsione. Coprirlo al momento della lettura lascia intatta quella traccia.</p>
-        <p>Separiamo i documenti <strong>prima</strong> di contare e controlliamo se esistono copie a cavallo dei due gruppi. Per isolare l’effetto teniamo fisso il dizionario di dieci parole e aggiungiamo una tacca per voce. Misuriamo soltanto «abbaia» dopo «del vicino».</p>
+        <h2>Il dispaccio ricopiato</h2>
+        <p>Il direttore volle sapere come la macchina se la sarebbe cavata con i dispacci dell’indomani. Il contabile coprì l’ultima parola del primo dispaccio e la fece prevedere. L’esito fu lusinghiero, finché la vedetta non fece notare che quel dispaccio era già nel registro. Il verbo aveva contribuito alla propria previsione.</p>
+        <p>I documenti si separano prima di contare, e occorre cercare anche le copie. Lo stesso messaggio poteva trovarsi due volte in archivio, una nella mano del guardiano e una in quella di un copista. È la regola delle <a href="../apprendimento/#prova">sere tenute da parte</a>, applicata ai testi.</p>
         <figure class="panel lab" data-lesson="duplicati">
           <div class="strip">Il duplicato nell’archivio <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>Confronta il costo del verbo quando la frase di prova è presente anche fra gli esempi e quando ne è esclusa. Il modello usa la stessa regola nei due casi. <a href="../#duplicati">Apri il laboratorio separato</a></figcaption>
+          <figcaption>Con dieci voci e una tacca ciascuna, «abbaia» dopo «del vicino» riceve 1/13 se il dispaccio è escluso dal registro e 1/7 se vi è rimasto. Il costo passa da 3,700 a 2,807 bit. <a href="../#duplicati">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:duplicati}}
-        <p>Senza la riga di prova il conteggio è (0 + 1)/(3 + 10) = 1/13. Con la copia diventa (1 + 1)/(4 + 10) = 1/7. Il costo scende da 3,700 a 2,807 bit. Abbiamo reso più facile l’esame fornendo una parte della risposta.</p>
+        {{figura:copia}}
+        <p>La differenza di 0,893 bit misura la risposta fornita insieme alla domanda. Su un dispaccio davvero nuovo quel vantaggio non si ripeterebbe.</p>
       </section>
       <section id="costo">
-        <h2>Quanti bit per leggere?</h2>
-        <p>Riprendiamo ora tutte e quattro le frasi per descrivere come il modello tratta un testo già visto. Leggiamo «il cane del vicino abbaia» da sinistra a destra, fermandoci prima di ogni parola. Sommiamo le cinque sorprese e dividiamo per cinque. Otteniamo il costo medio per token, una misura empirica dell’<strong>entropia incrociata</strong> fra i dati e il modello. Elevando due a quel numero si ottiene la <strong>perplessità</strong>.</p>
-        <div class="formula-box"><div class="eq"><button type="button" data-term="Costo medio in bit per token.">L</button> = <button type="button" data-term="Il segno meno rende positivo il costo. N è il numero di token valutati.">−(1/N)</button> <button type="button" data-term="Ogni qᵢ è la probabilità assegnata al token che poi abbiamo letto.">∑ log₂ qᵢ</button> <br> <button type="button" data-term="Perplessità, il numero equivalente di alternative equiprobabili.">PPL</button> = <button type="button" data-term="Due elevato al costo medio in bit.">2<sup>L</sup></button></div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
+        <h2>Il conto di un dispaccio</h2>
+        <p>Rimaneva da calcolare la spesa per un messaggio intero. Si legge «il cane del vicino abbaia» da sinistra a destra, fermandosi prima di ogni parola, e si sommano le cinque sorprese. Il totale diviso per cinque è il costo medio per token, una misura empirica dell’<a href="../apprendimento/#colore">entropia incrociata</a>. Elevando due a quel numero si ha la <strong>perplessità</strong>, cioè il numero di alternative equiprobabili che costerebbero altrettanto.</p>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="Costo medio, in bit per token.">L</button> = −(1/N) ∑ log₂ <button type="button" data-term="Probabilità assegnata al token che si è poi presentato.">qᵢ</button> &nbsp; &nbsp; <button type="button" data-term="Perplessità.">PPL</button> = 2<sup>L</sup></div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
+        <p class="prompt">Confronta le previsioni con e senza contesto. Individua la parola per cui il contesto fa risparmiare di più.</p>
         <figure class="panel lab" data-lesson="perplessita">
           <div class="strip">Il conto di tutta la riga <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>Confronta le previsioni con e senza contesto. Guarda quanto costa il primo token, poi cerca la parola per cui il contesto aiuta di più. <a href="../#perplessita">Apri il laboratorio separato</a></figcaption>
+          <figcaption>Con una tacca per ognuna delle dieci voci l’unigramma spende 15,721 bit e il trigramma 12,129. La prima parola costa lo stesso a entrambi. <a href="../#perplessita">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:perplessita}}
-        <details data-depth="2" open><summary>La stessa riga in due unità di misura</summary>
-        <p>Con una tacca aggiunta per ciascuna delle dieci parole, la probabilità iniziale di «il» è 3/30. Il trigramma utilizza poi una parola passata e, appena possibile, due. Le probabilità successive sono 3/12, 3/12, 3/12 e 2/14.</p>
-        <div class="sheet"><table>
-          <tr><th scope="col">Modello</th><th scope="col">Bit totali</th><th scope="col">Bit per token</th><th scope="col">Perplessità</th></tr>
-          <tr><th scope="row">Unigramma</th><td>15,721</td><td>3,144</td><td>8,84</td></tr>
-          <tr><th scope="row">Trigramma</th><td>12,129</td><td>2,426</td><td>5,37</td></tr>
-        </table></div>
-        <p>Per esempio, una perplessità di quattro corrisponde al costo medio di scegliere fra quattro possibilità uniformi. Il modello può avere moltissime altre voci con probabilità diverse.</p>
+        {{figura:spesa}}
+        <details data-depth="2" open><summary>Token e byte</summary>
+          <div class="sheet"><table>
+            <thead><tr><th scope="col">Modello</th><th scope="col">Bit totali</th><th scope="col">Bit per token</th><th scope="col">Perplessità</th><th scope="col">Bit per byte</th></tr></thead><tbody>
+            <tr><th scope="row">Unigramma</th><td>15,721</td><td>3,144</td><td>8,84</td><td>0,629</td></tr>
+            <tr><th scope="row">Trigramma</th><td>12,129</td><td>2,426</td><td>5,37</td><td>0,485</td></tr>
+            </tbody></table></div>
+          <p>La riga occupa 25 byte, spazi compresi. Due modelli che dividono il testo in modo diverso hanno un numero diverso di token, e le loro perplessità non sono confrontabili. Lo sono i bit per byte dello stesso originale (<a href="{{fonte:murphy1}}">Murphy, § 6.1.5</a>).</p>
+          <p>Il numero delle parole è supposto noto e il vocabolario già condiviso. Chi riceve un file compresso deve poter ricostruire anche questi.</p>
         </details>
-        <p>Per confrontare segmentazioni diverse usiamo lo stesso testo, spazi compresi, e lo stesso criterio di fine. Qui conosciamo in anticipo il numero di parole e non addebitiamo un simbolo finale. La riga occupa 25 byte in UTF-8. Il trigramma spende circa 12,129/25 = 0,485 bit per byte contro 0,629 dell’unigramma. Sono costi ideali con dizionario e modello già condivisi. Un file compresso deve anche permettere a chi lo riceve di ricostruire il testo.</p>
-        <p>Il trigramma ha risparmiato circa 3,59 bit sull’intera riga. Dividi quel risparmio per cinque e ottieni 0,718 bit per token. La perplessità invece si confronta con un rapporto. Infatti 2<sup>0,718</sup> ≈ 1,65, circa 8,84/5,37. Qui la frase era già nell’archivio. Per valutare una previsione futura torna alla <a href="#prova">prova senza duplicati</a>.</p>
+        <p>Il dispaccio esaminato era nel registro, e il conto vale come descrizione di ciò che si era già letto. Per una previsione serve la separazione della sezione precedente.</p>
+        <p>Un’altra sera il guardiano scrisse che il cucciolo del vicino dormiva. Per la macchina «cucciolo» era una voce nuova, senza alcun rapporto con «cane», e tutto ciò che aveva imparato sui cani restava inutile. Le righe della tabella erano state scritte a mano. Se le avesse trovate la macchina, due voci con gli stessi vicini avrebbero potuto ricevere righe simili. È l’argomento del prossimo capitolo.</p>
       </section>
       <section id="verifica">
-        <h2>Metti alla prova le idee</h2>
-        <p>Prima di scegliere, prova a motivare la risposta. Se sbagli, troverai un indizio. Puoi sempre aprire la soluzione per confrontare i passaggi.</p>
-        <div class="quiz" data-hint="Conta anche la parola da prevedere.">
-          <h3>Base · La piega del foglio</h3>
-          <p>Qual è il più piccolo ordine di n-gramma che include «cani» quando prevedi il verbo dopo «i cani del vicino»?</p>
+        <h2>Esercizi sul registro</h2>
+        <div class="quiz" data-hint="Conta le parole fra il soggetto e il verbo, poi aggiungi quella da prevedere.">
+          <h3>I. Fino al soggetto</h3>
+          <p>Qual è il più piccolo ordine di n-gramma che include «cani» quando si prevede il verbo dopo «i cani del vicino»?</p>
           <div class="tools js"><button>2</button><button>3</button><button data-ok>4</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Soluzione ragionata</summary><p>Il gruppo contiene «cani», «del», «vicino» e il verbo. Servono tre posizioni di contesto e una per l’esito.</p></details>
+          <details><summary>Soluzione ragionata</summary><p>Il gruppo contiene «cani», «del», «vicino» e il verbo. Occorrono tre parole di contesto e una da prevedere. Si controlli nella <a href="#laboratorio">finestra sul testo</a>.</p></details>
         </div>
-        <div class="quiz" data-hint="Aggiungi due tacche a ogni esito.">
-          <h3>Intermedio · Tacche virtuali</h3>
-          <p>Con quattro osservazioni e cinque esiti ammessi, quanto riceve «corre» se α = 2 e manca dalle osservazioni?</p>
-          <div class="tools js"><button>2/9</button><button data-ok>2/14</button><button>1/5</button></div>
+        <div class="quiz" data-hint="Quali voci diventerebbero una novità se fossero tolte?">
+          <h3>II. Un registro di sessanta parole</h3>
+          <p>In un registro di 60 parole 12 voci compaiono una volta e 9 due volte. Quale riserva indica la regola di Turing?</p>
+          <div class="tools js"><button>3/20</button><button data-ok>1/5</button><button>7/20</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Soluzione ragionata</summary><p>Alle quattro osservazioni si sommano dieci tacche. Le due di «corre» valgono 2/14.</p></details>
+          <details><summary>Soluzione ragionata</summary><p>Si divide il numero delle voci uniche per il numero delle parole, 12/60 = 1/5. Le voci comparse due volte servono per il <a href="#riserva">conteggio corretto</a> delle prime.</p></details>
         </div>
-        <div class="quiz" data-hint="Le probabilità condizionate si moltiplicano.">
-          <h3>Intermedio · Un testo spezzato</h3>
-          <p>Due token costano rispettivamente 1 e 3 bit. Quanto costa la sequenza?</p>
+        <div class="quiz" data-hint="Le probabilità dei pezzi si moltiplicano.">
+          <h3>III. Una parola in due pezzi</h3>
+          <p>Due token costano 1 e 3 bit. Quanto costa la sequenza?</p>
           <div class="tools js"><button>2 bit</button><button>3 bit</button><button data-ok>4 bit</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Soluzione ragionata</summary><p>I costi si sommano. Il valore 2 è la media per token.</p></details>
+          <details><summary>Soluzione ragionata</summary><p>I costi si sommano, perché le probabilità si <a href="#token">moltiplicano</a>. Il valore 2 è la media per token.</p></details>
         </div>
-        <div class="quiz" data-hint="Una stessa parola può occupare più posizioni.">
-          <h3>Avanzato · Il confronto fra dizionari</h3>
-          <p>Due modelli dividono diversamente lo stesso testo. Quale misura permette di confrontare il costo ideale a parità di confini e testo ricostruito?</p>
+        <div class="quiz" data-hint="Cerca un denominatore che non dipenda dai token.">
+          <h3>IV. Due vocabolari</h3>
+          <p>Due modelli dividono in modo diverso lo stesso testo. Quale misura permette di confrontarne il costo?</p>
           <div class="tools js"><button data-ok>Bit per byte</button><button>Perplessità per token</button><button>Numero di token</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Soluzione ragionata</summary><p>Dividendo il costo totale per i byte dello stesso originale, il denominatore è comune ai due modelli.</p></details>
+          <details><summary>Soluzione ragionata</summary><p>I byte dell’originale sono gli stessi per entrambi. La <a href="#costo">perplessità</a> riguarda token che nei due casi hanno lunghezze diverse.</p></details>
         </div>
         <div class="row js"><output id="score">0 di 4 risolti</output><button id="retry">Ripeti gli esercizi</button></div>
       </section>
       <section id="letture">
-        <h2>Per approfondire</h2>
-        <p>Il predittore a conteggi sa utilizzare un contesto che ha già incontrato nella stessa forma. Come potrebbe approfittare di una frase simile in cui «cane» fosse sostituito da «cucciolo»? Proveremo a imparare le coordinate della tabella, così che un’esperienza con una parola possa aiutare anche con un’altra.</p>
+        <h2>Un problema e le fonti</h2>
         <div class="bridge">
-          <h3>Prova di approfondimento</h3>
-          <p>Su token identici il costo medio scende da tre a due bit. Come cambia la perplessità?</p>
-          <details><summary>Confronta il ragionamento</summary><p>Passa da 2³ a 2², cioè da otto a quattro. Prima di confrontare articoli diversi verifica come ciascuno suddivide il testo.</p></details>
+          <h3>La quinta sera</h3>
+          <p>Si aggiunga al registro il dispaccio «il cane del vicino corre». Determinare la nuova riserva e il costo di annunciare un’altra parola nuova. Calcolare poi quanto valga la riserva se il quinto dispaccio è invece una copia del primo.</p>
+          <details><summary>Confronta il ragionamento</summary><p>Le parole diventano 25 e le voci uniche cinque. La riserva resta 1/5 e l’annuncio costa ancora 2,322 bit. Se il quinto dispaccio ripete il primo, «abbaia» compare due volte e le voci uniche scendono a tre. La riserva è 3/25 e l’annuncio costa 3,059 bit. Una copia fa credere che il vocabolario sia più chiuso di quanto è.</p></details>
           <p><a href="../mathematica/#voce-perplessita">Termine nel glossario</a> · <a href="../mathematica/#logaritmi">Bit e logaritmi</a></p>
         </div>
+        <h3>Note storiche e letture</h3>
+        <p>Per lo spoglio dei giornali americani il numero delle voci uniche è ricavato per differenza dai dati di Good. La prova sui sette capitoli usa la versione del testo pubblicata il 26 dicembre 2026, senza formule, tabelle e riferimenti di navigazione, e considera parola ogni sequenza di lettere. I dispacci, il registro e la tipografia dell’archivio sono costruzioni di Eidra.</p>
         <ul class="sources">
-          <li><a href="{{fonte:mackay}}">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Capitoli 2, 3 e 6. Probabilità, inferenza e codifica di sequenze.</li>
-          <li><a href="{{fonte:murphy1}}">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. §§ 6.1.2–6.1.5, 7.2 e 15.7. Entropia incrociata, perplessità, prodotti di matrici e modelli linguistici.</li>
-          <li><a href="{{fonte:murphy2}}">K. P. Murphy · <i>Probabilistic Machine Learning, Advanced Topics</i></a>. §§ 5.2.4, 5.4.1 e 22.4.1. Perplessità, compressione senza perdita e generazione di testo.</li>
-          <li><a href="{{fonte:arxiv1508_07909}}">Sennrich, Haddow e Birch · Segmentazione di parole rare con BPE</a></li>
+          <li><a href="{{fonte:good1953}}">I. J. Good · <i>The Population Frequencies of Species and the Estimation of Population Parameters</i> (1953)</a>. Paragrafi 1–3 per la regola, § 8 per falene, giornali e scacchi.</li>
+          <li><a href="{{fonte:goodturing2021}}"><i>The Enigma behind the Good–Turing Formula</i> (Oberwolfach, 2021)</a>. L’origine della regola a Bletchley Park.</li>
+          <li><a href="{{fonte:arxiv1508_07909}}">R. Sennrich, B. Haddow, A. Birch · <i>Neural Machine Translation of Rare Words with Subword Units</i></a>. I frammenti di parola.</li>
+          <li><a href="{{fonte:mackay}}">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. § 18.2 per le frequenze delle parole e i modelli elementari della lingua.</li>
+          <li><a href="{{fonte:polyanskiyWu}}">Y. Polyanskiy, Y. Wu · <i>Information Theory: From Coding to Learning</i></a>. § 10.2 per la legge di Zipf.</li>
+          <li><a href="{{fonte:murphy1}}">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. § 1.5.4 per il trattamento dei testi, § 6.1.5 per la perplessità.</li>
+          <li><a href="{{fonte:murphy2}}">K. P. Murphy · <i>Probabilistic Machine Learning, Advanced Topics</i></a>. § 3.7.3 per la mescolanza dei contesti.</li>
         </ul>
         <p><a href="#inizio">Torna all’inizio</a> · <a href="../#libro">Indice del libro</a></p>
         <nav class="step-nav" aria-label="Capitoli"><a href="../generazione/">07 · Dai neuroni alle sequenze</a><a class="button primary" href="../strati/">09 · Strati e rappresentazioni</a></nav>
