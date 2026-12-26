@@ -857,6 +857,17 @@ const notes = {
       'If both roads always pay one, observing the reward reveals no route. Distinct rewards with two equally likely actions reveal a whole bit. Q values measure expected return.',
     ],
   ),
+  corridoio: note(
+    ['2', null, '35'],
+    [
+      'Quando arriva la notizia?',
+      'Fino al quarto viaggio il primo approdo vale zero, sia che il premio esista sia che non esista. La sua tabella non dà alcun bit sull’esistenza del premio. Al quinto viaggio il numero cambia, e una domanda che era in bilico fra due ipotesi equiprobabili riceve in un colpo il suo bit.',
+    ],
+    [
+      'When does the news arrive?',
+      'Until the fourth voyage the first landing is worth zero, whether the prize exists or not. Its table gives no bits about the existence of the prize. On the fifth voyage the number changes, and a question poised between two equally likely hypotheses receives its bit at a stroke.',
+    ],
+  ),
   policy: note(
     ['2', null, '35'],
     [
@@ -866,6 +877,28 @@ const notes = {
     [
       'How much exploration remains?',
       'Two actions at 50% give one bit of policy entropy in that state. At 99% versus 1% about 0.081 remain. This diversity can be measured even when rewards are identical.',
+    ],
+  ),
+  popolazione: note(
+    ['19'],
+    [
+      'Una popolazione di copie uguali quanti bit ha acquistato?',
+      'Senza errori i nastri diventano tutti copie del migliore, che ha 43 posizioni giuste, e la formula segna 27,3 bit. Essa suppone però che in ogni posizione la scelta buona sia ancora presente nella popolazione. Qui si è soltanto scelto un nastro fra 64, e questa scelta vale al più 6 bit.',
+    ],
+    [
+      'How many bits has a population of equal copies acquired?',
+      'Without errors the tapes all become copies of the best, which has 43 right positions, and the formula shows 27.3 bits. It assumes, however, that at every position the good choice is still present in the population. Here a single tape among 64 has been chosen, and that choice is worth at most 6 bits.',
+    ],
+  ),
+  incrocio: note(
+    ['19'],
+    [
+      'Dove finisce la varietà?',
+      'Alla partenza ogni posizione vale quasi un bit di entropia, e le 64 posizioni ne danno 63,1. Alla fine l’entropia è zero e i bit acquisiti sono 64. Il dubbio su quale scelta fosse nei nastri è diventato certezza su quale scelta sia la buona. Un sorteggio avrebbe consumato la stessa varietà senza acquistare nulla.',
+    ],
+    [
+      'Where does the variety go?',
+      'At the start every position is worth almost one bit of entropy, and the 64 positions give 63.1. At the end the entropy is zero and the bits acquired are 64. The doubt about which choice was on the tapes has become certainty about which choice is the good one. A draw by lot would have used up the same variety without acquiring anything.',
     ],
   ),
 };

@@ -1,0 +1,226 @@
+<meta name="description" content="Tre rimedi per una regola che impara troppo bene. Lasciare spazio, ascoltare molti giudici, correggere un poco alla volta.">
+<header class="cover">
+    <div>
+      <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; <a href="../#quaderni">Quaderni</a> &nbsp; / &nbsp; 01</p>
+      <h1>Margini, foreste<br><em>e correzioni</em></h1>
+      <p class="ask">Quaderni di Mneme · Le due schede contese</p>
+      <p class="lead">L’albero con tre domande non aveva sbagliato una scheda del primo fascio, e nel secondo ne aveva sbagliate due. Il contabile volle sapere se una regola si potesse rendere più prudente.</p>
+      <div class="tools"><a class="button primary" href="#lettura">Inizia a leggere</a><a class="button" href="#svm">Vai al laboratorio</a></div>
+    </div>
+    <figure class="clima">
+      <img src="tavola.svg" width="640" height="286" alt="Tre stadi in fila. Una soglia fra due gruppi, tre alberi che votano e un albero che corregge.">
+      <figcaption><div><strong>Una soglia</strong><span>Lo spazio attorno al confine</span></div><div><strong>Molti alberi</strong><span>Insieme oppure in fila</span></div></figcaption>
+    </figure>
+  </header>
+  <div class="reading-grid">
+    <aside class="rail" aria-label="Navigazione del capitolo">
+      <details class="index" open>
+        <summary><span class="long-title">In questo capitolo</span><span class="short-title">Indice</span></summary>
+        <nav aria-label="Indice">
+          <a href="#lettura">Il bue di Plymouth</a>
+          <a href="#svm">Lo spazio fra le schede</a>
+          <a href="#contese">Due schede contese</a>
+          <a href="#misure">Una misura in più</a>
+          <a href="#foresta">Il voto dei sacchetti</a>
+          <a href="#somiglianza">Giudici che si somigliano</a>
+          <a href="#boosting">Imparare dall’errore precedente</a>
+          <a href="#arresto">La sedicesima correzione</a>
+          <a href="#regole">Sei regole e due fasci</a>
+          <a href="#verifica">Esercizi</a>
+          <a href="../mathematica/">Mathematica</a>
+          <a href="../mathematica/#glossario">Glossario</a>
+          <a href="#letture">Per approfondire</a>
+        </nav>
+      </details>
+      {{preferenze}}
+    </aside>
+    <article>
+      <noscript><p>Puoi leggere il testo, le formule e le soluzioni anche senza JavaScript. Per muovere i diagrammi e avviare gli esperimenti, attivalo nel browser.</p></noscript>
+
+      <section id="lettura">
+        <h2>Il bue di Plymouth</h2>
+        <p>Alla mostra del bestiame grasso di Plymouth si pagavano sei pence per indovinare il peso di un bue, una volta macellato e preparato. Francis Galton ebbe in prestito i biglietti, ne scartò tredici illeggibili o incompleti e ne ordinò 787. La stima che stava nel mezzo era di 1207 libbre, e la carcassa ne pesò 1198. Un quarto dei concorrenti stava più di 45 libbre sotto la stima centrale e un altro quarto più di 29 sopra. La folla aveva sbagliato di nove (<a href="{{fonte:galton1907}}">Galton, 1907</a>).</p>
+        {{figura:buoi}}
+        <p>Il contabile di Mneme aveva sul tavolo due fasci di otto schede. Con l’umidità dell’alba, in tacche, si doveva riconoscere la stazione. Un <a href="../strutture/#ramo">albero con tre domande</a> aveva imparato a memoria il primo fascio, comprese due schede che stavano dalla parte sbagliata, e nel secondo le aveva sbagliate tutte e due. Una soglia sola ne sbagliava meno.</p>
+        <p>Il direttore gli domandò se dalle schede, che erano poche, non si potesse ricavare una folla come quella di Plymouth. Egli rispose che prima voleva provare un rimedio più semplice, e lasciare un poco di posto attorno alla soglia.</p>
+      </section>
+      <section id="svm">
+        <h2>Lo spazio fra le schede</h2>
+        <p>Mise da parte le due schede contese, con sette e otto tacche. Restavano 4, 5 e 6 per Helion-9 e 9, 10 e 11 per Nereide-7. Qualunque soglia fra 6 e 9 le divide senza errori, e sulle sei schede una vale l’altra.</p>
+        <p>Un igrometro a capello non dà però due volte la stessa lettura. Si supponga che erri di una tacca, per eccesso o per difetto, come scarto tipico. Con la soglia a 6,5 la scheda da 6 tacche ha quasi una probabilità su tre di finire dall’altra parte. A 7,5 le due schede più vicine sono ugualmente lontane, e la probabilità scende sotto il 7%.</p>
+        {{figura:tremore}}
+        <div class="formula-box"><div class="eq"><button type="button" data-term="Il margine, cioè la distanza fra la soglia e la scheda più vicina.">d</button> = min (b − 6, 9 − b) ≤ 1,5</div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
+        <p>La distanza dalla scheda più vicina si chiama <strong>margine</strong>. Scegliere la soglia che lo rende massimo è il principio delle <strong>macchine a vettori di supporto</strong>, in sigla <strong>SVM</strong> (<a href="{{fonte:murphy1}}">Murphy, § 17.3.1</a>).</p>
+        <p class="prompt">Sposta la soglia e osserva la fascia. Stabilisci quale scheda potrebbe essere tolta dal fascio senza che la soglia migliore cambi.</p>
+        <figure class="panel lab" data-lesson="svm">
+          <div class="strip">Una soglia e la sua fascia <span class="position"></span></div>
+          {{fotogramma:svm}}
+          <div class="playground js"></div>
+          <figcaption>A 7,5 la fascia vuota va da 6 a 9 tacche. La fissano le due schede che ne toccano i bordi.</figcaption>
+        </figure>
+        {{nota:svm}}
+        <p>Le schede con 4, 5, 10 e 11 tacche si possono togliere, e la soglia resta dov’è. Contano soltanto le due che toccano la fascia, dette vettori di supporto. L’albero aveva dato lo stesso peso a tutte.</p>
+      </section>
+      <section id="contese">
+        <h2>Due schede contese</h2>
+        <p>Le due schede contese tornarono sul tavolo, 7 tacche per Nereide-7 e 8 per Helion-9. Nessuna soglia divide ormai il fascio senza errori, e pretendere una fascia vuota sarebbe inutile. Si può ammettere che una scheda vi entri, o la oltrepassi, pagando in proporzione a quanto si è addentrata.</p>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="Il conto da rendere minimo. Il primo termine allarga la fascia, il secondo punisce chi vi entra.">L</button> = ½ w² + <button type="button" data-term="Il prezzo delle intrusioni.">C</button> ∑ max (0, 1 − y f(x)) &nbsp;&nbsp; f(x) = w (x − b)</div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
+        <p>Qui y vale +1 per Nereide-7 e −1 per Helion-9, e la fascia finisce dove f vale ±1. Il costo di ogni scheda ha la forma di una cerniera aperta (<a href="{{fonte:murphy1}}">Murphy, § 17.3.3</a>).</p>
+        {{figura:cerniera}}
+        <p>Con C uguale a uno la fascia torna a occupare lo spazio fra 6 e 9 tacche, e la soglia è ancora 7,5. Le due schede contese vengono giudicate male entrambe, e ciascuna paga 4/3. Con C = 0,1 la fascia si allarga da 5 a 10. In tutti e due i casi la regola rinuncia a spiegare le due schede, e nel secondo fascio non ne sbaglia alcuna.</p>
+        <details data-depth="2" open><summary>Il conto con C uguale a uno</summary>
+          <p>La fascia da 6 a 9 richiede f(9) = 1, cioè w · 1,5 = 1 e w = 2/3. Per la scheda da 7 tacche f vale −1/3 mentre y è +1, e il costo è 1 + 1/3. Per quella da 8 è lo stesso con i segni scambiati. Le altre sei non pagano nulla.</p>
+          <div class="eq">L = ½ (2/3)² + 4/3 + 4/3 = 26/9</div>
+        </details>
+        <details data-depth="3"><summary>Un costo e una probabilità</summary>
+          <p>La sorpresa di chi assegna alla risposta giusta la probabilità σ(m), con m = y f(x), è log₂(1 + e⁻ᵐ), cioè la curva azzurra della figura. Vicino al confine le due curve si somigliano. Oltre il bordo della fascia la cerniera tace e i pesi delle schede lontane sono nulli, il che rende la soluzione economica. Il punteggio f non è però una probabilità. Per averne una occorre tararlo su schede tenute da parte (<a href="{{fonte:murphy1}}">Murphy, § 17.3.5</a>).</p>
+        </details>
+      </section>
+      <section id="misure">
+        <h2>Una misura in più</h2>
+        <p>Su alcune schede i guardiani avevano segnato anche la temperatura. Con due misure ogni scheda è un punto del foglio, la soglia diventa una retta e il margine una striscia vuota da una parte e dall’altra. Per quattordici schede ne bastarono tre a fissarla.</p>
+        {{figura:strada}}
+        <p>Nel 1992 Bernhard Boser, Isabelle Guyon e Vladimir Vapnik ne ricavarono un metodo per riconoscere cifre scritte a mano, alcune prese da vera corrispondenza. La risposta si scriveva come una somma sulle sole immagini di supporto. Fra quelle con il peso maggiore si trovavano i caratteri ambigui o privi di senso, e togliendoli l’errore diminuiva (<a href="{{fonte:boser1992}}">Boser, Guyon e Vapnik, 1992</a>).</p>
+        <p>Vi era un secondo motivo d’interesse. Il contabile aveva sette schede e voleva sapere quale umidità le conservasse. Si erano guastate quelle tenute a 1, 2, 10 e 11 tacche, per il secco o per la muffa. Erano leggibili quelle tenute a 5, 6 e 7. Nessuna soglia separa il mezzo dagli estremi. Se accanto all’umidità si scrive il quadrato della sua distanza da sei, le leggibili finiscono in basso e le guaste in alto, e una retta le divide.</p>
+        {{figura:arco}}
+        <details data-depth="3"><summary>Aggiungere misure senza scriverle</summary>
+          <p>La soluzione dipende dalle schede soltanto attraverso i prodotti x · x′, perché w è una somma pesata delle schede di supporto. Al loro posto si può mettere il prodotto fra le misure aggiunte, che spesso si calcola senza elencarle. Per una misura sola</p>
+          <div class="eq">(1 + x x′)² = 1 + 2 x x′ + x² x′²</div>
+          <p>è il prodotto fra (1, √2 x, x²) e (1, √2 x′, x′²). Questa funzione si chiama nucleo, in inglese <i>kernel</i> (<a href="{{fonte:murphy1}}">Murphy, § 17.3.4</a>). Il numero delle misure può così crescere quanto si vuole, mentre quello dei pesi resta legato alle schede.</p>
+        </details>
+      </section>
+      <section id="foresta">
+        <h2>Il voto dei sacchetti</h2>
+        <p>Restava la folla. Alla fiera ogni concorrente aveva guardato lo stesso bue con occhi diversi. Il contabile aveva un solo fascio, e un solo albero ne sarebbe uscito. Mise le otto schede in un sacchetto, ne estrasse una, la copiò, la rimise dentro e ripeté per otto volte. Alcune schede comparivano due o tre volte, altre mancavano. Un secondo sacchetto dava un fascio ancora diverso.</p>
+        {{figura:sacchi}}
+        <p>Dal primo sacchetto uscì la soglia di cinque tacche, che era alla pari con quella di sei e fu scelta a sorte. Il secondo diede sei e il terzo otto. Per una nuova scheda i tre giudici votano.</p>
+        <p class="prompt">Prevedi il voto dei tre giudici a 7 e a 8 tacche. Trova poi le letture sulle quali sono unanimi.</p>
+        <figure class="panel lab" data-lesson="foresta">
+          <div class="strip">Tre giudici votano <span class="position"></span></div>
+          {{fotogramma:foresta}}
+          <div class="playground js"></div>
+          <figcaption>Le soglie sono quelle dei tre sacchetti. A 7 e a 8 tacche due giudici su tre scelgono Nereide-7.</figcaption>
+        </figure>
+        {{nota:foresta}}
+        <p>Con otto schede si può fare il conto su tutti i sacchetti possibili in cui figurino entrambe le stazioni. Le soglie di sei e di otto tacche raccolgono ciascuna il 40,4% dei casi. La quota di voti per Nereide-7 è del 7,9% a sei tacche, del 48,3% a sette, del 51,7% a otto e del 92,1% a nove. Sulle due schede contese la folla si divide a metà, ed è la risposta più onesta che quel fascio potesse dare.</p>
+        {{figura:scrutinio}}
+        <details data-depth="2" open><summary>Quante schede diverse in un sacchetto</summary>
+          <p>Una scheda data manca da tutte e otto le estrazioni con probabilità</p>
+          <div class="eq">(1 − 1/8)⁸ ≈ 0,344</div>
+          <p>In media un sacchetto contiene dunque 5,25 schede diverse su otto. Con fasci grandi la probabilità si avvicina a 1/e, circa il 37%. Le schede rimaste fuori servono da prova per il giudice che non le ha viste (<a href="{{fonte:murphy1}}">Murphy, § 18.3</a>).</p>
+        </details>
+      </section>
+      <section id="somiglianza">
+        <h2>Giudici che si somigliano</h2>
+        <p>Il direttore propose di riempire mille sacchetti. Il contabile gli mostrò che il guadagno si sarebbe fermato presto. I sacchetti vengono tutti dal medesimo fascio, e giudici istruiti sulle stesse schede sbagliano insieme.</p>
+        <div class="formula-box"><div class="eq">Var = σ² [<button type="button" data-term="La correlazione fra gli errori di due giudici.">ρ</button> + (1 − ρ) / T]</div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
+        <p>Se gli errori sono indipendenti la varianza della media si riduce in proporzione al numero T dei giudici. Con una correlazione di 0,3 cento giudici la portano a 0,307 volte quella di uno solo, e centomila non scenderebbero sotto 0,3. Conviene allora renderli meno simili.</p>
+        <p>Leo Breiman aggiunse una seconda estrazione. A ogni domanda l’albero può scegliere soltanto fra poche misure prese a sorte. Una misura che dominasse tutte le prime domande viene così a mancare a molti alberi, e altre hanno modo di parlare. Il metodo si chiama <strong>foresta casuale</strong> (<a href="{{fonte:breiman2001}}">Breiman, 2001</a> · <a href="{{fonte:murphy1}}">Murphy, § 18.4</a>).</p>
+        {{figura:bosco}}
+        <p>Per provarlo il contabile simulò sessanta fasci con sei misure per scheda. Un albero solo, cresciuto fino all’ultima scheda, sbaglia circa un terzo delle schede nuove. Sessantaquattro alberi istruiti con i sacchetti scendono al 27,9%, e con due misure a sorte per domanda al 25,5%. Presi uno per uno questi ultimi alberi sono un poco peggiori. Due di loro danno però la stessa risposta nel 61% dei casi, contro il 66%.</p>
+        <details data-depth="3"><summary>La varianza di un voto comune</summary>
+          <p>La varianza di una somma di T stime contiene T varianze σ² e T(T − 1) covarianze ρσ². Dividendo per T²</p>
+          <div class="eq">[T σ² + T (T − 1) ρ σ²] / T² = σ² [ρ + (1 − ρ)/T]</div>
+          <p>Copiare mille volte lo stesso albero equivale a ρ = 1, e non cambia nulla. La formula riguarda la varianza. Se tutti gli alberi si ingannano nella stessa direzione, la media conserva l’inganno.</p>
+        </details>
+      </section>
+      <section id="boosting">
+        <h2>Imparare dall’errore precedente</h2>
+        <p>I giudici della foresta lavorano senza parlarsi. Alla fine degli anni Ottanta Michael Kearns e Leslie Valiant avevano posto una domanda diversa. Se si sa costruire una regola appena migliore del caso, se ne può ricavare una buona quanto si vuole? Robert Schapire rispose di sì nel 1990, con un procedimento che riporta l’attenzione sulle schede sbagliate (<a href="{{fonte:schapire1990}}">Schapire, 1990</a>).</p>
+        <p>Il contabile lo provò con le sue otto schede, che all’inizio pesavano tutte 1/8. La prima domanda, a sei tacche, sbaglia soltanto la scheda da otto. Le si dà allora metà del peso complessivo, e la domanda seguente non può più ignorarla. A otto tacche la indovina e sbaglia quella da sette, che a sua volta riceve metà del peso.</p>
+        {{figura:cartellini}}
+        <details data-depth="2" open><summary>Perché proprio metà</summary>
+          <p>Con una quota ε di schede sbagliate, ognuna pesata, si moltiplica il peso delle sbagliate per √((1 − ε)/ε) e quello delle giuste per l’inverso. Le due somme diventano uguali.</p>
+          <div class="eq">ε √((1 − ε)/ε) = (1 − ε) √(ε/(1 − ε)) = √(ε (1 − ε))</div>
+          <p>Nella prima mossa ε = 1/8. La scheda da otto passa da 1/8 a 1/2, le altre sette da 1/8 a 1/14. La domanda successiva, se rispondesse come la precedente, sbaglierebbe una volta su due (<a href="{{fonte:murphy1}}">Murphy, § 18.5.3</a>).</p>
+        </details>
+        <p>Una versione più recente tiene i pesi uguali e guarda la distanza dalla risposta. A ogni scheda si assegna un punteggio F, e σ(F) è la probabilità di Nereide-7. Ciò che manca alla certezza è il <strong>residuo</strong>. Il nuovo albero impara a prevedere i residui e se ne aggiunge una parte al punteggio (<a href="{{fonte:murphy1}}">Murphy, § 18.5.5</a>).</p>
+        <div class="formula-box"><div class="eq">F′ = F + <button type="button" data-term="Il passo. Una parte sola della correzione proposta.">η</button> (<button type="button" data-term="Il residuo, con y uguale a uno per Nereide-7 e a zero per Helion-9.">y − p</button>) &nbsp;&nbsp; p = σ(F)</div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
+        <p class="prompt">Segui una scheda di Nereide-7 con passo uno. Spiega perché ogni correzione sia più piccola della precedente, e prova a raddoppiare il passo.</p>
+        <figure class="panel lab" data-lesson="boosting">
+          <div class="strip">Quattro correzioni a una scheda <span class="position"></span></div>
+          {{fotogramma:boosting}}
+          <div class="playground js"></div>
+          <figcaption>Con passo uno il costo passa da 1 a 0,684 bit alla prima correzione e a 0,390 alla terza.</figcaption>
+        </figure>
+        {{nota:boosting}}
+      </section>
+      <section id="arresto">
+        <h2>La sedicesima correzione</h2>
+        <p>Sul fascio intero ogni albero ha una domanda sola, e ciascuno dei due gruppi riceve la media dei propri residui. Per quindici correzioni le domande cadono a sei o a otto tacche, mai a sette. Le due schede contese ricevono sempre lo stesso punteggio, e la loro probabilità resta vicina a un mezzo. Il costo scende da 1 a 0,339 bit per scheda, e poiché in quella regola i due fasci sono indistinguibili vale per entrambi.</p>
+        {{figura:arresto}}
+        <p>Alla sedicesima correzione la domanda cade a sette tacche. Le due schede si separano e il primo fascio non contiene più errori. Nel secondo diventano sbagliate tutte e due. Dopo sessanta correzioni il costo è sceso a 0,177 bit sul primo ed è salito a 0,505 sul secondo. È di nuovo l’albero con tre domande, ricostruito a piccoli passi.</p>
+        <p>La foresta riduce la variabilità dei propri giudici, questo metodo la rigidità di alberi troppo semplici (<a href="{{fonte:murphy1}}">Murphy, § 18.5</a>). Aggiungere alberi a una foresta è innocuo. Le correzioni richiedono un arresto, deciso con schede che non hanno partecipato alle correzioni.</p>
+      </section>
+      <section id="regole">
+        <h2>Sei regole e due fasci</h2>
+        <p>Il contabile riunì le regole in una tabella e contò gli errori sui due fasci. Sperava di ricavarne una graduatoria.</p>
+        <div class="sheet"><table>
+          <thead><tr><th scope="col">Regola</th><th scope="col">Primo fascio</th><th scope="col">Secondo fascio</th></tr></thead><tbody>
+          <tr><th scope="row">Tre domande</th><td>0</td><td>2</td></tr>
+          <tr><th scope="row">Una soglia, sei tacche</th><td>1</td><td>1</td></tr>
+          <tr><th scope="row">Margine massimo, 7,5</th><td>2</td><td>0</td></tr>
+          <tr><th scope="row">Tutti i sacchetti</th><td>2</td><td>0</td></tr>
+          <tr><th scope="row">Quindici correzioni</th><td>1</td><td>1</td></tr>
+          <tr><th scope="row">Sedici correzioni</th><td>0</td><td>2</td></tr>
+          </tbody></table></div>
+        <p>La somma era sempre due. I due fasci differivano soltanto perché le schede contese si erano scambiate la stazione, e una regola che si pronunci su di esse, comunque si pronunci, ne sbaglia due su quattro. Contando gli errori quei due fasci non preferiscono alcuna regola.</p>
+        <p>Il conto in bit li distingue. La migliore previsione per una scheda con sette o con otto tacche è un mezzo, e le quattro schede contese costano allora quattro bit. I sacchetti ne spendono 4,003. L’albero con tre domande, sicuro di sé nel primo fascio, nel secondo dichiara impossibile ciò che è accaduto, e il suo costo non ha limite.</p>
+        <p>Il contabile adottò la soglia di 7,5 e vi aggiunse una riga. «Fra sette e otto tacche, chiedere al guardiano.»</p>
+      </section>
+      <section id="verifica">
+        <h2>Esercizi sui confini</h2>
+        <div class="quiz" data-hint="Guarda soltanto le due schede più vicine al confine.">
+          <h3>I. Una soglia prudente</h3>
+          <p>Un gruppo ha letture 1 e 2, l’altro 8 e 12. Quanto vale il margine massimo?</p>
+          <div class="tools js"><button data-ok>3</button><button>5</button><button>6</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Soluzione ragionata</summary><p>La soglia migliore è 5, a metà fra 2 e 8, e dista 3 da entrambe. Si veda <a href="#svm">lo spazio fra le schede</a>.</p></details>
+        </div>
+        <div class="quiz" data-hint="La cerniera vale max (0, 1 − y f).">
+          <h3>II. Dentro la fascia</h3>
+          <p>Una scheda giudicata bene ha y f(x) = 0,4. Quanto paga con la cerniera?</p>
+          <div class="tools js"><button>0</button><button data-ok>0,6</button><button>1,4</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Soluzione ragionata</summary><p>Paga 1 − 0,4 = 0,6. Sta dalla parte giusta e <a href="#contese">dentro la fascia</a>.</p></details>
+        </div>
+        <div class="quiz" data-hint="Sostituisci nella formula della varianza.">
+          <h3>III. Dieci giudici</h3>
+          <p>Dieci alberi hanno errori con correlazione 0,5. Di quanto riducono la varianza di uno solo?</p>
+          <div class="tools js"><button>A 0,1 volte</button><button>A 0,5 volte</button><button data-ok>A 0,55 volte</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Soluzione ragionata</summary><p>0,5 + 0,5/10 = 0,55. Con infiniti alberi si arriverebbe a <a href="#somiglianza">0,5</a>.</p></details>
+        </div>
+        <div class="quiz" data-hint="Le schede sbagliate devono pesare quanto tutte le altre.">
+          <h3>IV. Il peso di uno sbaglio</h3>
+          <p>Cinque schede pesano 1/5 ciascuna e la prima domanda ne sbaglia una. Quanto pesa ora una delle quattro indovinate?</p>
+          <div class="tools js"><button data-ok>1/8</button><button>1/5</button><button>1/4</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Soluzione ragionata</summary><p>La scheda sbagliata riceve metà del peso, e le quattro giuste <a href="#boosting">si dividono l’altra metà</a>.</p></details>
+        </div>
+        <div class="row js"><output id="score">0 di 4 risolti</output><button id="retry">Ripeti gli esercizi</button></div>
+      </section>
+      <section id="letture">
+        <h2>Un problema e le fonti</h2>
+        <div class="bridge">
+          <h3>Il sacchetto senza contese</h3>
+          <p>Trovare la probabilità che in un sacchetto di otto estrazioni non compaia nessuna delle due schede contese. Stabilire quali soglie siano allora alla pari, supponendo che le schede con sei e con nove tacche vi siano entrambe, e quale quota di quei giudici voti per Nereide-7 a sette tacche.</p>
+          <details><summary>Confronta il ragionamento</summary><p>La probabilità è (6/8)⁸, circa il 10,0%. Fra 6 e 9 tacche non resta alcuna scheda, e le soglie di 6, 7 e 8 danno tutte un guadagno completo. Estraendone una a sorte, a sette tacche vota per Nereide-7 soltanto chi ha la soglia di 6, cioè un terzo. A otto tacche votano per Nereide-7 due terzi.</p></details>
+          <p><a href="../mathematica/#voce-margine">Termine nel glossario</a> · <a href="../strutture/#laboratorio">L’albero con due foglie</a> · <a href="../macchina/#alberi">Sposta la soglia</a></p>
+        </div>
+        <h3>Note storiche e letture</h3>
+        <p>I numeri della gara di Plymouth sono quelli stampati nel 1907. Kenneth Wallis ha riesaminato i fogli di lavoro di Galton e vi ha trovato una stima centrale di 1208 libbre, un peso vero di 1197 e una media delle stime ancora di 1197 (<a href="{{fonte:wallis2014}}">Wallis, 2014</a>). Dell’articolo del 1992 sulle cifre si è consultata una copia con molti numeri illeggibili, e per questo non se ne riportano gli errori misurati. Le schede, i guardiani e i fasci simulati sono costruzioni di Eidra.</p>
+        <ul class="sources">
+          <li><a href="{{fonte:galton1907}}">F. Galton · <i>Vox Populi</i> (1907)</a>. I biglietti della gara e la tavola dei centili.</li>
+          <li><a href="{{fonte:wallis2014}}">K. F. Wallis · <i>Revisiting Francis Galton’s Forecasting Competition</i> (2014)</a>. I conti rifatti sui fogli originali.</li>
+          <li><a href="{{fonte:schapire1990}}">R. E. Schapire · <i>The Strength of Weak Learnability</i> (1990)</a>. La risposta alla domanda di Kearns e Valiant.</li>
+          <li><a href="{{fonte:boser1992}}">B. E. Boser, I. M. Guyon, V. N. Vapnik · <i>A Training Algorithm for Optimal Margin Classifiers</i> (1992)</a>. Il margine massimo, i nuclei e le cifre scritte a mano.</li>
+          <li><a href="{{fonte:breiman2001}}">L. Breiman · <i>Random Forests</i> (2001)</a>. Le due estrazioni, dei casi e delle misure. Qui è seguito attraverso Murphy.</li>
+          <li><a href="{{fonte:murphy1}}">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. § 17.3 per i margini, §§ 18.2–18.5 per sacchetti, foreste e correzioni.</li>
+          <li><a href="{{fonte:mackay}}">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Capitolo 41 per una rete che dichiara la propria incertezza, capitolo 44 per la complessità di un modello.</li>
+        </ul>
+        <p><a href="#inizio">Torna all’inizio</a> · <a href="../#libro">Indice del libro</a></p>
+        <nav class="step-nav" aria-label="Capitoli"><a href="../mathematica/">Mathematica</a><a class="button primary" href="../proiezioni/">02 · Proiezioni e miscele</a></nav>
+      </section>
+    </article>
+  </div>

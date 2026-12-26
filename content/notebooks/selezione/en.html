@@ -1,0 +1,203 @@
+<meta name="description" content="How many bits a population under selection acquires, how many errors it can bear, and what changes when two tapes are mixed.">
+<header class="cover">
+    <div>
+      <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; <a href="../#quaderni">Notebooks</a> &nbsp; / &nbsp; 06</p>
+      <h1>Populations<br><em>that learn</em></h1>
+      <p class="ask">Notebooks of Mneme · The tapes of the loom</p>
+      <p class="lead">In the textile workshop a thousand punched tapes drove the same loom, and nobody knew which holes were right. The controller looked at two cloths and said only which was the better.</p>
+      <div class="tools"><a class="button primary" href="#lettura">Start reading</a><a class="button" href="#popolazione">Open the lab</a></div>
+    </div>
+    <figure class="clima">
+      <img src="tavola.svg" width="640" height="286" alt="Three stages in a row. Different tapes, the two chosen and the children that come from them.">
+      <figcaption><div><strong>Variety</strong><span>Tapes that are not alike</span></div><div><strong>Selection</strong><span>The half that remains</span></div></figcaption>
+    </figure>
+  </header>
+  <div class="reading-grid">
+    <aside class="rail" aria-label="Chapter navigation">
+      <details class="index" open>
+        <summary><span class="long-title">In this chapter</span><span class="short-title">Contents</span></summary>
+        <nav aria-label="Contents">
+          <a href="#lettura">A hundred million bits</a>
+          <a href="#nastri">A controller who does not explain</a>
+          <a href="#popolazione">Copies with a few errors</a>
+          <a href="#limite">When the errors are too many</a>
+          <a href="#incrocio">Two tapes and a coin</a>
+          <a href="#radice">The root of the length</a>
+          <a href="#conto">How many bits they are</a>
+          <a href="#sorte">Keeping at random</a>
+          <a href="#inganno">A wrong hill</a>
+          <a href="#verifica">Exercises</a>
+          <a href="../mathematica/">Mathematica</a>
+          <a href="../mathematica/#glossario">Glossary</a>
+          <a href="#letture">Further reading</a>
+        </nav>
+      </details>
+      {{preferenze}}
+    </aside>
+    <article>
+      <noscript><p>You can read the text, formulas and solutions without JavaScript. Enable it in your browser to animate the diagrams and run the experiments.</p></noscript>
+
+      <section id="lettura">
+        <h2>A hundred million bits</h2>
+        <p>In 1961 the geneticist Motoo Kimura asked how much information living beings had accumulated. He started from an idea of Shannon’s. The information contained in a fit genome can be measured by the logarithm, with its sign changed, of the probability that chance would produce it. Natural selection, by keeping and discarding, accumulates combinations that chance would hardly ever give. By assessing how much every substitution of a gene costs a population, Kimura arrived at about 0.29 bits per generation. From the Cambrian to the present this would have made roughly a hundred million bits (<a href="{{fonte:kimura1961}}">Kimura, 1961</a> · <a href="{{fonte:kimura1960}}">1960</a>).</p>
+        <p>A teacher who corrects shows where the error is. A <a href="../azioni/">prize</a> says at least whether the outcome was good. Selection says still less. One individual leaves more descendants than another, and nobody explains to it why. Yet in the end the information is found in the population, and it cannot have come from elsewhere.</p>
+        <p>David MacKay built a model so simple that the account can be carried to the end, and drew from it an answer that differs according to whether individuals reproduce alone or in pairs (<a href="{{fonte:mackay}}">MacKay, ch. 19</a>). This notebook follows his model with the tapes of a loom.</p>
+      </section>
+      <section id="nastri">
+        <h2>A controller who does not explain</h2>
+        <p>The looms of Eidra read tapes with a thousand positions, each punched or whole. For every position one of the two choices gave a well stretched thread and the other a slack one. Nobody knew which. The archive possessed a thousand tapes punched at random, and in each about five hundred positions were right.</p>
+        <p>The controller examined the finished cloth. He could say which of two was the more regular, and could not point to a thread. Every week two copies of each tape were made, two thousand samples were woven and the thousand best tapes were kept. The copies were imperfect, and a position changed now and then.</p>
+        <p>The number of right positions is the <strong>fitness</strong> of the tape, F, and G is its length. To keep the better half is called truncation selection (<a href="{{fonte:floreano}}">Floreano and Mattiussi, § 1.7</a>). For convenience we shall write one for every right position. The controller does not know it, nor does the copying machine.</p>
+        {{figura:nastri}}
+      </section>
+      <section id="popolazione">
+        <h2>Copies with a few errors</h2>
+        <p>The head of the workshop ordered more accurate copies. The errors disappeared, and after a few weeks the tapes were all equal to the best of the start. From that moment the controller had nothing left to choose. A population without errors stops learning.</p>
+        <p class="prompt">Set the errors to zero, then to one, then to six. Predict in which case the population gets highest.</p>
+        <figure class="panel lab" data-lesson="popolazione">
+          <div class="strip">Sixty-four tapes that copy themselves <span class="position"></span></div>
+          {{fotogramma:popolazione}}
+          <div class="playground js"></div>
+          <figcaption>With one error per tape on average the fitness rises from 32 to about 61 out of 64 in a hundred and twenty generations.</figcaption>
+        </figure>
+        {{nota:popolazione}}
+        <p>An error falls more often on a right position, since the right ones are by now the majority. On average the children are therefore worse than their parents. Among them some are better, and the controller keeps those. The climb comes from the difference between the children, and errors are its only source.</p>
+        {{figura:copiature}}
+        <div class="formula-box"><div class="eq">dδf/dt ≃ −2<button type="button" data-term="The probability that a position changes during the copy.">m</button> <button type="button" data-term="The advantage already reached, F/G minus one half.">δf</button> + √(m/G)</div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
+        <p>The first term is the harm of the errors and the second the gain of the choice (<a href="{{fonte:mackay}}">MacKay, § 19.2</a>). The harm grows with m, the gain only with its root. For every advantage there is a number of errors that makes the climb fastest, and it decreases as one climbs.</p>
+        {{figura:andatura}}
+        <details data-depth="2" open><summary>The best pace</summary>
+          <p>Multiplying by G, the positions gained in one generation are √(mG) − 2 mG δf. The maximum is at mG = 1/(16 δf²).</p>
+          <div class="sheet"><table>
+            <thead><tr><th scope="col">Already right</th><th scope="col">Best errors</th><th scope="col">Gain</th></tr></thead><tbody>
+            <tr><th scope="row">60%</th><td>6.25</td><td>1.25</td></tr>
+            <tr><th scope="row">70%</th><td>1.56</td><td>0.625</td></tr>
+            <tr><th scope="row">80%</th><td>0.69</td><td>0.417</td></tr>
+            <tr><th scope="row">100%</th><td>0.25</td><td>0.25</td></tr>
+            </tbody></table></div>
+          <p>Near the top one error every four tapes is best. At that pace the previous figure shows a complete climb in about 1,400 generations. Even by changing the errors at every step a number of the order of G would be needed.</p>
+        </details>
+      </section>
+      <section id="limite">
+        <h2>When the errors are too many</h2>
+        <p>In another workshop the copying machine was old and made on average six errors per tape. The fitness rose quickly to 720 and stayed there for ever. Every week the controller gained what the machine lost.</p>
+        <p>The two terms balance when the advantage is 1/(2√(mG)). If the errors are more than one per tape perfection is out of reach, and a population that happened to be there would come down from it (<a href="{{fonte:mackay}}">MacKay, § 19.3</a>).</p>
+        {{figura:pareggio}}
+        <p>For those that reproduce by copying the conclusion is severe. With a given precision of copying the tape cannot be longer than about 1/m. MacKay observes that the limit could be evaded by having very many children, so that some come out without errors. About e to the power mG are needed.</p>
+      </section>
+      <section id="incrocio">
+        <h2>Two tapes and a coin</h2>
+        <p>A weaver proposed to take two of the tapes kept and to compose a new one by tossing a coin at every position, to choose from which of the two to copy it. The mean of the children is that of the parents, since nothing is spoilt. Where the two tapes differ the coin decides, and the children turn out very different from one another.</p>
+        {{figura:figliolanza}}
+        <p class="prompt">Compare the tapes that copy themselves with those that cross, without any error. Observe what happens to the variety in the two cases.</p>
+        <figure class="panel lab" data-lesson="incrocio">
+          <div class="strip">Two ways of making a tape <span class="position"></span></div>
+          {{fotogramma:incrocio}}
+          <div class="playground js"></div>
+          <figcaption>With crossing all the positions become right in fewer than 24 generations. The copies without errors stop at the best starting tape, which had 43.</figcaption>
+        </figure>
+        {{nota:incrocio}}
+        <p>The difference lies in what is chosen. Whoever copies chooses among whole tapes. A good position that happens to be on a mediocre tape is lost with it. Crossing frees it from its neighbours, and every position is judged, on average, on its own account.</p>
+        <details data-depth="3"><summary>How much the children differ</summary>
+          <p>If at every position a share f of the population is right, two tapes differ in 2f(1 − f)G positions. To each the coin adds zero or one, with variance 1/4. The fitness of the children around the mean of the parents therefore has variance</p>
+          <div class="eq">2 f (1 − f) G / 4 = f (1 − f) G / 2</div>
+          <p>For G = 1000 and f = 0.6 the typical deviation is almost 11. A copy with one error on average has a deviation of one.</p>
+        </details>
+      </section>
+      <section id="radice">
+        <h2>The root of the length</h2>
+        <p>With a thousand tapes of a thousand positions the crossed population reached the perfect cloth in 77 weeks. The copied one, at the best constant pace, took 1,400.</p>
+        {{figura:tretracce}}
+        <p>The gain of every generation is proportional to the difference between the children, which grows with the root of G. MacKay derives that the generations needed are about 2.52 √G when the tapes cross and about 2G when they are copied (<a href="{{fonte:mackay}}">MacKay, § 19.2</a>).</p>
+        {{figura:radici}}
+        <details data-depth="3"><summary>An arc of a sine</summary>
+          <p>With the variance of parents and children in balance the equation of the mean fitness per position is</p>
+          <div class="eq">df/dt = η √(f (1 − f)/G) &nbsp;&nbsp; η = √(2/(π + 2)) ≈ 0.624</div>
+          <p>The solution that starts from one half is f(t) = ½ [1 + sin(η t/√G)], and is one when ηt/√G = π/2. Hence t = (π/2η) √G ≈ 2.52 √G. For G equal to 100, 400, 1,000 and 2,500 the formula gives 25, 50, 80 and 126 generations. Our populations took 23, 48, 77 and 123.</p>
+        </details>
+        <p>The tolerance to errors changes too. A population that crosses bears a number of the order of √G per tape, in place of one. With one error in every hundred million positions and up to twenty thousand children per mother, MacKay estimates that no species with more than a billion useful positions can give up mixing altogether (<a href="{{fonte:mackay}}">MacKay, § 19.3</a>).</p>
+      </section>
+      <section id="conto">
+        <h2>How many bits they are</h2>
+        <p>Kimura’s question remained. Tapes that are all right say, for each of the thousand positions, which of the two choices is the good one. They are a thousand bits, and at the start they were not there. Along the way the account depends on what one wishes to measure.</p>
+        <p>MacKay counts how much selection is still needed to draw the perfect tape from the population. If at every position the good choice is present in the share F/G, fetching it costs log₂(G/F) bits. At the start it cost one bit. The difference, added over the positions, is the information acquired (<a href="{{fonte:mackay}}">MacKay, § 19.4</a>).</p>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="The information acquired, in bits.">I</button> = G log₂ (2F/G) ≈ 2 (F − G/2)</div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
+        {{figura:contabilita}}
+        <p>From beginning to end the fitness gains five hundred positions and the information a thousand bits, that is twice as much. In 77 generations they are 13 bits per generation on average. The population that copies itself acquires 0.7, of the same order as Kimura’s estimate.</p>
+        <details data-depth="2" open><summary>Two measures halfway</summary>
+          <p>In the middle of the way the rarity of which Kimura spoke is a different number. The probability that a random tape has at least 60% of right positions has the leading exponent G[1 − H₂(0.6)], which for G = 1000 is 29 bits. The exact count gives 32.8. MacKay’s measure gives 263.</p>
+          <div class="eq">1000 · log₂ 1.2 ≈ 263 &nbsp;&nbsp; 1000 · [1 − H₂(0.6)] ≈ 29</div>
+          <p>The first measure concerns the population, from which by crossing one can draw much more than each tape shows. The second concerns a single tape. At the two ends they coincide.</p>
+        </details>
+        <details data-depth="3"><summary>One bit per choice</summary>
+          <p>Let the information be measured as rarity. To keep one tape out of two is a binary answer, and to a lineage that copies itself it cannot add more than one bit on average. For a thousand bits it therefore needs at least a thousand generations. With crossing every tape descends from very many others, and gathers the answers given to all. In one generation the controller pronounces two thousand judgements, and of the 13 bits that remain in the population none belongs to a particular judgement.</p>
+        </details>
+      </section>
+      <section id="sorte">
+        <h2>Keeping at random</h2>
+        <p>The weaver wanted a counter-proof. For some months the controller was sent on leave, and the half of the tapes to be kept was drawn by lot. The tapes became more and more alike all the same. In a population of sixteen the variety had disappeared after 48 weeks.</p>
+        {{figura:sorteggi}}
+        <p>The fitness had stayed around one half. A population can come to agree without having learned, and whoever looks only at the agreement takes a draw for a discovery. In small populations this happens quickly, and uses up the variety that selection will need.</p>
+        <p>To follow a search of this kind it is therefore better to record at least two curves, fitness and variety. If the first stops while the second is high there is still hope. If both have stopped new errors are needed (<a href="{{fonte:floreano}}">Floreano and Mattiussi, § 1.9</a>).</p>
+      </section>
+      <section id="inganno">
+        <h2>A wrong hill</h2>
+        <p>All this rests on an assumption. Every position contributes to the fitness on its own account. A new loom read the positions in groups of four. The right group gave the best thread, and in all other cases it was better to leave the tape whole.</p>
+        {{figura:inganno}}
+        <p>In ten trials with two hundred tapes and sixteen groups, crossing found the peak in one group out of 160. In all the others the tapes agreed on the wrong answer, and no curve gave notice of it. The fitness grew, the variety was used up and the controller was satisfied.</p>
+        <p>MacKay himself warns that the advantage of crossing holds when the contributions add up almost without interfering, and supposes that evolution has favoured representations in which this happens (<a href="{{fonte:mackay}}">MacKay, § 19.5</a>). <a href="../assistente/">Thompson’s circuit</a>, evolved on a single piece of silicon, had given another example of it. Selection learns what is rewarded, in the conditions in which it is rewarded.</p>
+        <p>The head of the workshop then had woven, beside the samples, a group of holes chosen at random for every tape. It cost a week every month. It served to know whether, far from the hill on which they stood, there was a better thread.</p>
+      </section>
+      <section id="verifica">
+        <h2>Exercises on the tapes</h2>
+        <div class="quiz" data-hint="Count the positions that change among the right ones and among the wrong ones.">
+          <h3>I. The harm of a copy</h3>
+          <p>A tape has 80 right positions out of 100. Every position changes with probability 0.05. How many right positions does the copy have on average?</p>
+          <div class="tools js"><button>76</button><button data-ok>77</button><button>79</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Worked solution</summary><p>Four are lost and one is gained, hence 77. It is the <a href="#popolazione">term −2m δf G</a>, which here is −3.</p></details>
+        </div>
+        <div class="quiz" data-hint="Use ½ + 1/(2√(mG)).">
+          <h3>II. Where one stops</h3>
+          <p>Tapes that copy themselves with four errors on average. What share of right positions is reached?</p>
+          <div class="tools js"><button>50%</button><button data-ok>75%</button><button>100%</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Worked solution</summary><p>1/(2 · 2) = 0.25, to be added to one half. See <a href="#limite">the curve of the balance</a>.</p></details>
+        </div>
+        <div class="quiz" data-hint="The time grows with the root of the length.">
+          <h3>III. Longer tapes</h3>
+          <p>With crossing and 1000 positions about 80 generations are needed. How many are needed for 4000?</p>
+          <div class="tools js"><button>80</button><button data-ok>160</button><button>320</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Worked solution</summary><p>The length is four times greater, and the time <a href="#radice">doubles</a>.</p></details>
+        </div>
+        <div class="quiz" data-hint="Apply G log₂(2F/G).">
+          <h3>IV. The bits halfway</h3>
+          <p>In a crossed population the mean fitness is 75 out of 100. How many bits has it acquired according to MacKay?</p>
+          <div class="tools js"><button>25</button><button data-ok>58.5</button><button>75</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Worked solution</summary><p>100 log₂ 1.5 ≈ 58.5. The <a href="#conto">approximation</a> 2(F − G/2) would give 50.</p></details>
+        </div>
+        <div class="row js"><output id="score">0 of 4 solved</output><button id="retry">Retry exercises</button></div>
+      </section>
+      <section id="letture">
+        <h2>A problem and the sources</h2>
+        <div class="bridge">
+          <h3>A copy without errors</h3>
+          <p>A mother has a perfect tape and every copy receives three errors on average. Find the probability that a child is perfect and the number of children for which one is expected. Repeat the account with ten errors and compare it with the twenty thousand children of MacKay’s example.</p>
+          <details><summary>Compare your reasoning</summary><p>With many positions and few errors the probability of having none is about e⁻³ ≈ 0.050, and about 20 are needed. With ten errors the probability is e⁻¹⁰ and the children about 22,026, just over twenty thousand. For this reason MacKay takes mG ≈ 10 as the limit for the most prolific species.</p></details>
+          <p><a href="../mathematica/#voce-entropia">Glossary entry</a> · <a href="../assistente/">The circuit that passed the examination</a> · <a href="../sintesi/#lettura">An examination that evolves</a></p>
+        </div>
+        <h3>Historical notes and further reading</h3>
+        <p>Of Kimura’s works the abstracts published by the journals were consulted, from which come 0.29 and the hundred million bits. The model with independent positions and truncation selection is MacKay’s. The populations of the figures have been simulated afresh, with a thousand tapes unless otherwise stated, and with a different draw the numbers shift by a few units. Looms, tapes and controller belong to Eidra.</p>
+        <ul class="sources">
+          <li><a href="{{fonte:mackay}}">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Chapter 19, from which the model and the formulas come.</li>
+          <li><a href="{{fonte:kimura1961}}">M. Kimura · <i>Natural Selection as the Process of Accumulating Genetic Information in Adaptive Evolution</i> (1961)</a>. The information of a genome as improbability.</li>
+          <li><a href="{{fonte:kimura1960}}">M. Kimura · <i>Genetic Load of a Population and its Significance in Evolution</i> (1960)</a>. The cost of a substitution and the 0.29 bits per generation.</li>
+          <li><a href="{{fonte:floreano}}">D. Floreano, C. Mattiussi · <i>Bio-Inspired Artificial Intelligence</i></a>. §§ 1.3–1.10 on evolutionary algorithms, selection, operators and measures.</li>
+        </ul>
+        <p><a href="#inizio">Back to the top</a> · <a href="../#libro">Book contents</a></p>
+        <nav class="step-nav" aria-label="Chapters"><a href="../azioni/">05 · Learning to choose</a><a class="button primary" href="../macchina/">The inference machine</a></nav>
+      </section>
+    </article>
+  </div>

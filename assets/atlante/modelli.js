@@ -1,8 +1,9 @@
 import { bells } from './curve.js';
 import { localize as t } from '../i18n/locale.js';
 import { series, logistic, softmax, sum } from '../percorso/decoder.js';
-import { text, line, dot, fmt, pct, G, C, M, bars, flow } from '../percorso/grafica.js';
+import { text, line, rect, dot, fmt, pct, G, C, M, bars, flow } from '../percorso/grafica.js';
 import { step } from './matematica.js';
+import { evolve } from './popolazione.js';
 import { plane } from '../solidi.js';
 
 const decimal = (x) => fmt(x);
@@ -51,21 +52,22 @@ export function scan(edge) {
   });
 }
 
+// Le sei schede del primo fascio che nessuno contesta, tre per stazione.
 function margin(b) {
-  const X = (x) => 50 + x * 70;
+  const X = (x) => 50 + (x - 4) * 60;
   const plot =
-    line(45, 133, 475, 133) +
-    series(4, (i) => dot(X([0, 2, 4, 6][i]), 133, i < 2 ? G : C, 11)).join('') +
-    series(7, (i) => text(X(i), 176, i, M, 16)).join('') +
+    line(35, 133, 485, 133) +
+    [4, 5, 6, 9, 10, 11].map((x) => dot(X(x), 133, x < 7 ? G : C, 11)).join('') +
+    series(8, (i) => text(X(4 + i), 176, 4 + i, M, 16)).join('') +
     line(X(b), 65, X(b), 159, C, 3);
-  const d = Math.min(b - 2, 4 - b);
+  const d = Math.min(b - 6, 9 - b);
   return [
     step(
       'choice',
       t('Confine', 'Boundary'),
       t(
-        'Tutti i confini interni separano i quattro esempi. Confronta la distanza dal più vicino.',
-        'All interior boundaries separate these four examples. Compare the distance to the closest one.',
+        'Ogni soglia fra 6 e 9 tacche divide le sei schede senza errori. Guarda la scheda più vicina.',
+        'Every threshold between 6 and 9 notches divides the six cards without errors. Look at the nearest card.',
       ),
       plot + text(260, 34, 'x = ' + fmt(b)),
       'b = ' + fmt(b),
@@ -74,17 +76,17 @@ function margin(b) {
       'compare',
       t('Margine', 'Margin'),
       t(
-        'Allontanati dal punto più vicino senza cambiare classe. Il massimo è a metà fra i due supporti.',
-        'Move away from the closest point without changing class. The maximum is halfway between the support vectors.',
+        'La fascia in ocra è vuota e arriva alla scheda più vicina. È larga il doppio del margine.',
+        'The ochre band is empty and reaches the nearest card. It is twice as wide as the margin.',
       ),
       plot + line(X(b - d), 95, X(b + d), 95, G, 5) + text(260, 34, '2d = ' + fmt(2 * d), G),
-      'd = min(b − 2, 4 − b) = ' + fmt(d),
+      'd = min(b − 6, 9 − b) = ' + fmt(d),
       d,
     ),
   ];
 }
 function forest(x) {
-  // Tre ceppi già stimati. Si osserva soltanto il voto in previsione.
+  // Le tre soglie vengono dai sacchetti della figura. Si osserva soltanto il voto.
   const votes = [5, 6, 8].map((b) => split(x, b));
   return votes.map((_, i) => {
     const n = sum(votes.slice(0, i + 1));
@@ -105,14 +107,13 @@ function forest(x) {
     };
     return step(
       'flow',
-      t('Albero ', 'Tree ') + (i + 1),
+      t('Giudice ', 'Judge ') + (i + 1),
       t(
-        'Il ramo destro vota pera. Ogni albero pesa uguale. Prima del terzo voto può esserci parità.',
-        'The right branch votes pear. All trees have equal weight. The first two may tie.',
+        'Oltre la propria soglia il giudice vota Nereide-7. I tre voti contano allo stesso modo.',
+        'Beyond its own threshold the judge votes for Nereide-7. The three votes count equally.',
       ),
-      [5, 6, 8].map(tree).join('') +
-        text(260, 206, t('Pera', 'Pear') + ' · ' + n + '/' + (i + 1), G),
-      t('Quota di voti per la pera ', 'Share of votes for pear ') + pct(n / (i + 1)),
+      [5, 6, 8].map(tree).join('') + text(260, 206, 'Nereide-7 · ' + n + '/' + (i + 1), G),
+      t('Quota di voti per Nereide-7 ', 'Share of votes for Nereide-7 ') + pct(n / (i + 1)),
       { votes, n },
     );
   });
@@ -126,8 +127,8 @@ function boosting(rate) {
       'bars',
       i ? '+' + i : t('Base', 'Base'),
       t(
-        'Una foglia con un solo caso positivo stima il residuo y − p. Il nuovo albero somma una correzione al punteggio.',
-        'A leaf with one positive case estimates the residual y − p. The next tree adds a correction to the score.',
+        'Una sola scheda di Nereide-7. Il residuo 1 − p è ciò che manca alla certezza, e il nuovo albero ne aggiunge una parte al punteggio.',
+        'A single card from Nereide-7. The residual 1 − p is what is missing from certainty, and the next tree adds a part of it to the score.',
       ),
       bars(['p', '1 − p', 'L (bit)'], [p, residual, cost(p)], 1, 'F = ' + fmt(F), decimal),
       'F = ' + fmt(F) + ' · p = ' + pct(p) + ' · L = ' + fmt(cost(p)) + ' bit',
@@ -428,6 +429,45 @@ function qlearning(gamma) {
     return frame;
   });
 }
+// Cinque approdi in fila e un premio oltre l'ultimo. Una sola rotta, corretta a ogni viaggio.
+export function voyages(count, gamma = 0.9, alpha = 0.5) {
+  const values = new Array(5).fill(0),
+    log = [values.slice()];
+  for (let k = 0; k < count; k++) {
+    for (let s = 0; s < 5; s++) {
+      const target = s === 4 ? 1 : gamma * values[s + 1];
+      values[s] += alpha * (target - values[s]);
+    }
+    log.push(values.slice());
+  }
+  return log;
+}
+function corridor(gamma) {
+  return voyages(12, gamma).map((values, k) =>
+    step(
+      k ? 'flow' : 'table',
+      k ? t('Viaggio ', 'Voyage ') + k : t('Partenza', 'Start'),
+      k
+        ? t(
+            'Ogni approdo si avvicina di metà strada a ciò che vale il seguente, scontato. L’ultimo guarda il premio.',
+            'Every landing moves halfway towards what the next one is worth, discounted. The last looks at the prize.',
+          )
+        : t(
+            'Cinque approdi in fila e un premio di uno oltre l’ultimo. Nessuno sa ancora che cosa lo aspetti.',
+            'Five landings in a row and a prize of one beyond the last. None yet knows what awaits it.',
+          ),
+      bars(
+        ['1', '2', '3', '4', '5'],
+        values,
+        Math.max(0, 5 - k),
+        k ? t('Viaggio ', 'Voyage ') + k : 'V = 0',
+        decimal,
+      ),
+      'V₁ = ' + fmt(values[0]) + ' · V₅ = ' + fmt(values[4]),
+      { values },
+    ),
+  );
+}
 function policy(advantage) {
   const gradient = 0.5 * advantage,
     p = logistic(gradient);
@@ -455,13 +495,63 @@ function policy(advantage) {
     ),
   ];
 }
+// Sessantaquattro nastri di sessantaquattro posizioni. Se ne disegna una parte.
+function herd(options) {
+  return evolve({ size: 64, length: 64, ...options }).map(
+    ({ t: age, mean, bits, entropy, tapes }) => {
+      const grid = series(12, (r) =>
+        series(22, (c) => {
+          const on = (tapes[2 * r + (c >> 5)] >>> (c & 31)) & 1;
+          return rect(
+            20 + 10 * c,
+            18 + 16 * r,
+            8,
+            13,
+            on ? C : M,
+            on ? C : 'var(--deep)',
+            on ? 0.75 : 0.4,
+          );
+        }).join(''),
+      ).join('');
+      const gauge = [
+        [t('Merito', 'Fitness'), mean, C],
+        [t('Bit acquisiti', 'Bits acquired'), Math.max(0, bits), G],
+        [t('Varietà', 'Variety'), entropy, M],
+      ]
+        .map(
+          ([name, value, c], i) =>
+            text(270, 42 + 66 * i, name, c, 17, 'start') +
+            text(500, 42 + 66 * i, fmt(value, 1), c, 17, 'end') +
+            rect(270, 52 + 66 * i, 230, 12, M, 'var(--deep)') +
+            rect(270, 52 + 66 * i, Math.max(1, (230 * value) / 64), 12, c, c, 0.8),
+        )
+        .join('');
+      return step(
+        age ? 'flow' : 'table',
+        age ? t('Generazione ', 'Generation ') + age : t('Partenza', 'Start'),
+        age
+          ? t(
+              'Ogni nastro ha avuto due figli, e ne è rimasta la metà con più posizioni giuste. In azzurro le posizioni giuste.',
+              'Every tape has had two children, and the half with more right positions has remained. The right positions are in blue.',
+            )
+          : t(
+              'I nastri sono scritti a caso, e circa metà delle posizioni è giusta. Si vedono dodici nastri e ventidue posizioni.',
+              'The tapes are written at random, and about half of the positions are right. Twelve tapes and twenty-two positions are shown.',
+            ),
+        grid + gauge,
+        'F = ' + fmt(mean, 1) + ' · 64 log₂ (2F/64) = ' + fmt(bits, 1) + ' bit',
+        { mean, bits, entropy },
+      );
+    },
+  );
+}
 const slider = (run, label, min, max, inc, start, suffix = '') => ({
   run,
   control: [label, min, max, inc, start, suffix],
 });
 export const models = {
-  svm: slider(margin, t('Confine b', 'Boundary b'), 2.1, 3.9, 0.1, 3),
-  foresta: slider(forest, t('Lunghezza', 'Length'), 4, 11, 1, 7, ' cm'),
+  svm: slider(margin, t('Soglia b', 'Threshold b'), 6.1, 8.9, 0.1, 7.5),
+  foresta: slider(forest, t('Umidità', 'Humidity'), 4, 11, 1, 7),
   boosting: slider(boosting, t('Passo η', 'Step size η'), 0, 2, 0.1, 1),
   pca: slider(pca, t('Angolo', 'Angle'), -90, 90, 5, 45, '°'),
   oja: {
@@ -483,5 +573,26 @@ export const models = {
   gan: slider(gan, t('Posizione θ', 'Location θ'), -3, 3, 0.25, -1),
   diffusione: slider(diffusion, t('Errore su ε', 'Error in ε'), -0.5, 0.5, 0.05, 0.2),
   qlearning: slider(qlearning, t('Sconto γ', 'Discount γ'), 0, 0.95, 0.05, 0.5),
+  corridoio: slider(corridor, t('Sconto γ', 'Discount γ'), 0, 1, 0.1, 0.9),
   policy: slider(policy, t('Vantaggio', 'Advantage'), -3, 3, 0.25, 2),
+  popolazione: slider(
+    (flips) => herd({ flips, generations: 120, every: 10 }),
+    t('Errori per nastro', 'Errors per tape'),
+    0,
+    6,
+    0.5,
+    1,
+  ),
+  incrocio: {
+    run: (mode) => herd({ cross: mode > 0, flips: mode === 2 ? 1 : 0, generations: 24, every: 2 }),
+    control: [
+      t('Riproduzione', 'Reproduction'),
+      [
+        t('Solo copie', 'Copies only'),
+        t('Incrocio', 'Crossing'),
+        t('Incrocio e un errore', 'Crossing and one error'),
+      ],
+      1,
+    ],
+  },
 };

@@ -13,6 +13,11 @@ import { twins } from './sosia.mjs';
 import { stores } from './depositi.mjs';
 import { delegates } from './delegati.mjs';
 import { shades } from './ombre.mjs';
+import { fences } from './margini.mjs';
+import { gazes } from './pupille.mjs';
+import { forgers } from './falsari.mjs';
+import { landings } from './approdi.mjs';
+import { reels } from './nastri.mjs';
 import { physics } from './fisica.mjs';
 import assert from 'node:assert/strict';
 import { escape } from '../../assets/solidi.js';
@@ -37,6 +42,11 @@ export const plates = {
   ...stores,
   ...delegates,
   ...shades,
+  ...fences,
+  ...gazes,
+  ...forgers,
+  ...landings,
+  ...reels,
   ...first,
   ...physics,
   ...chapters,

@@ -29,7 +29,7 @@ Le revisioni successive conserveranno questa regola di lavoro. Si sostituiscono 
 
 ## Stato dei capitoli e programma dei quaderni
 
-I capitoli 01–14 sono stati riscritti e rinviano ai libri nel punto in cui se ne adopera un risultato. Ciascuno raccoglie la difficoltà lasciata aperta dal precedente, e l’ultimo ritorna alla data chiesta dai delegati nel primo. Dei quaderni è stato riscritto «Proiezioni». Restano gli altri quattro e «Selezione», nuovo. Ogni riscrittura comprende l’edizione italiana, quella inglese e le figure, e conserva i laboratori con i loro identificatori.
+I capitoli 01–14 sono stati riscritti e rinviano ai libri nel punto in cui se ne adopera un risultato. Ciascuno raccoglie la difficoltà lasciata aperta dal precedente, e l’ultimo ritorna alla data chiesta dai delegati nel primo. Anche i sei quaderni hanno ormai un manoscritto proprio, compreso «Selezione», che è nuovo. Ogni riscrittura comprende l’edizione italiana, quella inglese e le figure, e conserva i laboratori con i loro identificatori.
 
 ### L’uso dei libri
 
@@ -58,25 +58,24 @@ Per le posizioni rotanti, le query raggruppate, la cache, LoRA, DPO, il recupero
 
 ### I quaderni
 
-| Quaderno | Da rafforzare | Letture |
+| Quaderno | Aggiunta | Letture |
 | --- | --- | --- |
-| Confini | Margine, voto fra alberi e correzione degli scarti | M1, §§ 17.3, 18.4 e 18.5.5 |
-| Visione | I campi recettivi nella corteccia e nella rete | M1, §§ 14.2.1 e 14.3.4 · FM, §§ 3.5 e 3.7.2 |
-| Sintesi | Il gioco fra generatore e giudice accanto alla coevoluzione competitiva, come confronto dell’autore | M2, §§ 21.2, 25.2 e 26.3 · FM, § 7.6.3 |
-| Azioni | Il merito di una scelta quando il premio arriva tardi | M2, §§ 35.2.5 e 35.3.2 · FM, §§ 3.9 e 6.6.1 |
-| Selezione, nuovo | Quanti bit acquista una popolazione sottoposta a selezione | FM, §§ 1.3–1.9 · MacKay, § 19.4 |
+| Confini | I due fasci del capitolo 06 ripresi con un margine, con tutti i sacchetti possibili e con sessanta correzioni. Contando gli errori i due fasci non distinguono le regole, contando i bit sì | M1, §§ 17.3 e 18.2–18.5 |
+| Proiezioni | La regola di Oja, il risparmio in cifre dovuto alla rotazione, i granchi di Pearson ricalcolati a turno | M1, §§ 20.1 e 21.4 · MacKay, §§ 22.2, 22.4 e 28.3 · FM, § 3.7.1 · PW, § 26.1.2 |
+| Visione | Il vetrino di Hubel e Wiesel, il filtro che si forma da solo, le reti troppo profonde provate in piccolo, la posizione di una nave come codice | M1, §§ 13.4.4, 14.2, 14.3 e 20.3.1 · FM, §§ 3.5 e 3.7.2 |
+| Sintesi | Il gioco fra generatore e giudice accanto ai parassiti di Hillis, il falsario che imita una stazione sola, la nebbia risalita in sessanta passi | M2, §§ 21.2, 21.4, 25.2, 26.2.2 e 26.3 · MacKay, § 33.1 · FM, §§ 7.6.2 e 7.6.3 |
+| Azioni | Le scatole di Michie simulate, la notizia che risale cinque approdi con un laboratorio proprio, quattro modi di esplorare, l’errore di previsione | M2, §§ 34.4, 34.6.1, 35.2 e 35.3 · FM, §§ 3.9 e 6.6.1 |
+| Selezione, nuovo | Quanti bit acquista una popolazione sottoposta a selezione, con due laboratori sulla mutazione e sull’incrocio | MacKay, cap. 19 · FM, §§ 1.7 e 1.9 |
 
-Il nuovo quaderno segue «Azioni». Una popolazione di stringhe binarie viene selezionata e mutata. Il lettore regola la mutazione e confronta tre curve, l’idoneità media, l’entropia di ciascuna posizione e i bit acquisiti. Nel modello di MacKay i bit crescono circa due volte più in fretta dell’idoneità, e la simulazione deve ritrovare questo rapporto prima della pubblicazione.
+«Selezione» segue «Azioni». Una popolazione di nastri binari viene copiata, mescolata e selezionata. Il lettore regola gli errori di copia e confronta tre curve, il merito medio, la varietà delle posizioni e i bit acquisiti. La simulazione ritrova il rapporto di due fra bit e merito indicato da MacKay, le generazioni proporzionali a √G con l’incrocio e la quota alla quale selezione ed errori si pareggiano. Il controllo si trova in `tests/quaderni.mjs`.
 
-### Il primo quaderno riscritto
+### I manoscritti dei quaderni
 
-Il testo di «Proiezioni» si trova in `content/notebooks`, una pagina per lingua, e adopera le direttive dei capitoli. L’elenco dei quaderni riscritti è in `scripts/atlante/manoscritti.mjs`. Vi si trovano la regola di Oja con un laboratorio proprio, il risparmio in cifre dovuto alla rotazione e i granchi di Pearson ricalcolati a turno. Letture · M1, §§ 20.1 e 21.4 · MacKay, §§ 22.2, 22.4 e 28.3 · FM, § 3.7.1 · PW, § 26.1.2.
+I testi si trovano in `content/notebooks`, una pagina per lingua, e adoperano le direttive dei capitoli. L’elenco è in `scripts/atlante/manoscritti.mjs`. «Confini» continua il racconto del capitolo 06. «Sintesi» comincia dal giudice, perché la sua omissione porta al codice e la sfocatura del codice porta alla nebbia. Ogni numero stampato è calcolato di nuovo da `tests/quaderni.mjs`.
 
 ### Ordine di lavoro
 
-1. «Confini».
-2. «Visione», «Sintesi» e «Azioni».
-3. «Selezione», dopo aver ritrovato con la simulazione il rapporto indicato da MacKay.
-4. Una rilettura continua dei quattordici capitoli, per i rimandi e le ripetizioni.
+1. Una rilettura continua dei quattordici capitoli e dei sei quaderni, per i rimandi e le ripetizioni.
+2. Il riscontro sugli originali delle fonti consultate attraverso riassunti automatici.
 
 Le notizie storiche consultate attraverso riassunti automatici sono indicate nella [guida storica](HISTORY.md) e vanno riscontrate sugli originali.

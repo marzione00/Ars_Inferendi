@@ -23,7 +23,7 @@ const sections = [
   ['Sorgenti e codici', ['compressione']],
   ['Rumore e comunicazione', ['comunicazione']],
   ['Inferenza e fisica statistica', ['inferenza']],
-  ['Apprendimento dai dati', ['apprendimento', 'strutture', 'confini', 'proiezioni']],
+  ['Apprendimento dai dati', ['apprendimento', 'strutture', 'confini', 'proiezioni', 'selezione']],
   ['Reti e modelli generativi', ['generazione', 'strati', 'visione', 'sintesi']],
   ['Linguaggio e memoria', ['testo', 'memoria', 'transformer', 'gpt']],
   ['Scala, decisioni e assistenti', ['scala', 'azioni', 'assistente']],

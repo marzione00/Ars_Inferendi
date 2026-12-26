@@ -127,6 +127,26 @@ Dell’[articolo del 1901](https://zenodo.org/records/1430636/files/article.pdf)
 
 La regola con il termine che dimentica è nell’[articolo di Oja](https://hasler.ece.gatech.edu/Courses/MachineLearning/FoundationalPapers/Oja_1982.pdf) del 1982, consultato attraverso un riassunto automatico, e in Floreano e Mattiussi, § 3.7.1. La prova sulla diga usa mille neuroni, passo 0,01 e maree gaussiane, seicento prima e seicento dopo il cambiamento. Le due campane partono da centri a 0,63 e 0,66, scarti di 0,015 e quote uguali. Il costo usa l’altezza della curva al centro di ogni classe.
 
+## Galton, i margini e la domanda di Kearns e Valiant
+
+I numeri della gara di Plymouth provengono dalla tavola stampata in [Vox Populi](https://gwern.net/doc/statistics/prediction/1907-galton.pdf), del 7 marzo 1907. La tavola è stata letta attraverso un riassunto automatico della scansione. Gli scarti dei quartili, 45 libbre sotto e 29 sopra la stima centrale, sono stati ricavati dalla tavola. [Wallis](https://arxiv.org/abs/1410.3989) ha riletto i fogli di lavoro e corregge la stima centrale in 1208, il peso in 1197 e la media in 1197. La copia consultata dell’[articolo di Boser, Guyon e Vapnik](https://classes.engr.oregonstate.edu/eecs/fall2023/ai534-400/extra/boser-1992.pdf) ha molti numeri illeggibili, e il quaderno non ne riporta gli errori. Di [Schapire](https://link.springer.com/content/pdf/10.1023/A:1022648800760.pdf) si sono letti il sommario e l’introduzione. Breiman è seguito attraverso Murphy, §§ 18.3 e 18.4.
+
+## Il vetrino, le reti troppo profonde
+
+Il racconto del bordo del vetrino segue la [lezione Nobel di Hubel](https://www.nobelprize.org/uploads/2018/06/hubel-lecture.pdf), consultata attraverso un riassunto automatico. L’[articolo del 1959](https://pmc.ncbi.nlm.nih.gov/articles/PMC2718232) è citato e non è stato riletto. Il confronto fra 20 e 56 strati si trova nella prima figura di [He e colleghi](https://arxiv.org/abs/1512.03385). La rete di Linsker è riportata da Floreano e Mattiussi, § 3.7.2.
+
+## Parassiti, falsari e diffusione
+
+I 65, 61 e 60 confronti delle reti di Hillis provengono da Floreano e Mattiussi, § 7.6.2. La rete difettosa per otto numeri è una costruzione nostra, verificata su tutte le 256 sequenze di zeri e uni. Di [Sohl-Dickstein e colleghi](https://arxiv.org/abs/1503.03585) si è letto il sommario. Gli articoli su GAN, VAE e diffusione con stima del rumore sono citati attraverso Murphy, volume II.
+
+## Le scatole di Michie
+
+Le perline per ogni mossa, i premi e le 287 scatole sono quelli dell’[articolo del 1963](https://people.csail.mit.edu/brooks/idocs/matchbox.pdf), consultato attraverso un riassunto automatico. La descrizione del 1961 non è stata vista. Il conto di 304 posizioni è nostro e tralascia quelle con una casella sola. Il teorema sulla convergenza è nel [lavoro di Watkins e Dayan](https://www.gatsby.ucl.ac.uk/~dayan/papers/cjch.pdf).
+
+## Kimura e l’informazione accumulata
+
+I 0,29 bit per generazione compaiono nel riassunto del [lavoro del 1960](https://www.jstage.jst.go.jp/article/ggs1921/35/1/35_1_7/_article), i cento milioni di bit dal Cambriano in quello del [1961](https://doi.org/10.1017/S0016672300000616). I due testi non sono stati letti per intero. Il modello dei nastri è quello di MacKay, capitolo 19. Telai, controllore e battello postale sono costruzioni di Eidra.
+
 ## Letture di raccordo
 
 Nell’[indice di MacKay](https://www.inference.org.uk/mackay/itila/toc.html) i capitoli 2 e 4 permettono di preparare il passaggio dalle distribuzioni ai codici. I capitoli 8–10 riguardano dipendenza e canali. Per le parti IV e VI si leggano insieme i capitoli 31, 33 e 43, dedicati rispettivamente ai modelli di Ising, ai metodi variazionali e alle macchine di Boltzmann. Il capitolo 41 offre il collegamento con l’apprendimento come inferenza. Per gli sviluppi moderni affiancare i due volumi di Murphy e il lavoro originale del modello discusso.

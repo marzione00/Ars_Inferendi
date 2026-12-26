@@ -66,6 +66,24 @@ const groups = {
     stage(8, 'chip', 'Marea 8', 'Tide 8'),
     stage(-1, 'lens', 'Marea 16', 'Tide 16'),
   ],
+  corridoio: [
+    stage(0, 'table', 'Partenza', 'Start'),
+    stage(1, 'flow', 'Viaggio 1', 'Voyage 1'),
+    stage(5, 'flow', 'Viaggio 5', 'Voyage 5'),
+    stage(-1, 'lens', 'Viaggio 12', 'Voyage 12'),
+  ],
+  popolazione: [
+    stage(0, 'table', 'Partenza', 'Start'),
+    stage(1, 'flow', 'Gen. 10', 'Gen. 10'),
+    stage(5, 'flow', 'Gen. 50', 'Gen. 50'),
+    stage(-1, 'lens', 'Gen. 120', 'Gen. 120'),
+  ],
+  incrocio: [
+    stage(0, 'table', 'Partenza', 'Start'),
+    stage(3, 'flow', 'Gen. 6', 'Gen. 6'),
+    stage(6, 'flow', 'Gen. 12', 'Gen. 12'),
+    stage(-1, 'lens', 'Gen. 24', 'Gen. 24'),
+  ],
   grafi: [
     stage(0, 'senses', 'Meteo', 'Weather'),
     stage(1, 'signal', 'Segnale', 'Signal'),

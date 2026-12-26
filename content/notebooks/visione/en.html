@@ -1,0 +1,197 @@
+<meta name="description" content="How a filter with two weights finds an edge wherever it lies, why one more layer can spoil a network, and what is left of an image reduced to a number.">
+<header class="cover">
+    <div>
+      <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; <a href="../#quaderni">Notebooks</a> &nbsp; / &nbsp; 03</p>
+      <h1>How a network<br><em>sees</em></h1>
+      <p class="ask">Notebooks of Mneme · The photocells of the pier</p>
+      <p class="lead">Along the pier of Nereide-7 a row of photocells was to warn the lookout of the arrival of a ship. To light up or go out was not enough, since in the evening they all went out.</p>
+      <div class="tools"><a class="button primary" href="#lettura">Start reading</a><a class="button" href="#cnn">Open the lab</a></div>
+    </div>
+    <figure class="clima">
+      <img src="tavola.svg" width="640" height="286" alt="Three stages in a row. A partly lit grid, the filter with two weights and the column in which it finds the edge.">
+      <figcaption><div><strong>A grid of lights</strong><span>What reaches the photocells</span></div><div><strong>A single column</strong><span>Where the light changes</span></div></figcaption>
+    </figure>
+  </header>
+  <div class="reading-grid">
+    <aside class="rail" aria-label="Chapter navigation">
+      <details class="index" open>
+        <summary><span class="long-title">In this chapter</span><span class="short-title">Contents</span></summary>
+        <nav aria-label="Contents">
+          <a href="#lettura">The edge of a glass slide</a>
+          <a href="#cnn">Two weights for the whole pier</a>
+          <a href="#filtro">A filter that forms by itself</a>
+          <a href="#posto">Where and what</a>
+          <a href="#profondita">When the layers are too many</a>
+          <a href="#resnet">The copy and the correction</a>
+          <a href="#autoencoder">Two readings and one number</a>
+          <a href="#attracco">The position of a ship</a>
+          {{indice-misure}}
+          <a href="#verifica">Exercises</a>
+          <a href="../mathematica/">Mathematica</a>
+          <a href="../mathematica/#glossario">Glossary</a>
+          <a href="#letture">Further reading</a>
+        </nav>
+      </details>
+      {{preferenze}}
+    </aside>
+    <article>
+      <noscript><p>You can read the text, formulas and solutions without JavaScript. Enable it in your browser to animate the diagrams and run the experiments.</p></noscript>
+
+      <section id="lettura">
+        <h2>The edge of a glass slide</h2>
+        <p>Towards the end of the fifties David Hubel and Torsten Wiesel were trying to understand what the cells in the visual cortex of a cat respond to. They projected light and dark spots on the retina, and for a month had obtained almost nothing. One day, after hours of silence, a cell began to fire violently while they were inserting a slide in the projector. The painted spot had nothing to do with it. The edge of the glass cast a thin line of shadow, and the cell responded to that line only if it had a certain inclination (<a href="{{fonte:hubel1981}}">Hubel, 1981</a>).</p>
+        <p>The area of the retina on which a cell depends is called its <strong>receptive field</strong>. In the cells that Hubel and Wiesel called simple it is divided into parallel strips, some of which excite and others inhibit. Diffuse light touches them all and has no effect. A bar that coincides with a single strip has a great deal.</p>
+        {{figura:fessura}}
+        <p>The port of Nereide-7 had installed a row of photocells along the pier. When a hull passed in front of the first ones, these stayed in shadow. The lookout wished to know where the ship began. In the evening, with a weaker light, the thresholds set in the morning reported ships everywhere. The workshop decided to compare every photocell with its neighbour.</p>
+      </section>
+      <section id="cnn">
+        <h2>Two weights for the whole pier</h2>
+        <p>Six photocells give five pairs of neighbours. For each one the reading on the left is subtracted from that on the right. Where the light is uniform the result is zero, whatever the hour. Where the shadow ends it is one.</p>
+        <div class="formula-box"><div class="eq">uⱼ = <button type="button" data-term="The weight of the photocell on the left, here −1. It is the same for all the pairs.">w₁</button> xⱼ + <button type="button" data-term="The weight of the photocell on the right, here +1.">w₂</button> xⱼ₊₁</div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
+        <p class="prompt">Move the edge of the shadow and predict which of the five outputs will light up.</p>
+        <figure class="panel lab" data-lesson="cnn">
+          <div class="strip">Five pairs and an edge <span class="position"></span></div>
+          {{fotogramma:cnn}}
+          <div class="playground js"></div>
+          <figcaption>With three columns in shadow the third output lights up. The same pair of weights has been used five times.</figcaption>
+        </figure>
+        {{nota:cnn}}
+        <p>The operation is called <strong>convolution</strong>, and the networks that use it convolutional networks, or <strong>CNN</strong> (<a href="{{fonte:murphy1}}">Murphy, § 14.2.1</a>). An ordinary layer from six inputs to five outputs would have thirty weights. Here there are two, and what is learned at one point of the pier holds for all the others.</p>
+        {{figura:cnn}}
+        <p>By stacking nine rows the workshop obtained a grid. The same filter, made to run along the rows and then along the columns, draws two maps. Of 144 photocells the hull of the figure darkens 57, while the jumps from one column to the next are 16 and those from one row to the next 28.</p>
+        {{figura:carena}}
+        <details data-depth="2" open><summary>How much is saved on an image</summary>
+          <p>The first layer of LeNet, the network for handwritten digits published by Yann LeCun and others in 1998, applies six filters of side five to an image of 28 × 28 (<a href="{{fonte:murphy1}}">Murphy, § 14.3.1</a>). With one constant per filter the numbers to be learned are 6 · (25 + 1) = 156.</p>
+          <p>Connecting every point of the image to each of the 6 · 784 = 4,704 responses would take 3,692,640.</p>
+        </details>
+        <details data-depth="3"><summary>The shift and the response</summary>
+          <p>Let S be the operation that shifts an infinite row by one cell, (Sx)ⱼ = xⱼ₋₁, and C the filter. Then</p>
+          <div class="eq">(C S x)ⱼ = w₁ xⱼ₋₁ + w₂ xⱼ = (C x)ⱼ₋₁ = (S C x)ⱼ</div>
+          <p>To shift first and then filter is the same as to filter and then shift. With weights that differ from cell to cell the equality would fail. On a finite row it holds away from the ends. Mathematicians call convolution an operation that runs through the filter backwards. Networks usually use this one, without reversing it, and since the weights are learned the difference is one of names only.</p>
+        </details>
+      </section>
+      <section id="filtro">
+        <h2>A filter that forms by itself</h2>
+        <p>The values −1 and +1 had been chosen by the head of the workshop. The lookout asked whether the machine could have found them. The five possible positions of the edge were taken, and for each only the output that should light up was indicated. The weights started from 0.3 and 0.2.</p>
+        {{figura:apprendista}}
+        <p>Every correction follows the <a href="../generazione/">gradient</a> of the squared error, added over all the pairs because the weight is shared. After twenty corrections the weights are −0.81 and 0.85, after sixty −0.995 and 0.996. The difference filter is the only pair of weights that always gives the required answer.</p>
+        <p>Something similar can happen even without a teacher. Ralph Linsker showed in 1986 that a layered network, with local connections and <a href="../proiezioni/#oja">Hebb’s rule</a>, develops from random signals first units sensitive to spots surrounded by an opposite ring, then units sensitive to inclined bars. The model does not claim to reproduce the cortex. It proves that a few constraints are enough to bring forth fields of that shape (<a href="{{fonte:floreano}}">Floreano and Mattiussi, § 3.7.2</a>).</p>
+      </section>
+      <section id="posto">
+        <h2>Where and what</h2>
+        <p>For the siren of the port it was enough to know whether there was a ship. The position was of no interest. The workshop took the maximum of the five outputs.</p>
+        {{figura:posti}}
+        <p>The five outputs follow the edge when it moves, and whoever reads them can find it again. Their maximum stays the same. The operation is called <i>pooling</i> (<a href="{{fonte:murphy1}}">Murphy, § 14.2.2</a>). Hubel and Wiesel had also found cells, called complex, that respond to a line of the right inclination at any point of their field. The likeness between the two layers of the network and the two kinds of cells has often been noted. It is a likeness of function.</p>
+        <p>By putting several layers in a row every unit sees an ever wider area. With filters three cells wide a unit of the third layer depends on seven inputs. It can thus respond to the arrangement of several edges, to a corner or to a funnel.</p>
+        {{figura:vista}}
+        <p>What is lost with the maximum depends on who will read the result. The <a href="#pooling">experiment with the twelve postcards</a> measures it in bits. On partly overlapping receptive fields see also <a href="{{fonte:floreano}}">Floreano and Mattiussi, § 3.5</a>.</p>
+      </section>
+      <section id="profondita">
+        <h2>When the layers are too many</h2>
+        <p>If three layers see farther than one, thirty should see farther than three. In 2015 Kaiming He and three colleagues at Microsoft compared two networks of the same kind, one with 20 layers and one with 56. The deeper one had a larger error on new images and also on those with which it had been trained (<a href="{{fonte:res}}">He and others, 2015</a>).</p>
+        <p>It was a strange fact. The network of 56 layers could imitate that of 20, provided the 36 extra layers confined themselves to copying what they receive. If it does worse on the same examples, it means that it cannot find that copy.</p>
+        <p>The workshop repeated the test on a small scale, with networks of six units per layer that had to reproduce a curve on sixteen points. After two hundred corrections the median cost was 0.018 with five layers and 0.120 with forty.</p>
+        {{figura:torre}}
+        <p>The blue path is the remedy proposed by He and his colleagues. With forty layers the cost falls to 0.0002.</p>
+      </section>
+      <section id="resnet">
+        <h2>The copy and the correction</h2>
+        <p>To copy is difficult for a layer that calculates everything afresh. One can then hand it the copy ready made and ask it only for the correction. The output is the sum of the input and of what the branch has calculated. A block of this kind is called <strong>residual</strong>, and the network <strong>ResNet</strong> (<a href="{{fonte:murphy1}}">Murphy, § 14.3.4</a>).</p>
+        {{figura:scorciatoia}}
+        <div class="formula-box"><div class="eq">y = <button type="button" data-term="The copy of the input, which passes through no weight.">x</button> + <button type="button" data-term="The correction calculated by the branch.">F(x)</button> &nbsp;&nbsp; dy/dx = 1 + F′(x)</div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
+        <p>With F equal to zero the block does nothing, and a useless layer ceases to be harmful. The greater advantage lies in the <a href="../generazione/">journey back</a>. The error that climbs the network finds in every block a road with derivative one.</p>
+        <p class="prompt">Set k to zero and then to −1. Decide in which case the error can no longer climb back.</p>
+        <figure class="panel lab" data-lesson="resnet">
+          <div class="strip">A branch and a sum <span class="position"></span></div>
+          {{fotogramma:resnet}}
+          <div class="playground js"></div>
+          <figcaption>With the branch switched off the output equals the input, 2, and the derivative is one.</figcaption>
+        </figure>
+        {{nota:resnet}}
+        <details data-depth="2" open><summary>Forty layers uphill</summary>
+          <p>In networks with weights drawn at random, thirty-two units wide, we measured how much is left of the error as it climbs the layers. Without the direct way half of it remains after twenty layers and 6.5% after forty. With the direct way, and branches weakened by a factor 1/√40, after forty layers it is 1.21 times that of the start (<a href="{{fonte:murphy1}}">Murphy, § 13.4.4</a>).</p>
+        </details>
+        <details data-depth="3"><summary>How many paths a residual network contains</summary>
+          <p>With vectors the derivative of a block is the matrix I + J, where J collects the derivatives of the branch. For three blocks in a row</p>
+          <div class="eq">(I + J₃)(I + J₂)(I + J₁) = I + J₁ + J₂ + J₃ + J₂J₁ + J₃J₁ + J₃J₂ + J₃J₂J₁</div>
+          <p>The error climbs by eight paths, one for each choice of the branches to follow, and one of them follows none. With L blocks they are 2ᴸ. The sum can still vanish, as it does in the lab with k = −1.</p>
+        </details>
+        <p>The same direct way runs through the blocks of the <a href="../transformer/#blocco">Transformer</a>. In the <a href="../memoria/#lstm">memory cell</a> a similar sum had allowed the error to climb back through time.</p>
+      </section>
+      <section id="autoencoder">
+        <h2>Two readings and one number</h2>
+        <p>The lighthouse asked for the images of the pier, and the line allowed only a few digits. The clerk proposed to narrow the network in the middle. A first part reduces the readings to a few numbers, a second rebuilds them. The teacher is the image itself, which is compared with its own copy. A network trained in this way is called an <strong>autoencoder</strong>.</p>
+        <p class="prompt">Bring the second reading to 2, then to 6. Find the pairs for which a single number is enough.</p>
+        <figure class="panel lab" data-lesson="autoencoder">
+          <div class="strip">A mean and its return <span class="position"></span></div>
+          {{fotogramma:autoencoder}}
+          <div class="playground js"></div>
+          <figcaption>The readings 2 and 6 become 4, and on the way back are 4 and 4. The mean squared error is 4.</figcaption>
+        </figure>
+        {{nota:autoencoder}}
+        {{figura:strozzatura}}
+        <p>When the two parts are linear the best network projects on the first <a href="../proiezioni/#pca">principal components</a>, and nothing is gained over PCA (<a href="{{fonte:murphy1}}">Murphy, § 20.3.1</a>). The advantage begins when between input and code there are comparisons and thresholds.</p>
+      </section>
+      <section id="attracco">
+        <h2>The position of a ship</h2>
+        <p>The clerk tried it with sixteen photocells and a hull that darkens the first k of them, from none to all. The possible images are 17, and to describe one it is enough to state k. The principal components do not know this. With one number they leave 38.8% of the variance lost, with two 23.4% and with eight still 5.4%.</p>
+        {{figura:attracco}}
+        <p>The seventeen images lie on a line that bends continually in a space of sixteen dimensions, and no plane of few dimensions contains it. A network can follow it. It is enough for it to count the shaded cells on the way out and, on the way back, to compare that number with sixteen thresholds.</p>
+        <p>If the positions are equally likely, k is worth log₂ 17, about 4.09 bits, against the sixteen digits of the image. A real number could contain as many as one likes, and to speak of a saving one must settle with what precision it is sent. The <a href="../sintesi/#vae">next notebook</a> takes up from here.</p>
+      </section>
+      {{misure}}
+      <section id="verifica">
+        <h2>Exercises on the pier</h2>
+        <div class="quiz" data-hint="Subtract each reading from its neighbour on the right.">
+          <h3>I. Four readings</h3>
+          <p>The filter [−1, +1] runs over the readings 2, 2, 5, 5. What outputs does it give?</p>
+          <div class="tools js"><button data-ok>0, 3, 0</button><button>2, 5, 5</button><button>4, 7, 10</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Worked solution</summary><p>The differences are 2 − 2, 5 − 2 and 5 − 5. A <a href="#cnn">common light</a> disappears.</p></details>
+        </div>
+        <div class="quiz" data-hint="Think of what happens to the maximum.">
+          <h3>II. The ship moves on</h3>
+          <p>The edge moves by one cell and stays in front of the photocells. What changes in the maximum of the outputs?</p>
+          <div class="tools js"><button data-ok>Nothing</button><button>It moves by one cell</button><button>It doubles</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Worked solution</summary><p>The lit output moves. The <a href="#posto">maximum</a> is always one.</p></details>
+        </div>
+        <div class="quiz" data-hint="The derivatives of the two blocks are multiplied.">
+          <h3>III. Two blocks</h3>
+          <p>Two residual blocks in a row have F(x) = −0.25 x. What is the overall derivative?</p>
+          <div class="tools js"><button>0.0625</button><button>0.5</button><button data-ok>0.5625</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Worked solution</summary><p>Each block has derivative 0.75, and 0.75² = 0.5625. Without the <a href="#resnet">copy</a> 0.0625 would remain.</p></details>
+        </div>
+        <div class="quiz" data-hint="The code is the mean.">
+          <h3>IV. On the way back</h3>
+          <p>The readings 1 and 5 pass through their mean. What is the mean squared error of the copy?</p>
+          <div class="tools js"><button>2</button><button data-ok>4</button><button>8</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Worked solution</summary><p>The code is 3 and each reading is wrong by 2. The <a href="#autoencoder">mean of the squares</a> is 4.</p></details>
+        </div>
+        <div class="row js"><output id="score">0 of 4 solved</output><button id="retry">Retry exercises</button></div>
+      </section>
+      <section id="letture">
+        <h2>A problem and the sources</h2>
+        <div class="bridge">
+          <h3>How many layers to see a ship</h3>
+          <p>A ship takes up 28 cells. Find how many layers with filters three cells wide are needed for a single unit to depend on all of them. Repeat the account if after every layer the maximum of each pair of cells is kept.</p>
+          <details><summary>Compare your reasoning</summary><p>Every layer widens the view by two cells, and after L layers it is 1 + 2L. To reach 28 one needs 14. With the halving a step of the second layer is worth two cells, one of the third four, one of the fourth eight. The view becomes 3, 4, 8, 10, 18, 22 and 38, counting filters and maxima by turns. Four layers are enough.</p></details>
+          <p><a href="../mathematica/#voce-jacobiana">Glossary entry</a> · <a href="../strati/">Two questions before the answer</a> · <a href="../macchina/#cnn">The filter in the machine</a></p>
+        </div>
+        <h3>Historical notes and further reading</h3>
+        <p>The story of the slide follows the lecture given by Hubel for the Nobel prize. The figure with the turning bar is a calculation on a field drawn by us and does not reproduce measurements. Of the comparison between 20 and 56 layers only the direction is reported, which the authors observed on small colour images. The networks of six units, the photocells and the hull belong to Eidra.</p>
+        <ul class="sources">
+          <li><a href="{{fonte:hubel1981}}">D. H. Hubel · <i>Evolution of Ideas on the Primary Visual Cortex</i> (1981)</a>. The slide, the simple cells and the complex ones.</li>
+          <li><a href="{{fonte:hubel1959}}">D. H. Hubel, T. N. Wiesel · <i>Receptive Fields of Single Neurones in the Cat’s Striate Cortex</i> (1959)</a>. The original article, cited here through the lecture.</li>
+          <li><a href="{{fonte:res}}">K. He and others · <i>Deep Residual Learning for Image Recognition</i> (2015)</a>. The networks that are too deep and the direct way.</li>
+          <li><a href="{{fonte:murphy1}}">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. §§ 14.2–14.3 on filters, § 13.4.4 on the direct way, § 20.3 on autoencoders.</li>
+          <li><a href="{{fonte:floreano}}">D. Floreano, C. Mattiussi · <i>Bio-Inspired Artificial Intelligence</i></a>. § 3.5 on distributed encodings, § 3.7.2 on Linsker’s network.</li>
+          <li><a href="{{fonte:dl}}">I. Goodfellow, Y. Bengio, A. Courville · <i>Deep Learning</i></a>. Chapter 9 on convolutional networks.</li>
+        </ul>
+        <p><a href="#inizio">Back to the top</a> · <a href="../#libro">Book contents</a></p>
+        <nav class="step-nav" aria-label="Chapters"><a href="../proiezioni/">02 · Projections and mixtures</a><a class="button primary" href="../sintesi/">04 · Learning to generate</a></nav>
+      </section>
+    </article>
+  </div>

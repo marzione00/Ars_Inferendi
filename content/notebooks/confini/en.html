@@ -1,0 +1,226 @@
+<meta name="description" content="Three remedies for a rule that learns too well. Leave room, listen to many judges, correct a little at a time.">
+<header class="cover">
+    <div>
+      <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; <a href="../#quaderni">Notebooks</a> &nbsp; / &nbsp; 01</p>
+      <h1>Margins, forests<br><em>and corrections</em></h1>
+      <p class="ask">Notebooks of Mneme · The two disputed cards</p>
+      <p class="lead">The tree with three questions had not misjudged one card of the first bundle, and in the second had misjudged two. The clerk wished to know whether a rule could be made more prudent.</p>
+      <div class="tools"><a class="button primary" href="#lettura">Start reading</a><a class="button" href="#svm">Open the lab</a></div>
+    </div>
+    <figure class="clima">
+      <img src="tavola.svg" width="640" height="286" alt="Three stages in a row. A threshold between two groups, three trees that vote and a tree that corrects.">
+      <figcaption><div><strong>A threshold</strong><span>The space around the boundary</span></div><div><strong>Many trees</strong><span>Together or in a row</span></div></figcaption>
+    </figure>
+  </header>
+  <div class="reading-grid">
+    <aside class="rail" aria-label="Chapter navigation">
+      <details class="index" open>
+        <summary><span class="long-title">In this chapter</span><span class="short-title">Contents</span></summary>
+        <nav aria-label="Contents">
+          <a href="#lettura">The ox of Plymouth</a>
+          <a href="#svm">The space between the cards</a>
+          <a href="#contese">Two disputed cards</a>
+          <a href="#misure">One more measure</a>
+          <a href="#foresta">The vote of the sacks</a>
+          <a href="#somiglianza">Judges that resemble each other</a>
+          <a href="#boosting">Learning from the previous error</a>
+          <a href="#arresto">The sixteenth correction</a>
+          <a href="#regole">Six rules and two bundles</a>
+          <a href="#verifica">Exercises</a>
+          <a href="../mathematica/">Mathematica</a>
+          <a href="../mathematica/#glossario">Glossary</a>
+          <a href="#letture">Further reading</a>
+        </nav>
+      </details>
+      {{preferenze}}
+    </aside>
+    <article>
+      <noscript><p>You can read the text, formulas and solutions without JavaScript. Enable it in your browser to animate the diagrams and run the experiments.</p></noscript>
+
+      <section id="lettura">
+        <h2>The ox of Plymouth</h2>
+        <p>At the fat stock show in Plymouth one paid sixpence to guess the weight of an ox once it had been slaughtered and dressed. Francis Galton borrowed the tickets, discarded thirteen that were illegible or incomplete, and put 787 in order. The estimate in the middle was 1207 pounds, and the carcass weighed 1198. A quarter of the competitors stood more than 45 pounds below the central estimate and another quarter more than 29 above it. The crowd had erred by nine (<a href="{{fonte:galton1907}}">Galton, 1907</a>).</p>
+        {{figura:buoi}}
+        <p>The clerk of Mneme had two bundles of eight cards on his table. From the humidity at dawn, in notches, the station had to be recognised. A <a href="../strutture/#ramo">tree with three questions</a> had learned the first bundle by heart, including two cards that stood on the wrong side, and in the second had misjudged both. A single threshold misjudged fewer.</p>
+        <p>The director asked him whether a crowd like that of Plymouth could not be drawn from the cards, few as they were. He answered that he first wished to try a simpler remedy, and to leave a little room around the threshold.</p>
+      </section>
+      <section id="svm">
+        <h2>The space between the cards</h2>
+        <p>He put aside the two disputed cards, with seven and eight notches. There remained 4, 5 and 6 for Helion-9 and 9, 10 and 11 for Nereide-7. Any threshold between 6 and 9 divides them without errors, and on the six cards one is as good as another.</p>
+        <p>A hair hygrometer, however, does not give the same reading twice. Suppose that it errs by one notch, above or below, as a typical deviation. With the threshold at 6.5 the card with 6 notches has almost one chance in three of ending up on the other side. At 7.5 the two nearest cards are equally far away, and the probability falls below 7%.</p>
+        {{figura:tremore}}
+        <div class="formula-box"><div class="eq"><button type="button" data-term="The margin, that is the distance between the threshold and the nearest card.">d</button> = min (b − 6, 9 − b) ≤ 1.5</div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
+        <p>The distance from the nearest card is called the <strong>margin</strong>. To choose the threshold that makes it largest is the principle of <strong>support vector machines</strong>, or <strong>SVM</strong> (<a href="{{fonte:murphy1}}">Murphy, § 17.3.1</a>).</p>
+        <p class="prompt">Move the threshold and watch the band. Decide which card could be taken out of the bundle without changing the best threshold.</p>
+        <figure class="panel lab" data-lesson="svm">
+          <div class="strip">A threshold and its band <span class="position"></span></div>
+          {{fotogramma:svm}}
+          <div class="playground js"></div>
+          <figcaption>At 7.5 the empty band runs from 6 to 9 notches. It is fixed by the two cards that touch its edges.</figcaption>
+        </figure>
+        {{nota:svm}}
+        <p>The cards with 4, 5, 10 and 11 notches can be removed, and the threshold stays where it is. Only the two that touch the band count, and they are called support vectors. The tree had given the same weight to all.</p>
+      </section>
+      <section id="contese">
+        <h2>Two disputed cards</h2>
+        <p>The two disputed cards came back to the table, 7 notches for Nereide-7 and 8 for Helion-9. No threshold now divides the bundle without errors, and it would be useless to insist on an empty band. A card can be allowed to enter it, or to pass beyond it, and to pay in proportion to how far it has gone.</p>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="The account to be made smallest. The first term widens the band, the second charges whoever enters it.">L</button> = ½ w² + <button type="button" data-term="The price of intrusions.">C</button> ∑ max (0, 1 − y f(x)) &nbsp;&nbsp; f(x) = w (x − b)</div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
+        <p>Here y is +1 for Nereide-7 and −1 for Helion-9, and the band ends where f is ±1. The cost of each card has the shape of an open hinge (<a href="{{fonte:murphy1}}">Murphy, § 17.3.3</a>).</p>
+        {{figura:cerniera}}
+        <p>With C equal to one the band again occupies the space between 6 and 9 notches, and the threshold is still 7.5. The two disputed cards are both misjudged, and each pays 4/3. With C = 0.1 the band widens from 5 to 10. In both cases the rule gives up explaining the two cards, and in the second bundle it misjudges none.</p>
+        <details data-depth="2" open><summary>The account with C equal to one</summary>
+          <p>The band from 6 to 9 requires f(9) = 1, that is w · 1.5 = 1 and w = 2/3. For the card with 7 notches f is −1/3 while y is +1, and the cost is 1 + 1/3. For the one with 8 it is the same with the signs exchanged. The other six pay nothing.</p>
+          <div class="eq">L = ½ (2/3)² + 4/3 + 4/3 = 26/9</div>
+        </details>
+        <details data-depth="3"><summary>A cost and a probability</summary>
+          <p>The surprise of anyone who assigns to the right answer the probability σ(m), with m = y f(x), is log₂(1 + e⁻ᵐ), that is the blue curve of the figure. Near the boundary the two curves resemble each other. Beyond the edge of the band the hinge is silent and the weights of distant cards are zero, which makes the solution economical. The score f is not, however, a probability. To obtain one it must be calibrated on cards kept aside (<a href="{{fonte:murphy1}}">Murphy, § 17.3.5</a>).</p>
+        </details>
+      </section>
+      <section id="misure">
+        <h2>One more measure</h2>
+        <p>On some cards the keepers had also marked the temperature. With two measures every card is a point on the sheet, the threshold becomes a line and the margin an empty strip on either side. For fourteen cards three were enough to fix it.</p>
+        {{figura:strada}}
+        <p>In 1992 Bernhard Boser, Isabelle Guyon and Vladimir Vapnik drew from it a method for recognising handwritten digits, some of them taken from real mail. The answer was written as a sum over the supporting images alone. Among those with the largest weight were the ambiguous or meaningless characters, and when these were removed the error decreased (<a href="{{fonte:boser1992}}">Boser, Guyon and Vapnik, 1992</a>).</p>
+        <p>There was a second reason for interest. The clerk had seven cards and wished to know which humidity preserved them. Those kept at 1, 2, 10 and 11 notches had been spoilt, by dryness or by mould. Those kept at 5, 6 and 7 were legible. No threshold separates the middle from the extremes. If beside the humidity one writes the square of its distance from six, the legible ones end up below and the spoilt ones above, and a line divides them.</p>
+        {{figura:arco}}
+        <details data-depth="3"><summary>Adding measures without writing them</summary>
+          <p>The solution depends on the cards only through the products x · x′, since w is a weighted sum of the supporting cards. In their place one can put the product between the added measures, which can often be calculated without listing them. For a single measure</p>
+          <div class="eq">(1 + x x′)² = 1 + 2 x x′ + x² x′²</div>
+          <p>is the product between (1, √2 x, x²) and (1, √2 x′, x′²). This function is called a <i>kernel</i> (<a href="{{fonte:murphy1}}">Murphy, § 17.3.4</a>). The number of measures can thus grow at will, while that of the weights stays tied to the cards.</p>
+        </details>
+      </section>
+      <section id="foresta">
+        <h2>The vote of the sacks</h2>
+        <p>There remained the crowd. At the fair every competitor had looked at the same ox with different eyes. The clerk had only one bundle, and only one tree would come out of it. He put the eight cards into a sack, drew one, copied it, put it back and repeated this eight times. Some cards appeared two or three times, others were missing. A second sack gave yet another bundle.</p>
+        {{figura:sacchi}}
+        <p>From the first sack came the threshold of five notches, which was level with that of six and was chosen by lot. The second gave six and the third eight. For a new card the three judges vote.</p>
+        <p class="prompt">Predict the vote of the three judges at 7 and at 8 notches. Then find the readings on which they are unanimous.</p>
+        <figure class="panel lab" data-lesson="foresta">
+          <div class="strip">Three judges vote <span class="position"></span></div>
+          {{fotogramma:foresta}}
+          <div class="playground js"></div>
+          <figcaption>The thresholds are those of the three sacks. At 7 and at 8 notches two judges out of three choose Nereide-7.</figcaption>
+        </figure>
+        {{nota:foresta}}
+        <p>With eight cards the account can be made over all the possible sacks in which both stations appear. The thresholds of six and eight notches each collect 40.4% of the cases. The share of votes for Nereide-7 is 7.9% at six notches, 48.3% at seven, 51.7% at eight and 92.1% at nine. On the two disputed cards the crowd is split in half, and it is the most honest answer that bundle could give.</p>
+        {{figura:scrutinio}}
+        <details data-depth="2" open><summary>How many different cards in a sack</summary>
+          <p>A given card is missing from all eight draws with probability</p>
+          <div class="eq">(1 − 1/8)⁸ ≈ 0.344</div>
+          <p>On average a sack thus contains 5.25 different cards out of eight. With large bundles the probability approaches 1/e, about 37%. The cards left out serve as a test for the judge that has not seen them (<a href="{{fonte:murphy1}}">Murphy, § 18.3</a>).</p>
+        </details>
+      </section>
+      <section id="somiglianza">
+        <h2>Judges that resemble each other</h2>
+        <p>The director proposed to fill a thousand sacks. The clerk showed him that the gain would soon stop. The sacks all come from the same bundle, and judges taught on the same cards err together.</p>
+        <div class="formula-box"><div class="eq">Var = σ² [<button type="button" data-term="The correlation between the errors of two judges.">ρ</button> + (1 − ρ) / T]</div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
+        <p>If the errors are independent the variance of the mean decreases in proportion to the number T of judges. With a correlation of 0.3 a hundred judges bring it to 0.307 times that of a single one, and a hundred thousand would not go below 0.3. It is then better to make them less alike.</p>
+        <p>Leo Breiman added a second draw. At every question the tree may choose only among a few measures taken at random. A measure that would dominate all the first questions is thus missing for many trees, and others have a chance to speak. The method is called a <strong>random forest</strong> (<a href="{{fonte:breiman2001}}">Breiman, 2001</a> · <a href="{{fonte:murphy1}}">Murphy, § 18.4</a>).</p>
+        {{figura:bosco}}
+        <p>To test it the clerk simulated sixty bundles with six measures per card. A single tree, grown to the last card, misjudges about a third of the new cards. Sixty-four trees taught with the sacks go down to 27.9%, and with two random measures per question to 25.5%. Taken one by one these last trees are a little worse. Two of them, however, give the same answer in 61% of the cases, against 66%.</p>
+        <details data-depth="3"><summary>The variance of a common vote</summary>
+          <p>The variance of a sum of T estimates contains T variances σ² and T(T − 1) covariances ρσ². Dividing by T²</p>
+          <div class="eq">[T σ² + T (T − 1) ρ σ²] / T² = σ² [ρ + (1 − ρ)/T]</div>
+          <p>To copy the same tree a thousand times amounts to ρ = 1, and changes nothing. The formula concerns the variance. If all the trees are deceived in the same direction, the mean keeps the deception.</p>
+        </details>
+      </section>
+      <section id="boosting">
+        <h2>Learning from the previous error</h2>
+        <p>The judges of the forest work without speaking to one another. At the end of the eighties Michael Kearns and Leslie Valiant had asked a different question. If one can build a rule barely better than chance, can one derive from it a rule as good as one likes? Robert Schapire answered yes in 1990, with a procedure that turns attention back to the misjudged cards (<a href="{{fonte:schapire1990}}">Schapire, 1990</a>).</p>
+        <p>The clerk tried it with his eight cards, which at the start all weighed 1/8. The first question, at six notches, misjudges only the card with eight. It is then given half of the total weight, and the next question can no longer ignore it. At eight notches it is judged rightly and the one with seven is misjudged, which in turn receives half the weight.</p>
+        {{figura:cartellini}}
+        <details data-depth="2" open><summary>Why exactly half</summary>
+          <p>With a share ε of misjudged cards, each weighted, the weight of the misjudged is multiplied by √((1 − ε)/ε) and that of the others by the inverse. The two sums become equal.</p>
+          <div class="eq">ε √((1 − ε)/ε) = (1 − ε) √(ε/(1 − ε)) = √(ε (1 − ε))</div>
+          <p>In the first move ε = 1/8. The card with eight goes from 1/8 to 1/2, the other seven from 1/8 to 1/14. The next question, if it answered like the previous one, would err one time in two (<a href="{{fonte:murphy1}}">Murphy, § 18.5.3</a>).</p>
+        </details>
+        <p>A more recent version keeps the weights equal and looks at the distance from the answer. Every card is assigned a score F, and σ(F) is the probability of Nereide-7. What is missing from certainty is the <strong>residual</strong>. The new tree learns to predict the residuals and a part of its answer is added to the score (<a href="{{fonte:murphy1}}">Murphy, § 18.5.5</a>).</p>
+        <div class="formula-box"><div class="eq">F′ = F + <button type="button" data-term="The step. Only a part of the correction proposed.">η</button> (<button type="button" data-term="The residual, with y equal to one for Nereide-7 and to zero for Helion-9.">y − p</button>) &nbsp;&nbsp; p = σ(F)</div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
+        <p class="prompt">Follow a card from Nereide-7 with step one. Explain why every correction is smaller than the previous one, and try doubling the step.</p>
+        <figure class="panel lab" data-lesson="boosting">
+          <div class="strip">Four corrections to a card <span class="position"></span></div>
+          {{fotogramma:boosting}}
+          <div class="playground js"></div>
+          <figcaption>With step one the cost goes from 1 to 0.684 bits at the first correction and to 0.390 at the third.</figcaption>
+        </figure>
+        {{nota:boosting}}
+      </section>
+      <section id="arresto">
+        <h2>The sixteenth correction</h2>
+        <p>On the whole bundle every tree has a single question, and each of the two groups receives the mean of its own residuals. For fifteen corrections the questions fall at six or at eight notches, never at seven. The two disputed cards always receive the same score, and their probability stays close to one half. The cost falls from 1 to 0.339 bits per card, and since the two bundles are indistinguishable to that rule it holds for both.</p>
+        {{figura:arresto}}
+        <p>At the sixteenth correction the question falls at seven notches. The two cards are separated and the first bundle no longer contains errors. In the second both become wrong. After sixty corrections the cost has fallen to 0.177 bits on the first and risen to 0.505 on the second. It is once more the tree with three questions, rebuilt in small steps.</p>
+        <p>The forest reduces the variability of its judges, this method the rigidity of trees that are too simple (<a href="{{fonte:murphy1}}">Murphy, § 18.5</a>). To add trees to a forest does no harm. The corrections need a stop, decided with cards that have taken no part in the corrections.</p>
+      </section>
+      <section id="regole">
+        <h2>Six rules and two bundles</h2>
+        <p>The clerk gathered the rules in a table and counted the errors on the two bundles. He hoped to draw a ranking from it.</p>
+        <div class="sheet"><table>
+          <thead><tr><th scope="col">Rule</th><th scope="col">First bundle</th><th scope="col">Second bundle</th></tr></thead><tbody>
+          <tr><th scope="row">Three questions</th><td>0</td><td>2</td></tr>
+          <tr><th scope="row">One threshold, six notches</th><td>1</td><td>1</td></tr>
+          <tr><th scope="row">Largest margin, 7.5</th><td>2</td><td>0</td></tr>
+          <tr><th scope="row">All the sacks</th><td>2</td><td>0</td></tr>
+          <tr><th scope="row">Fifteen corrections</th><td>1</td><td>1</td></tr>
+          <tr><th scope="row">Sixteen corrections</th><td>0</td><td>2</td></tr>
+          </tbody></table></div>
+        <p>The sum was always two. The two bundles differed only because the disputed cards had exchanged stations, and a rule that pronounces on them, whichever way it does so, misjudges two out of four. By counting errors those two bundles prefer no rule.</p>
+        <p>The account in bits tells them apart. The best forecast for a card with seven or with eight notches is one half, and the four disputed cards then cost four bits. The sacks spend 4.003. The tree with three questions, sure of itself in the first bundle, in the second declares impossible what has happened, and its cost has no limit.</p>
+        <p>The clerk adopted the threshold of 7.5 and added a line to it. “Between seven and eight notches, ask the keeper.”</p>
+      </section>
+      <section id="verifica">
+        <h2>Exercises on boundaries</h2>
+        <div class="quiz" data-hint="Look only at the two cards nearest to the boundary.">
+          <h3>I. A prudent threshold</h3>
+          <p>One group has readings 1 and 2, the other 8 and 12. What is the largest margin?</p>
+          <div class="tools js"><button data-ok>3</button><button>5</button><button>6</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Worked solution</summary><p>The best threshold is 5, halfway between 2 and 8, and is 3 away from both. See <a href="#svm">the space between the cards</a>.</p></details>
+        </div>
+        <div class="quiz" data-hint="The hinge is max (0, 1 − y f).">
+          <h3>II. Inside the band</h3>
+          <p>A card judged rightly has y f(x) = 0.4. What does it pay with the hinge?</p>
+          <div class="tools js"><button>0</button><button data-ok>0.6</button><button>1.4</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Worked solution</summary><p>It pays 1 − 0.4 = 0.6. It stands on the right side and <a href="#contese">inside the band</a>.</p></details>
+        </div>
+        <div class="quiz" data-hint="Substitute in the formula for the variance.">
+          <h3>III. Ten judges</h3>
+          <p>Ten trees have errors with correlation 0.5. To what fraction do they reduce the variance of a single one?</p>
+          <div class="tools js"><button>To 0.1 times</button><button>To 0.5 times</button><button data-ok>To 0.55 times</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Worked solution</summary><p>0.5 + 0.5/10 = 0.55. With infinitely many trees one would reach <a href="#somiglianza">0.5</a>.</p></details>
+        </div>
+        <div class="quiz" data-hint="The misjudged cards must weigh as much as all the others.">
+          <h3>IV. The weight of a mistake</h3>
+          <p>Five cards weigh 1/5 each and the first question misjudges one. How much does one of the four judged rightly weigh now?</p>
+          <div class="tools js"><button data-ok>1/8</button><button>1/5</button><button>1/4</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Worked solution</summary><p>The misjudged card receives half the weight, and the four others <a href="#boosting">share the other half</a>.</p></details>
+        </div>
+        <div class="row js"><output id="score">0 of 4 solved</output><button id="retry">Retry exercises</button></div>
+      </section>
+      <section id="letture">
+        <h2>A problem and the sources</h2>
+        <div class="bridge">
+          <h3>The sack without disputes</h3>
+          <p>Find the probability that neither of the two disputed cards appears in a sack of eight draws. Decide which thresholds are then level, supposing that the cards with six and nine notches are both there, and what share of those judges votes for Nereide-7 at seven notches.</p>
+          <details><summary>Compare your reasoning</summary><p>The probability is (6/8)⁸, about 10.0%. Between 6 and 9 notches no card is left, and the thresholds of 6, 7 and 8 all give a complete gain. If one is drawn by lot, at seven notches only those with threshold 6 vote for Nereide-7, that is a third. At eight notches two thirds vote for Nereide-7.</p></details>
+          <p><a href="../mathematica/#voce-margine">Glossary entry</a> · <a href="../strutture/#laboratorio">The tree with two leaves</a> · <a href="../macchina/#alberi">Move the threshold</a></p>
+        </div>
+        <h3>Historical notes and further reading</h3>
+        <p>The figures of the Plymouth competition are those printed in 1907. Kenneth Wallis has re-examined Galton’s worksheets and found in them a central estimate of 1208 pounds, a true weight of 1197 and a mean of the estimates again of 1197 (<a href="{{fonte:wallis2014}}">Wallis, 2014</a>). Of the 1992 article on the digits a copy with many illegible figures was consulted, and for this reason its measured errors are not reported. The cards, the keepers and the simulated bundles are constructions of Eidra.</p>
+        <ul class="sources">
+          <li><a href="{{fonte:galton1907}}">F. Galton · <i>Vox Populi</i> (1907)</a>. The tickets of the competition and the table of centiles.</li>
+          <li><a href="{{fonte:wallis2014}}">K. F. Wallis · <i>Revisiting Francis Galton’s Forecasting Competition</i> (2014)</a>. The account done again on the original sheets.</li>
+          <li><a href="{{fonte:schapire1990}}">R. E. Schapire · <i>The Strength of Weak Learnability</i> (1990)</a>. The answer to the question of Kearns and Valiant.</li>
+          <li><a href="{{fonte:boser1992}}">B. E. Boser, I. M. Guyon, V. N. Vapnik · <i>A Training Algorithm for Optimal Margin Classifiers</i> (1992)</a>. The largest margin, the kernels and the handwritten digits.</li>
+          <li><a href="{{fonte:breiman2001}}">L. Breiman · <i>Random Forests</i> (2001)</a>. The two draws, of cases and of measures. It is followed here through Murphy.</li>
+          <li><a href="{{fonte:murphy1}}">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. § 17.3 on margins, §§ 18.2–18.5 on sacks, forests and corrections.</li>
+          <li><a href="{{fonte:mackay}}">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Chapter 41 on a network that states its own uncertainty, chapter 44 on the complexity of a model.</li>
+        </ul>
+        <p><a href="#inizio">Back to the top</a> · <a href="../#libro">Book contents</a></p>
+        <nav class="step-nav" aria-label="Chapters"><a href="../mathematica/">Mathematica</a><a class="button primary" href="../proiezioni/">02 · Projections and mixtures</a></nav>
+      </section>
+    </article>
+  </div>

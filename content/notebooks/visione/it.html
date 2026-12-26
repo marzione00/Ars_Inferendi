@@ -1,0 +1,197 @@
+<meta name="description" content="Come un filtro di due pesi trova un bordo ovunque si trovi, perché uno strato in più può guastare una rete e quanto resta di un’immagine ridotta a un numero.">
+<header class="cover">
+    <div>
+      <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; <a href="../#quaderni">Quaderni</a> &nbsp; / &nbsp; 03</p>
+      <h1>Come vede<br><em>una rete</em></h1>
+      <p class="ask">Quaderni di Mneme · Le fotocellule del molo</p>
+      <p class="lead">Lungo il molo di Nereide-7 una fila di fotocellule doveva avvertire la vedetta dell’arrivo di una nave. Accendersi o spegnersi non bastava, perché di sera si spegnevano tutte.</p>
+      <div class="tools"><a class="button primary" href="#lettura">Inizia a leggere</a><a class="button" href="#cnn">Vai al laboratorio</a></div>
+    </div>
+    <figure class="clima">
+      <img src="tavola.svg" width="640" height="286" alt="Tre stadi in fila. Una griglia in parte illuminata, il filtro di due pesi e la colonna in cui trova il bordo.">
+      <figcaption><div><strong>Una griglia di luci</strong><span>Ciò che arriva alle fotocellule</span></div><div><strong>Una colonna sola</strong><span>Dove la luce cambia</span></div></figcaption>
+    </figure>
+  </header>
+  <div class="reading-grid">
+    <aside class="rail" aria-label="Navigazione del capitolo">
+      <details class="index" open>
+        <summary><span class="long-title">In questo capitolo</span><span class="short-title">Indice</span></summary>
+        <nav aria-label="Indice">
+          <a href="#lettura">Il bordo di un vetrino</a>
+          <a href="#cnn">Due pesi per tutto il molo</a>
+          <a href="#filtro">Un filtro che si forma da solo</a>
+          <a href="#posto">Dove e che cosa</a>
+          <a href="#profondita">Quando gli strati sono troppi</a>
+          <a href="#resnet">La copia e la correzione</a>
+          <a href="#autoencoder">Due letture e un numero</a>
+          <a href="#attracco">La posizione di una nave</a>
+          {{indice-misure}}
+          <a href="#verifica">Esercizi</a>
+          <a href="../mathematica/">Mathematica</a>
+          <a href="../mathematica/#glossario">Glossario</a>
+          <a href="#letture">Per approfondire</a>
+        </nav>
+      </details>
+      {{preferenze}}
+    </aside>
+    <article>
+      <noscript><p>Puoi leggere il testo, le formule e le soluzioni anche senza JavaScript. Per muovere i diagrammi e avviare gli esperimenti, attivalo nel browser.</p></noscript>
+
+      <section id="lettura">
+        <h2>Il bordo di un vetrino</h2>
+        <p>Verso la fine degli anni Cinquanta David Hubel e Torsten Wiesel cercavano di capire a che cosa rispondessero le cellule della corteccia visiva di un gatto. Proiettavano sulla retina macchie chiare e scure, e da un mese non ottenevano quasi nulla. Un giorno, dopo ore di silenzio, una cellula cominciò a scaricare con violenza mentre inserivano un vetrino nel proiettore. La macchia dipinta non c’entrava. Il bordo del vetro gettava una sottile linea d’ombra, e la cellula rispondeva a quella linea soltanto se aveva una certa inclinazione (<a href="{{fonte:hubel1981}}">Hubel, 1981</a>).</p>
+        <p>La zona della retina da cui dipende una cellula si chiama <strong>campo recettivo</strong>. Nelle cellule che Hubel e Wiesel dissero semplici è diviso in strisce parallele, alcune delle quali eccitano e altre inibiscono. Una luce diffusa le tocca tutte e non produce effetto. Una barra che coincida con una striscia sola ne produce molto.</p>
+        {{figura:fessura}}
+        <p>Il porto di Nereide-7 aveva installato una fila di fotocellule lungo il molo. Quando uno scafo passava davanti alle prime, queste restavano in ombra. La vedetta voleva sapere dove cominciasse la nave. Di sera, con una luce più debole, le soglie fissate al mattino segnalavano navi dappertutto. L’officina decise di confrontare ogni fotocellula con la vicina.</p>
+      </section>
+      <section id="cnn">
+        <h2>Due pesi per tutto il molo</h2>
+        <p>Sei fotocellule danno cinque coppie di vicine. Per ciascuna si sottrae la lettura di sinistra da quella di destra. Dove la luce è uniforme il risultato è zero, qualunque sia l’ora. Dove finisce l’ombra vale uno.</p>
+        <div class="formula-box"><div class="eq">uⱼ = <button type="button" data-term="Il peso della fotocellula di sinistra, qui −1. È lo stesso per tutte le coppie.">w₁</button> xⱼ + <button type="button" data-term="Il peso della fotocellula di destra, qui +1.">w₂</button> xⱼ₊₁</div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
+        <p class="prompt">Sposta il bordo dell’ombra e prevedi quale delle cinque uscite si accenderà.</p>
+        <figure class="panel lab" data-lesson="cnn">
+          <div class="strip">Cinque coppie e un bordo <span class="position"></span></div>
+          {{fotogramma:cnn}}
+          <div class="playground js"></div>
+          <figcaption>Con tre colonne in ombra si accende la terza uscita. La stessa coppia di pesi è stata usata cinque volte.</figcaption>
+        </figure>
+        {{nota:cnn}}
+        <p>L’operazione si chiama <strong>convoluzione</strong>, e le reti che la usano reti convoluzionali, in sigla <strong>CNN</strong> (<a href="{{fonte:murphy1}}">Murphy, § 14.2.1</a>). Uno strato qualunque da sei ingressi a cinque uscite avrebbe trenta pesi. Qui sono due, e ciò che si impara in un punto del molo vale per tutti gli altri.</p>
+        {{figura:cnn}}
+        <p>Sovrapponendo nove file l’officina ottenne una griglia. Lo stesso filtro, fatto scorrere lungo le righe e poi lungo le colonne, disegna due mappe. Su 144 fotocellule lo scafo della figura ne oscura 57, mentre i salti da una colonna alla vicina sono 16 e quelli da una riga alla vicina 28.</p>
+        {{figura:carena}}
+        <details data-depth="2" open><summary>Quanto si risparmia su un’immagine</summary>
+          <p>Il primo strato di LeNet, la rete per cifre scritte a mano pubblicata da Yann LeCun e altri nel 1998, applica sei filtri di lato cinque a un’immagine di 28 × 28 (<a href="{{fonte:murphy1}}">Murphy, § 14.3.1</a>). Con una costante per filtro i numeri da imparare sono 6 · (25 + 1) = 156.</p>
+          <p>Collegando ogni punto dell’immagine a ognuna delle 6 · 784 = 4.704 risposte ne servirebbero 3.692.640.</p>
+        </details>
+        <details data-depth="3"><summary>Lo spostamento e la risposta</summary>
+          <p>Sia S l’operazione che sposta una fila infinita di una cella, (Sx)ⱼ = xⱼ₋₁, e C il filtro. Allora</p>
+          <div class="eq">(C S x)ⱼ = w₁ xⱼ₋₁ + w₂ xⱼ = (C x)ⱼ₋₁ = (S C x)ⱼ</div>
+          <p>Prima spostare e poi filtrare equivale a filtrare e poi spostare. Con pesi diversi da cella a cella l’uguaglianza cadrebbe. Su una fila finita vale lontano dalle estremità. I matematici chiamano convoluzione un’operazione che percorre il filtro all’indietro. Le reti usano di solito questa, senza ribaltarlo, e poiché i pesi si imparano la differenza è di soli nomi.</p>
+        </details>
+      </section>
+      <section id="filtro">
+        <h2>Un filtro che si forma da solo</h2>
+        <p>I valori −1 e +1 li aveva scelti il capo officina. La vedetta domandò se la macchina avrebbe potuto trovarli. Si presero le cinque posizioni possibili del bordo, e per ciascuna si indicò soltanto quale uscita dovesse accendersi. I pesi partivano da 0,3 e 0,2.</p>
+        {{figura:apprendista}}
+        <p>Ogni correzione segue il <a href="../generazione/">gradiente</a> dell’errore quadratico, sommato su tutte le coppie perché il peso è comune. Dopo venti correzioni i pesi sono −0,81 e 0,85, dopo sessanta −0,995 e 0,996. Il filtro delle differenze è la sola coppia di pesi che dia sempre la risposta richiesta.</p>
+        <p>Qualcosa di simile può avvenire anche senza un maestro. Ralph Linsker mostrò nel 1986 che una rete a strati, con collegamenti locali e la <a href="../proiezioni/#oja">regola di Hebb</a>, sviluppa da segnali casuali prima unità sensibili a macchie circondate da un anello contrario, poi unità sensibili a barre inclinate. Il modello non pretende di riprodurre la corteccia. Prova che pochi vincoli bastano a far nascere campi di quella forma (<a href="{{fonte:floreano}}">Floreano e Mattiussi, § 3.7.2</a>).</p>
+      </section>
+      <section id="posto">
+        <h2>Dove e che cosa</h2>
+        <p>Per la sirena del porto bastava sapere se una nave ci fosse. La posizione non interessava. L’officina prese il massimo delle cinque uscite.</p>
+        {{figura:posti}}
+        <p>Le cinque uscite seguono il bordo quando si sposta, e chi le legge può ritrovarlo. Il loro massimo resta uguale. L’operazione si chiama <i>pooling</i> (<a href="{{fonte:murphy1}}">Murphy, § 14.2.2</a>). Hubel e Wiesel avevano trovato anche cellule, dette complesse, che rispondono a una linea della giusta inclinazione in qualunque punto del loro campo. La somiglianza fra i due strati della rete e i due tipi di cellule è stata spesso notata. È una somiglianza di funzione.</p>
+        <p>Mettendo in fila più strati ogni unità vede una zona sempre più ampia. Con filtri larghi tre celle una unità del terzo strato dipende da sette ingressi. Può così rispondere alla disposizione di più bordi, a uno spigolo o a un fumaiolo.</p>
+        {{figura:vista}}
+        <p>Che cosa si perda con il massimo dipende da chi leggerà il risultato. L’<a href="#pooling">esperimento con le dodici cartoline</a> lo misura in bit. Per i campi recettivi parzialmente sovrapposti si veda anche <a href="{{fonte:floreano}}">Floreano e Mattiussi, § 3.5</a>.</p>
+      </section>
+      <section id="profondita">
+        <h2>Quando gli strati sono troppi</h2>
+        <p>Se tre strati vedono più lontano di uno, trenta dovrebbero vedere più lontano di tre. Nel 2015 Kaiming He e tre colleghi di Microsoft confrontarono due reti dello stesso genere, una di 20 strati e una di 56. La più profonda aveva un errore maggiore sulle immagini nuove e anche su quelle con cui era stata addestrata (<a href="{{fonte:res}}">He e altri, 2015</a>).</p>
+        <p>Era un fatto strano. La rete di 56 strati potrebbe imitare quella di 20, purché i 36 strati in più si limitino a copiare ciò che ricevono. Se fa peggio sugli stessi esempi, vuol dire che non riesce a trovare quella copia.</p>
+        <p>L’officina ripeté la prova in piccolo, con reti di sei unità per strato che dovevano riprodurre una curva su sedici punti. Dopo duecento correzioni il costo mediano era di 0,018 con cinque strati e di 0,120 con quaranta.</p>
+        {{figura:torre}}
+        <p>La via azzurra è il rimedio proposto da He e dai suoi colleghi. Con quaranta strati il costo scende a 0,0002.</p>
+      </section>
+      <section id="resnet">
+        <h2>La copia e la correzione</h2>
+        <p>Copiare è difficile per uno strato che ricalcola tutto da capo. Si può allora consegnargli la copia già fatta e chiedergli soltanto la correzione. L’uscita è la somma dell’ingresso e di ciò che il ramo ha calcolato. Un blocco di questo genere si chiama <strong>residuo</strong>, e la rete <strong>ResNet</strong> (<a href="{{fonte:murphy1}}">Murphy, § 14.3.4</a>).</p>
+        {{figura:scorciatoia}}
+        <div class="formula-box"><div class="eq">y = <button type="button" data-term="La copia dell’ingresso, che non attraversa alcun peso.">x</button> + <button type="button" data-term="La correzione calcolata dal ramo.">F(x)</button> &nbsp;&nbsp; dy/dx = 1 + F′(x)</div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
+        <p>Con F nulla il blocco non fa niente, e uno strato inutile smette di essere dannoso. Il vantaggio maggiore è nel <a href="../generazione/">viaggio di ritorno</a>. L’errore che risale la rete trova in ogni blocco una strada con derivata uno.</p>
+        <p class="prompt">Metti k a zero, poi a −1. Stabilisci in quale caso l’errore non possa più risalire.</p>
+        <figure class="panel lab" data-lesson="resnet">
+          <div class="strip">Un ramo e una somma <span class="position"></span></div>
+          {{fotogramma:resnet}}
+          <div class="playground js"></div>
+          <figcaption>Con il ramo spento l’uscita è uguale all’ingresso, 2, e la derivata è uno.</figcaption>
+        </figure>
+        {{nota:resnet}}
+        <details data-depth="2" open><summary>Quaranta strati in salita</summary>
+          <p>In reti con pesi estratti a caso, larghe trentadue unità, abbiamo misurato quanto resti dell’errore risalendo gli strati. Senza la via diretta dopo venti strati ne rimane la metà e dopo quaranta il 6,5%. Con la via diretta, e rami attenuati di un fattore 1/√40, dopo quaranta strati vale 1,21 volte quello di partenza (<a href="{{fonte:murphy1}}">Murphy, § 13.4.4</a>).</p>
+        </details>
+        <details data-depth="3"><summary>Quanti sentieri contiene una rete residua</summary>
+          <p>Con vettori la derivata di un blocco è la matrice I + J, dove J raccoglie le derivate del ramo. Per tre blocchi in fila</p>
+          <div class="eq">(I + J₃)(I + J₂)(I + J₁) = I + J₁ + J₂ + J₃ + J₂J₁ + J₃J₁ + J₃J₂ + J₃J₂J₁</div>
+          <p>L’errore risale per otto sentieri, uno per ogni scelta dei rami da percorrere, e uno di essi non ne percorre alcuno. Con L blocchi sono 2ᴸ. La somma può ancora annullarsi, come fa nel laboratorio con k = −1.</p>
+        </details>
+        <p>La stessa via diretta attraversa i blocchi del <a href="../transformer/#blocco">Transformer</a>. Nella <a href="../memoria/#lstm">cella di memoria</a> una somma analoga aveva permesso all’errore di risalire il tempo.</p>
+      </section>
+      <section id="autoencoder">
+        <h2>Due letture e un numero</h2>
+        <p>Il faro chiese le immagini del molo, e la linea ne concedeva poche cifre. Il contabile propose di stringere la rete nel mezzo. Una prima parte riduce le letture a pochi numeri, una seconda le ricostruisce. Il maestro è l’immagine stessa, che si confronta con la propria copia. Una rete così addestrata si chiama <strong>autoencoder</strong>.</p>
+        <p class="prompt">Porta la seconda lettura a 2, poi a 6. Individua le coppie per le quali un numero solo basta.</p>
+        <figure class="panel lab" data-lesson="autoencoder">
+          <div class="strip">Una media e il suo ritorno <span class="position"></span></div>
+          {{fotogramma:autoencoder}}
+          <div class="playground js"></div>
+          <figcaption>Le letture 2 e 6 diventano 4, e al ritorno sono 4 e 4. L’errore quadratico medio è 4.</figcaption>
+        </figure>
+        {{nota:autoencoder}}
+        {{figura:strozzatura}}
+        <p>Quando le due parti sono lineari la rete migliore proietta sulle prime <a href="../proiezioni/#pca">componenti principali</a>, e non vi si guadagna nulla rispetto alla PCA (<a href="{{fonte:murphy1}}">Murphy, § 20.3.1</a>). Il vantaggio comincia quando fra ingresso e codice vi sono confronti e soglie.</p>
+      </section>
+      <section id="attracco">
+        <h2>La posizione di una nave</h2>
+        <p>Il contabile lo provò con sedici fotocellule e uno scafo che ne oscura le prime k, da nessuna a tutte. Le immagini possibili sono 17, e per descriverne una basta dire k. Le componenti principali non lo sanno. Con un numero lasciano perduto il 38,8% della varianza, con due il 23,4% e con otto ancora il 5,4%.</p>
+        {{figura:attracco}}
+        <p>Le diciassette immagini stanno su una linea che si piega di continuo in uno spazio a sedici dimensioni, e nessun piano di poche dimensioni la contiene. Una rete può seguirla. Le basta contare le celle in ombra all’andata e, al ritorno, confrontare quel numero con sedici soglie.</p>
+        <p>Se le posizioni sono equiprobabili, k vale log₂ 17, circa 4,09 bit, contro le sedici cifre dell’immagine. Un numero reale potrebbe contenerne quante se ne vogliono, e per parlare di risparmio occorre stabilire con quale precisione lo si spedisca. Il <a href="../sintesi/#vae">quaderno seguente</a> riprende da qui.</p>
+      </section>
+      {{misure}}
+      <section id="verifica">
+        <h2>Esercizi sul molo</h2>
+        <div class="quiz" data-hint="Sottrai ogni lettura dalla sua vicina di destra.">
+          <h3>I. Quattro letture</h3>
+          <p>Il filtro [−1, +1] scorre sulle letture 2, 2, 5, 5. Quali uscite dà?</p>
+          <div class="tools js"><button data-ok>0, 3, 0</button><button>2, 5, 5</button><button>4, 7, 10</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Soluzione ragionata</summary><p>Le differenze sono 2 − 2, 5 − 2 e 5 − 5. Una <a href="#cnn">luce comune</a> scompare.</p></details>
+        </div>
+        <div class="quiz" data-hint="Pensa a che cosa accade al massimo.">
+          <h3>II. La nave avanza</h3>
+          <p>Il bordo si sposta di una cella e resta davanti alle fotocellule. Che cosa cambia nel massimo delle uscite?</p>
+          <div class="tools js"><button data-ok>Nulla</button><button>Si sposta di una cella</button><button>Raddoppia</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Soluzione ragionata</summary><p>Si sposta l’uscita accesa. Il <a href="#posto">massimo</a> vale sempre uno.</p></details>
+        </div>
+        <div class="quiz" data-hint="Le derivate dei due blocchi si moltiplicano.">
+          <h3>III. Due blocchi</h3>
+          <p>Due blocchi residui in fila hanno F(x) = −0,25 x. Quanto vale la derivata complessiva?</p>
+          <div class="tools js"><button>0,0625</button><button>0,5</button><button data-ok>0,5625</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Soluzione ragionata</summary><p>Ogni blocco ha derivata 0,75, e 0,75² = 0,5625. Senza la <a href="#resnet">copia</a> resterebbe 0,0625.</p></details>
+        </div>
+        <div class="quiz" data-hint="Il codice è la media.">
+          <h3>IV. Al ritorno</h3>
+          <p>Le letture 1 e 5 passano per la loro media. Quanto vale l’errore quadratico medio della copia?</p>
+          <div class="tools js"><button>2</button><button data-ok>4</button><button>8</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Soluzione ragionata</summary><p>Il codice è 3 e ciascuna lettura è sbagliata di 2. La <a href="#autoencoder">media dei quadrati</a> è 4.</p></details>
+        </div>
+        <div class="row js"><output id="score">0 di 4 risolti</output><button id="retry">Ripeti gli esercizi</button></div>
+      </section>
+      <section id="letture">
+        <h2>Un problema e le fonti</h2>
+        <div class="bridge">
+          <h3>Quanti strati per vedere una nave</h3>
+          <p>Una nave occupa 28 celle. Trovare quanti strati con filtri larghi tre celle occorrano perché una sola unità dipenda da tutte. Ripetere il conto se dopo ogni strato si conserva il massimo di ogni coppia di celle.</p>
+          <details><summary>Confronta il ragionamento</summary><p>Ogni strato allarga la vista di due celle, e dopo L strati è 1 + 2L. Per arrivare a 28 ne servono 14. Con il dimezzamento un passo del secondo strato vale due celle, uno del terzo quattro, uno del quarto otto. La vista diventa 3, 4, 8, 10, 18, 22 e 38, contando filtri e massimi a turno. Bastano quattro strati.</p></details>
+          <p><a href="../mathematica/#voce-jacobiana">Termine nel glossario</a> · <a href="../strati/">Due domande prima della risposta</a> · <a href="../macchina/#cnn">Il filtro nella macchina</a></p>
+        </div>
+        <h3>Note storiche e letture</h3>
+        <p>Il racconto del vetrino segue la lezione tenuta da Hubel per il premio Nobel. La figura con la barra che ruota è un calcolo su un campo disegnato da noi e non riproduce misure. Del confronto fra 20 e 56 strati si riporta soltanto il verso, che gli autori osservarono su piccole immagini a colori. Le reti di sei unità, le fotocellule e lo scafo appartengono a Eidra.</p>
+        <ul class="sources">
+          <li><a href="{{fonte:hubel1981}}">D. H. Hubel · <i>Evolution of Ideas on the Primary Visual Cortex</i> (1981)</a>. Il vetrino, le cellule semplici e le complesse.</li>
+          <li><a href="{{fonte:hubel1959}}">D. H. Hubel, T. N. Wiesel · <i>Receptive Fields of Single Neurones in the Cat’s Striate Cortex</i> (1959)</a>. L’articolo originale, qui citato attraverso la lezione.</li>
+          <li><a href="{{fonte:res}}">K. He e altri · <i>Deep Residual Learning for Image Recognition</i> (2015)</a>. Le reti troppo profonde e la via diretta.</li>
+          <li><a href="{{fonte:murphy1}}">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. §§ 14.2–14.3 per i filtri, § 13.4.4 per la via diretta, § 20.3 per gli autoencoder.</li>
+          <li><a href="{{fonte:floreano}}">D. Floreano, C. Mattiussi · <i>Bio-Inspired Artificial Intelligence</i></a>. § 3.5 per le codifiche distribuite, § 3.7.2 per la rete di Linsker.</li>
+          <li><a href="{{fonte:dl}}">I. Goodfellow, Y. Bengio, A. Courville · <i>Deep Learning</i></a>. Capitolo 9 per le reti convoluzionali.</li>
+        </ul>
+        <p><a href="#inizio">Torna all’inizio</a> · <a href="../#libro">Indice del libro</a></p>
+        <nav class="step-nav" aria-label="Capitoli"><a href="../proiezioni/">02 · Proiezioni e miscele</a><a class="button primary" href="../sintesi/">04 · Imparare a generare</a></nav>
+      </section>
+    </article>
+  </div>

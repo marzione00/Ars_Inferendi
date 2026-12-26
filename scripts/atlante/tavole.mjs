@@ -114,6 +114,29 @@ function picture(path, k, p) {
       (k === 2 ? rep(2, (i) => ring((i * 2 - 1) * 37, 0, 2, 32, 'none', i ? amber : ice, 2)) : '')
     );
   }
+  if (path === 'selezione') {
+    // Tre file di fori. Le due scelte sono intere, il figlio prende ora dall'una ora dall'altra.
+    const from = [0, 1, 1, 0, 1, 0];
+    return (
+      pad +
+      rep(k === 1 ? 2 : k ? 1 : 4, (i) =>
+        rep(6, (j) => {
+          const y = (i - (k === 1 ? 0.5 : k ? 0 : 1.5)) * (k === 1 ? 60 : 32);
+          const on = k === 0 ? (i * 5 + j * 3 + i * j) % 4 < 2 : true;
+          const own = k === 2 ? from[j] : k === 1 ? i : (i + j) % 2;
+          return box(
+            (j - 3) * 22,
+            y - 12,
+            0,
+            20,
+            24,
+            on ? 22 : 5,
+            on ? (own ? 'sun' : 'cyan') : 'plate',
+          );
+        }),
+      )
+    );
+  }
   if (path === 'mathematica') {
     const heights = [
       [8, 30, 65, 30, 8],
@@ -150,6 +173,7 @@ const marks = {
   visione: ['x', '[−1, +1]', 'u'],
   sintesi: ['xₜ', 'ε̂', 'x̂₀'],
   azioni: ['s', 'a', 's′'],
+  selezione: ['x₁ … xₙ', 'x · y', 'z'],
 };
 export function cover({ path, title }) {
   let art = '';

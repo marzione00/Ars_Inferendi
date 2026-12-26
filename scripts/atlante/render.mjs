@@ -94,17 +94,7 @@ const terms = {
   ottimizzazione: 'grad',
   logaritmi: 'sorpresa',
   statistica: 'posteriore',
-  svm: 'margine',
-  foresta: 'varianza',
-  boosting: 'sigmoide',
   cnn: 'vettore',
-  resnet: 'jacobiana',
-  autoencoder: 'mse',
-  vae: 'kl',
-  gan: 'incrociata',
-  diffusione: 'mse',
-  qlearning: 'ritorno',
-  policy: 'policy',
 };
 function concept(id) {
   const [key, it, en, symbol] = glossary.find(([key]) => key === terms[id]);

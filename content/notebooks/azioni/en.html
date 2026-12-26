@@ -1,0 +1,211 @@
+<meta name="description" content="The credit of a choice when the prize comes late. How a piece of news climbs back to the first decision, and why it pays to try even what seems worse.">
+<header class="cover">
+    <div>
+      <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; <a href="../#quaderni">Notebooks</a> &nbsp; / &nbsp; 05</p>
+      <h1>Learning<br><em>to choose</em></h1>
+      <p class="ask">Notebooks of Mneme · The mail boat</p>
+      <p class="lead">The mail boat of Nereide-7 chose its route every morning and counted the parcels delivered in the evening. Nobody could tell it which of its choices had been the good one.</p>
+      <div class="tools"><a class="button primary" href="#lettura">Start reading</a><a class="button" href="#qlearning">Open the lab</a></div>
+    </div>
+    <figure class="clima">
+      <img src="tavola.svg" width="640" height="286" alt="Three stages in a row. A position, the move chosen and the position that follows.">
+      <figcaption><div><strong>State</strong><span>Where one is</span></div><div><strong>Action</strong><span>What one chooses</span></div></figcaption>
+    </figure>
+  </header>
+  <div class="reading-grid">
+    <aside class="rail" aria-label="Chapter navigation">
+      <details class="index" open>
+        <summary><span class="long-title">In this chapter</span><span class="short-title">Contents</span></summary>
+        <nav aria-label="Contents">
+          <a href="#lettura">A machine of boxes</a>
+          <a href="#merito">To whom the credit belongs</a>
+          <a href="#qlearning">Two routes</a>
+          <a href="#corridoio">The news climbs upstream</a>
+          <a href="#esplorare">What has not been tried</a>
+          <a href="#ottimismo">The highest of the wrong numbers</a>
+          <a href="#policy">A knob for choosing</a>
+          <a href="#riferimento">The prize and the expectation</a>
+          <a href="#critico">The actor and the critic</a>
+          <a href="#verifica">Exercises</a>
+          <a href="../mathematica/">Mathematica</a>
+          <a href="../mathematica/#glossario">Glossary</a>
+          <a href="#letture">Further reading</a>
+        </nav>
+      </details>
+      {{preferenze}}
+    </aside>
+    <article>
+      <noscript><p>You can read the text, formulas and solutions without JavaScript. Enable it in your browser to animate the diagrams and run the experiments.</p></noscript>
+
+      <section id="lettura">
+        <h2>A machine of boxes</h2>
+        <p>In 1961 Donald Michie built a machine that learned the game of noughts and crosses with matchboxes. Every box had a position drawn on it. Inside were coloured beads, one colour for each possible move. To play one looked for the box of the position, shook it and made the move indicated by the bead that came out. When the game was over one went back to the boxes used. After a victory three beads of the colour played were added, after a draw one. After a defeat the bead that had come out was lost (<a href="{{fonte:michie1963}}">Michie, 1963</a>).</p>
+        <p>Michie called it MENACE. It had been given no rule of strategy, and nobody told it which move had decided the game. The beads of the first move were four per colour, those of the last only one. The same prize changed the first box little and the last a great deal.</p>
+        {{figura:scatole}}
+        <p>We have rebuilt the machine in a program and made it play against an attentive opponent, who wins when he can and blocks when he must. In the first twenty games it loses 66 times in a hundred. Between the three hundred and eightieth and the four hundredth the defeats are 34, and the victories have gone from 7 to more than 32.</p>
+        {{figura:partite}}
+        <details data-depth="2" open><summary>How many boxes are needed</summary>
+          <p>The machine moves first and therefore finds the grid with nine, seven, five or three free squares. Counting only once the positions obtained from one another by turning or mirroring the sheet, we find 1, 12, 108 and 183, in all 304. Michie gave 287. When a single square is left there is nothing to choose.</p>
+          <p>If the first box is emptied the machine can no longer play. In our trial this happened to 47 machines out of 150, all unlucky at the start. Too strong a punishment also erases the moves there has been no time to know.</p>
+        </details>
+      </section>
+      <section id="merito">
+        <h2>To whom the credit belongs</h2>
+        <p>The mail boat of Nereide-7 was in a similar condition. In the morning it chose a landing, from that a second and then a third. The parcels were counted in the evening. If the day had gone well the captain did not know which choice to thank.</p>
+        <p>The question is twofold. Among all the actions possible at a given moment, to which does the credit belong? And how is it divided among the actions performed one after the other, if the prize came only at the end? A teacher who showed the right answer would remove both difficulties. Here there is only a prize, often rare and almost always late. One then speaks of <strong>reinforcement learning</strong> (<a href="{{fonte:floreano}}">Floreano and Mattiussi, § 3.9</a>).</p>
+      </section>
+      <section id="qlearning">
+        <h2>Two routes</h2>
+        <p>The clerk proposed to write a number beside every choice, the total gain to be expected if it is made and one then goes on in the best way. From the departure s two routes opened. The first yielded two parcels and ended. The second yielded one and led to the landing s′, from which three more could be earned.</p>
+        {{figura:rotte}}
+        <p>Whoever looks only at the first delivery chooses badly. Whoever counts the future in full may wait for ever. Between the two stands a <strong>discount</strong> γ, between zero and one. A prize that arrives at the next step is worth γ times an immediate one, and after k steps it is worth γᵏ. The second route is worth 1 + 3γ and exceeds the first when γ is greater than one third.</p>
+        {{figura:pazienza}}
+        <div class="formula-box"><div class="eq">Q′(s, a) = Q(s, a) + <button type="button" data-term="The part of the gap that is corrected at every visit.">α</button> [ r + <button type="button" data-term="The discount applied to what comes after.">γ</button> <button type="button" data-term="The value of the best choice in the state where one arrives, according to the present table.">max Q(s′, a′)</button> − Q(s, a) ]</div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
+        <p>The numbers are corrected while travelling. After every stretch one compares what was expected with what has been found, that is the prize received plus the discounted value of the landing reached. The rule is called <strong>Q-learning</strong> and was proposed by Christopher Watkins in 1989. If every choice is tried infinitely often in every state, and the step decreases as it should, the table reaches the right values (<a href="{{fonte:q}}">Watkins and Dayan, 1992</a> · <a href="{{fonte:murphy2}}">Murphy, II, § 35.2.5</a>).</p>
+        <p class="prompt">Set the discount to zero and then to 0.9. Find the value of γ below which the first route becomes better again.</p>
+        <figure class="panel lab" data-lesson="qlearning">
+          <div class="strip">The second route, visit after visit <span class="position"></span></div>
+          {{fotogramma:qlearning}}
+          <div class="playground js"></div>
+          <figcaption>With γ = 0.5 the target is 2.5. By correcting half the gap each time one passes through 1.25, 1.875 and 2.188.</figcaption>
+        </figure>
+        {{nota:qlearning}}
+        <details data-depth="2" open><summary>The gap is halved</summary>
+          <p>If the target B stays still, the gap is multiplied at every visit by 1 − α.</p>
+          <div class="eq">B − Q′ = (1 − α)(B − Q)</div>
+          <p>With α = 1/2 and starting from zero, after n visits Q is (1 − 2⁻ⁿ) B. After three visits it is 7/8 of 2.5, that is 2.1875. In reality the target moves too, since it contains the values of the other states, which are being corrected in the meantime.</p>
+        </details>
+      </section>
+      <section id="corridoio">
+        <h2>The news climbs upstream</h2>
+        <p>Towards the interior the canal had five landings in a row, and the parcels were delivered only beyond the last. On the first voyage the table was all zeros. The boat passed four landings without finding anything and at the fifth received the prize. Only the fifth number was corrected.</p>
+        <p class="prompt">Count how many voyages are needed for the first landing to know anything of the prize. Then try γ = 1 and explain what the five numbers tend to.</p>
+        <figure class="panel lab" data-lesson="corridoio">
+          <div class="strip">Five landings and a distant prize <span class="position"></span></div>
+          {{fotogramma:corridoio}}
+          <div class="playground js"></div>
+          <figcaption>With γ = 0.9 the first landing learns of it on the fifth voyage. Its final value is 0.9⁴, about 0.656.</figcaption>
+        </figure>
+        {{nota:corridoio}}
+        <p>On the second voyage the fourth landing found a neighbour that was worth something. On the fifth the news had reached the first. The prize does not move. It is the prediction that climbs back, one landing per voyage, and whoever departs can choose without waiting for the evening.</p>
+        {{figura:scia}}
+        <p>If the map of the canal were known a calculation at the desk would be enough, from the last landing to the first. It is dynamic programming (<a href="{{fonte:murphy2}}">Murphy, II, § 34.6.1</a>). The table of the boat reaches the same numbers without a map, by learning one prediction from another (<a href="{{fonte:murphy2}}">Murphy, II, § 35.2.2</a>).</p>
+      </section>
+      <section id="esplorare">
+        <h2>What has not been tried</h2>
+        <p>At Nereide-7 two quays competed for the boat. At the first the delivery succeeded four times out of ten, at the second six. The captain did not know this. He tried each once and then always went back to the one that seemed better.</p>
+        <p>In two thousand simulated trials, those who behave in this way end by choosing the right quay 71% of the time and improve no further. If the good one fails at the first attempt, it may never be visited again. Those who devote one morning in ten to a draw reach 90%. Those who devote one in two stop at 75%, since they spend half the mornings at random.</p>
+        {{figura:banchine}}
+        <p>The fourth rule draws no lots. To every quay it adds a margin for what is still unknown about it, √(ln k / 2n), where n is the number of visits and k that of the mornings passed. A quay seldom visited receives credit and is tried, a well known one must deserve it. In two hundred voyages it delivers 57.3 parcels in a hundred, against 54.1 for those who do not explore and 60 for anyone who knew the truth (<a href="{{fonte:murphy2}}">Murphy, II, §§ 34.4.3–34.4.5</a>).</p>
+        <details data-depth="2" open><summary>What a trial is worth</summary>
+          <p>Suppose one knows that the two quays succeed with frequency 0.4 and 0.6, and does not know which is which. Every visit shifts the ratio between the two hypotheses by a factor 3/2 or 2/3. On average, when the better one is visited, the evidence grows by</p>
+          <div class="eq">0.6 log₂ (3/2) + 0.4 log₂ (2/3) ≈ 0.117 bit</div>
+          <p>To reach a hundred to one, that is 6.64 bits, about 57 visits are needed on average. A smaller difference between the quays asks for many more, and also matters less.</p>
+        </details>
+      </section>
+      <section id="ottimismo">
+        <h2>The highest of the wrong numbers</h2>
+        <p>Reading the table again the clerk found values that were too high. In the correction one uses the largest of the estimates for the landing reached, and the estimates are wrong, some above and some below. The maximum almost always picks one of those above.</p>
+        {{figura:ottimismo}}
+        <p>With ten choices all worthless and estimates that miss by one, the maximum promises 1.54 on average. The promise climbs upstream as a real prize would. One can keep a second table, learned from different voyages. The first points out the choice and the second says what it is worth. A lucky error of the first is not, as a rule, repeated in the second (<a href="{{fonte:murphy2}}">Murphy, II, § 35.2.5.2</a>).</p>
+        <p>The same trap awaits anyone who chooses the best among many <a href="../confini/#regole">remedies</a> by looking only at the cards on which they were tried.</p>
+      </section>
+      <section id="policy">
+        <h2>A knob for choosing</h2>
+        <p>Michie’s boxes did not contain values. They contained directly the probability of every move. One can do the same with a knob θ that governs the choice between two routes, A with probability σ(θ) and B with what remains. After the voyage the knob is turned so that the choice made becomes more probable if it went well. The method is called <strong>policy gradient</strong>, and the policy, written π, is the rule that assigns the probabilities (<a href="{{fonte:murphy2}}">Murphy, II, § 35.3.1</a>).</p>
+        <div class="formula-box"><div class="eq">θ′ = θ + η <button type="button" data-term="The advantage, that is how far the outcome exceeded the expectation.">A</button> <button type="button" data-term="The direction in which the choice made becomes more probable.">d ln π(a) / dθ</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
+        <p class="prompt">Try a positive advantage, a negative one and zero. Predict each time which way the probability of A moves.</p>
+        <figure class="panel lab" data-lesson="policy">
+          <div class="strip">A single voyage, one correction <span class="position"></span></div>
+          {{fotogramma:policy}}
+          <div class="playground js"></div>
+          <figcaption>One starts from two equally likely routes and A has been chosen. With advantage 2 its probability rises to 73.1%.</figcaption>
+        </figure>
+        {{nota:policy}}
+        <details data-depth="3"><summary>Why a logarithm appears</summary>
+          <p>The mean gain is J = ∑ π(a) R(a). Differentiating with respect to θ and writing dπ = π · d ln π gives</p>
+          <div class="eq">dJ/dθ = ∑ₐ π(a) R(a) d ln π(a)/dθ</div>
+          <p>which is a mean calculated over the policy’s own choices. A voyage gives an estimate of it without knowing the canal, even when R depends on many landings. With two routes d ln π(A)/dθ = 1 − σ(θ), which for θ = 0 is 1/2. The rule is known as REINFORCE (<a href="{{fonte:murphy2}}">Murphy, II, § 35.3.2</a>).</p>
+        </details>
+      </section>
+      <section id="riferimento">
+        <h2>The prize and the expectation</h2>
+        <p>Route A yielded eleven parcels, B ten. The captain rewarded every voyage in proportion to the parcels, and sixteen equal boats took sixteen different ways. After 150 voyages almost a third still preferred the worse route. Every choice received a prize, and for some time the first one made by chance seemed the best.</p>
+        {{figura:riferimenti}}
+        <p>It was enough to take away from every prize the usual yield, ten and a half parcels. A stayed above by half a parcel and B below by the same amount. All the boats rose together. The mean of the corrections is the same as before. The noise that covered them has disappeared.</p>
+        <details data-depth="2" open><summary>The account with and without a reference</summary>
+          <p>With θ = 0 the derivative is 1/2 for A and −1/2 for B. Without a reference the two possible corrections are 5.5 and −5, equally likely. With reference 10.5 they are both 0.25.</p>
+          <div class="sheet"><table>
+            <thead><tr><th scope="col">Reference</th><th scope="col">Mean</th><th scope="col">Variance</th></tr></thead><tbody>
+            <tr><th scope="row">0</th><td>0.25</td><td>27.5625</td></tr>
+            <tr><th scope="row">10.5</th><td>0.25</td><td>0</td></tr>
+            </tbody></table></div>
+          <p>The mean does not change because the derivatives, weighted by the probabilities, add up to zero, and a constant taken from the prize does not shift it.</p>
+        </details>
+        <p>The beads had the same defect. MENACE added a bead for every draw, even when the opponent was so weak that to draw meant to play badly.</p>
+      </section>
+      <section id="critico">
+        <h2>The actor and the critic</h2>
+        <p>The best reference is not the same everywhere. A delivery of ten parcels is a great deal in a village and little in a port. It is better to entrust it to whoever estimates the value of each landing, that is to the earlier table. The one who chooses is called the <strong>actor</strong>, the one who estimates the <strong>critic</strong>.</p>
+        {{figura:consiglieri}}
+        <p>A single quantity corrects both, the <strong>prediction error</strong> δ = r + γV(s′) − V(s). If it is positive things are going better than foreseen, and the critic raises the estimate while the actor repeats the choice (<a href="{{fonte:floreano}}">Floreano and Mattiussi, § 3.9</a>).</p>
+        <p>The lighthouse lit a lamp ten minutes before the parcels were ready. On the first day the error occurred at the delivery. After three hundred days the delivery no longer surprised, and the error appeared at the lighting of the lamp, which nobody could foresee. One evening the parcels did not arrive. At the expected moment the error was negative.</p>
+        {{figura:anticipo}}
+        <p>A similar course has been recorded in the dopamine system of mammals. A robot built on that model learned in ten minutes to grasp the red cubes, which gave it a positive signal, and to avoid the blue ones. In time its value neurons became active at the sight of the cube and were silent at the moment of the prize (<a href="{{fonte:floreano}}">Floreano and Mattiussi, § 6.6.1</a>).</p>
+        <p>The captain now had a critic that told him, at every landing, whether the morning was going better than usual. In the evening the parcels were still counted. For some time nobody had been waiting for that number to know which choice to thank.</p>
+      </section>
+      <section id="verifica">
+        <h2>Exercises on choices</h2>
+        <div class="quiz" data-hint="Count the beads that are left.">
+          <h3>I. After a defeat</h3>
+          <p>A box contains two beads for each of three colours. Red comes out and the game is lost. With what probability will it come out the next time?</p>
+          <div class="tools js"><button>1/6</button><button data-ok>1/5</button><button>1/3</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Worked solution</summary><p>One red bead is left out of five. The <a href="#lettura">bead drawn</a> does not go back into the box.</p></details>
+        </div>
+        <div class="quiz" data-hint="First the target, then the part to be corrected.">
+          <h3>II. A visit</h3>
+          <p>The prize is 2, the best choice in the next state is worth 4, γ = 0.5 and α = 0.25. From Q = 0, what value is written?</p>
+          <div class="tools js"><button data-ok>1</button><button>2</button><button>4</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Worked solution</summary><p>The target is 2 + 0.5 · 4 = 4. <a href="#qlearning">A quarter</a> of it is taken.</p></details>
+        </div>
+        <div class="quiz" data-hint="One discount for every step.">
+          <h3>III. A distant prize</h3>
+          <p>A prize of 8 will arrive after three steps. What is it worth today with γ = 0.5?</p>
+          <div class="tools js"><button data-ok>1</button><button>2</button><button>4</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Worked solution</summary><p>8 · 0.5³ = 1. The discount is applied <a href="#corridoio">once per landing</a>.</p></details>
+        </div>
+        <div class="quiz" data-hint="A negative advantage moves away from the choice made.">
+          <h3>IV. A disappointing route</h3>
+          <p>From θ = 0 A was chosen and the advantage is −2. With step one, what probability is left to A?</p>
+          <div class="tools js"><button data-ok>26.9%</button><button>50%</button><button>73.1%</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Worked solution</summary><p>θ becomes −1 and σ(−1) ≈ 0.269. It is the <a href="#policy">case of the lab</a> with the opposite sign.</p></details>
+        </div>
+        <div class="row js"><output id="score">0 of 4 solved</output><button id="retry">Retry exercises</button></div>
+      </section>
+      <section id="letture">
+        <h2>A problem and the sources</h2>
+        <div class="bridge">
+          <h3>The boat that returns every day</h3>
+          <p>One route yields two parcels and closes the season. Another yields one a day and brings the boat back every evening to the departure, where it can choose again. Find the value of the second as a function of γ and the discount for which the two routes are equivalent.</p>
+          <details><summary>Compare your reasoning</summary><p>If the second is always chosen, its value satisfies Q = 1 + γQ, and therefore Q = 1/(1 − γ). It equals 2 for γ = 1/2. Above that discount it is better never to end the season. Below it is better to collect the two parcels at once. To take one parcel and then the two is worth 1 + 2γ, which for γ less than 1/2 is still less than 2.</p></details>
+          <p><a href="../mathematica/#voce-policy">Glossary entry</a> · <a href="../assistente/#preferenze">The judgement of the visitors</a> · <a href="../inferenza/#officina">When to stop</a></p>
+        </div>
+        <h3>Historical notes and further reading</h3>
+        <p>For MENACE the beads and prizes described in the article of 1963 are followed. The opponent, the 150 machines and their results are ours. The count of 304 boxes keeps apart all the positions that are not equivalent. The boat, the quays and the canal belong to Eidra. The figure on the prediction error is a calculation and does not reproduce recordings of neurons.</p>
+        <ul class="sources">
+          <li><a href="{{fonte:michie1963}}">D. Michie · <i>Experiments on the Mechanization of Game-Learning</i> (1963)</a>. The boxes, the beads and the simulation on a Pegasus computer.</li>
+          <li><a href="{{fonte:q}}">C. J. C. H. Watkins, P. Dayan · <i>Q-learning</i> (1992)</a>. The rule of 1989 and the proof that it converges.</li>
+          <li><a href="{{fonte:murphy2}}">K. P. Murphy · <i>Probabilistic Machine Learning, Advanced Topics</i></a>. Chapter 34 on decisions and exploration, chapter 35 on reinforcement learning.</li>
+          <li><a href="{{fonte:floreano}}">D. Floreano, C. Mattiussi · <i>Bio-Inspired Artificial Intelligence</i></a>. § 3.9 on the actor and the critic, § 6.6.1 on the robot with a value system.</li>
+          <li><a href="{{fonte:mackay}}">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Chapter 36 on the value of a trial before a decision.</li>
+          <li><a href="{{fonte:pg}}">OpenAI · Spinning Up</a>. The derivation of the policy gradient with several actions and several steps.</li>
+        </ul>
+        <p><a href="#inizio">Back to the top</a> · <a href="../#libro">Book contents</a></p>
+        <nav class="step-nav" aria-label="Chapters"><a href="../sintesi/">04 · Learning to generate</a><a class="button primary" href="../selezione/">06 · Populations that learn</a></nav>
+      </section>
+    </article>
+  </div>

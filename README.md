@@ -22,22 +22,23 @@ La [macchina dell’inferenza](https://marzione00.github.io/Ars_Inferendi/macchi
 
 [Mathematica](https://marzione00.github.io/Ars_Inferendi/mathematica/) raccoglie sei lezioni, dalle probabilità all’inferenza. Cerca un termine in italiano o in inglese nel [glossario](https://marzione00.github.io/Ars_Inferendi/mathematica/#glossario). Nei 14 capitoli originali trovi anche un problema aperto con soluzione e un rimando al glossario prima delle letture.
 
-I [cinque quaderni](https://marzione00.github.io/Ars_Inferendi/#quaderni) sono percorsi tematici autonomi. Si può passare da una simulazione alla teoria e alle fonti. I 21 nuovi esperimenti sono integrati nelle pagine e separati dal conteggio dei 56 laboratori della pagina iniziale.
+I [sei quaderni](https://marzione00.github.io/Ars_Inferendi/#quaderni) sono percorsi tematici autonomi. Si può passare da una simulazione alla teoria e alle fonti. I 24 nuovi esperimenti sono integrati nelle pagine e separati dal conteggio dei 56 laboratori della pagina iniziale.
 
 | Quaderno | Esperimenti | Legame con il libro |
 | --- | --- | --- |
 | [Margini, foreste e correzioni](https://marzione00.github.io/Ars_Inferendi/confini/) | SVM, Random Forest, gradient boosting | Dai punteggi alle probabilità |
 | [Proiezioni e miscele](https://marzione00.github.io/Ars_Inferendi/proiezioni/) | PCA, regola di Oja, miscele gaussiane | Distorsione e incertezza sulla classe |
 | [Come vede una rete](https://marzione00.github.io/Ars_Inferendi/visione/) | CNN, ResNet, autoencoder | Informazione conservata e perduta |
-| [Imparare a generare](https://marzione00.github.io/Ars_Inferendi/sintesi/) | VAE, GAN, diffusione | Costo KL, classificazione e rumore |
-| [Imparare a scegliere](https://marzione00.github.io/Ars_Inferendi/azioni/) | Q-learning, policy gradient | Sorpresa dell’azione e RLHF |
+| [Imparare a generare](https://marzione00.github.io/Ars_Inferendi/sintesi/) | GAN, VAE, diffusione | Il giudice, il prezzo di un codice e il rumore |
+| [Imparare a scegliere](https://marzione00.github.io/Ars_Inferendi/azioni/) | Q-learning, premi lontani, policy gradient | Il merito di una scelta e RLHF |
+| [Popolazioni che imparano](https://marzione00.github.io/Ars_Inferendi/selezione/) | Mutazione, incrocio | Bit acquisiti per selezione |
 
-**English** · Explore the [inference machine](https://marzione00.github.io/Ars_Inferendi/en/macchina/), [Mathematica](https://marzione00.github.io/Ars_Inferendi/en/mathematica/), the [glossary](https://marzione00.github.io/Ars_Inferendi/en/mathematica/#glossario) and the [five notebooks](https://marzione00.github.io/Ars_Inferendi/en/#quaderni). The experiments isolate specific operations. The generative examples use scalar calculations for teaching. They do not train image generators.
+**English** · Explore the [inference machine](https://marzione00.github.io/Ars_Inferendi/en/macchina/), [Mathematica](https://marzione00.github.io/Ars_Inferendi/en/mathematica/), the [glossary](https://marzione00.github.io/Ars_Inferendi/en/mathematica/#glossario) and the [six notebooks](https://marzione00.github.io/Ars_Inferendi/en/#quaderni). The experiments isolate specific operations. The generative examples use scalar calculations and simulated populations for teaching. They do not train image generators.
 
 
 ## Sette esperimenti in bit
 
-Le 77 schede **In bit** propongono una domanda, un calcolo e un rimando ai principi di MacKay e Murphy. Nella pagina iniziale e nella macchina si può entrare direttamente nei sette approfondimenti. I pulsanti sotto il diagramma ricaricano casi riproducibili. I valori nell’esempio a mano si riferiscono ai parametri indicati nel testo.
+Le 80 schede **In bit** propongono una domanda, un calcolo e un rimando ai principi di MacKay e Murphy. Nella pagina iniziale e nella macchina si può entrare direttamente nei sette approfondimenti. I pulsanti sotto il diagramma ricaricano casi riproducibili. I valori nell’esempio a mano si riferiscono ai parametri indicati nel testo.
 
 | Esperimento | Cosa si confronta | English |
 | --- | --- | --- |
@@ -51,7 +52,7 @@ Le 77 schede **In bit** propongono una domanda, un calcolo e un rimando ai princ
 
 Il modello linguistico usa un vocabolario italiano di 26 token e quattro frasi di prova. I costi proiettati su testi più lunghi sono scenari ipotetici. Gli esempi di CNN e di generazione usano distribuzioni discrete scelte per permettere il calcolo a mano.
 
-**English** · Each of the 77 **In bits** notes pairs a question with a worked example and a reading pointer. Use the buttons below the diagrams to reproduce the comparisons. The language model has an Italian vocabulary of 26 tokens and four test sentences. Longer-text costs are projections. The vision and generative examples use discrete distributions to make exact calculations possible.
+**English** · Each of the 80 **In bits** notes pairs a question with a worked example and a reading pointer. Use the buttons below the diagrams to reproduce the comparisons. The language model has an Italian vocabulary of 26 tokens and four test sentences. Longer-text costs are projections. The vision and generative examples use discrete distributions to make exact calculations possible.
 
 
 
@@ -107,7 +108,7 @@ I capitoli distinguono misure sul decoder, esempi semplificati e stime di memori
 
 ## Tavole e simulazioni
 
-Le 21 copertine e le 179 figure interne per edizione sono disegni SVG. Le scene dei capitoli si trovano in [scripts/tavole.mjs](scripts/tavole.mjs), le copertine dei percorsi complementari in [scripts/atlante](scripts/atlante) e le figure interne in [scripts/figure](scripts/figure). Il comando `npm run build` ricostruisce tutte le pagine di lettura e i disegni. Le tavole e i simboli condividono la proiezione isometrica di [assets/solidi.js](assets/solidi.js). Curve e matrici restano sul piano per facilitare il confronto dei valori.
+Le 22 copertine e le 225 figure interne per edizione sono disegni SVG. Le scene dei capitoli si trovano in [scripts/tavole.mjs](scripts/tavole.mjs), le copertine dei percorsi complementari in [scripts/atlante](scripts/atlante) e le figure interne in [scripts/figure](scripts/figure). Il comando `npm run build` ricostruisce tutte le pagine di lettura e i disegni. Le tavole e i simboli condividono la proiezione isometrica di [assets/solidi.js](assets/solidi.js). Curve e matrici restano sul piano per facilitare il confronto dei valori.
 
 Nei laboratori seleziona un simbolo per passare alla fase corrispondente. La cornice ambra segue il calcolo. [assets/fasi.js](assets/fasi.js) associa ogni simbolo a un passo della simulazione. `npm test` controlla queste associazioni e verifica che le tavole pubblicate corrispondano alle sorgenti.
 

@@ -1,0 +1,203 @@
+<meta name="description" content="Quanti bit acquista una popolazione sottoposta a selezione, quanti errori può sopportare e che cosa cambia quando due nastri si mescolano.">
+<header class="cover">
+    <div>
+      <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; <a href="../#quaderni">Quaderni</a> &nbsp; / &nbsp; 06</p>
+      <h1>Popolazioni<br><em>che imparano</em></h1>
+      <p class="ask">Quaderni di Mneme · I nastri del telaio</p>
+      <p class="lead">Nell’officina dei tessuti mille nastri perforati comandavano lo stesso telaio, e nessuno sapeva quali fori fossero giusti. Il controllore guardava due pezze e diceva soltanto quale fosse la migliore.</p>
+      <div class="tools"><a class="button primary" href="#lettura">Inizia a leggere</a><a class="button" href="#popolazione">Vai al laboratorio</a></div>
+    </div>
+    <figure class="clima">
+      <img src="tavola.svg" width="640" height="286" alt="Tre stadi in fila. Nastri diversi, i due scelti e i figli che ne derivano.">
+      <figcaption><div><strong>Varietà</strong><span>Nastri che non si somigliano</span></div><div><strong>Selezione</strong><span>La metà che resta</span></div></figcaption>
+    </figure>
+  </header>
+  <div class="reading-grid">
+    <aside class="rail" aria-label="Navigazione del capitolo">
+      <details class="index" open>
+        <summary><span class="long-title">In questo capitolo</span><span class="short-title">Indice</span></summary>
+        <nav aria-label="Indice">
+          <a href="#lettura">Cento milioni di bit</a>
+          <a href="#nastri">Un controllore che non spiega</a>
+          <a href="#popolazione">Copie con qualche errore</a>
+          <a href="#limite">Quando gli errori sono troppi</a>
+          <a href="#incrocio">Due nastri e una moneta</a>
+          <a href="#radice">La radice della lunghezza</a>
+          <a href="#conto">Quanti bit sono</a>
+          <a href="#sorte">Conservare a caso</a>
+          <a href="#inganno">Una collina sbagliata</a>
+          <a href="#verifica">Esercizi</a>
+          <a href="../mathematica/">Mathematica</a>
+          <a href="../mathematica/#glossario">Glossario</a>
+          <a href="#letture">Per approfondire</a>
+        </nav>
+      </details>
+      {{preferenze}}
+    </aside>
+    <article>
+      <noscript><p>Puoi leggere il testo, le formule e le soluzioni anche senza JavaScript. Per muovere i diagrammi e avviare gli esperimenti, attivalo nel browser.</p></noscript>
+
+      <section id="lettura">
+        <h2>Cento milioni di bit</h2>
+        <p>Nel 1961 il genetista Motoo Kimura si domandò quanta informazione avessero accumulato i viventi. Partì da un’idea di Shannon. L’informazione contenuta in un genoma adatto si può misurare con il logaritmo, cambiato di segno, della probabilità che il caso lo produca. La selezione naturale, conservando e scartando, accumula combinazioni che il caso non darebbe quasi mai. Valutando quanto costi a una popolazione ogni sostituzione di un gene, Kimura giunse a circa 0,29 bit per generazione. Dal Cambriano a oggi ne sarebbero venuti all’incirca cento milioni di bit (<a href="{{fonte:kimura1961}}">Kimura, 1961</a> · <a href="{{fonte:kimura1960}}">1960</a>).</p>
+        <p>Un maestro che corregge mostra dov’è l’errore. Un <a href="../azioni/">premio</a> dice almeno se l’esito è stato buono. La selezione dice ancora meno. Un individuo lascia più discendenti di un altro, e nessuno gli spiega perché. Eppure alla fine l’informazione si trova nella popolazione, e non può essere venuta da altra parte.</p>
+        <p>David MacKay costruì un modello così semplice da poter fare il conto fino in fondo, e ne ricavò una risposta diversa a seconda che gli individui si riproducano da soli o a coppie (<a href="{{fonte:mackay}}">MacKay, cap. 19</a>). Questo quaderno segue il suo modello con i nastri di un telaio.</p>
+      </section>
+      <section id="nastri">
+        <h2>Un controllore che non spiega</h2>
+        <p>I telai di Eidra leggevano nastri con mille posizioni, ciascuna forata o intera. Per ogni posizione una delle due scelte dava un filo ben teso e l’altra un filo lento. Nessuno sapeva quale. L’archivio possedeva mille nastri forati a caso, e in ciascuno circa cinquecento posizioni erano giuste.</p>
+        <p>Il controllore esaminava la pezza finita. Sapeva dire quale fosse la più regolare fra due, e non sapeva indicare un filo. Ogni settimana si facevano due copie di ciascun nastro, si tessevano duemila campioni e si conservavano i mille nastri migliori. Le copie erano imperfette, e qualche posizione cambiava.</p>
+        <p>Il numero delle posizioni giuste è il <strong>merito</strong> del nastro, F, e G è la sua lunghezza. Conservare la metà migliore si chiama selezione per troncamento (<a href="{{fonte:floreano}}">Floreano e Mattiussi, § 1.7</a>). Per comodità scriveremo uno per ogni posizione giusta. Il controllore lo ignora e la macchina che copia pure.</p>
+        {{figura:nastri}}
+      </section>
+      <section id="popolazione">
+        <h2>Copie con qualche errore</h2>
+        <p>Il capo officina ordinò copie più accurate. Gli errori sparirono, e dopo poche settimane i nastri erano tutti uguali al migliore della partenza. Da quel momento il controllore non ebbe più nulla da scegliere. Una popolazione senza errori smette di imparare.</p>
+        <p class="prompt">Metti gli errori a zero, poi a uno, poi a sei. Prevedi in quale caso la popolazione arrivi più in alto.</p>
+        <figure class="panel lab" data-lesson="popolazione">
+          <div class="strip">Sessantaquattro nastri che si copiano <span class="position"></span></div>
+          {{fotogramma:popolazione}}
+          <div class="playground js"></div>
+          <figcaption>Con un errore per nastro in media il merito sale da 32 a circa 61 su 64 in centoventi generazioni.</figcaption>
+        </figure>
+        {{nota:popolazione}}
+        <p>Un errore cade più spesso su una posizione giusta, perché le giuste sono ormai la maggioranza. In media i figli sono dunque peggiori dei padri. Fra loro qualcuno è migliore, e il controllore conserva quello. La salita viene dalla differenza fra i figli, e gli errori ne sono la sola sorgente.</p>
+        {{figura:copiature}}
+        <div class="formula-box"><div class="eq">dδf/dt ≃ −2<button type="button" data-term="La probabilità che una posizione cambi durante la copia.">m</button> <button type="button" data-term="Il vantaggio già raggiunto, F/G meno un mezzo.">δf</button> + √(m/G)</div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
+        <p>Il primo termine è il danno degli errori e il secondo il guadagno della scelta (<a href="{{fonte:mackay}}">MacKay, § 19.2</a>). Il danno cresce con m, il guadagno soltanto con la sua radice. Per ogni vantaggio esiste un numero di errori che rende la salita più rapida, e diminuisce man mano che si sale.</p>
+        {{figura:andatura}}
+        <details data-depth="2" open><summary>Il ritmo migliore</summary>
+          <p>Moltiplicando per G, le posizioni guadagnate in una generazione sono √(mG) − 2 mG δf. Il massimo si ha per mG = 1/(16 δf²).</p>
+          <div class="sheet"><table>
+            <thead><tr><th scope="col">Già giuste</th><th scope="col">Errori migliori</th><th scope="col">Guadagno</th></tr></thead><tbody>
+            <tr><th scope="row">60%</th><td>6,25</td><td>1,25</td></tr>
+            <tr><th scope="row">70%</th><td>1,56</td><td>0,625</td></tr>
+            <tr><th scope="row">80%</th><td>0,69</td><td>0,417</td></tr>
+            <tr><th scope="row">100%</th><td>0,25</td><td>0,25</td></tr>
+            </tbody></table></div>
+          <p>Vicino alla cima conviene un errore ogni quattro nastri. Con quel ritmo la figura precedente mostra una salita completa in circa 1.400 generazioni. Anche cambiando gli errori a ogni passo ne occorrerebbe un numero dell’ordine di G.</p>
+        </details>
+      </section>
+      <section id="limite">
+        <h2>Quando gli errori sono troppi</h2>
+        <p>In un’altra officina la macchina che copiava era vecchia e sbagliava in media sei posizioni per nastro. Il merito salì in fretta fino a 720 e vi rimase per sempre. Ogni settimana il controllore guadagnava ciò che la macchina perdeva.</p>
+        <p>I due termini si pareggiano quando il vantaggio è 1/(2√(mG)). Se gli errori sono più di uno per nastro la perfezione è fuori portata, e una popolazione che per caso vi si trovasse ne scenderebbe (<a href="{{fonte:mackay}}">MacKay, § 19.3</a>).</p>
+        {{figura:pareggio}}
+        <p>Per chi si riproduce copiandosi la conclusione è severa. Con una data precisione di copia il nastro non può essere più lungo di circa 1/m. MacKay osserva che si potrebbe aggirare il limite facendo moltissimi figli, in modo che qualcuno esca senza errori. Ne occorrono circa e elevato a mG.</p>
+      </section>
+      <section id="incrocio">
+        <h2>Due nastri e una moneta</h2>
+        <p>Una tessitrice propose di prendere due nastri conservati e di comporne uno nuovo lanciando una moneta a ogni posizione, per scegliere da quale dei due copiarla. La media dei figli è quella dei padri, perché nulla viene guastato. Dove i due nastri differiscono la moneta decide, e i figli risultano assai diversi fra loro.</p>
+        {{figura:figliolanza}}
+        <p class="prompt">Confronta i nastri che si copiano con quelli che si incrociano, senza alcun errore. Osserva che cosa accade alla varietà nei due casi.</p>
+        <figure class="panel lab" data-lesson="incrocio">
+          <div class="strip">Due modi di fare un nastro <span class="position"></span></div>
+          {{fotogramma:incrocio}}
+          <div class="playground js"></div>
+          <figcaption>Con l’incrocio tutte le posizioni diventano giuste in meno di 24 generazioni. Le copie senza errori si fermano al miglior nastro di partenza, che ne aveva 43.</figcaption>
+        </figure>
+        {{nota:incrocio}}
+        <p>La differenza sta in ciò che viene scelto. Chi copia sceglie fra nastri interi. Una posizione buona capitata su un nastro mediocre si perde con esso. L’incrocio la libera dai suoi vicini, e ogni posizione viene giudicata, in media, per conto proprio.</p>
+        <details data-depth="3"><summary>Quanto differiscono i figli</summary>
+          <p>Se in ogni posizione una quota f della popolazione è giusta, due nastri differiscono in 2f(1 − f)G posizioni. A ciascuna la moneta aggiunge zero o uno, con varianza 1/4. Il merito dei figli attorno alla media dei padri ha dunque varianza</p>
+          <div class="eq">2 f (1 − f) G / 4 = f (1 − f) G / 2</div>
+          <p>Per G = 1000 e f = 0,6 lo scarto tipico è quasi 11. Una copia con un errore in media ha uno scarto di uno.</p>
+        </details>
+      </section>
+      <section id="radice">
+        <h2>La radice della lunghezza</h2>
+        <p>Con mille nastri di mille posizioni la popolazione incrociata arrivò alla pezza perfetta in 77 settimane. Quella copiata, con il miglior ritmo costante, ne impiegava 1.400.</p>
+        {{figura:tretracce}}
+        <p>Il guadagno di ogni generazione è proporzionale alla differenza fra i figli, che cresce con la radice di G. MacKay ne ricava che le generazioni necessarie sono circa 2,52 √G quando i nastri si incrociano e circa 2G quando si copiano (<a href="{{fonte:mackay}}">MacKay, § 19.2</a>).</p>
+        {{figura:radici}}
+        <details data-depth="3"><summary>Un arco di seno</summary>
+          <p>Con la varianza di padri e figli in equilibrio l’equazione del merito medio per posizione è</p>
+          <div class="eq">df/dt = η √(f (1 − f)/G) &nbsp;&nbsp; η = √(2/(π + 2)) ≈ 0,624</div>
+          <p>La soluzione che parte da un mezzo è f(t) = ½ [1 + sen(η t/√G)], e vale uno quando ηt/√G = π/2. Da qui t = (π/2η) √G ≈ 2,52 √G. Per G uguale a 100, 400, 1.000 e 2.500 la formula dà 25, 50, 80 e 126 generazioni. Le nostre popolazioni ne hanno impiegate 23, 48, 77 e 123.</p>
+        </details>
+        <p>Anche la tolleranza agli errori cambia. Una popolazione che si incrocia ne sopporta un numero dell’ordine di √G per nastro, in luogo di uno. Con un errore ogni cento milioni di posizioni e fino a ventimila figli per madre, MacKay stima che nessuna specie con più di un miliardo di posizioni utili possa rinunciare del tutto a mescolarsi (<a href="{{fonte:mackay}}">MacKay, § 19.3</a>).</p>
+      </section>
+      <section id="conto">
+        <h2>Quanti bit sono</h2>
+        <p>Restava la domanda di Kimura. Nastri tutti giusti dicono, per ognuna delle mille posizioni, quale delle due scelte sia la buona. Sono mille bit, e alla partenza non c’erano. Lungo il cammino il conto dipende da ciò che si vuole misurare.</p>
+        <p>MacKay conta quanta selezione occorra ancora per estrarre dalla popolazione il nastro perfetto. Se in ogni posizione la scelta buona è presente nella quota F/G, pescarla costa log₂(G/F) bit. All’inizio costava un bit. La differenza, sommata sulle posizioni, è l’informazione acquisita (<a href="{{fonte:mackay}}">MacKay, § 19.4</a>).</p>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="L’informazione acquisita, in bit.">I</button> = G log₂ (2F/G) ≈ 2 (F − G/2)</div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
+        {{figura:contabilita}}
+        <p>Dall’inizio alla fine il merito guadagna cinquecento posizioni e l’informazione mille bit, cioè il doppio. In 77 generazioni sono in media 13 bit per generazione. La popolazione che si copia ne acquista 0,7, dello stesso ordine della stima di Kimura.</p>
+        <details data-depth="2" open><summary>Due misure a metà strada</summary>
+          <p>Nel mezzo del cammino la rarità di cui parlava Kimura è un numero diverso. La probabilità che un nastro a caso abbia almeno il 60% di posizioni giuste ha come esponente principale G[1 − H₂(0,6)], che per G = 1000 è 29 bit. Il conto esatto ne dà 32,8. La misura di MacKay ne dà 263.</p>
+          <div class="eq">1000 · log₂ 1,2 ≈ 263 &nbsp;&nbsp; 1000 · [1 − H₂(0,6)] ≈ 29</div>
+          <p>La prima misura riguarda la popolazione, dalla quale con l’incrocio si può ricavare molto più di quanto ciascun nastro mostri. La seconda riguarda un nastro solo. Ai due estremi coincidono.</p>
+        </details>
+        <details data-depth="3"><summary>Un bit per scelta</summary>
+          <p>Si misuri l’informazione come rarità. Conservare un nastro su due è una risposta binaria, e a una stirpe che si copia non può aggiungere in media più di un bit. Per mille bit le occorrono dunque almeno mille generazioni. Con l’incrocio ogni nastro discende da moltissimi altri, e raccoglie le risposte date a tutti. In una generazione il controllore pronuncia duemila giudizi, e dei 13 bit che ne restano nella popolazione nessuno appartiene a un giudizio particolare.</p>
+        </details>
+      </section>
+      <section id="sorte">
+        <h2>Conservare a caso</h2>
+        <p>La tessitrice volle una controprova. Per alcuni mesi il controllore fu mandato in licenza, e la metà dei nastri da conservare venne sorteggiata. I nastri diventavano ugualmente sempre più simili. In una popolazione di sedici la varietà era scomparsa dopo 48 settimane.</p>
+        {{figura:sorteggi}}
+        <p>Il merito era rimasto attorno alla metà. Una popolazione può accordarsi senza avere imparato, e chi guardi soltanto all’accordo prende un sorteggio per una scoperta. Nelle popolazioni piccole questo accade in fretta, e consuma la varietà di cui la selezione avrà bisogno.</p>
+        <p>Per seguire una ricerca di questo genere conviene perciò registrare almeno due curve, il merito e la varietà. Se la prima si ferma mentre la seconda è alta si può ancora sperare. Se sono ferme entrambe occorrono errori nuovi (<a href="{{fonte:floreano}}">Floreano e Mattiussi, § 1.9</a>).</p>
+      </section>
+      <section id="inganno">
+        <h2>Una collina sbagliata</h2>
+        <p>Tutto questo riposa su un’ipotesi. Ogni posizione contribuisce al merito per conto proprio. Un telaio nuovo leggeva le posizioni a gruppi di quattro. Il gruppo giusto dava il filo migliore, e in tutti gli altri casi conveniva lasciare il nastro intero.</p>
+        {{figura:inganno}}
+        <p>In dieci prove con duecento nastri e sedici gruppi, l’incrocio ha trovato la cima in un gruppo su 160. In tutti gli altri i nastri erano d’accordo sulla risposta sbagliata, e nessuna curva lo segnalava. Il merito cresceva, la varietà si consumava e il controllore era soddisfatto.</p>
+        <p>Lo stesso MacKay avverte che il vantaggio dell’incrocio vale quando i contributi si sommano quasi senza interferire, e suppone che l’evoluzione abbia favorito rappresentazioni in cui questo accade (<a href="{{fonte:mackay}}">MacKay, § 19.5</a>). Il <a href="../assistente/">circuito di Thompson</a>, evoluto su un solo esemplare di silicio, ne aveva dato un altro esempio. La selezione impara ciò che viene premiato, nelle condizioni in cui viene premiato.</p>
+        <p>Il capo officina fece allora tessere, accanto ai campioni, un gruppo di fori scelto a caso per ogni nastro. Costava una settimana al mese. Serviva a sapere se esistesse, lontano dalla collina su cui si trovavano, un filo migliore.</p>
+      </section>
+      <section id="verifica">
+        <h2>Esercizi sui nastri</h2>
+        <div class="quiz" data-hint="Conta le posizioni che cambiano fra le giuste e fra le sbagliate.">
+          <h3>I. Il danno di una copia</h3>
+          <p>Un nastro ha 80 posizioni giuste su 100. Ogni posizione cambia con probabilità 0,05. Quante posizioni giuste ha in media la copia?</p>
+          <div class="tools js"><button>76</button><button data-ok>77</button><button>79</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Soluzione ragionata</summary><p>Se ne perdono 4 e se ne guadagna una, da cui 77. È il <a href="#popolazione">termine −2m δf G</a>, che qui vale −3.</p></details>
+        </div>
+        <div class="quiz" data-hint="Usa ½ + 1/(2√(mG)).">
+          <h3>II. Dove ci si ferma</h3>
+          <p>Nastri che si copiano con quattro errori in media. Quale quota di posizioni giuste si raggiunge?</p>
+          <div class="tools js"><button>50%</button><button data-ok>75%</button><button>100%</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Soluzione ragionata</summary><p>1/(2 · 2) = 0,25, da aggiungere a un mezzo. Si veda <a href="#limite">la curva del pareggio</a>.</p></details>
+        </div>
+        <div class="quiz" data-hint="Il tempo cresce con la radice della lunghezza.">
+          <h3>III. Nastri più lunghi</h3>
+          <p>Con l’incrocio e 1000 posizioni occorrono circa 80 generazioni. Quante ne occorrono per 4000?</p>
+          <div class="tools js"><button>80</button><button data-ok>160</button><button>320</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Soluzione ragionata</summary><p>La lunghezza è quattro volte maggiore, e il tempo <a href="#radice">raddoppia</a>.</p></details>
+        </div>
+        <div class="quiz" data-hint="Applica G log₂(2F/G).">
+          <h3>IV. I bit a metà strada</h3>
+          <p>In una popolazione incrociata il merito medio è 75 su 100. Quanti bit ha acquisito secondo MacKay?</p>
+          <div class="tools js"><button>25</button><button data-ok>58,5</button><button>75</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Soluzione ragionata</summary><p>100 log₂ 1,5 ≈ 58,5. L’<a href="#conto">approssimazione</a> 2(F − G/2) ne darebbe 50.</p></details>
+        </div>
+        <div class="row js"><output id="score">0 di 4 risolti</output><button id="retry">Ripeti gli esercizi</button></div>
+      </section>
+      <section id="letture">
+        <h2>Un problema e le fonti</h2>
+        <div class="bridge">
+          <h3>Una copia senza errori</h3>
+          <p>Una madre ha un nastro perfetto e ogni copia riceve in media tre errori. Trovare la probabilità che un figlio sia perfetto e il numero di figli per il quale se ne attende uno. Ripetere il conto con dieci errori e confrontarlo con i ventimila figli dell’esempio di MacKay.</p>
+          <details><summary>Confronta il ragionamento</summary><p>Con molte posizioni e pochi errori la probabilità di non averne alcuno è circa e⁻³ ≈ 0,050, e ne occorrono circa 20. Con dieci errori la probabilità è e⁻¹⁰ e i figli circa 22.026, appena oltre i ventimila. Per questo MacKay prende mG ≈ 10 come limite delle specie più prolifiche.</p></details>
+          <p><a href="../mathematica/#voce-entropia">Termine nel glossario</a> · <a href="../assistente/">Il circuito che superò l’esame</a> · <a href="../sintesi/#lettura">Un esame che evolve</a></p>
+        </div>
+        <h3>Note storiche e letture</h3>
+        <p>Dei lavori di Kimura si sono consultati i riassunti pubblicati dalle riviste, da cui provengono 0,29 e cento milioni di bit. Il modello con posizioni indipendenti e selezione per troncamento è quello di MacKay. Le popolazioni delle figure sono state simulate di nuovo, con mille nastri salvo diversa indicazione, e con un diverso sorteggio i numeri si scostano di qualche unità. Telai, nastri e controllore appartengono a Eidra.</p>
+        <ul class="sources">
+          <li><a href="{{fonte:mackay}}">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Capitolo 19, da cui provengono il modello e le formule.</li>
+          <li><a href="{{fonte:kimura1961}}">M. Kimura · <i>Natural Selection as the Process of Accumulating Genetic Information in Adaptive Evolution</i> (1961)</a>. L’informazione di un genoma come improbabilità.</li>
+          <li><a href="{{fonte:kimura1960}}">M. Kimura · <i>Genetic Load of a Population and its Significance in Evolution</i> (1960)</a>. Il costo di una sostituzione e i 0,29 bit per generazione.</li>
+          <li><a href="{{fonte:floreano}}">D. Floreano, C. Mattiussi · <i>Bio-Inspired Artificial Intelligence</i></a>. §§ 1.3–1.10 per gli algoritmi evolutivi, la selezione, gli operatori e le misure.</li>
+        </ul>
+        <p><a href="#inizio">Torna all’inizio</a> · <a href="../#libro">Indice del libro</a></p>
+        <nav class="step-nav" aria-label="Capitoli"><a href="../azioni/">05 · Imparare a scegliere</a><a class="button primary" href="../macchina/">La macchina dell’inferenza</a></nav>
+      </section>
+    </article>
+  </div>

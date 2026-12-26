@@ -1,0 +1,215 @@
+<meta name="description" content="Three ways to produce a new example. Challenge a judge, draw a code, remove the noise a little at a time.">
+<header class="cover">
+    <div>
+      <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; <a href="../#quaderni">Notebooks</a> &nbsp; / &nbsp; 04</p>
+      <h1>Learning<br><em>to generate</em></h1>
+      <p class="ask">Notebooks of Mneme · The cards never written</p>
+      <p class="lead">To train the new clerks credible cards were needed that no station had ever sent. The clerk wrote a few, and the oldest keeper recognised them all.</p>
+      <div class="tools"><a class="button primary" href="#lettura">Start reading</a><a class="button" href="#gan">Open the lab</a></div>
+    </div>
+    <figure class="clima">
+      <img src="tavola.svg" width="640" height="286" alt="Three stages in a row. A picture covered by noise, the estimate of the noise and the picture found again.">
+      <figcaption><div><strong>Noise</strong><span>What one starts from</span></div><div><strong>Picture</strong><span>What one learns to find again</span></div></figcaption>
+    </figure>
+  </header>
+  <div class="reading-grid">
+    <aside class="rail" aria-label="Chapter navigation">
+      <details class="index" open>
+        <summary><span class="long-title">In this chapter</span><span class="short-title">Contents</span></summary>
+        <nav aria-label="Contents">
+          <a href="#lettura">The examination that looks for mistakes</a>
+          <a href="#gan">The forger and the judge</a>
+          <a href="#valle">A single station</a>
+          <a href="#rincorsa">Two in pursuit of each other</a>
+          <a href="#vae">A code with a little room</a>
+          <a href="#prezzo">The price of a code</a>
+          <a href="#diffusione">Removing the fog</a>
+          <a href="#risalita">Sixty steps back</a>
+          {{indice-misure}}
+          <a href="#verifica">Exercises</a>
+          <a href="../mathematica/">Mathematica</a>
+          <a href="../mathematica/#glossario">Glossary</a>
+          <a href="#letture">Further reading</a>
+        </nav>
+      </details>
+      {{preferenze}}
+    </aside>
+    <article>
+      <noscript><p>You can read the text, formulas and solutions without JavaScript. Enable it in your browser to animate the diagrams and run the experiments.</p></noscript>
+
+      <section id="lettura">
+        <h2>The examination that looks for mistakes</h2>
+        <p>At the beginning of the nineties Danny Hillis was looking for networks able to sort sixteen numbers with the fewest comparisons. He obtained them by selection, keeping the best at every round. The shortest built by man used 60. His stopped at 65, and passed the examinations held during the search better than new ones. Hillis then made the examinations evolve as well. A second population, of parasites, lived on the errors of the first and looked for the hardest sequences. The result came down to 61 comparisons (<a href="{{fonte:floreano}}">Floreano and Mattiussi, § 7.6.2</a>).</p>
+        {{figura:comparatori}}
+        <p>Take a network for eight numbers and remove one of its nineteen comparisons. If the least necessary is chosen, it gets only 15 sequences of zeros and ones wrong out of 256. An examination of ten random sequences passes it more than one time in two. An opponent who knows his trade presents only one.</p>
+        {{figura:esame}}
+        <p>At Mneme the new clerks had to be trained, and the cards in the archive would have accustomed them to answers already known. Invented ones were needed. The clerk took the temperatures of two stations, one around 2 degrees and the other around 8, with a typical deviation of one degree and in equal number. He wrote a few cards of 5 degrees, which was the mean. The oldest keeper discarded them at first sight. “Nobody has ever written at five degrees.”</p>
+      </section>
+      <section id="gan">
+        <h2>The forger and the judge</h2>
+        <p>The keeper could do what Hillis’s parasites had done. On one side a generator proposes cards, on the other a discriminator receives real and fake cards mixed together and declares with what probability each is real. Each of the two learns from the errors of the other. Ian Goodfellow and his colleagues proposed this game in 2014 under the name of <strong>generative adversarial networks</strong>, or <strong>GAN</strong> (<a href="{{fonte:gan}}">Goodfellow and others, 2014</a>).</p>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="The best verdict, that is the probability that card x is real.">D*(x)</button> = p(x) / [p(x) + <button type="button" data-term="The density of the cards produced by the forger.">q(x)</button>]</div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
+        <p>If real and fake cards are in equal number, the best verdict is <a href="../inferenza/">Bayes’ rule</a>. The clerk confined himself to a wide bell, centred at 5 degrees. The keeper declares a card of 2 degrees real at 71%, and one of 5 at 3.3%.</p>
+        {{figura:perito}}
+        <p>The forger pays the surprise of the judge, −log₂ D. If his cards could not be told from the real ones the verdict would be one half everywhere, and he would pay one bit per card.</p>
+        <p class="prompt">With the judge standing still, move the forger’s proposal. Decide which way the slope pushes him and what would happen if the judge never changed.</p>
+        <figure class="panel lab" data-lesson="gan">
+          <div class="strip">A proposal before the judge <span class="position"></span></div>
+          {{fotogramma:gan}}
+          <div class="playground js"></div>
+          <figcaption>The judge assigns to the proposal θ the probability σ(θ). With θ = −1 the forger pays 1.895 bits.</figcaption>
+        </figure>
+        {{nota:gan}}
+        <details data-depth="2" open><summary>The best verdict, card by card</summary>
+          <p>For a temperature x the judge meets real cards in proportion to p(x) and fake ones in proportion to q(x). He wants the largest value of the quantity</p>
+          <div class="eq">p log₂ D + q log₂ (1 − D)</div>
+          <p>The derivative with respect to D vanishes when p(1 − D) = qD, that is D = p/(p + q). The ratio D/(1 − D) is then the ratio between the two densities, obtained with a classifier and without knowing either (<a href="{{fonte:murphy2}}">Murphy, II, § 26.2.2</a>).</p>
+        </details>
+        <details data-depth="3"><summary>What the game measures</summary>
+          <p>Substituting D* in the mean of the two surprises, with m = (p + q)/2, one obtains</p>
+          <div class="eq">½ ∑ p log₂ (p/2m) + ½ ∑ q log₂ (q/2m) = JS(p, q) − 1</div>
+          <p>JS is the divergence of Jensen and Shannon, zero if and only if the two laws coincide. It is also the information that a card gives about its own origin, as the <a href="#discriminatore">experiment on the judge</a> shows. The score given to a card is not, however, the probability that the generator produces it, and from a GAN this probability usually cannot be read.</p>
+        </details>
+      </section>
+      <section id="valle">
+        <h2>A single station</h2>
+        <p>The clerk narrowed the bell to one degree and shifted it looking for the lowest cost. At 5 degrees he paid 4.20 bits per card. At 2 degrees he paid 1.58, and there he stopped. His cards imitated one station to perfection and ignored the other.</p>
+        {{figura:avvallamenti}}
+        <p>The wide bell at 5 degrees, which covered both stations badly, cost 2.12 bits. Yet it was more like the whole of the real cards. Its JS divergence was 0.185 bits, against 0.309 for the copy of a single station. Whoever pays −log₂ D is punished for every card that is hardly credible, and not for those he has left out.</p>
+        <p>This omission is called <i>mode collapse</i>. If the judge notices the excess of cold cards, the forger can move all together to the warm ones, and the pursuit begins again (<a href="{{fonte:murphy2}}">Murphy, II, § 26.3.3</a>).</p>
+      </section>
+      <section id="rincorsa">
+        <h2>Two in pursuit of each other</h2>
+        <p>In an ordinary problem one descends towards the bottom of a valley. Here the descent of one is the climb of the other. The simplest case has two numbers, a and b. The first player wants the product ab small, the second wants it large. The equilibrium is a = b = 0, and neither arrives there by following his own slope (<a href="{{fonte:murphy2}}">Murphy, II, § 26.3.5</a>).</p>
+        {{figura:inseguimento}}
+        <details data-depth="2" open><summary>Why they move away</summary>
+          <p>With simultaneous moves of step η one has a′ = a − ηb and b′ = b + ηa. The distance from the equilibrium grows at every move.</p>
+          <div class="eq">a′² + b′² = (1 + η²)(a² + b²)</div>
+          <p>After 125 moves with η = 0.1 it has become 1.86 times that of the start. If the second player answers the move just made by the first, the area of the round is conserved and the two go on circling.</p>
+        </details>
+        <p>The same roundabout threatens two populations that evolve against each other. A population can return to weaknesses it had overcome, if today’s opponent has forgotten them. The remedy is to examine the candidates against yesterday’s opponents, kept aside (<a href="{{fonte:floreano}}">Floreano and Mattiussi, § 7.6.3</a>).</p>
+      </section>
+      <section id="vae">
+        <h2>A code with a little room</h2>
+        <p>The director asked whether one could do without the judge. In the previous notebook a network had learned to <a href="../visione/#autoencoder">reduce a card to a code</a> and to rebuild it. It was enough to choose a code at random and have it read by the second part of the network. The clerk tried it, and most of what came out were meaningless cards. The codes of the real cards were isolated points. Between one and the next the network had never had to read anything.</p>
+        {{figura:nuvole}}
+        <p>In 2013 Diederik Kingma and Max Welling proposed to assign to every card a bell of codes in place of a point (<a href="{{fonte:vae}}">Kingma and Welling, 2013</a>). During training one is drawn, and the network must be able to rebuild from any point of the bell. A second constraint keeps all the bells close to a single reference distribution, from which one will later draw. It is the <strong>variational autoencoder</strong>, or <strong>VAE</strong>.</p>
+        <div class="formula-box"><div class="eq">z = μ + σ <button type="button" data-term="A number drawn from the reference bell, the same for all the cards.">ε</button> &nbsp;&nbsp; <button type="button" data-term="The cost in bits of using the bell of the card in place of the reference one.">KL</button> = [μ² + σ² − 1 − ln σ²] / (2 ln 2)</div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
+        <p class="prompt">Shift the centre of the bell. The code drawn changes with ε, the cost does not. Explain why.</p>
+        <figure class="panel lab" data-lesson="vae">
+          <div class="strip">A bell of codes <span class="position"></span></div>
+          {{fotogramma:vae}}
+          <div class="playground js"></div>
+          <figcaption>With centre 1 and width 1 the cost is 0.721 bits, whatever code has come out.</figcaption>
+        </figure>
+        {{nota:vae}}
+        <p>To write z as μ + σε separates chance from the part that is trained. The draw of ε does not depend on the weights, and the error can climb back to μ and σ (<a href="{{fonte:murphy2}}">Murphy, II, § 21.2</a>).</p>
+      </section>
+      <section id="prezzo">
+        <h2>The price of a code</h2>
+        <p>How wide must the bell be? A narrow one rebuilds better and departs further from the reference. The clerk took the simplest case, in which the rebuilding is a multiplication followed by a little noise, and did the account for a single card.</p>
+        {{figura:larghezza}}
+        <p>The sum of the two costs is least when the variance of the code is 0.1, the same as that of the noise. At that point stating the code of the card costs 2.47 bits, and 1.66 on average over all the cards. It is the quantity of information that passes through the bottleneck. Whoever wanted sharper reconstructions would have to pay more for them.</p>
+        <details data-depth="2" open><summary>The average account</summary>
+          <p>The cards have variance one, and x = √0.9 z + noise of variance 0.1. The best code has centre √0.9 x and variance 0.1. On average μ² is 0.9, and</p>
+          <div class="eq">[0.9 + 0.1 − 1 − ln 0.1] / (2 ln 2) = ½ log₂ 10 ≈ 1.661</div>
+          <p>It is the <a href="../comunicazione/#capacita">mutual information</a> between card and code, the same formula met with the <a href="../proiezioni/#cifre">tides</a>.</p>
+        </details>
+        <details data-depth="3"><summary>The lower bound</summary>
+          <p>The model gives the card the probability p(x) = ∑ p(z) p(x | z), summed over all the codes and usually impossible to calculate. For any bell q(z | x) one has</p>
+          <div class="eq">−log₂ p(x) = E[−log₂ p(x | z)] + KL(q(z | x), p(z)) − KL(q(z | x), p(z | x))</div>
+          <p>The last term is subtracted and is positive or zero. The first two are therefore an upper bound on the cost of the card, and by making it smallest the two parts are trained together. With the sign changed the sum is known as the ELBO. MacKay presents the same principle as variational free energy (<a href="{{fonte:mackay}}">MacKay, § 33.1</a>). If the second part of the network is so able that it can do without the code, the minimum is reached with all the bells equal to the reference, and the code no longer says anything (<a href="{{fonte:murphy2}}">Murphy, II, § 21.4</a>).</p>
+        </details>
+        <p>The cards obtained in this way were plausible and a little blurred. When several different cards share the same code, the reconstruction that errs least on average is their middle. It was the old objection of the keeper to the five degrees.</p>
+      </section>
+      <section id="diffusione">
+        <h2>Removing the fog</h2>
+        <p>In 2015 Jascha Sohl-Dickstein and his colleagues took their cue from the physics of diffusion. A drop of ink disperses in water a little at a time, and a film of that dispersal, watched frame by frame, shows at every step a very small change. They proposed to destroy the structure of the data slowly by adding noise, and to teach a network to travel the opposite way (<a href="{{fonte:sohl2015}}">Sohl-Dickstein and others, 2015</a>).</p>
+        {{figura:nebbia}}
+        <div class="formula-box"><div class="eq">xₜ = √<button type="button" data-term="The part of the signal left after t steps. It is one at the start and almost zero at the end.">ᾱₜ</button> x₀ + √(1 − ᾱₜ) <button type="button" data-term="The noise added, which is known during training.">ε</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
+        <p>The training is an exercise with the solution beside it. One takes a real card, chooses a level of fog, adds a noise ε and asks the network to guess it (<a href="{{fonte:ddpm}}">Ho and others, 2020</a> · <a href="{{fonte:murphy2}}">Murphy, II, § 25.2</a>). Once the noise is known the card follows.</p>
+        <p class="prompt">Introduce a small error in the estimate of the noise and compare the four levels. Find at which level the error on the card becomes twice as large.</p>
+        <figure class="panel lab" data-lesson="diffusione">
+          <div class="strip">Four levels of fog <span class="position"></span></div>
+          {{fotogramma:diffusione}}
+          <div class="playground js"></div>
+          <figcaption>An error of 0.2 in the noise is not felt without fog. With ᾱ = 0.04 it shifts the card by almost one unit.</figcaption>
+        </figure>
+        {{nota:diffusione}}
+        <details data-depth="2" open><summary>How an error is amplified</summary>
+          <p>Putting the estimated noise ε̂ in place of the true one gives</p>
+          <div class="eq">x̂₀ − x₀ = −√((1 − ᾱ)/ᾱ) (ε̂ − ε)</div>
+          <p>With ᾱ = 0.8 the factor is 0.5, with 0.2 it is 2, with 0.04 about 4.9. When the fog is thick the card cannot be named at a single stroke.</p>
+        </details>
+      </section>
+      <section id="risalita">
+        <h2>Sixty steps back</h2>
+        <p>Why not guess the starting card at once? Before a value that is almost all noise the estimate that errs least is a mean between the two stations, that is 5 degrees again.</p>
+        {{figura:congettura}}
+        <p>One then proceeds by small steps. From the thick fog one removes only the part of the noise that belongs to the last step, and puts a little back. The value obtained is less uncertain, and the next estimate, made on it, leans towards one of the two stations. After sixty steps the choice is made.</p>
+        {{figura:risalita}}
+        <p>The clerk tried it twenty thousand times, using in place of the network the exact estimate, which for two bells can be calculated. Half of the cards ended at each station, with means of 2.05 and 7.95 degrees and a typical deviation of 0.93. No station had been forgotten.</p>
+        <details data-depth="3"><summary>One step back</summary>
+          <p>If the starting card is known, the step back is a bell with its centre between the card and the value observed.</p>
+          <div class="eq">μ = [√ᾱₜ₋₁ βₜ x₀ + √αₜ (1 − ᾱₜ₋₁) xₜ] / (1 − ᾱₜ) &nbsp;&nbsp; σ² = βₜ (1 − ᾱₜ₋₁) / (1 − ᾱₜ)</div>
+          <p>In generation x₀ is not known, and the estimate is put in its place. The substitution is justified when the steps β are small, and with sixty steps it leaves the slight narrowing observed by the clerk (<a href="{{fonte:murphy2}}">Murphy, II, §§ 25.2.2–25.2.3</a>).</p>
+        </details>
+        <p>The keeper examined the cards of the three methods. The forger was the ablest and knew a single station. The codes gave cards that were a little vague, and in exchange said how probable they were. The fog gave them sharp and from both stations, at the price of sixty passes per card. These last were handed to the new clerks with a stamp, “never written”.</p>
+      </section>
+      {{misure}}
+      <section id="verifica">
+        <h2>Exercises on the invented cards</h2>
+        <div class="quiz" data-hint="Apply Bayes’ rule with equal parts.">
+          <h3>I. The best verdict</h3>
+          <p>At a certain temperature the density of the real cards is 0.3 and that of the fakes 0.1. What does the best judge declare?</p>
+          <div class="tools js"><button>0.3</button><button>0.5</button><button data-ok>0.75</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Worked solution</summary><p>0.3 / (0.3 + 0.1) = 0.75. Only the <a href="#gan">ratio between the two densities</a> counts.</p></details>
+        </div>
+        <div class="quiz" data-hint="The cost of the forger is −log₂ D.">
+          <h3>II. A better fake</h3>
+          <p>The verdict on a fake card goes from 1/8 to 1/2. How many bits does the forger save?</p>
+          <div class="tools js"><button>1</button><button data-ok>2</button><button>3</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Worked solution</summary><p>The cost goes from 3 to 1. With <a href="#gan">D = 1/2</a> the fake cannot be told apart.</p></details>
+        </div>
+        <div class="quiz" data-hint="The cost grows with the square of μ.">
+          <h3>III. A more distant centre</h3>
+          <p>A bell of width one with centre 1 costs 0.721 bits. How much does it cost with centre 2?</p>
+          <div class="tools js"><button>1.443</button><button data-ok>2.885</button><button>5.771</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Worked solution</summary><p>μ² goes from 1 to 4, and the cost <a href="#vae">is multiplied by four</a>.</p></details>
+        </div>
+        <div class="quiz" data-hint="Use the factor √((1 − ᾱ)/ᾱ).">
+          <h3>IV. Half signal</h3>
+          <p>With ᾱ = 0.5 the network misses the noise by 0.1. By how much does it miss the card, in absolute value?</p>
+          <div class="tools js"><button>0.05</button><button data-ok>0.1</button><button>0.2</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Worked solution</summary><p>The factor is one, since signal and noise <a href="#diffusione">have the same weight</a>.</p></details>
+        </div>
+        <div class="row js"><output id="score">0 of 4 solved</output><button id="retry">Retry exercises</button></div>
+      </section>
+      <section id="letture">
+        <h2>A problem and the sources</h2>
+        <div class="bridge">
+          <h3>The station that writes more</h3>
+          <p>Three real cards out of four now come from the cold station. The two bells overlap so little that they can be considered separate. A forger imitates a single station to perfection. Find how much he pays by choosing the cold one and how much by choosing the warm one, and compare with anyone who imitates the whole archive.</p>
+          <details><summary>Compare your reasoning</summary><p>On the cold one the best verdict is (3/4)/(3/4 + 1) = 3/7 and the cost −log₂(3/7) ≈ 1.222 bits. On the warm one it is (1/4)/(1/4 + 1) = 1/5 and the cost 2.322 bits. Whoever imitates the whole archive pays one bit. The forger prefers the more frequent station, and loses little by neglecting the other.</p></details>
+          <p><a href="../mathematica/#voce-kl">Glossary entry</a> · <a href="../proiezioni/#miscela">To which station it belongs</a> · <a href="../compressione/">Codes and predictions</a></p>
+        </div>
+        <h3>Historical notes and further reading</h3>
+        <p>The researches of Hillis are reported from the textbook by Floreano and Mattiussi. The examination of the faulty network is a calculation of ours on a network for eight numbers and does not reproduce his experiment. In all the examples the law of the real cards is known. In real cases it is known only through examples, and judge, codes and estimates of the noise must be learned. The stations, the cards and the stamp belong to Eidra.</p>
+        <ul class="sources">
+          <li><a href="{{fonte:gan}}">I. J. Goodfellow and others · <i>Generative Adversarial Nets</i> (2014)</a>. The game between generator and discriminator.</li>
+          <li><a href="{{fonte:vae}}">D. P. Kingma, M. Welling · <i>Auto-Encoding Variational Bayes</i> (2013)</a>. The bells of codes and the separate draw of chance.</li>
+          <li><a href="{{fonte:sohl2015}}">J. Sohl-Dickstein and others · <i>Deep Unsupervised Learning using Nonequilibrium Thermodynamics</i> (2015)</a>. Diffusion travelled backwards.</li>
+          <li><a href="{{fonte:ddpm}}">J. Ho and others · <i>Denoising Diffusion Probabilistic Models</i> (2020)</a>. The estimate of the noise as a training exercise.</li>
+          <li><a href="{{fonte:murphy2}}">K. P. Murphy · <i>Probabilistic Machine Learning, Advanced Topics</i></a>. Chapter 21 on VAEs, chapter 25 on diffusion, chapter 26 on GANs.</li>
+          <li><a href="{{fonte:mackay}}">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Chapter 33 on variational methods.</li>
+          <li><a href="{{fonte:floreano}}">D. Floreano, C. Mattiussi · <i>Bio-Inspired Artificial Intelligence</i></a>. § 7.6 on competitive coevolution.</li>
+        </ul>
+        <p><a href="#inizio">Back to the top</a> · <a href="../#libro">Book contents</a></p>
+        <nav class="step-nav" aria-label="Chapters"><a href="../visione/">03 · How a network sees</a><a class="button primary" href="../azioni/">05 · Learning to choose</a></nav>
+      </section>
+    </article>
+  </div>

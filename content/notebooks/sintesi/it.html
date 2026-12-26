@@ -1,0 +1,215 @@
+<meta name="description" content="Tre modi di produrre un esempio nuovo. Sfidare un giudice, estrarre un codice, togliere il rumore un poco alla volta.">
+<header class="cover">
+    <div>
+      <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; <a href="../#quaderni">Quaderni</a> &nbsp; / &nbsp; 04</p>
+      <h1>Imparare<br><em>a generare</em></h1>
+      <p class="ask">Quaderni di Mneme · Le schede mai scritte</p>
+      <p class="lead">Per istruire i nuovi impiegati servivano schede credibili che nessuna stazione avesse mai spedito. Il contabile ne scrisse qualcuna, e il guardiano più anziano le riconobbe tutte.</p>
+      <div class="tools"><a class="button primary" href="#lettura">Inizia a leggere</a><a class="button" href="#gan">Vai al laboratorio</a></div>
+    </div>
+    <figure class="clima">
+      <img src="tavola.svg" width="640" height="286" alt="Tre stadi in fila. Una figura coperta dal rumore, la stima del rumore e la figura ritrovata.">
+      <figcaption><div><strong>Rumore</strong><span>Ciò da cui si parte</span></div><div><strong>Figura</strong><span>Ciò che si impara a ritrovare</span></div></figcaption>
+    </figure>
+  </header>
+  <div class="reading-grid">
+    <aside class="rail" aria-label="Navigazione del capitolo">
+      <details class="index" open>
+        <summary><span class="long-title">In questo capitolo</span><span class="short-title">Indice</span></summary>
+        <nav aria-label="Indice">
+          <a href="#lettura">L’esame che cerca gli errori</a>
+          <a href="#gan">Il falsario e il giudice</a>
+          <a href="#valle">Una stazione sola</a>
+          <a href="#rincorsa">Due che si inseguono</a>
+          <a href="#vae">Un codice con un poco di spazio</a>
+          <a href="#prezzo">Il prezzo di un codice</a>
+          <a href="#diffusione">Togliere la nebbia</a>
+          <a href="#risalita">Sessanta passi indietro</a>
+          {{indice-misure}}
+          <a href="#verifica">Esercizi</a>
+          <a href="../mathematica/">Mathematica</a>
+          <a href="../mathematica/#glossario">Glossario</a>
+          <a href="#letture">Per approfondire</a>
+        </nav>
+      </details>
+      {{preferenze}}
+    </aside>
+    <article>
+      <noscript><p>Puoi leggere il testo, le formule e le soluzioni anche senza JavaScript. Per muovere i diagrammi e avviare gli esperimenti, attivalo nel browser.</p></noscript>
+
+      <section id="lettura">
+        <h2>L’esame che cerca gli errori</h2>
+        <p>All’inizio degli anni Novanta Danny Hillis cercava reti capaci di ordinare sedici numeri con il minor numero di confronti. Le otteneva per selezione, conservando a ogni giro le migliori. La più breve costruita dall’uomo ne usava 60. Le sue si fermavano a 65, e superavano gli esami svolti durante la ricerca meglio di quelli nuovi. Hillis fece allora evolvere anche gli esami. Una seconda popolazione, di parassiti, viveva degli errori della prima e cercava le sequenze più difficili. Si arrivò a 61 confronti (<a href="{{fonte:floreano}}">Floreano e Mattiussi, § 7.6.2</a>).</p>
+        {{figura:comparatori}}
+        <p>Si prenda una rete per otto numeri e le si tolga uno dei suoi diciannove confronti. Se si sceglie il meno necessario, sbaglia soltanto 15 sequenze di zeri e uni su 256. Un esame di dieci sequenze a caso la promuove più di una volta su due. Un avversario che conosca il proprio mestiere ne presenta una sola.</p>
+        {{figura:esame}}
+        <p>A Mneme si dovevano istruire i nuovi impiegati, e le schede d’archivio li avrebbero abituati a risposte già note. Ne servivano di inventate. Il contabile prese le temperature di due stazioni, una attorno a 2 gradi e l’altra attorno a 8, con uno scarto tipico di un grado e in numero uguale. Scrisse qualche scheda da 5 gradi, che era la media. Il guardiano più anziano le scartò a prima vista. «Con cinque gradi non ha mai scritto nessuno.»</p>
+      </section>
+      <section id="gan">
+        <h2>Il falsario e il giudice</h2>
+        <p>Il guardiano poteva fare ciò che avevano fatto i parassiti di Hillis. Da una parte un generatore propone schede, dall’altra un discriminatore riceve schede vere e false mescolate e dichiara con quale probabilità ognuna sia vera. Ciascuno dei due impara dagli errori dell’altro. Ian Goodfellow e i suoi colleghi proposero questo gioco nel 2014 con il nome di <strong>reti generative avversarie</strong>, in sigla <strong>GAN</strong> (<a href="{{fonte:gan}}">Goodfellow e altri, 2014</a>).</p>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="Il giudizio migliore, cioè la probabilità che la scheda x sia vera.">D*(x)</button> = p(x) / [p(x) + <button type="button" data-term="La densità delle schede prodotte dal falsario.">q(x)</button>]</div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
+        <p>Se le schede vere e le false sono in numero uguale, il giudizio migliore è la <a href="../inferenza/">regola di Bayes</a>. Il contabile si limitò a una campana larga, centrata a 5 gradi. Il guardiano dichiara vera al 71% una scheda da 2 gradi, e al 3,3% una da 5.</p>
+        {{figura:perito}}
+        <p>Il falsario paga la sorpresa del giudice, −log₂ D. Se le sue schede fossero indistinguibili dalle vere il giudizio sarebbe un mezzo ovunque, e pagherebbe un bit per scheda.</p>
+        <p class="prompt">Con il giudice fermo, sposta la proposta del falsario. Stabilisci da che parte lo spinga la pendenza e che cosa accadrebbe se il giudice non cambiasse mai.</p>
+        <figure class="panel lab" data-lesson="gan">
+          <div class="strip">Una proposta davanti al giudice <span class="position"></span></div>
+          {{fotogramma:gan}}
+          <div class="playground js"></div>
+          <figcaption>Il giudice assegna alla proposta θ la probabilità σ(θ). Con θ = −1 il falsario paga 1,895 bit.</figcaption>
+        </figure>
+        {{nota:gan}}
+        <details data-depth="2" open><summary>Il giudizio migliore, scheda per scheda</summary>
+          <p>Per una temperatura x il giudice incontra schede vere in proporzione a p(x) e false in proporzione a q(x). Vuole massima la quantità</p>
+          <div class="eq">p log₂ D + q log₂ (1 − D)</div>
+          <p>La derivata rispetto a D si annulla quando p(1 − D) = qD, cioè D = p/(p + q). Il rapporto D/(1 − D) è allora il rapporto fra le due densità, ottenuto con un classificatore e senza conoscere nessuna delle due (<a href="{{fonte:murphy2}}">Murphy, II, § 26.2.2</a>).</p>
+        </details>
+        <details data-depth="3"><summary>Che cosa misura il gioco</summary>
+          <p>Sostituendo D* nella media delle due sorprese, con m = (p + q)/2, si ottiene</p>
+          <div class="eq">½ ∑ p log₂ (p/2m) + ½ ∑ q log₂ (q/2m) = JS(p, q) − 1</div>
+          <p>JS è la divergenza di Jensen e Shannon, nulla se e soltanto se le due leggi coincidono. È anche l’informazione che una scheda dà sulla propria origine, come mostra l’<a href="#discriminatore">esperimento sul giudice</a>. Il punteggio dato a una scheda non è però la probabilità che il generatore la produca, e da una GAN questa probabilità di solito non si può leggere.</p>
+        </details>
+      </section>
+      <section id="valle">
+        <h2>Una stazione sola</h2>
+        <p>Il contabile restrinse la campana a un grado e la spostò cercando il costo più basso. A 5 gradi pagava 4,20 bit per scheda. A 2 gradi ne pagava 1,58, e lì si fermò. Le sue schede imitavano alla perfezione una stazione e ignoravano l’altra.</p>
+        {{figura:avvallamenti}}
+        <p>La campana larga a 5 gradi, che copriva male tutte e due le stazioni, costava 2,12 bit. Eppure somigliava di più all’insieme delle schede vere. La sua divergenza JS era 0,185 bit, contro 0,309 della copia di una stazione sola. Chi paga −log₂ D viene punito per ogni scheda poco credibile e non per quelle che ha omesso.</p>
+        <p>Questa omissione si chiama <i>mode collapse</i>. Se il giudice si accorge dell’eccesso di schede fredde, il falsario può trasferirsi in blocco sulle calde, e la rincorsa ricomincia (<a href="{{fonte:murphy2}}">Murphy, II, § 26.3.3</a>).</p>
+      </section>
+      <section id="rincorsa">
+        <h2>Due che si inseguono</h2>
+        <p>In un problema comune si scende verso il fondo di una valle. Qui la discesa di uno è la salita dell’altro. Il caso più semplice ha due numeri, a e b. Il primo giocatore vuole piccolo il prodotto ab, il secondo lo vuole grande. L’equilibrio è a = b = 0, e nessuno dei due vi arriva seguendo la propria pendenza (<a href="{{fonte:murphy2}}">Murphy, II, § 26.3.5</a>).</p>
+        {{figura:inseguimento}}
+        <details data-depth="2" open><summary>Perché si allontanano</summary>
+          <p>Con mosse simultanee di passo η si ha a′ = a − ηb e b′ = b + ηa. La distanza dall’equilibrio cresce a ogni mossa.</p>
+          <div class="eq">a′² + b′² = (1 + η²)(a² + b²)</div>
+          <p>Dopo 125 mosse con η = 0,1 è diventata 1,86 volte quella di partenza. Se il secondo giocatore risponde alla mossa appena fatta dal primo, l’area del giro si conserva e i due continuano a girare.</p>
+        </details>
+        <p>Lo stesso girotondo minaccia due popolazioni che evolvono l’una contro l’altra. Una popolazione può tornare a debolezze che aveva superato, se l’avversario di oggi le ha dimenticate. Vi si rimedia esaminando i candidati contro avversari di ieri conservati da parte (<a href="{{fonte:floreano}}">Floreano e Mattiussi, § 7.6.3</a>).</p>
+      </section>
+      <section id="vae">
+        <h2>Un codice con un poco di spazio</h2>
+        <p>Il direttore domandò se si potesse fare a meno del giudice. Nel quaderno precedente una rete aveva imparato a <a href="../visione/#autoencoder">ridurre una scheda a un codice</a> e a ricostruirla. Bastava scegliere un codice a caso e farlo leggere alla seconda parte della rete. Il contabile vi provò, e ne uscirono in gran parte schede senza senso. I codici delle schede vere erano punti isolati. Fra l’uno e l’altro la rete non aveva mai dovuto leggere nulla.</p>
+        {{figura:nuvole}}
+        <p>Diederik Kingma e Max Welling proposero nel 2013 di assegnare a ogni scheda una campana di codici in luogo di un punto (<a href="{{fonte:vae}}">Kingma e Welling, 2013</a>). Durante l’addestramento se ne estrae uno, e la rete deve saper ricostruire da qualunque punto della campana. Un secondo vincolo tiene tutte le campane vicine a una sola distribuzione di riferimento, dalla quale poi si pescherà. È il <strong>variational autoencoder</strong>, in sigla <strong>VAE</strong>.</p>
+        <div class="formula-box"><div class="eq">z = μ + σ <button type="button" data-term="Un numero estratto dalla campana di riferimento, uguale per tutte le schede.">ε</button> &nbsp;&nbsp; <button type="button" data-term="Il costo in bit di usare la campana della scheda al posto di quella di riferimento.">KL</button> = [μ² + σ² − 1 − ln σ²] / (2 ln 2)</div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
+        <p class="prompt">Sposta il centro della campana. Il codice estratto cambia con ε, il costo no. Spiega perché.</p>
+        <figure class="panel lab" data-lesson="vae">
+          <div class="strip">Una campana di codici <span class="position"></span></div>
+          {{fotogramma:vae}}
+          <div class="playground js"></div>
+          <figcaption>Con centro 1 e larghezza 1 il costo è 0,721 bit, qualunque codice sia uscito.</figcaption>
+        </figure>
+        {{nota:vae}}
+        <p>Scrivere z come μ + σε separa il caso dalla parte che si addestra. L’estrazione di ε non dipende dai pesi, e l’errore può risalire fino a μ e a σ (<a href="{{fonte:murphy2}}">Murphy, II, § 21.2</a>).</p>
+      </section>
+      <section id="prezzo">
+        <h2>Il prezzo di un codice</h2>
+        <p>Quanto larga dev’essere la campana? Una stretta ricostruisce meglio e si allontana di più dal riferimento. Il contabile prese il caso più semplice, in cui la ricostruzione è una moltiplicazione seguita da un poco di rumore, e fece il conto per una scheda sola.</p>
+        {{figura:larghezza}}
+        <p>La somma dei due costi è minima quando la varianza del codice è 0,1, la stessa del rumore. In quel punto indicare il codice della scheda costa 2,47 bit, e in media su tutte le schede 1,66. È la quantità di informazione che passa per la strozzatura. Chi volesse ricostruzioni più nitide dovrebbe pagarne di più.</p>
+        <details data-depth="2" open><summary>Il conto medio</summary>
+          <p>Le schede hanno varianza uno, e x = √0,9 z + rumore di varianza 0,1. Il codice migliore ha centro √0,9 x e varianza 0,1. In media μ² vale 0,9, e</p>
+          <div class="eq">[0,9 + 0,1 − 1 − ln 0,1] / (2 ln 2) = ½ log₂ 10 ≈ 1,661</div>
+          <p>È l’<a href="../comunicazione/#capacita">informazione mutua</a> fra scheda e codice, la stessa formula incontrata per le <a href="../proiezioni/#cifre">maree</a>.</p>
+        </details>
+        <details data-depth="3"><summary>Il limite inferiore</summary>
+          <p>Il modello dà alla scheda la probabilità p(x) = ∑ p(z) p(x | z), sommata su tutti i codici e di solito impossibile da calcolare. Per qualunque campana q(z | x) vale</p>
+          <div class="eq">−log₂ p(x) = E[−log₂ p(x | z)] + KL(q(z | x), p(z)) − KL(q(z | x), p(z | x))</div>
+          <p>L’ultimo termine si sottrae ed è positivo o nullo. I primi due sono dunque un limite superiore al costo della scheda, e rendendolo minimo si addestrano insieme le due parti. Con il segno cambiato la somma è nota come ELBO. MacKay presenta lo stesso principio come energia libera variazionale (<a href="{{fonte:mackay}}">MacKay, § 33.1</a>). Se la seconda parte della rete è tanto abile da fare a meno del codice, il minimo si raggiunge con tutte le campane uguali al riferimento, e il codice non dice più nulla (<a href="{{fonte:murphy2}}">Murphy, II, § 21.4</a>).</p>
+        </details>
+        <p>Le schede ottenute in questo modo erano plausibili e un poco sfocate. Quando più schede diverse condividono lo stesso codice, la ricostruzione che sbaglia meno in media è la loro via di mezzo. Era la vecchia obiezione del guardiano ai cinque gradi.</p>
+      </section>
+      <section id="diffusione">
+        <h2>Togliere la nebbia</h2>
+        <p>Nel 2015 Jascha Sohl-Dickstein e i suoi colleghi presero spunto dalla fisica della diffusione. Una goccia d’inchiostro si disperde nell’acqua un poco alla volta, e un film di quella dispersione, guardato fotogramma per fotogramma, mostra a ogni passo un cambiamento minimo. Essi proposero di distruggere lentamente la struttura dei dati aggiungendo rumore, e di insegnare a una rete a percorrere il cammino inverso (<a href="{{fonte:sohl2015}}">Sohl-Dickstein e altri, 2015</a>).</p>
+        {{figura:nebbia}}
+        <div class="formula-box"><div class="eq">xₜ = √<button type="button" data-term="La parte del segnale rimasta dopo t passi. Vale uno all’inizio e quasi zero alla fine.">ᾱₜ</button> x₀ + √(1 − ᾱₜ) <button type="button" data-term="Il rumore aggiunto, che durante l’addestramento è noto.">ε</button></div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
+        <p>L’addestramento è un esercizio con la soluzione a fianco. Si prende una scheda vera, si sceglie un livello di nebbia, si aggiunge un rumore ε e si chiede alla rete di indovinarlo (<a href="{{fonte:ddpm}}">Ho e altri, 2020</a> · <a href="{{fonte:murphy2}}">Murphy, II, § 25.2</a>). Noto il rumore si ricava la scheda.</p>
+        <p class="prompt">Introduci un piccolo errore nella stima del rumore e confronta i quattro livelli. Trova a quale livello l’errore sulla scheda diventi il doppio.</p>
+        <figure class="panel lab" data-lesson="diffusione">
+          <div class="strip">Quattro livelli di nebbia <span class="position"></span></div>
+          {{fotogramma:diffusione}}
+          <div class="playground js"></div>
+          <figcaption>Un errore di 0,2 sul rumore non si avverte senza nebbia. Con ᾱ = 0,04 sposta la scheda di quasi un’unità.</figcaption>
+        </figure>
+        {{nota:diffusione}}
+        <details data-depth="2" open><summary>Come si amplifica un errore</summary>
+          <p>Sostituendo il rumore stimato ε̂ in luogo del vero si trova</p>
+          <div class="eq">x̂₀ − x₀ = −√((1 − ᾱ)/ᾱ) (ε̂ − ε)</div>
+          <p>Con ᾱ = 0,8 il fattore è 0,5, con 0,2 è 2, con 0,04 è circa 4,9. Quando la nebbia è fitta la scheda non si può indicare in un colpo solo.</p>
+        </details>
+      </section>
+      <section id="risalita">
+        <h2>Sessanta passi indietro</h2>
+        <p>Perché non indovinare subito la scheda di partenza? Davanti a un valore quasi tutto rumore la stima che sbaglia meno è una media fra le due stazioni, cioè di nuovo 5 gradi.</p>
+        {{figura:congettura}}
+        <p>Si procede allora per piccoli passi. Dalla nebbia fitta si toglie soltanto la parte di rumore che appartiene all’ultimo passo, e se ne rimette un poco. Il valore ottenuto è meno incerto, e la stima successiva, fatta su di esso, si sbilancia verso una delle due stazioni. Dopo sessanta passi la scelta è compiuta.</p>
+        {{figura:risalita}}
+        <p>Il contabile lo provò ventimila volte, usando in luogo della rete la stima esatta, che per due campane si sa calcolare. Metà delle schede finì a ciascuna stazione, con medie di 2,05 e 7,95 gradi e uno scarto tipico di 0,93. Nessuna stazione era stata dimenticata.</p>
+        <details data-depth="3"><summary>Un passo all’indietro</summary>
+          <p>Se si conosce la scheda di partenza, il passo inverso è una campana con centro fra la scheda e il valore osservato.</p>
+          <div class="eq">μ = [√ᾱₜ₋₁ βₜ x₀ + √αₜ (1 − ᾱₜ₋₁) xₜ] / (1 − ᾱₜ) &nbsp;&nbsp; σ² = βₜ (1 − ᾱₜ₋₁) / (1 − ᾱₜ)</div>
+          <p>In generazione x₀ non si conosce, e al suo posto si mette la stima. La sostituzione è giustificata quando i passi β sono piccoli, e con sessanta passi lascia il lieve restringimento osservato dal contabile (<a href="{{fonte:murphy2}}">Murphy, II, §§ 25.2.2–25.2.3</a>).</p>
+        </details>
+        <p>Il guardiano esaminò le schede dei tre metodi. Il falsario era il più abile e conosceva una stazione sola. I codici davano schede un poco vaghe, e in cambio dicevano quanto fossero probabili. La nebbia le dava nitide e di tutte e due le stazioni, al prezzo di sessanta passaggi per scheda. Le ultime furono consegnate ai nuovi impiegati con un timbro, «mai scritta».</p>
+      </section>
+      {{misure}}
+      <section id="verifica">
+        <h2>Esercizi sulle schede inventate</h2>
+        <div class="quiz" data-hint="Applica la regola di Bayes con parti uguali.">
+          <h3>I. Il giudizio migliore</h3>
+          <p>A una certa temperatura la densità delle schede vere è 0,3 e quella delle false 0,1. Che cosa dichiara il giudice migliore?</p>
+          <div class="tools js"><button>0,3</button><button>0,5</button><button data-ok>0,75</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Soluzione ragionata</summary><p>0,3 / (0,3 + 0,1) = 0,75. Conta soltanto il <a href="#gan">rapporto fra le due densità</a>.</p></details>
+        </div>
+        <div class="quiz" data-hint="Il costo del falsario è −log₂ D.">
+          <h3>II. Un falso migliore</h3>
+          <p>Il giudizio su una scheda falsa passa da 1/8 a 1/2. Quanti bit risparmia il falsario?</p>
+          <div class="tools js"><button>1</button><button data-ok>2</button><button>3</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Soluzione ragionata</summary><p>Il costo passa da 3 a 1. Con <a href="#gan">D = 1/2</a> il falso è indistinguibile.</p></details>
+        </div>
+        <div class="quiz" data-hint="Il costo cresce con il quadrato di μ.">
+          <h3>III. Un centro più lontano</h3>
+          <p>Una campana di larghezza uno con centro 1 costa 0,721 bit. Quanto costa con centro 2?</p>
+          <div class="tools js"><button>1,443</button><button data-ok>2,885</button><button>5,771</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Soluzione ragionata</summary><p>μ² passa da 1 a 4, e il costo <a href="#vae">si moltiplica per quattro</a>.</p></details>
+        </div>
+        <div class="quiz" data-hint="Usa il fattore √((1 − ᾱ)/ᾱ).">
+          <h3>IV. Metà segnale</h3>
+          <p>Con ᾱ = 0,5 la rete sbaglia il rumore di 0,1. Di quanto sbaglia la scheda, in valore assoluto?</p>
+          <div class="tools js"><button>0,05</button><button data-ok>0,1</button><button>0,2</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Soluzione ragionata</summary><p>Il fattore vale uno, perché segnale e rumore <a href="#diffusione">pesano allo stesso modo</a>.</p></details>
+        </div>
+        <div class="row js"><output id="score">0 di 4 risolti</output><button id="retry">Ripeti gli esercizi</button></div>
+      </section>
+      <section id="letture">
+        <h2>Un problema e le fonti</h2>
+        <div class="bridge">
+          <h3>La stazione che scrive di più</h3>
+          <p>Tre schede vere su quattro vengono ora dalla stazione fredda. Le due campane si sovrappongono così poco che si possono considerare separate. Un falsario imita alla perfezione una stazione sola. Trovare quanto paga scegliendo la fredda e quanto scegliendo la calda, e confrontare con chi imiti l’archivio intero.</p>
+          <details><summary>Confronta il ragionamento</summary><p>Sulla fredda il giudizio migliore è (3/4)/(3/4 + 1) = 3/7 e il costo −log₂(3/7) ≈ 1,222 bit. Sulla calda è (1/4)/(1/4 + 1) = 1/5 e il costo 2,322 bit. Chi imita l’archivio intero paga un bit. Il falsario preferisce la stazione più frequente, e perde poco a trascurare l’altra.</p></details>
+          <p><a href="../mathematica/#voce-kl">Termine nel glossario</a> · <a href="../proiezioni/#miscela">A quale stazione appartiene</a> · <a href="../compressione/">Codici e previsioni</a></p>
+        </div>
+        <h3>Note storiche e letture</h3>
+        <p>Le ricerche di Hillis sono riportate secondo il manuale di Floreano e Mattiussi. L’esame della rete difettosa è un nostro calcolo su una rete per otto numeri e non riproduce il suo esperimento. In tutti gli esempi la legge delle schede vere è nota. Nei casi reali la si conosce soltanto attraverso gli esempi, e giudice, codici e stime del rumore vanno imparati. Le stazioni, le schede e il timbro appartengono a Eidra.</p>
+        <ul class="sources">
+          <li><a href="{{fonte:gan}}">I. J. Goodfellow e altri · <i>Generative Adversarial Nets</i> (2014)</a>. Il gioco fra generatore e discriminatore.</li>
+          <li><a href="{{fonte:vae}}">D. P. Kingma, M. Welling · <i>Auto-Encoding Variational Bayes</i> (2013)</a>. Le campane di codici e l’estrazione separata del caso.</li>
+          <li><a href="{{fonte:sohl2015}}">J. Sohl-Dickstein e altri · <i>Deep Unsupervised Learning using Nonequilibrium Thermodynamics</i> (2015)</a>. La diffusione percorsa all’indietro.</li>
+          <li><a href="{{fonte:ddpm}}">J. Ho e altri · <i>Denoising Diffusion Probabilistic Models</i> (2020)</a>. La stima del rumore come esercizio di addestramento.</li>
+          <li><a href="{{fonte:murphy2}}">K. P. Murphy · <i>Probabilistic Machine Learning, Advanced Topics</i></a>. Capitolo 21 per i VAE, capitolo 25 per la diffusione, capitolo 26 per le GAN.</li>
+          <li><a href="{{fonte:mackay}}">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Capitolo 33 per i metodi variazionali.</li>
+          <li><a href="{{fonte:floreano}}">D. Floreano, C. Mattiussi · <i>Bio-Inspired Artificial Intelligence</i></a>. § 7.6 per la coevoluzione competitiva.</li>
+        </ul>
+        <p><a href="#inizio">Torna all’inizio</a> · <a href="../#libro">Indice del libro</a></p>
+        <nav class="step-nav" aria-label="Capitoli"><a href="../visione/">03 · Come vede una rete</a><a class="button primary" href="../azioni/">05 · Imparare a scegliere</a></nav>
+      </section>
+    </article>
+  </div>

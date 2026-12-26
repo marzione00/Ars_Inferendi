@@ -4,16 +4,17 @@ import { notebooks } from './indice.js';
 const label = t('Quaderni', 'Notebooks');
 const machine = t('Macchina', 'Machine');
 const glossary = t('Glossario', 'Glossary');
-export const indexLink = `<a class="button" href="#quaderni">${t('5 quaderni', '5 notebooks')}</a>`;
+export const indexLink = `<a class="button" href="#quaderni">${t('6 quaderni', '6 notebooks')}</a>`;
 export const toolsLink = `<a class="button" href="mathematica/">Mathematica</a>${indexLink}`;
-export const heading = t('Cinque quaderni di modelli', 'Five model notebooks');
+export const heading = t('Sei quaderni di modelli', 'Six model notebooks');
 export function shelf() {
   const topics = [
     ['SVM', 'Random Forest', 'Gradient boosting'],
-    ['PCA', t('Miscele gaussiane', 'Gaussian mixtures')],
+    ['PCA', t('Regola di Oja', 'Oja’s rule'), t('Miscele gaussiane', 'Gaussian mixtures')],
     ['CNN', 'ResNet', 'Autoencoder'],
-    ['VAE', 'GAN', t('Diffusione', 'Diffusion')],
-    ['Q-learning', 'Policy gradient'],
+    ['GAN', 'VAE', t('Diffusione', 'Diffusion')],
+    ['Q-learning', t('Premi lontani', 'Distant prizes'), 'Policy gradient'],
+    [t('Mutazione', 'Mutation'), t('Incrocio', 'Crossover')],
   ];
   const questions = t(
     [
@@ -22,6 +23,7 @@ export function shelf() {
       'Come riconosci un bordo che si sposta?',
       'Che cosa impara una rete dal rumore?',
       'Come cambia una scelta dopo un premio?',
+      'Quanti bit acquista una popolazione che viene selezionata?',
     ],
     [
       'How much does distance from a boundary matter?',
@@ -29,6 +31,7 @@ export function shelf() {
       'How can you recognize a moving edge?',
       'What can a network learn from noise?',
       'How does a reward change a choice?',
+      'How many bits does a population under selection acquire?',
     ],
   );
   return `<div class="crumb"><a href="#libro">${t('Indice del libro', 'Book contents')}</a><span>/</span>${label}</div>

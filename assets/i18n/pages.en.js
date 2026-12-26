@@ -3,7 +3,7 @@ export const englishPages = {
   guida: [
     'How to study',
     `
-  <p>No formulas or programming experience required. Begin with <a href="informazione/">Information, surprise and entropy</a>. For a quick experiment, open <a href="#bit">The first bit</a> and try finding a hidden key in three questions.</p><h2>Tools and notebooks</h2><p>Explore eight models in <a href="macchina/">the inference machine</a>. Review <a href="mathematica/">Mathematica</a> or open the <a href="mathematica/#glossario">glossary</a>. The <a href="#quaderni">five notebooks</a> extend the book with thirteen models and methods.</p>
+  <p>No formulas or programming experience required. Begin with <a href="informazione/">Information, surprise and entropy</a>. For a quick experiment, open <a href="#bit">The first bit</a> and try finding a hidden key in three questions.</p><h2>Tools and notebooks</h2><p>Explore eight models in <a href="macchina/">the inference machine</a>. Review <a href="mathematica/">Mathematica</a> or open the <a href="mathematica/#glossario">glossary</a>. The <a href="#quaderni">six notebooks</a> extend the book with seventeen more experiments.</p>
   <h2>The interactive book</h2>
   <p>Browse <a href="#libro">all fourteen chapters</a>. Choose <strong>Intuitive</strong> for the story, <strong>Mathematical</strong> to include calculations or <strong>Advanced</strong> for proofs as well. Select a symbol in a formula to see what it means. You can also expand individual sections and print the chapter.</p>
   <p>Each chapter has four exercises with hints and worked solutions. Your answers stay on the page while you read. The separate labs save your progress in this browser.</p>

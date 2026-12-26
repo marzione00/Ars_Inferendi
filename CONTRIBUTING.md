@@ -99,6 +99,7 @@ I 14 capitoli numerati e i 56 laboratori conservano gli identificatori di origin
 | --- | --- |
 | `assets/player.js` | Riproduzione comune, posizione, arresto, velocità e aggiornamento dei controlli. |
 | `assets/atlante/rete.js` | Passaggio in avanti, derivate e singolo aggiornamento dei sei pesi. I pesi immutabili consentono il riavvolgimento. |
+| `assets/atlante/popolazione.js` | Copia, incrocio e selezione di nastri binari. Serve ai due laboratori e alle figure del quaderno sulla selezione. |
 | `assets/atlante/matematica.js`, `modelli.js` e `curve.js` | Esempi e diagrammi. I metodi ricevono un valore e restituiscono fotogrammi senza leggere il DOM. |
 | `assets/atlante/studio.js` | Selezione della scheda, registro dei pesi e ricerca testuale nel glossario. La ricerca rimane locale. |
 | `scripts/atlante/` | Testi, glossario, esercizi, guide di lettura, tavole e generazione delle pagine. |

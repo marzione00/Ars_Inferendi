@@ -8,9 +8,7 @@ import {
   t,
   line,
   repeat,
-  rect,
   label,
-  scale,
   node,
   link,
   figure,
@@ -68,30 +66,11 @@ function derivative() {
     repeat(7, (i) => label(69 + 97 * i, 223, i, paper, 16))
   );
 }
-function margin() {
-  return (
-    rect(268, 47, 184, 121, '#2d281c', dim) +
-    scale(84, 141, 552, 6) +
-    line(
-      [
-        [360, 37],
-        [360, 182],
-      ],
-      amber,
-      2,
-    ) +
-    [0, 2, 4, 6].map((i) => node(84 + 92 * i, 129, i < 3, 12)).join('') +
-    repeat(7, (i) => label(84 + 92 * i, 205, i, i === 3 ? amber : paper)) +
-    label(314, 83, '1', ice) +
-    label(406, 83, '1', amber)
-  );
-}
-function photo(id) {
+function photo() {
   return repeat(3, (i) => {
     const x = 128 + 232 * i,
       p = plane(x, 69, 1.05);
-    const edge = id === 'cnn';
-    if (edge && i === 1) {
+    if (i === 1) {
       const filter = plane(x, 129, 1.14);
       return (
         filter.base(121, 71) +
@@ -108,82 +87,27 @@ function photo(id) {
         label(x, 220, t('Filtro', 'Filter'))
       );
     }
-    const size = edge ? 5 : 7;
-    const data = Array.from({ length: size ** 2 }, (_, j) => {
-      const a = j % size,
-        b = Math.floor(j / size);
-      if (id === 'cnn') return Number(i === 2 ? a === 1 : a >= 2);
-      const initial = Math.abs(a - 3) + Math.abs(b - 3) < 3;
-      const noise = ((j * 19 + 2) % 43) / 43;
-      return initial !== noise < [0, 0.16, 0.46][i] ? 1 : 0;
-    });
-    const w = 112 / size;
+    const w = 112 / 5;
     return (
-      repeat(size * size, (j) => {
-        const v = data[j],
-          a = j % size,
-          b = Math.floor(j / size);
-        if (edge && i === 2 && a === size - 1) return '';
+      repeat(25, (j) => {
+        const a = j % 5,
+          b = Math.floor(j / 5),
+          on = i ? a === 1 : a >= 2;
+        if (i && a === 4) return '';
         return p.box(
           a * w,
           b * w,
           0,
           w - 1,
           w - 1,
-          v ? 17 : 4,
-          v ? (i === 2 && id === 'cnn' ? 'sun' : 'cyan') : 'dark',
+          on ? 17 : 4,
+          on ? (i ? 'sun' : 'cyan') : 'dark',
         );
       }) +
-      (i < 2 ? link(x + 99, x + 131, 120) : '') +
-      label(
-        x,
-        220,
-        (id === 'cnn' ? ['X', '', 'Δx'] : ['X₀', 'X₁', 'X₂'])[i],
-        i === 2 ? amber : paper,
-      )
+      (i ? '' : link(x + 99, x + 131, 120)) +
+      label(x, 220, i ? 'Δx' : 'X', i ? amber : paper)
     );
   });
-}
-function route() {
-  return (
-    line(
-      [
-        [117, 140],
-        [271, 140],
-        [434, 51],
-        [593, 51],
-      ],
-      ice,
-      3,
-    ) +
-    line(
-      [
-        [270, 140],
-        [410, 193],
-        [596, 193],
-      ],
-      amber,
-      3,
-    ) +
-    node(270, 140) +
-    [
-      [101, 151],
-      [588, 74],
-      [588, 208],
-    ]
-      .map(([x, y], i) => {
-        const p = plane(x, y, 0.76);
-        return (
-          p.base(96, 74) +
-          p.box(-30, -18, 0, 60, 36, 35, i ? 'teal' : 'wood') +
-          p.box(-34, -21, 35, 68, 42, 6, 'brass') +
-          p.box(-17, -18, 41, 34, 36, 19, 'plate') +
-          p.mark(0, 19, 51, ['s', 'A', 'B'][i], paper, 17)
-        );
-      })
-      .join('') +
-    label(271, 102, 'π(a | s)', ice)
-  );
 }
 export const notebooks = {
   neuroni: figure(
@@ -208,17 +132,6 @@ export const notebooks = {
     ),
     derivative,
   ),
-  svm: figure(
-    t(
-      'Le osservazioni più vicine alla soglia 3 sono 2 e 4.',
-      'The closest observations to threshold 3 are 2 and 4.',
-    ),
-    t(
-      'La soglia centrale dista un’unità dalle due osservazioni più vicine. Qualunque spostamento riduce una delle distanze.',
-      'The central threshold is one unit from each nearest observation. Any displacement shortens one of the distances.',
-    ),
-    margin,
-  ),
   cnn: figure(
     t(
       'Un gradino verticale produce una sola colonna di differenze positive.',
@@ -228,28 +141,6 @@ export const notebooks = {
       'Il filtro sottrae a ciascun pixel quello immediatamente alla sua sinistra e registra il risultato nella posizione di sinistra. Da cinque colonne se ne ottengono quattro. Nelle zone uniformi la risposta si annulla.',
       'The filter subtracts the left pixel from the right pixel, storing the result at the left position. Five columns yield four. The response vanishes on uniform regions.',
     ),
-    () => photo('cnn'),
-  ),
-  diffusione: figure(
-    t(
-      'Un rombo su una griglia di 49 celle con un numero crescente di inversioni.',
-      'A diamond on a grid of 49 cells with increasing numbers of flips.',
-    ),
-    t(
-      'In questo schema discreto alcune celle cambiano stato a ciascun passaggio. Il modello continuo descritto nel testo aggiunge invece rumore gaussiano.',
-      'Cells change state at each step in this discrete illustration. The continuous model described in the text adds Gaussian noise.',
-    ),
-    () => photo('noise'),
-  ),
-  policy: figure(
-    t(
-      'Da una stessa partenza si possono raggiungere due destinazioni.',
-      'Two destinations are reachable from one starting point.',
-    ),
-    t(
-      'Nello stato s la politica assegna una probabilità a ciascuno dei due percorsi. La somma delle probabilità vale uno.',
-      'In state s the policy assigns a probability to each route. The probabilities sum to one.',
-    ),
-    route,
+    photo,
   ),
 };

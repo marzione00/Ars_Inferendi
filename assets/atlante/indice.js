@@ -39,12 +39,17 @@ export const volumes = [
   {
     path: 'sintesi',
     title: t('Imparare a generare', 'Learning to generate'),
-    labs: ['vae', 'gan', 'diffusione'],
+    labs: ['gan', 'vae', 'diffusione'],
   },
   {
     path: 'azioni',
     title: t('Imparare a scegliere', 'Learning to choose'),
-    labs: ['qlearning', 'policy'],
+    labs: ['qlearning', 'corridoio', 'policy'],
+  },
+  {
+    path: 'selezione',
+    title: t('Popolazioni che imparano', 'Populations that learn'),
+    labs: ['popolazione', 'incrocio'],
   },
 ];
 export const notebooks = volumes.slice(2);

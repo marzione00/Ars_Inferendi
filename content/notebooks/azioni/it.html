@@ -1,0 +1,211 @@
+<meta name="description" content="Il merito di una scelta quando il premio arriva tardi. Come una notizia risale fino alla prima decisione, e perché conviene provare anche ciò che sembra peggiore.">
+<header class="cover">
+    <div>
+      <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; <a href="../#quaderni">Quaderni</a> &nbsp; / &nbsp; 05</p>
+      <h1>Imparare<br><em>a scegliere</em></h1>
+      <p class="ask">Quaderni di Mneme · Il battello postale</p>
+      <p class="lead">Il battello postale di Nereide-7 sceglieva la rotta ogni mattina e contava i pacchi consegnati la sera. Nessuno sapeva dirgli quale delle sue scelte fosse stata la buona.</p>
+      <div class="tools"><a class="button primary" href="#lettura">Inizia a leggere</a><a class="button" href="#qlearning">Vai al laboratorio</a></div>
+    </div>
+    <figure class="clima">
+      <img src="tavola.svg" width="640" height="286" alt="Tre stadi in fila. Una posizione, la mossa scelta e la posizione che ne segue.">
+      <figcaption><div><strong>Stato</strong><span>Dove ci si trova</span></div><div><strong>Azione</strong><span>Che cosa si sceglie</span></div></figcaption>
+    </figure>
+  </header>
+  <div class="reading-grid">
+    <aside class="rail" aria-label="Navigazione del capitolo">
+      <details class="index" open>
+        <summary><span class="long-title">In questo capitolo</span><span class="short-title">Indice</span></summary>
+        <nav aria-label="Indice">
+          <a href="#lettura">Una macchina di scatole</a>
+          <a href="#merito">A chi spetta il merito</a>
+          <a href="#qlearning">Due rotte</a>
+          <a href="#corridoio">La notizia risale la corrente</a>
+          <a href="#esplorare">Ciò che non si è provato</a>
+          <a href="#ottimismo">Il più alto dei numeri sbagliati</a>
+          <a href="#policy">Una manopola per scegliere</a>
+          <a href="#riferimento">Il premio e l’attesa</a>
+          <a href="#critico">L’attore e il critico</a>
+          <a href="#verifica">Esercizi</a>
+          <a href="../mathematica/">Mathematica</a>
+          <a href="../mathematica/#glossario">Glossario</a>
+          <a href="#letture">Per approfondire</a>
+        </nav>
+      </details>
+      {{preferenze}}
+    </aside>
+    <article>
+      <noscript><p>Puoi leggere il testo, le formule e le soluzioni anche senza JavaScript. Per muovere i diagrammi e avviare gli esperimenti, attivalo nel browser.</p></noscript>
+
+      <section id="lettura">
+        <h2>Una macchina di scatole</h2>
+        <p>Nel 1961 Donald Michie costruì una macchina che imparava il gioco del tris con scatole di fiammiferi. Ogni scatola portava disegnata una posizione. Dentro vi erano perline colorate, un colore per ogni mossa possibile. Per giocare si cercava la scatola della posizione, la si scuoteva e si faceva la mossa indicata dalla perlina uscita. Finita la partita si tornava alle scatole usate. Dopo una vittoria vi si aggiungevano tre perline del colore giocato, dopo un pareggio una. Dopo una sconfitta la perlina uscita andava perduta (<a href="{{fonte:michie1963}}">Michie, 1963</a>).</p>
+        <p>Michie la chiamò MENACE. Non le era stata data nessuna regola di strategia, e nessuno le diceva quale mossa avesse deciso la partita. Le perline della prima mossa erano quattro per colore, quelle dell’ultima una sola. Lo stesso premio cambiava poco la prima scatola e molto l’ultima.</p>
+        {{figura:scatole}}
+        <p>Abbiamo ricostruito la macchina in un programma e l’abbiamo fatta giocare contro un avversario attento, che vince quando può e para quando deve. Nelle prime venti partite perde 66 volte su cento. Fra la trecentottantesima e la quattrocentesima le sconfitte sono 34, e le vittorie sono passate da 7 a più di 32.</p>
+        {{figura:partite}}
+        <details data-depth="2" open><summary>Quante scatole occorrono</summary>
+          <p>La macchina muove per prima e quindi trova la griglia con nove, sette, cinque o tre caselle libere. Contando una volta sola le posizioni che si ottengono l’una dall’altra girando o specchiando il foglio, ne troviamo 1, 12, 108 e 183, in tutto 304. Michie ne indicava 287. Quando resta una casella sola non c’è nulla da scegliere.</p>
+          <p>Se la prima scatola si svuota la macchina non può più giocare. Nella nostra prova è accaduto a 47 macchine su 150, tutte sfortunate all’inizio. Una punizione troppo forte cancella anche le mosse che non si è avuto il tempo di conoscere.</p>
+        </details>
+      </section>
+      <section id="merito">
+        <h2>A chi spetta il merito</h2>
+        <p>Il battello postale di Nereide-7 si trovava in una condizione simile. Al mattino sceglieva un approdo, da quello un secondo e poi un terzo. I pacchi si contavano la sera. Se la giornata era andata bene il comandante non sapeva quale scelta ringraziare.</p>
+        <p>La questione è doppia. Fra tutte le azioni possibili in un dato momento, a quale va attribuito il merito? E come si divide fra le azioni compiute una dopo l’altra, se il premio è arrivato soltanto alla fine? Un maestro che mostrasse la risposta giusta toglierebbe entrambe le difficoltà. Qui vi è soltanto un premio, spesso raro e quasi sempre in ritardo. Si parla allora di <strong>apprendimento per rinforzo</strong> (<a href="{{fonte:floreano}}">Floreano e Mattiussi, § 3.9</a>).</p>
+      </section>
+      <section id="qlearning">
+        <h2>Due rotte</h2>
+        <p>Il contabile propose di scrivere accanto a ogni scelta un numero, il guadagno complessivo da attendersi se la si fa e poi si prosegue nel modo migliore. Dalla partenza s si aprivano due rotte. La prima rendeva due pacchi e finiva. La seconda ne rendeva uno e portava all’approdo s′, dal quale se ne potevano ancora guadagnare tre.</p>
+        {{figura:rotte}}
+        <p>Chi guarda soltanto alla prima consegna sceglie male. Chi conta il futuro per intero può aspettare all’infinito. Fra i due sta uno <strong>sconto</strong> γ, compreso fra zero e uno. Un premio che arriva al passo seguente vale γ volte uno immediato, e dopo k passi vale γᵏ. La seconda rotta vale 1 + 3γ e supera la prima quando γ è maggiore di un terzo.</p>
+        {{figura:pazienza}}
+        <div class="formula-box"><div class="eq">Q′(s, a) = Q(s, a) + <button type="button" data-term="La parte dello scarto che si corregge a ogni visita.">α</button> [ r + <button type="button" data-term="Lo sconto applicato a ciò che verrà dopo.">γ</button> <button type="button" data-term="Il valore della migliore scelta nello stato in cui si arriva, secondo la tabella attuale.">max Q(s′, a′)</button> − Q(s, a) ]</div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
+        <p>I numeri si correggono viaggiando. Dopo ogni tratto si confronta ciò che si attendeva con ciò che si è trovato, cioè il premio ricevuto più il valore scontato dell’approdo raggiunto. La regola si chiama <strong>Q-learning</strong> e fu proposta da Christopher Watkins nel 1989. Se ogni scelta viene provata all’infinito in ogni stato, e il passo si riduce come si deve, la tabella arriva ai valori giusti (<a href="{{fonte:q}}">Watkins e Dayan, 1992</a> · <a href="{{fonte:murphy2}}">Murphy, II, § 35.2.5</a>).</p>
+        <p class="prompt">Porta lo sconto a zero e poi a 0,9. Trova il valore di γ al di sotto del quale la prima rotta torna conveniente.</p>
+        <figure class="panel lab" data-lesson="qlearning">
+          <div class="strip">La seconda rotta, visita dopo visita <span class="position"></span></div>
+          {{fotogramma:qlearning}}
+          <div class="playground js"></div>
+          <figcaption>Con γ = 0,5 il bersaglio è 2,5. Correggendo ogni volta metà dello scarto si passa per 1,25, 1,875 e 2,188.</figcaption>
+        </figure>
+        {{nota:qlearning}}
+        <details data-depth="2" open><summary>Lo scarto si dimezza</summary>
+          <p>Se il bersaglio B resta fermo, lo scarto si moltiplica a ogni visita per 1 − α.</p>
+          <div class="eq">B − Q′ = (1 − α)(B − Q)</div>
+          <p>Con α = 1/2 e partendo da zero, dopo n visite Q vale (1 − 2⁻ⁿ) B. Dopo tre visite è 7/8 di 2,5, cioè 2,1875. Nella realtà anche il bersaglio si muove, perché contiene i valori degli altri stati, che intanto si correggono.</p>
+        </details>
+      </section>
+      <section id="corridoio">
+        <h2>La notizia risale la corrente</h2>
+        <p>Verso l’interno il canale aveva cinque approdi in fila, e i pacchi si consegnavano soltanto oltre l’ultimo. Al primo viaggio la tabella era tutta a zero. Il battello passò quattro approdi senza trovare nulla e al quinto ricevette il premio. Soltanto il quinto numero fu corretto.</p>
+        <p class="prompt">Conta quanti viaggi occorrono perché il primo approdo sappia qualcosa del premio. Prova poi γ = 1 e spiega a che cosa tendano i cinque numeri.</p>
+        <figure class="panel lab" data-lesson="corridoio">
+          <div class="strip">Cinque approdi e un premio lontano <span class="position"></span></div>
+          {{fotogramma:corridoio}}
+          <div class="playground js"></div>
+          <figcaption>Con γ = 0,9 il primo approdo lo apprende al quinto viaggio. Il suo valore finale è 0,9⁴, circa 0,656.</figcaption>
+        </figure>
+        {{nota:corridoio}}
+        <p>Al secondo viaggio il quarto approdo trovò un vicino che valeva qualcosa. Al quinto la notizia era arrivata al primo. Il premio non si sposta. Risale la previsione, un approdo per viaggio, e chi parte può scegliere senza attendere la sera.</p>
+        {{figura:scia}}
+        <p>Se si conoscesse la mappa del canale basterebbe un calcolo a tavolino, dall’ultimo approdo al primo. È la programmazione dinamica (<a href="{{fonte:murphy2}}">Murphy, II, § 34.6.1</a>). La tabella del battello arriva agli stessi numeri senza mappa, imparando una previsione da un’altra previsione (<a href="{{fonte:murphy2}}">Murphy, II, § 35.2.2</a>).</p>
+      </section>
+      <section id="esplorare">
+        <h2>Ciò che non si è provato</h2>
+        <p>A Nereide-7 due banchine si contendevano il battello. Alla prima la consegna riusciva quattro volte su dieci, alla seconda sei. Il comandante non lo sapeva. Provò una volta ciascuna e poi tornò sempre a quella che gli sembrava migliore.</p>
+        <p>In duemila prove simulate, chi si comporta così finisce per scegliere la banchina giusta il 71% delle volte e non migliora più. Se la buona fallisce al primo tentativo, può non essere più visitata. Chi dedica a un sorteggio una mattina su dieci arriva al 90%. Chi ne dedica una su due si ferma al 75%, perché metà delle mattine le spende a caso.</p>
+        {{figura:banchine}}
+        <p>La quarta regola non sorteggia. A ogni banchina aggiunge un margine per ciò che ancora se ne ignora, √(ln k / 2n), dove n è il numero delle visite e k quello delle mattine trascorse. Una banchina poco visitata riceve credito e viene provata, una ben conosciuta deve meritarlo. In duecento viaggi consegna 57,3 pacchi su cento, contro 54,1 di chi non esplora e 60 di chi conoscesse la verità (<a href="{{fonte:murphy2}}">Murphy, II, §§ 34.4.3–34.4.5</a>).</p>
+        <details data-depth="2" open><summary>Quanto vale una prova</summary>
+          <p>Si supponga di sapere che le due banchine riescono con frequenza 0,4 e 0,6, e di ignorare quale sia l’una e quale l’altra. Ogni visita sposta il rapporto fra le due ipotesi di un fattore 3/2 o 2/3. In media, visitando la migliore, la testimonianza cresce di</p>
+          <div class="eq">0,6 log₂ (3/2) + 0,4 log₂ (2/3) ≈ 0,117 bit</div>
+          <p>Per giungere a cento contro uno, cioè a 6,64 bit, occorrono in media circa 57 visite. Una differenza più piccola fra le banchine ne chiede molte di più, e conta anche di meno.</p>
+        </details>
+      </section>
+      <section id="ottimismo">
+        <h2>Il più alto dei numeri sbagliati</h2>
+        <p>Rileggendo la tabella il contabile trovò valori troppo alti. Nella correzione si usa il massimo fra le stime dell’approdo raggiunto, e le stime sono sbagliate, alcune per eccesso e altre per difetto. Il massimo sceglie quasi sempre una di quelle per eccesso.</p>
+        {{figura:ottimismo}}
+        <p>Con dieci scelte tutte prive di valore e stime che sbagliano di uno, il massimo promette in media 1,54. La promessa risale la corrente come risalirebbe un premio vero. Si può tenere una seconda tabella, imparata da viaggi diversi. La prima indica la scelta e la seconda dice quanto vale. Un errore fortunato della prima non si ripete, di regola, nella seconda (<a href="{{fonte:murphy2}}">Murphy, II, § 35.2.5.2</a>).</p>
+        <p>La stessa trappola attende chi sceglie il migliore fra molti <a href="../confini/#regole">rimedi</a> guardando soltanto le schede su cui li ha provati.</p>
+      </section>
+      <section id="policy">
+        <h2>Una manopola per scegliere</h2>
+        <p>Le scatole di Michie non contenevano valori. Contenevano direttamente la probabilità di ogni mossa. Si può fare lo stesso con una manopola θ che regola la scelta fra due rotte, A con probabilità σ(θ) e B con quella che resta. Dopo il viaggio si gira la manopola in modo che la scelta fatta diventi più probabile se è andata bene. Il metodo si chiama <strong>gradiente della politica</strong>, e la politica, indicata con π, è la regola che assegna le probabilità (<a href="{{fonte:murphy2}}">Murphy, II, § 35.3.1</a>).</p>
+        <div class="formula-box"><div class="eq">θ′ = θ + η <button type="button" data-term="Il vantaggio, cioè di quanto l’esito ha superato l’attesa.">A</button> <button type="button" data-term="La direzione in cui la scelta fatta diventa più probabile.">d ln π(a) / dθ</button></div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
+        <p class="prompt">Prova un vantaggio positivo, uno negativo e zero. Prevedi ogni volta da che parte si sposti la probabilità di A.</p>
+        <figure class="panel lab" data-lesson="policy">
+          <div class="strip">Un solo viaggio, una correzione <span class="position"></span></div>
+          {{fotogramma:policy}}
+          <div class="playground js"></div>
+          <figcaption>Si parte da due rotte equiprobabili ed è stata scelta A. Con vantaggio 2 la sua probabilità sale al 73,1%.</figcaption>
+        </figure>
+        {{nota:policy}}
+        <details data-depth="3"><summary>Perché compare un logaritmo</summary>
+          <p>Il guadagno medio è J = ∑ π(a) R(a). Derivando rispetto a θ e scrivendo dπ = π · d ln π si trova</p>
+          <div class="eq">dJ/dθ = ∑ₐ π(a) R(a) d ln π(a)/dθ</div>
+          <p>che è una media calcolata sulle scelte stesse della politica. Un viaggio ne dà una stima senza conoscere il canale, anche quando R dipende da molti approdi. Con due rotte d ln π(A)/dθ = 1 − σ(θ), che per θ = 0 vale 1/2. La regola è nota come REINFORCE (<a href="{{fonte:murphy2}}">Murphy, II, § 35.3.2</a>).</p>
+        </details>
+      </section>
+      <section id="riferimento">
+        <h2>Il premio e l’attesa</h2>
+        <p>La rotta A rendeva undici pacchi, la B dieci. Il comandante premiò ogni viaggio in proporzione ai pacchi, e sedici battelli uguali presero sedici strade diverse. Dopo 150 viaggi quasi un terzo preferiva ancora la rotta peggiore. Ogni scelta riceveva un premio, e per qualche tempo la prima fatta per caso sembrava la migliore.</p>
+        {{figura:riferimenti}}
+        <p>Bastò togliere da ogni premio la resa abituale, dieci pacchi e mezzo. A restava sopra di mezzo pacco e B sotto della stessa quantità. Tutti i battelli salirono insieme. La media delle correzioni è la stessa di prima. È scomparso il rumore che le copriva.</p>
+        <details data-depth="2" open><summary>Il conto con e senza riferimento</summary>
+          <p>Con θ = 0 la derivata vale 1/2 per A e −1/2 per B. Senza riferimento le due correzioni possibili sono 5,5 e −5, equiprobabili. Con riferimento 10,5 sono entrambe 0,25.</p>
+          <div class="sheet"><table>
+            <thead><tr><th scope="col">Riferimento</th><th scope="col">Media</th><th scope="col">Varianza</th></tr></thead><tbody>
+            <tr><th scope="row">0</th><td>0,25</td><td>27,5625</td></tr>
+            <tr><th scope="row">10,5</th><td>0,25</td><td>0</td></tr>
+            </tbody></table></div>
+          <p>La media non cambia perché le derivate, pesate con le probabilità, hanno somma nulla, e una costante sottratta al premio non la sposta.</p>
+        </details>
+        <p>Le perline avevano lo stesso difetto. MENACE aggiungeva una perlina per ogni pareggio, anche quando l’avversario era così debole che pareggiare voleva dire giocare male.</p>
+      </section>
+      <section id="critico">
+        <h2>L’attore e il critico</h2>
+        <p>Il riferimento migliore non è lo stesso ovunque. Una consegna di dieci pacchi è molto in un villaggio e poco in un porto. Conviene affidarlo a chi stima il valore di ogni approdo, cioè alla tabella di prima. Chi sceglie si chiama <strong>attore</strong>, chi stima si chiama <strong>critico</strong>.</p>
+        {{figura:consiglieri}}
+        <p>Una sola quantità corregge tutti e due, l’<strong>errore di previsione</strong> δ = r + γV(s′) − V(s). Se è positivo le cose vanno meglio del previsto, e il critico alza la stima mentre l’attore ripete la scelta (<a href="{{fonte:floreano}}">Floreano e Mattiussi, § 3.9</a>).</p>
+        <p>Il faro accendeva una luce dieci minuti prima che i pacchi fossero pronti. Il primo giorno l’errore si ebbe alla consegna. Dopo trecento giorni la consegna non sorprendeva più, e l’errore compariva all’accendersi della luce, che nessuno poteva prevedere. Una sera i pacchi non arrivarono. Al momento atteso l’errore fu negativo.</p>
+        {{figura:anticipo}}
+        <p>Un andamento analogo è stato registrato nel sistema della dopamina dei mammiferi. Un robot costruito su quel modello imparava in dieci minuti ad afferrare i cubi rossi, che gli davano un segnale positivo, e a evitare gli azzurri. Con il tempo i suoi neuroni di valore si attivavano alla vista del cubo e tacevano al momento del premio (<a href="{{fonte:floreano}}">Floreano e Mattiussi, § 6.6.1</a>).</p>
+        <p>Il comandante aveva ora un critico che gli diceva, a ogni approdo, se la mattina stesse andando meglio del solito. Alla sera si contavano ancora i pacchi. Da tempo nessuno aspettava quel numero per sapere quale scelta ringraziare.</p>
+      </section>
+      <section id="verifica">
+        <h2>Esercizi sulle scelte</h2>
+        <div class="quiz" data-hint="Conta le perline rimaste.">
+          <h3>I. Dopo una sconfitta</h3>
+          <p>Una scatola contiene due perline per ciascuno di tre colori. Esce il rosso e la partita è perduta. Con quale probabilità uscirà la volta seguente?</p>
+          <div class="tools js"><button>1/6</button><button data-ok>1/5</button><button>1/3</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Soluzione ragionata</summary><p>Resta una perlina rossa su cinque. La <a href="#lettura">perlina uscita</a> non torna nella scatola.</p></details>
+        </div>
+        <div class="quiz" data-hint="Prima il bersaglio, poi la parte da correggere.">
+          <h3>II. Una visita</h3>
+          <p>Il premio è 2, la scelta migliore nello stato successivo vale 4, γ = 0,5 e α = 0,25. Da Q = 0, quale valore si scrive?</p>
+          <div class="tools js"><button data-ok>1</button><button>2</button><button>4</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Soluzione ragionata</summary><p>Il bersaglio è 2 + 0,5 · 4 = 4. Se ne prende <a href="#qlearning">un quarto</a>.</p></details>
+        </div>
+        <div class="quiz" data-hint="Uno sconto per ogni passo.">
+          <h3>III. Un premio lontano</h3>
+          <p>Un premio di 8 arriverà dopo tre passi. Quanto vale oggi con γ = 0,5?</p>
+          <div class="tools js"><button data-ok>1</button><button>2</button><button>4</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Soluzione ragionata</summary><p>8 · 0,5³ = 1. Lo sconto si applica <a href="#corridoio">una volta per approdo</a>.</p></details>
+        </div>
+        <div class="quiz" data-hint="Un vantaggio negativo allontana dalla scelta fatta.">
+          <h3>IV. Una rotta deludente</h3>
+          <p>Da θ = 0 si è scelta A e il vantaggio è −2. Con passo uno, quale probabilità resta ad A?</p>
+          <div class="tools js"><button data-ok>26,9%</button><button>50%</button><button>73,1%</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Soluzione ragionata</summary><p>θ diventa −1 e σ(−1) ≈ 0,269. È il <a href="#policy">caso del laboratorio</a> con il segno opposto.</p></details>
+        </div>
+        <div class="row js"><output id="score">0 di 4 risolti</output><button id="retry">Ripeti gli esercizi</button></div>
+      </section>
+      <section id="letture">
+        <h2>Un problema e le fonti</h2>
+        <div class="bridge">
+          <h3>Il battello che torna ogni giorno</h3>
+          <p>Una rotta rende due pacchi e chiude la stagione. Un’altra ne rende uno al giorno e riporta ogni sera al punto di partenza, dove si può scegliere di nuovo. Trovare il valore della seconda in funzione di γ e lo sconto per il quale le due rotte si equivalgono.</p>
+          <details><summary>Confronta il ragionamento</summary><p>Se si sceglie sempre la seconda, il suo valore soddisfa Q = 1 + γQ, e dunque Q = 1/(1 − γ). È uguale a 2 per γ = 1/2. Sopra quello sconto conviene non finire mai la stagione. Sotto, conviene incassare subito i due pacchi. Prendere un pacco e poi i due vale 1 + 2γ, che per γ minore di 1/2 è ancora meno di 2.</p></details>
+          <p><a href="../mathematica/#voce-policy">Termine nel glossario</a> · <a href="../assistente/#preferenze">Il giudizio dei visitatori</a> · <a href="../inferenza/#officina">Quando fermarsi</a></p>
+        </div>
+        <h3>Note storiche e letture</h3>
+        <p>Di MENACE si seguono le perline e i premi descritti nell’articolo del 1963. L’avversario, le 150 macchine e i loro risultati sono nostri. Il conto di 304 scatole tiene separate tutte le posizioni non equivalenti. Il battello, le banchine e il canale appartengono a Eidra. La figura sull’errore di previsione è un calcolo e non riproduce registrazioni di neuroni.</p>
+        <ul class="sources">
+          <li><a href="{{fonte:michie1963}}">D. Michie · <i>Experiments on the Mechanization of Game-Learning</i> (1963)</a>. Le scatole, le perline e la simulazione su un calcolatore Pegasus.</li>
+          <li><a href="{{fonte:q}}">C. J. C. H. Watkins, P. Dayan · <i>Q-learning</i> (1992)</a>. La regola del 1989 e la prova che converge.</li>
+          <li><a href="{{fonte:murphy2}}">K. P. Murphy · <i>Probabilistic Machine Learning, Advanced Topics</i></a>. Capitolo 34 per le decisioni e l’esplorazione, capitolo 35 per l’apprendimento per rinforzo.</li>
+          <li><a href="{{fonte:floreano}}">D. Floreano, C. Mattiussi · <i>Bio-Inspired Artificial Intelligence</i></a>. § 3.9 per l’attore e il critico, § 6.6.1 per il robot con un sistema di valori.</li>
+          <li><a href="{{fonte:mackay}}">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Capitolo 36 per il valore di una prova prima di una decisione.</li>
+          <li><a href="{{fonte:pg}}">OpenAI · Spinning Up</a>. La derivazione del gradiente della politica con più azioni e più passi.</li>
+        </ul>
+        <p><a href="#inizio">Torna all’inizio</a> · <a href="../#libro">Indice del libro</a></p>
+        <nav class="step-nav" aria-label="Capitoli"><a href="../sintesi/">04 · Imparare a generare</a><a class="button primary" href="../selezione/">06 · Popolazioni che imparano</a></nav>
+      </section>
+    </article>
+  </div>

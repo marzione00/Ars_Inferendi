@@ -28,7 +28,7 @@ const read = (file) => readFileSync(file, 'utf8');
 const book = (path) => read('dist/' + path + '/index.html');
 const ids = (s) => Array.from(s.matchAll(/\bid="([^"]+)"/g), (m) => m[1]);
 const experiments = { neuroni: network, ...models, ...maths };
-assert.equal(new Set(volumes.flatMap((v) => v.labs)).size, 27);
+assert.equal(new Set(volumes.flatMap((v) => v.labs)).size, 30);
 assert.equal(machines.length, 8);
 for (const [id] of machines) assert.ok(traces[id] || experiments[id]);
 for (const { path } of chapters) {
@@ -106,7 +106,7 @@ near(last('gradiente', 1), -2);
 assert.deepEqual(last('ottimizzazione', 2), [5, 2]);
 near(last('logaritmi', 8).p, 1 / 256);
 near(last('statistica', 6).mean, 0.7);
-near(last('svm', 3), 1);
+near(last('svm', 7.5), 1.5);
 assert.deepEqual(last('foresta', 8).votes, [1, 1, 0]);
 near(models.boosting.run(1)[1].measures.loss, 0.6839485141, 1e-8);
 near(last('boosting', 0).loss, 1);
@@ -173,5 +173,7 @@ console.log(
     Object.keys(experiments).length +
     ' simulazioni, ' +
     glossary.length +
-    ' voci e 28 esercizi.',
+    ' voci e ' +
+    4 * volumes.length +
+    ' esercizi.',
 );
