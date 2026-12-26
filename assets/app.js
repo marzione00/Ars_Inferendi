@@ -60,7 +60,7 @@ function home() {
 function book(advanced = false) {
   const questions = [
     copy.howManyBitsIsARainy,
-    copy.canABrokenBiscuitTellYou,
+    copy.relayInquiry,
     copy.doTwelveSignalsAlwaysTakeTwelve,
     copy.canYouTrustAWarningLight,
     copy.howDoesANumberLearnFrom,

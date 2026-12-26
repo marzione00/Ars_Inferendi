@@ -7,7 +7,7 @@ import { escapeText } from '../assets/common/diagram.js';
 export const studies = {
   bayes: {
     cases: [50, 70, 80],
-    label: (input) => ['A produce il ' + input + '%', 'A makes ' + input + '%'],
+    label: (input) => ['Asciutto nel ' + input + '% delle prove', input + '% dry trials'],
     axis: 'posterior',
     limit: 1,
     result: ({ posterior }, { n }) => 'P(A ∣ R) = ' + n(100 * posterior, 1) + '%',

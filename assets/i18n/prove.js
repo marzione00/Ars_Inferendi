@@ -84,27 +84,27 @@ export const copy = {
   nextComes: localize('. Arriva ', '. Next comes '),
   theSplitIsAt: localize('Il taglio è a ', 'The split is at '),
   symbolsRead: localize('Simboli letti', 'Symbols read'),
-  fromA: localize('Da A', 'From A'),
-  broken: localize('Rotti', 'Broken'),
-  amongTheEightySiveWholePieces: localize(
-    'Fra gli ottantasei pezzi interi, settantadue vengono da A. Un biscotto integro rende A ancora più plausibile.',
-    'Of the eighty-six intact biscuits, seventy-two come from A. An intact biscuit makes A even more plausible.',
+  dryCount: localize('Prove asciutte', 'Dry trials'),
+  signals: localize('Scatti', 'Signals'),
+  silentTrials: localize(
+    'In 86 prove il contatto è rimasto aperto. Di queste, 72 si sono svolte all’asciutto. Anche il silenzio del relè modifica la previsione.',
+    'The relay stayed silent in 86 trials. Of these, 72 were dry. Silence also changes the forecast.',
   ),
-  amongTheFourteenBrokenPiecesEight: localize(
-    'Fra i quattordici pezzi rotti, otto vengono da A. Confronta la frazione con quella ottenuta considerando il solo forno A.',
-    'Among the fourteen broken pieces, eight come from A. Compare the fraction with that obtained considering only the oven A.',
+  signalTrials: localize(
+    'Otto dei quattordici scatti sono avvenuti all’asciutto. Questa volta il denominatore comprende tutti gli scatti.',
+    'Eight of the fourteen signals came from dry trials. This time the denominator includes every signal.',
   ),
-  amongASEightyBiscuitsEight: localize(
-    'Fra gli ottanta biscotti di A, otto sono spezzati. Il denominatore è la produzione di A.',
-    "Among A's eighty biscuits, eight are broken. The denominator is the production of A.",
+  withinDryGroup: localize(
+    'In otto delle ottanta prove asciutte il relè è scattato. Il denominatore comprende soltanto le prove asciutte.',
+    'The relay tripped in eight of the eighty dry trials. Only dry trials enter the denominator.',
   ),
-  outOfAHundredBiscuitsEighty: localize(
-    'Su cento biscotti, ottanta provengono da A. I due gruppi mostrano le quantità prodotte prima della scelta.',
-    'Out of a hundred biscuits, eighty come from A. The two groups show the quantities produced before the choice.',
+  wholeSample: localize(
+    'Ottanta prove su cento si sono svolte all’asciutto. Un segno più indica lo scatto del relè.',
+    'Eighty of the hundred trials were dry. A plus sign marks a relay signal.',
   ),
-  intactOnly: localize('Solo interi', 'Intact only'),
-  brokenOnly: localize('Solo rotti', 'Broken only'),
-  ovenAOnly: localize('Solo forno A', 'Oven A only'),
-  all: localize('Tutti', 'All'),
+  quietOnly: localize('Solo silenzi', 'Silent only'),
+  signalsOnly: localize('Solo scatti', 'Signals only'),
+  dryOnly: localize('Solo A', 'Dry only'),
+  all: localize('Tutte le prove', 'All trials'),
   referenceGroup: localize('Gruppo di riferimento', 'Reference group'),
 };

@@ -1,15 +1,15 @@
-<meta name="description" content="Un biscotto rotto tradisce il forno che lo ha cotto? Il forno B rompe il triplo dei biscotti, in proporzione. Eppure tra i pezzi rotti ne trovi di più del forno A. Per sciogliere il paradosso bisogna scegliere bene che cosa contare.">
+<meta name="description" content="Il nastro di Helion-9 e il problema di Bayes. Dalle probabilità condizionate ai grafi, alla misura in bit di un indizio e alla decisione sotto incertezza.">
 <header class="cover">
     <div>
       <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; Capitolo 02</p>
       <h1>Indizi, cause<br><em>e probabilità</em></h1>
-      <p class="ask">Un biscotto rotto tradisce il forno che lo ha cotto?</p>
-      <p class="lead">Il forno B rompe il triplo dei biscotti, in proporzione. Eppure tra i pezzi rotti ne trovi di più del forno A. Per sciogliere il paradosso bisogna scegliere bene che cosa contare.</p>
+      <p class="ask">Gli annali di Mneme · Gli undici silenzi</p>
+      <p class="lead">Il giorno in cui il Consiglio delle Acque approvò il verbale, da Vesper-3 giunsero due pacchi. Nel primo c’era un relè della stessa serie di quello montato sulla chiusa. Il secondo conteneva il registro dei collaudi, aperto alla pagina delle prove eseguite all’asciutto.</p>
       <div class="tools"><a class="button primary" href="#lettura">Inizia a leggere</a><a class="button" href="#laboratorio">Vai al laboratorio</a></div>
     </div>
     <figure class="clima">
-      <img src="tavola.svg" width="640" height="286" alt="Due forni di un biscottificio. Otto biscotti rotti arrivano dal primo forno e sei dal secondo.">
-      <figcaption><div><strong>Forno A</strong><span>80 biscotti · 8 rotti</span></div><div><strong>Forno B</strong><span>20 biscotti · 6 rotti</span></div></figcaption>
+      <img src="tavola.svg" width="640" height="286" alt="Il relè di Helion-9 sotto la pioggia e con condensa sulle lamelle. In entrambi i casi si accende la spia.">
+      <figcaption><div><strong>Pioggia</strong><span>Scatto nel 30% delle prove</span></div><div><strong>Asciutto</strong><span>Scatto nel 10% delle prove</span></div></figcaption>
     </figure>
   </header>
   <div class="reading-grid">
@@ -17,14 +17,17 @@
       <details class="index" open>
         <summary><span class="long-title">In questo capitolo</span><span class="short-title">Indice</span></summary>
         <nav aria-label="Indice">
-          <a href="#lettura">Un vassoio senza etichette</a>
-          <a href="#condizione">Quale gruppo stai guardando?</a>
-          <a href="#regola">Ricostruire la regola di Bayes</a>
-          <a href="#laboratorio">Quando cambia il verdetto?</a>
-          <a href="#bit">Quanto pesa l’indizio in bit?</a>
-          <a href="#grafo">Un indizio che passa di mano</a>
-          <a href="#limiti">Il rischio di usare la tabella sbagliata</a>
-          <a href="#verifica">Metti alla prova le idee</a>
+          <a href="#lettura">Bayes e Laplace</a>
+          <a href="#condizione">Il registro dei collaudi</a>
+          <a href="#regola">La regola di Bayes</a>
+          <a href="#laboratorio">Le proporzioni iniziali</a>
+          <a href="#bit">Il peso in bit</a>
+          <a href="#equilibrio">La misura fisica</a>
+          <a href="#silenzi">Gli undici silenzi</a>
+          <a href="#grafo">Un indizio indiretto</a>
+          <a href="#inchiesta">Il fascicolo di Helion-9</a>
+          <a href="#limiti">Imparare la taratura</a>
+          <a href="#verifica">Esercizi</a>
           <a href="../mathematica/">Mathematica</a>
           <a href="../mathematica/#glossario">Glossario</a>
           <a href="#letture">Per approfondire</a>
@@ -36,152 +39,282 @@
       <noscript><p>Puoi leggere il testo, le formule e le soluzioni anche senza JavaScript. Per muovere i diagrammi e avviare gli esperimenti, attivalo nel browser.</p></noscript>
 
       <section id="lettura">
-        <h2>Un vassoio senza etichette</h2>
-        <p>Al biscottificio chiude il turno del mattino. Sul banco sono rimasti cento biscotti, tutti della stessa forma. Il capoturno li ha mescolati prima di accorgersi che alcuni si sono spezzati. Ne raccogli uno a caso, ancora coperto dalla carta. Da quale forno sarà uscito?</p>
-        <p>Il registro dice che il forno A ha prodotto ottanta biscotti e il forno B venti. Se devi rischiare una risposta, scegli A. Hai ottanta possibilità su cento di indovinare. Ora apri la carta. Il biscotto è rotto.</p>
-        <p>Un collega indica subito il forno B. Ha ragione su un fatto importante. Fra i biscotti di A si rompe il 10%, fra quelli di B il 30%. Il danno è tre volte più frequente in B. Ma prima di telefonare al tecnico c’è ancora un conto da fare.</p>
-        <p>Immagina di poter riavvolgere il nastro trasportatore e di riportare ciascun biscotto al suo forno. Ecco il registro completo di questa infornata.</p>
-        <div class="sheet"><table>
-          <tr><th scope="col">Origine</th><th scope="col">Rotti</th><th scope="col">Interi</th><th scope="col">Totale</th></tr>
-          <tr><th scope="row">Forno A</th><td>8</td><td>72</td><td>80</td></tr>
-          <tr><th scope="row">Forno B</th><td>6</td><td>14</td><td>20</td></tr>
-          <tr><th scope="row">Totale</th><td>14</td><td>86</td><td>100</td></tr>
-        </table></div>
-        <p>Se copri con la mano la colonna degli interi, restano appena quattordici candidati. Otto vengono da A, sei da B. La nuova probabilità di A è 8/14, poco più del 57%. Hai ricevuto un indizio a favore di B, eppure <strong>A rimane l’origine più probabile</strong>.</p>
+        <h2>Il tavolo di Bayes e le urne di Laplace</h2>
+        <p>Nel 1763 Richard Price mandò a John Canton, per la Royal Society di Londra, una memoria rinvenuta fra le carte dell’amico Thomas Bayes, morto due anni prima. Il problema che vi si legge riguardava un uso piuttosto insolito del calcolo delle probabilità. Dell’evento in esame si conoscevano il numero delle volte in cui si era verificato e il numero delle volte in cui era mancato. Si cercava la probabilità che la sua propensione a verificarsi fosse compresa fra due limiti assegnati.</p>
+        <p>Si consideri, per esempio, un artefice al quale sia stato consegnato un dado di fabbricazione incerta. Conoscendo la probabilità di ottenere il sei, egli saprebbe calcolare la probabilità di vederlo uscire tre volte in dieci lanci. Se gli si consegna il verbale dei dieci lanci, la difficoltà sta nel fatto che dadi assai diversi avrebbero potuto produrre proprio quel verbale.</p>
+        <p>Bayes trovò il modo di dare anche alla grandezza incognita una precisa origine sperimentale. Su un tavolo quadrato, accuratamente livellato, si getta una palla W. Per il punto in cui si arresta si traccia una parallela a un lato. Ogni regione del tavolo ha, per ipotesi, probabilità di raccogliere la palla proporzionale alla propria area. La frazione <i>p</i> di superficie rimasta da una parte della linea è dunque distribuita uniformemente fra zero e uno.</p>
+        {{figura:table}}
+        <p>Si lasci ora ferma la linea e si getti ripetutamente una seconda palla. All’osservatore, che ignora dove sia caduta W, si comunica soltanto da quale parte della linea si sia fermata la seconda palla. Se le prime tre risposte sono, nell’ordine, azzurro, azzurro, ocra, a una data posizione della linea corrisponde la probabilità <i>p²(1 − p)</i> di ricevere quelle risposte. Le linee prossime a un bordo lasciano pochissimo spazio all’uno o all’altro dei due colori. Il resoconto ricevuto induce quindi a dare maggiore credito alle posizioni intermedie. Torneremo al calcolo di Bayes quando avremo imparato a confrontare due sole ipotesi.</p>
+        <p>Nel 1774 Pierre-Simon Laplace, nella memoria sulla probabilità delle cause dedotta dagli eventi, prese le mosse da un’urna contenente biglietti bianchi e neri. Il rapporto fra i due colori, che nel problema ordinario si dà per conosciuto, poteva essere proprio l’oggetto della ricerca. Nel linguaggio della memoria quel rapporto era la «causa» da cui dipendeva la probabilità del colore estratto.</p>
+        {{figura:tickets}}
+        <p>Riduciamo a due le composizioni possibili. Un’urna contiene una tessera chiara su quattro e l’altra tre su quattro. Si sceglie l’urna con una moneta equa, poi si estrae una tessera a caso. Alla notizia che la tessera è chiara possiamo attribuire alla seconda urna tre possibilità contro una. La semplicità del risultato deve molto alla moneta. Se la prima urna fosse stata scelta quattro volte più spesso della seconda, ci sarebbe convenuto puntare ancora sulla prima. Il registro arrivato da Vesper-3 permette di seguire il conto senza alcuna congettura sul modo in cui si è compiuta l’estrazione.</p>
       </section>
       <section id="condizione">
-        <h2>Quale gruppo stai guardando?</h2>
-        <p>Parti dalla casella che contiene 8. Dividila prima per 80 e poi per 14. Il numeratore resta lo stesso. È il denominatore che decide quale domanda stai risolvendo.</p>
-        {{figura:biscotti}}
-        <p>Se sai che il biscotto viene da A, stai scegliendo fra ottanta pezzi. Se sai che è rotto, stai scegliendo fra quattordici. Chiameremo questa restrizione dello sguardo <strong>condizionamento</strong>. La barra verticale nella formula si legge «sapendo che».</p>
-        <div class="formula-box"><div class="eq"><button type="button" data-term="Probabilità che sia rotto, sapendo che proviene da A. Guardi gli 80 pezzi di A.">P(R ∣ A)</button> = 8/80 ≠ <button type="button" data-term="Probabilità che venga da A, sapendo che è rotto. Guardi i 14 pezzi rotti.">P(A ∣ R)</button> = 8/14</div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
-        <p>Un modo per controllare il verso della barra è completare la frase «fra tutti i…» con quello che trovi alla sua destra. Fra tutti i biscotti rotti, quanti sono di A? È una domanda sensata anche se il forno non ha lasciato alcun segno visibile.</p>
+        <h2>Il registro dei collaudi</h2>
+        <p>La sera precedente il segretario aveva avuto la soddisfazione di risolvere, al modico prezzo di tre cifre binarie, una controversia che risaliva al primo anno dell’autonomia di Eidra. Il <a href="../informazione/#nastro">nastro della chiusa</a> recava il numero 01011. Undici giorni interi erano trascorsi quando il contatto si era chiuso. L’apertura del canale, avvenuta al mattino del tredicesimo giorno, pareva dunque conforme alla disposizione che imponeva di attendere il giorno successivo alla prima pioggia.</p>
+        <p>La direttrice dei collaudi aveva restituito la copia del verbale con una sola correzione. Dove il segretario aveva scritto «il dodicesimo giorno piovve», ella aveva scritto «il dodicesimo giorno scattò il relè».</p>
+        {{figura:cabinet}}
+        <p>Sotto il coperchio dell’apparecchio si trovavano due lamelle metalliche, abbastanza vicine perché una goccia d’acqua potesse stabilire fra di esse un contatto. Durante le notti fredde di Helion-9 una goccia poteva formarsi per condensazione. D’altra parte una breve pioggia, spinta dal vento, poteva lasciare asciutte le lamelle. Sul banco di Vesper-3 si registravano separatamente le condizioni prodotte dai tecnici e la risposta dell’apparecchio.</p>
+        <p>Chiamiamo <i>A</i> una prova senza pioggia, <i>B</i> una prova con pioggia e <i>R</i> lo scatto del relè. La lettera A indica che non è piovuto, anche se sulle lamelle si è formata condensa. All’inizio di ogni prova l’apparecchio veniva riarmato. Le cento schede della prima serie erano così ripartite.</p>
+        <div class="sheet"><table>
+          <thead><tr><th scope="col">Prova</th><th scope="col">Scatto</th><th scope="col">Silenzio</th><th scope="col">Totale</th></tr></thead><tbody>
+          <tr><th scope="row">A · Asciutto</th><td>8</td><td>72</td><td>80</td></tr>
+          <tr><th scope="row">B · Pioggia</th><td>6</td><td>14</td><td>20</td></tr>
+          <tr><th scope="row">Totale</th><td>14</td><td>86</td><td>100</td></tr>
+        </tbody></table></div>
+        <p>Scegliamo a caso una scheda, dando a ciascuna la stessa probabilità. La casella in alto a sinistra comprende otto schede sulle quali si leggono insieme A e R. Se il tecnico ci mostra anzitutto la colonna del tempo e vi leggiamo A, le schede possibili rimangono ottanta. Se invece ci lascia vedere soltanto lo scatto, le schede possibili sono quattordici. Gli otto casi comuni sopravvivono a entrambe le selezioni.</p>
+        {{figura:mosaic}}
+        <div class="formula-box"><div class="eq"><button type="button" data-term="Fra le prove asciutte, la quota che produce uno scatto.">P(R ∣ A)</button> = 8/80 ≠ <button type="button" data-term="Fra gli scatti, la quota che proviene da prove asciutte.">P(A ∣ R)</button> = 8/14</div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
+        <p>La barra verticale, che leggeremo «sapendo che», introduce la condizione che restringe l’insieme dei casi. Quando la condizione ha probabilità positiva, la <strong>probabilità condizionata</strong> si ottiene dividendo la probabilità che i due fatti si verifichino insieme per quella del fatto già noto. Per lo scatto osservato la nuova quota di pioggia è dunque 6/14. Prima di aprire la scheda era 20/100. La pioggia ha guadagnato terreno e tuttavia resta meno probabile dell’asciutto.</p>
         <figure class="panel compare" data-demo="inferenza">
-          <div class="strip">Seleziona la popolazione</div>
+          <div class="strip">Le cento schede di Vesper-3</div>
           <div class="interactive js"></div>
-          <figcaption>Ogni dischetto rappresenta un biscotto. Una fenditura indica il danno. Cambia il gruppo di riferimento e osserva quali pezzi restano accesi. La stessa casella della tabella può rispondere a domande diverse.</figcaption>
+          <figcaption>Ogni dischetto vale una scheda. Il segno più indica lo scatto. Passando da «Solo A» a «Solo scatti» segui gli otto segni più della serie ocra.</figcaption>
         </figure>
-        <details data-depth="2" open><summary>La probabilità congiunta</summary>
-        <p>Scegli un biscotto fra tutti e cento. La probabilità che provenga da A <em>e</em> sia rotto è 8/100. Questa è la probabilità congiunta dei due eventi. Possiamo arrivare alla stessa casella in due ordini diversi.</p>
-        <div class="eq">P(A ∩ R) = P(A) P(R ∣ A)<br>= 0,80 × 0,10 = 0,08</div>
-        <div class="eq">P(A ∩ R) = P(R) P(A ∣ R)<br>= 0,14 × (8/14) = 0,08</div>
-        <p>Il simbolo ∩ indica che le due condizioni valgono insieme. Entrambe le strade devono avere lo stesso punto di arrivo. Uguagliando i prodotti e dividendo per la probabilità dell’indizio si ottiene la regola di Bayes, purché l’indizio abbia probabilità positiva.</p>
-        </details>
       </section>
       <section id="regola">
-        <h2>Ricostruire la regola di Bayes</h2>
-        <p>Un altro turno ha appena iniziato a produrre. Non puoi ancora contare i pezzi rotti, ma conosci le proporzioni di produzione e immagini che i tassi di rottura restino stabili. Come ricostruire la tabella senza averla davanti?</p>
-        <p>Assegna a ogni origine un peso iniziale. Si chiama <strong>probabilità a priori</strong> e indica quello che sai prima di aprire la carta. Moltiplica ogni peso per la probabilità del danno se quella fosse l’origine. Questa seconda quantità, vista come funzione dell’ipotesi a indizio fissato, si chiama <strong>verosimiglianza</strong>.</p>
-        <p>Per A ottieni 0,08. Per B ottieni 0,20 × 0,30 = 0,06. I due pesi sommano a 0,14, la probabilità di incontrare un biscotto rotto nell’intera produzione. Per trasformarli in quote fra i soli rotti, dividi ciascuno per 0,14. Questa operazione è la <strong>normalizzazione</strong>.</p>
-        <div class="formula-box"><div class="eq"><button type="button" data-term="Probabilità a posteriori. È la quota di A dopo aver osservato il danno.">P(A ∣ R)</button> = <button type="button" data-term="Verosimiglianza. Se il biscotto viene da A, il danno ha probabilità 0,10.">P(R ∣ A)</button> · <button type="button" data-term="Probabilità a priori. La quota di A prima di aprire la carta è 0,80.">P(A)</button> / <button type="button" data-term="Evidenza. Si sommano i contributi di tutte le origini compatibili con il danno.">P(R)</button></div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
-        <p>La probabilità aggiornata si chiama <strong>a posteriori</strong>. La somma delle due posteriori è uno. È un buon controllo da eseguire ogni volta che usi Bayes.</p>
+        <h2>Due letture della stessa casella</h2>
+        <p>Per un apparecchio ancora da costruire mancherà la comoda tabella delle cento prove. Si potrà tuttavia specificare con quale frequenza lo si esporrà alla pioggia e prevedere, sulla scorta dei collaudi, la risposta che darà in ciascuna circostanza. Nel passare dal registro alla previsione faremo un’ipotesi precisa. Tratteremo i due tassi osservati, 1/10 e 3/10, come probabilità note e stabili. Verso la fine del capitolo toglieremo anche questa semplificazione.</p>
+        <p>La probabilità di pescare una scheda asciutta sulla quale sia annotato uno scatto vale 8/100. Possiamo arrivarvi scegliendo prima le prove asciutte, poi gli scatti fra queste, oppure invertendo le due operazioni. Il simbolo ∩ designa l’intersezione, vale a dire i casi che soddisfano insieme le due condizioni.</p>
+        <div class="eq">P(A ∩ R) = P(A) P(R ∣ A) = P(R) P(A ∣ R)</div>
+        {{figura:tree}}
+        <p>Prima della lettura attribuiamo ad A la probabilità <strong>a priori</strong> 80/100. Tenuto fermo l’esito R, la funzione che a ciascuna ipotesi associa la probabilità di quello scatto prende il nome di <strong>verosimiglianza</strong>. Vale un decimo per A e tre decimi per B. I due numeri possono benissimo avere somma diversa da uno, poiché provengono da due righe diverse.</p>
+        <p>Ogni scatto appartiene a una e una sola delle due righe. La probabilità complessiva dello scatto, detta anche <strong>evidenza</strong> o probabilità marginale del dato, si ottiene quindi sommando i due contributi.</p>
+        <div class="eq">P(R) = P(A) P(R ∣ A) + P(B) P(R ∣ B)<br>= 8/100 + 6/100 = 14/100</div>
+        <p>Dividendo l’identità della casella per <i>P(R)</i> si ottiene la <strong>regola di Bayes</strong>. La quota così calcolata prende il nome di probabilità <strong>a posteriori</strong>.</p>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="La probabilità aggiornata di una prova asciutta è 8/14.">P(A ∣ R)</button> = <button type="button" data-term="La verosimiglianza di A per questo dato è 1/10.">P(R ∣ A)</button> · <button type="button" data-term="Prima della lettura la quota asciutta era 80/100.">P(A)</button> / <button type="button" data-term="La normalizzazione divide entrambi i pesi per 14/100.">P(R)</button></div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
+        <details data-depth="2" open><summary>Molte ipotesi e un solo divisore</summary>
+        <p>Siano <i>h</i> le ipotesi di una famiglia finita di alternative che si escludono a vicenda ed esauriscono le possibilità. Per il dato <i>y</i> si preparano tanti pesi <i>w(h)</i> quante sono le ipotesi. La loro somma <i>Z</i> è il divisore comune.</p>
+        <div class="eq">w(h) = P(h) P(y ∣ h)<br>Z = ∑ₕ w(h) = P(y)<br>P(h ∣ y) = w(h) / Z</div>
+        <p>Se il modello attribuisce probabilità nulla al dato appena osservato, anche il divisore si annulla. Prima di assegnare una probabilità alle cause occorrerà riesaminare il modello o la trascrizione della misura.</p>
+        </details>
       </section>
       <section id="laboratorio">
-        <h2>Quando cambia il verdetto?</h2>
-        <p class="prompt">Riduci la produzione di A da 80 a 70 biscotti. Prima di avviare il diagramma, prova a dire se il forno più probabile cambierà. I tassi di rottura restano fissi.</p>
+        <h2>Il clima del banco e quello della città</h2>
+        <p>Il primo errore che il segretario avrebbe potuto commettere era d’invertire le due probabilità condizionate. Il secondo, assai più insidioso, consisteva nel trasportare a Helion-9 il risultato corretto di Vesper-3. La proporzione di ottanta giornate asciutte su cento era stata decisa da un tecnico. Bastava ordinargli di ridurle a settanta perché, senza toccare una vite dell’apparecchio, si capovolgesse la conclusione.</p>
         <figure class="panel lab" data-lesson="bayes">
-          <div class="strip">Il percorso dei biscotti <span class="position"></span></div>
+          <div class="strip">La taratura del relè <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>Con 70 pezzi di A ottieni 7 rotti contro 9 di B. La maggioranza passa a B. Con produzioni uguali, B fornisce tre quarti dei pezzi rotti. <a href="../#bayes">Apri il laboratorio separato</a></figcaption>
+          <figcaption>Con settanta prove asciutte si attendono sette scatti da A e nove da B. Prima di avviare la prova con cinquanta giornate asciutte, ricava a mente le due quote. <a href="../#bayes">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:bayes}}
         <figure class="panel readings" id="confronto" data-study="bayes">
-          <div class="strip">Un biscotto rotto, tre turni</div>
-          <p>Il forno B rompe il triplo dei biscotti in proporzione. In quale turno conviene comunque scommettere su A? La barra mostra la quota di A tra i biscotti rotti.</p>
+          <div class="strip">Tre serie di collaudi</div>
+          <p>Le barre misurano la probabilità di A quando il relè è scattato. Il denominatore cambia da una serie all’altra.</p>
           {{confronto:bayes}}
-          <figcaption>Nel secondo turno A passa dal 70% al 43,8%. Nel terzo scende dall’80% al 57,1%. La rottura favorisce B in entrambi i turni. Solo nel secondo basta a ribaltare la scelta.</figcaption>
+          <figcaption>Nelle tre serie si attendono rispettivamente 20, 16 e 14 scatti ogni cento prove. La frazione dovuta all’asciutto cresce da 5/20 a 7/16 e infine a 8/14.</figcaption>
         </figure>
-        <details data-depth="2" open><summary>La soglia del pareggio</summary>
-        <p>Chiamiamo <i>a</i> la quota prodotta da A. Il pareggio si verifica quando i due contributi sono uguali. Non serve calcolare il denominatore, perché è comune.</p>
-        <div class="eq">0,10 a = 0,30 (1 − a)<br>0,40 a = 0,30<br>a = 0,75</div>
-        <p>La soglia cade tra due posizioni del cursore. Con il 75% della produzione, A compensa esattamente il fatto che B rompa i biscotti tre volte più spesso. Su 200 pezzi avremmo 15 rotti da ciascun forno.</p>
+        {{figura:crossing}}
+        <details data-depth="2" open><summary>La proporzione del pareggio</summary>
+        <p>Indichiamo con <i>a</i> la quota di prove asciutte. A parità di peso dopo lo scatto, i numeratori delle due formule di Bayes sono uguali. Su duecento prove, centocinquanta asciutte e cinquanta di pioggia, ciascun gruppo darebbe in media quindici scatti.</p>
+        <div class="eq">a / 10 = 3(1 − a) / 10<br>4a = 3 &nbsp; ⇒ &nbsp; a = 3/4</div>
         </details>
+        <p>A Helion-9 piove in media un giorno su cento. Se il relè fosse riarmato ogni mattina e scegliessimo una giornata a caso, in diecimila giorni ci attenderemmo trenta scatti sotto la pioggia e novecentonovanta all’asciutto. La probabilità di pioggia a scatto avvenuto sarebbe appena 30/1.020, circa il 2,94%. Ben diversa è la domanda che riguarda un mese di cui conosciamo già il numero delle piogge. Conserveremo separati i due problemi.</p>
       </section>
       <section id="bit">
-        <h2>Quanto pesa l’indizio in bit?</h2>
-        <p>Nel primo capitolo abbiamo usato il logaritmo per sommare sorprese. Qui ci permette di sommare prove a favore di un’ipotesi. Prima del danno, per ogni biscotto di B ce ne sono quattro di A. Dopo il danno il rapporto passa da 4 a 8/6, cioè 4/3.</p>
-        <p>L’indizio ha diviso per tre il vantaggio di A. Questa divisione diventa una sottrazione sulla scala dei bit. Se un secondo indizio indipendente, una volta fissato il forno, favorisse A di un fattore tre, torneremmo alla situazione iniziale.</p>
-        <details data-depth="3"><summary>Rapporti di probabilità e prove successive</summary>
-        <p>Dividendo le due formule di Bayes otteniamo un aggiornamento delle <em>odds</em>, il rapporto fra le probabilità delle ipotesi.</p>
+        <h2>Il peso di una testimonianza</h2>
+        <p>Le tre città avevano ricevuto lo stesso modello di relè. Alla richiesta di un giudizio sul suo valore, la direttrice poteva fornire una cifra valida per tutte e tre, se accettava di esprimere il risultato come variazione del rapporto fra le probabilità delle due ipotesi. Dividiamo membro a membro le due formule di Bayes. Il divisore comune scompare.</p>
         <div class="eq">P(A ∣ R) / P(B ∣ R)<br>= [P(A) / P(B)] · [P(R ∣ A) / P(R ∣ B)]</div>
-        <p>In base due il vantaggio iniziale di A è log₂ 4 = 2 bit. L’indizio aggiunge log₂(1/3) ≈ −1,585 bit. Rimangono circa 0,415 bit a favore di A. Il segno indica la direzione dell’indizio. È una variazione del rapporto fra ipotesi, distinta dalla sorpresa dell’evento «rotto», che vale −log₂ 0,14 ≈ 2,84 bit.</p>
-        <p>Per una seconda osservazione devi usare la sua probabilità condizionata anche alla prima, a meno di indipendenza condizionata. Contare due volte la stessa fotografia del biscotto gonfierebbe artificialmente la fiducia.</p>
+        <p>Ogni scatto divide per tre il vantaggio dell’asciutto. Sulla scala logaritmica del primo capitolo, moltiplicare il rapporto per un terzo equivale ad aggiungervi il logaritmo di un terzo. Per la serie originaria di Vesper-3 il vantaggio iniziale valeva log₂ 4 = 2 bit.</p>
+        <div class="eq">log₂ (8/6) = 2 − log₂ 3 ≈ 0,415 bit</div>
+        {{figura:odds}}
+        <p>Il numero 1,585 esprime in bit il <strong>peso dello scatto a favore della pioggia</strong>. Nel conto appena fatto compare col segno meno perché al numeratore avevamo messo l’asciutto. Se si invertisse l’ordine delle ipotesi cambierebbe il segno. La sorpresa di ricevere lo scatto nel campione del banco, −log₂(14/100) ≈ 2,837 bit, rimarrebbe la stessa. Nel primo calcolo si confrontano due spiegazioni di una notizia, nel secondo si considera la frequenza della notizia fra tutte quelle che lo strumento può dare.</p>
+        <h3>Uno scatto che accresce l’incertezza</h3>
+        <p>Prima della prova le due probabilità erano 0,8 e 0,2. Dopo lo scatto, 8/14 e 6/14, sono assai più vicine alla parità. Il destinatario, che ha appena imparato qualcosa, si trova in maggiore imbarazzo nel pronosticare il tempo. Per misurare l’effetto torniamo all’entropia. Indichiamo con <i>X</i> il tempo, con <i>Y</i> la risposta del relè e con <i>R̄</i> il silenzio. Anche il silenzio ha una sua probabilità, 86/100, e lascia alla pioggia soltanto 14 possibilità su 86.</p>
+        {{figura:profile}}
+        <div class="eq">H(X ∣ Y) = (14/100) H₂(6/14) + (86/100) H₂(14/86)<br>I(X; Y) = H(X) − H(X ∣ Y) ≈ 0,0328 bit</div>
+        <p>Il guadagno medio è piccolo. Il relè produce messaggi relativamente vari, ma buona parte di questa varietà rimarrebbe anche se il tempo ci fosse noto. Nella teoria della comunicazione il banco rappresenta un <strong>canale asimmetrico</strong>. All’ingresso si sceglie uno dei due stati del tempo e all’uscita si osserva la risposta. Il falso allarme ha probabilità 1/10, la mancata segnalazione sotto la pioggia 7/10. La lettura a ritroso dello stesso canale è un problema d’inferenza.</p>
+        <details data-depth="3"><summary>Il guadagno medio come risparmio di descrizione</summary>
+        <p>Dopo aver letto <i>y</i>, un archivista che debba descrivere il vero stato <i>x</i> può continuare a pagare −log₂ P(x) bit oppure adottare il costo aggiornato −log₂ P(x ∣ y). La media della differenza, calcolata sui casi che hanno dato proprio <i>y</i>, è la divergenza di Kullback e Leibler fra la distribuzione a posteriori e quella iniziale.</p>
+        <div class="eq">G(y) = ∑ₓ P(x ∣ y) log₂ [P(x ∣ y) / P(x)]<br>I(X; Y) = ∑ᵧ P(y) G(y)</div>
+        <p>Per lo scatto il risparmio medio condizionato vale 0,1938 bit, per il silenzio 0,0066. Con i pesi 0,14 e 0,86 si ritrovano 0,0328 bit. Nel calcolo di <i>G(y)</i> i due codici sono giudicati sugli stessi casi. Sottraendo invece l’entropia dopo lo scatto da quella iniziale si confrontano due popolazioni diverse. Si spiega così perché quella differenza possa avere segno negativo.</p>
         </details>
-        <p>Fai attenzione al segno. La sorpresa di un evento è sempre positiva o nulla. Il contributo di un indizio al logaritmo del rapporto fra due ipotesi può essere negativo. Se scambi A e B il contributo cambia segno, mentre la sorpresa di trovare il biscotto rotto rimane la stessa.</p>
+        <figure class="panel relay-study" id="ricezione">
+          <div class="strip">Il medesimo relè in tre città</div>
+          <div class="pad">
+            <div class="tools js"><label for="climate">Giornate di pioggia</label><select id="climate"><option value="20">Banco · 20%</option><option value="1">Helion-9 · 1%</option><option value="25">Vesper-3 · 25%</option><option value="50">Nereide-7 · 50%</option></select></div>
+            <div class="tools js"><button data-response="on" aria-pressed="true">Scatto</button><button data-response="off" aria-pressed="false">Silenzio</button></div>
+            <div class="relay-bars" role="status" aria-atomic="true"><div>Pioggia prima <b>20%</b></div><div>Pioggia dopo <b>42,86%</b></div></div>
+            <p class="relay-summary" role="status">Sorpresa della lettura 2,837 bit. Peso a favore della pioggia +1,585 bit.</p>
+            <p class="relay-mean">Informazione mutua per prova 0,0328 bit.</p>
+          </div>
+          <figcaption>Passa da Helion-9 a Nereide-7 mantenendo lo scatto. La sorpresa varia insieme al clima, il peso dello scatto resta immutato. Alterna poi scatto e silenzio a clima fisso. L’informazione mutua comprende già entrambi gli esiti.</figcaption>
+        </figure>
+      </section>
+      <section id="equilibrio">
+        <h2>Il magnete visto attraverso il relè</h2>
+        <p>Nell’officina di Vesper-3 si poteva staccare il relè dalla vaschetta e collegarlo a un lettore dell’orientamento di un piccolo magnete. Il banco del <a href="../informazione/#equilibrio">primo capitolo</a> ci fornisce così una maniera di produrre le proporzioni 80 e 20 senza affidarne la scelta al tecnico.</p>
+        <p>Il magnete ha due stati, uno per ciascun orientamento, ed è in equilibrio con un bagno termico alla temperatura assoluta <i>T</i>. Si regoli il campo in modo che lo stato B abbia energia superiore ad A di <i>kT ln 4</i>, dove <i>k</i> è la costante di Boltzmann. Nella distribuzione di Gibbs il rapporto dei pesi di B e A vale allora un quarto.</p>
+        {{figura:magnet}}
+        <div class="eq">P(B) / P(A) = exp[−(E(B) − E(A)) / kT] = 1/4</div>
+        <p>Supponiamo che il lettore dia il segnale con probabilità 1/10 quando il magnete è in A e 3/10 quando è in B. Prelevando a caso una fotografia fra quelle contrassegnate dallo scatto si ritrovano le probabilità 4/7 e 3/7. La fisica statistica assegna i pesi prima della misura, la teoria della comunicazione descrive gli errori della lettura e la regola di Bayes combina le due leggi per ricostruire lo stato al momento della fotografia. Per compiere il calcolo non abbiamo avuto bisogno di supporre che la lettura portasse il magnete a una nuova temperatura.</p>
+        <details data-depth="3"><summary>La forma di Gibbs dei pesi aggiornati</summary>
+        <p>Posto <i>β = 1/(kT)</i>, possiamo assorbire la verosimiglianza positiva nell’esponente. Si usa il logaritmo naturale perché il peso termico è espresso in base <i>e</i>.</p>
+        <div class="eq">P(x ∣ y) ∝ exp[−βE(x) + ln P(y ∣ x)]</div>
+        <p>Il simbolo ∝ lascia sottinteso il divisore comune agli stati. Il termine aggiunto dipende dall’indicazione ricevuta. Interpretiamo perciò l’esponente come un modo di rappresentare la distribuzione delle nostre ipotesi sullo stato passato. Per descrivere l’azione fisica dello strumento sul magnete occorrerebbe un ulteriore modello dell’interazione.</p>
+        </details>
+      </section>
+      <section id="silenzi">
+        <h2>Gli undici silenzi</h2>
+        <p>Il segretario si era procurato dall’anello di Mneme la scheda sommaria di quel mese. La direttrice volle sapere chi l’avesse compilata. Se la cifra «una giornata di pioggia» fosse stata ricavata dallo stesso relè, tutto il loro ragionamento avrebbe poggiato due volte su una sola osservazione. Il sommario proveniva invece dal pluviometro a raccolta, letto a mano dal personale delle serre. Per il seguito prenderemo per esatto quel totale, riferito alla stessa località della chiusa.</p>
+        <p>Torniamo alle trenta storie del <a href="../informazione/#compressione">registro mensile</a>. Sapendo che ha piovuto una sola volta e supponendo giornate indipendenti di uguale probabilità prima di ricevere il sommario, la data <i>D</i> è uniforme fra 1 e 30. La probabilità iniziale che il custode potesse aprire la mattina del tredici è 12/30. Occorre ora stabilire che cosa precisamente sia scritto sul nastro.</p>
+        <p>La macchina si arrestava al primo scatto e rimaneva ferma fino al cambio del mese. La scritta 01011 equivale pertanto a undici giornate di silenzio seguite da uno scatto. Del pomeriggio del tredici e delle date successive lo strumento non poteva aver riferito alcunché. Chiameremo <i>F</i> l’intera testimonianza del nastro.</p>
+        {{figura:timeline}}
+        <p>Supporremo che, assegnato il tempo di ciascun giorno, gli esiti delle prove del relè siano indipendenti finché esso è in funzione. Cominciamo dall’ipotesi che sia piovuto il giorno 6. Perché si sia formata la registrazione in nostro possesso occorrono dieci silenzi all’asciutto, un silenzio sotto la pioggia e un falso allarme il giorno 12. Il prodotto delle probabilità è lo stesso per qualunque data anteriore al 12.</p>
+        <p>Se piovve il 12 occorrono invece undici silenzi all’asciutto e uno scatto sotto la pioggia. Se piovve più tardi, il relè lavorò sempre all’asciutto. In quest’ultimo caso il fattore corrispondente al giorno della pioggia vale uno, perché qualunque risposta avrebbe dato l’apparecchio, sul nastro non ne rimane traccia.</p>
+        <div class="sheet"><table>
+          <thead><tr><th scope="col">Data D</th><th scope="col">P(F ∣ D)</th><th scope="col">Peso¹</th><th scope="col">Date</th></tr></thead><tbody>
+          <tr><th scope="row">1–11</th><td>0,9¹⁰ · 0,7 · 0,1</td><td>7</td><td>11</td></tr>
+          <tr><th scope="row">12</th><td>0,9¹¹ · 0,3</td><td>27</td><td>1</td></tr>
+          <tr><th scope="row">13–30</th><td>0,9¹¹ · 0,1</td><td>9</td><td>18</td></tr>
+        </tbody></table></div>
+        <p>¹ Per alleggerire i conti abbiamo diviso ciascuna verosimiglianza per 0,9¹⁰ × 0,01. Anche la probabilità iniziale 1/30 è comune a tutte le date. Il peso indicato in tabella vale per una singola data e va ripetuto tante volte quante sono le date nella riga.</p>
+        <div class="eq">11 × 7 + 27 + 18 × 9 = 266<br>P(D = 12 ∣ F) = 27/266 ≈ 10,15%<br>P(D ≤ 12 ∣ F) = (77 + 27)/266 ≈ 39,10%</div>
+        <p>Al segretario parve singolare che il giorno dodici fosse divenuto il più probabile di tutti e che, insieme, la causa dei delegati del bacino si fosse lievemente indebolita. La spiegazione sta nelle undici date precedenti. Ciascuna ha perduto un poco del proprio credito, perché, se avesse piovuto quel giorno, sarebbe stato più difficile che il relè tacesse. Riunite, le undici perdite superano il guadagno del dodicesimo giorno. Il Consiglio giudicava una somma, mentre il segretario aveva cercato il massimo.</p>
+        <details data-depth="2" open><summary>Il conto che trascura i silenzi</summary>
+        <p>Un apparecchio riarmato ogni mattina, del quale si fosse conservata la sola lettura positiva del 12, darebbe peso tre al giorno 12 e uno a ciascuno degli altri ventinove giorni. La quota favorevole all’apertura salirebbe a (11 + 3)/(29 + 3) = 43,75%. È il conto giusto per un altro esperimento.</p>
+        </details>
       </section>
       <section id="grafo">
-        <h2>Un indizio che passa di mano</h2>
-        <p>Torniamo al meteo. In una terza città piove il 30% dei giorni. Una telecamera inquadra un passante e segnala la presenza di un ombrello. Chi guarda il monitor vuole sapere se fuori piove. Tra il tempo e il segnale c’è una variabile nascosta, la scelta del passante.</p>
-        <p>Con la pioggia otto passanti su dieci hanno l’ombrello. Con il sole lo porta uno su dieci. La telecamera sbaglia nel 10% dei casi in entrambe le direzioni. Supponiamo che, fissata la presenza dell’ombrello, l’accuratezza del rilevatore sia la stessa con qualunque tempo.</p>
-        <p>Ecco il significato delle frecce nel <strong>grafo</strong>. Il tempo determina le probabilità di vedere un ombrello. La presenza dell’ombrello determina le probabilità del segnale. Per ricostruire il tempo, percorriamo questa catena a ritroso.</p>
-        <details data-depth="2" open><summary>Due strade per un segnale positivo</summary>
-        <p>Con la pioggia il passante può avere l’ombrello e venire riconosciuto, oppure non averlo e provocare un falso allarme. Le due possibilità si escludono a vicenda. Per questo sommiamo i prodotti dei singoli percorsi.</p>
-        <div class="eq">P(sì ∣ pioggia) = 0,8 × 0,9 + 0,2 × 0,1 = 0,74<br>P(sì ∣ sole) = 0,1 × 0,9 + 0,9 × 0,1 = 0,18</div>
-        <p>Su mille passaggi rappresentativi ci aspettiamo 222 segnali positivi nei 300 passaggi sotto la pioggia e 126 negli altri 700. Dopo il segnale la probabilità di pioggia è 222/348, circa il 63,8%.</p>
-        </details>
+        <h2>Un ombrello sulla passerella</h2>
+        <p>Dalla capitale arrivò una seconda striscia di nastro, custodita per oltre un secolo fra le carte del governatore. Prima di iscriverla fra le prove la direttrice si fece mostrare la distinta di spedizione. Le due strisce erano uscite dalla stessa perforatrice.</p>
+        {{figura:copies}}
+        <p>Per una copia fedele <i>C</i>, una volta osservato <i>F</i>, la probabilità di ritrovare quelle cifre è uno qualunque sia il giorno della pioggia. Il fattore uno lascia inalterati i trenta pesi. In generale il secondo indizio deve essere valutato alla luce del primo.</p>
+        <div class="eq">P(F, C ∣ D) = P(F ∣ D) P(C ∣ D, F)</div>
+        <p>Fra i documenti delle serre vi era però il giornale della telecamera che sorvegliava l’accesso alla passerella. A mezzogiorno del dodici, secondo un orario fissato in anticipo, l’apparecchio aveva registrato la sagoma del primo passante. Della fotografia rimaneva una sola indicazione, «ombrello presente». Fra il tempo che interessava al Consiglio e il segnale conservato nell’archivio interveniva ora la decisione di una persona.</p>
+        {{figura:walkway}}
+        <p>I tecnici avevano studiato il comportamento dei passanti nelle due condizioni. Nei giorni piovosi otto su dieci avevano l’ombrello, nei giorni asciutti uno su dieci. La telecamera sbagliava in entrambe le direzioni una volta su dieci. Per il calcolo assumiamo che, nota la presenza o l’assenza dell’ombrello, l’accuratezza del riconoscimento resti la stessa col sole e con la pioggia.</p>
+        {{figura:graph}}
+        <p>Il disegno esprime un’ipotesi di <strong>indipendenza condizionata</strong>. Indicando con <i>X</i> il tempo, con <i>O</i> l’ombrello e con <i>S</i> la segnalazione della telecamera, la legge congiunta si scrive come prodotto di tre fattori. Le lettere minuscole indicano i valori delle tre grandezze.</p>
+        <div class="eq">P(x, o, s) = P(x) P(o ∣ x) P(s ∣ o)</div>
+        <p>Un ombrello può essere presente e riconosciuto, oppure mancare e venire segnalato per errore. I due percorsi si escludono a vicenda. La loro somma elimina dal conto la variabile <i>O</i>, che nell’archivio non è direttamente osservabile. Si dice che si è <strong>marginalizzato</strong> sull’ombrello.</p>
+        {{figura:paths}}
+        <div class="eq">P(S = 1 ∣ B) = 0,8 × 0,9 + 0,2 × 0,1 = 0,74<br>P(S = 1 ∣ A) = 0,1 × 0,9 + 0,9 × 0,1 = 0,18</div>
+        <p>Nel collaudo della telecamera furono scelti trecento passaggi in giorni di pioggia e settecento in giorni asciutti. Ci si attendono 222 segnalazioni positive nel primo gruppo e 126 nel secondo. Il valore 222/348, circa il 63,8%, riguarda quella serie. Per il giorno dodici di Helion-9 ci serviranno separatamente i due numeri 0,74 e 0,18.</p>
         <figure class="panel lab" data-lesson="grafi">
-          <div class="strip">Dal segnale alla pioggia <span class="position"></span></div>
+          <div class="strip">Dal tempo all’immagine e ritorno <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>Segui prima le frecce del modello, poi quelle dell’inferenza. Alza l’errore al 50%. Un segnale casuale lascia intatto il 30% iniziale. Una telecamera perfetta lascia comunque incertezza sulla pioggia. <a href="../#grafi">Apri il laboratorio separato</a></figcaption>
+          <figcaption>Con errore del 50% i due percorsi danno la stessa probabilità di segnale e si ritrova il 30% iniziale. Con errore nullo si conosce l’ombrello, ma rimane incerto il tempo. <a href="../#grafi">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:grafi}}
-        <details data-depth="3"><summary>Eliminare una variabile nascosta</summary>
-        <p>Chiamiamo <i>T</i> il tempo, <i>O</i> l’ombrello e <i>S</i> il segnale. Le ipotesi del grafo permettono di scrivere la probabilità congiunta come prodotto di tre fattori.</p>
-        <div class="eq">P(t,o,s) = P(t) P(o ∣ t) P(s ∣ o)</div>
-        <p>Per ogni valore di <i>t</i> calcoliamo un messaggio <i>m(t) = ∑ₒ P(o ∣ t) P(s ∣ o)</i>. Abbiamo eliminato l’ombrello sommando sui suoi valori. Moltiplichiamo il messaggio per P(t) e normalizziamo. Questo calcolo, detto somma-prodotto, si riutilizza su catene e alberi senza elencare tutte le configurazioni globali.</p>
+        <details data-depth="3"><summary>Il messaggio che percorre un albero</summary>
+        <p>Ricevuto <i>s</i>, bastano due valori, uno per ciascuno stato del tempo. Il messaggio <i>m(x)</i> riassume tutto ciò che il ramo dell’ombrello ha da riferire su <i>x</i>.</p>
+        <div class="eq">m(x) = ∑ₒ P(o ∣ x) P(s ∣ o)<br>P(x ∣ s) = P(x) m(x) / ∑ᵤ P(u) m(u)</div>
+        <p>In un albero si può ripetere l’operazione dalle foglie verso il nodo che interessa. Si moltiplicano i fattori locali e i messaggi dei rami già visitati, poi si somma sulle variabili che si lasciano alle spalle. È l’algoritmo somma-prodotto. Su un grafo con cicli un messaggio può rientrare da un altro ramo e la stessa procedura iterativa perde la garanzia generale di esattezza.</p>
+        </details>
+      </section>
+      <section id="inchiesta">
+        <h2>La seduta del Consiglio</h2>
+        <p>Per riunire le due testimonianze ammettiamo che, fissata la data della pioggia, gli errori del relè e le vicende della passerella siano indipendenti. Il segnale positivo della telecamera ha allora probabilità 0,74 se piovve il 12 e 0,18 per tutte le altre date. I ventisette gettoni del giorno dodici vengono moltiplicati per 74, tutti gli altri per 18. Il divisore cento, comune a tutti, si cancella.</p>
+        <div class="eq">Z′ = 27 × 74 + (77 + 162) × 18 = 6300<br>P(D ≤ 12 ∣ F, S = 1) = (77 × 18 + 27 × 74) / 6300<br>= 3384/6300 ≈ 53,71%</div>
+        {{figura:histogram}}
+        <figure class="panel relay-study" id="fascicolo">
+          <div class="strip">Il fascicolo di Helion-9 <span id="file-step" class="position">1 / 5</span></div>
+          <div class="pad">
+            <div class="js"><label for="trigger">Giorno dello scatto e della fotografia</label><output id="trigger-day" for="trigger">12</output><input type="range" min="1" max="30" value="12" id="trigger"></div>
+            <div class="tools js"><button id="doc-prev">Indietro</button><button class="primary" id="doc-next">Aggiungi documento</button><button id="doc-reset">Fascicolo originale</button></div>
+            <div class="date-bars js" aria-hidden="true"></div>
+            <div class="file-note" role="status" aria-atomic="true"><strong>Sommario di Mneme</strong><p>Una giornata di pioggia. Le trenta date hanno lo stesso peso.</p></div>
+            <div class="file-data" role="status" aria-atomic="true"><p>Pioggia entro il 12 <b>40%</b></p><p>Pioggia il giorno dello scatto <b>3,33%</b></p><p>Incertezza sulla data <b>4,907 bit</b></p></div>
+          </div>
+          <figcaption>Le barre rappresentano le trenta date possibili della pioggia. La prima dozzina è tratteggiata. La scala va da 0 al 40%. La seconda tappa mostra lo scatto da solo, la terza recupera i silenzi, la quarta aggiunge la copia, la quinta la fotografia. Spostando il cursore si esamina un altro fascicolo. L’apertura resta fissata al mattino del 13.</figcaption>
+        </figure>
+        <p>Nell’aula di Mneme fu chiesto alla direttrice se avrebbe aperto la chiusa. Rispose che all’ufficio dei collaudi mancavano due cifre, il danno che un’apertura prematura avrebbe recato al bacino e quello che un’attesa inutile avrebbe recato alle serre. Si potevano avere opinioni diverse sui due danni pur essendo perfettamente d’accordo sul conto delle probabilità.</p>
+        {{figura:council}}
+        <details data-depth="2" open><summary>Il costo atteso di una decisione</summary>
+        <p>Ricostruiamo una scelta con le informazioni del fascicolo. Sia <i>p</i> la probabilità che abbia già piovuto, <i>c</i> il costo di aprire troppo presto e <i>d</i> quello di attendere inutilmente. Assegniamo costo nullo alle due decisioni corrette. Il costo medio dell’apertura è <i>c(1 − p)</i>, quello dell’attesa <i>dp</i>. Si preferisce aprire quando</p>
+        <div class="eq">c(1 − p) &lt; dp &nbsp; ⇒ &nbsp; p &gt; c / (c + d)</div>
+        <p>Per costi uguali la soglia è un mezzo. Quando il danno al bacino vale il doppio del danno alle serre la soglia sale a due terzi. Il 53,71% si trova fra le due soglie. Il confronto riguarda la regola da adottare in futuro. Non sappiamo quali altre informazioni possedesse il custode di allora.</p>
         </details>
       </section>
       <section id="limiti">
-        <h2>Il rischio di usare la tabella sbagliata</h2>
-        <p>Se la telecamera si appanna quando piove, il segnale dipende dal meteo anche a parità di ombrello. La moltiplicazione che abbiamo fatto richiede allora una tabella più ricca. Un calcolo corretto può portare fuori strada quando il disegno dei collegamenti trascura una dipendenza.</p>
-        <p>Lo stesso accade al forno se qualcuno ha scelto apposta il biscotto più danneggiato. Il meccanismo di selezione è cambiato. Prima di credere a una probabilità aggiornata, chiediti come è arrivato fino a te il dato che stai usando.</p>
+        <h2>La taratura come problema di apprendimento</h2>
+        <p>Prima di lasciare Mneme, la direttrice chiese di rivedere il conto nel quale si era fatto uso del numero tre decimi. Nel registro delle prove sotto la pioggia comparivano sei scatti su venti. Un’officina che avesse ottenuto lo stesso rapporto su ventimila prove avrebbe avuto ben altre ragioni di confidare nella stabilità della stima. Con la sostituzione di entrambe le frazioni con il decimale 0,3 era andata perduta la misura dell’esperienza sulla quale riposava ciascuna.</p>
+        <p>Si ritrova qui il problema del tavolo di Bayes. La posizione ignota della linea corrisponde alla probabilità <i>p</i> che il relè scatti quando piove. Per iniziare assegniamo a intervalli di uguale ampiezza fra zero e uno uguale probabilità. Questa scelta, che il lancio della prima palla rendeva naturale sul tavolo, per un relè è un’ipotesi sullo stato delle nostre conoscenze. Un’officina che conoscesse i difetti della serie precedente avrebbe motivo di sceglierne un’altra.</p>
+        <h3>Dalle ipotesi alla previsione</h3>
+        <p>In una successione di <i>n</i> prove indipendenti a <i>p</i> fissato, ogni scatto introduce nel prodotto un fattore <i>p</i> e ogni silenzio un fattore <i>1 − p</i>. Dopo <i>k</i> scatti la densità a posteriori ha dunque la forma seguente. La costante <i>C</i> ne rende unitaria l’area.</p>
+        <div class="eq">f(p ∣ k, n) = C p<sup>k</sup> (1 − p)<sup>n−k</sup></div>
+        <p>Nell’esempio dei tre lanci della seconda palla il prodotto vale <i>p²(1 − p)</i>. L’area sotto questa curva è 1/12, onde la densità si ottiene moltiplicandola per dodici. Per tornare alla domanda originaria di Bayes basta misurare la parte di quest’area compresa fra i due limiti proposti. Per prevedere invece il prossimo lancio, ogni valore di <i>p</i> dà la propria previsione e concorre alla media secondo il peso che ha ricevuto dai dati.</p>
+        {{figura:density}}
+        <div class="eq">P(R<sub>n+1</sub> ∣ k, n) = ∫₀¹ p f(p ∣ k, n) dp = (k + 1)/(n + 2)</div>
+        <details data-depth="3"><summary>Il rapporto fra due aree</summary>
+        <p>Con <i>r</i> successi e <i>s</i> insuccessi chiamiamo <i>J(r,s)</i> l’integrale di <i>pʳ(1 − p)ˢ</i> fra zero e uno. Integrando per parti, per <i>s ≥ 1</i> si riduce il secondo esponente di un’unità. Il valore finale è <i>J(r,0) = 1/(r+1)</i>.</p>
+        <div class="eq">J(r, s) = s J(r + 1, s − 1)/(r + 1)<br>J(r, s) = r! s! / (r + s + 1)!</div>
+        <p>Il fattore di normalizzazione è il reciproco di <i>J(k,n − k)</i>. Moltiplicare per <i>p</i> prima di integrare aumenta di uno il primo esponente. Dividendo i due integrali si trova la formula precedente. Quando conosciamo solo il conteggio, il numero degli ordini possibili moltiplica entrambi gli integrali per la stessa costante e si cancella.</p>
+        </details>
+        <p>Nel caso dei tre lanci possiamo ora rispondere a due domande diverse. Per stabilire quanto sia probabile che la parte azzurra occupi almeno metà del tavolo si calcola l’area sotto la curva da 1/2 a 1. Si ottiene 11/16, ossia il 68,75%. Per prevedere il colore del prossimo lancio occorre invece tenere conto anche di tutte le linee che lasciano all’azzurro meno di metà del tavolo. La probabilità di ottenere azzurro vale 3/5, ossia il 60%.</p>
+        <figure class="panel relay-study" id="officina">
+          <div class="strip">Il quaderno della direttrice</div>
+          <div class="pad">
+            <div class="tools js"><button data-trial="1">Scatto</button><button data-trial="0">Silenzio</button><button id="trial-undo">Annulla</button><button id="trial-reset">Azzera</button></div>
+            <div class="tools js"><button data-series="2">2 su 3</button><button data-series="6">6 su 20</button><button data-series="0">0 su 20</button></div>
+            <svg class="density js" viewBox="0 0 480 185" aria-hidden="true"></svg>
+            <div class="limits js">
+              <div><label for="lower">Limite inferiore</label><output id="low-p" for="lower">50%</output><input type="range" min="0" max="100" value="50" id="lower"></div>
+              <div><label for="upper">Limite superiore</label><output id="high-p" for="upper">100%</output><input type="range" min="0" max="100" value="100" id="upper"></div>
+            </div>
+            <p class="area" role="status">P(50% ≤ p ≤ 100%) = 68,75%</p>
+            <div class="trial-result" role="status"><p>Due scatti su tre prove. Frequenza 66,67%.</p><p>Previsione per la prossima prova 60%.</p></div>
+          </div>
+          <figcaption>L’ascissa è la probabilità di scatto sotto la pioggia. La curva mostra la densità, il tratteggio la sua media. La zona azzurra misura la probabilità compresa fra i due limiti. La scala verticale si adatta alla curva. Con «Azzera» si torna alla distribuzione uniforme. Il quaderno contiene fino a cento prove.</figcaption>
+        </figure>
+        <p>Per sei scatti su venti la previsione bayesiana con la distribuzione iniziale scelta è 7/22, circa il 31,82%. La stima che rende più probabile il registro osservato, detta di <strong>massima verosimiglianza</strong>, vale invece 6/20. È la stessa frequenza alla quale tendeva la macchina del primo capitolo, quando cercava di ridurre il costo medio della descrizione dei dati. Con venti silenzi consecutivi le due regole darebbero rispettivamente 1/22 e zero. Al primo scatto successivo la seconda previsione comporterebbe un costo ideale infinito.</p>
+        <p>Il nuovo calcolo si riferisce a una prossima prova. Per rivedere la vicenda della chiusa tenendo conto anche dell’incertezza della taratura si dovrebbero considerare entrambi i tassi incogniti. Un solo apparecchio aveva attraversato quegli undici giorni, e una sua eventuale tendenza a scattare troppo spesso li avrebbe riguardati tutti. In tal caso si fa la media del prodotto delle verosimiglianze sull’incertezza dei parametri comuni. Sostituire in ogni fattore la rispettiva media potrebbe dare un altro risultato.</p>
+        <h3>Una disposizione per gli archivisti</h3>
+        <p>Nella copia del patto che tornò a Vesper-3 la data del primo temporale rimase in bianco. Il Consiglio fece iscrivere accanto al giorno dodici la dicitura suggerita dalla direttrice. Per l’avvenire dispose che, insieme ai totali mensili, si conservassero le singole letture e l’ora in cui ogni apparecchio veniva posto fuori servizio. Al contabile di Mneme, che aveva appena ottenuto una riduzione dei locali di deposito, fu lasciata la cura di trovare il posto per le nuove carte. È il problema del <a href="../compressione/">prossimo capitolo</a>.</p>
       </section>
       <section id="verifica">
-        <h2>Metti alla prova le idee</h2>
-        <p>Prima di scegliere, prova a motivare la risposta. Se sbagli, troverai un indizio. Puoi sempre aprire la soluzione per confrontare i passaggi.</p>
-        <div class="quiz" data-hint="Copri la colonna dei rotti.">
-          <h3>Base · La carta è intatta</h3>
-          <p>Quale frazione dei biscotti interi viene dal forno A?</p>
-          <div class="tools js"><button>72/80</button><button data-ok>72/86</button><button>80/100</button></div>
+        <h2>Esercizi sui registri di Eidra</h2>
+        <div class="quiz" data-hint="Tieni soltanto la colonna dei silenzi.">
+          <h3>I. La lamella asciutta</h3>
+          <p>Una scheda del banco riporta un silenzio. Qual è la probabilità che la prova si sia svolta senza pioggia?</p>
+          <div class="tools js"><button>72/80</button><button data-ok>72/86</button><button>86/100</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Soluzione ragionata</summary><p>Gli interi sono 72 + 14 = 86. Quelli di A sono 72. Il denominatore dipende da ciò che sappiamo.</p></details>
+          <details><summary>Soluzione ragionata</summary><p>Le schede compatibili sono 72 + 14 = 86. Di queste, 72 appartengono ad A. La frazione 72/80 risponderebbe alla domanda inversa.</p></details>
         </div>
-        <div class="quiz" data-hint="Il danno favorisce davvero uno dei due forni?">
-          <h3>Intermedio · Due forni identici</h3>
-          <p>Entrambi rompono il 10% della produzione. A produce l’80%. Quanto vale P(A ∣ rotto)?</p>
-          <div class="tools js"><button>10%</button><button>50%</button><button data-ok>80%</button></div>
+        <div class="quiz" data-hint="Calcola le due probabilità a posteriori dopo lo scatto e dopo il silenzio.">
+          <h3>II. Un relè insensibile al tempo</h3>
+          <p>Il relè scatta con probabilità 1/10 in entrambi gli stati del tempo. Qual è l’informazione mutua per prova se le prove asciutte sono l’80%?</p>
+          <div class="tools js"><button data-ok>0 bit</button><button>0,1 bit</button><button>1 bit</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Soluzione ragionata</summary><p>Su 100 pezzi i rotti attesi sono 8 e 2. Il rapporto 8/10 riproduce la quota iniziale. La verosimiglianza è uguale sotto le due ipotesi.</p></details>
+          <details><summary>Soluzione ragionata</summary><p>Il rapporto di verosimiglianza vale uno sia per lo scatto sia per il silenzio. Le due distribuzioni a posteriori coincidono con quella iniziale. La risposta può essere sorprendente senza dire nulla sul tempo.</p></details>
         </div>
-        <div class="quiz" data-hint="Se sai che inverte, cosa significa un sì?">
-          <h3>Intermedio · Un segnale invertito</h3>
-          <p>Una telecamera inverte sempre la presenza dell’ombrello. Puoi risalire alla sua presenza reale?</p>
-          <div class="tools js"><button data-ok>Sempre</button><button>Mai</button><button>Solo se piove</button></div>
+        <div class="quiz" data-hint="Il giorno 6 lo strumento era in servizio. Il giorno 23 era fermo.">
+          <h3>III. Il giorno senza osservazione</h3>
+          <p>Si sa che il primo scatto è avvenuto il 12. Prima di leggere la scheda della telecamera, quanto vale il rapporto fra i pesi del giorno 6 e del giorno 23?</p>
+          <div class="tools js"><button>1</button><button>3</button><button data-ok>7/9</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Soluzione ragionata</summary><p>Basta scambiare le due etichette. Resta l’incertezza sul meteo anche quando conosci perfettamente l’ombrello.</p></details>
+          <details><summary>Soluzione ragionata</summary><p>Rimane il rapporto fra un silenzio con pioggia e un silenzio all’asciutto, 0,7/0,9. Gli altri fattori sono comuni.</p></details>
         </div>
-        <div class="quiz" data-hint="La seconda copia può essere diversa dalla prima?">
-          <h3>Avanzato · Due copie dello stesso fotogramma</h3>
-          <p>Il monitor mostra due volte una singola rilevazione positiva. Quanto vale ora la probabilità di pioggia?</p>
-          <div class="tools js"><button>30%</button><button data-ok>Circa 64%</button><button>Oltre 90%</button></div>
+        <div class="quiz" data-hint="La previsione è la media della densità a posteriori.">
+          <h3>IV. Il collaudo senza scatti</h3>
+          <p>Con probabilità iniziale uniforme sul parametro, dopo otto silenzi e nessuno scatto, quale probabilità si assegna allo scatto successivo?</p>
+          <div class="tools js"><button>0</button><button data-ok>1/10</button><button>1/8</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Soluzione ragionata</summary><p>Una copia certa non aggiunge una seconda osservazione indipendente. Rimangono i 222 casi di pioggia su 348 segnali positivi.</p></details>
+          <details><summary>Soluzione ragionata</summary><p>Con k = 0 e n = 8 si ottiene (0 + 1)/(8 + 2). La stima di massima verosimiglianza sarebbe invece zero.</p></details>
         </div>
         <div class="row js"><output id="score">0 di 4 risolti</output><button id="retry">Ripeti gli esercizi</button></div>
       </section>
       <section id="letture">
-        <h2>Per approfondire</h2>
-        <p>Per fare inferenza devi dichiarare che cosa sapevi prima, come si forma l’indizio e quali alternative restano possibili. Nel prossimo capitolo useremo la previsione del simbolo successivo per inviare un messaggio più breve.</p>
+        <h2>Un problema e le fonti</h2>
         <div class="bridge">
-          <h3>Prova di approfondimento</h3>
-          <p>Le ipotesi partono alla pari. Un indizio è tre volte più probabile sotto A. Quanto vale ora P(A)?</p>
-          <details><summary>Confronta il ragionamento</summary><p>I pesi passano da 1 e 1 a 3 e 1. Normalizzando trovi 3/4. Rileggi Bayes in MacKay distinguendo il rapporto di verosimiglianza dalla nuova probabilità.</p></details>
+        <h3>Il custode e la seconda telecamera</h3>
+        <p>Due telecamere indipendenti, una volta fissata la presenza dell’ombrello, riprendono lo stesso passante. Entrambe segnalano un ombrello. Quanto vale la probabilità di questa doppia lettura in una giornata di pioggia?</p>
+          <details><summary>Confronta il ragionamento</summary>
+        <p>L’ombrello è uno solo. Se c’è, entrambe le telecamere lo riconoscono con probabilità 0,9². Se manca, entrambe sbagliano con probabilità 0,1². La somma pesata vale 0,8 × 0,9² + 0,2 × 0,1² = 0,65. Il quadrato di 0,74 sarebbe appropriato per due scelte indipendenti dell’ombrello a tempo fissato, ciascuna seguita dalla propria rilevazione.</p>
+          </details>
           <p><a href="../mathematica/#voce-verosimiglianza">Termine nel glossario</a> · <a href="../macchina/#bayes">Macchina di Bayes</a></p>
         </div>
+        <h3>Note storiche e letture</h3>
+        <p>Il tavolo si trova nella memoria di Bayes. I tre lanci colorati e la versione a due urne sono ricostruzioni didattiche. La direttrice di Vesper-3, i collaudi e gli atti del Consiglio appartengono al racconto di Eidra.</p>
         <ul class="sources">
-          <li><a href="{{fonte:mackay}}">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Capitoli 2–3, 16 e 26. Inferenza, messaggi ed eliminazione delle variabili.</li>
-          <li><a href="{{fonte:murphy1}}">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. Capitoli 2 e 3, in particolare § 3.6. Distribuzioni e modelli grafici.</li>
-          <li><a href="{{fonte:murphy2}}">K. P. Murphy · <i>Probabilistic Machine Learning, Advanced Topics</i></a>. §§ 9.2–9.3. Propagazione delle credenze su catene e alberi.</li>
+          <li><a href="{{fonte:bayes1763}}">T. Bayes, R. Price · <i>An Essay towards solving a Problem in the Doctrine of Chances</i> (1763)</a>. Lettera di Price a Canton, parte II, postulati, proposizioni 9 e 10 e scolio.</li>
+          <li><a href="{{fonte:laplace1774}}">P.-S. Laplace · <i>Mémoire sur la probabilité des causes par les événements</i> (1774)</a>. Sezione II, l’urna e il problema inverso. Il principio iniziale corrisponde qui al caso di cause equiprobabili.</li>
+          <li><a href="{{fonte:gibbs}}">J. W. Gibbs · <i>Elementary Principles in Statistical Mechanics</i> (1902)</a>. Capitolo IV, distribuzione canonica.</li>
+          <li><a href="{{fonte:shannon}}">C. E. Shannon · <i>A Mathematical Theory of Communication</i> (1948)</a>. Parte II, incertezza residua e canale discreto con rumore.</li>
+          <li><a href="{{fonte:mackay}}">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Capitoli 2, 3 e 8 per l’inferenza e la dipendenza, 16 e 26 per i messaggi, 36 per le decisioni.</li>
+          <li><a href="{{fonte:murphy1}}">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. Probabilità condizionata, modelli grafici e teoria della decisione.</li>
+          <li><a href="{{fonte:murphy2}}">K. P. Murphy · <i>Probabilistic Machine Learning, Advanced Topics</i></a>. Inferenza esatta e propagazione dei messaggi sugli alberi.</li>
         </ul>
         <p><a href="#inizio">Torna all’inizio</a> · <a href="../#libro">Indice del libro</a></p>
         <nav class="step-nav" aria-label="Capitoli"><a href="../informazione/">01 · Informazione, sorpresa ed entropia</a><a class="button primary" href="../compressione/">03 · Prevedere per comprimere</a></nav>

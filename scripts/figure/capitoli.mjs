@@ -22,38 +22,6 @@ import {
   wheel,
   figure,
 } from './incisione.mjs';
-function biscuits() {
-  return [8, 6]
-    .map((n, i) => {
-      const x = 184 + 354 * i,
-        p = plane(x, 126, 1.08);
-      return (
-        p.base(198, 100, 'wood', 0) +
-        repeat(n, (j) => {
-          const a = -66 + 44 * (j % 4),
-            b = -22 + 44 * Math.floor(j / 4);
-          return (
-            p.disc(a, b, 0, 15, 7, i ? 'brass' : 'teal') +
-            p.wire(
-              [
-                [-13, -7],
-                [-5, 2],
-                [0, -4],
-                [4, 5],
-                [12, 7],
-              ].map(([u, v]) => [a + u, b + v, 8]),
-              ink,
-              2.4,
-            ) +
-            repeat(3, (k) => p.ring(a - 6 + k * 6, b - 9, 8, 1.3, ink, ink))
-          );
-        }) +
-        label(x, 38, i ? 'B' : 'A', i ? amber : ice, 25) +
-        label(x, 227, n + ' / 14', paper, 21)
-      );
-    })
-    .join('');
-}
 function beacon() {
   const p = plane(111, 157, 0.93);
   return (
@@ -374,17 +342,6 @@ function archives() {
   });
 }
 export const chapters = {
-  biscotti: figure(
-    t(
-      'Otto biscotti rotti del forno A e sei del forno B.',
-      'Eight broken biscuits from oven A and six from B.',
-    ),
-    t(
-      'Una volta esclusi i biscotti interi, la popolazione di riferimento comprende quattordici pezzi. Otto provengono dal forno A.',
-      'After excluding intact biscuits the reference population consists of fourteen pieces. Eight came from oven A.',
-    ),
-    biscuits,
-  ),
   faro: figure(
     t(
       'Lampada e dodici segnali alternati, a partire da zero.',

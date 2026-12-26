@@ -34,6 +34,7 @@ export function header({ path, title }, intro, notebook = false) {
     ),
     first ? special + 'capitolo' : root + 'informazione/capitolo',
     first ? special + 'macchina' : assets + 'libro',
+    ...(path === 'inferenza' ? [assets + 'inferenza/banco'] : []),
   ];
   const module = first ? special + 'capitolo' : assets + (notebook ? 'atlante/studio' : 'libro');
   const it = root + path + '/',

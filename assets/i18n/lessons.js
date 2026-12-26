@@ -122,21 +122,21 @@ export const copy = {
     'MacKay capp. 16 e 26 · Murphy II §§ 9.2–9.3',
     'MacKay chs. 16 and 26 · Murphy II §§ 9.2–9.3',
   ),
-  theSignalIsTimeIndependentIt: localize(
-    'Il segnale è indipendente dal tempo. Rimane il 30% di partenza.',
-    'The signal is time independent. It remains 30% of departure.',
+  uninformativeCamera: localize(
+    'Il segnale ha la stessa probabilità con e senza pioggia. Rimane il 30% di partenza.',
+    'The signal is equally likely in wet and dry weather. The probability of rain stays at 30%.',
   ),
   ifTheCameraRespondsRandomlyHow: localize(
     'Se la telecamera risponde a caso, quanto vale la probabilità di pioggia dopo il segnale?',
-    'If the camera responds randomly, how much is the probability of rain after the signal worth?',
+    'If the camera reports at random, what is the probability of rain given a positive signal?',
   ),
   theModelArrowGoesFromRain: localize(
     'La freccia del modello va dalla pioggia al segnale. Per inferire la causa, il messaggio viaggia nella direzione opposta. Su catene e alberi il metodo somma-prodotto permette di calcolare probabilità esatte.',
     'The model arrow goes from rain to signal. To infer the cause, the message travels in the opposite direction. On chains and trees the sum-product method allows you to calculate exact probabilities.',
   ),
-  theLetterOrIndicatesTheTwo: localize(
+  umbrellaPaths: localize(
     'La lettera o indica i due casi, ombrello presente o assente. Moltiplica le probabilità lungo ogni percorso e somma i percorsi compatibili. Infine applica Bayes con i pesi iniziali di pioggia e sole.',
-    'The letter or indicates the two cases, umbrella present or absent. Multiply the odds along each route and add up the compatible routes. Finally apply Bayes with the initial weights of rain and sun.',
+    'The letter o takes two values, umbrella present or absent. Multiply the probabilities along each path and add the contributions. Then apply Bayes’ rule using the original proportions of wet and dry crossings.',
   ),
   pSignalRainSumOverO: localize(
     'P(segnale | pioggia) = somma su o di P(segnale | o) P(o | pioggia)',
@@ -146,9 +146,9 @@ export const copy = {
     'Segui il segnale dalla telecamera fino alla pioggia. Prova a rendere la telecamera inaffidabile e osserva quanto cambia la conclusione.',
     'Follow the signal from the camera to the rain. Try to make the camera unreliable and observe how much the conclusion changes.',
   ),
-  inOneCityItRainsThree: localize(
-    'In una città piove tre giorni su dieci. Quando piove, otto passanti su dieci portano l’ombrello. Con il sole lo porta uno su dieci. Una telecamera prova a rilevare l’ombrello, con qualche errore.',
-    'In one city it rains three days a week. When it rains, eight out of ten passers-by wear the umbrella. With the sun he brings it one in ten. A camera tries to detect the umbrella, with some error.',
+  walkwayCamera: localize(
+    'Per collaudare la telecamera della passerella si osservano 300 passaggi sotto la pioggia e 700 all’asciutto. Nel primo gruppo otto persone su dieci portano l’ombrello, nel secondo una su dieci. La telecamera può sbagliare in entrambe le direzioni.',
+    'The walkway camera is tested on 300 crossings in rain and 700 in dry weather. Eight people in ten carry an umbrella in the first group, one in ten in the second. The camera can make errors in either direction.',
   ),
   whatCanAnUmbrellaTellYou: localize(
     'Cosa sai del tempo se vedi un ombrello?',
@@ -420,40 +420,37 @@ export const copy = {
     'Do twelve symbols always require twelve bits?',
   ),
   predictionAndCompression: localize('Prevedere per comprimere', 'Prediction and compression'),
-  aProduces8BrokenAndB: localize(
-    'A produce 8 rotti e B ne produce 6. Sapendo che il biscotto è rotto, restano 14 candidati.',
-    'A produces 8 broken and B produces 6. Knowing that the biscuit is broken, 14 candidates remain.',
+  relayExplanation: localize(
+    'Il relè è scattato 8 volte all’asciutto e 6 sotto la pioggia. Le prove compatibili con lo scatto sono 14.',
+    'The relay tripped 8 times in dry conditions and 6 times in rain. Fourteen trials are consistent with a signal.',
   ),
   value6OutOf14: localize('6 su 14', '6 out of 14'),
   value8OutOf14: localize('8 su 14', '8 out of 14'),
   value8OutOf80: localize('8 su 80', '8 out of 80'),
-  withTheInitialProduction8020: localize(
-    'Con la produzione iniziale 80/20, quanti biscotti rotti provengono da A sul totale dei rotti?',
-    'With the original 80/20 split, what fraction of the broken biscuits came from A?',
+  relayQuiz: localize(
+    'Nella prova iniziale, con 80 casi asciutti e 20 di pioggia, quale frazione degli scatti avviene all’asciutto?',
+    'With 80 dry trials and 20 rainy trials, what fraction of the signals come from dry trials?',
   ),
   aProbabilisticClassifierUsesObservedClues: localize(
     'Un classificatore probabilistico usa gli indizi osservati per aggiornare il peso delle possibili classi.',
     'A probabilistic classifier uses observed clues to update the probability of each possible class.',
   ),
-  theBarReadsKnowingThatBefore: localize(
-    'La barra si legge “sapendo che”. Prima dell’indizio, la probabilità di A coincide con la sua quota di produzione. La verosimiglianza è la probabilità del danno se conosci il forno. Dopo l’indizio confronti soltanto i biscotti rotti. Il risultato è la probabilità a posteriori.',
-    'The bar reads “knowing that”. Before the clue, the probability of A coincides with its production share. The likelihood is the probability of the damage if you know the oven. After the clue, compare only the broken biscuits. The result is the posterior probability.',
+  relayRule: localize(
+    'La barra si legge «sapendo che». A indica una prova asciutta, R lo scatto del relè. Una volta osservato lo scatto, la verosimiglianza di A è la probabilità che il relè scatti in una prova asciutta. Per trovare la probabilità di A dopo la lettura, contiamo fra tutti gli scatti quelli avvenuti all’asciutto.',
+    'Read the bar as “given”. A denotes a dry trial, R a relay signal. For an observed signal, the likelihood of each weather hypothesis is the probability of a signal under that hypothesis. To infer the weather, count the dry trials among all the signals.',
   ),
-  pABrokenPBrokenA: localize(
-    'P(A | rotto) = P(rotto | A) P(A) / P(rotto)',
-    'P(A ∣ broken) = P(broken ∣ A) P(A) / P(broken)',
+  relayFormula: localize('P(A ∣ R) = P(R ∣ A) P(A) / P(R)', 'P(A ∣ R) = P(R ∣ A) P(A) / P(R)'),
+  relayPrompt: localize(
+    'Conta gli scatti in ciascun ramo. Porta le prove asciutte da 80 a 70 e confronta le quote di A e B fra gli scatti.',
+    'Count the signals on each branch. Reduce the dry trials from 80 to 70 and compare the shares of A and B among the signals.',
   ),
-  followTheTwoBranchesCountBroken: localize(
-    'Segui i due rami. Conta i biscotti rotti prima di guardare le percentuali finali. Poi distribuisci la produzione in parti uguali.',
-    'Follow the two branches. Count broken biscuits before you look at the final percentages. Then distribute the production in equal parts.',
+  relayBench: localize(
+    'Sul banco di Vesper-3 si provano i relè di Helion-9. Nelle 80 prove asciutte il contatto scatta una volta su dieci, nelle 20 prove di pioggia tre volte su dieci. Dal registro si estrae a caso la scheda di uno scatto.',
+    'Vesper-3 tests the relays of Helion-9. The contact trips in one in ten of the 80 dry trials and three in ten of the 20 rainy trials. One record is drawn at random from the trials that produced a signal.',
   ),
-  twoOvensProduceTogether100Biscuits: localize(
-    'Due forni producono insieme 100 biscotti. A ne prepara 80 e ne rompe uno su dieci. B ne prepara 20 e ne rompe tre su dieci. Hai pescato a caso un biscotto rotto. Il forno più maldestro è anche il colpevole più probabile?',
-    'Two ovens produce together 100 biscuits. A prepares 80 and breaks one in ten. B prepares 20 and breaks three out of ten. You randomly caught a broken biscuit. Is the most clumsy oven also the most likely culprit?',
-  ),
-  whichOvenBakedTheBrokenBiscuit: localize(
-    'Da quale forno viene il biscotto rotto?',
-    'Which oven baked the broken biscuit?',
+  relayQuestion: localize(
+    'Quando il relè scatta, è più probabile che piova o che sia asciutto?',
+    'When the relay trips, is rain or dry weather more likely?',
   ),
   bayesRule: localize('La regola di Bayes', 'Bayes’ rule'),
   youAlreadyKnowTheNextOutcome: localize(

@@ -28,9 +28,9 @@ export const error3 = (p) => p * p * (3 - 2 * p);
 export const loss = (w) => (2 * w - 6) ** 2 / 2;
 export const cost = (w, v) => -Math.log2(sigmoid(v * sigmoid(0.8 * w)));
 
-const biscuits = Array.from({ length: 100 }, (_, i) => ({
+const trials = Array.from({ length: 100 }, (_, i) => ({
   a: i < 80,
-  broken: i < 8 || (i >= 80 && i < 86),
+  active: i < 8 || (i >= 80 && i < 86),
 }));
 const rows = encode('010101010101');
 
@@ -38,37 +38,32 @@ const rows = encode('010101010101');
 export const demos = {
   inferenza: {
     label: copy.referenceGroup,
-    choices: [copy.all, copy.ovenAOnly, copy.brokenOnly, copy.intactOnly],
+    choices: [copy.all, copy.dryOnly, copy.signalsOnly, copy.quietOnly],
     show(i) {
-      const keep = [() => true, (b) => b.a, (b) => b.broken, (b) => !b.broken][i];
-      const set = biscuits.filter(keep),
-        k = set.filter((b) => (i === 1 ? b.broken : b.a)).length;
+      const keep = [() => true, (b) => b.a, (b) => b.active, (b) => !b.active][i];
+      const set = trials.filter(keep),
+        k = set.filter((b) => (i === 1 ? b.active : b.a)).length;
       const diagram =
-        txt(36, 29, 'A', B) +
-        txt(36, 191, 'B', A) +
+        txt(36, 29, 'A', A) +
+        txt(36, 191, 'B', B) +
         svg('M63 155H493', M, 1) +
-        biscuits
+        trials
           .map((b, j) => {
             const x = 75 + (j % 20) * 21.35,
               y = 27 + Math.floor(j / 20) * 35 + (b.a ? 0 : 14);
             return (
               `<g opacity="${keep(b) ? 1 : 0.15}">` +
-              dot(x, y, 9, b.a ? B : A) +
-              (b.broken ? svg('M' + (x + 2) + ' ' + (y - 8) + 'l-5 7 6 3 -5 6', F, 3) : '') +
+              dot(x, y, 9, b.a ? A : B) +
+              (b.active ? svg('M' + (x - 5) + ' ' + y + 'h10m-5 -5v10', F, 2.7) : '') +
               '</g>'
             );
           })
           .join('');
       return {
         diagram,
-        body: [
-          copy.outOfAHundredBiscuitsEighty,
-          copy.amongASEightyBiscuitsEight,
-          copy.amongTheFourteenBrokenPiecesEight,
-          copy.amongTheEightySiveWholePieces,
-        ][i],
+        body: [copy.wholeSample, copy.withinDryGroup, copy.signalTrials, copy.silentTrials][i],
         calc:
-          (i === 1 ? copy.broken : copy.fromA) +
+          (i === 1 ? copy.signals : copy.dryCount) +
           ' · ' +
           k +
           ' / ' +

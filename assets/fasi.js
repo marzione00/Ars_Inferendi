@@ -16,8 +16,8 @@ const groups = {
     stage(2, 'bars', 'Entropia', 'Entropy'),
   ],
   bayes: [
-    stage(0, 'stack', 'Produzione', 'Production'),
-    stage(1, 'lens', 'Rotti', 'Broken'),
+    stage(0, 'stack', 'Prove', 'Trials'),
+    stage(1, 'lens', 'Scatti', 'Signals'),
     stage(2, 'bars', 'Quote', 'Shares'),
   ],
   compressione: [

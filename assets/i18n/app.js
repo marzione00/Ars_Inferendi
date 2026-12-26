@@ -82,9 +82,9 @@ export const copy = {
     'Dodici segnali richiedono sempre dodici bit?',
     'Do twelve signals always take twelve bits?',
   ),
-  canABrokenBiscuitTellYou: localize(
-    'Un biscotto rotto tradisce il forno che lo ha cotto?',
-    'Can a broken biscuit tell you which oven baked it?',
+  relayInquiry: localize(
+    'Il nastro di Helion-9 basta a stabilire che piovve?',
+    'Does the Helion-9 tape establish that it rained?',
   ),
   howManyBitsIsARainy: localize(
     'Quanti bit vale un giorno di pioggia?',

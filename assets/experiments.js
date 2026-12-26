@@ -1,3 +1,4 @@
+import { bench, camera } from './inferenza/calcoli.js';
 import { binaryEntropy as entropy } from './common/informazione.js';
 import { escapeText } from './common/diagram.js';
 import { locale } from './i18n/locale.js';
@@ -132,7 +133,7 @@ export const decode = (n, code) => stream(n, code).at(-1).sequence;
 export const settings = {
   bit: [copy.drawerContainingTheKey, 1, 8, 1, 6, ''],
   entropia: [copy.probabilityOfHeads, 0, 100, 5, 80, '%'],
-  bayes: [copy.biscuitsFromOvenA, 10, 90, 10, 80, copy.outOf100],
+  bayes: [copy.dryTrials, 10, 90, 10, 80, copy.outOf100],
   compressione: [copy.symbolOrder, [copy.alternating2, copy.inBlocks, copy.shuffled]],
   canale: [copy.corruptedCopies, [copy.none, copy.first, copy.firstAndThird, copy.all], 1],
   mutua: [copy.bitFlipProbability, 0, 100, 5, 10, '%'],
@@ -234,41 +235,35 @@ export const traces = {
     ];
   },
   bayes(a) {
-    const b = 100 - a,
-      r = a / 10,
-      s = (b * 3) / 10,
-      total = r + s;
+    const { wet: b, falseHits: r, hits: s } = bench(a);
+    const total = r + s;
     function draw(stage) {
       return (
-        node(261, 41, copy.production, '100', gold) +
+        node(261, 41, copy.trials, '100', gold) +
         link(210, 77, 142, 99, gold) +
         link(310, 77, 378, 99, cyan) +
-        node(140, 136, copy.ovenA, a, gold) +
-        node(380, 136, copy.ovenB, b, cyan) +
+        node(140, 136, copy.dryGroup, a, gold) +
+        node(380, 136, copy.rainGroup, b, cyan) +
         (stage
-          ? txt(140, 204, r + copy.broken, gold, 21) + txt(380, 204, s + copy.broken, cyan, 21)
+          ? txt(140, 204, r + copy.signalSuffix, gold, 21) +
+            txt(380, 204, s + copy.signalSuffix, cyan, 21)
           : '')
       );
     }
     return [
+      f(copy.beforeSignal, copy.sampleComposition, draw(0), 'P(A) = ' + pct(a / 100)),
       f(
-        copy.beforeSeeingTheBiscuit,
-        copy.aRandomlyChosenBiscuitComesMore,
-        draw(0),
-        'P(A) = ' + pct(a / 100),
-      ),
-      f(
-        copy.keepOnlyBrokenBiscuits,
-        copy.aBreaks10OfItsProduction,
+        copy.keepSignals,
+        copy.relayRates,
         draw(1),
-        r + ' + ' + s + ' = ' + total + copy.broken,
+        r + ' + ' + s + ' = ' + total + copy.signalSuffix,
       ),
       f(
         copy.recalculateTheShares,
-        copy.nowTheDenominatorIsTheNumber,
-        meter(60, copy.ovenA, r / total, pct(r / total), gold) +
-          meter(137, copy.ovenB, s / total, pct(s / total)),
-        copy.pABroken + r + '/' + total + ' ≈ ' + pct(r / total),
+        copy.signalsDenominator,
+        meter(60, copy.dryGroup, r / total, pct(r / total), gold) +
+          meter(137, copy.rainGroup, s / total, pct(s / total)),
+        copy.dryGivenSignal + r + '/' + total + ' ≈ ' + pct(r / total),
         { posterior: r / total },
       ),
     ];
@@ -617,10 +612,8 @@ export const traces = {
     return frames;
   },
   grafi(v) {
-    const p = v / 100,
-      a = 0.8 * (1 - p) + 0.2 * p,
-      b = 0.1 * (1 - p) + 0.9 * p,
-      r = (0.3 * a) / (0.3 * a + 0.7 * b);
+    const p = v / 100;
+    const { rain: a, dry: b, posterior: r } = camera(p);
     function plot(k) {
       let s =
         node(77, 102, copy.rain, k === 3 ? pct(r) : '30%', k === 3 ? cyan : gold, 130) +

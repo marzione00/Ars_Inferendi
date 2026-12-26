@@ -48,7 +48,7 @@ export const guides = {
     caption: ['p → −log₂ p', 'w → w − η∇L'],
     related: [
       ['informazione/', t('La sorpresa', 'Surprise')],
-      ['inferenza/', t('Il forno di Bayes', 'Bayes’ bakery')],
+      ['inferenza/', t('Il relè di Helion-9', 'The Helion-9 relay')],
       ['macchina/#neuroni', t('I sei pesi', 'Six weights')],
     ],
     sources: [

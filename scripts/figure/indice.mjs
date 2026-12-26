@@ -1,3 +1,4 @@
+import { inferencePlates } from './vesper.mjs';
 import { chronicle } from './mneme.mjs';
 import { physics } from './fisica.mjs';
 import assert from 'node:assert/strict';
@@ -7,7 +8,14 @@ import { chapters } from './capitoli.mjs';
 import { notebooks } from './quaderni.mjs';
 import { envelope } from './incisione.mjs';
 
-export const plates = { ...chronicle, ...first, ...physics, ...chapters, ...notebooks };
+export const plates = {
+  ...chronicle,
+  ...inferencePlates,
+  ...first,
+  ...physics,
+  ...chapters,
+  ...notebooks,
+};
 export function illustration(id, number) {
   const { alt, caption } = plates[id];
   const file = 'fig-' + id + '.svg';

@@ -1,0 +1,185 @@
+/* Le tre pagine del registro di Vesper-3. */
+.relay-study {
+  scroll-margin-top: 96px;
+}
+.relay-study .tools {
+  margin: 0 0 12px;
+}
+.relay-study .strip {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+#file-step {
+  white-space: nowrap;
+}
+.relay-bars {
+  display: grid;
+  gap: 10px;
+  margin: 18px 0;
+}
+.relay-bars div {
+  position: relative;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line-2);
+}
+.relay-bars b {
+  float: right;
+  font-family: var(--mono);
+}
+.relay-bars div::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 6px;
+  width: var(--probability, 0);
+  background: var(--gold);
+}
+.relay-bars div:last-child::after {
+  background: var(--cyan);
+}
+.relay-study .relay-mean,
+.trial-result p + p {
+  margin-top: 5px;
+  color: var(--cyan);
+}
+.date-bars {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(30, minmax(0, 1fr));
+  align-items: end;
+  gap: clamp(2px, 0.4vw, 5px);
+  height: clamp(146px, 26vw, 210px);
+  margin: 20px 10px 34px 42px;
+  background: linear-gradient(to bottom, var(--line) 1px, transparent 1px) 0 0 / 100% 25%;
+  border-bottom: 1px solid var(--line-2);
+}
+.date-bars::before,
+.date-bars::after,
+.date-bars span::after {
+  position: absolute;
+  white-space: nowrap;
+  font: 0.82rem var(--mono);
+  color: var(--soft);
+}
+.date-bars::before,
+.date-bars::after {
+  right: calc(100% + 6px);
+}
+.date-bars::before {
+  content: '40%';
+  top: -8px;
+}
+.date-bars::after {
+  content: '0%';
+  bottom: -7px;
+}
+.date-bars span {
+  background: var(--gold);
+  position: relative;
+}
+.date-bars .before-gate {
+  background: repeating-linear-gradient(135deg, var(--cyan) 0 3px, var(--cyan-line) 3px 6px);
+  border-top: 2px solid var(--cyan);
+}
+.date-bars [data-tick]::after {
+  content: attr(data-tick);
+  left: 50%;
+  bottom: -22px;
+  transform: translateX(-50%);
+}
+.file-note strong {
+  color: var(--gold);
+  font: 600 1.15rem var(--title);
+}
+.file-note p {
+  min-height: 3.1em;
+}
+.file-data {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+.file-data p {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 8px 0 0;
+  border-top: 1px solid var(--line-2);
+}
+.file-data b {
+  font: 600 1.12rem var(--mono);
+  color: var(--cyan);
+  white-space: nowrap;
+}
+.density {
+  width: 100%;
+  display: block;
+  max-width: 570px;
+  margin: auto auto 16px;
+}
+.density polygon {
+  fill: var(--cyan);
+  fill-opacity: 0.27;
+}
+.limits {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr));
+  gap: 4px 20px;
+}
+.relay-study .area {
+  color: var(--cyan);
+  margin: 4px 0 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  font-weight: 600;
+}
+.density path,
+.density line,
+.density polyline {
+  stroke: var(--muted);
+  stroke-width: 1.5;
+  fill: none;
+}
+.density polyline {
+  stroke: var(--cyan);
+  stroke-width: 2.5;
+}
+.density line.mean {
+  stroke: var(--gold);
+  stroke-dasharray: 6 4;
+  stroke-width: 2;
+}
+.density text {
+  fill: var(--soft);
+  font: 17px var(--mono);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .date-bars span {
+    transition: height 0.28s ease-out;
+  }
+  .relay-bars div::after {
+    transition: width 0.28s ease-out;
+  }
+}
+@media (max-width: 600px) {
+  .file-data {
+    grid-template-columns: 1fr;
+  }
+  .file-data p {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+  }
+  .file-data b {
+    font-size: 1rem;
+  }
+  .file-note p {
+    min-height: 0;
+  }
+  .density text {
+    font-size: 19px;
+  }
+}

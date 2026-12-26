@@ -1,15 +1,15 @@
-<meta name="description" content="Can a broken biscuit tell you which oven baked it? A biscuit from oven B is three times as likely to break as one from oven A. Yet more of the broken biscuits come from A. The puzzle hinges on which biscuits you count.">
+<meta name="description" content="The Helion-9 tape and the problem of Bayes. From conditional probability to graphical models, evidence in bits and decisions under uncertainty.">
 <header class="cover">
     <div>
       <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; Chapter 02</p>
       <h1>Clues, causes<br><em>and probability</em></h1>
-      <p class="ask">Can a broken biscuit tell you which oven baked it?</p>
-      <p class="lead">A biscuit from oven B is three times as likely to break as one from oven A. Yet more of the broken biscuits come from A. The puzzle hinges on which biscuits you count.</p>
+      <p class="ask">The Annals of Mneme · Eleven silences</p>
+      <p class="lead">On the day the Water Council approved the minutes, two parcels arrived from Vesper-3. One held a relay from the same batch as the one fitted to the sluice. The other contained the test ledger, open at the page recording the trials made in dry weather.</p>
       <div class="tools"><a class="button primary" href="#lettura">Start reading</a><a class="button" href="#laboratorio">Open the lab</a></div>
     </div>
     <figure class="clima">
-      <img src="tavola.svg" width="640" height="286" alt="Two ovens of a biscuit factory. Eight broken biscuits come from the first oven and six from the second.">
-      <figcaption><div><strong>Oven A</strong><span>80 biscuits · 8 broken</span></div><div><strong>Oven B</strong><span>20 biscuits · 6 broken</span></div></figcaption>
+      <img src="tavola.svg" width="640" height="286" alt="The Helion-9 relay under rain and with condensation on the contacts. Both lamps are lit.">
+      <figcaption><div><strong>Rain</strong><span>Signal in 30% of trials</span></div><div><strong>Dry</strong><span>Signal in 10% of trials</span></div></figcaption>
     </figure>
   </header>
   <div class="reading-grid">
@@ -17,14 +17,17 @@
       <details class="index" open>
         <summary><span class="long-title">In this chapter</span><span class="short-title">Contents</span></summary>
         <nav aria-label="Contents">
-          <a href="#lettura">A tray without labels</a>
-          <a href="#condizione">Which group are you counting?</a>
-          <a href="#regola">Reconstructing Bayes’ rule</a>
-          <a href="#laboratorio">When does the verdict change?</a>
-          <a href="#bit">How much evidence does a broken biscuit provide?</a>
-          <a href="#grafo">Following a clue through a chain</a>
-          <a href="#limiti">The risk of using the wrong table</a>
-          <a href="#verifica">Test the ideas</a>
+          <a href="#lettura">Bayes and Laplace</a>
+          <a href="#condizione">The test ledger</a>
+          <a href="#regola">Bayes’s rule</a>
+          <a href="#laboratorio">The initial proportions</a>
+          <a href="#bit">Weight in bits</a>
+          <a href="#equilibrio">A physical measurement</a>
+          <a href="#silenzi">Eleven silences</a>
+          <a href="#grafo">Indirect evidence</a>
+          <a href="#inchiesta">The Helion-9 file</a>
+          <a href="#limiti">Learning the rates</a>
+          <a href="#verifica">Problems</a>
           <a href="../mathematica/">Mathematica</a>
           <a href="../mathematica/#glossario">Glossary</a>
           <a href="#letture">Further reading</a>
@@ -36,152 +39,282 @@
       <noscript><p>You can read the text, formulas and solutions without JavaScript. Enable it in your browser to animate the diagrams and run the experiments.</p></noscript>
 
       <section id="lettura">
-        <h2>A tray without labels</h2>
-        <p>At the end of the morning shift, a hundred biscuits sit on the counter. They all look alike. The supervisor mixed them up before noticing that some had broken. You pick one at random, still in its wrapper. Which oven baked it?</p>
-        <p>The log says that oven A baked eighty biscuits and oven B twenty. If you have to guess, choose A. You have an 80% chance of being right. Now open the wrapper. The biscuit is broken.</p>
-        <p>A colleague points to B. Only 10% of the biscuits from A break, compared with 30% from B. B’s breakage rate is three times as high. Before you call the technician, though, count the biscuits.</p>
-        <p>Imagine that you can rewind the conveyor belt and bring each biscuit back to its oven. Here is the full log of this batch.</p>
-        <div class="sheet"><table>
-          <tr><th scope="col">Origin</th><th scope="col">Broken</th><th scope="col">Intact</th><th scope="col">Total</th></tr>
-          <tr><th scope="row">Oven A</th><td>8</td><td>72</td><td>80</td></tr>
-          <tr><th scope="row">Oven B</th><td>6</td><td>14</td><td>20</td></tr>
-          <tr><th scope="row">Total</th><td>14</td><td>86</td><td>100</td></tr>
-        </table></div>
-        <p>Cover the column of intact biscuits. Fourteen candidates remain, eight from A and six from B. The new probability of A is 8/14, just over 57%. The evidence favours B, yet <strong>A is still the more likely source</strong>.</p>
+        <h2>The table of Bayes and the urns of Laplace</h2>
+        <p>In 1763 Richard Price sent John Canton a paper for the Royal Society of London which he had found among the papers of his friend Thomas Bayes, who had died two years earlier. The problem called for a rather unusual use of the calculus of probabilities. The number of times an event had occurred and the number of times it had failed were known. What Bayes sought was the probability that the chance of the event lay between two specified limits.</p>
+        <p>Consider a craftsman who has been handed a die of uncertain manufacture. Given the chance of a six, he could calculate the probability of seeing three sixes in ten throws. Hand him the record of ten throws instead, and the difficulty is that quite different dice might have produced precisely that record.</p>
+        <p>Bayes found a way to give the unknown quantity itself a definite experimental origin. A ball W is thrown onto a carefully levelled square table. A line parallel to one edge is drawn through the spot where it comes to rest. By assumption the probability of landing in any region is proportional to its area. The fraction <i>p</i> of the table on one side of the line is therefore uniformly distributed between zero and one.</p>
+        {{figura:table}}
+        <p>Leave the line in place and throw a second ball repeatedly. An observer who has no knowledge of the resting place of W is told only on which side the second ball has fallen. Suppose the first three reports, in order, are blue, blue, ochre. For a given position of the line the probability of receiving this particular sequence is <i>p²(1 − p)</i>. Lines near either edge leave very little room for one of the colours. The record thus lends greater support to intermediate positions. We shall return to Bayes’s calculation once we can compare just two hypotheses.</p>
+        <p>In his memoir of 1774 on the probability of causes inferred from events, Pierre-Simon Laplace began with an urn containing black and white tickets. The proportion of the two colours, ordinarily given to the student, could itself be the object of inquiry. In the language of the memoir this proportion was the “cause” on which the chance of drawing a particular colour depended.</p>
+        {{figura:tickets}}
+        <p>Let us allow just two compositions. One urn contains one ivory tile out of four, the other three out of four. A fair coin selects the urn and a tile is drawn at random. On learning that it is ivory we can give odds of three to one in favour of the second urn. Much of the simplicity of this result is due to the coin. Had the first urn been chosen four times as often as the second, we would still do better to back the first. The ledger from Vesper-3 lets us follow this calculation with a fully specified sampling procedure.</p>
       </section>
       <section id="condizione">
-        <h2>Which group are you counting?</h2>
-        <p>Find the cell containing 8. Divide by 80, then by 14. The numerator stays the same. The denominator tells you which question you are answering.</p>
-        {{figura:biscotti}}
-        <p>If the biscuit comes from A, you are choosing among eighty biscuits. If it is broken, you are choosing among fourteen. Restricting the population in this way is called <strong>conditioning</strong>. Here <i>R</i> means “broken” and the vertical bar reads “given”.</p>
-        <div class="formula-box"><div class="eq"><button type="button" data-term="Probability of breakage among the 80 biscuits from A.">P(R ∣ A)</button> = 8/80 ≠ <button type="button" data-term="Probability of A among the 14 broken biscuits.">P(A ∣ R)</button> = 8/14</div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
-        <p>Read the expression to the right of the bar first. Among all the broken biscuits, what fraction came from A? You can answer that question even though the oven left no visible mark.</p>
+        <h2>The test ledger</h2>
+        <p>The evening before, the clerk had enjoyed the satisfaction of settling, at the modest cost of three binary digits, a dispute going back to Eidra’s first year of home rule. The <a href="../informazione/#nastro">sluice tape</a> bore the number 01011. Eleven whole days had passed when the contact closed. Opening the canal on the morning of the thirteenth therefore seemed to comply with the rule requiring the keeper to wait until the day after the first rain.</p>
+        <p>The director of the testing office had returned her copy of the minutes with a single correction. Where the clerk had written “it rained on the twelfth day”, she had written “the relay tripped on the twelfth day”.</p>
+        {{figura:cabinet}}
+        <p>Under the cover of the instrument were two metal strips close enough for a drop of water to make electrical contact. On cold nights at Helion-9 condensation could supply the drop. A brief shower driven by the wind might, on the other hand, leave the strips dry. At Vesper-3 the conditions produced by the technicians and the response of the instrument were entered separately in the ledger.</p>
+        <p>Write <i>A</i> for a dry trial, <i>B</i> for a rainy trial and <i>R</i> for the relay tripping. Dry here means that no rain fell, even if condensation formed on the contacts. The instrument was reset at the beginning of each trial. The first hundred records were distributed as follows.</p>
+        <div class="sheet"><table>
+          <thead><tr><th scope="col">Trial</th><th scope="col">Signal</th><th scope="col">Silence</th><th scope="col">Total</th></tr></thead><tbody>
+          <tr><th scope="row">A · Dry</th><td>8</td><td>72</td><td>80</td></tr>
+          <tr><th scope="row">B · Rain</th><td>6</td><td>14</td><td>20</td></tr>
+          <tr><th scope="row">Total</th><td>14</td><td>86</td><td>100</td></tr>
+        </tbody></table></div>
+        <p>Draw one record at random, giving every record the same chance. The top left cell contains eight records bearing both A and R. If the technician first uncovers the weather entry and it reads A, eighty records remain possible. If instead we are shown only that the relay tripped, fourteen remain. The same eight records survive either selection.</p>
+        {{figura:mosaic}}
+        <div class="formula-box"><div class="eq"><button type="button" data-term="The share of dry trials that produce a signal.">P(R ∣ A)</button> = 8/80 ≠ <button type="button" data-term="The share of signals that come from dry trials.">P(A ∣ R)</button> = 8/14</div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
+        <p>The vertical bar, read as “given”, introduces the condition that restricts the possible cases. When the condition has positive probability, the <strong>conditional probability</strong> is the probability of the two events occurring together divided by the probability of the event already known. Given a signal the new proportion of rainy trials is 6/14. Before the record was opened it was 20/100. Rain has gained ground and yet remains less likely than dry weather.</p>
         <figure class="panel compare" data-demo="inferenza">
-          <div class="strip">Select the population</div>
+          <div class="strip">The hundred records of Vesper-3</div>
           <div class="interactive js"></div>
-          <figcaption>Each disc represents one biscuit. A crack marks a broken one. Change the reference group and watch which discs remain highlighted.</figcaption>
+          <figcaption>Each disc stands for one record. A plus marks a signal. Follow the eight plus signs in the ochre group as you switch from “Dry only” to “Signals only”.</figcaption>
         </figure>
-        <details data-depth="2" open><summary>Joint probability</summary>
-        <p>Pick one biscuit from all one hundred. The probability that it comes from A <em>and</em> is broken is 8/100. This is the joint probability.</p>
-        <div class="eq">P(A ∩ R) = P(A) P(R ∣ A)<br>= 0.80 × 0.10 = 0.08</div>
-        <div class="eq">P(A ∩ R) = P(R) P(A ∣ R)<br>= 0.14 × (8/14) = 0.08</div>
-        <p>The symbol ∩ means that both events occur. The two products describe the same event. Equate them and divide by the probability of the evidence, provided it is positive, to obtain Bayes’ rule.</p>
-        </details>
       </section>
       <section id="regola">
-        <h2>Reconstructing Bayes’ rule</h2>
-        <p>A new shift has just started. You know how much each oven produces. If the breakage rates stay the same, can you reconstruct the table before you see any biscuits?</p>
-        <p>Start with the <strong>prior probability</strong> of each oven, its share of production before you open the wrapper. Multiply by the probability of observing a broken biscuit given that oven. For a fixed observation, this second factor, viewed as a function of the proposed source, is the <strong>likelihood</strong>.</p>
-        <p>A contributes 0.08 and B contributes 0.20 × 0.30 = 0.06. Together they give 0.14, the probability that a randomly chosen biscuit is broken. Divide each contribution by 0.14 to get probabilities among broken biscuits. This step is called <strong>normalisation</strong>.</p>
-        <div class="formula-box"><div class="eq"><button type="button" data-term="Posterior probability. It's the share of A after observing the damage.">P(A ∣ R)</button> = <button type="button" data-term="Likelihood. If the biscuit comes from A, the damage has a probability of 0.10.">P(R ∣ A)</button> · <button type="button" data-term="Prior probability. A accounts for 80% of production.">P(A)</button> / <button type="button" data-term="Evidence. The contributions of all the origins compatible with the damage are added.">P(R)</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
-        <p>Each updated probability is a <strong>posterior probability</strong>. Check your work by adding the two posteriors. Their sum should be one.</p>
+        <h2>Two readings of the same cell</h2>
+        <p>For an instrument still on the drawing board we shall lack the convenient table of a hundred trials. We can nevertheless specify how often it will be exposed to rain and draw on the tests to predict its response in each circumstance. Passing from records to prediction involves an assumption. We shall treat the two observed rates, 1/10 and 3/10, as known and stable probabilities. Towards the end of the chapter we shall relax this assumption too.</p>
+        <p>The probability of drawing a dry record with a signal is 8/100. We may reach it by selecting dry records first and then signals among them, or by reversing the two operations. The sign ∩ denotes intersection, the cases that satisfy both conditions together.</p>
+        <div class="eq">P(A ∩ R) = P(A) P(R ∣ A) = P(R) P(A ∣ R)</div>
+        {{figura:tree}}
+        <p>Before reading the record we assign A the <strong>prior probability</strong> 80/100. With the outcome R fixed, the function assigning to each hypothesis the probability of this signal is called the <strong>likelihood</strong>. Its values are one tenth for A and three tenths for B. There is no reason for them to add to one, since they come from different rows.</p>
+        <p>Every signal belongs to exactly one row. We therefore obtain the overall probability of the signal, also called the <strong>evidence</strong> or marginal probability of the data, by adding the two contributions.</p>
+        <div class="eq">P(R) = P(A) P(R ∣ A) + P(B) P(R ∣ B)<br>= 8/100 + 6/100 = 14/100</div>
+        <p>Dividing the identity for the cell by <i>P(R)</i> gives <strong>Bayes’s rule</strong>. The resulting proportion is called the <strong>posterior probability</strong>.</p>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="The updated probability of a dry trial is 8/14.">P(A ∣ R)</button> = <button type="button" data-term="The likelihood of A for this observation is 1/10.">P(R ∣ A)</button> · <button type="button" data-term="Before the reading the dry fraction was 80/100.">P(A)</button> / <button type="button" data-term="Normalisation divides both weights by 14/100.">P(R)</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
+        <details data-depth="2" open><summary>Many hypotheses and one divisor</summary>
+        <p>Let <i>h</i> run over a finite set of mutually exclusive and exhaustive alternatives. For a reading <i>y</i> form one weight <i>w(h)</i> for each hypothesis. Their sum <i>Z</i> is the common divisor.</p>
+        <div class="eq">w(h) = P(h) P(y ∣ h)<br>Z = ∑ₕ w(h) = P(y)<br>P(h ∣ y) = w(h) / Z</div>
+        <p>If the model gives the observed reading probability zero, the divisor vanishes. The model or the transcription of the measurement will need re-examination before probabilities can be assigned to causes.</p>
+        </details>
       </section>
       <section id="laboratorio">
-        <h2>When does the verdict change?</h2>
-        <p class="prompt">Reduce A’s output from 80 to 70 biscuits. Before you run the animation, predict which oven is now the more likely source. Keep both breakage rates fixed.</p>
+        <h2>The climate on the bench and in the city</h2>
+        <p>The clerk’s first possible mistake was to exchange the two conditional probabilities. A second, more insidious one was to carry the correct result from Vesper-3 straight over to Helion-9. A technician had chosen the proportion of eighty dry days in a hundred. An instruction to reduce them to seventy would reverse the conclusion without turning a single screw on the instrument.</p>
         <figure class="panel lab" data-lesson="bayes">
-          <div class="strip">The path of biscuits <span class="position"></span></div>
+          <div class="strip">Calibrating the relay <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>With 70 biscuits from A, there are 7 broken biscuits from A and 9 from B. B now has the majority. With equal production, B accounts for three quarters of the broken biscuits. <a href="../#bayes">Open the standalone lab</a></figcaption>
+          <figcaption>Seventy dry trials give seven expected signals from A and nine from B. Work out the two shares before running the trial with fifty dry days. <a href="../#bayes">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:bayes}}
         <figure class="panel readings" id="confronto" data-study="bayes">
-          <div class="strip">One broken biscuit, three shifts</div>
-          <p>The breakage rate at B is three times as high. In which shift should you still bet on A? Each bar shows A’s share of the broken biscuits.</p>
+          <div class="strip">Three test series</div>
+          <p>Each bar measures the probability of A given a signal. The denominator changes from one series to the next.</p>
           {{confronto:bayes}}
-          <figcaption>In the second shift A falls from 70% to 43.8%. In the third it falls from 80% to 57.1%. The evidence favours B in both shifts. Only in the second does it overturn the original choice.</figcaption>
+          <figcaption>The three series give 20, 16 and 14 expected signals per hundred trials. The dry fraction rises from 5/20 to 7/16 and finally to 8/14.</figcaption>
         </figure>
-        <details data-depth="2" open><summary>Where do the two ovens tie?</summary>
-        <p>Let <i>a</i> be A’s share of production. The two posteriors have the same denominator, so they are equal when their numerators match.</p>
-        <div class="eq">0.10 a = 0.30 (1 − a)<br>0.40 a = 0.30<br>a = 0.75</div>
-        <p>The tie lies between two slider positions. At 75% of production, A’s larger output exactly offsets B’s higher breakage rate. In a batch of 200 we would expect 15 broken biscuits from each oven.</p>
+        {{figura:crossing}}
+        <details data-depth="2" open><summary>The break-even proportion</summary>
+        <p>Let <i>a</i> be the proportion of dry trials. Equal posterior weights require equal numerators in Bayes’s rule. In two hundred trials, a hundred and fifty dry and fifty rainy, each group would supply fifteen signals on average.</p>
+        <div class="eq">a / 10 = 3(1 − a) / 10<br>4a = 3 &nbsp; ⇒ &nbsp; a = 3/4</div>
         </details>
+        <p>At Helion-9 rain falls on one day in a hundred on average. If the relay were reset every morning and we selected a day at random, we would expect thirty signals in rain and nine hundred and ninety in dry weather over ten thousand days. The probability of rain given a signal would be only 30/1,020, about 2.94%. The question concerning a month for which we already know the number of rainy days is quite different. We shall keep these problems separate.</p>
       </section>
       <section id="bit">
-        <h2>How much evidence does a broken biscuit provide?</h2>
-        <p>In chapter 1 we used logarithms to add surprises. Here they let us add evidence. Before we open the wrapper there are four biscuits from A for every one from B. Among broken biscuits, the odds in favour of A fall from 4 to 8/6, or 4/3.</p>
-        <p>Dividing the odds by three means subtracting log₂ 3 on a scale measured in bits. A second clue favouring A by a factor of three would restore the original odds, provided the clues are independent given the oven.</p>
-        <details data-depth="3"><summary>Updating the odds</summary>
-        <p>Divide the two versions of Bayes’ rule to see how the <strong>odds</strong>, the ratio of the two probabilities, change.</p>
+        <h2>The weight of a report</h2>
+        <p>The same model of relay had been supplied to all three cities. Asked to assess its worth, the director could give a single figure valid for all three if she expressed the result as a change in the odds between the two hypotheses. Divide the two instances of Bayes’s rule term by term and the common denominator disappears.</p>
         <div class="eq">P(A ∣ R) / P(B ∣ R)<br>= [P(A) / P(B)] · [P(R ∣ A) / P(R ∣ B)]</div>
-        <p>In base two, A starts with log₂ 4 = 2 bits in its favour. The evidence adds log₂(1/3) ≈ −1.585 bits, leaving about 0.415 bits in favour of A. The sign tells us which oven the observation favours. The surprise of finding a broken biscuit is a different quantity, −log₂ 0.14 ≈ 2.84 bits.</p>
-        <p>Unless the clues are conditionally independent, evaluate the second clue given the first as well as the oven. Counting the same photograph twice would artificially inflate your confidence.</p>
+        <p>A signal divides the odds for dry weather by three. On the logarithmic scale of the first chapter, multiplying the odds by one third means adding the logarithm of one third. For the original series at Vesper-3 the initial log odds amounted to log₂ 4 = 2 bits.</p>
+        <div class="eq">log₂ (8/6) = 2 − log₂ 3 ≈ 0.415 bits</div>
+        {{figura:odds}}
+        <p>The figure 1.585 measures the <strong>weight of the signal in favour of rain</strong> in bits. It enters our calculation with a minus sign because dry weather was placed in the numerator. Reversing the hypotheses reverses the sign. The surprise of a signal in the test series, −log₂(14/100) ≈ 2.837 bits, stays the same. The first calculation compares two explanations of the news. The second concerns the frequency of that item among all the reports the instrument can supply.</p>
+        <h3>A signal that increases uncertainty</h3>
+        <p>Before the trial the two probabilities were 0.8 and 0.2. After the signal the figures 8/14 and 6/14 are much closer to a tie. The recipient has learnt something and yet finds it harder to guess the weather. To measure this effect let us return to entropy. Write <i>X</i> for the weather, <i>Y</i> for the relay response and <i>R̄</i> for silence. Silence has a probability of its own, 86/100, and leaves rain only fourteen chances in eighty-six.</p>
+        {{figura:profile}}
+        <div class="eq">H(X ∣ Y) = (14/100) H₂(6/14) + (86/100) H₂(14/86)<br>I(X; Y) = H(X) − H(X ∣ Y) ≈ 0.0328 bits</div>
+        <p>The average gain is small. The relay produces a fair variety of messages, but much of this variety would persist even if we knew the weather. In communication theory the bench represents an <strong>asymmetric channel</strong>. A weather state is chosen at the input and the response is observed at the output. The false alarm probability is 1/10, the probability of missing a shower 7/10. Reading the same channel backwards is a problem of inference.</p>
+        <details data-depth="3"><summary>Mean gain as a saving in description length</summary>
+        <p>After reading <i>y</i>, an archivist describing the true state <i>x</i> can go on paying −log₂ P(x) bits or use the revised cost −log₂ P(x ∣ y). Averaging the difference over cases that gave this particular <i>y</i> yields the Kullback–Leibler divergence from the posterior distribution to the prior.</p>
+        <div class="eq">G(y) = ∑ₓ P(x ∣ y) log₂ [P(x ∣ y) / P(x)]<br>I(X; Y) = ∑ᵧ P(y) G(y)</div>
+        <p>For a signal the conditional saving is 0.1938 bits and for silence 0.0066. With weights 0.14 and 0.86 we again obtain 0.0328 bits. In <i>G(y)</i> the two codes are judged on the same cases. Subtracting the entropy after a signal from the initial entropy compares two different populations, which explains how that difference can be negative.</p>
         </details>
-        <p>Watch the sign. Surprise is always nonnegative. A clue’s contribution to the log odds can be negative. Swap A and B and the contribution changes sign, while the surprise of finding a broken biscuit stays the same.</p>
+        <figure class="panel relay-study" id="ricezione">
+          <div class="strip">The same relay in three cities</div>
+          <div class="pad">
+            <div class="tools js"><label for="climate">Rainy days</label><select id="climate"><option value="20">Bench · 20%</option><option value="1">Helion-9 · 1%</option><option value="25">Vesper-3 · 25%</option><option value="50">Nereide-7 · 50%</option></select></div>
+            <div class="tools js"><button data-response="on" aria-pressed="true">Signal</button><button data-response="off" aria-pressed="false">Silence</button></div>
+            <div class="relay-bars" role="status" aria-atomic="true"><div>Prior rain probability <b>20%</b></div><div>Posterior rain probability <b>42.86%</b></div></div>
+            <p class="relay-summary" role="status">Surprise of the reading 2.837 bits. Weight for rain +1.585 bits.</p>
+            <p class="relay-mean">Mutual information per trial 0.0328 bits.</p>
+          </div>
+          <figcaption>Switch from Helion-9 to Nereide-7 while keeping the signal. Surprise changes with the climate while the weight of the signal stays fixed. Then switch between signal and silence in one climate. Mutual information already accounts for both outcomes.</figcaption>
+        </figure>
+      </section>
+      <section id="equilibrio">
+        <h2>A magnet seen through a relay</h2>
+        <p>In the workshop at Vesper-3 one could detach the relay from its collecting tray and connect it to a device that reads the orientation of a small magnet. The apparatus of the <a href="../informazione/#equilibrio">first chapter</a> gives us a way of producing the proportions 80 and 20 without leaving their choice to a technician.</p>
+        <p>The magnet has two states, one for each orientation, and is in equilibrium with a heat bath at absolute temperature <i>T</i>. Adjust the field so that the energy of B exceeds that of A by <i>kT ln 4</i>, where <i>k</i> is Boltzmann’s constant. In the Gibbs distribution the weight of B is then a quarter that of A.</p>
+        {{figura:magnet}}
+        <div class="eq">P(B) / P(A) = exp[−(E(B) − E(A)) / kT] = 1/4</div>
+        <p>Suppose the reader signals with probability 1/10 when the magnet is in A and 3/10 when it is in B. A photograph drawn at random from those marked by a signal again gives probabilities 4/7 and 3/7. Statistical mechanics supplies the weights before measurement, communication theory describes the errors of the reading, and Bayes’s rule combines the two laws to reconstruct the state at the instant of the photograph. The calculation requires no assumption that the reading brings the magnet to a new temperature.</p>
+        <details data-depth="3"><summary>The Gibbs form of the updated weights</summary>
+        <p>Writing <i>β = 1/(kT)</i>, we can take a positive likelihood inside the exponent. The natural logarithm appears because the thermal weight is written in base <i>e</i>.</p>
+        <div class="eq">P(x ∣ y) ∝ exp[−βE(x) + ln P(y ∣ x)]</div>
+        <p>The sign ∝ leaves the common divisor implicit. The added term depends on the reading received. The exponent is thus a way of representing a distribution over hypotheses about a past state. Describing the physical action of the instrument on the magnet would require a further model of their interaction.</p>
+        </details>
+      </section>
+      <section id="silenzi">
+        <h2>Eleven silences</h2>
+        <p>The clerk had obtained the monthly summary from the ring of Mneme. The director wanted to know who had compiled it. If the entry “one rainy day” had been obtained from the same relay, their whole argument would have rested twice on a single observation. The summary came from a collecting gauge read by hand by the glasshouse staff. We shall take its total to be exact and to refer to the same locality as the sluice.</p>
+        <p>Return to the thirty possible histories in the <a href="../informazione/#compressione">monthly record</a>. Given exactly one rainy day, and assuming independent days with the same rain probability before receiving the summary, the date <i>D</i> is uniform from 1 to 30. The prior probability that the keeper was entitled to open on the morning of the thirteenth is 12/30. We must now establish precisely what the tape records.</p>
+        <p>The instrument stopped at the first signal and remained idle until the turn of the month. The inscription 01011 therefore stands for eleven days of silence followed by a signal. The instrument could have reported nothing about the afternoon of the thirteenth or the days that followed. Write <i>F</i> for the entire testimony of the tape.</p>
+        {{figura:timeline}}
+        <p>Assume that once the weather on each day has been specified, the responses of the relay are independent for as long as it is running. Begin with the hypothesis that it rained on day 6. To obtain our record we need ten silences in dry weather, one silence in rain and a false alarm on day 12. The product of their probabilities is the same for any date before the twelfth.</p>
+        <p>If the rain came on the twelfth we need eleven dry silences and a signal in rain. If it came later, the relay operated entirely in dry weather. In this last case the factor for the rainy day is one, since whatever response the instrument might have given, no trace of it appears on the tape.</p>
+        <div class="sheet"><table>
+          <thead><tr><th scope="col">Day D</th><th scope="col">P(F ∣ D)</th><th scope="col">Weight¹</th><th scope="col">Days</th></tr></thead><tbody>
+          <tr><th scope="row">1–11</th><td>0.9¹⁰ · 0.7 · 0.1</td><td>7</td><td>11</td></tr>
+          <tr><th scope="row">12</th><td>0.9¹¹ · 0.3</td><td>27</td><td>1</td></tr>
+          <tr><th scope="row">13–30</th><td>0.9¹¹ · 0.1</td><td>9</td><td>18</td></tr>
+        </tbody></table></div>
+        <p>¹ To simplify the arithmetic we divided each likelihood by 0.9¹⁰ × 0.01. The prior probability 1/30 is also common to all dates. Each weight belongs to one date and must be repeated as many times as there are dates in its row.</p>
+        <div class="eq">11 × 7 + 27 + 18 × 9 = 266<br>P(D = 12 ∣ F) = 27/266 ≈ 10.15%<br>P(D ≤ 12 ∣ F) = (77 + 27)/266 ≈ 39.10%</div>
+        <p>It struck the clerk as curious that the twelfth had become the most probable date of all and yet the reservoir delegates’ case had grown slightly weaker. The explanation lies in the preceding eleven dates. Each has lost a little ground because, had it rained that day, silence would have been less likely. Together the eleven losses outweigh the gain on the twelfth. The Council was judging a sum while the clerk had been looking for a maximum.</p>
+        <details data-depth="2" open><summary>What happens if the silences are omitted</summary>
+        <p>An instrument reset each morning, for which only a positive reading on day 12 had survived, would give weight three to the twelfth and one to each of the other twenty-nine dates. The probability in favour of opening would rise to (11 + 3)/(29 + 3) = 43.75%. That calculation answers a question about a different experiment.</p>
+        </details>
       </section>
       <section id="grafo">
-        <h2>Following a clue through a chain</h2>
-        <p>In a third town it rains on 30% of days. A camera tries to detect whether a passer-by carries an umbrella. Can someone watching the monitor infer the weather? Between the weather and the signal lies a hidden variable, the passer-by’s choice.</p>
-        <p>Eight out of ten people carry umbrellas in the rain and one in ten in sunshine. The camera makes mistakes 10% of the time in either direction. Assume that once we know whether the person has an umbrella, the weather gives us no further information about the camera reading.</p>
-        <p>Read the arrows in the <strong>graph</strong> from left to right. The weather affects the probability of an umbrella, which affects the probability of a signal. To infer the weather we reason backwards.</p>
-        <details data-depth="2" open><summary>Two paths to a positive signal</summary>
-        <p>In the rain, the camera can detect an umbrella or raise a false alarm when there is none. These paths are mutually exclusive, so we add their probabilities.</p>
-        <div class="eq">P(yes ∣ rain) = 0.8 × 0.9 + 0.2 × 0.1 = 0.74<br>P(yes ∣ sun) = 0.1 × 0.9 + 0.9 × 0.1 = 0.18</div>
-        <p>In a thousand observations we expect 222 positive signals from the 300 rainy cases and 126 from the other 700. Given a positive signal, the probability of rain is 222/348, about 63.8%.</p>
-        </details>
+        <h2>An umbrella on the walkway</h2>
+        <p>A second strip of tape arrived from the capital, where it had lain for over a century among the governor’s papers. Before entering it in evidence the director asked for the dispatch list. The two strips had come from the same punch.</p>
+        {{figura:copies}}
+        <p>For a faithful copy <i>C</i>, once <i>F</i> has been read the probability of finding those digits again is one whatever the rainy day. A factor of one leaves all thirty weights unchanged. In general we must evaluate the second report in the light of the first.</p>
+        <div class="eq">P(F, C ∣ D) = P(F ∣ D) P(C ∣ D, F)</div>
+        <p>The glasshouse records did, however, include the log of the camera watching the entrance to the walkway. At noon on the twelfth, according to a schedule fixed in advance, the camera had recorded the outline of the first passer-by. A single entry survived from the photograph, “umbrella present”. Between the weather of interest to the Council and the signal preserved in the archive there now stood a human decision.</p>
+        {{figura:walkway}}
+        <p>The technicians had studied the habits of passers-by under both conditions. On rainy days eight out of ten carried umbrellas, on dry days one in ten did. The camera made an error one time in ten in either direction. We assume that once the presence or absence of the umbrella is specified, recognition is equally accurate in sunshine and in rain.</p>
+        {{figura:graph}}
+        <p>The drawing expresses an assumption of <strong>conditional independence</strong>. Write <i>X</i> for weather, <i>O</i> for the umbrella and <i>S</i> for the camera signal. The joint law is a product of three factors. Lower-case letters denote values of these variables.</p>
+        <div class="eq">P(x, o, s) = P(x) P(o ∣ x) P(s ∣ o)</div>
+        <p>An umbrella may be present and correctly recognised, or absent and reported in error. The two paths exclude one another. Adding them eliminates <i>O</i>, which cannot be observed directly in the archive. We have <strong>marginalised</strong> over the umbrella.</p>
+        {{figura:paths}}
+        <div class="eq">P(S = 1 ∣ B) = 0.8 × 0.9 + 0.2 × 0.1 = 0.74<br>P(S = 1 ∣ A) = 0.1 × 0.9 + 0.9 × 0.1 = 0.18</div>
+        <p>The camera test used three hundred crossings on rainy days and seven hundred on dry days. We expect 222 positive signals in the first group and 126 in the second. The fraction 222/348, about 63.8%, belongs to this test series. For the twelfth day at Helion-9 we shall need the two numbers 0.74 and 0.18 separately.</p>
         <figure class="panel lab" data-lesson="grafi">
-          <div class="strip">From signal to rain <span class="position"></span></div>
+          <div class="strip">From weather to image and back <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>First follow the arrows of the model, then the inference arrows. Turn up the error to 50%. A random signal leaves the initial 30% intact. A perfect camera still leaves uncertainty about the rain. <a href="../#grafi">Open the standalone lab</a></figcaption>
+          <figcaption>At 50% error both weather states give the same signal probability and we recover the initial 30%. At zero error the umbrella is known but the weather remains uncertain. <a href="../#grafi">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:grafi}}
-        <details data-depth="3"><summary>Summing out a hidden variable</summary>
-        <p>We call <i>T</i> the weather, <i>O</i> the umbrella and <i>S</i> the signal. The graph assumptions allow you to write the joint probability as a product of three factors.</p>
-        <div class="eq">P(t,o,s) = P(t) P(o ∣ t) P(s ∣ o)</div>
-        <p>For each value of <i>t</i> compute a message <i>m(t) = ∑ₒ P(o ∣ t) P(s ∣ o)</i>. Summing over the umbrella variable eliminates it. Multiply the message by P(t) and normalise. This sum-product calculation works on chains and trees without listing every global configuration.</p>
+        <details data-depth="3"><summary>A message on a tree</summary>
+        <p>Given <i>s</i>, two numbers suffice, one for each weather state. The message <i>m(x)</i> summarises all that the umbrella branch has to say about <i>x</i>.</p>
+        <div class="eq">m(x) = ∑ₒ P(o ∣ x) P(s ∣ o)<br>P(x ∣ s) = P(x) m(x) / ∑ᵤ P(u) m(u)</div>
+        <p>On a tree the operation can be repeated from the leaves towards the node of interest. Multiply the local factors and the incoming messages from the branches already visited, then sum over the variables left behind. This is the sum-product algorithm. On a graph with cycles a message may return by another route and the iterative procedure loses its general guarantee of exactness.</p>
+        </details>
+      </section>
+      <section id="inchiesta">
+        <h2>The Council meets</h2>
+        <p>To combine the reports suppose that once the rainy day is fixed, the errors of the relay are independent of events on the walkway. The positive camera reading then has probability 0.74 if it rained on the twelfth and 0.18 on every other hypothesis. Multiply the twenty-seven units of weight on day twelve by 74 and all other weights by 18. The common divisor of one hundred cancels.</p>
+        <div class="eq">Z′ = 27 × 74 + (77 + 162) × 18 = 6300<br>P(D ≤ 12 ∣ F, S = 1) = (77 × 18 + 27 × 74) / 6300<br>= 3384/6300 ≈ 53.71%</div>
+        {{figura:histogram}}
+        <figure class="panel relay-study" id="fascicolo">
+          <div class="strip">The Helion-9 file <span id="file-step" class="position">1 / 5</span></div>
+          <div class="pad">
+            <div class="js"><label for="trigger">Day of the signal and photograph</label><output id="trigger-day" for="trigger">12</output><input type="range" min="1" max="30" value="12" id="trigger"></div>
+            <div class="tools js"><button id="doc-prev">Back</button><button class="primary" id="doc-next">Add record</button><button id="doc-reset">Original file</button></div>
+            <div class="date-bars js" aria-hidden="true"></div>
+            <div class="file-note" role="status" aria-atomic="true"><strong>Summary from Mneme</strong><p>One rainy day. The thirty dates have equal weights.</p></div>
+            <div class="file-data" role="status" aria-atomic="true"><p>Rain by day 12 <b>40%</b></p><p>Rain on the signal date <b>3.33%</b></p><p>Uncertainty about the date <b>4.907 bits</b></p></div>
+          </div>
+          <figcaption>Each bar represents a possible date of rain. The first twelve are hatched. The scale runs from 0 to 40%. The second stage considers the signal alone. The third restores the silences, the fourth adds a copy and the fifth a photograph. Move the slider to study a different file. The gate still opens on the morning of the thirteenth.</figcaption>
+        </figure>
+        <p>In the chamber at Mneme the director was asked whether she would have opened the gate. She replied that the testing office lacked two figures, the damage that opening too soon would do to the reservoir and the damage that needless delay would do to the glasshouses. One could disagree about these costs while agreeing entirely on the probabilities.</p>
+        {{figura:council}}
+        <details data-depth="2" open><summary>The expected cost of a decision</summary>
+        <p>Consider a decision based on the information in the file. Let <i>p</i> be the probability that it has already rained, <i>c</i> the cost of opening too soon and <i>d</i> the cost of waiting needlessly. Give both correct decisions zero cost. Opening has expected cost <i>c(1 − p)</i> and waiting has expected cost <i>dp</i>. Opening is preferable when</p>
+        <div class="eq">c(1 − p) &lt; dp &nbsp; ⇒ &nbsp; p &gt; c / (c + d)</div>
+        <p>Equal costs give a threshold of one half. When the loss to the reservoir is twice that to the glasshouses, the threshold rises to two thirds. Our 53.71% lies between them. The comparison concerns a future operating rule. We do not know what other information the keeper had at the time.</p>
         </details>
       </section>
       <section id="limiti">
-        <h2>The risk of using the wrong table</h2>
-        <p>If the lens fogs up in the rain, the weather may affect the signal even when the umbrella is the same. We now need a table that also accounts for the weather. Correct arithmetic cannot rescue a graph that leaves out a dependency.</p>
-        <p>The same problem arises if someone deliberately picks the most damaged biscuit. The selection process has changed. Always ask how the observation was obtained.</p>
+        <h2>Calibration as a learning problem</h2>
+        <p>Before leaving Mneme the director asked to see the calculation in which the figure three tenths had been used. The tests in rain had yielded six signals in twenty trials. A workshop that obtained the same proportion in twenty thousand trials would have rather stronger grounds for trusting its estimate. Replacing both fractions by the decimal 0.3 had discarded the amount of experience behind each.</p>
+        <p>Here we have the problem of Bayes’s table again. The unknown position of the line corresponds to the probability <i>p</i> that the relay trips in rain. To begin with we give equal probability to intervals of equal length between zero and one. The throw of the first ball made this choice natural on the table. For a relay it is an assumption about the state of our knowledge. A workshop familiar with faults in the preceding batch would have reason to choose differently.</p>
+        <h3>From hypotheses to prediction</h3>
+        <p>In a sequence of <i>n</i> independent trials at fixed <i>p</i>, each signal contributes a factor <i>p</i> to the product and each silence a factor <i>1 − p</i>. After <i>k</i> signals the posterior density therefore takes the following form. The constant <i>C</i> makes the total area one.</p>
+        <div class="eq">f(p ∣ k, n) = C p<sup>k</sup> (1 − p)<sup>n−k</sup></div>
+        <p>For the three throws of the second ball the product is <i>p²(1 − p)</i>. The area under this curve is 1/12, so multiplying by twelve gives the density. Bayes’s original question is answered by finding the part of the unit area between the proposed limits. To predict the next throw, each value of <i>p</i> supplies its own prediction and contributes to the average according to the weight assigned by the data.</p>
+        {{figura:density}}
+        <div class="eq">P(R<sub>n+1</sub> ∣ k, n) = ∫₀¹ p f(p ∣ k, n) dp = (k + 1)/(n + 2)</div>
+        <details data-depth="3"><summary>The ratio of two areas</summary>
+        <p>With <i>r</i> successes and <i>s</i> failures let <i>J(r,s)</i> denote the integral of <i>pʳ(1 − p)ˢ</i> from zero to one. For <i>s ≥ 1</i> integration by parts reduces the second exponent by one. The last integral is <i>J(r,0) = 1/(r+1)</i>.</p>
+        <div class="eq">J(r, s) = s J(r + 1, s − 1)/(r + 1)<br>J(r, s) = r! s! / (r + s + 1)!</div>
+        <p>The normalising factor is the reciprocal of <i>J(k,n − k)</i>. Multiplying by <i>p</i> before integrating adds one to the first exponent. Dividing the two integrals gives the preceding expression. When only the count is observed, the number of possible orderings multiplies both integrals by the same constant and cancels.</p>
+        </details>
+        <p>The three throws now allow us to answer two different questions. To find the probability that blue covers at least half the table we take the area under the curve from 1/2 to 1. This gives 11/16, or 68.75%. To predict the colour of the next throw we must also include every position of the line that leaves less than half the table blue. The probability of blue on that throw is 3/5, or 60%.</p>
+        <figure class="panel relay-study" id="officina">
+          <div class="strip">The director’s notebook</div>
+          <div class="pad">
+            <div class="tools js"><button data-trial="1">Signal</button><button data-trial="0">Silence</button><button id="trial-undo">Undo</button><button id="trial-reset">Clear</button></div>
+            <div class="tools js"><button data-series="2">2 in 3</button><button data-series="6">6 in 20</button><button data-series="0">0 in 20</button></div>
+            <svg class="density js" viewBox="0 0 480 185" aria-hidden="true"></svg>
+            <div class="limits js">
+              <div><label for="lower">Lower limit</label><output id="low-p" for="lower">50%</output><input type="range" min="0" max="100" value="50" id="lower"></div>
+              <div><label for="upper">Upper limit</label><output id="high-p" for="upper">100%</output><input type="range" min="0" max="100" value="100" id="upper"></div>
+            </div>
+            <p class="area" role="status">P(50% ≤ p ≤ 100%) = 68.75%</p>
+            <div class="trial-result" role="status"><p>Two signals in three trials. Frequency 66.67%.</p><p>Prediction for the next trial 60%.</p></div>
+          </div>
+          <figcaption>The horizontal axis is the probability of a signal in rain. The curve shows the density and the dashed line its mean. The blue area gives the probability between the two limits. The vertical scale adjusts to the curve. Use “Clear” to recover the uniform distribution. The notebook holds up to a hundred trials.</figcaption>
+        </figure>
+        <p>With six signals in twenty trials the Bayesian prediction under the chosen prior is 7/22, about 31.82%. The estimate that makes the observed record most probable, the <strong>maximum likelihood</strong> estimate, is 6/20. This is the same frequency approached by the machine of the first chapter when it sought to reduce the mean cost of describing the data. After twenty consecutive silences the two rules would give 1/22 and zero respectively. The first subsequent signal would have infinite ideal cost under the second prediction.</p>
+        <p>This new calculation concerns one further trial. To reopen the sluice inquiry allowing for uncertain calibration, both unknown rates would have to be considered. A single instrument had served throughout those eleven days. Any tendency it had to trip too often would have affected the entire period. In that case we average the product of likelihoods over the uncertainty in the shared parameters. Substituting the separate averages in each factor could give a different result.</p>
+        <h3>An instruction to the archivists</h3>
+        <p>In the copy of the compact returned to Vesper-3 the date of the first shower was left blank. Against the twelfth the Council entered the wording suggested by the director. Henceforth the individual readings and the time each instrument went out of service were to be preserved along with the monthly totals. The clerk at Mneme, who had just secured a reduction in the size of the vaults, was left to find room for the additional records. This is the problem of the <a href="../compressione/">next chapter</a>.</p>
       </section>
       <section id="verifica">
-        <h2>Test the ideas</h2>
-        <p>Explain your reasoning before choosing an answer. If you get stuck, use the hint or open the worked solution.</p>
-        <div class="quiz" data-hint="Cover the column of the broken.">
-          <h3>Basic · An intact biscuit</h3>
-          <p>What fraction of the whole biscuits comes from oven A?</p>
-          <div class="tools js"><button>72/80</button><button data-ok>72/86</button><button>80/100</button></div>
+        <h2>Problems from the records of Eidra</h2>
+        <div class="quiz" data-hint="Keep only the column of silences.">
+          <h3>I. A silent contact</h3>
+          <p>A test record shows silence. What is the probability that the trial was dry?</p>
+          <div class="tools js"><button>72/80</button><button data-ok>72/86</button><button>86/100</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Worked solution</summary><p>Of the 72 + 14 = 86 intact biscuits, 72 came from A. The denominator depends on what we already know.</p></details>
+          <details><summary>Worked solution</summary><p>There are 72 + 14 = 86 compatible records. Of these 72 belong to A. The fraction 72/80 would answer the reverse question.</p></details>
         </div>
-        <div class="quiz" data-hint="Does the damage really favor one of the two ovens?">
-          <h3>Intermediate · Two identical ovens</h3>
-          <p>Both ovens have a breakage rate of 10%. A produces 80% of the biscuits. What is P(A ∣ broken)?</p>
-          <div class="tools js"><button>10%</button><button>50%</button><button data-ok>80%</button></div>
+        <div class="quiz" data-hint="Calculate the posteriors after a signal and after silence.">
+          <h3>II. A relay insensitive to weather</h3>
+          <p>The relay trips with probability 1/10 in either weather state. What is the mutual information per trial if 80% of trials are dry?</p>
+          <div class="tools js"><button data-ok>0 bit</button><button>0.1 bits</button><button>1 bit</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Worked solution</summary><p>In a batch of 100 we expect 8 broken biscuits from A and 2 from B. The likelihoods are equal, so the posterior 8/10 is the same as the prior.</p></details>
+          <details><summary>Worked solution</summary><p>The likelihood ratio is one for both signal and silence. Both posteriors equal the prior. The response can be surprising while telling us nothing about the weather.</p></details>
         </div>
-        <div class="quiz" data-hint="If you know what it reverses, what does a yes mean?">
-          <h3>Intermediate · A reversed signal</h3>
-          <p>A camera always reverses the presence of the umbrella. Can you trace it back to its real presence?</p>
-          <div class="tools js"><button data-ok>Always</button><button>Never</button><button>Only if it rains</button></div>
+        <div class="quiz" data-hint="The instrument was running on day 6 and idle on day 23.">
+          <h3>III. A day without an observation</h3>
+          <p>The first signal came on day 12. Before the camera record is read, what is the weight of day 6 relative to that of day 23?</p>
+          <div class="tools js"><button>1</button><button>3</button><button data-ok>7/9</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Worked solution</summary><p>Just swap the two labels. The uncertainty remains about the weather even when you know the umbrella perfectly.</p></details>
+          <details><summary>Worked solution</summary><p>The remaining factor is the ratio of a rainy silence to a dry silence, 0.7/0.9. The other factors cancel.</p></details>
         </div>
-        <div class="quiz" data-hint="Can the second copy be different from the first?">
-          <h3>Advanced · Two copies of the same frame</h3>
-          <p>The monitor shows the same positive detection twice. What is the probability of rain?</p>
-          <div class="tools js"><button>30%</button><button data-ok>About 64%</button><button>Over 90%</button></div>
+        <div class="quiz" data-hint="The prediction is the mean of the posterior density.">
+          <h3>IV. A test with no signals</h3>
+          <p>With a uniform prior on the parameter, after eight silences and no signals, what probability is assigned to a signal on the next trial?</p>
+          <div class="tools js"><button>0</button><button data-ok>1/10</button><button>1/8</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Worked solution</summary><p>A certain copy does not add a second independent observation. There remain the 222 cases of rain out of 348 positive signs.</p></details>
+          <details><summary>Worked solution</summary><p>With k = 0 and n = 8 we get (0 + 1)/(8 + 2). The maximum likelihood estimate would be zero.</p></details>
         </div>
         <div class="row js"><output id="score">0 of 4 solved</output><button id="retry">Retry exercises</button></div>
       </section>
       <section id="letture">
-        <h2>Further reading</h2>
-        <p>To make inference you have to declare what you knew before, how the clue is formed and what alternatives remain possible. In the next chapter we will use the next symbol prediction to send a shorter message.</p>
+        <h2>A problem and the sources</h2>
         <div class="bridge">
-          <h3>Further challenge</h3>
-          <p>Two hypotheses start equally likely. A clue is three times as likely under A. What is P(A) now?</p>
-          <details><summary>Check your reasoning</summary><p>Weights change from 1 and 1 to 3 and 1. Normalization gives 3/4. Revisit Bayes in MacKay and distinguish the likelihood ratio from the new probability.</p></details>
+        <h3>The keeper and the second camera</h3>
+        <p>Two cameras, independent given the presence of the umbrella, photograph the same traveller. Both report an umbrella. What is the probability of this double observation on a rainy day?</p>
+          <details><summary>Compare your reasoning</summary>
+        <p>There is only one umbrella decision. When it is present both cameras recognise it with probability 0.9². When absent both err with probability 0.1². The weighted sum is 0.8 × 0.9² + 0.2 × 0.1² = 0.65. Squaring 0.74 would suit two independent choices of umbrella given the weather, each followed by a separate detection.</p>
+          </details>
           <p><a href="../mathematica/#voce-verosimiglianza">Glossary entry</a> · <a href="../macchina/#bayes">Bayes machine</a></p>
         </div>
+        <h3>Historical notes and reading</h3>
+        <p>The table appears in Bayes’s paper. The three coloured throws and the two-urn version are teaching examples. The director at Vesper-3, the tests and the Council records belong to the story of Eidra.</p>
         <ul class="sources">
-          <li><a href="{{fonte:mackay}}">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Chapters 2–3, 16 and 26. Inference, messages and variable elimination.</li>
-          <li><a href="{{fonte:murphy1}}">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. Chapters 2 and 3, in particular § 3.6. Distributions and graphic templates.</li>
-          <li><a href="{{fonte:murphy2}}">K. P. Murphy · <i>Probabilistic Machine Learning, Advanced Topics</i></a>. §§ 9.2–9.3. Propagation of beliefs on chains and trees.</li>
+          <li><a href="{{fonte:bayes1763}}">T. Bayes, R. Price · <i>An Essay towards solving a Problem in the Doctrine of Chances</i> (1763)</a>. Price’s letter to Canton, Part II, postulates, propositions 9 and 10 and the scholium.</li>
+          <li><a href="{{fonte:laplace1774}}">P.-S. Laplace · <i>Mémoire sur la probabilité des causes par les événements</i> (1774)</a>. Section II, the urn and the inverse problem. The opening principle corresponds here to equally probable causes.</li>
+          <li><a href="{{fonte:gibbs}}">J. W. Gibbs · <i>Elementary Principles in Statistical Mechanics</i> (1902)</a>. Chapter IV, the canonical distribution.</li>
+          <li><a href="{{fonte:shannon}}">C. E. Shannon · <i>A Mathematical Theory of Communication</i> (1948)</a>. Part II, equivocation and the discrete noisy channel.</li>
+          <li><a href="{{fonte:mackay}}">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Chapters 2, 3 and 8 on inference and dependence, 16 and 26 on messages, 36 on decisions.</li>
+          <li><a href="{{fonte:murphy1}}">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. Conditional probability, graphical models and decision theory.</li>
+          <li><a href="{{fonte:murphy2}}">K. P. Murphy · <i>Probabilistic Machine Learning, Advanced Topics</i></a>. Exact inference and message passing on trees.</li>
         </ul>
         <p><a href="#inizio">Back to the top</a> · <a href="../#libro">Book contents</a></p>
         <nav class="step-nav" aria-label="Chapters"><a href="../informazione/">01 · Information, surprise and entropy</a><a class="button primary" href="../compressione/">03 · Prediction and compression</a></nav>

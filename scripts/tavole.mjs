@@ -1,4 +1,5 @@
 // Esegui "npm run tavole" per ricostruire le copertine. Nessuna libreria esterna.
+import { relayCover } from './figure/vesper.mjs';
 import { eidraCover } from './figure/eidra.mjs';
 import { isEnglish } from '../assets/i18n/locale.js';
 import { inspect, prompt } from '../assets/percorso/modello.js';
@@ -102,76 +103,6 @@ function house(p, x, y, w, l, h, tone = 'wood') {
       ),
     )
   );
-}
-function ovens() {
-  return [158, 482]
-    .map((cx, j) => {
-      const p = plane(cx, 180),
-        c = j ? amber : ice;
-      const { box, flat, wire, disc, mark } = p;
-      let s =
-        p.base(172, 144) +
-        box(-66, -56, 0, 88, 60, 76, 'wood') +
-        box(-69, -59, 76, 94, 66, 6, 'plate') +
-        box(-62, -54, 82, 20, 20, 18, 'wood') +
-        box(-65, -57, 100, 26, 26, 5, 'brass');
-      s += flat(
-        [
-          [-59, 5, 20],
-          [15, 5, 20],
-          [15, 5, 47],
-          [4, 5, 61],
-          [-48, 5, 61],
-          [-59, 5, 47],
-        ],
-        ink,
-        c,
-      );
-      for (let i = 0; i < 7; i++) {
-        const u = -54 + i * 9;
-        s += flat(
-          [
-            [u, 5, 22],
-            [u + 5, 5, 34 + (i % 3) * 9],
-            [u + 8, 5, 22],
-          ],
-          '#916335',
-          amber,
-          0.9,
-        );
-      }
-      s +=
-        mark(23, -25, 54, j ? 'B' : 'A', c, 28, 'right') +
-        rep(4, (i) =>
-          wire(
-            [
-              [23, -41, 12 + i * 4],
-              [23, -11, 12 + i * 4],
-            ],
-            copper,
-          ),
-        );
-      s += box(-36, 8, 0, 110, 54, 6, j ? 'wood' : 'teal');
-      for (let i = 0; i < (j ? 6 : 8); i++) {
-        const a = j ? 3 : 4,
-          x = -22 + (i % a) * 26,
-          y = 22 + Math.floor(i / a) * 25;
-        s +=
-          disc(x, y, 6, 9.3, 4, 'sun') +
-          wire(
-            [
-              [x - 6, y, 10],
-              [x, y + 3, 10],
-              [x, y - 4, 10],
-              [x + 7, y, 10],
-            ],
-            ink,
-            1.6,
-          );
-      }
-      return s;
-    })
-    .join('');
 }
 function boardBits(x, y, seq, c) {
   const step = Math.min(32, 282 / seq.length);
@@ -1087,7 +1018,7 @@ function library() {
 }
 const plates = {
   informazione: eidraCover,
-  inferenza: ovens,
+  inferenza: relayCover,
   compressione: code,
   comunicazione: radio,
   apprendimento: time,

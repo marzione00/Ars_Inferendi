@@ -1,5 +1,8 @@
 // Destinazioni bibliografiche comuni alle edizioni e ai laboratori.
 export const links = Object.freeze({
+  bayes1763: 'https://www2.isye.gatech.edu/isyebayes/bank/Bayesessay.pdf',
+  laplace1774:
+    'https://fr.wikisource.org/wiki/%C5%92uvres_compl%C3%A8tes_de_Laplace/M%C3%A9moire_sur_la_probabilit%C3%A9_des_causes_par_les_%C3%A9v%C3%A9nements',
   mackay: 'https://www.inference.org.uk/mackay/itila/book.html',
   mml: 'https://mml-book.github.io/',
   dl: 'https://www.deeplearningbook.org/contents/convnets.html',

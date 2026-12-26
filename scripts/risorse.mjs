@@ -15,6 +15,7 @@ export function resourceRevision() {
       hash.update(readFileSync(join(dir, name))).update('\0');
     }
   }
+  hash.update(readFileSync('scripts/tavole.mjs'));
   return hash.digest('hex').slice(0, 16);
 }
 
@@ -23,7 +24,7 @@ export function resourceRevision() {
 export function versionResources(file, source, revision) {
   if (file.endsWith('.html')) {
     return source.replace(
-      /(?:\bsrc="[\w./-]+\.js|\bhref="[\w./-]+\.css|\b(?:href|src)="(?:fig-[a-z-]+|paesaggio)\.svg)(?=")/g,
+      /(?:\bsrc="[\w./-]+\.js|\bhref="[\w./-]+\.css|\b(?:href|src)="(?:fig-[a-z-]+|paesaggio|tavola)\.svg)(?=")/g,
       '$&?v=' + revision,
     );
   }

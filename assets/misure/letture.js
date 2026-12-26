@@ -47,11 +47,11 @@ const notes = {
     [3, 2],
     [
       'Quanto vale un indizio?',
-      'Se il difetto è quattro volte più probabile sotto A che sotto B, moltiplica per quattro il rapporto A/B. Sulla scala log₂ aggiungi due bit di evidenza. Con rapporti iniziali 1 a 8 arrivi solo a 1 a 2.',
+      'Se un altro segnale è quattro volte più probabile sotto A che sotto B, moltiplica per quattro il rapporto A/B. Sulla scala log₂ aggiungi due bit di evidenza. Con rapporti iniziali 1 a 8 arrivi solo a 1 a 2.',
     ],
     [
       'How much is a clue worth?',
-      'If a defect is four times as likely under A as under B, multiply the odds A/B by four. On a log₂ scale add two bits of evidence. Starting at 1 to 8, you still only reach 1 to 2.',
+      'If another signal is four times as likely under A as under B, multiply the odds A/B by four. On a log₂ scale add two bits of evidence. Starting at 1 to 8, you still only reach 1 to 2.',
     ],
   ),
   compressione: note(

@@ -25,6 +25,12 @@ Una fonte primaria stabilisce ciò che un autore scrisse. Per sostenere che un s
 
 Qui si passa al bollettino e al primo diagramma. La figura specifica che cosa si considera distinguibile e la successiva tabella delle frequenze motiva la differenza fra repertorio e probabilità.
 
+## Il problema inverso nel secondo capitolo
+
+La [memoria di Bayes comunicata da Price nel 1763](https://www2.isye.gatech.edu/isyebayes/bank/Bayesessay.pdf) chiede di assegnare una probabilità a un intervallo di valori del parametro incognito. Nella parte II, l’ipotesi sulle aree del tavolo dà origine alla distribuzione uniforme. Il quaderno della direttrice riprende il problema alla fine del capitolo, quando si dispone degli strumenti per passare da una somma a un integrale.
+
+Nella [memoria di Laplace del 1774](https://fr.wikisource.org/wiki/%C5%92uvres_compl%C3%A8tes_de_Laplace/M%C3%A9moire_sur_la_probabilit%C3%A9_des_causes_par_les_%C3%A9v%C3%A9nements) la sezione II tratta il rapporto sconosciuto fra biglietti di due colori. Il capitolo riduce l’esempio a due urne scelte con uguale probabilità. Nel collaudo di Vesper-3 le proporzioni iniziali sono disuguali e occorre tenerne conto. I tre lanci colorati, la moneta e il fascicolo del Consiglio sono ricostruzioni didattiche o episodi di Eidra.
+
 ## Letture di raccordo
 
 Nell’[indice di MacKay](https://www.inference.org.uk/mackay/itila/toc.html) i capitoli 2 e 4 permettono di preparare il passaggio dalle distribuzioni ai codici. I capitoli 8–10 riguardano dipendenza e canali. Per le parti IV e VI si leggano insieme i capitoli 31, 33 e 43, dedicati rispettivamente ai modelli di Ising, ai metodi variazionali e alle macchine di Boltzmann. Il capitolo 41 offre il collegamento con l’apprendimento come inferenza. Per gli sviluppi moderni affiancare i due volumi di Murphy e il lavoro originale del modello discusso.
