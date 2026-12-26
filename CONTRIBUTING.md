@@ -69,7 +69,7 @@ export const copy = {
 };
 ```
 
-Usa chiavi stabili che descrivano la funzione del testo. Preferisci frasi intere e parametri nominati per i messaggi con quantità variabili. Scrivi entrambe le versioni nello stesso intervento. Controlla titoli, descrizioni, testo alternativo, comandi, unità, suggerimenti, messaggi di errore, fonti ed etichette SVG. Per numeri mostrati a schermo usa la lingua del documento. Mantieni invariati i numeri usati dal programma.
+Usa chiavi stabili che descrivano la funzione del testo. Preferisci frasi intere e parametri nominati per i messaggi con quantità variabili. Le unità inglesi si accordano con `agree`, i numeri negativi passano per `minus`, entrambe in `assets/i18n/locale.js`. Scrivi entrambe le versioni nello stesso intervento. Controlla titoli, descrizioni, testo alternativo, comandi, unità, suggerimenti, messaggi di errore, fonti ed etichette SVG. Per numeri mostrati a schermo usa la lingua del documento. Mantieni invariati i numeri usati dal programma.
 
 Il modello incluso lavora su frasi in italiano. Le frasi di addestramento e test, i token, i prefissi, gli indici e i pesi sono dati. Traduci la spiegazione e affianca una glossa quando serve. Cambiare il corpus è una modifica del modello da valutare separatamente.
 
@@ -106,7 +106,7 @@ I 14 capitoli numerati e i 56 laboratori conservano gli identificatori di origin
 
 Scrivi l’esperimento con `control` e `run(value, params)`. Ogni parametro aggiuntivo ha chiave, etichetta, minimo, massimo, passo e valore iniziale. I fotogrammi espongono anche `icon`, un eventuale titolo breve `short` e i risultati grezzi in `measures`. Le fasi provengono da `assets/fasi.js` se la traccia è condivisa con il libro. Per le nuove simulazioni viene creato un comando per ogni fotogramma. Mantieni almeno due fasi anche nei casi limite. Le traduzioni editoriali delle pagine generate sono affiancate nei relativi moduli e usano `localize`. Le formule comuni si scrivono una volta.
 
-Questi sette percorsi condividono la cornice con i capitoli del libro. Esegui `npm run inventory` quando cambia la mappa. Il controllo `tests/build.mjs` verifica la riproducibilità e la corrispondenza delle figure nelle due lingue.
+Questi otto percorsi condividono la cornice con i capitoli del libro. Esegui `npm run inventory` quando cambia la mappa. Il controllo `tests/build.mjs` verifica la riproducibilità e la corrispondenza delle figure nelle due lingue.
 
 Per ogni nuova lezione includi un esempio a mano, una condizione limite, la grandezza osservata e le sue unità. Spiega quali pesi sono scelti a mano, quali provengono da un modello e quale operazione è isolata. Aggiungi un esempio numerico a `tests/atlante.mjs` e verifica il collegamento al glossario. Per la rete confronta le sei derivate con differenze centrate sulla perdita in bit. Per i modelli generativi separa il termine KL, la perdita di classificazione e l’errore sul rumore. Un test numerico controlla l’implementazione. La revisione indipendente di testi, traduzioni e ipotesi richiede anche un lettore esterno.
 

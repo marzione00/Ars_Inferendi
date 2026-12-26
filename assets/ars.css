@@ -196,6 +196,7 @@ select {
 }
 #calc {
   margin-top: 12px;
+  white-space: pre-wrap;
 }
 .decode {
   padding: 0 16px 16px;

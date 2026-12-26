@@ -368,3 +368,41 @@ textarea {
     padding: 0 6px;
   }
 }
+
+/* On paper every page takes dark ink, whichever theme is on screen. */
+@media print {
+  :root,
+  :root[data-theme] {
+    color-scheme: light;
+    --surface: white;
+    --deep: white;
+    --raised: #f1f1f1;
+    --bg: white;
+    --soft: #222;
+    --ink: #121212;
+    --bright: black;
+    --gold: #724500;
+    --cyan: #005768;
+    --muted: #555;
+    --line: #aaa;
+    --cyan-bg: #e9f4f4;
+    --gold-bg: #fff5da;
+    --line-2: #aaa;
+    --on-gold: white;
+    --on-cyan: #0b3d47;
+    --cyan-line: #7fb6c0;
+    --field: white;
+    --gold-2: #5c3d00;
+    --line-3: #aaa;
+    --red: #a3271a;
+    --red-bg: #fbe3de;
+    --red-ink: #8f2115;
+    --k-comment: #5d523d;
+    --k-constant: #5b3a86;
+    --k-function: #0a5c6c;
+    --k-keyword: #764e00;
+    --k-number: #8f2115;
+    --k-string: #2b5a24;
+    --k-type: #0a5c6c;
+  }
+}

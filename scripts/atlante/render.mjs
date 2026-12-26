@@ -214,7 +214,7 @@ export function renderPage(volume, i, draw) {
  <aside class="rail" aria-label="${t('Percorso', 'Learning path')}">
  <details class="index" open>
  <summary>${t('In questa pagina', 'On this page')}</summary>
- <nav>${sections.map(([key, text]) => `<a href="#${key}">${text}</a>`).join('\n')}</nav>
+ <nav aria-label="${t('Indice', 'Contents')}">${sections.map(([key, text]) => `<a href="#${key}">${text}</a>`).join('\n')}</nav>
  </details>
  ${prefs}</aside>
  <article id="lettura">
@@ -227,7 +227,7 @@ ${sectionsFor(path)}
  <ul class="sources">${guide.sources.map(([key, author, note]) => `<li><a href="${links[key]}">${escape(author)}</a>. ${note}</li>`).join('\n')}</ul>
  <h3>${t('Nel libro', 'In the book')}</h3>
  <p>${guide.related.map(([link, label]) => nextLink(link, label)).join(' · ')}</p>
- <nav class="step-nav"><a href="../#libro">${t('Indice del libro', 'Book contents')}</a><a class="button primary" href="../${next.path}/">${forward} · ${next.title}</a></nav>
+ <nav class="step-nav" aria-label="${t('Capitoli', 'Chapters')}"><a href="../#libro">${t('Indice del libro', 'Book contents')}</a><a class="button primary" href="../${next.path}/">${forward} · ${next.title}</a></nav>
  </section></article></div></main>
 ${footer}`;
   return { [root + path + '/index.html']: html, [root + path + '/tavola.svg']: cover(volume) };

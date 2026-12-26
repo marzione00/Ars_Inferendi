@@ -105,7 +105,7 @@
         <p>A ciascun cassetto dello schedario a otto posti spettava inizialmente una probabilità di ⅛. Ritrovare la chiave nel sesto comportava una riduzione da otto possibilità a una, misurata da log₂ 8. Anche l’annuncio che la chiave si trova in uno dei primi due cassetti si presta al medesimo conto. La frazione superstite è 2/8, cioè un quarto, e la riduzione vale log₂ 4, ossia due bit.</p>
         <p>In entrambi i casi abbiamo preso il logaritmo del reciproco della probabilità della notizia. Estendiamo la regola a ogni esito <i>x</i> di probabilità positiva <i>P(x)</i>. Chiameremo <strong>sorpresa</strong>, o informazione puntuale, la quantità così ottenuta.</p>
         <div class="formula-box">
-          <div class="eq" aria-label="I di x è uguale a meno il logaritmo in base due di P di x">
+          <div class="eq" role="group" aria-label="I di x è uguale a meno il logaritmo in base due di P di x">
             <button type="button" data-term="0">I(x)</button> = <button type="button" data-term="1">−log₂</button> <button type="button" data-term="2">P(x)</button>
           </div>
           <p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p>
@@ -142,7 +142,7 @@
         {{figura:contributi}}
         <p>Abbiamo scelto un diario le cui frequenze riproducono esattamente le probabilità del clima. Per calcolare la media attesa prima che il diario sia scritto si attribuisce alla sorpresa di ciascun esito un peso pari alla sua probabilità. Questa media prende il nome di <strong>entropia di Shannon</strong>. Con <i>X</i> indichiamo la variabile casuale «tempo di oggi», con <i>x</i> uno dei valori che essa può assumere.</p>
         <div class="formula-box">
-          <div class="eq" aria-label="H di X è la somma su tutti gli esiti x di P di x per I di x">
+          <div class="eq" role="group" aria-label="H di X è la somma su tutti gli esiti x di P di x per I di x">
             <button type="button" data-term="3">H(X)</button> = <button type="button" data-term="4">∑<sub>x</sub></button> <button type="button" data-term="2">P(x)</button> · <button type="button" data-term="0">I(x)</button>
           </div>
           <p class="gloss" aria-live="polite">Seleziona un termine per esplorare la media.</p>
@@ -389,7 +389,7 @@
         <h3>La legge dei dati e quella del modello</h3>
         <p>Nel calcolo dell’entropia la probabilità di un esito interveniva due volte. Stabiliva quanto l’esito sarebbe costato e con quale frequenza quel costo avrebbe contribuito alla media. La vicenda di Nyx e Kade ci obbliga a separare le due funzioni. Il clima <i>P</i> fornisce i pesi della media, mentre la previsione <i>Q</i> determina il costo da addebitare ogni volta. Il risultato prende il nome di <strong>entropia incrociata</strong>.</p>
         <div class="formula-box cost-formula">
-          <div class="eq" aria-label="Entropia incrociata di P e Q uguale alla somma su x di P di x per meno il logaritmo in base due di Q di x">
+          <div class="eq" role="group" aria-label="Entropia incrociata di P e Q uguale alla somma su x di P di x per meno il logaritmo in base due di Q di x">
             <button type="button" data-term="Il costo medio atteso di Q sui bollettini prodotti da P, in bit per giorno.">H(P,Q)</button> =
             <button type="button" data-term="4">∑<sub>x</sub></button>
             <button type="button" data-term="Il peso nella media viene dal clima. A Helion-9 è 0,01 per la pioggia e 0,99 per il sole.">P(x)</button> ·

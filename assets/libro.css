@@ -41,6 +41,7 @@
   margin-top: 0;
 }
 .explain .number {
+  white-space: pre-wrap;
   font: 500 1rem/1.6 var(--mono);
   color: var(--cyan);
   border-left: 3px solid var(--cyan);

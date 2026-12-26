@@ -954,25 +954,6 @@ article li::marker {
   @page {
     margin: 17mm 16mm;
   }
-  :root,
-  :root[data-theme] {
-    color-scheme: light;
-    --surface: white;
-    --deep: white;
-    --raised: #f1f1f1;
-    --bg: white;
-    --soft: #222;
-    --ink: #121212;
-    --bright: black;
-    --gold: #724500;
-    --cyan: #005768;
-    --muted: #555;
-    --line: #aaa;
-    --cyan-bg: #e9f4f4;
-    --gold-bg: #fff5da;
-    --line-2: #aaa;
-    --on-gold: white;
-  }
   * {
     print-color-adjust: exact;
     animation: none !important;

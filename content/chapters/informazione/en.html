@@ -105,7 +105,7 @@
         <p>Each drawer of the original cabinet had probability ⅛. Locating the key in the sixth reduced eight possibilities to one, a reduction measured by log₂ 8. We can make the same calculation upon learning that the key is in one of the first two drawers. The surviving fraction is 2/8, or one quarter, and the reduction is log₂ 4, or two bits.</p>
         <p>In each case we have taken the logarithm of the reciprocal of the probability of the news. Extending the rule to any outcome <i>x</i> of positive probability <i>P(x)</i> gives the quantity called <strong>surprise</strong>, or self-information.</p>
         <div class="formula-box">
-          <div class="eq" aria-label="I of x is equal to minus the base-two logarithm of P of x">
+          <div class="eq" role="group" aria-label="I of x is equal to minus the base-two logarithm of P of x">
             <button type="button" data-term="0">I(x)</button> = <button type="button" data-term="1">−log₂</button> <button type="button" data-term="2">P(x)</button>
           </div>
           <p class="gloss" aria-live="polite">Select a term to read its meaning.</p>
@@ -142,7 +142,7 @@
         {{figura:contributi}}
         <p>We chose a diary whose frequencies reproduce the climate probabilities exactly. To compute the expected average before the diary is written, we weight the surprise of each outcome by its probability. This expectation is the <strong>Shannon entropy</strong>. The capital letter <i>X</i> denotes the random variable “today’s weather” and the lower-case <i>x</i> one of its possible values.</p>
         <div class="formula-box">
-          <div class="eq" aria-label="H of X is the sum over all outcomes x of P of x times I of x">
+          <div class="eq" role="group" aria-label="H of X is the sum over all outcomes x of P of x times I of x">
             <button type="button" data-term="3">H(X)</button> = <button type="button" data-term="4">∑<sub>x</sub></button> <button type="button" data-term="2">P(x)</button> · <button type="button" data-term="0">I(x)</button>
           </div>
           <p class="gloss" aria-live="polite">Select a term to explore the average.</p>
@@ -389,7 +389,7 @@
         <h3>The law of the data and the law of the model</h3>
         <p>In computing entropy we used the probability of an outcome twice. It determined how much the outcome cost and how often that cost entered the average. Nyx and Kade’s experience obliges us to separate these roles. The climate <i>P</i> supplies the weights for the average, while the forecast <i>Q</i> determines the charge on each occasion. The resulting expectation is called <strong>cross-entropy</strong>.</p>
         <div class="formula-box cost-formula">
-          <div class="eq" aria-label="Cross-entropy of P and Q equal to the sum over x of P of x times the negative base-two logarithm of Q of x">
+          <div class="eq" role="group" aria-label="Cross-entropy of P and Q equal to the sum over x of P of x times the negative base-two logarithm of Q of x">
             <button type="button" data-term="The expected average cost of Q on bulletins produced by P, in bits per day.">H(P,Q)</button> =
             <button type="button" data-term="4">∑<sub>x</sub></button>
             <button type="button" data-term="The average weight comes from the climate. At Helion-9 it is 0.01 for rain and 0.99 for the sun.">P(x)</button> ·
