@@ -111,7 +111,8 @@
           <div class="strip">Three copies on the wire <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>One flip gives 011 and the majority vote returns 1. Two flips give 010 and the vote returns 0. You choose the errors by hand here. <a href="../#canale">Open the standalone lab</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bits</span> Why does repetition cost something?</summary><p>Three copies carry one useful bit per three channel uses. With independent 10% errors, voting lowers the error to 2.8%. If the noise always flips copies together, voting gains nothing.</p><p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 9</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · ch. 6</a></p></details><!-- /misure -->
         <details data-depth="2" open><summary>Distance between binary words</summary>
         <p>Count the positions where two equal-length words differ. This is their Hamming distance. The distance between 000 and 111 is three. Each has three neighbours at distance one.</p>
         <div class="sheet"><table>
@@ -150,7 +151,8 @@
           <div class="strip">The engine and the indicator <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Try 10%, 50% and 100%. At 10%, we expect 18 running and 2 stopped motors among 20 lit indicators. At 100%, read the light backwards. <a href="../#mutua">Open the standalone lab</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bits</span> Is an upside-down sensor useless?</summary><p>With fair input, a reading that is always reversed leaves no doubt once you know the rule. It conveys one bit. A sensor that flips independently half the time conveys zero.</p><p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 8</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · ch. 6</a></p></details><!-- /misure -->
         <figure class="panel readings" id="confronto" data-study="mutua">
           <div class="strip">How much of the original bit gets through?</div>
           <p>The motor runs half the time. Each bar shows how much uncertainty the light removes on average. Compare 10% with 90% before doing the arithmetic.</p>

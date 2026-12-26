@@ -135,7 +135,8 @@
           <div class="strip">Dentro i due neuroni <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Con luce 0,8 la perdita scende da 1,582 a 1,244 bit. Con luce zero il primo gradiente si annulla, mentre il secondo neurone riceve comunque una risposta nascosta di 0,5. <a href="../#rete">Apri il laboratorio separato</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bit</span> Cosa indica il segno del gradiente?</summary><p>Per un esito positivo con probabilità q = 1/4 paghi due bit. La derivata della perdita rispetto al logit è (q − 1)/ln 2, negativa. Aumentare il logit di poco riduce il costo.</p><p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 44</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · cap. 13</a></p></details><!-- /misure -->
         <details data-depth="2" open><summary>Correggere entrambi i pesi nello stesso istante</summary>
         <p>L’algoritmo che aggiorna i pesi si chiama ottimizzatore. Qui sottrae a ciascun peso la derivata corrispondente moltiplicata per 0,8. Per entrambe le derivate usa la stessa fotografia della rete, quella prima della correzione.</p>
         <div class="eq">v′ ≈ −1 − 0,8 × (−0,6629) ≈ −0,470<br>w′ ≈ 1 − 0,8 × 0,1644 ≈ 0,868</div>
@@ -159,7 +160,8 @@
           <div class="strip">Un colpo alla volta <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Con la prima serie di estrazioni il numero 0,1018 è inferiore a 0,125 e produce un altro A. Il successivo 0,912 è sopra la soglia e produce B. Cambia le estrazioni e osserva quali passaggi restano uguali. <a href="../#generazione">Apri il laboratorio separato</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bit</span> Quanto è rara una sequenza?</summary><p>Tre scelte con probabilità condizionate 1/2, 1/4 e 1/2 danno 1/16. Basta sommare 1 + 2 + 1 bit. Le scelte possono dipendere dal passato.</p><p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 6</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · cap. 15</a> · <a href="https://probml.github.io/pml-book/book2.html">Murphy II · cap. 22</a></p></details><!-- /misure -->
         <p>Quando il simbolo appena prodotto entra nel contesto della previsione seguente abbiamo un processo <strong>autoregressivo</strong>. Il contesto cambia a ogni colpo. I conteggi appresi dalla registrazione restano fermi. È una distinzione importante anche nei modelli linguistici.</p>
       </section>
       <section id="contesto">

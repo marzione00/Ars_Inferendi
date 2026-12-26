@@ -110,7 +110,8 @@
           <div class="strip">Un solo parametro da correggere <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Individua il token su cui si calcola la perdita. Qui aggiorniamo solo un termine costante che favorisce un orario rispetto all’altro. In una rete completa molti pesi possono ricevere una correzione. <a href="../#sft">Apri il laboratorio separato</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bit</span> Cosa insegna una dimostrazione?</summary><p>Portare una risposta dal 25% al 50% risparmia un bit su quella dimostrazione. Se era sbagliata, la perdita scende comunque. Misura separatamente la correttezza.</p><p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 41</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · cap. 10</a></p></details><!-- /misure -->
         <details data-depth="2" open><summary>Il limite di una sola preferenza globale</summary>
         <p>Con un vantaggio <i>b</i> di «9» rispetto a «10», la probabilità di «9» è σ(b). Se <i>b</i> parte da zero, ciascuna risposta costa un bit. Dopo varie correzioni immaginiamo che il vantaggio salga a ln 3. La probabilità di «9» sale a 3/4. Quella di «10» scende a 1/4.</p>
         <div class="eq">−log₂(3/4) ≈ 0,415 bit<br>−log₂(1/4) = 2 bit</div>
@@ -130,7 +131,8 @@
           <div class="strip">Un adattatore di rango uno <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Parti dalla matrice originale e varia l’intensità della correzione. Nel laboratorio i fattori A e B sono già assegnati. Muovere il coefficiente permette di studiarne l’effetto senza eseguire un nuovo addestramento. <a href="../#lora">Apri il laboratorio separato</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bit</span> Quanto costa una correzione?</summary><p>Per una matrice 100 × 100 una modifica di rango uno usa due vettori da 100 numeri. A 16 bit sono 3.200 bit da inviare se la base è condivisa. Resta da valutare la perdita.</p><p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 28</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · cap. 7</a></p></details><!-- /misure -->
         <details data-depth="3"><summary>Quanti parametri si risparmiano?</summary>
         <p>Se W ha <i>m</i> righe e <i>n</i> colonne, può contenere <i>mn</i> pesi addestrabili. Con un passaggio intermedio largo <i>r</i>, A contiene <i>rn</i> pesi e B ne contiene <i>mr</i>. La correzione BA ha rango al massimo <i>r</i>. Le sue uscite sono combinazioni delle sole <i>r</i> colonne di B.</p>
         <p>Nel nostro esempio 2 × 2, i due fattori contengono quattro numeri in tutto, esattamente quanti la matrice originale. Con una matrice quadrata di lato 1.024 e rango 4, invece, addestriamo 8.192 numeri al posto di 1.048.576. La matrice congelata continua a occupare spazio.</p>
@@ -144,7 +146,8 @@
           <div class="strip">Un premio con un vincolo <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Confronta le probabilità dei due orari con il riferimento, che qui li considera equiprobabili. Osserva come la pressione a restare vicini al riferimento cambia il risultato. Il laboratorio risolve un problema con due sole azioni. <a href="../#rlhf">Apri il laboratorio separato</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bit</span> Come leggi la distanza dalla politica iniziale?</summary><p>Con due risposte inizialmente equiprobabili, sceglierne sempre una dà KL di un bit rispetto alla base. Se l’obiettivo usa logaritmi naturali, lo stesso valore è ln 2 nat.</p><p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 8</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · cap. 6</a> · <a href="https://probml.github.io/pml-book/book2.html">Murphy II · cap. 35</a></p></details><!-- /misure -->
         <details data-depth="3"><summary>Il prezzo di allontanarsi dal riferimento</summary>
         <p>Indichiamo con π la distribuzione delle risposte dopo l’adattamento e con ρ quella di riferimento. La divergenza KL misura il <strong>costo medio in più</strong> che paghiamo usando ρ al posto di π per descrivere esiti distribuiti secondo π. In questa formula usiamo logaritmi naturali e misuriamo la divergenza in nat. Per convertirla in bit la dividiamo per ln 2.</p>
         <div class="eq">KL(π ∥ ρ) = ∑ᵢ πᵢ ln(πᵢ / ρᵢ)</div>
@@ -166,7 +169,8 @@
           <div class="strip">Una preferenza relativa <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Esamina separatamente il rapporto fra le risposte e quello del riferimento. Se i rapporti coincidono, la preferenza prevista è in equilibrio. Una preferenza molto netta può comunque riguardare un orario sbagliato. <a href="../#dpo">Apri il laboratorio separato</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bit</span> Di quanto si sposta una preferenza?</summary><p>Se il rapporto fra le risposte passa da 1 a 4, il logaritmo del rapporto cresce di due bit. Per ottenere il punteggio naturale prima della scala β moltiplica per ln 2.</p><p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 3</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · cap. 10</a></p></details><!-- /misure -->
       </section>
       <section id="fonti">
         <h2>Aprire l’archivio prima di rispondere</h2>
@@ -176,7 +180,8 @@
           <div class="strip">Quale avviso è stato recuperato? <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Confronta la domanda sul martedì in tre condizioni. Leggi il brano disponibile prima di guardare la risposta. Il laboratorio usa una regola esplicita per simulare l’effetto della fonte. Un documento autentico del mercoledì può portare fuori strada. <a href="../#rag">Apri il laboratorio separato</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bit</span> Quanto vale una fonte?</summary><p>Se la fonte porta la risposta vera da 1/5 a 4/5, risparmi due bit sul caso. Per parlare di informazione mutua condizionata occorrono le probabilità vere e la media sulle domande e fonti.</p><p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 8</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · cap. 6</a></p></details><!-- /misure -->
         <figure class="panel readings" id="confronto" data-study="rag">
           <div class="strip">Stessa domanda, fonti diverse</div>
           <p>A che ora apre martedì? Mantieni fisso il bersaglio «9». La barra misura quanto costa questa risposta nelle tre condizioni. Le probabilità sono assegnate per l’esempio.</p>
@@ -208,7 +213,8 @@
           <div class="strip">Un registro degli errori <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Prova sia il martedì sia la domenica. Valuta separatamente leggibilità, correttezza, sostegno della fonte e opportunità di astenersi. Controlla se una risposta prudente lascia senza aiuto qualcuno per cui il dato era disponibile. <a href="../#verifica">Apri il laboratorio separato</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bit</span> Quando chiedere conferma?</summary><p>Due previsioni con rischio d’errore 1% hanno la stessa entropia binaria. Se un errore costa cento volte di più, la scelta di chiedere conferma può cambiare. Specifica anche le conseguenze.</p><p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 3</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · cap. 5</a></p></details><!-- /misure -->
         <p>Per la domenica una risposta utile potrebbe essere «L’avviso copre soltanto i giorni da lunedì a mercoledì. Per domenica serve un’altra fonte». Questa frase identifica il limite delle informazioni disponibili e lascia aperta la possibilità di verificare altrove.</p>
       </section>
       <section id="verifica">

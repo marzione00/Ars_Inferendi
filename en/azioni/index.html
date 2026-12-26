@@ -83,6 +83,7 @@
  <div class="playground js"></div>
  <figcaption>Set discount γ to zero. How much does the next customer matter now?</figcaption>
  </figure>
+ <details class="bit-note"><summary><span>In bits</span> Does the reward reveal the action?</summary><p>If both roads always pay one, observing the reward reveals no route. Distinct rewards with two equally likely actions reveal a whole bit. Q values measure expected return.</p><p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 8</a> · <a href="https://probml.github.io/pml-book/book2.html">Murphy II · ch. 35</a></p></details>
  <details data-depth="2" open><summary>Work through the calculation</summary>
  <div class="formula-box"><div class="eq">δ = r + γ maxₐ Q(s′, a) − Q(s, a)<br>Q′(s, a) = Q(s, a) + αδ</div><div class="lookup-term js"><button type="button" aria-pressed="false" data-term="Sum of future rewards. Each additional step multiplies a reward’s weight by γ.">Discounted return</button> <span class="gloss">Select the term for its definition.</span></div></div>
  <p>Here r = 1 and the best next value stays at 3. With γ = 1/2 the target is 2.5. Starting at zero and correcting half the gap gives 1.25 and 1.875 in the first two updates.</p></details>
@@ -99,6 +100,7 @@
  <div class="playground js"></div>
  <figcaption>Give route A a negative advantage. What happens to the surprise of taking it again?</figcaption>
  </figure>
+ <details class="bit-note"><summary><span>In bits</span> How much exploration remains?</summary><p>Two actions at 50% give one bit of policy entropy in that state. At 99% versus 1% about 0.081 remain. This diversity can be measured even when rewards are identical.</p><p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 2</a> · <a href="https://probml.github.io/pml-book/book2.html">Murphy II · ch. 35</a></p></details>
  <details data-depth="2" open><summary>Work through the calculation</summary>
  <div class="formula-box"><div class="eq">p = σ(θ)<br>∂ ln p / ∂θ = 1 − p<br>θ′ = θ + η Aₜ(1 − p)</div><div class="lookup-term js"><button type="button" aria-pressed="false" data-term="Rule for choosing an action given a state. A stochastic policy specifies action probabilities.">Policy</button> <span class="gloss">Select the term for its definition.</span></div></div>
  <p>Start from θ = 0 and observe action A. With advantage 2 and step size 1, the new parameter is 1. The probability of A rises from 1/2 to about 0.731. Its ideal cost falls from 1 to about 0.452 bits.</p></details>
@@ -106,6 +108,7 @@
  <p>For a baseline b depending only on the state, the mean of b∇ ln π is b∇Σπ = 0. Subtracting it from the return can reduce variance without shifting the mean gradient. In classic RLHF a reward model learns from human preferences and a KL penalty can limit drift from the initial policy. Reward does not imply truth.</p></details>
  <p class="concept">Glossary · <a href="../mathematica/#voce-policy">Policy · π(a | s)</a></p>
  </section>
+
 
  <section id="verifica"><h2>Test your understanding</h2>
  <div class="quiz" data-hint="Remove the future term.">

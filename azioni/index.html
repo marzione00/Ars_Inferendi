@@ -83,6 +83,7 @@
  <div class="playground js"></div>
  <figcaption>Azzera lo sconto γ. Quanto conta ora il cliente successivo?</figcaption>
  </figure>
+ <details class="bit-note"><summary><span>In bit</span> Sapere la ricompensa rivela l’azione?</summary><p>Se entrambe le strade pagano sempre uno, osservare il premio non rivela la strada. Con premi distinti e due azioni equiprobabili la rivela per un bit intero. I valori Q misurano il ritorno atteso.</p><p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 8</a> · <a href="https://probml.github.io/pml-book/book2.html">Murphy II · cap. 35</a></p></details>
  <details data-depth="2" open><summary>Segui il calcolo</summary>
  <div class="formula-box"><div class="eq">δ = r + γ maxₐ Q(s′, a) − Q(s, a)<br>Q′(s, a) = Q(s, a) + αδ</div><div class="lookup-term js"><button type="button" aria-pressed="false" data-term="Somma dei premi futuri. Ogni passo in più moltiplica il peso del premio per γ.">Ritorno scontato</button> <span class="gloss">Seleziona il termine per leggere la definizione.</span></div></div>
  <p>Qui r = 1 e il migliore valore successivo resta 3. Con γ = 1/2 il bersaglio è 2,5. Partendo da zero e correggendo metà dello scarto, i primi due valori sono 1,25 e 1,875.</p></details>
@@ -99,6 +100,7 @@
  <div class="playground js"></div>
  <figcaption>Assegna un vantaggio negativo alla strada A. Che cosa succede alla sorpresa di sceglierla di nuovo?</figcaption>
  </figure>
+ <details class="bit-note"><summary><span>In bit</span> Quanto resta da esplorare?</summary><p>Due azioni al 50% danno un bit di entropia della politica in quello stato. Al 99% contro 1% ne restano circa 0,081. Puoi misurare questa varietà anche quando le ricompense sono identiche.</p><p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 2</a> · <a href="https://probml.github.io/pml-book/book2.html">Murphy II · cap. 35</a></p></details>
  <details data-depth="2" open><summary>Segui il calcolo</summary>
  <div class="formula-box"><div class="eq">p = σ(θ)<br>∂ ln p / ∂θ = 1 − p<br>θ′ = θ + η Aₜ(1 − p)</div><div class="lookup-term js"><button type="button" aria-pressed="false" data-term="Regola che sceglie un’azione dato lo stato. Una politica stocastica specifica le probabilità delle azioni.">Politica</button> <span class="gloss">Seleziona il termine per leggere la definizione.</span></div></div>
  <p>Parti da θ = 0 e osserva l’azione A. Con vantaggio 2 e passo 1, il nuovo parametro è 1. La probabilità di A sale da 1/2 a circa 0,731. Il suo costo ideale scende da 1 a circa 0,452 bit.</p></details>
@@ -106,6 +108,7 @@
  <p>Per un riferimento b che dipende solo dallo stato, la media di b∇ ln π è b∇Σπ = 0. Sottrarlo al ritorno può ridurre la varianza senza spostare la media del gradiente. Nell’RLHF classico un modello di ricompensa deriva da preferenze umane e una penalità KL può limitare lo scostamento dalla politica iniziale. Il premio non equivale alla verità.</p></details>
  <p class="concept">Nel glossario · <a href="../mathematica/#voce-policy">Politica · π(a | s)</a></p>
  </section>
+
 
  <section id="verifica"><h2>Metti alla prova le idee</h2>
  <div class="quiz" data-hint="Cancella il contributo futuro.">

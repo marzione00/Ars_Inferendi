@@ -126,7 +126,7 @@
           <p>For six equally likely drawers, log₂ 6 is about 2.585 bits. You may need three whole questions to guarantee success. Information is a continuous quantity, while the number of questions is an integer. In our eight-drawer example they agree exactly.</p>
         </details>
         <p>What if one outcome fills just one square in a hundred and the other fills the remaining ninety-nine?</p>
-      </section>
+      <!-- misure --><details class="bit-note"><summary><span>In bits</span> What is a yes worth?</summary><p>If one answer in eight is yes, hearing it costs three bits. No costs just 0.193 bits. A binary question can yield more than one bit in one case. Its average is at most one.</p><p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 2</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · ch. 6</a></p></details><!-- /misure --></section>
       <section id="sorpresa">
         <h2>Measuring surprise</h2>
         <p>Work backwards. We narrowed eight drawers down to one by halving the search space three times. Each drawer initially had probability 1/8. The reciprocal gives the number of equally likely alternatives. Its logarithm gives the number of bits.</p>
@@ -203,7 +203,7 @@
           <div class="eq">H₂′(p) = log₂ [(1 − p) / p]<br>H₂″(p) = −1 / [p(1 − p) ln 2]</div>
           <p>The first derivative vanishes at ½. The second is negative throughout the open interval, so the maximum is unique. It is 1 bit. More generally, for <i>n</i> outcomes, <i>0 ≤ H(X) ≤ log₂ n</i>. The uniform distribution reaches the upper bound. Calling it <i>U</i>, we get <i>log₂ n − H(X) = D<sub>KL</sub>(P ‖ U) ≥ 0</i>. We will meet this difference in bits again as the KL divergence.</p>
         </details>
-      </section>
+      <!-- misure --><details class="bit-note"><summary><span>In bits</span> How much room for the forecast?</summary><p>With independent 1% rain, H is about 0.081 bits per day. For a thousand days, expected total surprise is about 81 bits. A single rainy day costs 6.64. Compress the sequence as a whole.</p><p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 4</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · ch. 6</a></p></details><!-- /misure --></section>
       <section id="laboratorio">
         <h2>The weather lab</h2>
         <p>Build a third city. Before moving the cursor, try to predict the shape of the curve. If the rain becomes more and more likely, does the uncertainty continue to rise? And what happens if you trade the chances of rain and the sun?</p>

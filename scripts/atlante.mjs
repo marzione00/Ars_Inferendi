@@ -15,6 +15,8 @@ if (!['it', 'en'].includes(lang)) {
     );
 } else {
   globalThis.document = { documentElement: { lang } };
+  const { annotate } = await import('./atlante/capitoli.mjs');
+  annotate(check);
   const { volumes } = await import('../assets/atlante/indice.js');
   const { renderPage } = await import('./atlante/render.mjs');
   for (const [i, volume] of volumes.entries()) {

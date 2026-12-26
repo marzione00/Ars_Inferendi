@@ -27,6 +27,26 @@ I [cinque quaderni](https://marzione00.github.io/Ars_Inferendi/#quaderni) sono p
 **English** · Explore the [inference machine](https://marzione00.github.io/Ars_Inferendi/en/macchina/), [Mathematica](https://marzione00.github.io/Ars_Inferendi/en/mathematica/), the [glossary](https://marzione00.github.io/Ars_Inferendi/en/mathematica/#glossario) and the [five notebooks](https://marzione00.github.io/Ars_Inferendi/en/#quaderni). The experiments isolate specific operations. The generative examples use scalar calculations for teaching. They do not train image generators.
 
 
+## Sette esperimenti in bit
+
+Le 76 schede **In bit** propongono una domanda, un calcolo e un rimando ai principi di MacKay e Murphy. Nella pagina iniziale e nella macchina si può entrare direttamente nei sette approfondimenti. I pulsanti sotto il diagramma ricaricano casi riproducibili. I valori nell’esempio a mano si riferiscono ai parametri indicati nel testo.
+
+| Esperimento | Cosa si confronta | English |
+| --- | --- | --- |
+| [CNN](https://marzione00.github.io/Ars_Inferendi/visione/#pooling) | Informazione conservata sull’immagine e sul suo orientamento | [Pooling](https://marzione00.github.io/Ars_Inferendi/en/visione/#pooling) |
+| [Transformer](https://marzione00.github.io/Ars_Inferendi/transformer/#ablazione) | Entropia sulle posizioni, sorpresa del verbo e KL sulle previsioni | [Head ablation](https://marzione00.github.io/Ars_Inferendi/en/transformer/#ablazione) |
+| [VAE](https://marzione00.github.io/Ars_Inferendi/sintesi/#elbo) | Costo del codice e ricostruzione nel modello binario | [Variational bound](https://marzione00.github.io/Ars_Inferendi/en/sintesi/#elbo) |
+| [GAN](https://marzione00.github.io/Ars_Inferendi/sintesi/#discriminatore) | Informazione sull’origine e divergenza di Jensen–Shannon | [Optimal discriminator](https://marzione00.github.io/Ars_Inferendi/en/sintesi/#discriminatore) |
+| [Diffusione](https://marzione00.github.io/Ars_Inferendi/sintesi/#inversa) | Rumore cumulato e distribuzione inversa di un pixel | [Reverse process](https://marzione00.github.io/Ars_Inferendi/en/sintesi/#inversa) |
+| [Piccolo GPT](https://marzione00.github.io/Ars_Inferendi/gpt/#contesto) | Contesto ridotto, sorpresa, costo totale e perplessità | [Context length](https://marzione00.github.io/Ars_Inferendi/en/gpt/#contesto) |
+| [LLM](https://marzione00.github.io/Ars_Inferendi/scala/#bilancio) | Costo della matrice finale e costo atteso del testo | [Two-part code](https://marzione00.github.io/Ars_Inferendi/en/scala/#bilancio) |
+
+Il modello linguistico usa un vocabolario italiano di 26 token e quattro frasi di prova. I costi proiettati su testi più lunghi sono scenari ipotetici. Gli esempi di CNN e di generazione usano distribuzioni discrete scelte per permettere il calcolo a mano.
+
+**English** · Each of the 76 **In bits** notes pairs a question with a worked example and a reading pointer. Use the buttons below the diagrams to reproduce the comparisons. The language model has an Italian vocabulary of 26 tokens and four test sentences. Longer-text costs are projections. The vision and generative examples use discrete distributions to make exact calculations possible.
+
+
+
 ## Il libro interattivo
 
 L’[indice](https://marzione00.github.io/Ars_Inferendi/#libro) riunisce quattordici capitoli illustrati. Ogni capitolo parte da una domanda, introduce la teoria con esempi numerici e si conclude con quattro esercizi e le relative soluzioni ragionate.

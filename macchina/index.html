@@ -73,7 +73,7 @@
     </aside>
  <article id="lettura">
  <noscript><p>Le figure mostrano il risultato dell’esempio iniziale. Attiva JavaScript per cambiare i dati.</p></noscript>
- <nav data-machine aria-label="Scegli un modello"><a href="#neuroni">Rete neurale</a><a href="#bayes">Bayes</a><a href="#regressione">Regressione</a><a href="#alberi">Albero di decisione</a><a href="#gruppi">K-means</a><a href="#cnn">CNN</a><a href="#attenzione">Transformer</a><a href="#completa">Piccolo GPT</a></nav>
+ <nav class="bit-path" aria-label="Misure in bit"><strong>Sette esperimenti in bit</strong><a href="../visione/#pooling" title="Che cosa dimentica la CNN?">CNN</a><a href="../transformer/#ablazione" title="Spegni una testa">Transformer</a><a href="../sintesi/#elbo" title="Il prezzo del codice latente">VAE</a><a href="../sintesi/#discriminatore" title="Quanto sa il giudice?">GAN</a><a href="../sintesi/#inversa" title="Tornare indietro con Bayes">Diffusione</a><a href="../gpt/#contesto" title="Il costo di dimenticare il soggetto">GPT</a><a href="../scala/#bilancio" title="Pesi e parole nello stesso conto">LLM</a></nav><nav data-machine aria-label="Scegli un modello"><a href="#neuroni">Rete neurale</a><a href="#bayes">Bayes</a><a href="#regressione">Regressione</a><a href="#alberi">Albero di decisione</a><a href="#gruppi">K-means</a><a href="#cnn">CNN</a><a href="#attenzione">Transformer</a><a href="#completa">Piccolo GPT</a></nav>
  <section id="neuroni" class="mode" data-index="neuroni">
  <h2>Rete neurale</h2><p>Due sensori danno umidità e copertura nuvolosa su una scala da zero a uno. La rete assegna una probabilità alla pioggia. Fissa il cielo e cambia solo la pagina del diario. In quale direzione si sposteranno i pesi?</p>
  <figure class="panel lab" data-lesson="neuroni">
@@ -91,7 +91,7 @@
  <p>Le due righe di W sono (1, −0,5) e (−1, 1,5). Le uscite nascoste incontrano i pesi v = (1,2, −0,8). La sigmoide σ trasforma un punteggio z in 1/(1 + exp(−z)). Con x = (0,8, 0,4) si ottiene p ≈ 0,602. Per un giorno di pioggia il costo è 0,732 bit. Un passo di 0,5 lo porta a 0,621 bit.</p></details>
  <details data-depth="3"><summary>Derivazione e limiti</summary>
  <p>Per la cross-entropy binaria in bit, la derivata rispetto al punteggio di uscita è δ = (p − y)/ln 2. Ogni peso finale riceve δhᵢ. Per Wᵢⱼ il gradiente è δ vᵢ hᵢ(1 − hᵢ)xⱼ. Usiamo sempre i vecchi valori a destra e sottraiamo η volte il gradiente. Questa rete didattica senza bias esegue un passo su un solo esempio. La perdita media su molti casi stima l’entropia incrociata se sono rappresentativi.</p></details>
- <p><a href="../strati/">Apri il capitolo</a> · <a href="../mathematica/#glossario">Glossario matematico</a></p>
+ <details class="bit-note"><summary><span>In bit</span> Lo stesso cielo può dare due gradienti?</summary><p>Con pioggia prevista al 75%, un giorno bagnato costa 0,415 bit e uno asciutto 2. Il segno della correzione cambia col diario. Il peso di ogni caso nella media dipende dalla frequenza vera.</p><p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 44</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · cap. 13</a></p></details><p><a href="../strati/">Apri il capitolo</a> · <a href="../mathematica/#glossario">Glossario matematico</a></p>
  </section>
 <section id="bayes" class="mode" data-index="neuroni">
  <h2>Bayes</h2><p>Due forni producono insieme 100 biscotti. A ne prepara 80 e ne rompe uno su dieci. B ne prepara 20 e ne rompe tre su dieci. Hai pescato a caso un biscotto rotto. Il forno più maldestro è anche il colpevole più probabile?</p>
@@ -106,7 +106,7 @@
  <p>La barra si legge “sapendo che”. Prima dell’indizio, la probabilità di A coincide con la sua quota di produzione. La verosimiglianza è la probabilità del danno se conosci il forno. Dopo l’indizio confronti soltanto i biscotti rotti. Il risultato è la probabilità a posteriori.</p></details>
  <details data-depth="3"><summary>Derivazione e limiti</summary>
  <p>Un classificatore probabilistico usa gli indizi osservati per aggiornare il peso delle possibili classi.</p></details>
- <p><a href="../inferenza/">Apri il capitolo</a> · <a href="../mathematica/#glossario">Glossario matematico</a></p>
+ <details class="bit-note"><summary><span>In bit</span> Quanto vale un indizio?</summary><p>Se il difetto è quattro volte più probabile sotto A che sotto B, moltiplica per quattro il rapporto A/B. Sulla scala log₂ aggiungi due bit di evidenza. Con rapporti iniziali 1 a 8 arrivi solo a 1 a 2.</p><p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 3</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · cap. 2</a></p></details><p><a href="../inferenza/">Apri il capitolo</a> · <a href="../mathematica/#glossario">Glossario matematico</a></p>
  </section>
 <section id="regressione" class="mode" data-index="neuroni">
  <h2>Regressione</h2><p>Un laboratorio stima i minuti necessari per confezionare x pacchi. Assume che ogni pacco richieda w minuti e che a zero pacchi corrisponda zero tempo. Per due pacchi osserva un tempo di sei minuti. Con w uguale a uno ne aveva previsti due.</p>
@@ -121,7 +121,7 @@
  <p>ŷ è la stima e y la misura. Il quadrato rende costosi gli scarti grandi. Il gradiente è la pendenza della perdita rispetto al peso. η, il tasso di apprendimento, decide la lunghezza del passo. Qui usiamo un esempio alla volta.</p></details>
  <details data-depth="3"><summary>Derivazione e limiti</summary>
  <p>Questa perdita è in minuti quadrati. Per interpretarla come costo informativo dovremmo scegliere un modello del rumore e una precisione di misura. La prossima lezione parte direttamente dalle probabilità.</p></details>
- <p><a href="../apprendimento/">Apri il capitolo</a> · <a href="../mathematica/#glossario">Glossario matematico</a></p>
+ <details class="bit-note"><summary><span>In bit</span> Quando un quadrato diventa un costo in bit?</summary><p>Supponi rumore gaussiano di deviazione σ costante. Rispetto al centro, un errore di una σ aggiunge 1/(2 ln 2) ≈ 0,72 bit di costo relativo. A due σ il sovraccosto quadruplica.</p><p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 41</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · cap. 11</a></p></details><p><a href="../apprendimento/">Apri il capitolo</a> · <a href="../mathematica/#glossario">Glossario matematico</a></p>
  </section>
 <section id="alberi" class="mode" data-index="neuroni">
  <h2>Albero di decisione</h2><p>Devi riconoscere mele e pere da una fotografia. Puoi misurare soltanto la lunghezza in centimetri. Una domanda divide in due il cesto. Nei nuovi gruppi è più facile indovinare il frutto?</p>
@@ -136,7 +136,7 @@
  <p>Per ogni gruppo calcola l’entropia delle proporzioni di mele e pere. Poi pesa ciascuna entropia con la frazione di frutti che finisce in quel gruppo. Il guadagno è l’informazione mutua empirica fra risposta alla domanda e tipo di frutto.</p></details>
  <details data-depth="3"><summary>Derivazione e limiti</summary>
  <p>Un albero può ripetere la ricerca su ciascun ramo. Le soglie scelte sui dati di addestramento vanno poi verificate su frutti nuovi.</p></details>
- <p><a href="../strutture/">Apri il capitolo</a> · <a href="../mathematica/#glossario">Glossario matematico</a></p>
+ <details class="bit-note"><summary><span>In bit</span> Basta una foglia pura?</summary><p>Otto esempi, quattro per classe. Isolare un solo positivo lascia sette esempi con rapporto 3 a 4. Il guadagno vale 1 − (7/8)H₂(3/7) ≈ 0,138 bit. Pesa ogni foglia per la sua frequenza.</p><p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 8</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · cap. 18</a></p></details><p><a href="../strutture/">Apri il capitolo</a> · <a href="../mathematica/#glossario">Glossario matematico</a></p>
  </section>
 <section id="gruppi" class="mode" data-index="neuroni">
  <h2>K-means</h2><p>Sei case sono allineate lungo un viale. Ogni famiglia sceglie il ritiro più vicino. I due gestori si spostano alla posizione media delle case servite. Le assegnazioni possono cambiare dopo ogni spostamento.</p>
@@ -151,7 +151,7 @@
  <p>Il centro che minimizza la somma dei quadrati è la media. K-means alterna la scelta del centro più vicino e il ricalcolo delle medie. Il costo non aumenta, ma punti iniziali diversi possono portare a soluzioni diverse.</p></details>
  <details data-depth="3"><summary>Derivazione e limiti</summary>
  <p>L’appartenenza a un gruppo è nascosta. In una miscela probabilistica, una casa vicina al confine può avere una probabilità per ciascun gruppo. Qui la scelta è netta.</p></details>
- <p><a href="../strutture/#centri">Apri il capitolo</a> · <a href="../mathematica/#glossario">Glossario matematico</a></p>
+ <details class="bit-note"><summary><span>In bit</span> Quanto costa il nome del gruppo?</summary><p>Con quattro gruppi equiprobabili l’etichetta costa due bit. Se raddoppi i centri e restano equiprobabili ne spendi tre. Per giustificare la scelta devi considerare anche il costo dei centri e dei residui.</p><p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 22</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · cap. 21</a></p></details><p><a href="../strutture/#centri">Apri il capitolo</a> · <a href="../mathematica/#glossario">Glossario matematico</a></p>
  </section>
 <section id="cnn" class="mode" data-index="neuroni">
  <h2>CNN</h2><p>Un sensore fotografa il bordo di una finestra. A sinistra c’è ombra, a destra luce. Cerchiamo una variazione locale anche quando la finestra si sposta. Una rete convoluzionale può imparare un piccolo filtro e riusarlo in ogni posizione.</p>
@@ -166,7 +166,7 @@
  <p>In ogni riga leggi sei pixel, per esempio 0 0 0 1 1 1. Il filtro [−1, +1] produce cinque differenze, 0 0 1 0 0. Le quattro righe sono identiche. Il disegno mostra una sola riga di uscita. I coefficienti sono fissati a mano.</p></details>
  <details data-depth="3"><summary>Derivazione e limiti</summary>
  <p>Come nelle librerie di reti neurali usiamo la correlazione incrociata, senza ribaltare il filtro. Con passo uno e senza riempimento, traslare il bordo di una colonna trasla la risposta finché il bordo resta interno. Una luminosità costante aggiunta a tutta la riga sparisce nelle differenze. Per ricostruire serve anche un livello di partenza.</p></details>
- <p><a href="../visione/#cnn">Apri il capitolo</a> · <a href="../mathematica/#glossario">Glossario matematico</a></p>
+ <details class="bit-note"><summary><span>In bit</span> Il filtro riconosce la luminosità assoluta?</summary><p>Aggiungi una costante a tutti i pixel senza saturarli. Le differenze restano uguali. Fra due versioni equiprobabili dello stesso profilo rimane un bit di incertezza sulla luminosità.</p><p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 8</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · cap. 14</a></p></details><p><a href="../visione/#cnn">Apri il capitolo</a> · <a href="../mathematica/#glossario">Glossario matematico</a></p>
  </section>
 <section id="attenzione" class="mode" data-index="neuroni">
  <h2>Transformer</h2><p>La self-attention usa una riga di pesi per ciascuna posizione. Una maschera triangolare protegge il futuro.</p>
@@ -181,7 +181,7 @@
  <p>Ogni uscita è una riga di AV. Uno zero sotto maschera è esatto.</p></details>
  <details data-depth="3"><summary>Derivazione e limiti</summary>
  <p>Una sola chiave accessibile riceve tutta la massa. Con più chiavi si normalizza ogni riga separatamente.</p></details>
- <p><a href="../transformer/#riga">Apri il capitolo</a> · <a href="../mathematica/#glossario">Glossario matematico</a></p>
+ <details class="bit-note"><summary><span>In bit</span> Quante posizioni contano davvero?</summary><p>Con pesi 1/2, 1/4, 1/4 l’entropia vale 1,5 bit. La distribuzione equivale per entropia a circa 2,83 posizioni uniformi. Non indica quante parole siano necessarie alla risposta.</p><p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 8</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · cap. 15</a></p></details><p><a href="../transformer/#riga">Apri il capitolo</a> · <a href="../mathematica/#glossario">Glossario matematico</a></p>
  </section>
 <section id="completa" class="mode" data-index="neuroni">
  <h2>Piccolo GPT</h2><p>Il modello produce una distribuzione per volta. Il token selezionato diventa parte del contesto successivo.</p>
@@ -196,8 +196,9 @@
  <p>Fissiamo la risposta attesa prima di guardare la generazione. La quinta prova è un caso costruito fuori dal test.</p></details>
  <details data-depth="3"><summary>Derivazione e limiti</summary>
  <p>Il testo cresce ma i parametri restano gli stessi. Un completamento molto probabile può essere grammaticalmente incompleto.</p></details>
- <p><a href="../gpt/#banco">Apri il capitolo</a> · <a href="../mathematica/#glossario">Glossario matematico</a></p>
+ <details class="bit-note"><summary><span>In bit</span> Un verbo giusto basta?</summary><p>Indovinare il verbo con probabilità 0,51 o 0,99 dà lo stesso successo. Il primo costa circa 0,97 bit, il secondo 0,0145. Controlla anche gli errori ad alta fiducia.</p><p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 6</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · cap. 15</a> · <a href="https://probml.github.io/pml-book/book2.html">Murphy II · cap. 22</a></p></details><p><a href="../gpt/#banco">Apri il capitolo</a> · <a href="../mathematica/#glossario">Glossario matematico</a></p>
  </section>
+
 
  <section id="verifica"><h2>Metti alla prova le idee</h2>
  <div class="quiz" data-hint="Usa il logaritmo in base due.">

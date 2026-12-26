@@ -135,7 +135,8 @@
           <div class="strip">The lamp and the receiver <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Each frame shows the code that would close the message if it ended at that point. Frame codes should not be chained. The decoding reconstructs the entire selected prefix. <a href="../#compressione">Open the standalone lab</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bits</span> Can you send a quarter bit?</summary><p>A forecast of 0.84 costs about a quarter bit when it comes true. An arithmetic code narrows the interval to 84% of its width. Only at the end do you choose enough binary digits to identify a point inside it.</p><p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 5–6</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · ch. 6</a></p></details><!-- /misure -->
         <div class="sheet"><table>
           <tr><th scope="col">Diary</th><th scope="col">Ideal cost</th><th scope="col">Bits sent</th></tr>
           <tr><th scope="row">Alternating</th><td>6.392 bits</td><td>7</td></tr>
@@ -161,7 +162,8 @@
           <div class="strip">The rule and exceptions <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>With two bulbs off the methods draw at 13 bits. With three, the list costs 17 bits. The final test moves the exceptions to the other extreme and checks the predictions before sending corrections. <a href="../#complessita">Open the standalone lab</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bits</span> When does a rule pay for itself?</summary><p>Sending a rule costs 80 bits. If it saves 0.2 bits per new symbol on average, you break even at 400. Include the rule you selected after seeing the data in the bill.</p><p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 28</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · ch. 6</a></p></details><!-- /misure -->
         <details data-depth="2" open><summary>The threshold depends on the code</summary>
         <p>With <i>k</i> lamps off, the rule costs 1 + 4<i>k</i> + 4 bits. Memory always costs 1 + 12. Solving 5 + 4<i>k</i> = 13 gives a tie at <i>k</i> = 2.</p>
         <p>If we already know that there is exactly one lamp off, it would be enough to transmit a position. The terminator would become useless. Changing what the recipient knows in advance changes the costs and sometimes even the winner.</p>

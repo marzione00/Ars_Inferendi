@@ -126,7 +126,7 @@
           <p>Per sei cassetti equiprobabili log₂ 6 vale circa 2,585 bit. Per essere sicuri di trovare la chiave possono servire tre domande intere. La misura continua dell’informazione e il numero intero di domande coincidono esattamente nel nostro esempio con otto cassetti.</p>
         </details>
         <p>Fin qui abbiamo diviso insiemi in parti uguali. Come trattare una situazione in cui un esito occupa un posto su cento e l’altro ne occupa novantanove?</p>
-      </section>
+      <!-- misure --><details class="bit-note"><summary><span>In bit</span> Quanto vale un sì?</summary><p>Se la risposta è sì una volta su otto, sentirla costa tre bit. Il no costa appena 0,193 bit. Una domanda con due risposte può dare più di un bit in un singolo caso. In media ne dà al massimo uno.</p><p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 2</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · cap. 6</a></p></details><!-- /misure --></section>
       <section id="sorpresa">
         <h2>Misurare la sorpresa</h2>
         <p>Rovesciamo il ragionamento. Per arrivare a un cassetto su otto abbiamo dovuto dimezzare tre volte il campo di ricerca. La probabilità del cassetto giusto, prima di cominciare, era 1/8. Per risalire al numero di alternative partendo dalla probabilità, basta prenderne il reciproco. Per ottenere i bit, ne calcoliamo il logaritmo.</p>
@@ -203,7 +203,7 @@
           <div class="eq">H₂′(p) = log₂ [(1 − p) / p]<br>H₂″(p) = −1 / [p(1 − p) ln 2]</div>
           <p>La prima derivata si annulla a ½. La seconda è negativa in tutto l’intervallo, quindi il massimo è unico. Vale 1 bit. Più in generale, per <i>n</i> esiti, <i>0 ≤ H(X) ≤ log₂ n</i>. Il limite superiore si raggiunge con la distribuzione uniforme. Infatti, indicando con <i>U</i> questa distribuzione, <i>log₂ n − H(X) = D<sub>KL</sub>(P ‖ U) ≥ 0</i>. Ritroverai questa differenza in bit, detta divergenza KL, nella sezione sui modelli.</p>
         </details>
-      </section>
+      <!-- misure --><details class="bit-note"><summary><span>In bit</span> Quanto spazio riservi al bollettino?</summary><p>Con pioggia indipendente all’1%, H vale circa 0,081 bit al giorno. Per mille giorni la sorpresa totale attesa è circa 81 bit. Una singola giornata piovosa ne costa 6,64. Si comprime la sequenza intera.</p><p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 4</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · cap. 6</a></p></details><!-- /misure --></section>
       <section id="laboratorio">
         <h2>Il laboratorio del meteo</h2>
         <p>Costruisci una terza città. Prima di muovere il cursore, prova a prevedere la forma della curva. Se la pioggia diventa sempre più probabile, l’incertezza continua a salire? E che cosa succede se scambi le probabilità della pioggia e del sole?</p>

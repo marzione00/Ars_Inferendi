@@ -88,6 +88,7 @@
  <div class="playground js"></div>
  <figcaption>Prima di avanzare, scegli il conteggio più probabile. Poi porta le palline blu a cinque.</figcaption>
  </figure>
+ <details class="bit-note"><summary><span>In bit</span> Che cosa perdi contando solo i successi?</summary><p>Due lanci equi indipendenti danno due bit. Il numero di teste ha probabilità 1/4, 1/2, 1/4 ed entropia 1,5 bit. Quando c’è una sola testa hai dimenticato l’ordine.</p><p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 2</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · cap. 2</a></p></details>
  <details data-depth="2" open><summary>Segui il calcolo</summary>
  <div class="formula-box"><div class="eq">P(X = 1) = p(1 − p) + (1 − p)p</div><div class="lookup-term js"><button type="button" aria-pressed="false" data-term="Peso tra zero e uno assegnato a un evento. Gli esiti incompatibili ed esaustivi si dividono una massa totale di uno.">Probabilità</button> <span class="gloss">Seleziona il termine per leggere la definizione.</span></div></div>
  <p>Con reinserimento e mescolamento, blu seguito da oro vale 0,3 × 0,7. Anche l’ordine inverso vale 0,21. I due casi si escludono, quindi sommiamo e otteniamo 0,42. Nessun blu vale 0,49 e due blu 0,09.</p></details>
@@ -104,6 +105,7 @@
  <div class="playground js"></div>
  <figcaption>Fissa il primo microfono a 2. Quando scompare la differenza?</figcaption>
  </figure>
+ <details class="bit-note"><summary><span>In bit</span> Somma e differenza conservano i dati?</summary><p>Da s = a + b e d = a − b ritrovi a = (s + d)/2 e b = (s − d)/2. Su ingressi discreti e senza arrotondare, l’incertezza residua è zero. Verifica cosa accade tenendo solo s.</p><p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 8</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · cap. 7</a></p></details>
  <details data-depth="2" open><summary>Segui il calcolo</summary>
  <div class="formula-box"><div class="eq">A = [[1, 1], [1, −1]]<br>Ax = (2 + b, 2 − b)ᵀ</div><div class="lookup-term js"><button type="button" aria-pressed="false" data-term="Sequenza ordinata di coordinate. Il prodotto scalare moltiplica coordinate corrispondenti e somma i risultati.">Vettore</button> <span class="gloss">Seleziona il termine per leggere la definizione.</span></div></div>
  <p>Con b = 1, il prodotto scalare della seconda riga per la colonna è 1 × 2 + (−1) × 1 = 1. La prima riga dà 3. Anche uno strato denso calcola un prodotto scalare per neurone.</p></details>
@@ -120,6 +122,7 @@
  <div class="playground js"></div>
  <figcaption>Confronta 1 e 5. Hanno la stessa perdita. Osserva il verso della tangente.</figcaption>
  </figure>
+ <details class="bit-note"><summary><span>In bit</span> E se cambi base al logaritmo?</summary><p>Una perdita in nat divisa per ln 2 diventa una perdita in bit. Anche il gradiente si moltiplica per circa 1,443. Riduci il passo dello stesso fattore per ottenere lo stesso aggiornamento SGD.</p><p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 44</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · cap. 8</a></p></details>
  <details data-depth="2" open><summary>Segui il calcolo</summary>
  <div class="formula-box"><div class="eq">[L(w + ε) − L(w)] / ε = w − 3 + ε/2</div><div class="lookup-term js"><button type="button" aria-pressed="false" data-term="Tasso di cambiamento locale della perdita rispetto al peso. Può annullarsi anche su un massimo.">Derivata</button> <span class="gloss">Seleziona il termine per leggere la definizione.</span></div></div>
  <p>Espandi il quadrato e cancella i termini uguali. Per ε che tende a zero rimane w − 3. A uno la derivata vale −2. A cinque vale +2. Con più pesi raccogli le derivate parziali in un vettore, il gradiente.</p></details>
@@ -136,6 +139,7 @@
  <div class="playground js"></div>
  <figcaption>Prova η = 1, poi 2 e infine 2,5. Segui il punto di arrivo.</figcaption>
  </figure>
+ <details class="bit-note"><summary><span>In bit</span> Un passo grande migliora sempre il codice?</summary><p>Se la parabola rappresenta un costo in eccesso di quattro bit, con η = 1/2 ne resta uno. Con η = 2 ne restano quattro. Osserva la distanza dal minimo dopo il salto.</p><p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 44</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · cap. 8</a></p></details>
  <details data-depth="2" open><summary>Segui il calcolo</summary>
  <div class="formula-box"><div class="eq">w′ = w − η(w − 3)<br>L(w′) = (1 − η)² L(w)</div><div class="lookup-term js"><button type="button" aria-pressed="false" data-term="Vettore delle derivate parziali. Il suo opposto indica la discesa locale più rapida nella geometria euclidea, quando è diverso da zero.">Gradiente</button> <span class="gloss">Seleziona il termine per leggere la definizione.</span></div></div>
  <p>Partendo da 1 con η = 1,5 ottieni 4. Superi il minimo ma il costo cala da 2 a 0,5. Il segno dello scarto si inverte e la sua grandezza si dimezza.</p></details>
@@ -152,6 +156,7 @@
  <div class="playground js"></div>
  <figcaption>Aggiungi una domanda. Di quanto aumenta il numero iniziale di cassetti?</figcaption>
  </figure>
+ <details class="bit-note"><summary><span>In bit</span> Perché scegliere il logaritmo?</summary><p>Due domande che dimezzano ogni volta le possibilità lasciano un quarto dei casi. Il logaritmo trasforma il prodotto 1/2 × 1/2 nella somma dei costi 1 + 1 bit.</p><p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 2</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · cap. 6</a></p></details>
  <details data-depth="2" open><summary>Segui il calcolo</summary>
  <div class="formula-box"><div class="eq">I(pq) = −log₂(pq) = I(p) + I(q)</div><div class="lookup-term js"><button type="button" aria-pressed="false" data-term="Costo ideale in bit di un esito cui il modello assegnava probabilità p. Per p = 1/8 vale tre.">Sorpresa</button> <span class="gloss">Seleziona il termine per leggere la definizione.</span></div></div>
  <p>Una prima scelta su otto costa tre bit. Una seconda scelta su quattro ne costa due. Per una coppia equiprobabile fra 32 servono cinque bit. Il logaritmo trasforma prodotti in somme.</p></details>
@@ -168,6 +173,7 @@
  <div class="playground js"></div>
  <figcaption>Porta le piogge a zero e confronta le previsioni per una pioggia inattesa.</figcaption>
  </figure>
+ <details class="bit-note"><summary><span>In bit</span> Zero successi significa probabilità zero?</summary><p>Dopo zero successi su otto con prior uniforme, la previsione per il prossimo è 1/10. Se arriva un successo paghi 3,32 bit. La frequenza grezza gli avrebbe dato costo infinito.</p><p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 3</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · cap. 4</a></p></details>
  <details data-depth="2" open><summary>Segui il calcolo</summary>
  <div class="formula-box"><div class="eq">(p | k) ∼ Beta(k + 1, 9 − k)<br>E[p | k] = (k + 1)/10</div><div class="lookup-term js"><button type="button" aria-pressed="false" data-term="Aggiorna il peso iniziale di ciascuna ipotesi moltiplicandolo per la verosimiglianza e normalizzando.">Distribuzione a posteriori</button> <span class="gloss">Seleziona il termine per leggere la definizione.</span></div></div>
  <p>Partiamo da una densità uniforme su [0, 1]. Con sei piogge, la densità a posteriori è proporzionale a p⁶(1 − p)². La sua media è 7/10. Una pioggia domani costerebbe circa 0,515 bit.</p></details>
@@ -264,6 +270,7 @@
  <summary>Generazione con recupero · <code>RAG</code></summary>
  <p>Aggiunge al contesto testi selezionati da un archivio. La risposta va ancora verificata sulle prove pertinenti. <a href="../assistente/#confronto">Vai all’esempio</a></p></details></div>
  </section>
+
  <section id="verifica"><h2>Metti alla prova le idee</h2>
  <div class="quiz" data-hint="Dimezza fino a uno.">
  <h3>1 · Riconosci</h3>

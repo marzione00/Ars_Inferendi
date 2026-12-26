@@ -108,6 +108,16 @@ I file HTML e SVG di questi sette percorsi si rigenerano con `npm run atlante`. 
 Per ogni nuova lezione includi un esempio a mano, una condizione limite, la grandezza osservata e le sue unità. Spiega quali pesi sono scelti a mano, quali provengono da un modello e quale operazione è isolata. Aggiungi un esempio numerico a `tests/atlante.mjs` e verifica il collegamento al glossario. Per la rete confronta le sei derivate con differenze centrate sulla perdita in bit. Per i modelli generativi separa il termine KL, la perdita di classificazione e l’errore sul rumore. Un test numerico controlla l’implementazione. La revisione indipendente di testi, traduzioni e ipotesi richiede anche un lettore esterno.
 
 
+### Schede In bit e approfondimenti
+
+- Scrivi la domanda, il conto a mano e i capitoli di riferimento in `assets/misure/letture.js`. L’indice `vettori` di Mathematica riguarda una matrice invertibile, quello del capitolo sugli strati riguarda gli embedding. Mantieni separati i due esempi.
+- Registra il percorso in `assets/misure/percorsi.js` e la simulazione in `assets/misure/indice.js`. Ogni caso riproducibile specifica etichetta, valore principale, parametri secondari da sostituire ai valori iniziali ed eventualmente l’indice del fotogramma. Quando manca l’indice si mostra l’ultimo fotogramma.
+- Conserva i numeri a piena precisione in `measures`. Arrotonda solo nel disegno e nel testo. Specifica la variabile casuale, la distribuzione, la base del logaritmo e cosa si condiziona. Distingui la media teorica dalla misura sul campione. Una differenza di perdita empirica può avere segno negativo.
+- Scrivi le due versioni del racconto, della derivazione e della prova con soluzione in `scripts/atlante/approfondimenti.mjs`. Usa le stesse ipotesi e le stesse formule. Collega l’esperimento a una sezione del libro e, se serve, all’articolo originale.
+- Rigenera con `npm run atlante`. Nei 14 capitoli scritti a mano sono gestiti da `scripts/atlante/capitoli.mjs` soltanto gli intervalli fra `<!-- misure -->` e `<!-- /misure -->`. Modifica i sorgenti delle schede, poi controlla che una seconda generazione lasci intatto il risultato.
+- Verifica un’identità indipendente in `tests/misure.mjs`, i casi limite, i comandi da tastiera, la tavola statica e la parità fra lingue. Per il Transformer confronta la proiezione modificata con un intervento equivalente sulle colonne di V. I pesi in comune con il resto del sito devono rimanere invariati.
+
+
 ## Disegni e accessibilità
 
 Usa le variabili colore e i caratteri locali esistenti. Scegli una vista isometrica per oggetti e relazioni spaziali, un piano per scale, probabilità e confronti. Etichette, forme e testo devono comunicare anche senza colore. Associa una descrizione a ciascuna figura e un’etichetta a ogni controllo. Usa pulsanti nativi con focus visibile, espansioni accessibili e animazioni controllabili. Rispetta `prefers-reduced-motion`.
@@ -127,6 +137,6 @@ Il flusso `Pubblica` esegue `npm test` su `main` prima di distribuire il sito. L
 
 ## English contributor checklist
 
-Run `npm run atlante` after editing the machine, mathematics or notebook sources. Check both editions and the worked examples with JavaScript disabled. Use Node.js 24. Run `npm ci --ignore-scripts`, then `npm run check`. The browser has no package dependencies. Edit both HTML editions and the matching modules in `assets/i18n/`. Keep chapter and lab IDs stable, use named fields in the lab registry and keep the answer index separate from translated strings. Use the same numerical model for both languages. The training corpus deliberately stays in Italian.
+Run `npm run atlante` after editing the machine, mathematics, notebooks or the In bits notes and simulations. The numbered chapters contain generated sections between the paired misure comments. Edit their sources in `assets/misure/` and `scripts/atlante/`. Check both editions and the worked examples with JavaScript disabled. Use Node.js 24. Run `npm ci --ignore-scripts`, then `npm run check`. The browser has no package dependencies. Edit both HTML editions and the matching modules in `assets/i18n/`. Keep chapter and lab IDs stable, use named fields in the lab registry and keep the answer index separate from translated strings. Use the same numerical model for both languages. The training corpus deliberately stays in Italian.
 
 Read the lesson at all three levels. Check the worked example, quiz, references, keyboard controls, motion settings and narrow layout. Regenerate cover art with `npm run tavole` and comparison rows with `npm run confronti` when needed. Test each **Inspect** button against its lab and review any numerical claims in the surrounding text. Preserve the licence and attribution. Follow [SECURITY.md](SECURITY.md) and review all changes before publication. Verify both live editions after deployment.

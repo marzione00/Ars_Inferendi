@@ -103,7 +103,8 @@
           <div class="strip">One word after another <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Increase the distance from the subject. Follow the value that goes from one box to the next and compare trust in the correct verb at different distances. <a href="../#rnn">Open the standalone lab</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bits</span> Does a tiny trace mean little information?</summary><p>Two distinguishable, equally likely states +0.001 and −0.001 still encode a bit. Round to two decimals. Both become zero and that bit vanishes.</p><p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 8</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · ch. 15</a></p></details><!-- /misure -->
         <details data-depth="2" open><summary>From hidden state to bits</summary>
         <p>We use the sigmoid of the chapter on the greenhouse to convert <i>3h</i> into the probability of the plural. The singular receives the remaining probability. With “cani”“cani” the correct verb “abbaiano” “abbaiano”, therefore its surprise is −log₂ σ(3h).</p>
         <div class="sheet"><table>
@@ -129,7 +130,8 @@
           <div class="strip">Six steps backwards <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Compare the two factors, then clip the final gradient norm to one. Distinguish the raw gradient from the value used to update the weight. <a href="../#bptt">Open the standalone lab</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bits</span> Does halving a gradient lose a bit?</summary><p>After six factors of 1/2 sensitivity is 1/64. This is a derivative ratio. To measure predictive memory compare surprise with and without the distant clue.</p><p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 44</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · ch. 15</a></p></details><!-- /misure -->
         <details data-depth="2" open><summary>Repeated multiplication</summary>
         <p>With a final derivative of one, going up six steps, the result is the product of the six local factors.</p>
         <div class="eq">0.6⁶ ≈ 0.0467<br>1.6⁶ ≈ 16.7772</div>
@@ -152,7 +154,8 @@
           <div class="strip">Cell gates <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Compare memory deletion with hidden output. Read separately c and h. Then try to write a competing clue and observe what happens to the prediction. <a href="../#lstm">Open the standalone lab</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bits</span> Does the gate forget 10% of the bits?</summary><p>With f = 0.9 and no new writes, about 35% of the amplitude remains after ten steps. To count bits ask which starting states remain distinguishable at the chosen precision.</p><p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 8</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · ch. 15</a></p></details><!-- /misure -->
         <details data-depth="2" open><summary>Four steps without writing</summary>
         <p>Let's start from c = 1. If the proposal is zero, each step retains 95% of the previous memory. After four steps it remains 0.95⁴ ≈ 0.815. With the output gate at 0.9 the visible state is 0.9 × tanh(0.815) ≈ 0.605. The probability of the plural comes to about 0.860 and the surprise drops to 0.218 bits compared to the 0.507 of the first network at the same distance.</p>
         <p>Closing the output gate gives <i>h = 0</i>. The two forms are equally likely, but the memory may still be there. Reopening the gate can make it available again.</p>
@@ -167,7 +170,8 @@
           <div class="strip">A more compact memory <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Compare cases where you reset r or z. Identify the path that remains available for the subject track and measure the cost of the plural. <a href="../#gru">Open the standalone lab</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bits</span> Does averaging preserve origin?</summary><p>Mix old state and candidate equally. Pairs (0, 1) and (1, 0) both give 1/2. If equally likely, the output leaves one bit of doubt about order.</p><p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 8</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · ch. 15</a></p></details><!-- /misure -->
         <details data-depth="2" open><summary>The first neutral word</summary>
         <p>With initial h equal to 1, r = 0.5 and z = 0.8, the proposal is worth tanh(0.5) ≈ 0.462. The new state is a weighted average.</p>
         <div class="eq">h′ = z h + (1 − z) tanh(rh)<br>≈ 0.8 × 1 + 0.2 × 0.462 ≈ 0.892</div>
@@ -186,7 +190,8 @@
           <div class="strip">From noun to colour and back <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Try “cane nero” and “cane bianco”. Compare summaries when the colour track is preserved or deleted. Where do the two sentences become indistinguishable? <a href="../#encoder">Open the standalone lab</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bits</span> When is a summary sufficient?</summary><p>If two equally likely colours share a name, the name alone leaves a bit about colour. A code retaining colour removes that bit. Sufficiency depends on the question.</p><p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 8</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · ch. 15</a></p></details><!-- /misure -->
         <p>If both inputs produce the same summary and the decoder has no other clues, it must predict the same distribution for the first word. With two equally likely colours, the best possible mean cost is one bit. The second word, “dog”, is certain. This time a distinction really has been lost.</p>
       </section>
       <section id="attenzione">
@@ -197,7 +202,8 @@
           <div class="strip">The subject and a competing noun <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Let's go back to the plural. The first clue favors it, the second is neutral and the third suggests the singular. Take off the first one and check if the weights of the others remain the same. <a href="../#additiva">Open the standalone lab</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bits</span> How do you compare alignments?</summary><p>Weights 1/2 and 1/2 give one bit over positions. At 0.9 and 0.1 this drops to 0.469 bits. To judge translation separately measure the correct word’s probability.</p><p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 8</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · ch. 15</a></p></details><!-- /misure -->
         <details data-depth="2" open><summary>Three notes and a request</summary>
         <p>Set the query to zero. Use +1, 0 and −1 as both keys and values. The scores are the hyperbolic tangents of the keys. Their exponentials are about 2.142, 1 and 0.467. Divide by the sum to get attention weights of about 0.593, 0.277 and 0.129.</p>
         <div class="eq">h ≈ 0.593 × 1 + 0.277 × 0 − 0.129 ≈ 0.464</div>

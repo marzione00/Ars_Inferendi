@@ -133,7 +133,8 @@
           <div class="strip">Il percorso dei biscotti <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Con 70 pezzi di A ottieni 7 rotti contro 9 di B. La maggioranza passa a B. Con produzioni uguali, B fornisce tre quarti dei pezzi rotti. <a href="../#bayes">Apri il laboratorio separato</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bit</span> Quanto vale un indizio?</summary><p>Se il difetto è quattro volte più probabile sotto A che sotto B, moltiplica per quattro il rapporto A/B. Sulla scala log₂ aggiungi due bit di evidenza. Con rapporti iniziali 1 a 8 arrivi solo a 1 a 2.</p><p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 3</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · cap. 2</a></p></details><!-- /misure -->
         <figure class="panel readings" id="confronto" data-study="bayes">
           <div class="strip">Un biscotto rotto, tre turni</div>
           <p>Il forno B rompe il triplo dei biscotti in proporzione. In quale turno conviene comunque scommettere su A? La barra mostra la quota di A tra i biscotti rotti.</p>
@@ -188,7 +189,8 @@
           <div class="strip">Dal segnale alla pioggia <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Segui prima le frecce del modello, poi quelle dell’inferenza. Alza l’errore al 50%. Un segnale casuale lascia intatto il 30% iniziale. Una telecamera perfetta lascia comunque incertezza sulla pioggia. <a href="../#grafi">Apri il laboratorio separato</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bit</span> Due indizi valgono il doppio?</summary><p>Una copia esatta di un sensore S ha H(copia|S) = 0. Contarla due volte come prova indipendente raddoppia artificialmente il logaritmo del rapporto di verosimiglianza. Cerca il genitore comune.</p><p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 16</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · cap. 3</a></p></details><!-- /misure -->
         <details data-depth="3"><summary>Eliminare una variabile nascosta</summary>
         <p>Chiamiamo <i>T</i> il tempo, <i>O</i> l’ombrello e <i>S</i> il segnale. Le ipotesi del grafo permettono di scrivere la probabilità congiunta come prodotto di tre fattori.</p>
         <div class="eq">P(t,o,s) = P(t) P(o ∣ t) P(s ∣ o)</div>

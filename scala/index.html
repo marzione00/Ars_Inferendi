@@ -66,7 +66,8 @@
           <a href="#gruppi">Più query, meno chiavi</a>
           <a href="#esperti">Quanti pesi partecipano a un token?</a>
           <a href="#precisione">Risparmiare bit, spendere bit</a>
-          <a href="#verifica">Metti alla prova le idee</a>
+          <!-- misure --><a href="#bilancio">Pesi e parole nello stesso conto</a>
+          <!-- /misure --><a href="#verifica">Metti alla prova le idee</a>
           <a href="../mathematica/">Mathematica</a>
           <a href="../mathematica/#glossario">Glossario</a>
           <a href="#letture">Per approfondire</a>
@@ -102,7 +103,8 @@
           <div class="strip">La dimensione di un modello denso <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Confronta le configurazioni e separa la memoria dei pesi dal lavoro stimato per addestrarli. Nel conto si riusa la tabella di ingresso anche per l’uscita e si trascurano i piccoli termini delle normalizzazioni e i termini costanti. <a href="../#dimensioni">Apri il laboratorio separato</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bit</span> Più pesi valgono più conoscenza?</summary><p>Un milione di parametri a 16 bit richiede due milioni di byte senza metadati. Per stimare il beneficio misura a parte quanti bit risparmi sui dati esclusi dall’addestramento.</p><p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 28</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · cap. 6</a></p></details><!-- /misure -->
         <details data-depth="2" open><summary>Un preventivo per otto blocchi</summary>
         <p>Riprendiamo il foglio iniziale e aggiungiamo otto blocchi con larghezza 256. La prima matrice della rete interna ha 256 righe e 1.024 colonne. La seconda ha la forma trasposta. Insieme equivalgono a otto matrici quadrate di lato 256.</p>
         <div class="sheet"><table>
@@ -128,7 +130,8 @@
           <div class="strip">La distanza in una coppia di coordinate <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Parti da due vettori (1, 0). Confronta le distanze di zero, tre e sei passi. Un giro completo di questa coppia richiede dodici passi. Nei modelli si usano più coppie con velocità di rotazione diverse. <a href="../#rope">Apri il laboratorio separato</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bit</span> Una rotazione cancella informazioni?</summary><p>Se conosci l’angolo, ruotare di 90° si annulla con −90°. Su un insieme discreto e in aritmetica esatta le probabilità vengono solo riordinate. L’entropia resta uguale.</p><p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 8</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · cap. 7</a></p></details><!-- /misure -->
         <details data-depth="3"><summary>La differenza degli indici nel prodotto</summary>
         <p>Chiamiamo R(a) la matrice che ruota un vettore colonna di un angolo <i>a</i>. Trasporre questa matrice equivale a invertire la rotazione. Due rotazioni nel piano si compongono sommando gli angoli.</p>
         <div class="eq">(R(iθ)q)ᵀ R(jθ)k<br>= qᵀ R((j − i)θ) k</div>
@@ -144,7 +147,8 @@
           <div class="strip">Una parola in più <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Confronta i punteggi prodotti ricalcolando il prefisso e riusando la cache. Controlla quanto differiscono i numeri, oltre a guardare quale parola vince. La memoria a 16 bit è una stima per il formato scelto. <a href="../#cache">Apri il laboratorio separato</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bit</span> Salvare la cache riduce la sorpresa?</summary><p>A parità di posizioni e pesi, riusare i risultati esatti lascia la stessa distribuzione. Raddoppiare i byte memorizzati può risparmiare calcoli con zero bit di guadagno predittivo.</p><p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 8</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · cap. 15</a></p></details><!-- /misure -->
         <details data-depth="2" open><summary>Il conto per una sequenza</summary>
         <p>Per ogni token e per ogni blocco servono una chiave e un valore per ciascuna testa KV. Se entrambi hanno 16 coordinate, ci sono due teste e due blocchi, con due byte per coordinata otteniamo</p>
         <div class="eq">2 × 16 × 2 × 2 × 2 = 256 byte per token</div>
@@ -165,7 +169,8 @@
           <div class="strip">Una memoria condivisa <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Conta le raccolte KV per gruppo e confronta lo spazio necessario. La tabella permette di prevedere l’occupazione. Per confrontare la qualità servono modelli addestrati e valutati in condizioni comparabili. <a href="../#gqa">Apri il laboratorio separato</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bit</span> Condividere dimezza anche l’informazione?</summary><p>Passare da quattro a due gruppi KV dimezza quella memoria a dimensioni fisse. Se le coppie erano identiche puoi conservarne una copia senza perdita. Misura la variazione della log-loss quando differiscono.</p><p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 8</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · cap. 15</a></p></details><!-- /misure -->
       </section>
       <section id="esperti">
         <h2>Quanti pesi partecipano a un token?</h2>
@@ -175,7 +180,8 @@
           <div class="strip">Il lavoro di ogni esperto <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Segui le assegnazioni token per token. Conta quante volte viene scelto ogni esperto. Anche a parità di lavoro totale, un esperto sovraccarico può far aspettare gli altri se i calcoli sono distribuiti fra dispositivi. <a href="../#esperti">Apri il laboratorio separato</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bit</span> Il router usa tutti gli esperti?</summary><p>Con una scelta fra quattro esperti l’entropia delle destinazioni vale due bit per uso uniforme e zero se vince sempre lo stesso. È una misura del traffico, distinta dalla qualità del testo.</p><p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 8</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · cap. 6</a></p></details><!-- /misure -->
         <p>Una scelta frequente può dipendere da dettagli del testo o dell’addestramento. Per attribuire una competenza a un esperto, come l’uso del plurale, conviene progettare prove mirate e confrontare le uscite quando il suo contributo viene rimosso.</p>
       </section>
       <section id="precisione">
@@ -189,7 +195,8 @@
           <div class="strip">Arrotondare la proiezione finale <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Confronta le precisioni sullo stesso compito. Solo la matrice finale viene approssimata. La dimensione ideale dei dati impacchettati può differire dalla memoria che il browser usa per simulare il calcolo. <a href="../#quantizzazione">Apri il laboratorio separato</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bit</span> Quando conviene comprimere i pesi?</summary><p>Mille bit risparmiati una volta sono compensati da 0,1 bit di perdita aggiuntiva su diecimila token. Questo confronto richiede che entrambe le versioni codifichino lo stesso testo.</p><p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 28</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · cap. 6</a></p></details><!-- /misure -->
         <figure class="panel readings" id="confronto" data-study="quantizzazione">
           <div class="strip">Due misure per la stessa matrice</div>
           <p>Le barre misurano i byte per gli 832 pesi della proiezione finale, inclusi quattro byte per la scala. Δ confronta il costo di previsione sul test con quello dei pesi originali.</p>
@@ -214,7 +221,23 @@
         </figure>
         <p>Un bit in meno per peso è un risparmio di memoria. Un bit in più di sorpresa media per token significa che la media geometrica delle probabilità assegnate ai token osservati si è dimezzata. Per decidere se l’approssimazione conviene, registra entrambe le variazioni. Misura a parte il tempo sul dispositivo che userai.</p>
       </section>
-      <section id="verifica">
+      <!-- misure --><section id="bilancio" class="deep-lab">
+ <p class="eyebrow">Misure in bit · 07 / 07 · LLM</p>
+ <h2>Pesi e parole nello stesso conto</h2><p><strong>Quanto testo serve per ripagare un modello più preciso?</strong></p><p>Immagina che due archivi condividano il decoder tranne la matrice finale U. Prima invii U e poi un testo con le probabilità di quel modello. Una matrice più piccola viaggia una volta sola. Una previsione peggiore presenta il conto a ogni token.</p>
+ <p class="prompt">A due bit per peso confronta 10.000 e 60.000 token. Poi passa a quattro bit. Stima dove si incontrano i due costi totali.</p>
+ <figure class="panel lab" data-deep="bilancio">
+ <div class="strip">Esperimento <span class="position"></span></div>
+ <div class="deep-still"><p>Esempio iniziale · ultimo passo</p><svg role="img" aria-label="Quale messaggio è più corto? · Sommiamo il costo della matrice e quello del testo per ciascuna scelta. Tutto il resto del modello è condiviso. Un risparmio positivo favorisce la versione quantizzata." viewBox="0 0 520 230"><g><text x="260" y="30" text-anchor="middle" font-family="var(--sans)" font-size="21" font-weight="600" fill="var(--cyan)">U + N × L</text><text x="134" y="117" text-anchor="end" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--gold)">Float32</text><rect x="146" y="100" width="225" height="20" stroke="var(--line-2)" stroke-width="1.5" fill="var(--surface)" fill-opacity="1"/><rect x="146" y="101" width="220.90144517163054" height="18" stroke="var(--gold)" stroke-width="1.5" fill="var(--gold)" fill-opacity="0.85"/><text x="388" y="117" text-anchor="start" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--gold)">121280 bit</text><text x="134" y="165" text-anchor="end" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--ink)">2 bit</text><rect x="146" y="148" width="225" height="20" stroke="var(--line-2)" stroke-width="1.5" fill="var(--surface)" fill-opacity="1"/><rect x="146" y="149" width="222" height="18" stroke="var(--cyan)" stroke-width="1.5" fill="var(--cyan)" fill-opacity="0.56"/><text x="388" y="165" text-anchor="start" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--cyan)">121883 bit</text></g></svg><p>Risparmio = -603,1315 bit</p></div>
+ <div class="playground js"></div>
+ <figcaption class="js"><span>Confronta i casi</span> <div class="tools"><button type="button" data-preset>2 bit · 10k</button><button type="button" data-preset>2 bit · 60k</button><button type="button" data-preset>4 bit · 60k</button></div></figcaption>
+ </figure>
+ <details data-depth="2" open><summary>Il conto a mano</summary><p>U contiene 832 pesi. In Float32 costa 26.624 bit. A due bit, con una scala da 32 bit, ne costa 1.696. Su 24 token di prova il modello ridotto paga circa 0,426 bit in più per token. La soglia stimata è quindi 24.928 diviso il sovraccosto medio, circa 58.600 token.</p></details>
+ <details data-depth="3"><summary>Derivazione e limiti</summary><div class="eq">Lₜₒₜ = B(U) + N L · ΔL = Lᵦ − L₃₂<br>N* = [B(U₃₂) − B(Uᵦ)] / ΔL  (ΔL > 0)</div><p>È un confronto di descrizioni in due parti, nello spirito della minimum description length. Assumiamo precisione concordata, codici interi impacchettati e codifica ideale del testo. Le perdite sono misurate sul piccolo GPT. Il cursore N proietta quelle medie su un testo ipotetico. Non stiamo misurando la memoria occupata da JavaScript o le prestazioni di un LLM commerciale.</p></details>
+ <details class="bit-note"><summary><span>Prova tu</span> Perché a tre bit manca la soglia?</summary><p>Su questo piccolo test il modello a tre bit risparmia anche sul testo, circa 0,015 bit per token. Entrambi i termini lo favoriscono. Per scegliere la precisione usa dati di validazione e verifica poi su un test indipendente.</p></details>
+ <p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 28</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · cap. 6</a> · <a href="https://probml.github.io/pml-book/book2.html">Murphy II · cap. 22</a></p>
+ <p><a href="../visione/#pooling">Prossima misura · CNN → Che cosa dimentica la CNN?</a></p>
+ </section>
+      <!-- /misure --><section id="verifica">
         <h2>Metti alla prova le idee</h2>
         <p>Prima di scegliere, prova a motivare la risposta. Se sbagli, troverai un indizio. Puoi sempre aprire la soluzione per confrontare i passaggi.</p>
         <div class="quiz" data-hint="Controlla come cambiano righe e colonne.">

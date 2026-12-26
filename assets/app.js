@@ -1,3 +1,5 @@
+import { tour } from './misure/percorsi.js';
+import { lens } from './misure/letture.js';
 import { toolsLink, heading, shelf } from './atlante/mappa.js';
 import { renderDiagram } from './common/diagram.js';
 import { createProgress } from './common/progress.js';
@@ -31,6 +33,7 @@ function home() {
  <p class="lead">${copy.fromAYesOrNoQuestion}</p></div>
  <div class="book-entry"><div><span class="eyebrow">${copy.theInteractiveBook}</span><strong>${copy.fromShannonToLlms}</strong></div><div class="tools"><a class="button" href="informazione/">${copy.startWithChapter1}</a><a class="button" href="macchina/">${copy.theInferenceMachine}</a>${toolsLink}<a class="button" href="gpt/#banco">${copy.tryTheGpt}</a><a class="button primary" href="#libro">${copy.all14Chapters}</a></div></div>
  ${ids.includes(last) ? '<div class="again tools"><a class="button primary" href="#' + last + '">' + copy.resume + lessons[last].name + '</a><span>' + progress.size + copy.of + ids.length + ' ' + copy.exercisesSolved + '</span></div>' : ''}
+ ${tour()}
  <ol class="choices">${units
    .slice(0, 6)
    .map(
@@ -131,6 +134,7 @@ function lab(id) {
  <h2>${lesson.question}</h2><p>${lesson.intro}</p>
  <h3>${copy.tryIt}</h3><p>${lesson.try}</p>
  <details id="math"><summary>${copy.theFormulaExplained}</summary><p class="formula">${lesson.formula}</p><p>${lesson.math}</p></details>
+ ${lens(id)}
  <details><summary>${copy.makingConnections}</summary><p>${lesson.bridge}</p><p class="reading"><a href="${idx >= 14 ? chapters[bookIndex].path + '/#letture' : '#fonti'}">${lesson.refs}</a></p></details>
  ${python(id, value, 0) ? '<details><summary>' + copy.followThePythonCode + '</summary><p>' + copy.theHighlightedLineFollowsTheDiagram + '</p><pre id="python"></pre></details>' : ''}
  </div></article>

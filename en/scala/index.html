@@ -66,7 +66,8 @@
           <a href="#gruppi">More queries, fewer keys</a>
           <a href="#esperti">How many weights are active for one token?</a>
           <a href="#precisione">Save bits, spend bits</a>
-          <a href="#verifica">Test the ideas</a>
+          <!-- misure --><a href="#bilancio">Counting weights and words together</a>
+          <!-- /misure --><a href="#verifica">Test the ideas</a>
           <a href="../mathematica/">Mathematica</a>
           <a href="../mathematica/#glossario">Glossary</a>
           <a href="#letture">Further reading</a>
@@ -102,7 +103,8 @@
           <div class="strip">The size of a dense model <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Compare configurations and separate weight memory from the estimated work to train them. The account also reuses the input table for the output and neglects the small terms of the normalizations and the constant terms. <a href="../#dimensioni">Open the standalone lab</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bits</span> Do more weights mean more knowledge?</summary><p>One million parameters at 16 bits take two million bytes without metadata. Separately measure the benefit in bits saved on held-out data.</p><p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 28</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · ch. 6</a></p></details><!-- /misure -->
         <details data-depth="2" open><summary>A quote for eight blocks</summary>
         <p>Now add eight blocks of width 256. The first feed-forward matrix has 256 rows and 1,024 columns. The second has the transposed shape. Together they contain as many entries as eight square matrices of width 256.</p>
         <div class="sheet"><table>
@@ -128,7 +130,8 @@
           <div class="strip">Distance in a pair of coordinates <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Start with two vectors (1, 0). Compare the distances of zero, three and six steps. A full tour of this pair requires twelve steps. In models, multiple torques with different rotation speeds are used. <a href="../#rope">Open the standalone lab</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bits</span> Does a rotation erase information?</summary><p>With a known angle, a 90° turn is undone by −90°. For a discrete set in exact arithmetic this merely rearranges probabilities. Entropy stays constant.</p><p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 8</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · ch. 7</a></p></details><!-- /misure -->
         <details data-depth="3"><summary>The difference of indices in the product</summary>
         <p>We call R(a) the matrix that rotates a column vector of an angle <i>a</i>. Transposing this matrix is equivalent to inverting rotation. Two rotations in the plane are composed by adding the angles.</p>
         <div class="eq">(R(iθ)q)ᵀ R(jθ)k<br>= qᵀ R((j − i)θ) k</div>
@@ -144,7 +147,8 @@
           <div class="strip">One more word <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Compare the scores obtained by recomputing the prefix and by reusing the cache. Check the numerical difference as well as the winning word. The 16-bit memory figure is an estimate for that format. <a href="../#cache">Open the standalone lab</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bits</span> Does caching reduce surprise?</summary><p>At fixed positions and weights, reusing exact results preserves the distribution. Doubling stored bytes may save computation with zero bits of predictive gain.</p><p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 8</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · ch. 15</a></p></details><!-- /misure -->
         <details data-depth="2" open><summary>The account for a sequence</summary>
         <p>For each token and for each block you need a key and a value for each KV head. If both have 16 coordinates, there are two heads and two blocks, with two bytes per coordinate we get</p>
         <div class="eq">2 × 16 × 2 × 2 × 2 = 256 bytes per token</div>
@@ -165,7 +169,8 @@
           <div class="strip">A shared memory <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Count the sets of keys and values and compare their memory requirements. The table estimates storage. Comparing predictive quality would require trained models evaluated on the same task. <a href="../#gqa">Open the standalone lab</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bits</span> Does sharing halve information too?</summary><p>Changing from four KV groups to two halves that memory at fixed dimensions. Identical pairs need only one copy without loss. Measure log-loss changes when they differ.</p><p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 8</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · ch. 15</a></p></details><!-- /misure -->
       </section>
       <section id="esperti">
         <h2>How many weights are active for one token?</h2>
@@ -175,7 +180,8 @@
           <div class="strip">The work of every expert <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Follow the assignments one token at a time. Count how often each expert is selected. If computation is distributed across devices, an overloaded expert can leave the others waiting. <a href="../#esperti">Open the standalone lab</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bits</span> Does routing use all experts?</summary><p>Choosing one of four experts gives two bits of routing entropy under uniform use and zero when one always wins. It measures traffic separately from text quality.</p><p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 8</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · ch. 6</a></p></details><!-- /misure -->
         <p>Frequent selection may reflect the text or the training process. To test whether an expert helps with plurals, design controlled examples and compare the predictions with and without its contribution.</p>
       </section>
       <section id="precisione">
@@ -189,7 +195,8 @@
           <div class="strip">Round the final projection <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Compare the precisions on the same task. Only the final matrix is approximated. The ideal size of the packed data may differ from the memory the browser uses to simulate the calculation. <a href="../#quantizzazione">Open the standalone lab</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bits</span> When is weight compression worth it?</summary><p>A thousand bits saved once are offset by 0.1 extra bits on ten thousand tokens. Both versions must encode the same text.</p><p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 28</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · ch. 6</a></p></details><!-- /misure -->
         <figure class="panel readings" id="confronto" data-study="quantizzazione">
           <div class="strip">Two measurements for one matrix</div>
           <p>Bars show the packed size of the 832 output weights including four bytes for the scale. Δ compares prediction cost on the test set with the original weights.</p>
@@ -214,7 +221,23 @@
         </figure>
         <p>Saving a bit per weight reduces storage. Adding one bit of mean surprise per token halves the geometric mean probability assigned to the observed tokens. To judge a trade-off, compare both quantities on a fixed task.</p>
       </section>
-      <section id="verifica">
+      <!-- misure --><section id="bilancio" class="deep-lab">
+ <p class="eyebrow">Measurements in bits · 07 / 07 · LLM</p>
+ <h2>Counting weights and words together</h2><p><strong>How much text pays for a more precise model?</strong></p><p>Imagine two archives sharing the decoder except for the final matrix U. First send U, then encode text with that model’s probabilities. A smaller matrix travels once. Worse prediction incurs a cost at every token.</p>
+ <p class="prompt">At two bits per weight compare 10,000 and 60,000 tokens. Then switch to four bits. Estimate where the total costs meet.</p>
+ <figure class="panel lab" data-deep="bilancio">
+ <div class="strip">Experiment <span class="position"></span></div>
+ <div class="deep-still"><p>Default example · final step</p><svg role="img" aria-label="Which message is shorter? · Add the matrix and text costs for each choice. All other model components are shared. Positive savings favour the quantised version." viewBox="0 0 520 230"><g><text x="260" y="30" text-anchor="middle" font-family="var(--sans)" font-size="21" font-weight="600" fill="var(--cyan)">U + N × L</text><text x="134" y="117" text-anchor="end" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--gold)">Float32</text><rect x="146" y="100" width="225" height="20" stroke="var(--line-2)" stroke-width="1.5" fill="var(--surface)" fill-opacity="1"/><rect x="146" y="101" width="220.90144517163054" height="18" stroke="var(--gold)" stroke-width="1.5" fill="var(--gold)" fill-opacity="0.85"/><text x="388" y="117" text-anchor="start" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--gold)">121280 bit</text><text x="134" y="165" text-anchor="end" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--ink)">2 bit</text><rect x="146" y="148" width="225" height="20" stroke="var(--line-2)" stroke-width="1.5" fill="var(--surface)" fill-opacity="1"/><rect x="146" y="149" width="222" height="18" stroke="var(--cyan)" stroke-width="1.5" fill="var(--cyan)" fill-opacity="0.56"/><text x="388" y="165" text-anchor="start" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--cyan)">121883 bit</text></g></svg><p>Savings = -603.1315 bit</p></div>
+ <div class="playground js"></div>
+ <figcaption class="js"><span>Compare cases</span> <div class="tools"><button type="button" data-preset>2 bit · 10k</button><button type="button" data-preset>2 bit · 60k</button><button type="button" data-preset>4 bit · 60k</button></div></figcaption>
+ </figure>
+ <details data-depth="2" open><summary>Work it out by hand</summary><p>U contains 832 weights. Float32 costs 26,624 bits. At two bits with a 32-bit scale it costs 1,696. Over 24 test tokens the reduced model pays about 0.426 extra bits per token. Divide 24,928 by that average penalty for an estimated threshold near 58,600 tokens.</p></details>
+ <details data-depth="3"><summary>Derivation and limits</summary><div class="eq">Lₜₒₜ = B(U) + N L · ΔL = Lᵦ − L₃₂<br>N* = [B(U₃₂) − B(Uᵦ)] / ΔL  (ΔL > 0)</div><p>This compares two-part descriptions in the spirit of minimum description length. Assume agreed precision, packed integer codes and ideal text coding. Losses are measured on the tiny GPT. The N slider projects these rates onto a hypothetical text. This does not measure JavaScript memory use or the performance of a commercial LLM.</p></details>
+ <details class="bit-note"><summary><span>Your turn</span> Why is there no threshold at three bits?</summary><p>On this tiny test the three-bit model also saves about 0.015 bits per token on text. Both terms favour it. Select precision on validation data and check it on an independent test.</p></details>
+ <p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 28</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · ch. 6</a> · <a href="https://probml.github.io/pml-book/book2.html">Murphy II · ch. 22</a></p>
+ <p><a href="../visione/#pooling">Next measurement · CNN → What does a CNN forget?</a></p>
+ </section>
+      <!-- /misure --><section id="verifica">
         <h2>Test the ideas</h2>
         <p>Explain your reasoning before choosing an answer. If you get stuck, use the hint or open the worked solution.</p>
         <div class="quiz" data-hint="Check how rows and columns change.">

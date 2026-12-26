@@ -83,6 +83,7 @@
  <div class="playground js"></div>
  <figcaption>Passa da 45° a −45°. Guarda le distanze tra punti e ombre.</figcaption>
  </figure>
+ <details class="bit-note"><summary><span>In bit</span> La direzione più variabile è la più utile?</summary><p>Immagina che il colore della classe dipenda solo dal segno della coordinata corta, indipendente da quella lunga. Se i segni sono equi, tenere solo l’asse lungo perde un intero bit sulla classe.</p><p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 8</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · cap. 20</a></p></details>
  <details data-depth="2" open><summary>Segui il calcolo</summary>
  <div class="formula-box"><div class="eq">z = uᵀx<br>x̂ = zu<br>‖x − x̂‖² = ‖x‖² − z²</div><div class="lookup-term js"><button type="button" aria-pressed="false" data-term="Media dei quadrati degli scarti dalla media. Se misuri lunghezze in metri, la varianza si esprime in metri quadrati.">Varianza</button> <span class="gloss">Seleziona il termine per leggere la definizione.</span></div></div>
  <p>I punti sono ±(2, 1) e ±(1, 2). Ciascuno ha norma al quadrato cinque. A 45° proietti su u = (1, 1)/√2. Il quadrato dell’ombra vale 9/2, quindi conservi il 90% della varianza totale. L’errore quadratico medio per pacco è 1/2.</p></details>
@@ -99,6 +100,7 @@
  <div class="playground js"></div>
  <figcaption>Confronta la casa a metà strada con una al chilometro otto.</figcaption>
  </figure>
+ <details class="bit-note"><summary><span>In bit</span> Quanto è incerta l’assegnazione?</summary><p>Una responsabilità di 1/2 per ciascun quartiere lascia un bit di dubbio. Con 90% contro 10% ne restano 0,469. La media su tutte le case misura l’incertezza condizionata del modello.</p><p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 20</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · cap. 21</a></p></details>
  <details data-depth="2" open><summary>Segui il calcolo</summary>
  <div class="formula-box"><div class="eq">rᵦ = πᵦ fᵦ(x) / [πₐ fₐ(x) + πᵦ fᵦ(x)]</div><div class="lookup-term js"><button type="button" aria-pressed="false" data-term="La probabilità di un intervallo è l’area sotto la curva in quell’intervallo. L’altezza da sola può superare uno.">Densità</button> <span class="gloss">Seleziona il termine per leggere la definizione.</span></div></div>
  <p>I centri sono 2 e 8 km, i pesi π sono uguali e la deviazione standard è 2 km. Al chilometro cinque le densità f coincidono. La responsabilità di B è 1/2 e l’incertezza sul quartiere vale un bit. A otto il rapporto A/B scende a exp(−36/8).</p></details>
@@ -106,6 +108,7 @@
  <p>Questo è il passo E dell’algoritmo EM. Nel passo M il nuovo centro di B è la somma delle posizioni pesate per rᵦ divisa per la somma dei pesi di responsabilità. Con uguali varianze che tendono a zero e centri distinti, lontano dai pareggi prevale il centro più vicino. Ritrovi l’assegnazione di K-means.</p></details>
  <p class="concept">Nel glossario · <a href="../mathematica/#voce-densita">Densità · f(x)</a></p>
  </section>
+
 
  <section id="verifica"><h2>Metti alla prova le idee</h2>
  <div class="quiz" data-hint="L’asse è già noto.">

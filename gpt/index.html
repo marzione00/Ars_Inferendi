@@ -67,7 +67,8 @@
           <a href="#allenamento">Come sono stati trovati i pesi?</a>
           <a href="#scelta">Chi decide la prossima parola?</a>
           <a href="#limiti">Una frase di troppo</a>
-          <a href="#verifica">Metti alla prova le idee</a>
+          <!-- misure --><a href="#contesto">Il costo di dimenticare il soggetto</a>
+          <!-- /misure --><a href="#verifica">Metti alla prova le idee</a>
           <a href="../mathematica/">Mathematica</a>
           <a href="../mathematica/#glossario">Glossario</a>
           <a href="#letture">Per approfondire</a>
@@ -116,7 +117,8 @@
           <div class="strip">Il lessico del modello <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Il singolare e il plurale hanno identificativi diversi. Prova anche «lupo». Se sostituisci «lupo» con «volpe», quale parte della stringa andrà perduta? <a href="../#lessico">Apri il laboratorio separato</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bit</span> Quanto costa un indice?</summary><p>Per 26 simboli servono cinque bit a lunghezza fissa. Il modello uniforme costa log₂ 26 ≈ 4,70 bit per simbolo in media ideale. La differenza nasce anche dai sei codici binari inutilizzati.</p><p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 5</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · cap. 15</a></p></details><!-- /misure -->
         <p>La sequenza «il cane del vicino» diventa 0, 2, 3, 6, 19. Il numero 19 identifica «vicino». Non implica che sia diciannove volte più importante dell’inizio. È l’indirizzo della riga da leggere in una tabella.</p>
       </section>
       <section id="bersaglio">
@@ -126,7 +128,8 @@
           <div class="strip">La riga sfalsata <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>La prima posizione riceve soltanto il simbolo di inizio. Il punto è l’ultimo token da prevedere. Alla posizione di «vicino» la rete deve ancora indovinare il verbo. <a href="../#bersagli">Apri il laboratorio separato</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bit</span> Il punto finale conta?</summary><p>Se dopo il verbo il punto ha probabilità 1/4, ometterlo dal conto risparmia artificialmente due bit. Decidi prima quali token valuti e mantienili uguali nei confronti.</p><p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 6</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · cap. 15</a> · <a href="https://probml.github.io/pml-book/book2.html">Murphy II · cap. 22</a></p></details><!-- /misure -->
         <p>Per risparmiare lavoro inseriamo più parole nello stesso calcolo. Ogni posizione riceve una maschera diversa. Le risposte nascoste sono disponibili per misurare gli errori, mentre l’attenzione di ciascuna riga si ferma prima del suo bersaglio. Durante questa misura forniamo sempre il prefisso corretto, anche se la previsione precedente era sbagliata.</p>
         <details data-depth="2" open><summary>Perché sommare le sorprese</summary>
         <p>Scomponi la probabilità della frase come prodotto di probabilità condizionate. Il logaritmo trasforma il prodotto in una somma. Includiamo il punto e trattiamo il segnale di inizio come già noto.</p>
@@ -142,7 +145,8 @@
           <div class="strip">Il viaggio dell’ultima posizione <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Osserva come cambia la prima coordinata e dove compaiono le 26 possibilità. I colori sono relativi alla scala di ciascun passaggio. Per confrontare due righe usa i valori numerici. <a href="../#forward">Apri il laboratorio separato</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bit</span> Se tutti i punteggi salgono, il modello migliora?</summary><p>Aggiungi 10 a tutti i logit. Numeratore e denominatore della softmax si moltiplicano per lo stesso fattore. Probabilità e costo in bit restano uguali.</p><p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 44</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · cap. 15</a></p></details><!-- /misure -->
         <details data-depth="2" open><summary>Ricostruisci il punteggio di «abbaia»</summary>
         <p>Torna al banco con il singolare e apri «Ricostruisci un logit dai 32 pesi». La prima coordinata vale circa 1,98028. Il primo peso che la collega ad «abbaia» vale 0,43854. Il loro prodotto contribuisce per circa 0,86844.</p>
         <div class="eq">z(abbaia) = ∑ᵢ hᵢ Uᵢ,₄ ≈ 7,02793</div>
@@ -170,7 +174,8 @@
           <div class="strip">Altri cinque aggiornamenti, nel browser <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Scegli una sola frase. La perdita sulla frase passa da circa 1,275 a 0,227 bit per token. La validazione peggiora da 1,285 a 1,508. Cambia gruppo e controlla se succede ancora. <a href="../#addestramento">Apri il laboratorio separato</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bit</span> Quanto ha imparato dopo cinque passi?</summary><p>Sottrai la perdita finale da quella iniziale sugli stessi token di prova. Un guadagno di mezzo bit per token moltiplica per √2 la media geometrica delle probabilità assegnate alle risposte.</p><p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 41</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · cap. 8</a></p></details><!-- /misure -->
         <figure class="panel readings" id="confronto" data-study="addestramento">
           <div class="strip">Che cosa succede alle frasi escluse?</div>
           <p>Riparti dagli stessi pesi e fai cinque aggiornamenti. Misura il costo sulle stesse quattro frasi di validazione. Prima di cominciare vale 1,285 bit per token.</p>
@@ -200,7 +205,8 @@
           <div class="strip">Stessa estrazione, regole diverse <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Dopo «il cane» esistono più continuazioni plausibili. Tieni fisso il punto 0,42. Confronta la probabilità assegnata dal modello con quella usata per l’estrazione. <a href="../#campionamento">Apri il laboratorio separato</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bit</span> Quanto rischi escludendo un candidato?</summary><p>Se tronchi la lista a due parole e quella vera è terza, la nuova distribuzione le dà probabilità zero. La sua sorpresa è infinita. Distingui la regola di estrazione dal modello valutato.</p><p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 2</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · cap. 15</a> · <a href="https://probml.github.io/pml-book/book2.html">Murphy II · cap. 22</a></p></details><!-- /misure -->
         <details data-depth="2" open><summary>Temperatura e filtri</summary>
         <p>La temperatura divide ogni logit per un numero positivo prima della softmax. Sotto uno amplifica le differenze, sopra uno le attenua. Il filtro top-k conserva i primi k candidati. Il filtro top-p ordina le probabilità e conserva il più breve elenco che raggiunge la massa richiesta. Dopo ciascun filtro ridistribuiamo la massa fra le voci rimaste.</p>
         <p>Il banco tiene ferma l’estrazione fra un passo e l’altro per rendere ripetibile la prova. Per imitare estrazioni nuove puoi muovere il cursore prima di aggiungere ciascuna parola. Il costo in bit rimane quello del modello originario.</p>
@@ -213,11 +219,28 @@
           <div class="strip">La risposta e la controprova <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Scegli il prefisso con due complementi, «il cane dei vicini del vicino». Qui osserviamo un caso aggiuntivo costruito apposta, separato dalle quattro frasi di test. <a href="../#completa">Apri il laboratorio separato</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bit</span> Un verbo giusto basta?</summary><p>Indovinare il verbo con probabilità 0,51 o 0,99 dà lo stesso successo. Il primo costa circa 0,97 bit, il secondo 0,0145. Controlla anche gli errori ad alta fiducia.</p><p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 6</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · cap. 15</a> · <a href="https://probml.github.io/pml-book/book2.html">Murphy II · cap. 22</a></p></details><!-- /misure -->
         <p>Il piccolo GPT ha assegnato la probabilità più alta al verbo corretto in tutte e quattro le frasi di prova. Il costo sull’intero test, comprese le altre parole, è di circa 1,578 bit per token. Nella quinta frase, molto più lunga, la macchina mette un punto prima del verbo. Se il bersaglio è «abbaia», la probabilità scende a circa 0,00359. Servono <strong>8,122 bit</strong>, persino più dei 4,807 del trigramma.</p>
         <p>Forse la rete ha imparato che a una certa distanza si incontra spesso un punto. Per controllarlo servono altre prove che cambino separatamente lunghezza, ordine e parole. Un singolo errore suggerisce l’ipotesi, ma lascia aperta la spiegazione.</p>
       </section>
-      <section id="verifica">
+      <!-- misure --><section id="contesto" class="deep-lab">
+ <p class="eyebrow">Misure in bit · 06 / 07 · GPT</p>
+ <h2>Il costo di dimenticare il soggetto</h2><p><strong>Se al modello resta soltanto «del vicino», quanto gli costa scegliere il verbo?</strong></p><p>Prova «il cane del vicino abbaia» e «i cani del vicino abbaiano». Copri il soggetto. Le ultime due parole visibili coincidono. Un lettore che riceve solo quelle non può adattare la previsione al numero del soggetto. Misuriamo il prezzo che paga il piccolo GPT sulle sue quattro frasi di test.</p>
+ <p class="prompt">Fissa il token 5 e lascia T = 1. Confronta cinque parole disponibili con due. Poi abbassa la temperatura. Controlla se una previsione più sicura costa meno sulla parola vera.</p>
+ <figure class="panel lab" data-deep="contesto">
+ <div class="strip">Esperimento <span class="position"></span></div>
+ <div class="deep-still"><p>Esempio iniziale · ultimo passo</p><svg role="img" aria-label="Quante alternative equivalenti? · La perplessità è la dimensione di un vocabolario uniforme che darebbe lo stesso costo medio. Può essere frazionaria e perfino superare il vocabolario se il modello assegna poca probabilità alle risposte vere." viewBox="0 0 520 230"><g><text x="260" y="42" text-anchor="middle" font-family="var(--sans)" font-size="22" font-weight="600" fill="var(--ink)">Dai bit alla perplessità</text><path d="M22 85L28 81.5L170.7 81.5L164.7 85Z" fill="var(--raised)" stroke="var(--cyan)" stroke-width="1.15"/><path d="M164.7 85L170.7 81.5L170.7 179.5L164.7 183Z" fill="var(--deep)" stroke="var(--cyan)" stroke-width="1.15"/><path d="M22 85L164.7 85L164.7 183L22 183Z" fill="var(--surface)" stroke="var(--cyan)" stroke-width="1.45"/><text x="93.33333333333333" y="124" text-anchor="middle" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--cyan)">Σ S</text><text x="93.33333333333333" y="158" text-anchor="middle" font-family="var(--sans)" font-size="22.923976608187136" font-weight="600" fill="var(--ink)">14,862 bit</text><path d="M164.66666666666666 134 L188.66666666666666 134" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M188.7 85L194.7 81.5L337.3 81.5L331.3 85Z" fill="var(--raised)" stroke="var(--cyan)" stroke-width="1.15"/><path d="M331.3 85L337.3 81.5L337.3 179.5L331.3 183Z" fill="var(--deep)" stroke="var(--cyan)" stroke-width="1.15"/><path d="M188.7 85L331.3 85L331.3 183L188.7 183Z" fill="var(--surface)" stroke="var(--cyan)" stroke-width="1.45"/><text x="260" y="124" text-anchor="middle" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--cyan)">÷ 6</text><text x="260" y="158" text-anchor="middle" font-family="var(--sans)" font-size="24" font-weight="600" fill="var(--ink)">2,477</text><path d="M331.3333333333333 134 L355.3333333333333 134" stroke="var(--gold)" stroke-width="3" fill="none"/><g class="signal" data-dx="24" data-dy="0"><circle cx="331.3333333333333" cy="134" r="6" fill="var(--gold)"/></g><path d="M355.3 85L361.3 81.5L504 81.5L498 85Z" fill="var(--raised)" stroke="var(--gold)" stroke-width="1.15"/><path d="M498 85L504 81.5L504 179.5L498 183Z" fill="var(--deep)" stroke="var(--gold)" stroke-width="1.15"/><path d="M355.3 85L498 85L498 183L355.3 183Z" fill="var(--surface)" stroke="var(--gold)" stroke-width="1.45"/><text x="426.66666666666663" y="124" text-anchor="middle" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--gold)">2ᴸ</text><text x="426.66666666666663" y="158" text-anchor="middle" font-family="var(--sans)" font-size="24" font-weight="600" fill="var(--ink)">5,567</text></g></svg><p>L = 2,477 bit/token · PPL = 5,5674</p></div>
+ <div class="playground js"></div>
+ <figcaption class="js"><span>Confronta i casi</span> <div class="tools"><button type="button" data-preset>5 token</button><button type="button" data-preset>2 token</button><button type="button" data-preset>2 token · T = ½</button></div></figcaption>
+ </figure>
+ <details data-depth="2" open><summary>Il conto a mano</summary><p>Per valutare la frase riveliamo dopo ogni previsione la parola vera, anche quando il modello avrebbe scelto diversamente. Questo metodo si chiama teacher forcing. Nella prima frase con due token di storia, il modello prevede per sé circa 3,10 bit di sorpresa al verbo, ma su «abbaia» paga circa 7,37 bit. La prima è una media sulle sue ipotesi, la seconda il costo di un fatto osservato.</p></details>
+ <details data-depth="3"><summary>Derivazione e limiti</summary><div class="eq">L = −(1/n) Σ_t log₂ Q(xₜ | Bₜ) · PPL = 2ᴸ<br>H(Y|B) − H(Y|A,B) = I(Y;A|B)</div><p>Bₜ è il contesto visibile al passo t. Chiama A la storia remota, B quella recente, Y il prossimo token. Con le vere distribuzioni, la riduzione media del costo è l’informazione mutua condizionata. Con un modello approssimato entrano anche le differenze di KL dai veri condizionali. Inoltre ogni taglio riavvia le posizioni. Il risultato su queste frasi è una differenza di perdita empirica, che può anche cambiare segno.</p></details>
+ <details class="bit-note"><summary><span>Prova tu</span> Quanto del sovraccosto della frase viene dal verbo?</summary><p>Nella prima frase a T = 1, la somma sale da circa 9,93 a 14,86 bit. Confronta la quinta coppia di barre con quella del punto. Il verbo costa circa 7,32 bit in più, il punto 0,89 in più. Sulla quarta parola però si risparmiano 3,28 bit. Il saldo è circa 4,93 bit.</p></details>
+ <p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 4, 8</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · cap. 15</a> · <a href="https://probml.github.io/pml-book/book2.html">Murphy II · cap. 22</a></p>
+ <p><a href="../scala/#bilancio">Prossima misura · LLM → Pesi e parole nello stesso conto</a></p>
+ </section>
+      <!-- /misure --><section id="verifica">
         <h2>Metti alla prova le idee</h2>
         <p>Prima di scegliere, prova a motivare la risposta. Se sbagli, troverai un indizio. Puoi sempre aprire la soluzione per confrontare i passaggi.</p>
         <div class="quiz" data-hint="Confronta le due file sfalsate.">

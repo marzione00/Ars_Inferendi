@@ -84,6 +84,7 @@
  <div class="playground js"></div>
  <figcaption>Move the boundary toward a pear. Which point now sets the margin?</figcaption>
  </figure>
+ <details class="bit-note"><summary><span>In bits</span> Is a margin a probability?</summary><p>Doubling all scores preserves the side of the boundary. To measure surprise convert them to probabilities calibrated on separate data. At 80% a success costs 0.322 bits.</p><p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 41</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · ch. 17</a></p></details>
  <details data-depth="2" open><summary>Work through the calculation</summary>
  <div class="formula-box"><div class="eq">d(b) = min(b − 2, 4 − b) ≤ 1</div><div class="lookup-term js"><button type="button" aria-pressed="false" data-term="For a correct separation, the shortest distance from the boundary to a training point.">Margin</button> <span class="gloss">Select the term for its definition.</span></div></div>
  <p>The distances add to two. The smaller cannot exceed their mean, one. The boundary at three attains this bound. Only points two and four touch the edges of the band. These are the support vectors.</p></details>
@@ -100,6 +101,7 @@
  <div class="playground js"></div>
  <figcaption>Compare 6 and 7 cm. Follow the fruit through each single-split tree.</figcaption>
  </figure>
+ <details class="bit-note"><summary><span>In bits</span> Are three votes independent evidence?</summary><p>Two yes votes and a no give 0.918 bits of entropy for a randomly chosen tree’s vote. Trees trained on similar samples can err together. Check the yes fraction before using it as a probability.</p><p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 8</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · ch. 18</a></p></details>
  <details data-depth="2" open><summary>Work through the calculation</summary>
  <div class="formula-box"><div class="eq">v(x) = [𝟙(x &gt; 5) + 𝟙(x &gt; 6) + 𝟙(x &gt; 8)] / 3</div><div class="lookup-term js"><button type="button" aria-pressed="false" data-term="Mean squared deviation from the mean. For lengths in metres, variance has units of square metres.">Variance</button> <span class="gloss">Select the term for its definition.</span></div></div>
  <p>At 7 cm the first two trees vote pear. The third votes apple. Using 2/3 as a probability would cost about 0.585 bits for a pear and 1.585 for an apple. Those costs depend on how votes become forecasts.</p></details>
@@ -116,6 +118,7 @@
  <div class="playground js"></div>
  <figcaption>Follow a leaf with a single pear, y = 1. Why is the third correction smaller than the first at η = 1?</figcaption>
  </figure>
+ <details class="bit-note"><summary><span>In bits</span> Which example needs the larger correction?</summary><p>For y = 1 a prediction of 0.1 costs 3.32 bits and yields residual 0.9. At 0.9 it costs 0.152 bits and the residual is 0.1. The confident error pushes harder.</p><p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 44</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · ch. 18</a></p></details>
  <details data-depth="2" open><summary>Work through the calculation</summary>
  <div class="formula-box"><div class="eq">F′ = F + η(y − p)<br>p = σ(F)</div><div class="lookup-term js"><button type="button" aria-pressed="false" data-term="The function 1/(1 + exp(−z)) maps a real score into the open unit interval. Its derivative is σ(z)(1 − σ(z)).">Sigmoid</button> <span class="gloss">Select the term for its definition.</span></div></div>
  <p>At F = 0 the probability is 1/2. With step size one add 1/2. Now σ(0.5) ≈ 0.622 and surprise falls from 1 to about 0.684 bits. The next correction is about 0.378.</p></details>
@@ -123,6 +126,7 @@
  <p>Differentiating logistic loss in natural logs with respect to F gives p − y. The tree fits its negative. We report cost in bits by dividing by ln 2. With multiple cases a leaf can estimate their mean residual. Training error may fall while error on new fruit rises.</p></details>
  <p class="concept">Glossary · <a href="../mathematica/#voce-sigmoide">Sigmoid · σ(z)</a></p>
  </section>
+
 
  <section id="verifica"><h2>Test your understanding</h2>
  <div class="quiz" data-hint="Look for equal distances.">

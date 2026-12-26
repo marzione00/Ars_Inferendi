@@ -103,7 +103,8 @@
           <div class="strip">Una parola dopo l’altra <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Aumenta la distanza dal soggetto. Segui il valore che passa da una casella alla successiva e confronta la fiducia nel verbo corretto a distanze diverse. <a href="../#rnn">Apri il laboratorio separato</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bit</span> Una traccia piccola significa poca informazione?</summary><p>Due stati +0,001 e −0,001 distinguibili ed equiprobabili codificano ancora un bit. Arrotondali a due decimali. Entrambi diventano zero e quel bit scompare.</p><p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 8</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · cap. 15</a></p></details><!-- /misure -->
         <details data-depth="2" open><summary>Come leggere lo stato in bit</summary>
         <p>Usiamo la sigmoide del capitolo sulla serra per convertire <i>3h</i> nella probabilità del plurale. Il singolare riceve la probabilità rimanente. Con «cani» il verbo corretto è «abbaiano», perciò la sua sorpresa è −log₂ σ(3h).</p>
         <div class="sheet"><table>
@@ -129,7 +130,8 @@
           <div class="strip">Sei passaggi all’indietro <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Confronta i due fattori. Poi limita la norma del gradiente finale a uno. Distingui la grandezza del segnale calcolato da quella che arriverà all’aggiornamento dei pesi. <a href="../#bptt">Apri il laboratorio separato</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bit</span> Un gradiente dimezzato perde un bit?</summary><p>Dopo sei fattori 1/2 la sensibilità è 1/64. Questo è un rapporto fra derivate. Per misurare memoria predittiva confronta la sorpresa con e senza l’indizio remoto.</p><p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 44</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · cap. 15</a></p></details><!-- /misure -->
         <details data-depth="2" open><summary>Una moltiplicazione ripetuta</summary>
         <p>Con una derivata finale pari a uno, risalendo sei passaggi il risultato è il prodotto dei sei fattori locali.</p>
         <div class="eq">0,6⁶ ≈ 0,0467<br>1,6⁶ ≈ 16,7772</div>
@@ -152,7 +154,8 @@
           <div class="strip">Le porte della cella <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Confronta la cancellazione della memoria con l’uscita nascosta. Leggi separatamente c e h. Prova poi a scrivere un indizio concorrente e osserva che cosa accade alla previsione. <a href="../#lstm">Apri il laboratorio separato</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bit</span> La porta dimentica il 10% dei bit?</summary><p>Con f = 0,9 e nessuna nuova scrittura, dopo dieci passi resta il 35% circa dell’ampiezza. Per contare i bit chiedi quanti stati iniziali sono ancora distinguibili alla precisione scelta.</p><p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 8</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · cap. 15</a></p></details><!-- /misure -->
         <details data-depth="2" open><summary>Quattro passi senza scrivere</summary>
         <p>Partiamo da c = 1. Se la proposta è zero, ogni passo conserva il 95% della memoria precedente. Dopo quattro passi resta 0,95⁴ ≈ 0,815. Con la porta di uscita a 0,9 lo stato esposto vale 0,9 × tanh(0,815) ≈ 0,605. La probabilità del plurale arriva a circa 0,860 e la sorpresa scende a 0,218 bit rispetto ai 0,507 della prima rete alla stessa distanza.</p>
         <p>Se blocchiamo soltanto l’uscita a zero otteniamo h = 0 e le due forme diventano equiprobabili. La memoria può essere ancora presente. Riaprendo l’uscita potremmo tornare a usarla.</p>
@@ -167,7 +170,8 @@
           <div class="strip">Una memoria più compatta <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Confronta i casi in cui azzeri r oppure z. Individua il percorso che resta disponibile per la traccia del soggetto e misura il costo del plurale. <a href="../#gru">Apri il laboratorio separato</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bit</span> Una media conserva la provenienza?</summary><p>Mescola a metà vecchio stato e candidato. Le coppie (0, 1) e (1, 0) producono entrambe 1/2. Se sono equiprobabili, l’uscita lascia un bit di dubbio sull’ordine.</p><p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 8</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · cap. 15</a></p></details><!-- /misure -->
         <details data-depth="2" open><summary>La prima parola neutra</summary>
         <p>Con h iniziale uguale a 1, r = 0,5 e z = 0,8, la proposta vale tanh(0,5) ≈ 0,462. Il nuovo stato è una media pesata.</p>
         <div class="eq">h′ = z h + (1 − z) tanh(rh)<br>≈ 0,8 × 1 + 0,2 × 0,462 ≈ 0,892</div>
@@ -186,7 +190,8 @@
           <div class="strip">Dal nome al colore e ritorno <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Prova «cane nero» e «cane bianco». Confronta i riassunti quando la traccia del colore viene conservata o eliminata. In quale punto le due frasi diventano indistinguibili? <a href="../#encoder">Apri il laboratorio separato</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bit</span> Quando un riassunto è sufficiente?</summary><p>Se due colori equiprobabili condividono il nome, il nome da solo lascia un bit sul colore. Un codice che conserva anche il colore elimina quel bit. La sufficienza dipende dalla domanda.</p><p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 8</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · cap. 15</a></p></details><!-- /misure -->
         <p>Se entrambi gli ingressi producono lo stesso riassunto e il decoder non riceve altri indizi, deve assegnare le stesse probabilità alle prime parole. Con i due colori equiprobabili, la scelta migliore costa in media un bit. Il secondo termine «dog» è invece certo nel nostro archivio. Questa volta abbiamo davvero perso una distinzione.</p>
       </section>
       <section id="attenzione">
@@ -197,7 +202,8 @@
           <div class="strip">Il soggetto e un nome concorrente <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Torniamo al plurale. Il primo indizio lo favorisce, il secondo è neutro e il terzo suggerisce il singolare. Togli il primo e controlla se i pesi degli altri restano uguali. <a href="../#additiva">Apri il laboratorio separato</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bit</span> Come confronti due allineamenti?</summary><p>Due pesi 1/2 e 1/2 danno un bit sulla posizione. Con 0,9 e 0,1 scendi a 0,469 bit. Per giudicare la traduzione misura separatamente la probabilità della parola giusta.</p><p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 8</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · cap. 15</a></p></details><!-- /misure -->
         <details data-depth="2" open><summary>Tre appunti e una richiesta</summary>
         <p>Per tenere i conti brevi fissiamo la richiesta a zero. Usiamo come chiavi e come valori gli stessi tre numeri +1, 0 e −1. I punteggi sono le tangenti iperboliche delle chiavi. Con la softmax otteniamo prima i pesi esponenziali, circa 2,142, 1 e 0,467. Dividendo per la loro somma assegniamo circa 0,593, 0,277 e 0,129 alle tre posizioni.</p>
         <div class="eq">h ≈ 0,593 × 1 + 0,277 × 0 − 0,129 ≈ 0,464</div>

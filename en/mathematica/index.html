@@ -88,6 +88,7 @@
  <div class="playground js"></div>
  <figcaption>Predict the most likely count before stepping forward. Then set the number of blue balls to five.</figcaption>
  </figure>
+ <details class="bit-note"><summary><span>In bits</span> What is lost by counting successes alone?</summary><p>Two fair independent tosses give two bits. Head count has probabilities 1/4, 1/2, 1/4 and entropy 1.5 bits. With exactly one head you forgot the order.</p><p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 2</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · ch. 2</a></p></details>
  <details data-depth="2" open><summary>Work through the calculation</summary>
  <div class="formula-box"><div class="eq">P(X = 1) = p(1 − p) + (1 − p)p</div><div class="lookup-term js"><button type="button" aria-pressed="false" data-term="Weight between zero and one assigned to an event. Mutually exclusive exhaustive outcomes share total mass one.">Probability</button> <span class="gloss">Select the term for its definition.</span></div></div>
  <p>With replacement and mixing, blue followed by gold has probability 0.3 × 0.7. The reverse order also gives 0.21. The cases are mutually exclusive, so we add them to get 0.42. No blues has probability 0.49 and two blues 0.09.</p></details>
@@ -104,6 +105,7 @@
  <div class="playground js"></div>
  <figcaption>Keep the first microphone at 2. When does the difference vanish?</figcaption>
  </figure>
+ <details class="bit-note"><summary><span>In bits</span> Do sum and difference preserve the data?</summary><p>From s = a + b and d = a − b recover a = (s + d)/2 and b = (s − d)/2. For discrete inputs without rounding, residual uncertainty is zero. Try keeping only s.</p><p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 8</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · ch. 7</a></p></details>
  <details data-depth="2" open><summary>Work through the calculation</summary>
  <div class="formula-box"><div class="eq">A = [[1, 1], [1, −1]]<br>Ax = (2 + b, 2 − b)ᵀ</div><div class="lookup-term js"><button type="button" aria-pressed="false" data-term="Ordered coordinates. A dot product multiplies matching entries and adds the products.">Vector</button> <span class="gloss">Select the term for its definition.</span></div></div>
  <p>With b = 1, the dot product of the second row with the column is 1 × 2 + (−1) × 1 = 1. The first row gives 3. A dense layer also computes one dot product per neuron.</p></details>
@@ -120,6 +122,7 @@
  <div class="playground js"></div>
  <figcaption>Compare 1 and 5. They have the same loss. Watch the slope of the tangent.</figcaption>
  </figure>
+ <details class="bit-note"><summary><span>In bits</span> What if you change logarithm base?</summary><p>Dividing a loss in nats by ln 2 gives bits. The gradient also grows by a factor of about 1.443. Reduce the step by the same factor for the same SGD update.</p><p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 44</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · ch. 8</a></p></details>
  <details data-depth="2" open><summary>Work through the calculation</summary>
  <div class="formula-box"><div class="eq">[L(w + ε) − L(w)] / ε = w − 3 + ε/2</div><div class="lookup-term js"><button type="button" aria-pressed="false" data-term="Local rate of change of loss with respect to weight. It can vanish at a maximum too.">Derivative</button> <span class="gloss">Select the term for its definition.</span></div></div>
  <p>Expand the square and cancel matching terms. As ε approaches zero, w − 3 remains. At one the derivative is −2. At five it is +2. With several weights, collect the partial derivatives into a vector, the gradient.</p></details>
@@ -136,6 +139,7 @@
  <div class="playground js"></div>
  <figcaption>Try η = 1, then 2 and finally 2.5. Watch where you land.</figcaption>
  </figure>
+ <details class="bit-note"><summary><span>In bits</span> Does a big step always improve the code?</summary><p>If the parabola represents an excess cost of four bits, η = 1/2 leaves one. With η = 2 all four remain. Watch the distance from the minimum after the jump.</p><p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 44</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · ch. 8</a></p></details>
  <details data-depth="2" open><summary>Work through the calculation</summary>
  <div class="formula-box"><div class="eq">w′ = w − η(w − 3)<br>L(w′) = (1 − η)² L(w)</div><div class="lookup-term js"><button type="button" aria-pressed="false" data-term="Vector of partial derivatives. When nonzero, its negative points along steepest local descent in Euclidean geometry.">Gradient</button> <span class="gloss">Select the term for its definition.</span></div></div>
  <p>Starting at 1 with η = 1.5 gives 4. You overshoot the minimum but cost falls from 2 to 0.5. The error changes sign and its magnitude halves.</p></details>
@@ -152,6 +156,7 @@
  <div class="playground js"></div>
  <figcaption>Add one question. How much does the initial number of drawers grow?</figcaption>
  </figure>
+ <details class="bit-note"><summary><span>In bits</span> Why a logarithm?</summary><p>Two questions that each halve the possibilities leave a quarter of the cases. The logarithm turns the product 1/2 × 1/2 into the sum of costs 1 + 1 bits.</p><p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 2</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · ch. 6</a></p></details>
  <details data-depth="2" open><summary>Work through the calculation</summary>
  <div class="formula-box"><div class="eq">I(pq) = −log₂(pq) = I(p) + I(q)</div><div class="lookup-term js"><button type="button" aria-pressed="false" data-term="Ideal bit cost of an outcome given probability p by a model. For p = 1/8 it is three.">Surprise</button> <span class="gloss">Select the term for its definition.</span></div></div>
  <p>Choosing one of eight costs three bits. A second choice among four costs two. One equiprobable pair among 32 costs five bits. The logarithm turns products into sums.</p></details>
@@ -168,6 +173,7 @@
  <div class="playground js"></div>
  <figcaption>Set the rain count to zero and compare forecasts for an unexpected shower.</figcaption>
  </figure>
+ <details class="bit-note"><summary><span>In bits</span> Do zero successes imply zero probability?</summary><p>After zero successes out of eight with a uniform prior, the next success has probability 1/10. If it happens you pay 3.32 bits. Raw frequency would give infinite cost.</p><p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 3</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · ch. 4</a></p></details>
  <details data-depth="2" open><summary>Work through the calculation</summary>
  <div class="formula-box"><div class="eq">(p | k) ∼ Beta(k + 1, 9 − k)<br>E[p | k] = (k + 1)/10</div><div class="lookup-term js"><button type="button" aria-pressed="false" data-term="Update the initial weight of each hypothesis by multiplying by the likelihood and normalizing.">Posterior distribution</button> <span class="gloss">Select the term for its definition.</span></div></div>
  <p>Start with a uniform density on [0, 1]. With six rainy days the posterior density is proportional to p⁶(1 − p)². Its mean is 7/10. Rain tomorrow would cost about 0.515 bits.</p></details>
@@ -264,6 +270,7 @@
  <summary>Retrieval-augmented generation · <code>RAG</code></summary>
  <p>Adds selected passages from a collection to the context. The answer still needs checking against relevant evidence. <a href="../assistente/#confronto">See example</a></p></details></div>
  </section>
+
  <section id="verifica"><h2>Test your understanding</h2>
  <div class="quiz" data-hint="Halve until one remains.">
  <h3>1 · Recognize</h3>

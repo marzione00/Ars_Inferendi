@@ -1,3 +1,4 @@
+import { experiments } from '../misure/indice.js';
 import { attach, stop } from '../player.js';
 import { reader } from '../lettura.js';
 import { zoom } from '../diagrammi.js';
@@ -22,9 +23,9 @@ function inspect(panel, { measures }, pos) {
       ? t('Esito nascosto', 'Outcome hidden')
       : fmt(before.loss) + ' bit' + (pos === 5 ? ' → ' + fmt(after.loss) + ' bit' : '');
 }
-const extras = { ...models, ...maths, neuroni: { ...network, inspect } };
+const extras = { ...experiments, ...models, ...maths, neuroni: { ...network, inspect } };
 for (const el of document.querySelectorAll('.lab')) {
-  const key = el.dataset.lesson;
+  const key = el.dataset.lesson ?? el.dataset.deep;
   attach(el, Object.hasOwn(extras, key) ? extras[key] : undefined);
 }
 zoom(document);

@@ -110,7 +110,8 @@
           <div class="strip">The window on the text <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Widen the context from zero to three words. When does “abbaiano” disappear from the possible endings for the singular subject? Check the denominator at that step. <a href="../#ngrammi">Open the standalone lab</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bits</span> How much does the last word help?</summary><p>If a verb rises from 1/8 to 1/2 after the noun you save two bits on that case. With true probabilities the mean saving over all pairs is mutual information.</p><p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 8</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · ch. 15</a></p></details><!-- /misure -->
         <details data-depth="2" open><summary>When an extra word is worth a bit</summary>
         <p>Here are the ideal costs for “abbaia”. The base-two logarithm tells us how many bits each prediction costs.</p>
         <div class="sheet"><table>
@@ -137,7 +138,8 @@
           <div class="strip">A share for “corre” <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Start with no pseudocounts. Add one to each entry. Does the gain for “corre” make up for the extra cost of familiar words? <a href="../#smoothing">Open the standalone lab</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bits</span> What does leaving a door open cost?</summary><p>Giving an unseen outcome 1% limits its surprise to 6.64 bits. Scaling all previous probabilities by 0.99 adds about 0.0145 bits to each old outcome.</p><p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 3</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · ch. 4</a></p></details><!-- /misure -->
         <details data-depth="2" open><summary>Where does the probability come from?</summary>
         <p>With α = 1 the total count is nine. Each familiar verb gets two counts and “corre” gets one. Each familiar verb gives up 1/4 − 2/9 = 1/36 of its probability. Together they free exactly 1/9 for the new verb.</p>
         <p>Very large pseudocounts would make all five verbs nearly equally likely. To choose the amount of smoothing, measure the cost on separate validation sentences.</p>
@@ -151,7 +153,8 @@
           <div class="strip">Characters become blocks <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>In “cane cani cane”, both “c a” and “a n” occur three times. Break the tie by choosing the first pair encountered. Follow two merges, then reconstruct the text without inserting extra spaces. <a href="../#bpe">Open the standalone lab</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bits</span> Do fewer tokens mean fewer bits?</summary><p>Ten two-bit tokens cost as much as five four-bit tokens. Compare total bits on identical text and include the dictionary if the recipient lacks it.</p><p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 5</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · ch. 6</a></p></details><!-- /misure -->
         <p>The first two mergers produce “ca” and then “can”. The method found a common part without knowing the grammar. It could also combine a space with a word. To use the method on new texts, the order of the fusions learned on the training texts is preserved.</p>
         <p>If a verb splits into two tokens, what does it cost to predict it? Suppose the first token has probability 1/2 and the second has conditional probability 1/4 given the first. The probability of that path is 1/8, so the costs add to 1 + 2 = 3 bits.</p>
       </section>
@@ -163,7 +166,8 @@
           <div class="strip">Choose a row <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Select “cani” and see which rows are multiplied by zero. Change the word and follow the sum. <a href="../#matrici">Open the standalone lab</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bits</span> Do two indices remain distinguishable?</summary><p>Choose between two equally likely indices. The one-hot vector reveals one bit about the choice. If the two rows of E match, the output vector reveals zero bits.</p><p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 8</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · ch. 7</a></p></details><!-- /misure -->
         <details data-depth="2" open><summary>Matrix multiplication by hand</summary>
         <p>A matrix is a table of numbers. Give the three tokens the rows (1, 0), (1, 1) and (0, 1). Multiply each row by the corresponding entry of the one-hot vector and add the results.</p>
         <div class="eq">(0, 1, 0) E<br>= 0 × (1, 0) + 1 × (1, 1) + 0 × (0, 1)<br>= (1, 1)</div>
@@ -178,7 +182,8 @@
           <div class="strip">The duplicate in the archive <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Compare the cost of the verb when the test sentence is also present among the examples and when it is excluded. The model uses the same rule in both cases. <a href="../#duplicati">Open the standalone lab</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bits</span> How many fresh examples do you really have?</summary><p>Two exact copies of a random document X have joint entropy H(X), since H(X|X) = 0. If one enters the test set, the score may reward recall.</p><p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 8</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · ch. 4</a></p></details><!-- /misure -->
         <p>Without the test sentence, the probability is (0 + 1)/(3 + 10) = 1/13. With the copy, it becomes (1 + 1)/(4 + 10) = 1/7. The cost falls from 3.700 to 2.807 bits because part of the answer leaked into the training data.</p>
       </section>
       <section id="costo">
@@ -189,7 +194,8 @@
           <div class="strip">Cost of the whole line <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Compare predictions with and without context. Look at how much the first token costs, then look for the word the context helps the most. <a href="../#perplessita">Open the standalone lab</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bits</span> From eight to four, what did you gain?</summary><p>Halving perplexity saves one bit per token. Over a thousand tokens that saves a thousand ideal bits. Keep text, vocabulary and tokenisation fixed.</p><p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 4</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · ch. 6</a> · <a href="https://probml.github.io/pml-book/book2.html">Murphy II · ch. 22</a></p></details><!-- /misure -->
         <details data-depth="2" open><summary>The same line in two units of measurement</summary>
         <p>With one pseudocount for each of the ten words, the initial probability of “il” is 3/30. The trigram model then uses one preceding word and, as soon as possible, two. The remaining probabilities are 3/12, 3/12, 3/12 and 2/14.</p>
         <div class="sheet"><table>

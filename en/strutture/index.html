@@ -125,7 +125,8 @@
           <div class="strip">Splitting the fruit <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Both 6 and 8 cm give about 0.549 bits. With majority voting in each leaf, the first cut misses the 8 cm apple and the second misses the 7 cm pear. <a href="../#alberi">Open the standalone lab</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bits</span> Is one pure leaf enough?</summary><p>Take eight examples, four per class. Isolating a single positive leaves seven examples split 3 to 4. Gain is 1 − (7/8)H₂(3/7) ≈ 0.138 bits. Weight each leaf by its frequency.</p><p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 8</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · ch. 18</a></p></details><!-- /misure -->
         <p>The first question is the root of a tree. The answers lead to two branches. If we stop here, the endpoints are called leaves. We could also ask a second question in the branch above six centimetres.</p>
         <p>Split that branch at eight centimetres. Only pears remain above eight. At seven and eight we have one pear and one apple. One more cut fits today’s basket perfectly. Will the tree still work tomorrow?</p>
         <figure class="panel compare" data-demo="strutture">
@@ -156,7 +157,8 @@
           <div class="strip">The two pickup points <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Start at 1 and 4 km, then at 6 and 10. The final costs are about 10.67 and 14.5 km² respectively. Both solutions are stable. Why do the updates stop? <a href="../#gruppi">Open the standalone lab</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bits</span> What does a cluster name cost?</summary><p>With four equally likely groups the label costs two bits. Double the centres and keep equal frequencies and it costs three. To justify the choice also account for encoding the centres and residuals.</p><p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 22</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · ch. 21</a></p></details><!-- /misure -->
         <details data-depth="3"><summary>Why the cost goes down and where it can stop</summary>
         <p>Holding the centres still, assigning each point to the nearest separately minimizes each term of the sum. Keeping the assignments fixed, choosing the averages minimizes the cost of each non-empty group. Neither trade increases the cost.</p>
         <p>With the initial centres 6 and 10, the first four houses form a group of average 3. The other two averaged 9.5. The new frontier is 6.25. No house changes group. To really improve we should allow a centre and assignments to change together.</p>

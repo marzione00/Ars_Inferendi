@@ -67,7 +67,8 @@
           <a href="#allenamento">How were the weights found?</a>
           <a href="#scelta">Who decides the next word?</a>
           <a href="#limiti">One sentence too many</a>
-          <a href="#verifica">Test the ideas</a>
+          <!-- misure --><a href="#contesto">The cost of forgetting the subject</a>
+          <!-- /misure --><a href="#verifica">Test the ideas</a>
           <a href="../mathematica/">Mathematica</a>
           <a href="../mathematica/#glossario">Glossary</a>
           <a href="#letture">Further reading</a>
@@ -116,7 +117,8 @@
           <div class="strip">The model lexicon <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>The singular and the plural have different identifiers. Try “lupo” too. If you replace “lupo” with “volpe” (fox), what part of the string will be lost? <a href="../#lessico">Open the standalone lab</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bits</span> How much does an index cost?</summary><p>For 26 symbols a fixed field needs five bits. A uniform model costs an ideal log₂ 26 ≈ 4.70 bits per symbol. Six unused binary codes help explain the gap.</p><p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 5</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · ch. 15</a></p></details><!-- /misure -->
         <p>The sequence “il cane del vicino” becomes 0, 2, 3, 6, 19. The number 19 identifies “vicino”. It does not imply that it is nineteen times more important than the beginning. It is the address of the line to read in a table.</p>
       </section>
       <section id="bersaglio">
@@ -126,7 +128,8 @@
           <div class="strip">The shifted row <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>The first position sees only the start symbol. The full stop is the last token to predict. At “vicino” the network still has to guess the verb. <a href="../#bersagli">Open the standalone lab</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bits</span> Does the full stop count?</summary><p>If a full stop after the verb has probability 1/4, skipping it artificially saves two bits. Fix the scored tokens in advance and keep them identical in comparisons.</p><p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 6</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · ch. 15</a> · <a href="https://probml.github.io/pml-book/book2.html">Murphy II · ch. 22</a></p></details><!-- /misure -->
         <p>To save work we put multiple words in the same calculation. Each position receives a different mask. Hidden answers are available to measure errors, while the attention of each line stops before its target. During this measure we always provide the correct prefix, even if the previous prediction was wrong.</p>
         <details data-depth="2" open><summary>Why add up the surprises</summary>
         <p>Break down the probability of the sentence as a product of conditional probabilities. The logarithm turns the product into a sum. We include the point and treat the start signal as already known.</p>
@@ -142,7 +145,8 @@
           <div class="strip">The journey of the last position <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Observe how the first coordinate changes and where the 26 possibilities appear. The colours are relative to the scale of each step. To compare two lines use the numeric values. <a href="../#forward">Open the standalone lab</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bits</span> If all scores rise, does prediction improve?</summary><p>Add 10 to every logit. Softmax numerator and denominator scale by the same factor. Probabilities and bit cost stay the same.</p><p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 44</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · ch. 15</a></p></details><!-- /misure -->
         <details data-depth="2" open><summary>Reconstruct the score of “abbaia”</summary>
         <p>Return to the singular example and open “Reconstruct a logit from 32 weights”. The first coordinate is about 1.98028. The first weight connecting it to “abbaia” is 0.43854. Their product contributes about 0.86844.</p>
         <div class="eq">z(abbaia) = ∑ᵢ hᵢ Uᵢ,₄ ≈ 7.02793</div>
@@ -170,7 +174,8 @@
           <div class="strip">Five more updates, in the browser <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Choose a single sentence. The loss on the sentence goes from about 1.275 to 0.227 bits per token. Validation worsens from 1.285 to 1.508. Change group and check if it still happens. <a href="../#addestramento">Open the standalone lab</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bits</span> What changed after five steps?</summary><p>Subtract final from initial loss on the same test tokens. Saving half a bit per token multiplies the geometric mean probability assigned to answers by √2.</p><p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 41</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · ch. 8</a></p></details><!-- /misure -->
         <figure class="panel readings" id="confronto" data-study="addestramento">
           <div class="strip">What happens to sentences kept aside?</div>
           <p>Start from the same weights and take five steps. Measure the cost on the same four validation sentences. Before the updates it is 1.285 bits per token.</p>
@@ -200,7 +205,8 @@
           <div class="strip">Same draw, different rules <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>After “il cane” there are more plausible continuations. Keep point 0.42 fixed. Compare the probability assigned by the model to the one used for the extraction. <a href="../#campionamento">Open the standalone lab</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bits</span> What is the risk of dropping a candidate?</summary><p>If you keep two words and the actual one ranks third, the new distribution gives it zero probability. Its surprise is infinite. Distinguish the sampling rule from the model being scored.</p><p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 2</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · ch. 15</a> · <a href="https://probml.github.io/pml-book/book2.html">Murphy II · ch. 22</a></p></details><!-- /misure -->
         <details data-depth="2" open><summary>Temperature and filters</summary>
         <p>Divide the logits by a positive temperature before softmax. Below one, differences grow. Above one, they shrink. Top-k keeps the k highest-scoring tokens. Top-p keeps the shortest list, sorted by decreasing probability, that reaches the requested mass. Renormalise after filtering.</p>
         <p>The lab reuses the draw so you can repeat the experiment. Move the slider before each new word to try another draw. The reported cost in bits always refers to the original model.</p>
@@ -213,11 +219,28 @@
           <div class="strip">The answer and the counter-proof <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Select the prefix with two modifiers, “il cane dei vicini del vicino”. This extra example is separate from the four test sentences. <a href="../#completa">Open the standalone lab</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bits</span> Is getting the verb right enough?</summary><p>A correct verb at 0.51 or 0.99 counts as the same success. The first costs about 0.97 bits, the second 0.0145. Check confident errors too.</p><p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 6</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · ch. 15</a> · <a href="https://probml.github.io/pml-book/book2.html">Murphy II · ch. 22</a></p></details><!-- /misure -->
         <p>The tiny GPT ranked the correct verb first in all four test sentences. Across all their tokens, the mean cost was about 1.578 bits per token. In the extra, longer sentence the model favours a full stop before the verb. It assigns “abbaia” a probability of about 0.00359, costing <strong>8.122 bits</strong>. Even the trigram pays less here, about 4.807 bits.</p>
         <p>Perhaps the network has learned that at a certain distance you often meet a point. To control it you need more evidence that changes length, order, and words separately. A single error suggests the hypothesis, but leaves the explanation open.</p>
       </section>
-      <section id="verifica">
+      <!-- misure --><section id="contesto" class="deep-lab">
+ <p class="eyebrow">Measurements in bits · 06 / 07 · GPT</p>
+ <h2>The cost of forgetting the subject</h2><p><strong>If the model sees only “del vicino”, what does choosing the verb cost?</strong></p><p>Try “il cane del vicino abbaia” and “i cani del vicino abbaiano” (the neighbour’s dog barks or dogs bark). Cover the subject. The last two visible words coincide. A reader given only those cannot adapt the prediction to grammatical number. Measure the price paid by the tiny GPT on its four test sentences.</p>
+ <p class="prompt">Select token 5 at T = 1. Compare five available tokens with two. Then lower temperature. Does a more confident prediction cost less on the actual word?</p>
+ <figure class="panel lab" data-deep="contesto">
+ <div class="strip">Experiment <span class="position"></span></div>
+ <div class="deep-still"><p>Default example · final step</p><svg role="img" aria-label="How many equivalent choices? · Perplexity is the size of a uniform vocabulary with the same average cost. It can be fractional and even exceed vocabulary size if the model places little probability on actual outcomes." viewBox="0 0 520 230"><g><text x="260" y="42" text-anchor="middle" font-family="var(--sans)" font-size="22" font-weight="600" fill="var(--ink)">From bits to perplexity</text><path d="M22 85L28 81.5L170.7 81.5L164.7 85Z" fill="var(--raised)" stroke="var(--cyan)" stroke-width="1.15"/><path d="M164.7 85L170.7 81.5L170.7 179.5L164.7 183Z" fill="var(--deep)" stroke="var(--cyan)" stroke-width="1.15"/><path d="M22 85L164.7 85L164.7 183L22 183Z" fill="var(--surface)" stroke="var(--cyan)" stroke-width="1.45"/><text x="93.33333333333333" y="124" text-anchor="middle" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--cyan)">Σ S</text><text x="93.33333333333333" y="158" text-anchor="middle" font-family="var(--sans)" font-size="22.923976608187136" font-weight="600" fill="var(--ink)">14.862 bit</text><path d="M164.66666666666666 134 L188.66666666666666 134" stroke="var(--cyan)" stroke-width="3" fill="none"/><path d="M188.7 85L194.7 81.5L337.3 81.5L331.3 85Z" fill="var(--raised)" stroke="var(--cyan)" stroke-width="1.15"/><path d="M331.3 85L337.3 81.5L337.3 179.5L331.3 183Z" fill="var(--deep)" stroke="var(--cyan)" stroke-width="1.15"/><path d="M188.7 85L331.3 85L331.3 183L188.7 183Z" fill="var(--surface)" stroke="var(--cyan)" stroke-width="1.45"/><text x="260" y="124" text-anchor="middle" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--cyan)">÷ 6</text><text x="260" y="158" text-anchor="middle" font-family="var(--sans)" font-size="24" font-weight="600" fill="var(--ink)">2.477</text><path d="M331.3333333333333 134 L355.3333333333333 134" stroke="var(--gold)" stroke-width="3" fill="none"/><g class="signal" data-dx="24" data-dy="0"><circle cx="331.3333333333333" cy="134" r="6" fill="var(--gold)"/></g><path d="M355.3 85L361.3 81.5L504 81.5L498 85Z" fill="var(--raised)" stroke="var(--gold)" stroke-width="1.15"/><path d="M498 85L504 81.5L504 179.5L498 183Z" fill="var(--deep)" stroke="var(--gold)" stroke-width="1.15"/><path d="M355.3 85L498 85L498 183L355.3 183Z" fill="var(--surface)" stroke="var(--gold)" stroke-width="1.45"/><text x="426.66666666666663" y="124" text-anchor="middle" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--gold)">2ᴸ</text><text x="426.66666666666663" y="158" text-anchor="middle" font-family="var(--sans)" font-size="24" font-weight="600" fill="var(--ink)">5.567</text></g></svg><p>L = 2.477 bit/token · PPL = 5.5674</p></div>
+ <div class="playground js"></div>
+ <figcaption class="js"><span>Compare cases</span> <div class="tools"><button type="button" data-preset>5 token</button><button type="button" data-preset>2 token</button><button type="button" data-preset>2 token · T = ½</button></div></figcaption>
+ </figure>
+ <details data-depth="2" open><summary>Work it out by hand</summary><p>To evaluate a sentence we reveal the true word after every prediction, even when the model would have chosen differently. This is teacher forcing. With two tokens of history in the first sentence the model expects about 3.10 bits of surprise at the verb but pays about 7.37 bits on “abbaia”. The first is a mean over its guesses and the second the cost of an observation.</p></details>
+ <details data-depth="3"><summary>Derivation and limits</summary><div class="eq">L = −(1/n) Σ_t log₂ Q(xₜ | Bₜ) · PPL = 2ᴸ<br>H(Y|B) − H(Y|A,B) = I(Y;A|B)</div><p>Bₜ is the visible context at step t. Let A be distant history, B recent history and Y the next token. With true distributions the average cost reduction is conditional mutual information. Approximate models add differences in KL from the true conditionals. Each cut also resets positions. On these sentences the result is an empirical loss difference, which can even change sign.</p></details>
+ <details class="bit-note"><summary><span>Your turn</span> How much of the sentence penalty comes from the verb?</summary><p>In the first sentence at T = 1 the sum rises from about 9.93 to 14.86 bits. Compare the fifth pair of bars with the full stop. The verb costs about 7.32 extra bits and the full stop 0.89 extra. But the fourth word saves 3.28 bits. The net increase is about 4.93 bits.</p></details>
+ <p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 4, 8</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · ch. 15</a> · <a href="https://probml.github.io/pml-book/book2.html">Murphy II · ch. 22</a></p>
+ <p><a href="../scala/#bilancio">Next measurement · LLM → Counting weights and words together</a></p>
+ </section>
+      <!-- /misure --><section id="verifica">
         <h2>Test the ideas</h2>
         <p>Explain your reasoning before choosing an answer. If you get stuck, use the hint or open the worked solution.</p>
         <div class="quiz" data-hint="Compare the two staggered files.">

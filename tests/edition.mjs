@@ -72,8 +72,14 @@ function summarize(id, control, simulate, extended = false) {
 const { network } = await import('../assets/atlante/rete.js');
 const { models } = await import('../assets/atlante/modelli.js');
 const { maths } = await import('../assets/atlante/matematica.js');
+const { experiments } = await import('../assets/misure/indice.js');
 result.extra = {};
-for (const [id, { control, run }] of Object.entries({ neuroni: network, ...models, ...maths })) {
+for (const [id, { control, run }] of Object.entries({
+  neuroni: network,
+  ...models,
+  ...maths,
+  ...experiments,
+})) {
   result.extra[id] = summarize(id, control, run, true);
 }
 process.stdout.write(JSON.stringify(result));

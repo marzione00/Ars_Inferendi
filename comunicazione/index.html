@@ -111,7 +111,8 @@
           <div class="strip">Tre copie sul filo <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Con una sola inversione arriva 011 e il voto restituisce 1. Con due inversioni arriva 010 e il voto restituisce 0. Qui scegli gli errori a mano per studiare che cosa può accadere. <a href="../#canale">Apri il laboratorio separato</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bit</span> Perché ripetere costa?</summary><p>Tre copie portano un solo bit utile ogni tre usi del canale. Con errori indipendenti al 10%, il voto riduce l’errore al 2,8%. Se il disturbo inverte sempre le copie insieme, il voto non migliora nulla.</p><p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 9</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · cap. 6</a></p></details><!-- /misure -->
         <details data-depth="2" open><summary>Distanza fra parole binarie</summary>
         <p>Conta le posizioni in cui due parole della stessa lunghezza differiscono. Questo numero è la distanza di Hamming. La distanza fra 000 e 111 è tre. Ciascuna parola ha tre vicine a distanza uno.</p>
         <div class="sheet"><table>
@@ -150,7 +151,8 @@
           <div class="strip">Il motore e la spia <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Scegli 10%, poi 50%, infine 100%. Con il 10% di inversioni, fra venti letture positive rappresentative trovi diciotto motori accesi e due spenti. All’altro estremo la lettura si interpreta al contrario. <a href="../#mutua">Apri il laboratorio separato</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bit</span> Un sensore sempre al contrario è inutile?</summary><p>Con un ingresso equo, una lettura sempre invertita lascia zero dubbi una volta nota la regola. Trasmette un bit. Un sensore che sbaglia a caso metà delle volte ne trasmette zero.</p><p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 8</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · cap. 6</a></p></details><!-- /misure -->
         <figure class="panel readings" id="confronto" data-study="mutua">
           <div class="strip">Quanto resta del bit iniziale?</div>
           <p>Con il motore acceso metà del tempo, ogni barra indica quanta incertezza toglie la spia, in media. Prima di fare i conti confronta il 10% con il 90%.</p>

@@ -73,7 +73,7 @@
     </aside>
  <article id="lettura">
  <noscript><p>Figures show the result for the default example. Enable JavaScript to change the inputs.</p></noscript>
- <nav data-machine aria-label="Choose a model"><a href="#neuroni">Neural network</a><a href="#bayes">Bayes</a><a href="#regressione">Regression</a><a href="#alberi">Decision tree</a><a href="#gruppi">K-means</a><a href="#cnn">CNN</a><a href="#attenzione">Transformer</a><a href="#completa">Tiny GPT</a></nav>
+ <nav class="bit-path" aria-label="Measurements in bits"><strong>Seven experiments in bits</strong><a href="../visione/#pooling" title="What does a CNN forget?">CNN</a><a href="../transformer/#ablazione" title="Switch off one head">Transformer</a><a href="../sintesi/#elbo" title="The price of the latent code">VAE</a><a href="../sintesi/#discriminatore" title="What does the judge know?">GAN</a><a href="../sintesi/#inversa" title="Going back with Bayes">Diffusion</a><a href="../gpt/#contesto" title="The cost of forgetting the subject">GPT</a><a href="../scala/#bilancio" title="Counting weights and words together">LLM</a></nav><nav data-machine aria-label="Choose a model"><a href="#neuroni">Neural network</a><a href="#bayes">Bayes</a><a href="#regressione">Regression</a><a href="#alberi">Decision tree</a><a href="#gruppi">K-means</a><a href="#cnn">CNN</a><a href="#attenzione">Transformer</a><a href="#completa">Tiny GPT</a></nav>
  <section id="neuroni" class="mode" data-index="neuroni">
  <h2>Neural network</h2><p>Two sensors report humidity and cloud cover on a scale from zero to one. The network predicts a probability of rain. Hold the sky fixed and change only the diary entry. Which way will the weights move?</p>
  <figure class="panel lab" data-lesson="neuroni">
@@ -91,7 +91,7 @@
  <p>The two rows of W are (1, −0.5) and (−1, 1.5). The hidden outputs meet weights v = (1.2, −0.8). The sigmoid σ turns a score z into 1/(1 + exp(−z)). Input x = (0.8, 0.4) gives p ≈ 0.602. A rainy day costs 0.732 bits. A step size of 0.5 reduces this to 0.621 bits.</p></details>
  <details data-depth="3"><summary>Derivation and limits</summary>
  <p>For binary cross-entropy in bits the output score derivative is δ = (p − y)/ln 2. Each final weight receives δhᵢ. The gradient for Wᵢⱼ is δ vᵢ hᵢ(1 − hᵢ)xⱼ. We use old values throughout the right side and subtract η times the gradient. This teaching network has no biases and takes one step on one example. Mean loss over many representative cases estimates cross-entropy.</p></details>
- <p><a href="../strati/">Read the chapter</a> · <a href="../mathematica/#glossario">Mathematical glossary</a></p>
+ <details class="bit-note"><summary><span>In bits</span> Can one sky yield two gradients?</summary><p>At 75% predicted rain a wet day costs 0.415 bits and a dry one 2. The correction changes sign with the diary. The true frequency determines each case’s weight in the mean.</p><p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 44</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · ch. 13</a></p></details><p><a href="../strati/">Read the chapter</a> · <a href="../mathematica/#glossario">Mathematical glossary</a></p>
  </section>
 <section id="bayes" class="mode" data-index="neuroni">
  <h2>Bayes</h2><p>Two ovens produce together 100 biscuits. A prepares 80 and breaks one in ten. B prepares 20 and breaks three out of ten. You randomly caught a broken biscuit. Is the most clumsy oven also the most likely culprit?</p>
@@ -106,7 +106,7 @@
  <p>The bar reads “knowing that”. Before the clue, the probability of A coincides with its production share. The likelihood is the probability of the damage if you know the oven. After the clue, compare only the broken biscuits. The result is the posterior probability.</p></details>
  <details data-depth="3"><summary>Derivation and limits</summary>
  <p>A probabilistic classifier uses observed clues to update the probability of each possible class.</p></details>
- <p><a href="../inferenza/">Read the chapter</a> · <a href="../mathematica/#glossario">Mathematical glossary</a></p>
+ <details class="bit-note"><summary><span>In bits</span> How much is a clue worth?</summary><p>If a defect is four times as likely under A as under B, multiply the odds A/B by four. On a log₂ scale add two bits of evidence. Starting at 1 to 8, you still only reach 1 to 2.</p><p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 3</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · ch. 2</a></p></details><p><a href="../inferenza/">Read the chapter</a> · <a href="../mathematica/#glossario">Mathematical glossary</a></p>
  </section>
 <section id="regressione" class="mode" data-index="neuroni">
  <h2>Regression</h2><p>A lab estimates the minutes it takes to pack x parcels. Assumes that each package takes minutes and that zero packs corresponds zero time. For two packages, observe a time of six minutes. With w equal to one he had two.</p>
@@ -121,7 +121,7 @@
  <p>ŷ is the prediction and y the measurement. Squaring makes large errors expensive. The gradient measures the slope of the loss with respect to the weight. The learning rate η controls the step size.</p></details>
  <details data-depth="3"><summary>Derivation and limits</summary>
  <p>This loss is in square minutes. To interpret it as an information cost we should choose a noise model and measurement accuracy. The next lesson starts directly from the odds.</p></details>
- <p><a href="../apprendimento/">Read the chapter</a> · <a href="../mathematica/#glossario">Mathematical glossary</a></p>
+ <details class="bit-note"><summary><span>In bits</span> When does a square become a bit cost?</summary><p>Assume Gaussian noise with fixed standard deviation σ. Relative to the centre, an error of one σ adds 1/(2 ln 2) ≈ 0.72 bits of relative cost. At two σ the extra cost quadruples.</p><p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 41</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · ch. 11</a></p></details><p><a href="../apprendimento/">Read the chapter</a> · <a href="../mathematica/#glossario">Mathematical glossary</a></p>
  </section>
 <section id="alberi" class="mode" data-index="neuroni">
  <h2>Decision tree</h2><p>You have to recognize apples and pears from a photograph. You can only measure the length in centimeters. One question divides the basket in two. In the new groups, is it easier to guess the fruit?</p>
@@ -136,7 +136,7 @@
  <p>For each group calculates the entropy of the proportions of apples and pears. Then it weighs each entropy with the fraction of fruits that ends up in that group. Gain is mutually empirical information between demand response and fruit type.</p></details>
  <details data-depth="3"><summary>Derivation and limits</summary>
  <p>A tree can repeat the search on each branch. The thresholds chosen on the training data must then be verified on new fruits.</p></details>
- <p><a href="../strutture/">Read the chapter</a> · <a href="../mathematica/#glossario">Mathematical glossary</a></p>
+ <details class="bit-note"><summary><span>In bits</span> Is one pure leaf enough?</summary><p>Take eight examples, four per class. Isolating a single positive leaves seven examples split 3 to 4. Gain is 1 − (7/8)H₂(3/7) ≈ 0.138 bits. Weight each leaf by its frequency.</p><p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 8</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · ch. 18</a></p></details><p><a href="../strutture/">Read the chapter</a> · <a href="../mathematica/#glossario">Mathematical glossary</a></p>
  </section>
 <section id="gruppi" class="mode" data-index="neuroni">
  <h2>K-means</h2><p>Six houses lie along a street. Each family uses the nearest pickup point. Each operator moves to the mean position of the houses served. Assignments may change after the move.</p>
@@ -151,7 +151,7 @@
  <p>The mean minimises the sum of squared distances. K-means alternates between assigning each house to its nearest centre and recalculating the means. Cost never increases, although different starting points can lead to different solutions.</p></details>
  <details data-depth="3"><summary>Derivation and limits</summary>
  <p>Cluster membership is hidden. In a probabilistic mixture, a house near a boundary can have a probability for each cluster. Here it gets just one assignment.</p></details>
- <p><a href="../strutture/#centri">Read the chapter</a> · <a href="../mathematica/#glossario">Mathematical glossary</a></p>
+ <details class="bit-note"><summary><span>In bits</span> What does a cluster name cost?</summary><p>With four equally likely groups the label costs two bits. Double the centres and keep equal frequencies and it costs three. To justify the choice also account for encoding the centres and residuals.</p><p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 22</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · ch. 21</a></p></details><p><a href="../strutture/#centri">Read the chapter</a> · <a href="../mathematica/#glossario">Mathematical glossary</a></p>
  </section>
 <section id="cnn" class="mode" data-index="neuroni">
  <h2>CNN</h2><p>A sensor photographs a window edge. The left side is dark and the right side bright. We want to detect a local change even as the window moves. A convolutional network can learn a small filter and reuse it at every location.</p>
@@ -166,7 +166,7 @@
  <p>Read six pixels per row, for instance 0 0 0 1 1 1. The filter [−1, +1] produces five differences, 0 0 1 0 0. All four rows are identical. The figure shows one output row. The coefficients are hand-picked.</p></details>
  <details data-depth="3"><summary>Derivation and limits</summary>
  <p>We use the cross-correlation convention common in neural networks, with no kernel flip. At stride one without padding, shifting an interior edge one column shifts the response. Adding constant brightness to the entire row has no effect on differences. Reconstruction also needs a starting level.</p></details>
- <p><a href="../visione/#cnn">Read the chapter</a> · <a href="../mathematica/#glossario">Mathematical glossary</a></p>
+ <details class="bit-note"><summary><span>In bits</span> Can the filter detect absolute brightness?</summary><p>Add a constant to all pixels without clipping. Differences stay fixed. Between two equally likely versions of a profile one bit of uncertainty about brightness remains.</p><p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 8</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · ch. 14</a></p></details><p><a href="../visione/#cnn">Read the chapter</a> · <a href="../mathematica/#glossario">Mathematical glossary</a></p>
  </section>
 <section id="attenzione" class="mode" data-index="neuroni">
  <h2>Transformer</h2><p>Self-attention uses a row of weights for each position. A triangular mask protects the future.</p>
@@ -181,7 +181,7 @@
  <p>Each output is a line of AV. A zero under mask is correct.</p></details>
  <details data-depth="3"><summary>Derivation and limits</summary>
  <p>A single accessible key receives the entire mass. With multiple keys you normalize each line separately.</p></details>
- <p><a href="../transformer/#riga">Read the chapter</a> · <a href="../mathematica/#glossario">Mathematical glossary</a></p>
+ <details class="bit-note"><summary><span>In bits</span> How many positions really count?</summary><p>Weights 1/2, 1/4, 1/4 have entropy 1.5 bits. That matches about 2.83 equally weighted positions. It does not say how many words the answer needs.</p><p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 8</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · ch. 15</a></p></details><p><a href="../transformer/#riga">Read the chapter</a> · <a href="../mathematica/#glossario">Mathematical glossary</a></p>
  </section>
 <section id="completa" class="mode" data-index="neuroni">
  <h2>Tiny GPT</h2><p>The model produces one distribution at a time. The selected token becomes part of the next context.</p>
@@ -196,8 +196,9 @@
  <p>Let's fix the expected response before we look at the generation. The fifth test is a case built out of the test.</p></details>
  <details data-depth="3"><summary>Derivation and limits</summary>
  <p>The text grows but the parameters remain the same. A very likely completion can be grammatically incomplete.</p></details>
- <p><a href="../gpt/#banco">Read the chapter</a> · <a href="../mathematica/#glossario">Mathematical glossary</a></p>
+ <details class="bit-note"><summary><span>In bits</span> Is getting the verb right enough?</summary><p>A correct verb at 0.51 or 0.99 counts as the same success. The first costs about 0.97 bits, the second 0.0145. Check confident errors too.</p><p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 6</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · ch. 15</a> · <a href="https://probml.github.io/pml-book/book2.html">Murphy II · ch. 22</a></p></details><p><a href="../gpt/#banco">Read the chapter</a> · <a href="../mathematica/#glossario">Mathematical glossary</a></p>
  </section>
+
 
  <section id="verifica"><h2>Test your understanding</h2>
  <div class="quiz" data-hint="Use a base-two logarithm.">

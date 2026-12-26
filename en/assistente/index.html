@@ -110,7 +110,8 @@
           <div class="strip">Only one parameter to correct <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Locate the token on which the loss is calculated. Here we update only a constant term that favors one time compared to the other. In a complete network many weights can receive a correction. <a href="../#sft">Open the standalone lab</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bits</span> What does a demonstration teach?</summary><p>Moving an answer from 25% to 50% saves one bit on that demonstration. Even a wrong demonstration lowers loss this way. Measure correctness separately.</p><p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 41</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · ch. 10</a></p></details><!-- /misure -->
         <details data-depth="2" open><summary>The limit of a single global preference</summary>
         <p>Let <i>b</i> be the score advantage of “9” over “10”. The probability of “9” is σ(b). At zero each answer costs one bit. If training raises the advantage to ln 3, the probability of “9” becomes 3/4 and that of “10” falls to 1/4.</p>
         <div class="eq">−log₂(3/4) ≈ 0.415 bits<br>−log₂(1/4) = 2 bits</div>
@@ -130,7 +131,8 @@
           <div class="strip">An adapter of rank one <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Start from the original matrix and change the scale of the update. The lab provides A and B so you can study their effect without retraining. <a href="../#lora">Open the standalone lab</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bits</span> How much does a correction cost?</summary><p>For a 100 × 100 matrix a rank-one change uses two 100-element vectors. At 16 bits this requires sending 3,200 bits given a shared base. You still need to evaluate loss.</p><p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 28</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · ch. 7</a></p></details><!-- /misure -->
         <details data-depth="3"><summary>How many parameters are saved?</summary>
         <p>A matrix W with <i>m</i> rows and <i>n</i> columns can hold <i>mn</i> trainable weights. With an intermediate width of <i>r</i>, A has <i>rn</i> weights and B has <i>mr</i>. The update BA has rank at most <i>r</i>. Its outputs combine just the <i>r</i> columns of B.</p>
         <p>In the 2 × 2 example the two factors together contain four numbers, just as many as the original matrix. For a square matrix of width 1,024 and a rank of 4, we train 8,192 numbers instead of 1,048,576. The frozen matrix still occupies memory.</p>
@@ -144,7 +146,8 @@
           <div class="strip">Reward with a constraint <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Compare the probabilities of the two hours with the reference, which here considers them equally likely. See how the pressure to stay close to the reference changes the result. The lab solves a problem with only two actions. <a href="../#rlhf">Open the standalone lab</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bits</span> How far from the starting policy?</summary><p>With two initially equiprobable answers, always choosing one gives a KL of one bit from the baseline. With natural logs the same value is ln 2 nats.</p><p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 8</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · ch. 6</a> · <a href="https://probml.github.io/pml-book/book2.html">Murphy II · ch. 35</a></p></details><!-- /misure -->
         <details data-depth="3"><summary>The price of moving away from the reference</summary>
         <p>Let π be the adapted response distribution and ρ the reference. The KL divergence measures the expected <strong>extra</strong> cost of using ρ to describe outcomes drawn from π. Natural logarithms give nats. Divide by ln 2 to convert to bits.</p>
         <div class="eq">KL(π ∥ ρ) = ∑ᵢ πᵢ ln(πᵢ / ρᵢ)</div>
@@ -166,7 +169,8 @@
           <div class="strip">A relative preference <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Compare the new odds with the reference odds. When they agree, the predicted preference is ½ even if neither model gives the two answers equal probability. <a href="../#dpo">Open the standalone lab</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bits</span> How far does preference move?</summary><p>If the odds between answers move from 1 to 4, log odds rise by two bits. Multiply by ln 2 to get the natural-log score before scaling by β.</p><p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 3</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · ch. 10</a></p></details><!-- /misure -->
       </section>
       <section id="fonti">
         <h2>Open the archive before answering</h2>
@@ -176,7 +180,8 @@
           <div class="strip">Which notice did we retrieve? <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Compare three versions of the Tuesday question. Read the retrieved passage before looking at the prediction. <a href="../#rag">Open the standalone lab</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bits</span> What is a source worth?</summary><p>A source lifting the true answer from 1/5 to 4/5 saves two bits on that case. Conditional mutual information needs true probabilities and an average over questions and sources.</p><p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 8</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · ch. 6</a></p></details><!-- /misure -->
         <figure class="panel readings" id="confronto" data-study="rag">
           <div class="strip">Same question, different sources</div>
           <p>When does the library open on Tuesday? Keep the target “9” fixed. The bar measures the cost of that answer in each case. The probabilities are illustrative.</p>
@@ -208,7 +213,8 @@
           <div class="strip">A record of errors <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Try Tuesday and Sunday. Assess readability, correctness, source support and appropriate abstention separately. <a href="../#verifica">Open the standalone lab</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bits</span> When should you ask for confirmation?</summary><p>Two predictions with 1% error risk have identical binary entropy. If one mistake costs a hundred times more the decision to ask can change. Specify the consequences too.</p><p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 3</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · ch. 5</a></p></details><!-- /misure -->
         <p>For Sunday, a useful answer could be “The notice covers only the days from Monday to Wednesday. For Sunday, we need another source.” This phrase identifies the limit of the available information and leaves open the possibility of verifying elsewhere.</p>
       </section>
       <section id="verifica">

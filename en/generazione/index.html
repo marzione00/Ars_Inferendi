@@ -135,7 +135,8 @@
           <div class="strip">Inside the two neurons <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>With light 0.8 the loss drops from 1.582 to 1.244 bits. With zero light the first gradient cancels out, while the second neuron still receives a hidden response of 0.5. <a href="../#rete">Open the standalone lab</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bits</span> What does the gradient sign tell you?</summary><p>A positive outcome at q = 1/4 costs two bits. The derivative of loss with respect to the logit is (q − 1)/ln 2, which is negative. Raising the logit slightly reduces the cost.</p><p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 44</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · ch. 13</a></p></details><!-- /misure -->
         <details data-depth="2" open><summary>Correct both weights at the same time</summary>
         <p>The <strong>optimiser</strong> updates the weights. Here it subtracts each derivative multiplied by a learning rate of 0.8. Both derivatives are evaluated at the original weights.</p>
         <div class="eq">v′ ≈ −1 − 0.8 × (−0.6629) ≈ −0.470<br>w′ ≈ 1 − 0.8 × 0.1644 ≈ 0.868</div>
@@ -159,7 +160,8 @@
           <div class="strip">One beat at a time <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>With the first series of extractions the number 0.1018 is less than 0.125 and produces another A. The next 0.912 is above the threshold and produces B. Change the extractions and see which steps remain the same. <a href="../#generazione">Open the standalone lab</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bits</span> How rare is a sequence?</summary><p>Three choices with conditional probabilities 1/2, 1/4 and 1/2 yield 1/16. Just add 1 + 2 + 1 bits. Each choice can depend on the past.</p><p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 6</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · ch. 15</a> · <a href="https://probml.github.io/pml-book/book2.html">Murphy II · ch. 22</a></p></details><!-- /misure -->
         <p>When the newly produced symbol enters the context of the following prediction we have an <strong>autoregressive</strong> process. The context changes with each stroke. The counts learned from the registration remain firm. It is also an important distinction in language models.</p>
       </section>
       <section id="contesto">

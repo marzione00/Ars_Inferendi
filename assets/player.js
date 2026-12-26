@@ -27,7 +27,7 @@ document.addEventListener('visibilitychange', () => {
 });
 window.addEventListener('pagehide', stop);
 export function attach(panel, custom) {
-  const key = panel.dataset.lesson;
+  const key = panel.dataset.lesson ?? panel.dataset.deep;
   const demoKey = panel.dataset.demo;
   if (!custom && (key ? !Object.hasOwn(settings, key) : !Object.hasOwn(demos, demoKey)))
     throw new Error('Esperimento sconosciuto');
@@ -39,6 +39,7 @@ export function attach(panel, custom) {
   const options = Array.isArray(choices);
   const local = (s) => panel.querySelector(s);
   const params = Object.fromEntries((custom?.params ?? []).map(({ key, start }) => [key, start]));
+  const defaults = { ...params };
   let seed = 1,
     pos = 0,
     mode = 0,
@@ -95,7 +96,11 @@ export function attach(panel, custom) {
     follow?.(frames, pos);
     for (const input of panel.querySelectorAll('[data-option]')) {
       const key = input.dataset.option;
-      input.previousElementSibling.textContent = params[key].toLocaleString(locale);
+      const spec = custom.params.find((item) => item.key === key);
+      input.value = params[key];
+      const shown = spec.labels?.[params[key]] ?? params[key].toLocaleString(locale);
+      input.previousElementSibling.textContent = shown;
+      input.setAttribute('aria-valuetext', shown);
     }
     custom?.inspect?.(panel, s, pos);
     field.value = value;
@@ -156,6 +161,16 @@ export function attach(panel, custom) {
       refresh();
       show();
     };
+  for (const [i, button] of Array.from(panel.querySelectorAll('[data-preset]')).entries()) {
+    button.onclick = () => {
+      const [, primary, overrides, frame] = custom.presets[i];
+      value = primary;
+      Object.assign(params, defaults, overrides);
+      refresh();
+      move(frame ?? end());
+      local('.board').scrollIntoView({ block: 'center', behavior: 'instant' });
+    };
+  }
   field.oninput = () => {
     stop();
     value = Number(field.value);

@@ -83,6 +83,7 @@
  <div class="playground js"></div>
  <figcaption>Switch from 45° to −45°. Watch the distances between points and shadows.</figcaption>
  </figure>
+ <details class="bit-note"><summary><span>In bits</span> Is the most variable direction most useful?</summary><p>Let the class colour depend only on the short coordinate’s sign, independent of the long one. With fair signs, keeping just the long axis loses a whole bit about class.</p><p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 8</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · ch. 20</a></p></details>
  <details data-depth="2" open><summary>Work through the calculation</summary>
  <div class="formula-box"><div class="eq">z = uᵀx<br>x̂ = zu<br>‖x − x̂‖² = ‖x‖² − z²</div><div class="lookup-term js"><button type="button" aria-pressed="false" data-term="Mean squared deviation from the mean. For lengths in metres, variance has units of square metres.">Variance</button> <span class="gloss">Select the term for its definition.</span></div></div>
  <p>The points are ±(2, 1) and ±(1, 2). Each has squared norm five. At 45° the axis is u = (1, 1)/√2. Each squared projection is 9/2, so you retain 90% of the total variance. Mean squared distance per parcel is 1/2.</p></details>
@@ -99,6 +100,7 @@
  <div class="playground js"></div>
  <figcaption>Compare a house halfway between the centres with one at kilometre eight.</figcaption>
  </figure>
+ <details class="bit-note"><summary><span>In bits</span> How uncertain is assignment?</summary><p>Responsibility of 1/2 for each district leaves one bit of doubt. At 90% versus 10%, 0.469 bits remain. Averaging over homes measures conditional uncertainty under the model.</p><p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 20</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · ch. 21</a></p></details>
  <details data-depth="2" open><summary>Work through the calculation</summary>
  <div class="formula-box"><div class="eq">rᵦ = πᵦ fᵦ(x) / [πₐ fₐ(x) + πᵦ fᵦ(x)]</div><div class="lookup-term js"><button type="button" aria-pressed="false" data-term="Probability over an interval is the area under the curve there. The height itself may exceed one.">Density</button> <span class="gloss">Select the term for its definition.</span></div></div>
  <p>Centres are at 2 and 8 km, weights π are equal and standard deviation is 2 km. At kilometre five both densities f agree. The responsibility of B is 1/2 and neighbourhood uncertainty is one bit. At eight the A/B ratio falls to exp(−36/8).</p></details>
@@ -106,6 +108,7 @@
  <p>This is the E step of EM. In the M step, the new B centre is the sum of positions weighted by rᵦ divided by the sum of responsibilities. With equal variances shrinking to zero and distinct centres, the nearest centre dominates away from ties. This recovers the K-means assignment.</p></details>
  <p class="concept">Glossary · <a href="../mathematica/#voce-densita">Density · f(x)</a></p>
  </section>
+
 
  <section id="verifica"><h2>Test your understanding</h2>
  <div class="quiz" data-hint="The axis is known.">

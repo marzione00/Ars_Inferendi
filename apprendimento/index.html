@@ -130,7 +130,8 @@
           <div class="strip">Quattro ordini sul banco <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Avanza di sei fotogrammi per entrare nel secondo ordine. Con tasso 0,1 i pesi dopo ciascun ordine sono 1,8, 2,12, 1,712 e 1,8408. Nel grafico la vecchia retta rimane tratteggiata durante la correzione. <a href="../#regressione">Apri il laboratorio separato</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bit</span> Quando un quadrato diventa un costo in bit?</summary><p>Supponi rumore gaussiano di deviazione σ costante. Rispetto al centro, un errore di una σ aggiunge 1/(2 ln 2) ≈ 0,72 bit di costo relativo. A due σ il sovraccosto quadruplica.</p><p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 41</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · cap. 11</a></p></details><!-- /misure -->
         <p>Il secondo ordine contiene quattro pacchi e richiede otto minuti. Il nuovo peso 1,8 prevede 7,2 minuti. Lo scarto è −0,8 e il gradiente −3,2. Aggiungendo 0,32 al peso arriviamo a 2,12. Abbiamo oltrepassato la soluzione perfetta per questo ordine, che sarebbe 2, ma la previsione è comunque migliorata.</p>
         <p class="prompt">Ripeti con un tasso di 0,01. Quale dei due percorsi passa più vicino alla prima misura dopo un aggiornamento? Per decidere quale usare in futuro avrai bisogno anche di ordini mai incontrati.</p>
         <details data-depth="3"><summary>Quanto vale la soluzione su tutti e quattro gli ordini?</summary>
@@ -164,7 +165,8 @@
           <div class="strip">La scatola delle biglie <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Parti dal 50% e poi dal 99%. La porzione ambra rappresenta l’entropia della scatola. La parte azzurra è il sovraccosto. Prova a partire dall’80% e osserva il gradiente. <a href="../#classificazione">Apri il laboratorio separato</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bit</span> A parità di accuratezza, chi comprime meglio?</summary><p>Se piove, sia 60% sia 90% superano la soglia del 50%. Paghi rispettivamente 0,74 e 0,15 bit. Se invece esce il sole, il secondo modello paga 3,32 bit. Valuta tutti i giorni.</p><p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 2</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · cap. 6</a></p></details><!-- /misure -->
         <details data-depth="3"><summary>Perché il gradiente è così semplice?</summary>
         <p>Poniamo <i>q = 1/(1 + e<sup>−z</sup>)</i>. La derivata della sigmoide è <i>q(1 − q)</i>. Derivando la perdita in bit rispetto a <i>q</i> compare lo stesso prodotto al denominatore. Con la regola della catena i due fattori si cancellano.</p>
         <div class="eq">dL/dz = (q − 0,8) / ln 2</div>

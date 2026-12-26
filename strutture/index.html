@@ -125,7 +125,8 @@
           <div class="strip">La domanda sul nastro <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Le soglie di 6 e 8 cm danno entrambe circa 0,549 bit. Se ogni ramo sceglie la classe più comune, a 6 cm sbagli la mela lunga 8. A 8 cm sbagli la pera lunga 7. <a href="../#alberi">Apri il laboratorio separato</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bit</span> Basta una foglia pura?</summary><p>Otto esempi, quattro per classe. Isolare un solo positivo lascia sette esempi con rapporto 3 a 4. Il guadagno vale 1 − (7/8)H₂(3/7) ≈ 0,138 bit. Pesa ogni foglia per la sua frequenza.</p><p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 8</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · cap. 18</a></p></details><!-- /misure -->
         <p>La domanda iniziale è la <strong>radice</strong> di un albero. Le sue risposte aprono due rami. Se ci fermiamo subito, le due estremità sono le <strong>foglie</strong> e contengono le previsioni. Possiamo anche porre una seconda domanda soltanto ai frutti che superano sei centimetri.</p>
         <p>Per esempio, dividi quel ramo a otto centimetri. Oltre otto trovi solo pere. Fra sette e otto rimangono una pera e una mela. Con un ultimo taglio puoi classificare perfettamente il cesto di oggi. Prima di installare la macchina sul nastro, però, vorrai vederla lavorare sui frutti di domani.</p>
         <figure class="panel compare" data-demo="strutture">
@@ -156,7 +157,8 @@
           <div class="strip">I due punti di ritiro <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Parti da 1 e 4 km, poi da 6 e 10. Nel primo caso il costo finale è circa 10,67 km². Nel secondo è 14,5 km². Entrambe le configurazioni sono stabili. In caso di parità il simulatore sceglie il banco a sinistra. <a href="../#gruppi">Apri il laboratorio separato</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bit</span> Quanto costa il nome del gruppo?</summary><p>Con quattro gruppi equiprobabili l’etichetta costa due bit. Se raddoppi i centri e restano equiprobabili ne spendi tre. Per giustificare la scelta devi considerare anche il costo dei centri e dei residui.</p><p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 22</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · cap. 21</a></p></details><!-- /misure -->
         <details data-depth="3"><summary>Perché il costo scende e dove può fermarsi</summary>
         <p>Tenendo fermi i centri, assegnare ogni punto al più vicino minimizza separatamente ciascun termine della somma. Tenendo fisse le assegnazioni, scegliere le medie minimizza il costo di ciascun gruppo non vuoto. Nessuna delle due operazioni aumenta il costo.</p>
         <p>Con i centri iniziali 6 e 10, le prime quattro case formano un gruppo di media 3. Le altre due hanno media 9,5. La nuova frontiera è 6,25. Nessuna casa cambia gruppo. Per migliorare davvero dovremmo consentire a un centro e alle assegnazioni di cambiare insieme.</p>

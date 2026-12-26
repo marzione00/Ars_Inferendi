@@ -101,7 +101,8 @@
           <div class="strip">Il controllo della derivata <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Cambia la distanza fra le prove. Dividi la differenza delle perdite per la distanza totale e osserva se la pendenza misurata si discosta da −2. <a href="../#derivata">Apri il laboratorio separato</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bit</span> Quali unità ha una pendenza?</summary><p>Se la perdita è in bit e la derivata vale −2, aumentare il peso di 0,01 fa risparmiare circa 0,02 bit al primo ordine. Verifica dimezzando il passo.</p><p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 44</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · cap. 8</a></p></details><!-- /misure -->
         <p>La <strong>derivata</strong> è la pendenza locale che cerchiamo di misurare restringendo l’intervallo. Se abbiamo molte manopole, possiamo fare la prova muovendone una alla volta. Il vettore delle derivate parziali, nello stesso ordine dei pesi, si chiama <strong>gradiente</strong>.</p>
         <details data-depth="3"><summary>Perché in questo caso funziona anche un passo grande?</summary>
         <p>Sviluppando i quadrati, i termini contenenti ε² si cancellano. Lo stesso accade ai termini che contengono soltanto il peso.</p>
@@ -136,7 +137,8 @@
           <div class="strip">Una soglia o due unità nascoste? <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Prova la regola «almeno uno» e poi «entrambi». Annota le schede sbagliate. Passa alle due unità interne e controlla se restano errori sulle quattro schede. <a href="../#xor">Apri il laboratorio separato</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bit</span> Due indizi inutili da soli possono bastare?</summary><p>Due bit equi indipendenti danno uno XOR equo. Conoscere solo il primo lascia un bit di dubbio. Conoscerli entrambi lo elimina. Il guadagno dipende da ciò che già sai.</p><p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 8</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · cap. 13</a></p></details><!-- /misure -->
         <details data-depth="3"><summary>Una prova che vale per qualunque retta</summary>
         <p>Chiamiamo <i>s</i> il punteggio. La somma dei punteggi su una diagonale vale sempre quanto quella sull’altra.</p>
         <div class="eq">s(1,0) + s(0,1) = a + b + 2c<br>s(0,0) + s(1,1) = a + b + 2c</div>
@@ -152,7 +154,8 @@
           <div class="strip">Le coordinate che arrivano all’ultimo neurone <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Scegli una scheda con comandi diversi. Ripeti il calcolo saltando le ReLU. Osserva il contributo negativo che ora raggiunge la somma finale. <a href="../#mlp">Apri il laboratorio separato</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bit</span> Cosa si perde quando si azzerano i negativi?</summary><p>Su ingressi equiprobabili −2, −1, 1, 2 una ReLU produce 0, 1, 2 con frequenze 1/2, 1/4, 1/4. Restano 1,5 dei due bit. Il segno è ancora riconoscibile.</p><p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 8</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · cap. 13</a></p></details><!-- /misure -->
         <details data-depth="2" open><summary>Perché aggiungere una matrice da sola non basta</summary>
         <p>Senza ReLU otteniamo (x − y) + (y − x) = 0 per tutte le schede. C’è un fatto più generale. Una trasformazione che moltiplica un vettore per una matrice e aggiunge delle costanti si chiama affine. Usiamo qui vettori colonna. Se il primo strato restituisce <i>h = Ax + b</i> e il secondo <i>z = Bh + d</i>, sostituendo otteniamo</p>
         <div class="eq">z = B(Ax + b) + d<br>= (BA)x + (Bb + d)</div>
@@ -168,7 +171,8 @@
           <div class="strip">La sorpresa di «abbaia» <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Porta a zero il punteggio di «abbaia». Poi aumentalo lasciando gli altri due a zero. Anche le probabilità dei due verbi che non hai toccato cambiano. <a href="../#softmax">Apri il laboratorio separato</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bit</span> Quanto valgono due logit distanti ln 2?</summary><p>Il rapporto delle probabilità vale due. Il candidato favorito costa un bit in meno dell’altro se si verifica, anche in presenza di altri candidati.</p><p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 2</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · cap. 10</a></p></details><!-- /misure -->
         <details data-depth="2" open><summary>Raddoppiare il peso raddoppia la probabilità?</summary>
         <p>A punteggi uguali ogni probabilità è 1/3. Osservare «abbaia» costa circa 1,585 bit. Se il suo punteggio sale a ln 2, circa 0,693, il suo peso esponenziale passa da 1 a 2. Gli altri due pesi rimangono a 1.</p>
         <div class="eq">q(abbaia) = 2/(2 + 1 + 1) = 1/2</div>
@@ -183,7 +187,8 @@
           <div class="strip">Quali esempi guidano il passo? <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Confronta il primo aggiornamento della discesa stocastica, detta SGD, usando un esempio o la media del gruppo. Poi confronta SGD e Adam sugli stessi quattro esempi. Misura il risultato sugli stessi dati. <a href="../#ottimizzatori">Apri il laboratorio separato</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bit</span> Dove misuri il beneficio di un passo?</summary><p>Un calo di 0,03 bit per esempio vale tre bit su cento esempi. Ripeti il conto su dati esclusi dall’aggiornamento. Il segno del guadagno può cambiare.</p><p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 44</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · cap. 8</a></p></details><!-- /misure -->
         <details data-depth="2" open><summary>Dal segnale di errore alla nuova previsione</summary>
         <p>Per una risposta <i>y</i> pari a zero o uno, la derivata della perdita in bit rispetto al punteggio vale (q − y)/ln 2. Con un gruppo si può sostituire <i>y</i> con la media dei bersagli. SGD sottrae al peso il gradiente moltiplicato per il tasso di apprendimento, qui 0,2.</p>
         <div class="sheet"><table>
@@ -206,7 +211,8 @@
           <div class="strip">Una mappa costruita con gli esempi <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Segui le coordinate di «cane», «cani» e «gatto» durante l’addestramento. Confronta le previsioni prima e dopo. Cerca due parole usate con lo stesso contesto. <a href="../#vettori">Apri il laboratorio separato</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bit</span> Quando due parole diventano indistinguibili?</summary><p>Se due parole equiprobabili hanno lo stesso vettore, dal solo vettore resta un bit di dubbio. Se predicono gli stessi contesti, fonderle può lasciare invariato il costo predittivo.</p><p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 8</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · cap. 15</a></p></details><!-- /misure -->
         <p>L’errore sul contesto osservato può ora modificare anche la riga d’ingresso. Parole con impieghi simili ricevono correzioni simili, ma la loro distanza dipende dai dati e dai pesi iniziali. Con due soli contesti sarebbe azzardato attribuire a una coordinata il significato generale di «animale» o «plurale».</p>
       </section>
       <section id="verifica">

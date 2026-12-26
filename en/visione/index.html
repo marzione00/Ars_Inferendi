@@ -59,6 +59,7 @@
  <nav><a href="#cnn">CNN · Where does the shadow end?</a>
 <a href="#resnet">ResNet · A direct path</a>
 <a href="#autoencoder">Autoencoder · A bottleneck</a>
+<a href="#pooling">What does a CNN forget?</a>
 <a href="#verifica">Test your understanding</a>
 <a href="#letture">Guided reading</a></nav>
  </details>
@@ -84,6 +85,7 @@
  <div class="playground js"></div>
  <figcaption>Move the edge by changing the number of dark columns. Predict which output will light up.</figcaption>
  </figure>
+ <details class="bit-note"><summary><span>In bits</span> Can the filter detect absolute brightness?</summary><p>Add a constant to all pixels without clipping. Differences stay fixed. Between two equally likely versions of a profile one bit of uncertainty about brightness remains.</p><p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 8</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · ch. 14</a></p></details>
  <details data-depth="2" open><summary>Work through the calculation</summary>
  <div class="formula-box"><div class="eq">uⱼ = −xⱼ + xⱼ₊₁</div><div class="lookup-term js"><button type="button" aria-pressed="false" data-term="Ordered coordinates. A dot product multiplies matching entries and adds the products.">Vector</button> <span class="gloss">Select the term for its definition.</span></div></div>
  <p>Read six pixels per row, for instance 0 0 0 1 1 1. The filter [−1, +1] produces five differences, 0 0 1 0 0. All four rows are identical. The figure shows one output row. The coefficients are hand-picked.</p></details>
@@ -100,6 +102,7 @@
  <div class="playground js"></div>
  <figcaption>Set k to zero and then to −1. Trace the correction branch and then the sum.</figcaption>
  </figure>
+ <details class="bit-note"><summary><span>In bits</span> Does a shortcut double information?</summary><p>If F(x) = x the output is 2x. For discrete inputs without saturation this is reversible. A fair bit stays one bit even if amplitude doubles.</p><p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 8</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · ch. 14</a></p></details>
  <details data-depth="2" open><summary>Work through the calculation</summary>
  <div class="formula-box"><div class="eq">y = x + F(x)<br>dy/dx = 1 + F′(x)</div><div class="lookup-term js"><button type="button" aria-pressed="false" data-term="Entry i,j gives the derivative of output i with respect to input j. It describes local changes.">Jacobian matrix</button> <span class="gloss">Select the term for its definition.</span></div></div>
  <p>Here we have one value x = 2 and F(x) = kx. At k = −0.5 the branch returns −1 and the sum is 1. A small input change is halved at the output.</p></details>
@@ -116,6 +119,7 @@
  <div class="playground js"></div>
  <figcaption>Set the second pixel to 2. When is a single number enough?</figcaption>
  </figure>
+ <details class="bit-note"><summary><span>In bits</span> Which pairs become identical?</summary><p>Pairs (0, 2) and (2, 0) both average to 1. If these are the only possibilities and are equally likely, the code leaves one bit of doubt about the original. Distortion measures a different property.</p><p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 8</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · ch. 20</a></p></details>
  <details data-depth="2" open><summary>Work through the calculation</summary>
  <div class="formula-box"><div class="eq">z = (a + b)/2<br>x̂ = (z, z)<br>MSE = (a − b)²/4</div><div class="lookup-term js"><button type="button" aria-pressed="false" data-term="Sum of squared errors divided by observation count. Check whether coordinates are averaged as well.">Mean squared error</button> <span class="gloss">Select the term for its definition.</span></div></div>
  <p>With (2, 6) you send 4 and recover (4, 4). Both squared errors are 4. Swapping the pixels leaves the code unchanged. No decoder receiving only z can always recover the order.</p></details>
@@ -124,6 +128,22 @@
  <p class="concept">Glossary · <a href="../mathematica/#voce-mse">Mean squared error · MSE</a></p>
  </section>
 
+<section id="pooling" class="deep-lab">
+ <p class="eyebrow">Measurements in bits · 01 / 07 · CNN</p>
+ <h2>What does a CNN forget?</h2><p><strong>Can you discard most of an image and still answer perfectly?</strong></p><p>A postal worker sorts twelve postcards into two boxes. Six edges are vertical and six horizontal. The artist also moved the edge and reversed light and dark. The postal worker needs to know which box to use. A conservator wants the original back. The same network can satisfy one and disappoint the other.</p>
+ <p class="prompt">At Group, find the originals confused with number 5. Compare windows 1×1 and 4×4, then change only the filter response.</p>
+ <figure class="panel lab" data-deep="pooling">
+ <div class="strip">Experiment <span class="position"></span></div>
+ <div class="deep-still"><p>Default example · final step</p><svg role="img" aria-label="From one postcard to the average · Weight each group by its frequency. The first two bars sum to the initial uncertainty. The third only concerns the question of vertical versus horizontal." viewBox="0 0 520 230"><g><text x="260" y="30" text-anchor="middle" font-family="var(--sans)" font-size="21" font-weight="600" fill="var(--cyan)">2 distinct outputs</text><text x="134" y="93" text-anchor="end" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--ink)">H(X|Z)</text><rect x="146" y="76" width="225" height="20" stroke="var(--line-2)" stroke-width="1.5" fill="var(--surface)" fill-opacity="1"/><rect x="146" y="77" width="222" height="18" stroke="var(--cyan)" stroke-width="1.5" fill="var(--cyan)" fill-opacity="0.56"/><text x="388" y="93" text-anchor="start" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--cyan)">2.585 bit</text><text x="134" y="141" text-anchor="end" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--ink)">I(X;Z)</text><rect x="146" y="124" width="225" height="20" stroke="var(--line-2)" stroke-width="1.5" fill="var(--surface)" fill-opacity="1"/><rect x="146" y="125" width="85.88132320606825" height="18" stroke="var(--cyan)" stroke-width="1.5" fill="var(--cyan)" fill-opacity="0.56"/><text x="388" y="141" text-anchor="start" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--cyan)">1 bit</text><text x="134" y="189" text-anchor="end" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--gold)">I(Y;Z)</text><rect x="146" y="172" width="225" height="20" stroke="var(--line-2)" stroke-width="1.5" fill="var(--surface)" fill-opacity="1"/><rect x="146" y="173" width="85.88132320606825" height="18" stroke="var(--gold)" stroke-width="1.5" fill="var(--gold)" fill-opacity="0.85"/><text x="388" y="189" text-anchor="start" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--gold)">1 bit</text></g></svg><p>I(X;Z) = 1 bit · I(Y;Z) = 1 bit</p></div>
+ <div class="playground js"></div>
+ <figcaption class="js"><span>Compare cases</span> <div class="tools"><button type="button" data-preset>1×1</button><button type="button" data-preset>4×4</button><button type="button" data-preset>4×4 · ReLU</button></div></figcaption>
+ </figure>
+ <details data-depth="2" open><summary>Work it out by hand</summary><p>X identifies the postcard, Y its orientation and Z the network’s pair of maps. Before seeing Z, choosing one of twelve costs log₂ 12 ≈ 3.585 bits. Absolute value and global maximum leave two signatures, (1, 0) and (0, 1). Each admits six originals. The conservator still needs log₂ 6 ≈ 2.585 bits. The postal worker already has the answer.</p></details>
+ <details data-depth="3"><summary>Derivation and limits</summary><div class="eq">H(X|Z) = Σ_z (n_z / 12) log₂ n_z<br>I(Y;Z) = 1 − Σ_z (n_z / 12) H₂(v_z / n_z)</div><p>Group images by signature z. With n_z images including v_z vertical ones, the vertical fraction is v_z / n_z. H₂(p) is the binary entropy at probabilities p and 1 − p. Weight groups by their mass. Every layer here is deterministic, so I(X;Z) = H(Z). Later processing can only merge groups, never separate inputs already confused. This count is exact for these twelve equally likely images and fixed filters.</p></details>
+ <details class="bit-note"><summary><span>Your turn</span> Which network keeps more bits but helps the postal worker less?</summary><p>With ReLU and global maximum, (0, 0) collects the six negative contrasts. Two other groups contain three each. The output keeps 1.5 bits about X but only 0.5 bits about Y. Absolute value keeps one bit about X and the entire bit about Y.</p></details>
+ <p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 8</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · ch. 14</a> · <a href="https://probml.github.io/pml-book/book2.html">Murphy II · ch. 32</a></p>
+ <p><a href="../transformer/#ablazione">Next measurement · Transformer → Switch off one head</a></p>
+ </section>
  <section id="verifica"><h2>Test your understanding</h2>
  <div class="quiz" data-hint="Where can the last pair start?">
  <h3>1 · Recognize</h3>

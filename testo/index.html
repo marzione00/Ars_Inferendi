@@ -110,7 +110,8 @@
           <div class="strip">La finestra sul testo <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Allarga il contesto da zero a tre parole. Cerca il primo passaggio in cui «abbaiano» scompare fra le possibili continuazioni di «il cane del vicino». <a href="../#ngrammi">Apri il laboratorio separato</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bit</span> Quanto aiuta l’ultima parola?</summary><p>Se un verbo passa da 1/8 a 1/2 dopo il nome risparmi due bit su quel caso. Con probabilità vere, la media dei risparmi su tutte le coppie è l’informazione mutua.</p><p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 8</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · cap. 15</a></p></details><!-- /misure -->
         <details data-depth="2" open><summary>Quando una parola in più vale un bit</summary>
         <p>Per il finale «abbaia» troviamo questi costi ideali. Il logaritmo in base due misura la sorpresa della parola rivelata.</p>
         <div class="sheet"><table>
@@ -137,7 +138,8 @@
           <div class="strip">Una quota per «corre» <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Parti senza conteggi virtuali. Aggiungine uno per voce. Controlla se il guadagno di «corre» compensa esattamente ciò che perdono le altre quattro parole. <a href="../#smoothing">Apri il laboratorio separato</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bit</span> Quanto costa lasciare una porta aperta?</summary><p>Assegnare l’1% a un esito mai visto limita la sua sorpresa a 6,64 bit. Se riduci tutte le vecchie probabilità di un fattore 0,99, ogni vecchio esito paga circa 0,0145 bit in più.</p><p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 3</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · cap. 4</a></p></details><!-- /misure -->
         <details data-depth="2" open><summary>Da dove viene la probabilità?</summary>
         <p>Con α = 1 abbiamo nove tacche in tutto. Ogni verbo già presente ne riceve due, «corre» una. Ciascuno dei quattro verbi scende da 1/4 a 2/9 e cede 1/36. Le quattro quote sommano a 1/9, proprio la quota del nuovo verbo.</p>
         <p>Un conteggio virtuale molto grande renderebbe le cinque possibilità quasi uguali. Per scegliere quanto attenuare le differenze possiamo confrontare più valori su un insieme di frasi di validazione, riservando altre frasi per la prova finale.</p>
@@ -151,7 +153,8 @@
           <div class="strip">I caratteri diventano blocchi <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>In «cane cani cane» le coppie «c a» e «a n» compaiono tre volte ciascuna. A parità scegliamo quella incontrata prima. Segui le prime due fusioni, poi ricomponi la frase senza inserire spazi aggiuntivi. <a href="../#bpe">Apri il laboratorio separato</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bit</span> Meno token significa meno bit?</summary><p>Dieci token da due bit costano quanto cinque da quattro. Confronta i bit totali a parità di testo e conta il dizionario se il destinatario non lo conosce.</p><p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 5</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · cap. 6</a></p></details><!-- /misure -->
         <p>Le prime due fusioni producono «ca» e poi «can». Il metodo ha trovato una parte comune senza conoscere la grammatica. Potrebbe unire anche uno spazio con una parola. Per usare il metodo su testi nuovi si conserva l’ordine delle fusioni imparato sui testi di addestramento.</p>
         <p>Se il verbo è diviso in pezzi, quanto costa prevederlo? Supponi di assegnare probabilità 1/2 al primo pezzo e poi 1/4 al secondo, dato il primo. Per arrivare allo stesso confine finale la probabilità del percorso è 1/8 e il costo è 1 + 2 = 3 bit.</p>
       </section>
@@ -163,7 +166,8 @@
           <div class="strip">Scegli una riga <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Seleziona «cani» e osserva quali righe del prospetto vengono moltiplicate per zero. Cambia parola e verifica quali coordinate arrivano in uscita. <a href="../#matrici">Apri il laboratorio separato</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bit</span> Due indici restano distinguibili?</summary><p>Scegli a caso fra due indici equiprobabili. Il vettore one-hot rivela un bit sulla scelta. Se le due righe di E sono uguali, il vettore in uscita rivela zero bit.</p><p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 8</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · cap. 7</a></p></details><!-- /misure -->
         <details data-depth="2" open><summary>Un prodotto di matrice a mano</summary>
         <p>Una matrice è una tabella di numeri. Assegniamo alle tre voci le righe (1, 0), (1, 1) e (0, 1). Per moltiplicare il vettore riga di «cani» per la matrice, pesiamo ciascuna riga con il numero della casella corrispondente e sommiamo per colonna.</p>
         <div class="eq">(0, 1, 0) E<br>= 0 × (1, 0) + 1 × (1, 1) + 0 × (0, 1)<br>= (1, 1)</div>
@@ -178,7 +182,8 @@
           <div class="strip">Il duplicato nell’archivio <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Confronta il costo del verbo quando la frase di prova è presente anche fra gli esempi e quando ne è esclusa. Il modello usa la stessa regola nei due casi. <a href="../#duplicati">Apri il laboratorio separato</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bit</span> Quanti esempi nuovi hai davvero?</summary><p>Due copie esatte di un documento casuale X hanno insieme entropia H(X), perché H(X|X) = 0. Se una entra nel test, il punteggio può premiare il ricordo.</p><p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 8</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · cap. 4</a></p></details><!-- /misure -->
         <p>Senza la riga di prova il conteggio è (0 + 1)/(3 + 10) = 1/13. Con la copia diventa (1 + 1)/(4 + 10) = 1/7. Il costo scende da 3,700 a 2,807 bit. Abbiamo reso più facile l’esame fornendo una parte della risposta.</p>
       </section>
       <section id="costo">
@@ -189,7 +194,8 @@
           <div class="strip">Il conto di tutta la riga <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Confronta le previsioni con e senza contesto. Guarda quanto costa il primo token, poi cerca la parola per cui il contesto aiuta di più. <a href="../#perplessita">Apri il laboratorio separato</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bit</span> Da otto a quattro, quanto hai guadagnato?</summary><p>La perplessità dimezzata corrisponde a un bit in meno per token. Su mille token risparmi mille bit ideali. Tieni fissi testo, vocabolario e segmentazione.</p><p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 4</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · cap. 6</a> · <a href="https://probml.github.io/pml-book/book2.html">Murphy II · cap. 22</a></p></details><!-- /misure -->
         <details data-depth="2" open><summary>La stessa riga in due unità di misura</summary>
         <p>Con una tacca aggiunta per ciascuna delle dieci parole, la probabilità iniziale di «il» è 3/30. Il trigramma utilizza poi una parola passata e, appena possibile, due. Le probabilità successive sono 3/12, 3/12, 3/12 e 2/14.</p>
         <div class="sheet"><table>

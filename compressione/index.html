@@ -135,7 +135,8 @@
           <div class="strip">La lampada e il ricevitore <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Ogni fotogramma mostra il codice che chiuderebbe il messaggio se terminasse in quel punto. I codici dei fotogrammi non vanno concatenati. La decodifica ricostruisce l’intero prefisso selezionato. <a href="../#compressione">Apri il laboratorio separato</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bit</span> Un quarto di bit si può spedire?</summary><p>Una previsione di 0,84 costa circa un quarto di bit quando si avvera. In un codice aritmetico restringi l’intervallo al suo 84%. Solo alla fine scegli abbastanza cifre binarie per identificare un punto al suo interno.</p><p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 5–6</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · cap. 6</a></p></details><!-- /misure -->
         <div class="sheet"><table>
           <tr><th scope="col">Diario</th><th scope="col">Costo ideale</th><th scope="col">Bit inviati</th></tr>
           <tr><th scope="row">Alternato</th><td>6,392 bit</td><td>7</td></tr>
@@ -161,7 +162,8 @@
           <div class="strip">La regola e le eccezioni <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Con due lampadine spente i metodi pareggiano a 13 bit. Con tre, la lista costa 17 bit. La prova finale sposta le eccezioni all’altro estremo e verifica le previsioni prima di inviare correzioni. <a href="../#complessita">Apri il laboratorio separato</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bit</span> Quando si ripaga una regola?</summary><p>Inviare una regola costa 80 bit. Se fa risparmiare in media 0,2 bit per nuovo simbolo, a 400 simboli pareggi. Devi includere nel conto anche la regola scelta dopo aver visto i dati.</p><p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 28</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · cap. 6</a></p></details><!-- /misure -->
         <details data-depth="2" open><summary>La soglia dipende dal codice</summary>
         <p>Per <i>k</i> posizioni spente il prezzo della regola è 1 + 4<i>k</i> + 4. La memoria costa sempre 1 + 12. Il pareggio si trova risolvendo 5 + 4<i>k</i> = 13, quindi <i>k</i> = 2.</p>
         <p>Se sapessimo già che c’è esattamente una lampada spenta, basterebbe trasmettere una posizione. Il terminatore diventerebbe inutile. Cambiando quanto il destinatario conosce in anticipo cambiano i costi e talvolta anche il vincitore.</p>

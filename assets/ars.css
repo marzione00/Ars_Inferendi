@@ -896,3 +896,129 @@ select {
     column-gap: 3px;
   }
 }
+
+/* Note di lettura e accesso diretto alle misure nei capitoli. */
+.bit-path {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 20px;
+  margin: 16px 0 24px;
+  padding: 10px 0;
+  border-block: 1px solid var(--line);
+  font: 500 0.96rem/1.5 var(--sans);
+}
+.bit-path strong,
+.bit-note summary span {
+  color: var(--gold);
+}
+.bit-path a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+}
+.bit-note {
+  border-left: 3px solid var(--cyan);
+  background: var(--surface);
+  padding: 11px 16px;
+  margin: 18px 0;
+  overflow-wrap: anywhere;
+}
+.bit-note summary {
+  cursor: pointer;
+  font: 600 1.05rem/1.55 var(--sans);
+  color: var(--ink);
+}
+.bit-note summary span {
+  margin-inline-end: 8px;
+}
+.bit-note .reading,
+.deep-lab .reading {
+  font: 500 0.93rem/1.65 var(--sans);
+}
+.deep-lab .param {
+  padding-block: 6px;
+}
+.deep-lab .param label {
+  flex: 1 1 11rem;
+}
+.deep-lab .param select {
+  flex: 1 1 16rem;
+}
+.deep-lab .param output {
+  min-width: 5ch;
+}
+.deep-lab figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  align-items: center;
+}
+.deep-lab .parts + .param {
+  margin-top: 8px;
+}
+.deep-lab .board {
+  scroll-margin-block: 100px;
+}
+.deep-lab .number,
+.deep-lab .eq {
+  overflow-wrap: anywhere;
+}
+.deep-still {
+  margin: 16px;
+}
+.deep-still svg {
+  width: 100%;
+  display: block;
+}
+.ready .deep-still {
+  display: none;
+}
+@media (max-width: 570px) {
+  .deep-lab .param input {
+    flex-basis: 100%;
+  }
+  .deep-lab .param label {
+    flex-basis: 55%;
+  }
+  .deep-lab .param {
+    font-size: 0.94rem;
+  }
+  .bit-path strong {
+    flex-basis: 100%;
+  }
+  .deep-lab .parts .assembly button span {
+    font-size: 0.8rem;
+  }
+}
+@media print {
+  .deep-lab figcaption.js {
+    display: none !important;
+  }
+  .bit-note {
+    break-inside: avoid;
+  }
+}
+.deep-still .signal {
+  display: none;
+}
+@media (max-width: 620px) {
+  .deep-lab .parts .assembly {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .deep-lab .parts .assembly:has(button:nth-child(7)),
+  .deep-lab .parts .assembly:not(:has(button:nth-child(5))) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .deep-lab .assembly button + button:before {
+    display: none;
+  }
+  .deep-lab .parts .assembly button span {
+    font-size: 0.77rem;
+    hyphens: none;
+  }
+  .deep-lab .parts .assembly button svg {
+    width: 40px;
+  }
+}

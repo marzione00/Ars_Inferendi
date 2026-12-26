@@ -101,7 +101,8 @@
           <div class="strip">Checking the derivative <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Change the spacing between the two measurements. Divide the difference in losses by the full width of the interval. Compare this slope with the derivative at the centre. <a href="../#derivata">Open the standalone lab</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bits</span> What are the units of slope?</summary><p>For a loss in bits with derivative −2, adding 0.01 to a weight saves about 0.02 bits to first order. Check by halving the step.</p><p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 44</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · ch. 8</a></p></details><!-- /misure -->
         <p>The <strong>derivative</strong> is the local slope that we try to measure by narrowing the range. If we have many knobs, we can test by moving one at a time. The vector of partial derivatives, in the same order of weights, is called <strong>gradient</strong>.</p>
         <details data-depth="3"><summary>Why does a big step work in this case?</summary>
         <p>Expand the squares. Both the terms containing ε² and those independent of ε cancel when we subtract.</p>
@@ -136,7 +137,8 @@
           <div class="strip">A threshold or two hidden units? <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Try “at least one” and then “both”. Note which inputs are misclassified. Switch to the two hidden units and check all four cases. <a href="../#xor">Open the standalone lab</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bits</span> Can two individually useless clues suffice?</summary><p>Two independent fair bits have a fair XOR. Knowing the first leaves one bit of doubt. Knowing both removes it. Gain depends on what you already know.</p><p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 8</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · ch. 13</a></p></details><!-- /misure -->
         <details data-depth="3"><summary>A test that applies to any line</summary>
         <p>Call the score <i>s</i>. Adding the scores along either diagonal gives the same sum.</p>
         <div class="eq">s(1, 0) + s(0, 1) = a + b + 2c<br>s(0, 0) + s(1, 1) = a + b + 2c</div>
@@ -152,7 +154,8 @@
           <div class="strip">The coordinates that reach the last neuron <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Choose a card with different switch positions. Repeat the calculation without ReLU. What happens when the two differences are added? <a href="../#mlp">Open the standalone lab</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bits</span> What is lost by zeroing negatives?</summary><p>On equally likely inputs −2, −1, 1, 2 a ReLU produces 0, 1, 2 with frequencies 1/2, 1/4, 1/4. It retains 1.5 of the two bits. The sign is still identifiable.</p><p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 8</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · ch. 13</a></p></details><!-- /misure -->
         <details data-depth="2" open><summary>Why adding a matrix alone is not enough</summary>
         <p>Without ReLU we get (x − y) + (y − x) = 0 for every card. More generally, composing two affine maps gives another affine map.</p>
         <div class="eq">z = B(Ax + b) + d<br>= (BA)x + (Bb + d)</div>
@@ -168,7 +171,8 @@
           <div class="strip">The surprise of “abbaia” <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Set the score for “abbaia” to zero. Then raise it, keeping the other two scores at zero. Even the probabilities of the two verbs you left alone change. <a href="../#softmax">Open the standalone lab</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bits</span> What does a logit gap of ln 2 buy?</summary><p>The probability ratio is two. Observing the favourite costs one bit less than observing the other, even with more candidates.</p><p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 2</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · ch. 10</a></p></details><!-- /misure -->
         <details data-depth="2" open><summary>Does doubling weight double the probability?</summary>
         <p>With equal scores each probability is 1/3. Seeing “abbaia” costs about 1.585 bits. If its score rises to ln 2 while the other two stay at zero, its probability becomes</p>
         <div class="eq">q(abbaia) = 2/(2 + 1 + 1) = 1/2</div>
@@ -183,7 +187,8 @@
           <div class="strip">What examples guide the step? <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Compare the first update of the stochastic descent, called SGD, using an example or the group average. Then compare SGD and Adam on the same four examples. Measure the result on the same data. <a href="../#ottimizzatori">Open the standalone lab</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bits</span> Where do you measure a step’s benefit?</summary><p>A drop of 0.03 bits per example saves three bits on a hundred examples. Repeat on data excluded from the update. The sign of the gain can change.</p><p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 44</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · ch. 8</a></p></details><!-- /misure -->
         <details data-depth="2" open><summary>From the error signal to the new prediction</summary>
         <p>For a binary target <i>y</i>, the derivative of the loss in bits with respect to the score is (q − y)/ln 2. For a batch with a shared score, replace <i>y</i> by the mean target. SGD subtracts the gradient times the learning rate, here 0.2.</p>
         <div class="sheet"><table>
@@ -206,7 +211,8 @@
           <div class="strip">A map built with examples <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Follow the coordinates of “cane”, “cani” and “gatto” as the model learns. Compare predictions before and after training. Find two words used in the same context. <a href="../#vettori">Open the standalone lab</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bits</span> When do two words become indistinguishable?</summary><p>Two equally likely words mapped to one vector leave one bit of doubt given only the vector. If they predict identical contexts, merging them can leave predictive cost unchanged.</p><p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 8</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · ch. 15</a></p></details><!-- /misure -->
         <p>The error on the observed context can now also change the input line. Words with similar uses receive similar corrections, but their distance depends on the initial data and weights. With only two contexts it would be risky to attribute to a coordinate the general meaning of “animal” or “plural”.</p>
       </section>
       <section id="verifica">

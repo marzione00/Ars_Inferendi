@@ -133,7 +133,8 @@
           <div class="strip">The path of biscuits <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>With 70 biscuits from A, there are 7 broken biscuits from A and 9 from B. B now has the majority. With equal production, B accounts for three quarters of the broken biscuits. <a href="../#bayes">Open the standalone lab</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bits</span> How much is a clue worth?</summary><p>If a defect is four times as likely under A as under B, multiply the odds A/B by four. On a log₂ scale add two bits of evidence. Starting at 1 to 8, you still only reach 1 to 2.</p><p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 3</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · ch. 2</a></p></details><!-- /misure -->
         <figure class="panel readings" id="confronto" data-study="bayes">
           <div class="strip">One broken biscuit, three shifts</div>
           <p>The breakage rate at B is three times as high. In which shift should you still bet on A? Each bar shows A’s share of the broken biscuits.</p>
@@ -188,7 +189,8 @@
           <div class="strip">From signal to rain <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>First follow the arrows of the model, then the inference arrows. Turn up the error to 50%. A random signal leaves the initial 30% intact. A perfect camera still leaves uncertainty about the rain. <a href="../#grafi">Open the standalone lab</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bits</span> Do two clues count twice?</summary><p>An exact copy of sensor S has H(copy|S) = 0. Counting it twice as independent evidence artificially doubles the log likelihood ratio. Look for the common parent.</p><p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 16</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · ch. 3</a></p></details><!-- /misure -->
         <details data-depth="3"><summary>Summing out a hidden variable</summary>
         <p>We call <i>T</i> the weather, <i>O</i> the umbrella and <i>S</i> the signal. The graph assumptions allow you to write the joint probability as a product of three factors.</p>
         <div class="eq">P(t,o,s) = P(t) P(o ∣ t) P(s ∣ o)</div>

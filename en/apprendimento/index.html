@@ -130,7 +130,8 @@
           <div class="strip">Four orders on the bench <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Advance six frames to reach the second order. With a learning rate of 0.1, the successive weights are 1.8, 2.12, 1.712 and 1.8408. During each update the dotted line shows the previous prediction. <a href="../#regressione">Open the standalone lab</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bits</span> When does a square become a bit cost?</summary><p>Assume Gaussian noise with fixed standard deviation σ. Relative to the centre, an error of one σ adds 1/(2 ln 2) ≈ 0.72 bits of relative cost. At two σ the extra cost quadruples.</p><p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 41</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · ch. 11</a></p></details><!-- /misure -->
         <p>The second order has four parcels and takes eight minutes. At 1.8 minutes per parcel the prediction is 7.2 minutes. The residual is −0.8 and the gradient −3.2. The update takes the weight to 2.12. We overshot the best value for this order, 2, yet the prediction improved.</p>
         <p class="prompt">Try a learning rate of 0.01. Which rate gets closer to the first observation in one step? To decide which rate works better in general we will need fresh orders.</p>
         <details data-depth="3"><summary>Which weight fits all four orders best?</summary>
@@ -164,7 +165,8 @@
           <div class="strip">The marble box <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Start at 50%, then at 99%. Amber shows the entropy of the box and blue the excess cost. Try starting at 80% and inspect the gradient. <a href="../#classificazione">Open the standalone lab</a></figcaption>
-        </figure>
+        </figure><!-- misure -->
+        <details class="bit-note"><summary><span>In bits</span> At equal accuracy, who compresses better?</summary><p>If it rains, both 60% and 90% beat a 50% threshold. You pay 0.74 and 0.15 bits respectively. On a sunny day the second pays 3.32 bits. Score all the days.</p><p class="reading">Principles · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · ch. 2</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · ch. 6</a></p></details><!-- /misure -->
         <details data-depth="3"><summary>Why is the gradient so simple?</summary>
         <p>Let <i>q = 1/(1 + e<sup>−z</sup>)</i>. The derivative of the sigmoid is <i>q(1 − q)</i>. Differentiating the loss in bits with respect to <i>q</i> gives the same product in the denominator. The two factors cancel when we apply the chain rule.</p>
         <div class="eq">dL/dz = (q − 0.8) / ln 2</div>

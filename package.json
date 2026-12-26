@@ -5,7 +5,7 @@
   "type": "module",
   "license": "CC-BY-NC-SA-4.0",
   "scripts": {
-    "test": "node tests/esperimenti.mjs && node tests/capitolo.mjs && node tests/macchina.mjs && node tests/libro.mjs && node tests/percorso.mjs && node tests/disegni.mjs && node scripts/tavole.mjs --check && node tests/bilingual.mjs && node tests/security.mjs && node scripts/confronti.mjs --check && node tests/revisione.mjs && node tests/atlante.mjs && node scripts/atlante.mjs --check",
+    "test": "node tests/esperimenti.mjs && node tests/capitolo.mjs && node tests/macchina.mjs && node tests/libro.mjs && node tests/percorso.mjs && node tests/disegni.mjs && node scripts/tavole.mjs --check && node tests/bilingual.mjs && node tests/security.mjs && node scripts/confronti.mjs --check && node tests/revisione.mjs && node tests/atlante.mjs && node scripts/atlante.mjs --check && node tests/misure.mjs",
     "tavole": "node scripts/tavole.mjs",
     "addestra": "node scripts/addestra.mjs",
     "format": "prettier --write \"{assets,informazione,scripts,tests}/**/*.{js,mjs,css}\" \"package.json\"",

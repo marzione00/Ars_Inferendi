@@ -59,6 +59,7 @@
  <nav><a href="#cnn">CNN · Dove finisce l’ombra?</a>
 <a href="#resnet">ResNet · Un percorso diretto</a>
 <a href="#autoencoder">Autoencoder · Un collo di bottiglia</a>
+<a href="#pooling">Che cosa dimentica la CNN?</a>
 <a href="#verifica">Metti alla prova le idee</a>
 <a href="#letture">Letture guidate</a></nav>
  </details>
@@ -84,6 +85,7 @@
  <div class="playground js"></div>
  <figcaption>Sposta il bordo cambiando il numero di colonne scure. Prevedi quale uscita si accenderà.</figcaption>
  </figure>
+ <details class="bit-note"><summary><span>In bit</span> Il filtro riconosce la luminosità assoluta?</summary><p>Aggiungi una costante a tutti i pixel senza saturarli. Le differenze restano uguali. Fra due versioni equiprobabili dello stesso profilo rimane un bit di incertezza sulla luminosità.</p><p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 8</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · cap. 14</a></p></details>
  <details data-depth="2" open><summary>Segui il calcolo</summary>
  <div class="formula-box"><div class="eq">uⱼ = −xⱼ + xⱼ₊₁</div><div class="lookup-term js"><button type="button" aria-pressed="false" data-term="Sequenza ordinata di coordinate. Il prodotto scalare moltiplica coordinate corrispondenti e somma i risultati.">Vettore</button> <span class="gloss">Seleziona il termine per leggere la definizione.</span></div></div>
  <p>In ogni riga leggi sei pixel, per esempio 0 0 0 1 1 1. Il filtro [−1, +1] produce cinque differenze, 0 0 1 0 0. Le quattro righe sono identiche. Il disegno mostra una sola riga di uscita. I coefficienti sono fissati a mano.</p></details>
@@ -100,6 +102,7 @@
  <div class="playground js"></div>
  <figcaption>Metti k a zero, poi a −1. Segui prima il ramo della correzione e poi la somma.</figcaption>
  </figure>
+ <details class="bit-note"><summary><span>In bit</span> Una scorciatoia raddoppia l’informazione?</summary><p>Se F(x) = x, l’uscita vale 2x. Su ingressi discreti e senza saturazione è reversibile. Un bit equo resta un bit anche se l’ampiezza raddoppia.</p><p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 8</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · cap. 14</a></p></details>
  <details data-depth="2" open><summary>Segui il calcolo</summary>
  <div class="formula-box"><div class="eq">y = x + F(x)<br>dy/dx = 1 + F′(x)</div><div class="lookup-term js"><button type="button" aria-pressed="false" data-term="La voce nella riga i e colonna j è la derivata dell’uscita i rispetto all’ingresso j. Descrive variazioni locali.">Matrice jacobiana</button> <span class="gloss">Seleziona il termine per leggere la definizione.</span></div></div>
  <p>Qui c’è un solo valore x = 2 e F(x) = kx. Con k = −0,5 il ramo restituisce −1 e la somma è 1. Una piccola variazione dell’ingresso viene dimezzata in uscita.</p></details>
@@ -116,6 +119,7 @@
  <div class="playground js"></div>
  <figcaption>Porta il secondo pixel a 2. Quando è sufficiente un solo numero?</figcaption>
  </figure>
+ <details class="bit-note"><summary><span>In bit</span> Quali coppie diventano uguali?</summary><p>Le coppie (0, 2) e (2, 0) hanno entrambe media 1. Se sono le sole possibili e sono equiprobabili, il codice lascia un bit di dubbio sull’originale. La distorsione misura un’altra proprietà.</p><p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 8</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · cap. 20</a></p></details>
  <details data-depth="2" open><summary>Segui il calcolo</summary>
  <div class="formula-box"><div class="eq">z = (a + b)/2<br>x̂ = (z, z)<br>MSE = (a − b)²/4</div><div class="lookup-term js"><button type="button" aria-pressed="false" data-term="Somma degli errori al quadrato divisa per il numero di osservazioni. Controlla se si media anche sulle coordinate.">Errore quadratico medio</button> <span class="gloss">Seleziona il termine per leggere la definizione.</span></div></div>
  <p>Con (2, 6) invii 4 e ricostruisci (4, 4). Entrambi gli scarti al quadrato sono 4. Se scambi l’ordine dei pixel il codice resta uguale. Nessun decodificatore che riceve soltanto z può sempre recuperare l’ordine.</p></details>
@@ -124,6 +128,22 @@
  <p class="concept">Nel glossario · <a href="../mathematica/#voce-mse">Errore quadratico medio · MSE</a></p>
  </section>
 
+<section id="pooling" class="deep-lab">
+ <p class="eyebrow">Misure in bit · 01 / 07 · CNN</p>
+ <h2>Che cosa dimentica la CNN?</h2><p><strong>Puoi buttare via quasi tutta l’immagine e rispondere ancora perfettamente?</strong></p><p>Un postino deve smistare dodici cartoline tra due cassette. Su sei il bordo è verticale, sulle altre orizzontale. Chi le ha disegnate ha variato anche la posizione e ha invertito il chiaro con lo scuro. Il postino vuole sapere in quale cassetta imbucarle. Un restauratore, invece, vuole l’originale. La stessa rete può bastare al primo e deludere il secondo.</p>
+ <p class="prompt">Al passo Gruppo cerca gli originali che si confondono con il numero 5. Confronta la finestra 1×1 con la 4×4, poi cambia soltanto la risposta del filtro.</p>
+ <figure class="panel lab" data-deep="pooling">
+ <div class="strip">Esperimento <span class="position"></span></div>
+ <div class="deep-still"><p>Esempio iniziale · ultimo passo</p><svg role="img" aria-label="Dalla cartolina alla media · Pesiamo ogni gruppo per la sua frequenza. Le prime due barre sommano all’incertezza iniziale. La terza riguarda solo la domanda sul verso del bordo, verticale oppure orizzontale." viewBox="0 0 520 230"><g><text x="260" y="30" text-anchor="middle" font-family="var(--sans)" font-size="21" font-weight="600" fill="var(--cyan)">2 uscite distinte</text><text x="134" y="93" text-anchor="end" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--ink)">H(X|Z)</text><rect x="146" y="76" width="225" height="20" stroke="var(--line-2)" stroke-width="1.5" fill="var(--surface)" fill-opacity="1"/><rect x="146" y="77" width="222" height="18" stroke="var(--cyan)" stroke-width="1.5" fill="var(--cyan)" fill-opacity="0.56"/><text x="388" y="93" text-anchor="start" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--cyan)">2,585 bit</text><text x="134" y="141" text-anchor="end" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--ink)">I(X;Z)</text><rect x="146" y="124" width="225" height="20" stroke="var(--line-2)" stroke-width="1.5" fill="var(--surface)" fill-opacity="1"/><rect x="146" y="125" width="85.88132320606825" height="18" stroke="var(--cyan)" stroke-width="1.5" fill="var(--cyan)" fill-opacity="0.56"/><text x="388" y="141" text-anchor="start" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--cyan)">1 bit</text><text x="134" y="189" text-anchor="end" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--gold)">I(Y;Z)</text><rect x="146" y="172" width="225" height="20" stroke="var(--line-2)" stroke-width="1.5" fill="var(--surface)" fill-opacity="1"/><rect x="146" y="173" width="85.88132320606825" height="18" stroke="var(--gold)" stroke-width="1.5" fill="var(--gold)" fill-opacity="0.85"/><text x="388" y="189" text-anchor="start" font-family="var(--sans)" font-size="19" font-weight="600" fill="var(--gold)">1 bit</text></g></svg><p>I(X;Z) = 1 bit · I(Y;Z) = 1 bit</p></div>
+ <div class="playground js"></div>
+ <figcaption class="js"><span>Confronta i casi</span> <div class="tools"><button type="button" data-preset>1×1</button><button type="button" data-preset>4×4</button><button type="button" data-preset>4×4 · ReLU</button></div></figcaption>
+ </figure>
+ <details data-depth="2" open><summary>Il conto a mano</summary><p>X identifica la cartolina, Y il suo orientamento e Z le due mappe prodotte dalla rete. Senza conoscere Z, scegliere una fra dodici costa log₂ 12 ≈ 3,585 bit. Con il valore assoluto e il massimo globale rimangono due firme, (1, 0) e (0, 1). Ognuna ammette sei originali. Restano log₂ 6 ≈ 2,585 bit da comunicare al restauratore. Il postino conosce già la risposta.</p></details>
+ <details data-depth="3"><summary>Derivazione e limiti</summary><div class="eq">H(X|Z) = Σ_z (n_z / 12) log₂ n_z<br>I(Y;Z) = 1 − Σ_z (n_z / 12) H₂(v_z / n_z)</div><p>Raggruppa le immagini con la stessa firma z. Se sono n_z, di cui v_z verticali, la quota verticale vale v_z / n_z. H₂(p) è l’entropia di una scelta binaria con probabilità p e 1 − p. Pesa ogni gruppo per la sua massa. Ogni livello qui è deterministico, quindi I(X;Z) = H(Z). L’elaborazione successiva può solo unire gruppi, mai separare ingressi già confusi. Il conto è esatto per queste dodici immagini equiprobabili e questi filtri fissi.</p></details>
+ <details class="bit-note"><summary><span>Prova tu</span> Quale rete conserva più bit ma aiuta meno il postino?</summary><p>Con ReLU e massimo globale, (0, 0) riunisce i sei contrasti negativi. Gli altri due gruppi hanno tre membri ciascuno. L’uscita conserva 1,5 bit su X, ma solo 0,5 bit su Y. Il valore assoluto conserva un bit su X e tutto il bit su Y.</p></details>
+ <p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 8</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · cap. 14</a> · <a href="https://probml.github.io/pml-book/book2.html">Murphy II · cap. 32</a></p>
+ <p><a href="../transformer/#ablazione">Prossima misura · Transformer → Spegni una testa</a></p>
+ </section>
  <section id="verifica"><h2>Metti alla prova le idee</h2>
  <div class="quiz" data-hint="Dove può iniziare l’ultima coppia?">
  <h3>1 · Riconosci</h3>

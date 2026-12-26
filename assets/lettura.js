@@ -13,12 +13,19 @@ export function reader(stop, terms = [], hints = []) {
   setupTheme();
   const nav = all('.index a');
   const sections = all('article section');
+  const translations = all('.locale a[hreflang]:not([aria-current])');
+  let translatedSection;
   function follow() {
     const current =
       sections.filter((s) => !s.hidden && s.getBoundingClientRect().top <= 100).at(-1) ||
       sections[0];
     const end = scrollY + innerHeight >= root.scrollHeight - 3;
     const anchor = end ? sections.at(-1) : current;
+    // Gli identificatori delle sezioni sono condivisi fra le due edizioni.
+    if (anchor !== translatedSection) {
+      for (const link of translations) link.hash = anchor === sections[0] ? '' : anchor.id;
+      translatedSection = anchor;
+    }
     for (const a of nav) {
       if (a.hash === '#' + (anchor.dataset.index ?? anchor.id))
         a.setAttribute('aria-current', 'location');

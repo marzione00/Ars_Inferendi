@@ -1,3 +1,6 @@
+import { lens } from '../../assets/misure/letture.js';
+import { tour } from '../../assets/misure/percorsi.js';
+import { linksFor, sectionsFor } from './approfondimenti.mjs';
 import { readFileSync } from 'node:fs';
 import { localize as t } from '../../assets/i18n/locale.js';
 import { escape } from '../../assets/solidi.js';
@@ -116,12 +119,13 @@ function concept(id) {
   const [key, it, en, symbol] = glossary.find(([key]) => key === terms[id]);
   return nextLink('mathematica/#voce-' + key, t(it, en) + ' · ' + symbol);
 }
-function topic(id) {
+function topic(id, path) {
   const lesson = lessons[id];
   return `<section id="${id}">
  <h2>${lesson.title}</h2>
  <p>${lesson.lead}</p>
  ${panel(id)}
+ ${lens(id, path)}
  ${theory(lesson, id)}
  <p class="concept">${t('Nel glossario', 'Glossary')} · ${concept(id)}</p>
  </section>`;
@@ -143,7 +147,7 @@ const net = {
 };
 
 function machine() {
-  return `<nav data-machine aria-label="${t('Scegli un modello', 'Choose a model')}">${machines.map(([id, label]) => `<a href="#${id}">${label}</a>`).join('')}</nav>
+  return `${tour('../')}<nav data-machine aria-label="${t('Scegli un modello', 'Choose a model')}">${machines.map(([id, label]) => `<a href="#${id}">${label}</a>`).join('')}</nav>
  ${machines
    .map(([id, title, link]) => {
      const l = original[id];
@@ -155,7 +159,7 @@ function machine() {
  <h2>${title}</h2><p>${lesson.lead}</p>
  ${panel(id)}
  ${theory(lesson, id)}
- <p>${nextLink(link, t('Apri il capitolo', 'Read the chapter'))} · ${nextLink('mathematica/#glossario', glossaryTitle)}</p>
+ ${lens(id)}<p>${nextLink(link, t('Apri il capitolo', 'Read the chapter'))} · ${nextLink('mathematica/#glossario', glossaryTitle)}</p>
  </section>`;
    })
    .join('\n')}`;
@@ -204,6 +208,7 @@ export function renderPage(volume, i) {
     ? [[labs[0], t('Scegli un modello', 'Choose a model')]]
     : labs.map((id) => [id, name(id)]);
   if (mathPage) sections.push(['glossario', glossaryTitle]);
+  sections.push(...linksFor(path));
   sections.push(['verifica', practice], ['letture', sources]);
   const html = `${header(volume, guide.ask)}
  <header class="cover">
@@ -226,8 +231,9 @@ export function renderPage(volume, i) {
  ${prefs}</aside>
  <article id="lettura">
  <noscript><p>${t('Le figure mostrano il risultato dell’esempio iniziale. Attiva JavaScript per cambiare i dati.', 'Figures show the result for the default example. Enable JavaScript to change the inputs.')}</p></noscript>
- ${machinePage ? machine() : labs.map(topic).join('\n')}
+ ${machinePage ? machine() : labs.map((id) => topic(id, path)).join('\n')}
 ${mathPage ? dictionary() : ''}
+${sectionsFor(path)}
  ${grade(path)}
  <section id="letture"><h2>${sources}</h2>
  <ul class="sources">${guide.sources.map(([key, author, note]) => `<li><a href="${links[key]}">${escape(author)}</a>. ${note}</li>`).join('\n')}</ul>

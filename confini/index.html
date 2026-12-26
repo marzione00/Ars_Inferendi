@@ -84,6 +84,7 @@
  <div class="playground js"></div>
  <figcaption>Avvicina il confine a una pera. Quale punto determina ora il margine?</figcaption>
  </figure>
+ <details class="bit-note"><summary><span>In bit</span> Un margine è una probabilità?</summary><p>Raddoppiare tutti i punteggi non cambia il lato della frontiera. Per misurare sorpresa serve trasformarli in probabilità calibrate su dati separati. A 80% il costo di un successo è 0,322 bit.</p><p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 41</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · cap. 17</a></p></details>
  <details data-depth="2" open><summary>Segui il calcolo</summary>
  <div class="formula-box"><div class="eq">d(b) = min(b − 2, 4 − b) ≤ 1</div><div class="lookup-term js"><button type="button" aria-pressed="false" data-term="Per una separazione corretta, distanza minima dal confine al punto di addestramento più vicino.">Margine</button> <span class="gloss">Seleziona il termine per leggere la definizione.</span></div></div>
  <p>Le due distanze sommano a due. La minore non può superare la media, uno. Il confine a tre raggiunge il limite. Solo i punti due e quattro toccano i bordi della fascia. Questi sono i vettori di supporto.</p></details>
@@ -100,6 +101,7 @@
  <div class="playground js"></div>
  <figcaption>Confronta 6 e 7 cm. Segui il frutto in ciascun albero a un solo bivio.</figcaption>
  </figure>
+ <details class="bit-note"><summary><span>In bit</span> Tre voti sono tre prove indipendenti?</summary><p>Due sì e un no danno 0,918 bit di entropia sul voto di un albero scelto a caso. Alberi addestrati su campioni simili possono sbagliare insieme. La frequenza dei sì richiede verifica prima di usarla come probabilità.</p><p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 8</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · cap. 18</a></p></details>
  <details data-depth="2" open><summary>Segui il calcolo</summary>
  <div class="formula-box"><div class="eq">v(x) = [𝟙(x &gt; 5) + 𝟙(x &gt; 6) + 𝟙(x &gt; 8)] / 3</div><div class="lookup-term js"><button type="button" aria-pressed="false" data-term="Media dei quadrati degli scarti dalla media. Se misuri lunghezze in metri, la varianza si esprime in metri quadrati.">Varianza</button> <span class="gloss">Seleziona il termine per leggere la definizione.</span></div></div>
  <p>A 7 cm votano pera i primi due alberi. Il terzo vota mela. Se usassi 2/3 come probabilità, una pera costerebbe circa 0,585 bit e una mela 1,585. Questi costi dipendono da come traduci i voti in previsioni.</p></details>
@@ -116,6 +118,7 @@
  <div class="playground js"></div>
  <figcaption>Segui una foglia con una sola pera, y = 1. Perché la terza correzione è più piccola della prima con η = 1?</figcaption>
  </figure>
+ <details class="bit-note"><summary><span>In bit</span> Quale esempio richiede la correzione maggiore?</summary><p>Con y = 1 una previsione 0,1 costa 3,32 bit e dà residuo 0,9. A 0,9 costa 0,152 bit e il residuo è 0,1. L’errore sicuro spinge di più.</p><p class="reading">Principi · <a href="https://www.inference.org.uk/mackay/itila/toc.html">MacKay · cap. 44</a> · <a href="https://probml.github.io/pml-book/book1.html">Murphy I · cap. 18</a></p></details>
  <details data-depth="2" open><summary>Segui il calcolo</summary>
  <div class="formula-box"><div class="eq">F′ = F + η(y − p)<br>p = σ(F)</div><div class="lookup-term js"><button type="button" aria-pressed="false" data-term="La funzione 1/(1 + exp(−z)) porta un punteggio reale tra zero e uno. La sua derivata è σ(z)(1 − σ(z)).">Sigmoide</button> <span class="gloss">Seleziona il termine per leggere la definizione.</span></div></div>
  <p>A F = 0 la probabilità è 1/2. Con passo uno aggiungi 1/2. Ora σ(0,5) ≈ 0,622 e la sorpresa scende da 1 a circa 0,684 bit. La prossima correzione è circa 0,378.</p></details>
@@ -123,6 +126,7 @@
  <p>Derivando la perdita logistica in logaritmi naturali rispetto a F si ottiene p − y. L’albero si adatta al suo opposto. Visualizziamo il costo in bit dividendo per ln 2. Con più esempi la foglia può stimare la media dei residui. L’errore sul campione può scendere mentre quello su nuovi frutti sale.</p></details>
  <p class="concept">Nel glossario · <a href="../mathematica/#voce-sigmoide">Sigmoide · σ(z)</a></p>
  </section>
+
 
  <section id="verifica"><h2>Metti alla prova le idee</h2>
  <div class="quiz" data-hint="Cerca distanze uguali.">
