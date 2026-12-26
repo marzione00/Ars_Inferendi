@@ -72,15 +72,15 @@ const groups = {
   ],
   rete: [
     stage(0, 'senses', 'Luce', 'Light'),
-    stage(1, 'chip', 'Neuroni', 'Neurons'),
+    stage(1, 'chip', 'Stadi', 'Stages'),
     stage(3, 'bars', 'Perdita', 'Loss'),
     stage(4, 'flow', 'Ritorno', 'Backward'),
     stage(6, 'gate', 'Nuovi pesi', 'New weights'),
   ],
   generazione: [
-    stage(0, 'table', 'Conteggi', 'Counts'),
+    stage(0, 'table', 'Taccuini', 'Notebooks'),
     stage(1, 'choice', 'Estrazione', 'Draw'),
-    stage(-1, 'tokens', 'Ritmo', 'Rhythm'),
+    stage(-1, 'tokens', 'Striscia', 'Strip'),
   ],
   ngrammi: [
     stage(0, 'lens', 'Finestra', 'Window'),

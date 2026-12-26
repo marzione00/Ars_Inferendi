@@ -18,7 +18,6 @@ import {
   link,
   tape,
   signal,
-  wheel,
   figure,
 } from './incisione.mjs';
 function beacon() {
@@ -80,27 +79,6 @@ function repetition() {
       })
       .join('') + label(454, 36, t('Inversione', 'Flip'), amber, 19)
   );
-}
-function relay() {
-  return ['x', 'h', 'q']
-    .map((s, i) => {
-      const x = 120 + 240 * i,
-        p = plane(x, 132);
-      return (
-        p.base(117, 91) +
-        p.box(-40, -31, 0, 80, 62, 18, 'teal') +
-        (i === 0
-          ? repeat(4, (j) => p.box(-33 + j * 17, -25, 19, 13, 50, 5, 'cyan'))
-          : i === 1
-            ? wheel(p, 0, 0, 19, 33, 0.7)
-            : signal(p, 0, 0, 19) +
-              p.disc(0, 0, 36, 17, 38, 'sun') +
-              p.disc(0, 0, 74, 20, 6, 'brass')) +
-        label(x, 220, s, ice, 24) +
-        (i < 2 ? link(x + 83, x + 154, 116) + label(x + 120, 95, i ? 'v' : 'w', amber) : '')
-      );
-    })
-    .join('');
 }
 function continuations() {
   return (
@@ -296,17 +274,6 @@ export const chapters = {
       'The two unchanged copies allow the receiver to recover the transmitted bit by majority vote.',
     ),
     repetition,
-  ),
-  serra: figure(
-    t(
-      'La fotocellula invia la lettura al neurone nascosto e quindi allo stadio di uscita.',
-      'A photocell signals a hidden neuron and then the output stage.',
-    ),
-    t(
-      'Dal sensore all’uscita, i pesi w e v agiscono in successione. Ogni aggiornamento modifica la risposta della rete allo stesso ingresso.',
-      'From sensor to output, the weights w and v act in sequence. An update changes the response to the same input.',
-    ),
-    relay,
   ),
   verbo: figure(
     t(

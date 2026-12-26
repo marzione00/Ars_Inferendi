@@ -1,15 +1,15 @@
-<meta name="description" content="Come arriva un errore al primo neurone? Una fotocellula misura la luce. Due neuroni provano a riconoscere il giorno. Seguiamo un errore fino alla sua origine, poi usiamo una previsione per inventare una sequenza nuova.">
+<meta name="description" content="Come un errore finale raggiunge gli stadi interni di una rete. La propagazione all’indietro su due pesi, un termine costante, e una macchina che compone strisce nuove una cifra alla volta.">
 <header class="cover">
     <div>
       <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; Capitolo 07</p>
       <h1>Dai neuroni<br><em>alle sequenze</em></h1>
-      <p class="ask">Come arriva un errore al primo neurone?</p>
-      <p class="lead">Una fotocellula misura la luce. Due neuroni provano a riconoscere il giorno. Seguiamo un errore fino alla sua origine, poi usiamo una previsione per inventare una sequenza nuova.</p>
+      <p class="ask">Gli annali di Mneme · La lampada del faro</p>
+      <p class="lead">La lampada del faro doveva spegnersi da sola al sorgere del giorno. L’officina costruì un apparecchio con due stadi, e una mattina velata la lampada rimase accesa. Si conosceva l’errore finale. Nessuno sapeva quale delle due manopole l’avesse prodotto.</p>
       <div class="tools"><a class="button primary" href="#lettura">Inizia a leggere</a><a class="button" href="#laboratorio">Vai al laboratorio</a></div>
     </div>
     <figure class="clima">
-      <img src="tavola.svg" width="640" height="286" alt="Il sensore della serra invia la luce misurata a due neuroni. Una freccia indica il ritorno dell’errore. In basso compare un ritmo di A e B.">
-      <figcaption><div><strong>Apprendimento</strong><span>La risposta cambia i pesi</span></div><div><strong>Generazione</strong><span>La previsione guida la scelta</span></div></figcaption>
+      <img src="tavola.svg" width="640" height="286" alt="Il faro invia la luce misurata a due stadi collegati. Una freccia riporta l’errore dal secondo al primo. In basso una striscia di otto cifre.">
+      <figcaption><div><strong>Apprendimento</strong><span>L’errore risale ai pesi</span></div><div><strong>Generazione</strong><span>La previsione sceglie la cifra</span></div></figcaption>
     </figure>
   </header>
   <div class="reading-grid">
@@ -17,13 +17,15 @@
       <details class="index" open>
         <summary><span class="long-title">In questo capitolo</span><span class="short-title">Indice</span></summary>
         <nav aria-label="Indice">
-          <a href="#lettura">Un sensore nella serra</a>
-          <a href="#avanti">Il viaggio in avanti</a>
-          <a href="#errore">Il messaggio che torna indietro</a>
-          <a href="#laboratorio">Un aggiornamento completo</a>
-          <a href="#ritmo">Da una previsione a una scelta</a>
-          <a href="#contesto">Quanta memoria serve?</a>
-          <a href="#verifica">Metti alla prova le idee</a>
+          <a href="#lettura">Gli stadi senza istruzioni</a>
+          <a href="#avanti">La lampada del faro</a>
+          <a href="#errore">Un errore e due manopole</a>
+          <a href="#laboratorio">La correzione di una mattina</a>
+          <a href="#buio">Il rivelatore del buio</a>
+          <a href="#gemelli">Due stadi uguali</a>
+          <a href="#ritmo">Strisce di esercizio</a>
+          <a href="#contesto">Una cifra di memoria</a>
+          <a href="#verifica">Esercizi</a>
           <a href="../mathematica/">Mathematica</a>
           <a href="../mathematica/#glossario">Glossario</a>
           <a href="#letture">Per approfondire</a>
@@ -35,149 +37,189 @@
       <noscript><p>Puoi leggere il testo, le formule e le soluzioni anche senza JavaScript. Per muovere i diagrammi e avviare gli esperimenti, attivalo nel browser.</p></noscript>
 
       <section id="lettura">
-        <h2>Un sensore nella serra</h2>
-        <p>Nella serra c’è una lampada che deve accendersi di notte. La fotocellula restituisce un numero compreso fra zero e uno. La mattina di una giornata nuvolosa legge 0,8. Abbiamo controllato l’orologio e sappiamo che è giorno. La rete, invece, sembra piuttosto convinta che sia notte.</p>
-        <p>Possiamo annotare l’errore all’uscita. Il problema è capire quale dei componenti interni debba cambiare. Il primo neurone riceve solo un’intensità e non ha un cartellino che gli dica quale risposta intermedia avrebbe dovuto produrre.</p>
-        <p>Nel capitolo sugli errori bastava correggere un singolo peso. Adesso ne abbiamo due, collegati in serie. Un intervento sul primo cambia ciò che vede il secondo. Per attribuire una parte della correzione a ciascuno dobbiamo seguire il calcolo due volte, prima in avanti e poi all’indietro.</p>
-        <p>Per tenere ogni passaggio visibile, useremo un solo numero in ingresso, un neurone nascosto e uno in uscita. Questa rete è troppo piccola per descrivere seriamente l’illuminazione di una serra. È abbastanza grande per contenere il problema centrale dell’addestramento di una rete profonda.</p>
+        <h2>Gli stadi senza istruzioni</h2>
+        <p>Nell’ottobre del 1986 David Rumelhart, Geoffrey Hinton e Ronald Williams pubblicarono su «Nature» un breve articolo sulle reti di elementi simili a neuroni. Fra gli ingressi e l’uscita di una rete si possono collocare unità intermedie, dette <strong>nascoste</strong>. Per l’uscita si conosce il valore desiderato. Per le unità nascoste il problema non fornisce alcuna indicazione, e il procedimento di apprendimento deve stabilire da sé quando convenga attivarle (<a href="{{fonte:rumelhart1986}}">Rumelhart, Hinton e Williams, 1986</a>).</p>
+        <p>Uno degli esempi riguardava strisce di sei cifre binarie. La rete doveva riconoscere quelle simmetriche rispetto al centro. Una cifra presa da sola non dice nulla della simmetria, e gli autori impiegarono due unità nascoste. Per vedere come possano bastare assegniamo noi i pesi, con numeri comodi. La prima unità moltiplica le sei cifre per 4, 2, 1, −1, −2 e −4 e somma i prodotti. Se la striscia è simmetrica i contributi si annullano a coppie. In tutti gli altri casi la somma vale almeno uno, in più o in meno, perché 4, 2 e 1 non possono compensarsi fra loro. La seconda unità adopera gli stessi pesi con il segno cambiato. Quando una delle due supera una piccola soglia, la striscia non è simmetrica.</p>
+        {{figura:specchio}}
+        <p>Nell’esperimento del 1986 nessuno aveva scritto quei numeri. La macchina era partita da pesi casuali e, dopo 1.425 passaggi sulle 64 strisce possibili, ne aveva trovati di opposti ai due lati del centro, con grandezze nel rapporto di uno a due a quattro. A guidarla era stato soltanto l’errore dell’uscita, riportato a ritroso di stadio in stadio.</p>
+        <p>Il metodo prese il nome di <strong>propagazione all’indietro</strong>. Altri lo avevano descritto prima, in forme diverse. Seppo Linnainmaa l’aveva esposto nel 1970 per un calcolo qualunque, Paul Werbos nel 1974 l’aveva formulato in termini generali (<a href="{{fonte:baydin2018}}">Baydin e colleghi, 2018</a>). L’articolo del 1986 lo fece conoscere a chi si occupava di macchine che imparano (<a href="{{fonte:murphy1}}">Murphy, § 13.3</a>).</p>
+        <p>Il direttore dell’archivio aveva chiesto se una macchina potesse formare da sé le <a href="../strutture/#confronto">distinzioni</a> che nessuno le indicava. La prima occasione per provarlo fu la lampada del faro.</p>
       </section>
       <section id="avanti">
-        <h2>Il viaggio in avanti</h2>
-        <p>Il primo neurone riceve la lettura <i>x</i>, la moltiplica per un peso <i>w</i> e fa passare il risultato attraverso una curva a forma di S. Questa curva è la sigmoide. Trasforma qualunque numero reale in un valore compreso fra zero e uno. Il risultato, che chiamiamo <i>h</i>, è l’<strong>attivazione</strong> del neurone.</p>
-        {{figura:serra}}
-        <p>La seconda unità ripete la stessa operazione. Prende <i>h</i>, lo moltiplica per il proprio peso <i>v</i> e applica un’altra sigmoide. Interpretiamo l’uscita <i>q</i> come probabilità che sia giorno. Solo all’ultima uscita abbiamo dato questo significato. Un numero fra zero e uno all’interno della rete può avere altri ruoli.</p>
-        <div class="formula-box"><div class="eq"><button type="button" data-term="Attivazione del neurone nascosto. È il segnale che riceve il neurone finale.">h</button> = <button type="button" data-term="La sigmoide del prodotto fra luce e primo peso.">σ(wx)</button><br><button type="button" data-term="Probabilità che sia giorno secondo la rete.">q</button> = <button type="button" data-term="La seconda sigmoide riceve il prodotto tra il secondo peso e il valore nascosto.">σ(vh)</button></div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
-        <details data-depth="2" open><summary>Un calcolo completo con x = 0,8</summary>
-        <p>Iniziamo con il peso <i>w</i> uguale a 1 e il peso <i>v</i> uguale a −1. Per calcolare la sigmoide di un numero <i>a</i> usiamo σ(a) = 1/(1 + e<sup>−a</sup>), dove <i>e</i> vale circa 2,71828.</p>
+        <h2>La lampada del faro</h2>
+        <p>La lampada doveva spegnersi di giorno, e nelle mattine di nebbia il guardiano se ne dimenticava. L’officina gli costruì un apparecchio. Una fotocellula misurava la luce su una scala da zero a uno. Un primo stadio moltiplicava la lettura per un peso e ne ricavava un valore intermedio. Un secondo moltiplicava il valore intermedio per un altro peso e annunciava la probabilità che fosse giorno. I due pesi si regolavano con due manopole.</p>
+        <p>Ciascuno stadio applicava al proprio prodotto la <a href="../apprendimento/#fiducia">sigmoide</a>, che riporta qualunque numero fra zero e uno. Indichiamo con x la luce, con h il valore intermedio e con q la probabilità annunciata.</p>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="Il valore intermedio, detto anche attivazione. È compreso fra zero e uno.">h</button> = σ(<button type="button" data-term="Peso del primo stadio, regolato dalla prima manopola.">w</button> x) &nbsp; &nbsp; <button type="button" data-term="Probabilità che sia giorno, annunciata dal secondo stadio.">q</button> = σ(<button type="button" data-term="Peso del secondo stadio, regolato dalla seconda manopola.">v</button> h)</div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
+        {{figura:cascata}}
+        <p>Soltanto q aveva un significato stabilito in anticipo. Anche h è un numero fra zero e uno, ma nessuno aveva detto che cosa dovesse rappresentare. È la condizione delle unità nascoste, ridotta a un solo esemplare.</p>
+        <p>Le manopole furono messe su 1 e su −1. Una mattina velata la fotocellula segnò 0,8.</p>
         <div class="sheet"><table>
-          <tr><th scope="col">Passaggio</th><th scope="col">Operazione</th><th scope="col">Risultato</th></tr>
-          <tr><th scope="row">Primo prodotto</th><td>1 × 0,8</td><td>0,8</td></tr>
-          <tr><th scope="row">Attivazione</th><td>σ(0,8)</td><td>0,6900</td></tr>
-          <tr><th scope="row">Secondo prodotto</th><td>−1 × 0,6900</td><td>−0,6900</td></tr>
-          <tr><th scope="row">Previsione</th><td>σ(−0,6900)</td><td>0,3340</td></tr>
-          <tr><th scope="row">Sorpresa</th><td>−log₂ 0,3340</td><td>1,582 bit</td></tr>
-        </table></div>
-        <p>Il segno del secondo peso è importante. Un’attivazione positiva viene moltiplicata per un numero negativo, quindi la sigmoide finale riceve un valore sotto zero. La previsione di giorno cade sotto il 50%.</p>
-        </details>
+          <thead><tr><th scope="col">Passaggio</th><th scope="col">Conto</th><th scope="col">Risultato</th></tr></thead><tbody>
+          <tr><th scope="row">Primo prodotto</th><td>1 · 0,8</td><td>0,8</td></tr>
+          <tr><th scope="row">Valore intermedio</th><td>σ(0,8)</td><td>0,6900</td></tr>
+          <tr><th scope="row">Secondo prodotto</th><td>−1 · 0,6900</td><td>−0,6900</td></tr>
+          <tr><th scope="row">Annuncio</th><td>σ(−0,6900)</td><td>0,3340</td></tr>
+          </tbody></table></div>
+        <p>Per l’apparecchio la probabilità che fosse giorno era del 33,4%, e la lampada rimase accesa. Il guardiano annotò nel registro che il sole era sorto da due ore.</p>
       </section>
       <section id="errore">
-        <h2>Il messaggio che torna indietro</h2>
-        <p>Consideriamo solo esempi per cui è giorno. La perdita vale meno il logaritmo in base due della probabilità di giorno. Con una previsione del 33,4%, la notizia vera costa circa 1,582 bit. Una previsione del 50% sarebbe costata appena un bit.</p>
-        <p>Come si potrebbe migliorare la risposta? Il neurone finale vede un numero positivo e lo moltiplica per −1. Rendere questo peso meno negativo farà salire la probabilità di giorno. Ma che cosa conviene fare al primo peso?</p>
-        <p>Per un momento tieni fisso il secondo. Se aumenti il primo peso, il neurone nascosto diventa più attivo. Il secondo peso, negativo, spinge verso il basso la previsione. Su questo esempio conviene quindi <strong>ridurre</strong> il primo peso. Una rete può aver bisogno di correzioni di segno opposto lungo lo stesso percorso.</p>
+        <h2>Un errore e due manopole</h2>
+        <p>All’apparecchio si addebita la <a href="../informazione/#sorpresa">sorpresa</a> dell’esito, −log₂ q, che qui vale 1,582 bit. Un annuncio del 50% sarebbe costato un bit. L’errore si manifesta all’uscita, e tutte e due le manopole vi hanno contribuito.</p>
+        <p>Per la seconda basta il ragionamento già fatto con la <a href="../apprendimento/#pendenza">forza del vento</a>. Lo stadio finale riceve un numero positivo e lo moltiplica per −1. Se il peso diventa meno negativo la probabilità del giorno aumenta. La prima manopola agisce da lontano. Alzandola cresce il valore intermedio, che viene poi moltiplicato per un numero negativo, e la probabilità diminuisce. Conviene dunque abbassare la prima manopola mentre si alza la seconda.</p>
+        <p class="prompt">Sposta di poco un peso alla volta, lasciando fermo l’altro, e confronta le due perdite ai lati del punto iniziale. Le due pendenze hanno segni opposti.</p>
         <figure class="panel compare" data-demo="generazione">
-          <div class="strip">Una piccola perturbazione</div>
+          <div class="strip">Una manopola alla volta</div>
           <div class="interactive js"></div>
-          <figcaption>Sposta un peso di pochi centesimi lasciando fermo l’altro. Confronta le perdite sui due lati del punto iniziale. La pendenza misurata è una verifica indipendente della derivata calcolata dalla rete.</figcaption>
+          <figcaption>In orizzontale lo spostamento del peso scelto, in verticale la perdita in bit. La pendenza si ricava da due misure e si confronta con quella calcolata a ritroso.</figcaption>
         </figure>
-        <details data-depth="3"><summary>La regola della catena, fattore per fattore</summary>
-        <p>Chiamiamo <i>a = wx</i> e <i>b = vh</i> i due valori prima delle sigmoidi. Iniziamo dalla perdita <i>L = −log₂ q</i>. La derivata rispetto a <i>q</i> è −1/(q ln 2). La derivata di <i>q</i> rispetto a <i>b</i> è q(1 − q). Moltiplicandole otteniamo il segnale di errore in uscita.</p>
-        <div class="eq">δ = ∂L/∂b = (q − 1) / ln 2</div>
-        <p>Il simbolo ∂ indica che stiamo variando una quantità alla volta. Per arrivare a <i>v</i>, da <i>b</i> basta moltiplicare per <i>h</i>. Per arrivare a <i>w</i> attraversiamo il secondo peso, la prima sigmoide e il primo prodotto.</p>
-        <div class="eq">∂L/∂v = δ h ≈ −0,6629<br>∂L/∂w = δ v h(1 − h) x ≈ 0,1644</div>
-        <p>Ogni fattore indica quanto il passaggio locale trasmette una variazione. La propagazione all’indietro, o <em>backpropagation</em>, riutilizza le derivate già calcolate a valle. Se un’attivazione alimenta più rami, i contributi che tornano dai rami si sommano.</p>
+        <details data-depth="2" open><summary>Il conto a ritroso</summary>
+          <p>Si comincia dall’uscita. La derivata della perdita rispetto al secondo prodotto è lo scarto fra annuncio ed esito, diviso per ln 2. Lo chiamiamo segnale d’errore e lo indichiamo con δ.</p>
+          <div class="eq">δ = (q − 1) / ln 2 ≈ −0,961</div>
+          <p>Per giungere al secondo peso lo si moltiplica per ciò che quel peso aveva ricevuto, cioè h. Per giungere al primo occorre attraversare il secondo peso, la sigmoide intermedia, la cui derivata è h(1 − h), e infine la lettura x.</p>
+          <div class="eq">∂L/∂v = δ h ≈ −0,6629<br>∂L/∂w = δ v h(1 − h) x ≈ 0,1644</div>
+          <p>Il segnale δ serve a entrambi i pesi e si calcola una volta sola. In una rete più grande, quando un’unità ne alimenta parecchie, i segnali che ritornano da ciascuna si sommano.</p>
+        </details>
+        {{figura:ritorno}}
+        <details data-depth="3"><summary>Due letture per ogni peso</summary>
+          <p>La derivata si può anche misurare, come nel laboratorio. Con v uguale a −0,99 e a −1,01 la perdita è 1,5753 e 1,5885 bit. La differenza, divisa per 0,02, dà −0,6629. Il metodo è sicuro e costoso, perché ogni peso richiede due calcoli completi. La rete delle strisce simmetriche ha diciassette pesi, contando i termini costanti, e ne richiederebbe trentaquattro per ogni striscia.</p>
+          <p>A ritroso bastano un calcolo in avanti e uno all’indietro, di fatica paragonabile, qualunque sia il numero dei pesi. Il vantaggio dipende dall’avere molti ingressi e una perdita sola. Se le uscite da seguire fossero molte e l’ingresso uno, converrebbe portare le derivate in avanti (<a href="{{fonte:murphy1}}">Murphy, § 13.3.1</a>).</p>
         </details>
       </section>
       <section id="laboratorio">
-        <h2>Un aggiornamento completo</h2>
-        <p class="prompt">Prima di avviare la rete prova a prevedere il verso dei due aggiornamenti. Fermati alla misura della sorpresa. Segui il percorso di ritorno e confronta i segni con la tua previsione.</p>
+        <h2>La correzione di una mattina</h2>
+        <p>Trovate le due pendenze, si corregge ogni peso nel verso opposto alla propria, in proporzione a un tasso comune. L’officina scelse 0,8.</p>
+        <div class="eq">v′ ≈ −1 + 0,8 · 0,6629 ≈ −0,470<br>w′ ≈ 1 − 0,8 · 0,1644 ≈ 0,868</div>
+        <p class="prompt">Avanza fino alla misura della sorpresa e prevedi il verso delle due correzioni. Segui poi il ritorno del segnale. Ripeti con luce zero e stabilisci quale dei due pesi resta fermo.</p>
         <figure class="panel lab" data-lesson="rete">
-          <div class="strip">Dentro i due neuroni <span class="position"></span></div>
+          <div class="strip">Dentro i due stadi <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>Con luce 0,8 la perdita scende da 1,582 a 1,244 bit. Con luce zero il primo gradiente si annulla, mentre il secondo neurone riceve comunque una risposta nascosta di 0,5. <a href="../#rete">Apri il laboratorio separato</a></figcaption>
+          <figcaption>Con luce 0,8 la perdita scende da 1,582 a 1,244 bit. Con luce zero la pendenza del primo peso è nulla. Il secondo riceve comunque un valore intermedio di 0,5 e può cambiare. <a href="../#rete">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:rete}}
-        <details data-depth="2" open><summary>Correggere entrambi i pesi nello stesso istante</summary>
-        <p>L’algoritmo che aggiorna i pesi si chiama ottimizzatore. Qui sottrae a ciascun peso la derivata corrispondente moltiplicata per 0,8. Per entrambe le derivate usa la stessa fotografia della rete, quella prima della correzione.</p>
-        <div class="eq">v′ ≈ −1 − 0,8 × (−0,6629) ≈ −0,470<br>w′ ≈ 1 − 0,8 × 0,1644 ≈ 0,868</div>
-        <p>Ricalcolando le due attivazioni con questi pesi la probabilità di giorno sale a circa il 42,2%. Il modello sbaglia ancora se imponiamo una soglia del 50%. Eppure ha assegnato più probabilità all’esito corretto. La perdita in bit rende visibile il progresso prima che cambi la classe scelta.</p>
+        <p>Con i nuovi pesi l’annuncio per quella mattina sale al 42,2%. La lampada sarebbe rimasta accesa anche questa volta, eppure la correzione andava nel verso giusto, e la perdita in bit lo mostra prima che cambi la decisione. Muovendo soltanto il secondo peso si sarebbe scesi a 1,253 bit, muovendo soltanto il primo a 1,560.</p>
+        <p>Ripetendo trenta volte la correzione sulla stessa mattina, l’annuncio arriva al 95,6%. Il primo peso dapprima diminuisce. Quando il secondo diventa positivo il suo effetto si rovescia, e da allora anche il primo cresce.</p>
+        {{figura:versante}}
+      </section>
+      <section id="buio">
+        <h2>Il rivelatore del buio</h2>
+        <p>La notte seguente la lampada si spense. Con la fotocellula a zero l’apparecchio annunciava il giorno con una probabilità dell’86,3%. Lo si era corretto su una sola mattina, e gli era stato insegnato ad annunciare il giorno. Vi era però anche una ragione interna. Il valore h è sempre positivo, perciò il segno di v decide da quale parte del 50% cadano tutti gli annunci. Nessuna posizione delle due manopole poteva distinguere il giorno dalla notte.</p>
+        <p>Era l’inconveniente della <a href="../apprendimento/#calma">retta per l’origine</a>. L’officina aggiunse allo stadio finale un termine costante, regolato da una terza manopola.</p>
+        <div class="eq">q = σ(v h + c)</div>
+        <p>La correzione del nuovo termine è il segnale d’errore medesimo, come se il suo ingresso valesse sempre uno. Si ricominciò da capo, con c uguale a zero, alternando una mattina con luce 0,8 e una notte di luna con luce 0,1.</p>
+        <div class="sheet"><table>
+          <thead><tr><th scope="col">Coppie di correzioni</th><th scope="col">w</th><th scope="col">v</th><th scope="col">c</th><th scope="col">Annuncio al mattino</th><th scope="col">Annuncio di notte</th></tr></thead><tbody>
+          <tr><th scope="row">0</th><td>1</td><td>−1</td><td>0</td><td>33,4%</td><td>37,2%</td></tr>
+          <tr><th scope="row">50</th><td>−3,05</td><td>−3,83</td><td>0,66</td><td>58,6%</td><td>27,5%</td></tr>
+          <tr><th scope="row">200</th><td>−4,40</td><td>−13,74</td><td>2,79</td><td>91,7%</td><td>7,0%</td></tr>
+          </tbody></table></div>
+        <p>L’apparecchio funzionava, e l’officina si chiese che cosa facesse lo stadio di mezzo. Il primo peso era diventato negativo. Il valore intermedio era 0,03 al mattino e 0,39 nella notte di luna. Lo stadio aveva imparato a rispondere al buio. Quello finale partiva da un annuncio di giorno, dovuto al termine costante, e lo ritirava quando il primo segnalava oscurità. Nessuno aveva chiesto un rivelatore del buio, e nel registro del guardiano non ve n’era traccia.</p>
+        {{figura:buio}}
+        <details data-depth="3"><summary>Due apparecchi indistinguibili</summary>
+          <p>La sigmoide soddisfa l’uguaglianza σ(−a) = 1 − σ(a). Sostituendola nello stadio finale si ottiene</p>
+          <div class="eq">v σ(w x) + c = −v σ(−w x) + (c + v)</div>
+          <p>Un apparecchio con pesi 4,40 e 13,74 e termine costante −10,95 dà dunque gli stessi annunci per ogni luce, e il suo stadio di mezzo risponde al chiaro. I dati non permettono di preferire l’uno all’altro. Il significato attribuito a un’unità nascosta dipende anche dal punto di partenza, e va letto insieme ai pesi che la seguono.</p>
         </details>
-        <h3>Un limite nascosto nella formula</h3>
-        <p>La prima sigmoide produce sempre un numero positivo. Senza un termine costante aggiunto al secondo prodotto, è il solo segno di <i>v</i> a decidere da quale lato del 50% cadranno tutte le previsioni. Nessun addestramento risolverà questa limitazione cambiando soltanto i due pesi.</p>
-        <p>Un termine costante, chiamato anche <em>bias</em>, permetterebbe di spostare la soglia. Con più unità interne si possono combinare indizi diversi. Una verifica su giorni e notti mai osservati è necessaria anche dopo aver reso la rete più espressiva.</p>
+      </section>
+      <section id="gemelli">
+        <h2>Due stadi uguali</h2>
+        <p>Per riconoscere anche la nebbia l’officina progettò un apparecchio con due stadi intermedi affiancati. Un apprendista propose di cominciare con tutte le manopole nella stessa posizione. Il capo officina rifiutò. Due stadi con pesi uguali producono lo stesso valore, ricevono lo stesso segnale d’errore e subiscono la stessa correzione. Resterebbero uguali per sempre, e due unità uguali valgono quanto una.</p>
+        <p>L’esperimento delle strisce simmetriche permette di misurare la differenza. Lo abbiamo ripetuto duecento volte con le regole del 1986, da pesi casuali compresi fra −0,3 e 0,3. In 193 casi la rete ha collocato tutte le 64 strisce dalla parte giusta del 50% entro ventimila passaggi. La metà delle prove riuscite ne ha richiesti meno di 2.330. Assegnando alle due unità i medesimi pesi iniziali, nessuna delle duecento prove è riuscita.</p>
+        {{figura:pesi}}
+        <p>Il caso serve qui a rompere una parità. Nelle strisce composte poco dopo per le vedette avrebbe avuto un compito diverso.</p>
       </section>
       <section id="ritmo">
-        <h2>Da una previsione a una scelta</h2>
-        <p>Finora disponevamo della risposta corretta. Che cosa possiamo fare quando il prossimo evento deve ancora accadere? Possiamo usare le probabilità come istruzioni per scegliere. Per vedere questa idea senza nascondere la memoria in una rete grande, torniamo al modello a conteggi del segnalatore.</p>
-        <p>Un batterista ha registrato dodici colpi, alternando A e B. Nei primi undici passaggi, dopo A arriva B sei volte e dopo B arriva A cinque volte. Come nel capitolo sulla compressione, aggiungiamo una tacca virtuale a ciascuna possibilità. Congeliamo poi la tabella durante la generazione.</p>
+        <h2>Strisce di esercizio</h2>
+        <p>Le giovani vedette imparavano a leggere le lampade sulle tre <a href="../compressione/#lettura">strisce</a> conservate in archivio, e dopo una settimana le sapevano a memoria. Il direttore domandò strisce nuove, che somigliassero a quelle di ciascuna stazione senza ripeterle.</p>
+        <p>Il contabile riprese i <a href="../compressione/#memoria">taccuini delle transizioni</a>. Nella striscia di Nereide-7, 010101010101, dopo lo zero si trova un uno sei volte e dopo l’uno uno zero cinque volte. Con la tacca scritta in anticipo per ogni esito i conti sono questi.</p>
         <div class="sheet"><table>
-          <tr><th scope="col">Ultimo colpo</th><th scope="col">Pesi A e B</th><th scope="col">Prossimo A</th><th scope="col">Prossimo B</th></tr>
-          <tr><th scope="row">A</th><td>1 e 7</td><td>1/8</td><td>7/8</td></tr>
-          <tr><th scope="row">B</th><td>6 e 1</td><td>6/7</td><td>1/7</td></tr>
-        </table></div>
-        <p>Partiamo da A. Se scegliessimo sempre il simbolo più probabile, otterremmo un’alternanza perfetta. Per ottenere varianti estraiamo un numero uniforme fra zero incluso e uno escluso. Quando il numero cade sotto 1/8 suoniamo ancora A. Negli altri casi suoniamo B. Questa operazione si chiama <strong>campionamento</strong>.</p>
+          <thead><tr><th scope="col">Ultima cifra</th><th scope="col">Tacche per 0 e 1</th><th scope="col">Probabilità di 0</th><th scope="col">Probabilità di 1</th></tr></thead><tbody>
+          <tr><th scope="row">0</th><td>1 e 7</td><td>1/8</td><td>7/8</td></tr>
+          <tr><th scope="row">1</th><td>6 e 1</td><td>6/7</td><td>1/7</td></tr>
+          </tbody></table></div>
+        <p>Scrivendo sempre la cifra più probabile si otterrebbe di nuovo l’alternanza. Il contabile affidò la scelta a una ruota graduata da zero a uno. Dopo uno zero, se la ruota si ferma prima di 1/8 si scrive zero, altrimenti si scrive uno. La cifra scritta indica quale taccuino consultare per la seguente. Il procedimento si chiama <strong>campionamento</strong>, e una macchina che si serve delle proprie uscite come ingressi si dice <strong>autoregressiva</strong>.</p>
+        {{figura:ruota}}
+        <p class="prompt">Leggi il numero estratto e prevedi la cifra prima di avanzare. Cambia poi la striscia di partenza lasciando ferme le estrazioni.</p>
         <figure class="panel lab" data-lesson="generazione">
-          <div class="strip">Un colpo alla volta <span class="position"></span></div>
+          <div class="strip">Una cifra alla volta <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>Con la prima serie di estrazioni il numero 0,1018 è inferiore a 0,125 e produce un altro A. Il successivo 0,912 è sopra la soglia e produce B. Cambia le estrazioni e osserva quali passaggi restano uguali. <a href="../#generazione">Apri il laboratorio separato</a></figcaption>
+          <figcaption>Con la prima serie di estrazioni il numero 0,1018 è inferiore a 0,125 e dopo lo zero iniziale si scrive un altro zero. Il successivo, 0,912, porta un uno. I conteggi rimangono fermi durante tutta la composizione. <a href="../#generazione">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:generazione}}
-        <p>Quando il simbolo appena prodotto entra nel contesto della previsione seguente abbiamo un processo <strong>autoregressivo</strong>. Il contesto cambia a ogni colpo. I conteggi appresi dalla registrazione restano fermi. È una distinzione importante anche nei modelli linguistici.</p>
+        <p>Le vedette si accorsero che le strisce di esercizio di Nereide-7 erano meno regolari delle vere. La prima, 001010011010, ripete tre volte una cifra. Il difetto veniva dai taccuini. Dopo undici passaggi la tacca iniziale vale ancora un ottavo in una riga e un settimo nell’altra. Una striscia di dodici cifre contiene almeno una ripetizione con probabilità del 79,2%. Dopo 720 letture regolari la probabilità sarebbe scesa al 3,0%. Una macchina istruita su pochi esempi compone anche i propri dubbi.</p>
+        {{figura:esercizi}}
+        <details data-depth="3"><summary>Il compressore letto al contrario</summary>
+          <p>Il codice dell’<a href="../compressione/#intervallo">intervallo</a> trasforma una striscia probabile in poche cifre. Lo stesso decodificatore, alimentato con lanci di moneta, restituisce strisce con le probabilità previste dai taccuini, e impiega quasi il minor numero possibile di lanci (<a href="{{fonte:mackay}}">MacKay, § 6.3</a>).</p>
+          <p>A lungo andare i taccuini di Nereide-7 scrivono uno zero nel 49,5% dei casi. Le entropie delle due righe sono 0,544 e 0,592 bit, e la media pesata è 0,568. Per mille cifre di esercizio occorrono dunque in media circa 568 lanci, più un piccolo supplemento. Alla ruota ne servirebbero molti di più, perché ogni numero estratto porta più cifre di quante la scelta ne adoperi.</p>
+        </details>
       </section>
       <section id="contesto">
-        <h2>Quanta memoria serve?</h2>
-        <p>Immagina che due ritmi terminino entrambi con A. Il primo ha appena suonato una lunga fila di A. Il secondo arriva da una regolare alternanza. Il nostro modello apre lo stesso quaderno in entrambi i casi. Una memoria limitata all’ultimo simbolo gli impedisce di distinguerli.</p>
-        <p>Con le parole incontriamo lo stesso ostacolo. «Il cane del vicino» e «I cani del vicino» finiscono con le stesse due parole. Un modello che guarda soltanto quelle due assegna le stesse probabilità ai verbi successivi. Per preferire «abbaia» nel primo caso e «abbaiano» nel secondo deve conservare o recuperare un indizio più lontano.</p>
-        <details data-depth="2" open><summary>Una probabilità per l’intera sequenza</summary>
-        <p>La regola della catena delle probabilità consente di scrivere la probabilità di una sequenza come prodotto di successive previsioni. Per tre simboli abbiamo</p>
-        <div class="eq">P(a,b,c) = P(a) P(b ∣ a) P(c ∣ a,b)</div>
-        <p>Nel generatore il primo A è imposto. Per ottenere ancora A e poi B moltiplichiamo 1/8 per 7/8. Il risultato è 7/64. Il costo ideale della continuazione AB dato il primo A vale −log₂(7/64), circa 3,193 bit.</p>
-        <p>Ridurre il passato all’ultimo simbolo è un’ipotesi del nostro modello di Markov del primo ordine. La regola della catena resta valida anche quando servono tutte le posizioni precedenti.</p>
+        <h2>Una cifra di memoria</h2>
+        <p>La probabilità di un’intera striscia si ottiene moltiplicando le previsioni incontrate lungo il cammino. Dopo uno zero iniziale, la continuazione 01 ha probabilità 1/8 · 7/8 = 7/64 e costa 3,193 bit. La continuazione 10 ha probabilità 7/8 · 6/7 = 3/4 e costa 0,415 bit. Le cifre sono le stesse. È cambiato il taccuino consultato al secondo passo.</p>
+        {{figura:bivio}}
+        <details data-depth="2" open><summary>La regola della catena per le probabilità</summary>
+          <p>Per tre cifre qualsiasi vale l’uguaglianza</p>
+          <div class="eq">P(a,b,c) = P(a) P(b ∣ a) P(c ∣ a,b)</div>
+          <p>L’ultimo fattore può dipendere da tutto ciò che precede. Limitarsi alla cifra immediatamente anteriore è un’ipotesi, quella dei modelli di <a href="../compressione/#lettura">Markov</a> del primo ordine (<a href="{{fonte:murphy2}}">Murphy, § 2.6</a>). La regola della catena rimane valida anche quando l’ipotesi è falsa.</p>
         </details>
-        <details data-depth="3"><summary>Come si incontrano i due esperimenti</summary>
-        <p>Il passo successivo è sostituire la tabella con una rete che riceve una rappresentazione del contesto e produce un punteggio per ogni simbolo. La funzione <em>softmax</em> converte i punteggi in probabilità positive che sommano a uno.</p>
-        <div class="eq">Q(i ∣ contesto) = exp(zᵢ) / ∑ⱼ exp(zⱼ)</div>
-        <p>Con due simboli, la probabilità del primo si riduce alla sigmoide della differenza fra i due punteggi. Durante l’addestramento si misura la sorpresa del simbolo realmente osservato e si propagano le derivate. Durante la generazione si sceglie un nuovo simbolo dalla distribuzione ottenuta.</p>
-        <p>Una rete ricorrente aggiorna uno stato mentre legge. Un Transformer causale usa l’attenzione per combinare informazioni dalle posizioni disponibili senza guardare i token futuri. Entrambi possono essere valutati chiedendo quanti bit spendono in media sullo stesso testo nuovo, con lo stesso vocabolario.</p>
+        <p>Il direttore volle un solo paio di taccuini per tutte le stazioni. Il contabile vi riunì la striscia di Nereide-7 e quella di Helion-9, 000000111111. Dopo un uno la prima prosegue cinque volte con zero, la seconda cinque volte con uno. Il taccuino, che conserva soltanto l’ultima cifra, non poteva che dichiarare un mezzo. Con due cifre di memoria l’ambiguità quasi scompare. Dopo 11 si trova sempre uno, dopo 01 si trova zero cinque volte su sei. Sulle due strisce riunite l’incertezza media della cifra seguente scende da 0,989 a 0,376 bit.</p>
+        <p>Ogni cifra di memoria raddoppia i taccuini. Con dieci ne occorrono 1.024, e in un archivio di poche strisce quasi tutti resterebbero bianchi. Una rete offre un’altra via. Riceve le ultime dieci cifre, le combina in due stadi nascosti e annuncia una probabilità. Le manopole sono 25, termini costanti compresi. Contesti mai incontrati ricevono così una previsione, ricavata da quelli che attivano gli stessi stadi. Il prezzo è che molte tabelle non si possono più rappresentare, e quali distinzioni conservare viene deciso dall’errore finale.</p>
+        {{figura:contesti}}
+        <details data-depth="3"><summary>Più di due simboli</summary>
+          <p>Quando i simboli possibili sono molti la rete produce un punteggio per ciascuno, e la funzione softmax trasforma i punteggi in probabilità.</p>
+          <div class="eq">qᵢ = exp(zᵢ) / ∑ⱼ exp(zⱼ)</div>
+          <p>Con due simboli si ritrova la sigmoide della differenza fra i punteggi. Il segnale d’errore conserva la sua forma. Per ogni simbolo è la probabilità annunciata, meno uno se il simbolo è quello osservato, il tutto diviso per ln 2.</p>
         </details>
-        <p>Confronta due continuazioni dopo il primo A. Per AB il costo è 3,193 bit. Per BA la probabilità è (7/8) × (6/7) = 3/4 e bastano circa 0,415 bit. Le due continuazioni contengono le stesse lettere. Cambia il quaderno consultato al secondo passo, come nella <a href="../compressione/#memoria">codifica dei lampi</a>.</p>
+        <p>Il direttore mostrò allora al contabile il registro dei dispacci serali. Conteneva parole al posto delle cifre, e la metà vi compariva una volta sola. Il dispaccio dell’indomani ne avrebbe certamente portate alcune mai lette prima. Prima ancora di scegliere fra taccuini e reti occorreva decidere quanta probabilità tenere in serbo per loro.</p>
       </section>
       <section id="verifica">
-        <h2>Metti alla prova le idee</h2>
-        <p>Prima di scegliere, prova a motivare la risposta. Se sbagli, troverai un indizio. Puoi sempre aprire la soluzione per confrontare i passaggi.</p>
-        <div class="quiz" data-hint="La sigmoide cresce quando il suo argomento aumenta.">
-          <h3>Base · Il segno del secondo peso</h3>
-          <p>Se v è negativo e aumenti h, come cambia σ(vh)?</p>
-          <div class="tools js"><button>Sale</button><button data-ok>Scende</button><button>Resta uguale</button></div>
+        <h2>Esercizi sull’apparecchio e sulle strisce</h2>
+        <div class="quiz" data-hint="Quale fattore compare nella pendenza del primo peso e manca in quella del secondo?">
+          <h3>I. Una notte senza luna</h3>
+          <p>Con la fotocellula a zero e senza termine costante, quale pendenza è certamente nulla?</p>
+          <div class="tools js"><button data-ok>Quella di w</button><button>Quella di v</button><button>Entrambe</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Soluzione ragionata</summary><p>Il prodotto vh diventa più negativo. La sigmoide restituisce un numero più basso. È la ragione del primo aggiornamento controintuitivo.</p></details>
+          <details><summary>Soluzione ragionata</summary><p>La pendenza di w contiene il fattore x. Quella di v contiene h, che per x = 0 vale σ(0) = 0,5. Si può controllare nel <a href="#laboratorio">laboratorio</a> portando la luce a zero.</p></details>
         </div>
-        <div class="quiz" data-hint="Quale prodotto contiene direttamente x?">
-          <h3>Intermedio · Una fotocellula al buio</h3>
-          <p>Con x = 0, quale gradiente è necessariamente nullo nella nostra rete?</p>
-          <div class="tools js"><button data-ok>Quello di w</button><button>Quello di v</button><button>Entrambi</button></div>
+        <div class="quiz" data-hint="Il peso si sposta nel verso opposto alla pendenza.">
+          <h3>II. Una mattina piena</h3>
+          <p>Con x = 1 la pendenza del secondo peso è −0,712. Partendo da −1, quale valore si ottiene con un tasso di 0,5?</p>
+          <div class="tools js"><button>−1,356</button><button data-ok>−0,644</button><button>−0,288</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Soluzione ragionata</summary><p>Il gradiente del primo peso contiene il fattore x. Il segnale nascosto vale invece σ(0) = 0,5 e raggiunge il secondo peso.</p></details>
+          <details><summary>Soluzione ragionata</summary><p>Si ha −1 − 0,5 · (−0,712) = −0,644. Il valore −1,356 si ottiene sbagliando il verso, −0,288 dimenticando il <a href="#laboratorio">tasso</a>.</p></details>
         </div>
-        <div class="quiz" data-hint="Confronta 0,20 con 0,125.">
-          <h3>Intermedio · La soglia di campionamento</h3>
-          <p>Dopo A, la probabilità di A è 1/8. Il numero estratto è 0,20. Quale colpo scegli?</p>
-          <div class="tools js"><button>A</button><button data-ok>B</button><button>Un nuovo numero</button></div>
+        <div class="quiz" data-hint="Consulta la riga dell’ultima cifra scritta.">
+          <h3>III. La ruota si ferma</h3>
+          <p>Dopo uno zero la ruota di Nereide-7 si ferma su 0,20. Quale cifra si scrive?</p>
+          <div class="tools js"><button>0</button><button data-ok>1</button><button>Si gira di nuovo</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Soluzione ragionata</summary><p>Il numero cade nella porzione assegnata a B. Scegliere sempre il massimo produrrebbe lo stesso esito qui, ma non per un’estrazione di 0,10.</p></details>
+          <details><summary>Soluzione ragionata</summary><p>La parte riservata allo zero termina a 1/8 = 0,125. Il numero cade oltre e si scrive uno. Dopo un uno lo stesso numero avrebbe dato <a href="#ritmo">zero</a>.</p></details>
         </div>
-        <div class="quiz" data-hint="Controlla se la registrazione iniziale viene riscritta.">
-          <h3>Avanzato · Il modello cambia idea?</h3>
-          <p>Nel generatore, che cosa cambia durante la produzione di una sequenza?</p>
-          <div class="tools js"><button>I conteggi appresi</button><button>I pesi della fotocellula</button><button data-ok>Il contesto della previsione</button></div>
+        <div class="quiz" data-hint="Distingui ciò che si è imparato da ciò che si è appena scritto.">
+          <h3>IV. Durante la composizione</h3>
+          <p>Mentre la macchina compone una striscia, che cosa cambia da una cifra all’altra?</p>
+          <div class="tools js"><button>I conteggi dei taccuini</button><button>I pesi dell’apparecchio</button><button data-ok>Il taccuino consultato</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Soluzione ragionata</summary><p>La tabella resta quella ottenuta dall’esempio. Il colpo appena scelto decide quale riga useremo al passo successivo.</p></details>
+          <details><summary>Soluzione ragionata</summary><p>I conteggi vengono dalla striscia d’archivio e restano fermi. La cifra appena scritta stabilisce quale <a href="#contesto">riga</a> usare per la prossima.</p></details>
         </div>
         <div class="row js"><output id="score">0 di 4 risolti</output><button id="retry">Ripeti gli esercizi</button></div>
       </section>
       <section id="letture">
-        <h2>Per approfondire</h2>
-        <p>Abbiamo seguito due movimenti distinti. Nell’apprendimento, l’errore risale il calcolo per modificare i parametri. Nella generazione, il simbolo scelto entra nel contesto per costruire la previsione seguente. Il passaggio ai modelli linguistici comincia dalla domanda su quale parte del passato sia utile conservare.</p>
+        <h2>Un problema e le fonti</h2>
         <div class="bridge">
-          <h3>Prova di approfondimento</h3>
-          <p>Due percorsi fra un peso e la perdita contribuiscono +3 e −2 alla derivata. Quanto vale il gradiente di quel peso?</p>
-          <details><summary>Confronta il ragionamento</summary><p>I contributi si sommano e danno +1. Cercherai i prodotti lungo i singoli cammini, poi le somme dove si incontrano.</p></details>
-          <p><a href="../mathematica/#voce-backprop">Termine nel glossario</a> · <a href="../macchina/#neuroni">Registro dei pesi</a></p>
+          <h3>Una striscia per Helion-9</h3>
+          <p>La striscia di Helion-9 è 000000111111. Compilare i due taccuini con una tacca iniziale per ogni esito. Calcolare poi la probabilità e il costo della continuazione 011 dopo uno zero, e la lunghezza media di una serie di zeri.</p>
+          <details><summary>Confronta il ragionamento</summary><p>Dopo lo zero le tacche sono 6 e 2, dopo l’uno 1 e 6. La continuazione 011 ha probabilità 3/4 · 1/4 · 6/7 = 9/56, circa 0,161, e costa 2,637 bit. A ogni zero la serie si interrompe con probabilità 1/4, e la sua lunghezza media è 4. Nella striscia vera gli zeri erano sei.</p></details>
+          <p><a href="../mathematica/#voce-backprop">Termine nel glossario</a> · <a href="../mathematica/#gradiente">Gradienti</a></p>
         </div>
+        <h3>Note storiche e letture</h3>
+        <p>La descrizione dell’esperimento sulla simmetria segue l’articolo del 1986. I pesi 4, 2 e 1 sono una semplificazione nostra. Le duecento ripetizioni sono state eseguite per questo capitolo, con tasso 0,1, inerzia 0,9 e 64 strisce per passaggio. Il criterio di arresto è diverso da quello degli autori, e i due numeri di passaggi non sono direttamente confrontabili. L’apparecchio del faro e le strisce di esercizio appartengono a Eidra.</p>
         <ul class="sources">
-          <li><a href="{{fonte:mackay}}">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Capitoli 6, 38, 41 e 44. Previsione sequenziale e apprendimento nelle reti multistrato.</li>
-          <li><a href="{{fonte:murphy1}}">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. § 13.3 e capitolo 15. Propagazione all’indietro, reti ricorrenti e attenzione.</li>
-          <li><a href="{{fonte:murphy2}}">K. P. Murphy · <i>Probabilistic Machine Learning, Advanced Topics</i></a>. §§ 16.2–16.3 e 22.1–22.5. Circuiti differenziabili e modelli autoregressivi.</li>
+          <li><a href="{{fonte:rumelhart1986}}">D. E. Rumelhart, G. E. Hinton, R. J. Williams · <i>Learning Representations by Back-Propagating Errors</i> (1986)</a>. Il metodo, le strisce simmetriche e gli alberi di famiglia.</li>
+          <li><a href="{{fonte:baydin2018}}">A. G. Baydin, B. A. Pearlmutter, A. A. Radul, J. M. Siskind · <i>Automatic Differentiation in Machine Learning: a Survey</i> (2018)</a>. Le origini del calcolo a ritroso.</li>
+          <li><a href="{{fonte:mackay}}">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. § 6.3 per la composizione di strisce casuali, § 44.1 per le reti a più strati.</li>
+          <li><a href="{{fonte:murphy1}}">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. § 13.3 per la propagazione all’indietro e il suo costo.</li>
+          <li><a href="{{fonte:murphy2}}">K. P. Murphy · <i>Probabilistic Machine Learning, Advanced Topics</i></a>. § 2.6 per le catene di Markov e la loro stima.</li>
+          <li><a href="{{fonte:floreano}}">D. Floreano, C. Mattiussi · <i>Bio-Inspired Artificial Intelligence</i> (2008)</a>. § 3.8.1 per il metodo descritto passo per passo.</li>
         </ul>
         <p><a href="#inizio">Torna all’inizio</a> · <a href="../#libro">Indice del libro</a></p>
         <nav class="step-nav" aria-label="Capitoli"><a href="../strutture/">06 · Dividere e raggruppare</a><a class="button primary" href="../testo/">08 · Dal testo alla previsione</a></nav>

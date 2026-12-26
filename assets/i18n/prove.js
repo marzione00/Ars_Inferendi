@@ -3,9 +3,9 @@ import { localize } from './locale.js';
 export const copy = {
   derivative: localize(' · Derivata ', ' · Derivative '),
   measuredSlope: localize('Pendenza misurata ', 'Measured slope '),
-  theSlopeIsPositiveDecreasingAnd: localize(
+  theSlopeIsPositiveDecreasingW: localize(
     'La pendenza è positiva. Diminuire w aiuta.',
-    'The slope is positive. Decreasing and helping.',
+    'The slope is positive. Decreasing w helps.',
   ),
   theSlopeIsNegativeIncreasingV: localize(
     'La pendenza è negativa. Aumentare v aiuta.',
@@ -13,7 +13,7 @@ export const copy = {
   ),
   horizontallyTheChangeInWeightVertically: localize(
     'In orizzontale la variazione del peso, in verticale la perdita in bit. Sottrai la perdita a sinistra da quella a destra e dividi per ',
-    'Horizontally the change in weight, vertically the loss in bits. Subtract the loss to the left from the one to the right and divide for ',
+    'Horizontally the change in weight, vertically the loss in bits. Subtract the loss on the left from the one on the right and divide by ',
   ),
   start: localize('Inizio', 'Start'),
   secondWeightV: localize('Secondo peso v', 'Second weight v'),

@@ -445,75 +445,24 @@ function chip(cx, y, name, kind = 'wood', k = 1) {
     )
   );
 }
-function greenhouse() {
+// Il faro misura la luce e la invia a due stadi. In basso una striscia di esercizio.
+function lighthouse() {
   let s = cable(155, 149, 535, 3);
-  const p = plane(131, 168);
+  const p = plane(131, 176);
   s +=
     p.base(121, 117) +
-    p.box(-45, -37, 0, 90, 74, 45, 'teal') +
-    p.flat(
-      [
-        [-45, 37, 45],
-        [0, 37, 82],
-        [45, 37, 45],
-      ],
-      lake,
-      ice,
-    ) +
-    p.flat(
-      [
-        [0, 37, 82],
-        [0, -37, 82],
-        [45, -37, 45],
-        [45, 37, 45],
-      ],
-      '#2b4747',
-      ice,
-    );
-  for (let i = 0; i < 4; i++) {
-    const x = -39 + 23 * i;
-    s +=
-      p.wire(
-        [
-          [x, 37, 3],
-          [x, 37, 40],
-        ],
-        rim,
-      ) +
-      p.wire(
-        [
-          [0, 35 - 23 * i, 82],
-          [45, 35 - 23 * i, 45],
-          [45, 35 - 23 * i, 0],
-        ],
-        rim,
-      ) +
-      p.wire(
-        [
-          [x + 10, 37, 5],
-          [x + 10, 37, 28],
-          [x + 14, 37, 32],
-        ],
-        '#a4b99e',
-        1.8,
-      ) +
-      p.wire(
-        [
-          [x + 10, 37, 18],
-          [x + 2, 37, 24],
-        ],
-        '#a4b99e',
-        2,
-      );
-  }
-  s +=
-    p.box(-29, -25, 59, 12, 12, 31, 'wood') +
-    p.disc(-23, -19, 90, 11, 6, 'sun') +
-    oval(73, 58, 21, 21, '#856433', amber) +
+    p.disc(0, 0, 0, 30, 9, 'wood') +
+    p.disc(0, 0, 9, 21, 62, 'plate') +
+    p.disc(0, 0, 71, 28, 5, 'wood') +
+    p.disc(0, 0, 76, 14, 25, 'sun') +
+    p.disc(0, 0, 101, 20, 6, 'brass') +
+    p.box(30, 14, 0, 24, 24, 16, 'teal') +
+    p.disc(42, 26, 16, 7, 5, 'cyan') +
+    oval(42, 48, 15, 15, '#856433', amber) +
     rep(12, (i) => {
       const a = (i * Math.PI) / 6,
-        pt = (r) => [73 + Math.cos(a) * r, 58 + Math.sin(a) * r];
-      return line([pt(27), pt(33)], amber);
+        pt = (r) => [42 + Math.cos(a) * r, 48 + Math.sin(a) * r];
+      return line([pt(20), pt(25)], amber);
     });
   s += chip(306, 157, 'h', 'teal', 0.94) + chip(463, 157, 'q', 'brass', 0.94);
   s +=
@@ -541,11 +490,11 @@ function greenhouse() {
   s += q.disc(0, 0, 0, 15, 7, 'wood') + q.disc(0, 0, 7, 10, 20, 'sun');
   return (
     s +
-    ['A', 'B', 'A', 'A', 'B', 'B', 'A', 'B']
+    ['0', '0', '1', '0', '1', '0', '0', '1']
       .map(
         (l, i) =>
-          plate(264 + i * 41, 214, 34, 36, l === 'A' ? ice : amber, ink, 4) +
-          text(281 + i * 41, 239, l, l === 'A' ? ice : amber, 20),
+          plate(264 + i * 41, 214, 34, 36, l === '1' ? amber : ice, ink, 4) +
+          text(281 + i * 41, 239, l, l === '1' ? amber : ice, 20),
       )
       .join('')
   );
@@ -959,7 +908,7 @@ const plates = {
   comunicazione: radio,
   apprendimento: windGauge,
   strutture: twoBundles,
-  generazione: greenhouse,
+  generazione: lighthouse,
   testo: press,
   strati: switches,
   memoria: railway,

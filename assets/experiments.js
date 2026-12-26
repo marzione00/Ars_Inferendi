@@ -147,7 +147,7 @@ export const settings = {
   grafi: [copy.cameraError, 0, 50, 5, 10, '%'],
   complessita: [copy.lightsOff, 0, 5, 1, 1, ''],
   rete: [copy.lightIntensity, 0, 1, 0.1, 0.8, ''],
-  generazione: [copy.recordedRhythm, [copy.alternating, copy.inBlocks, copy.irregular]],
+  generazione: [copy.startingStrip, [copy.alternating, copy.inBlocks, copy.shuffled]],
 };
 
 export const traces = {
@@ -689,9 +689,9 @@ export const traces = {
       q2 = sigmoid(v2 * h2);
     const items = [
       [copy.readTheLightSensor, copy.theTargetIs1ThatIs, 'w = 1 · v = −1'],
-      [copy.activateTheHiddenNeuron, copy.multiplyXByWAndApply, 'h = ' + fmt(h, 4)],
-      [copy.predictTheClass, copy.multiplyHByVAndStill, 'q = ' + pct(q)],
-      [copy.measureSurprise, copy.itSReallyDaytimeTheLess, '−log₂ q = ' + fmt(-log(q), 3) + ' bit'],
+      [copy.activateTheMiddleStage, copy.multiplyXByWAndApply, 'h = ' + fmt(h, 4)],
+      [copy.announceTheDay, copy.multiplyHByVAndStill, 'q = ' + pct(q)],
+      [copy.measureSurprise, copy.itIsReallyDay, '−log₂ q = ' + fmt(-log(q), 3) + ' bit'],
       [copy.backToTheSecondWeight, copy.theDerivativeOfTheLossWith, copy.gradientOfV + fmt(gv, 4)],
       [copy.backToTheFirstWeight, copy.theSignalGoesBackThroughV, copy.gradientOfW + fmt(gw, 4)],
       [
@@ -704,7 +704,7 @@ export const traces = {
       const end = k === 6;
       let svg =
         node(69, 100, copy.lightX, fmt(x), gold, 110) +
-        node(260, 100, copy.hidden, k ? fmt(end ? h2 : h, 3) : '?', k ? cyan : soft, 123) +
+        node(260, 100, copy.middle, k ? fmt(end ? h2 : h, 3) : '?', k ? cyan : soft, 123) +
         node(450, 100, copy.day, k > 1 ? pct(end ? q2 : q) : '?', k > 1 ? cyan : soft, 115) +
         link(125, 100, 196, 100, k ? cyan : edge) +
         link(323, 100, 390, 100, k > 1 ? cyan : edge) +
@@ -722,23 +722,26 @@ export const traces = {
     });
   },
   generazione(choice, seed = 1) {
-    const src = ['ABABABABABAB', 'AAAAAABBBBBB', 'AABBABBAAABB'][choice],
-      counts = { A: [1, 1], B: [1, 1] };
-    for (let i = 1; i < src.length; i++) counts[src[i - 1]][Number(src[i] === 'B')]++;
+    const src = ['010101010101', '000000111111', '001101100011'][choice],
+      counts = [
+        [1, 1],
+        [1, 1],
+      ];
+    for (let i = 1; i < src.length; i++) counts[src[i - 1]][src[i]]++;
     let state = seed * 13007,
-      out = 'A';
+      out = '0';
     const frames = [];
     const draw = () =>
-      txt(24, 24, copy.recording, soft, 18, 'start') +
+      txt(24, 24, copy.archiveStrip, soft, 18, 'start') +
       row([...src], -1, 65) +
-      txt(24, 145, copy.newRhythm, cyan, 18, 'start') +
+      txt(24, 145, copy.practiceStrip, cyan, 18, 'start') +
       row([...out.padEnd(12, '·')], out.length - 1, 183);
     frames.push(
       f(
-        copy.learnTheTransitions,
-        copy.alwaysStartWithACountWhat,
+        copy.fillInTheNotebooks,
+        copy.alwaysStartWithZero,
         draw(),
-        copy.afterAWeightsForAAnd + counts.A.join(copy.and),
+        copy.afterZeroTallies + counts[0].join(copy.and),
       ),
     );
     for (let i = 1; i < 12; i++) {
@@ -747,11 +750,11 @@ export const traces = {
         p = a / (a + b);
       state = (state * 16807) % 2147483647;
       const u = state / 2147483647;
-      out += u < p ? 'A' : 'B';
+      out += u < p ? '0' : '1';
       frames.push(
         f(
-          copy.after + last + copy.nextComes + out.at(-1),
-          copy.theProbabilityOfAIs + pct(p) + copy.drawANumberBetween0And,
+          copy.after + last + copy.isFollowedBy + out.at(-1),
+          copy.theProbabilityOfZeroIs + pct(p) + copy.drawANumberBetween0And,
           draw(),
           copy.draw + fmt(u, 4) + copy.threshold + fmt(p, 4),
         ),

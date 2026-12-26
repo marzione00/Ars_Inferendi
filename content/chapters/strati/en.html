@@ -132,7 +132,7 @@
       <section id="ottimizzatore">
         <h2>Four examples, one step</h2>
         <p>Narrow the question to “Is the word abbaia?” In a separate exercise we present three yeses and one no. To isolate the effect of an update we use the same score <i>w</i> for all four examples. The probability of yes is the sigmoid of <i>w</i>. Starting at zero, we assign half to each answer and spend one bit per example.</p>
-        <p>Backpropagation takes us from the loss to the gradient. For the first “yes”, ½ falls short of the target by ½. Across the four examples, called a <strong>batch</strong>, the target frequency is 3/4. The gap is only ¼.</p>
+        <p>As with the <a href="../generazione/#errore">lighthouse lamp</a>, backpropagation takes us from the loss to the gradient. For the first “yes”, ½ falls short of the target by ½. Across the four examples, called a <strong>batch</strong>, the target frequency is 3/4. The gap is only ¼.</p>
         <figure class="panel lab" data-lesson="ottimizzatori">
           <div class="strip">What examples guide the step? <span class="position"></span></div>
           <div class="playground js"></div>

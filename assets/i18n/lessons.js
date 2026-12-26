@@ -2,8 +2,8 @@ import { localize } from './locale.js';
 
 export const copy = {
   generazioneReferences: localize(
-    'MacKay § 6.3 · Murphy I cap. 15 · Murphy II cap. 22',
-    'MacKay § 6.3 · Murphy I ch. 15 · Murphy II ch. 22',
+    'MacKay § 6.3 · Murphy II § 2.6',
+    'MacKay § 6.3 · Murphy II § 2.6',
   ),
   mutuaReferences: localize(
     'MacKay capp. 8–9 · Murphy I § 6.3 · Murphy II § 5.3',
@@ -13,41 +13,41 @@ export const copy = {
     'MacKay capp. 2–3 · Murphy I cap. 2 · Murphy II cap. 2',
     'MacKay chs. 2–3 · Murphy I ch. 2 · Murphy II ch. 2',
   ),
-  theModelSpecifiesProbabilityDifferentExtractions: localize(
-    'Il modello specifica probabilità. Estrazioni differenti possono dare esiti differenti anche a parità di modello.',
-    'The model specifies probability. Different extractions can also give different results for the same model.',
+  theModelSpecifiesProbabilities: localize(
+    'Il modello stabilisce le probabilità. Con estrazioni diverse si ottengono strisce diverse, a parità di modello.',
+    'The model sets the probabilities. Different draws give different strips, with the same model.',
   ),
   theRandomDrawsChange: localize('Cambiano le estrazioni casuali', 'The random draws change'),
   allCountsAreForgotten: localize('Dimentica tutti i conteggi', 'All counts are forgotten'),
-  theRecordingChanges: localize('Cambia il testo registrato', 'The recording changes'),
+  theArchiveStripChanges: localize('Cambia la striscia d’archivio', 'The archive strip changes'),
   whyCanTheSameModelProduce: localize(
     'Perché lo stesso modello può produrre due sequenze diverse?',
     'Why can the same model produce two different sequences?',
   ),
   theCompressorUsesThePredictionTo: localize(
-    'Il compressore usa la previsione per descrivere il simbolo osservato. Il generatore usa la stessa idea per estrarne uno nuovo. I modelli linguistici moderni possono condizionarsi su contesti molto più lunghi.',
-    'The compressor uses the prediction to describe the observed symbol. The generator uses the same idea to extract a new one. Modern language models can be conditioned on much longer contexts.',
+    'Il compressore usa la previsione per descrivere la cifra osservata, il generatore per estrarne una nuova. I modelli linguistici si servono di contesti molto più lunghi.',
+    'The compressor uses the prediction to describe the digit observed, the generator to draw a new one. Language models make use of much longer contexts.',
   ),
   theChainRuleBreaksDownThe: localize(
-    'La regola della catena scompone la probabilità di una sequenza. Qui approssimiamo il passato con il solo simbolo precedente. Aggiungiamo un conteggio virtuale per suono, così anche una transizione mai vista rimane possibile.',
-    'The chain rule breaks down the probability of a sequence. Here we approach the past with the only previous symbol. We add a virtual count for sound, so even a never-before-seen transition remains possible.',
+    'La regola della catena scompone la probabilità di una sequenza. Qui il passato è ridotto alla sola cifra precedente. Una tacca iniziale per ogni esito lascia possibile anche un passaggio mai visto.',
+    'The chain rule breaks down the probability of a sequence. Here the past is reduced to the preceding digit alone. One initial tally for each outcome keeps even a transition never seen possible.',
   ),
-  changeTheStartingPaceAndThen: localize(
-    'Cambia il ritmo di partenza e poi la serie di estrazioni. I numeri casuali sono ripetibili per permetterti di confrontare due modelli con le stesse estrazioni.',
-    'Change the starting pace and then the series of draws. Random numbers are repeatable to allow you to compare two models with the same draws.',
+  changeTheStartingStripAndThen: localize(
+    'Cambia la striscia di partenza e poi la serie di estrazioni. I numeri estratti si possono ripetere, così da confrontare due modelli con la stessa serie.',
+    'Change the starting strip and then the series of draws. The numbers drawn can be repeated, so that two models may be compared on the same series.',
   ),
-  aDrummerAlternatesTwoSoundsA: localize(
-    'Un batterista alterna due suoni, A e B. Dalla registrazione contiamo quale suono tende a seguire ciascun colpo. Per produrre un nuovo ritmo estraiamo il prossimo suono secondo quelle probabilità.',
-    'A drummer alternates two sounds, A and B. From the recording we count which sound tends to follow each shot. To produce a new rhythm we extract the next sound according to those probabilities.',
+  theLookoutsNeedNewStrips: localize(
+    'Le vedette si esercitano su strisce di lampade accese e spente, uno e zero. Dalla striscia d’archivio si conta quale cifra segue ciascun’altra. Per comporre una striscia nuova si estrae ogni cifra secondo quelle probabilità.',
+    'The lookouts practise on strips of lamps lit and unlit, one and zero. From the archive strip we count which digit follows each of the others. To compose a new strip, every digit is drawn according to those probabilities.',
   ),
-  howDoYouInventANew: localize(
-    'Come si inventa un nuovo ritmo?',
-    'How do you invent a new rhythm?',
+  howIsANewStripComposed: localize(
+    'Come si compone una striscia nuova?',
+    'How is a new strip composed?',
   ),
   generatingASequence: localize('Generare una sequenza', 'Generating a sequence'),
-  mackayChs41And44Murphy: localize(
-    'MacKay capp. 41 e 44 · Murphy I § 13.3 · Murphy II cap. 16',
-    'MacKay chs. 41 and 44 · Murphy I § 13.3 · Murphy II ch. 16',
+  mackay441Murphy133: localize(
+    'MacKay § 44.1 · Murphy I § 13.3 · Floreano e Mattiussi § 3.8.1',
+    'MacKay § 44.1 · Murphy I § 13.3 · Floreano and Mattiussi § 3.8.1',
   ),
   theDerivativeWithRespectToW: localize(
     'La derivata rispetto a w contiene il fattore x. Il secondo peso può ancora cambiare.',
@@ -57,28 +57,28 @@ export const copy = {
   itDoubles: localize('Raddoppia', 'It doubles'),
   itStaysTheSame: localize('Non cambia', 'It stays the same'),
   withLightX0AndWithout: localize(
-    'Con luce x = 0 e senza termini costanti, come cambia il primo peso w?',
-    'With light x = 0 and without constant terms, how does the first weight change w?',
+    'Con luce x = 0 e senza termine costante, come cambia il primo peso w?',
+    'With light x = 0 and no constant term, how does the first weight w change?',
   ),
-  theBackpropagationCalculatesTheDerivativesThe: localize(
-    'La propagazione all’indietro calcola le derivate. L’ottimizzatore le usa per aggiornare i pesi. Qui facciamo un solo passo su un esempio positivo e ricalcoliamo la sorpresa.',
-    'The backpropagation calculates the derivatives. The optimizer uses them to update the weights. Here we take a single step on a positive example and recalculate the surprise.',
+  backpropagationCalculatesTheDerivatives: localize(
+    'La propagazione all’indietro calcola le derivate, che servono poi a correggere i pesi. Qui si esegue una sola correzione su un esempio e si calcola di nuovo la sorpresa.',
+    'Backpropagation calculates the derivatives, which are then used to correct the weights. Here a single correction is made on one example and the surprise is calculated again.',
   ),
   theSigmoidTransformsANumberInto: localize(
-    'La sigmoide σ trasforma un numero in un valore fra zero e uno. h è l’attivazione interna. Il segnale di errore in uscita vale (q−1)/ln 2. Per il primo peso va moltiplicato per v, per la derivata h(1−h) e per x. È la regola della catena.',
-    "The sigmoid σ transforms a number into a value between zero and one. h is the internal activation. The output error signal is (q−1)/ln 2. For the first weight it must be multiplied by v, by the derivative h(1−h) and by x. It's the chain rule.",
+    'La sigmoide σ trasforma un numero in un valore fra zero e uno. Il valore intermedio è h. Il segnale d’errore in uscita vale (q − 1)/ln 2. Per il primo peso va moltiplicato per v, per la derivata h(1 − h) e per x. È la regola della catena.',
+    'The sigmoid σ turns a number into a value between zero and one. The intermediate value is h. The error signal at the output is (q − 1)/ln 2. For the first weight it must be multiplied by v, by the derivative h(1 − h) and by x. This is the chain rule.',
   ),
   followTheValuesFromLeftTo: localize(
     'Segui i valori da sinistra a destra, poi osserva le derivate che tornano verso i pesi. Cambia l’intensità e ripeti.',
-    'Follow the values from left to right, then look at the derivatives that return to the weights. Change the intensity and repeat.',
+    'Follow the values from left to right, then watch the derivatives return to the weights. Change the intensity and repeat.',
   ),
   aPhotocellSendsTheIntensityOf: localize(
-    'Una fotocellula invia l’intensità della luce. La rete deve stimare la probabilità che sia giorno. Un neurone nascosto sintetizza il segnale, un secondo neurone produce la probabilità. Per questo esempio sappiamo che è giorno.',
-    "A photocell sends the intensity of the light. The network must estimate the probability that it is day. A hidden neuron synthesizes the signal, a second neuron produces the probability. For this example we know it's day.",
+    'Una fotocellula misura la luce al faro. L’apparecchio deve annunciare la probabilità che sia giorno. Un primo stadio ricava un valore intermedio, un secondo produce la probabilità. Per questo esempio il guardiano ha annotato che era giorno.',
+    'A photocell measures the light at the lighthouse. The device must announce the probability that it is day. A first stage derives an intermediate value, a second produces the probability. For this example the keeper noted that it was day.',
   ),
   howDoesAnErrorReachThe: localize(
-    'Come arriva un errore al primo neurone?',
-    'How does an error reach the first neuron?',
+    'Come raggiunge un errore il primo stadio?',
+    'How does an error reach the first stage?',
   ),
   insideANeuralNetwork: localize('Dentro una rete neurale', 'Inside a neural network'),
   mackayCh28MurphyIChs: localize(

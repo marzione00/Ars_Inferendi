@@ -1,3 +1,4 @@
+import { symmetry } from '../scripts/figure/ritroso.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { chapters } from '../assets/indice.js';
@@ -96,6 +97,7 @@ for (const [i, g] of gradients.entries()) {
   assert.equal(values.length, 2);
   for (const v of values) near(Number(v.replace(',', '.')), g, 2e-6);
 }
+assert.equal(symmetry(2).sweep, 1359);
 console.log(
   'Libro · ' +
     chapters.length +

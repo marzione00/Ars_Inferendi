@@ -4,6 +4,7 @@ import { vaults } from './deposito.mjs';
 import { beacons } from './faro.mjs';
 import { winds } from './vento.mjs';
 import { centres } from './centri.mjs';
+import { backward } from './ritroso.mjs';
 import { physics } from './fisica.mjs';
 import assert from 'node:assert/strict';
 import { escape } from '../../assets/solidi.js';
@@ -19,6 +20,7 @@ export const plates = {
   ...beacons,
   ...winds,
   ...centres,
+  ...backward,
   ...first,
   ...physics,
   ...chapters,

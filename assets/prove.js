@@ -278,7 +278,7 @@ export const demos = {
           copy.horizontallyTheChangeInWeightVertically +
           fmt(2 * e) +
           '. ' +
-          (m ? copy.theSlopeIsNegativeIncreasingV : copy.theSlopeIsPositiveDecreasingAnd),
+          (m ? copy.theSlopeIsNegativeIncreasingV : copy.theSlopeIsPositiveDecreasingW),
         calc: copy.measuredSlope + fmt(d, 6) + copy.derivative + fmt(exact, 6),
       };
     },

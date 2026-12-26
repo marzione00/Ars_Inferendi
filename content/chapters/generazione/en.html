@@ -1,15 +1,15 @@
-<meta name="description" content="How does an error reach the first neuron? A light sensor measures brightness. Two neurons try to decide whether it is daytime. Trace an error back to its source, then use a prediction to invent a new sequence.">
+<meta name="description" content="How a final error reaches the inner stages of a network. Backpropagation on two weights, a constant term, and a machine that composes new strips one digit at a time.">
 <header class="cover">
     <div>
       <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; Chapter 07</p>
       <h1>From neurons<br><em>to sequences</em></h1>
-      <p class="ask">How does an error reach the first neuron?</p>
-      <p class="lead">A light sensor measures brightness. Two neurons try to decide whether it is daytime. Trace an error back to its source, then use a prediction to invent a new sequence.</p>
+      <p class="ask">The Annals of Mneme · The lighthouse lamp</p>
+      <p class="lead">The lighthouse lamp was meant to go out by itself at daybreak. The workshop built a device with two stages, and one hazy morning the lamp stayed lit. The final error was known. Nobody knew which of the two dials had produced it.</p>
       <div class="tools"><a class="button primary" href="#lettura">Start reading</a><a class="button" href="#laboratorio">Open the lab</a></div>
     </div>
     <figure class="clima">
-      <img src="tavola.svg" width="640" height="286" alt="The greenhouse sensor sends the measured light to two neurons. An arrow indicates the return of the error. At the bottom there is a rhythm of A and B.">
-      <figcaption><div><strong>Learning</strong><span>The answer changes the weights</span></div><div><strong>Generation</strong><span>The prediction guides the choice</span></div></figcaption>
+      <img src="tavola.svg" width="640" height="286" alt="The lighthouse sends the measured light to two connected stages. An arrow carries the error back from the second to the first. Below, a strip of eight digits.">
+      <figcaption><div><strong>Learning</strong><span>The error travels back to the weights</span></div><div><strong>Generation</strong><span>The prediction chooses the digit</span></div></figcaption>
     </figure>
   </header>
   <div class="reading-grid">
@@ -17,13 +17,15 @@
       <details class="index" open>
         <summary><span class="long-title">In this chapter</span><span class="short-title">Contents</span></summary>
         <nav aria-label="Contents">
-          <a href="#lettura">A sensor in the greenhouse</a>
-          <a href="#avanti">The forward pass</a>
-          <a href="#errore">Following the error backwards</a>
-          <a href="#laboratorio">A full update</a>
-          <a href="#ritmo">From a prediction to a choice</a>
-          <a href="#contesto">How much memory do you need?</a>
-          <a href="#verifica">Test the ideas</a>
+          <a href="#lettura">The stages without instructions</a>
+          <a href="#avanti">The lighthouse lamp</a>
+          <a href="#errore">One error and two dials</a>
+          <a href="#laboratorio">One morning’s correction</a>
+          <a href="#buio">The darkness detector</a>
+          <a href="#gemelli">Two identical stages</a>
+          <a href="#ritmo">Practice strips</a>
+          <a href="#contesto">One digit of memory</a>
+          <a href="#verifica">Exercises</a>
           <a href="../mathematica/">Mathematica</a>
           <a href="../mathematica/#glossario">Glossary</a>
           <a href="#letture">Further reading</a>
@@ -35,149 +37,189 @@
       <noscript><p>You can read the text, formulas and solutions without JavaScript. Enable it in your browser to animate the diagrams and run the experiments.</p></noscript>
 
       <section id="lettura">
-        <h2>A sensor in the greenhouse</h2>
-        <p>In the greenhouse there is a lamp that has to light up at night. The photocell returns a number between zero and one. The morning of a cloudy day reads 0.8. We checked the clock and we know it’s day. The network, on the other hand, seems rather convinced that it is night.</p>
-        <p>We can write down the error at the output. The problem is figuring out which of the internal components needs to change. The first neuron receives only one intensity and does not have a tag telling him what intermediate response he should have produced.</p>
-        <p>In the chapter on errors, it was enough to correct a single weight. Now we have two, connected in series. An intervention on the first changes what the second sees. To attribute a part of the correction to each we must follow the calculation twice, first forward and then backward.</p>
-        <p>We use one input, one hidden neuron and one output neuron. This tiny network lets us follow every operation. We will also see a limitation that training alone cannot remove.</p>
+        <h2>The stages without instructions</h2>
+        <p>In October 1986 David Rumelhart, Geoffrey Hinton and Ronald Williams published a short article in “Nature” on networks of neuron-like elements. Between the inputs and the output of a network, intermediate units can be placed, called <strong>hidden</strong> units. For the output the desired value is known. For the hidden units the problem gives no indication, and the learning procedure must establish for itself when it is best to activate them (<a href="{{fonte:rumelhart1986}}">Rumelhart, Hinton and Williams, 1986</a>).</p>
+        <p>One of the examples concerned strips of six binary digits. The network had to recognise those symmetric about the centre. A digit taken by itself says nothing about symmetry, and the authors used two hidden units. To see how they can be enough we assign the weights ourselves, with convenient numbers. The first unit multiplies the six digits by 4, 2, 1, −1, −2 and −4 and adds the products. If the strip is symmetric the contributions cancel in pairs. In every other case the sum is at least one, above or below zero, since 4, 2 and 1 cannot offset one another. The second unit uses the same weights with the sign changed. When either of the two exceeds a small threshold, the strip is not symmetric.</p>
+        {{figura:specchio}}
+        <p>In the 1986 experiment nobody had written those numbers. The machine had started from random weights and, after 1,425 passes over the 64 possible strips, had found some that were opposite on the two sides of the centre, with sizes in the ratio of one to two to four. It had been guided only by the error of the output, carried backwards from stage to stage.</p>
+        <p>The method was called <strong>backpropagation</strong>. Others had described it earlier, in different forms. Seppo Linnainmaa had set it out in 1970 for any calculation whatever, and Paul Werbos had formulated it in general terms in 1974 (<a href="{{fonte:baydin2018}}">Baydin and colleagues, 2018</a>). The 1986 article made it known to those who worked on machines that learn (<a href="{{fonte:murphy1}}">Murphy, § 13.3</a>).</p>
+        <p>The director of the archive had asked whether a machine could form by itself the <a href="../strutture/#confronto">distinctions</a> that nobody pointed out to it. The first opportunity to try was the lighthouse lamp.</p>
       </section>
       <section id="avanti">
-        <h2>The forward pass</h2>
-        <p>The first neuron multiplies the light reading <i>x</i> by a weight <i>w</i> and passes the product through an S-shaped curve, the sigmoid. The result is a hidden activation <i>h</i> between zero and one.</p>
-        {{figura:serra}}
-        <p>The second unit repeats the same operation. It takes <i>h</i>, multiplies it by its own weight <i>v</i> and applies another sigmoid. We interpret the output <i>q</i> q as a probability that it is day. Only at the last exit we gave this meaning. A number between zero and one within the network may have other roles.</p>
-        <div class="formula-box"><div class="eq"><button type="button" data-term="Activation of the hidden neuron. It's the signal that the final neuron receives.">h</button> = <button type="button" data-term="The sigmoid of the product between light and first weight.">σ(wx)</button><br><button type="button" data-term="Probability of daylight predicted by the network.">q</button> = <button type="button" data-term="The second sigmoid receives the product between the second weight and the hidden value.">σ(vh)</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
-        <details data-depth="2" open><summary>A complete calculation with x = 0.8</summary>
-        <p>Start with <i>w</i> = 1 and <i>v</i> = −1. For any number <i>a</i> the sigmoid is σ(a) = 1/(1 + e<sup>−a</sup>), where <i>e</i> ≈ 2.71828.</p>
+        <h2>The lighthouse lamp</h2>
+        <p>The lamp was meant to go out by day, and on foggy mornings the keeper forgot it. The workshop built him a device. A photocell measured the light on a scale from zero to one. A first stage multiplied the reading by a weight and derived an intermediate value from it. A second multiplied the intermediate value by another weight and announced the probability that it was day. The two weights were set with two dials.</p>
+        <p>Each stage applied to its own product the <a href="../apprendimento/#fiducia">sigmoid</a>, which brings any number between zero and one. Write x for the light, h for the intermediate value and q for the probability announced.</p>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="The intermediate value, also called the activation. It lies between zero and one.">h</button> = σ(<button type="button" data-term="Weight of the first stage, set by the first dial.">w</button> x) &nbsp; &nbsp; <button type="button" data-term="Probability that it is day, announced by the second stage.">q</button> = σ(<button type="button" data-term="Weight of the second stage, set by the second dial.">v</button> h)</div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
+        {{figura:cascata}}
+        <p>Only q had a meaning fixed beforehand. The value h is a number between zero and one as well, and nobody had said what it was to represent. This is the condition of the hidden units, reduced to a single specimen.</p>
+        <p>The dials were set to 1 and to −1. One hazy morning the photocell read 0.8.</p>
         <div class="sheet"><table>
-          <tr><th scope="col">Step</th><th scope="col">Operation</th><th scope="col">Result</th></tr>
-          <tr><th scope="row">First product</th><td>1 × 0.8</td><td>0.8</td></tr>
-          <tr><th scope="row">Activation</th><td>σ(0.8)</td><td>0.6900</td></tr>
-          <tr><th scope="row">Second product</th><td>−1 × 0.6900</td><td>−0.6900</td></tr>
-          <tr><th scope="row">Prediction</th><td>σ(−0.6900)</td><td>0.3340</td></tr>
-          <tr><th scope="row">Surprise</th><td>−log₂ 0.3340</td><td>1.582 bits</td></tr>
-        </table></div>
-        <p>The sign of the second weight is important. A positive activation is multiplied by a negative number, so the final sigmoid receives a value below zero. The day prediction falls below 50%.</p>
-        </details>
+          <thead><tr><th scope="col">Step</th><th scope="col">Calculation</th><th scope="col">Result</th></tr></thead><tbody>
+          <tr><th scope="row">First product</th><td>1 · 0.8</td><td>0.8</td></tr>
+          <tr><th scope="row">Intermediate value</th><td>σ(0.8)</td><td>0.6900</td></tr>
+          <tr><th scope="row">Second product</th><td>−1 · 0.6900</td><td>−0.6900</td></tr>
+          <tr><th scope="row">Announcement</th><td>σ(−0.6900)</td><td>0.3340</td></tr>
+          </tbody></table></div>
+        <p>For the device the probability that it was day was 33.4%, and the lamp stayed lit. The keeper noted in the register that the sun had been up for two hours.</p>
       </section>
       <section id="errore">
-        <h2>Following the error backwards</h2>
-        <p>For this example the correct answer is daylight. The loss is the negative base-two logarithm of the probability of daylight. At 33.4% we pay about 1.582 bits. A prediction of 50% would have cost one bit.</p>
-        <p>How could the response be improved? The final neuron sees a positive number and multiplies it by −1. Making this weight less negative will increase the likelihood of the day. But what should be done at the first weight?</p>
-        <p>Now hold the second weight fixed. Increasing the first weight raises the hidden activation. The negative second weight then pushes the final score down. To raise the probability of daylight we should decrease the first weight.</p>
+        <h2>One error and two dials</h2>
+        <p>The device is charged with the <a href="../informazione/#sorpresa">surprise</a> of the outcome, −log₂ q, which here is 1.582 bits. An announcement of 50% would have cost one bit. The error shows itself at the output, and both dials have contributed to it.</p>
+        <p>For the second, the reasoning already used for the <a href="../apprendimento/#pendenza">force of the wind</a> is enough. The final stage receives a positive number and multiplies it by −1. If the weight becomes less negative the probability of day increases. The first dial acts from a distance. Turning it up raises the intermediate value, which is then multiplied by a negative number, and the probability falls. The first dial should therefore be turned down while the second is turned up.</p>
+        <p class="prompt">Move one weight at a time by a little, leaving the other where it is, and compare the two losses on either side of the starting point. The two slopes have opposite signs.</p>
         <figure class="panel compare" data-demo="generazione">
-          <div class="strip">A small disturbance</div>
+          <div class="strip">One dial at a time</div>
           <div class="interactive js"></div>
-          <figcaption>Change one weight by a few hundredths while holding the other fixed. Compare losses on either side of the starting point. The measured slope is an independent check on the derivative.</figcaption>
+          <figcaption>Horizontally the displacement of the chosen weight, vertically the loss in bits. The slope is found from two measurements and compared with the one calculated backwards.</figcaption>
         </figure>
-        <details data-depth="3"><summary>The chain rule, factor by factor</summary>
-        <p>Let <i>a = wx</i> and <i>b = vh</i> be the two inputs to the sigmoids. The derivative of <i>L = −log₂ q</i> with respect to <i>q</i> is −1/(q ln 2). The derivative of <i>q</i> with respect to <i>b</i> is q(1 − q). Multiplying them gives the error signal at the output.</p>
-        <div class="eq">δ = ∂L/∂b = (q − 1) / ln 2</div>
-        <p>The symbol ∂ indicates that we are varying one amount at a time. To get to <i>v</i>, from <i>b</i> just multiply by <i>h</i>. To get to <i>w</i> we go through the second weight, the first sigmoid and the first product.</p>
-        <div class="eq">∂L/∂v = δ h ≈ −0.6629<br>∂L/∂w = δ v h(1 − h) x ≈ 0.1644</div>
-        <p>Each factor measures how a small change propagates through one operation. <strong>Backpropagation</strong> reuses derivatives computed downstream. If an activation feeds several branches, the returning contributions add up.</p>
+        <details data-depth="2" open><summary>The calculation backwards</summary>
+          <p>We begin from the output. The derivative of the loss with respect to the second product is the difference between announcement and outcome, divided by ln 2. We call it the error signal and denote it by δ.</p>
+          <div class="eq">δ = (q − 1) / ln 2 ≈ −0.961</div>
+          <p>To reach the second weight, it is multiplied by what that weight had received, namely h. To reach the first we must pass through the second weight, the intermediate sigmoid, whose derivative is h(1 − h), and finally the reading x.</p>
+          <div class="eq">∂L/∂v = δ h ≈ −0.6629<br>∂L/∂w = δ v h(1 − h) x ≈ 0.1644</div>
+          <p>The signal δ serves both weights and is calculated only once. In a larger network, when a unit feeds several others, the signals that return from each of them are added together.</p>
+        </details>
+        {{figura:ritorno}}
+        <details data-depth="3"><summary>Two readings for every weight</summary>
+          <p>The derivative can also be measured, as in the lab. With v equal to −0.99 and to −1.01 the loss is 1.5753 and 1.5885 bits. The difference, divided by 0.02, gives −0.6629. The method is safe and expensive, since every weight calls for two complete calculations. The network for symmetric strips has seventeen weights, counting the constant terms, and would need thirty-four of them for every strip.</p>
+          <p>Working backwards, one forward calculation and one backward calculation are enough, of comparable effort, whatever the number of weights. The advantage depends on having many inputs and a single loss. If there were many outputs to follow and one input, it would be better to carry the derivatives forwards (<a href="{{fonte:murphy1}}">Murphy, § 13.3.1</a>).</p>
         </details>
       </section>
       <section id="laboratorio">
-        <h2>A full update</h2>
-        <p class="prompt">Predict the direction of each update. Pause at the surprise calculation, then follow the error backwards and check your predictions.</p>
+        <h2>One morning’s correction</h2>
+        <p>Once the two slopes have been found, each weight is corrected in the direction opposite to its own, in proportion to a common rate. The workshop chose 0.8.</p>
+        <div class="eq">v′ ≈ −1 + 0.8 · 0.6629 ≈ −0.470<br>w′ ≈ 1 − 0.8 · 0.1644 ≈ 0.868</div>
+        <p class="prompt">Go forward to the measurement of the surprise and predict the direction of the two corrections. Then follow the signal on its way back. Repeat with zero light and establish which of the two weights stays where it is.</p>
         <figure class="panel lab" data-lesson="rete">
-          <div class="strip">Inside the two neurons <span class="position"></span></div>
+          <div class="strip">Inside the two stages <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>With light 0.8 the loss drops from 1.582 to 1.244 bits. With zero light the first gradient cancels out, while the second neuron still receives a hidden response of 0.5. <a href="../#rete">Open the standalone lab</a></figcaption>
+          <figcaption>With light 0.8 the loss falls from 1.582 to 1.244 bits. With zero light the slope of the first weight is zero. The second still receives an intermediate value of 0.5 and can change. <a href="../#rete">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:rete}}
-        <details data-depth="2" open><summary>Correct both weights at the same time</summary>
-        <p>The <strong>optimiser</strong> updates the weights. Here it subtracts each derivative multiplied by a learning rate of 0.8. Both derivatives are evaluated at the original weights.</p>
-        <div class="eq">v′ ≈ −1 − 0.8 × (−0.6629) ≈ −0.470<br>w′ ≈ 1 − 0.8 × 0.1644 ≈ 0.868</div>
-        <p>The new probability of daylight is about 42.2%. With a 50% decision threshold, the network still guesses wrong. Measuring loss in bits reveals the improvement before the predicted class changes.</p>
+        <p>With the new weights the announcement for that morning rises to 42.2%. The lamp would have stayed lit this time as well, yet the correction went in the right direction, and the loss in bits shows it before the decision changes. Moving the second weight alone would have brought the loss down to 1.253 bits, moving the first alone to 1.560.</p>
+        <p>When the correction is repeated thirty times on the same morning, the announcement reaches 95.6%. At first the first weight decreases. When the second becomes positive its effect is reversed, and from then on the first grows too.</p>
+        {{figura:versante}}
+      </section>
+      <section id="buio">
+        <h2>The darkness detector</h2>
+        <p>The following night the lamp went out. With the photocell at zero the device announced day with a probability of 86.3%. It had been corrected on a single morning, and it had been taught to announce day. There was, however, an internal reason as well. The value h is always positive, so the sign of v decides on which side of 50% every announcement falls. No position of the two dials could tell day from night.</p>
+        <p>It was the drawback of the <a href="../apprendimento/#calma">line through the origin</a>. The workshop added a constant term to the final stage, set by a third dial.</p>
+        <div class="eq">q = σ(v h + c)</div>
+        <p>The correction of the new term is the error signal itself, as though its input were always one. They began again from the start, with c equal to zero, alternating a morning with light 0.8 and a moonlit night with light 0.1.</p>
+        <div class="sheet"><table>
+          <thead><tr><th scope="col">Pairs of corrections</th><th scope="col">w</th><th scope="col">v</th><th scope="col">c</th><th scope="col">Announcement in the morning</th><th scope="col">Announcement at night</th></tr></thead><tbody>
+          <tr><th scope="row">0</th><td>1</td><td>−1</td><td>0</td><td>33.4%</td><td>37.2%</td></tr>
+          <tr><th scope="row">50</th><td>−3.05</td><td>−3.83</td><td>0.66</td><td>58.6%</td><td>27.5%</td></tr>
+          <tr><th scope="row">200</th><td>−4.40</td><td>−13.74</td><td>2.79</td><td>91.7%</td><td>7.0%</td></tr>
+          </tbody></table></div>
+        <p>The device worked, and the workshop wondered what the middle stage was doing. The first weight had become negative. The intermediate value was 0.03 in the morning and 0.39 on the moonlit night. The stage had learnt to respond to darkness. The final one started from an announcement of day, due to the constant term, and withdrew it when the first reported darkness. Nobody had asked for a darkness detector, and there was no trace of one in the keeper’s register.</p>
+        {{figura:buio}}
+        <details data-depth="3"><summary>Two indistinguishable devices</summary>
+          <p>The sigmoid satisfies the equality σ(−a) = 1 − σ(a). Substituting it into the final stage gives</p>
+          <div class="eq">v σ(w x) + c = −v σ(−w x) + (c + v)</div>
+          <p>A device with weights 4.40 and 13.74 and constant term −10.95 therefore gives the same announcements for every light, and its middle stage responds to brightness. The data give no grounds for preferring one to the other. The meaning attributed to a hidden unit depends on the starting point as well, and must be read together with the weights that follow it.</p>
         </details>
-        <h3>A hidden limit in the formula</h3>
-        <p>The first sigmoid is always positive. Without a constant term, the sign of <i>v</i> alone determines which side of ½ the output falls on for every input.</p>
-        <p>A constant term, also called <em>bias</em>, would allow the threshold to be shifted. With multiple internal units you can combine different clues. A verification over days and nights never observed is necessary even after making the network more expressive.</p>
+      </section>
+      <section id="gemelli">
+        <h2>Two identical stages</h2>
+        <p>To recognise fog as well, the workshop designed a device with two intermediate stages side by side. An apprentice proposed starting with all the dials in the same position. The foreman refused. Two stages with equal weights produce the same value, receive the same error signal and undergo the same correction. They would remain equal for ever, and two equal units are worth no more than one.</p>
+        <p>The experiment on symmetric strips lets us measure the difference. We have repeated it two hundred times with the rules of 1986, from random weights between −0.3 and 0.3. In 193 cases the network placed all 64 strips on the right side of 50% within twenty thousand passes. Half of the successful trials needed fewer than 2,330. With the same initial weights given to the two units, none of the two hundred trials succeeded.</p>
+        {{figura:pesi}}
+        <p>Chance serves here to break a tie. In the strips composed soon afterwards for the lookouts it was to have a different task.</p>
       </section>
       <section id="ritmo">
-        <h2>From a prediction to a choice</h2>
-        <p>So far we had the correct answer. What can we do when the next event has yet to happen? We can use the odds as instructions to choose. To see this idea without hiding the memory in a large network, we return to the signaler counts model.</p>
-        <p>One drummer recorded twelve strokes, alternating A and B. In the first eleven passes, after A arrives B six times and after B arrives A five times. As in the compression chapter, we add a virtual notch to each possibility. We then freeze the table during the generation.</p>
+        <h2>Practice strips</h2>
+        <p>The young lookouts learnt to read the lamps on the three <a href="../compressione/#lettura">strips</a> kept in the archive, and after a week they knew them by heart. The director asked for new strips, which should resemble those of each station without repeating them.</p>
+        <p>The clerk took up the <a href="../compressione/#memoria">notebooks of transitions</a> again. In the Nereide-7 strip, 010101010101, a one follows zero six times and a zero follows one five times. With the tally written in advance for each outcome, the counts are as follows.</p>
         <div class="sheet"><table>
-          <tr><th scope="col">Last beat</th><th scope="col">A and B weights</th><th scope="col">Next A</th><th scope="col">Next B</th></tr>
-          <tr><th scope="row">A</th><td>1 and 7</td><td>1/8</td><td>7/8</td></tr>
-          <tr><th scope="row">B</th><td>6 and 1</td><td>6/7</td><td>1/7</td></tr>
-        </table></div>
-        <p>Let's start with A. If we always chose the most likely symbol, we would get a perfect alternation. To obtain variants we extract a uniform number between zero included and one excluded. When the number falls below 1/8 we still play A. In other cases we play B. This is called <strong>sampling</strong>.</p>
+          <thead><tr><th scope="col">Last digit</th><th scope="col">Tallies for 0 and 1</th><th scope="col">Probability of 0</th><th scope="col">Probability of 1</th></tr></thead><tbody>
+          <tr><th scope="row">0</th><td>1 and 7</td><td>1/8</td><td>7/8</td></tr>
+          <tr><th scope="row">1</th><td>6 and 1</td><td>6/7</td><td>1/7</td></tr>
+          </tbody></table></div>
+        <p>Always writing the most probable digit would give the alternation again. The clerk entrusted the choice to a wheel graduated from zero to one. After a zero, if the wheel stops before 1/8 a zero is written, otherwise a one. The digit written shows which notebook to consult for the next. The procedure is called <strong>sampling</strong>, and a machine that uses its own outputs as inputs is called <strong>autoregressive</strong>.</p>
+        {{figura:ruota}}
+        <p class="prompt">Read the number drawn and predict the digit before going forward. Then change the starting strip and leave the draws as they are.</p>
         <figure class="panel lab" data-lesson="generazione">
-          <div class="strip">One beat at a time <span class="position"></span></div>
+          <div class="strip">One digit at a time <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>With the first series of extractions the number 0.1018 is less than 0.125 and produces another A. The next 0.912 is above the threshold and produces B. Change the extractions and see which steps remain the same. <a href="../#generazione">Open the standalone lab</a></figcaption>
+          <figcaption>With the first series of draws the number 0.1018 is below 0.125, and another zero is written after the initial one. The next, 0.912, brings a one. The counts stay fixed throughout the composition. <a href="../#generazione">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:generazione}}
-        <p>When the newly produced symbol enters the context of the following prediction we have an <strong>autoregressive</strong> process. The context changes with each stroke. The counts learned from the registration remain firm. It is also an important distinction in language models.</p>
+        <p>The lookouts noticed that the practice strips of Nereide-7 were less regular than the real ones. The first, 001010011010, repeats a digit three times. The defect came from the notebooks. After eleven transitions the initial tally is still worth one eighth in one row and one seventh in the other. A strip of twelve digits contains at least one repetition with a probability of 79.2%. After 720 regular readings the probability would have fallen to 3.0%. A machine taught on few examples composes its own doubts too.</p>
+        {{figura:esercizi}}
+        <details data-depth="3"><summary>The compressor read backwards</summary>
+          <p>The code of the <a href="../compressione/#intervallo">interval</a> turns a probable strip into a few digits. The same decoder, fed with tosses of a coin, returns strips with the probabilities foreseen by the notebooks, and uses almost the smallest possible number of tosses (<a href="{{fonte:mackay}}">MacKay, § 6.3</a>).</p>
+          <p>In the long run the notebooks of Nereide-7 write a zero in 49.5% of cases. The entropies of the two rows are 0.544 and 0.592 bits, and the weighted mean is 0.568. A thousand practice digits therefore need about 568 tosses on average, plus a small supplement. The wheel would need many more, since every number drawn carries more digits than the choice makes use of.</p>
+        </details>
       </section>
       <section id="contesto">
-        <h2>How much memory do you need?</h2>
-        <p>Imagine that two rhythms both end with A. The first just played a long line of A. The second comes from a regular alternation. Our model opens the same notebook in both cases. A limited memory of the last symbol prevents it from distinguishing them.</p>
-        <p>With words we encounter the same obstacle. “Il cane del vicino” and “I cani del vicino” end in the same two words. A model that only looks at those two assigns the same probabilities to the next verbs. To prefer “abbaia” in the first case and “abbaiano” in the second must preserve or retrieve a further clue.</p>
-        <details data-depth="2" open><summary>A probability for the entire sequence</summary>
-        <p>The probability chain rule allows you to write the probability of a sequence as a product of subsequent predictions. For three symbols we have</p>
-        <div class="eq">P(a,b,c) = P(a) P(b ∣ a) P(c ∣ a,b)</div>
-        <p>We supply the first A. To generate another A and then B, multiply 1/8 by 7/8. The probability of that continuation is 7/64 and its ideal cost is −log₂(7/64), about 3.193 bits.</p>
-        <p>Reducing the past to the last symbol is a hypothesis of our first-order Markov model. The chain rule remains valid even when all previous positions are needed.</p>
+        <h2>One digit of memory</h2>
+        <p>The probability of a whole strip is found by multiplying the predictions met along the way. After an initial zero, the continuation 01 has probability 1/8 · 7/8 = 7/64 and costs 3.193 bits. The continuation 10 has probability 7/8 · 6/7 = 3/4 and costs 0.415 bits. The digits are the same. What has changed is the notebook consulted at the second step.</p>
+        {{figura:bivio}}
+        <details data-depth="2" open><summary>The chain rule for probabilities</summary>
+          <p>For any three digits the following equality holds</p>
+          <div class="eq">P(a,b,c) = P(a) P(b ∣ a) P(c ∣ a,b)</div>
+          <p>The last factor may depend on everything that comes before. Keeping only the digit immediately preceding is a hypothesis, that of first-order <a href="../compressione/#lettura">Markov</a> models (<a href="{{fonte:murphy2}}">Murphy, § 2.6</a>). The chain rule remains valid even when the hypothesis is false.</p>
         </details>
-        <details data-depth="3"><summary>How do the two experiments fit together?</summary>
-        <p>The next step is to replace the table with a network that receives a context representation and produces a score for each symbol. The <em>softmax</em> function converts the positive probability scores that add up to one.</p>
-        <div class="eq">Q(i ∣ context) = exp(zᵢ) / ∑ⱼ exp(zⱼ)</div>
-        <p>With two symbols, the probability of the first is reduced to the sigmoid of the difference between the two scores. During the training the surprise of the symbol is measured and the derivatives propagate. During the generation you choose a new symbol from the distribution obtained.</p>
-        <p>A recurrent network updates a state as it reads. A causal Transformer uses attention to combine information from positions it can already see. Compare their mean costs in bits on the same unseen text with the same vocabulary.</p>
+        <p>The director wanted a single pair of notebooks for all the stations. The clerk brought together in it the strip of Nereide-7 and that of Helion-9, 000000111111. After a one the first goes on five times with zero, the second five times with one. The notebook, which keeps only the last digit, could do no more than declare one half. With two digits of memory the ambiguity almost disappears. After 11 there is always a one, after 01 there is a zero five times in six. On the two strips together the mean uncertainty about the next digit falls from 0.989 to 0.376 bits.</p>
+        <p>Every digit of memory doubles the notebooks. With ten of them 1,024 are needed, and in an archive of a few strips almost all would stay blank. A network offers another way. It receives the last ten digits, combines them in two hidden stages and announces a probability. There are 25 dials, constant terms included. Contexts never met before thus receive a prediction, drawn from those that activate the same stages. The price is that many tables can no longer be represented, and which distinctions to keep is decided by the final error.</p>
+        {{figura:contesti}}
+        <details data-depth="3"><summary>More than two symbols</summary>
+          <p>When there are many possible symbols the network produces a score for each, and the softmax function turns the scores into probabilities.</p>
+          <div class="eq">qᵢ = exp(zᵢ) / ∑ⱼ exp(zⱼ)</div>
+          <p>With two symbols this is the sigmoid of the difference between the scores. The error signal keeps its form. For each symbol it is the probability announced, minus one if the symbol is the one observed, all divided by ln 2.</p>
         </details>
-        <p>Compare two continuations after the initial A. AB costs 3.193 bits. For BA the probability is (7/8) × (6/7) = 3/4, so it costs only about 0.415 bits. Both contain the same letters. What changes is the notebook we consult at the second step, just as when <a href="../compressione/#memoria">encoding flashes</a>.</p>
+        <p>The director then showed the clerk the register of evening dispatches. It held words in place of digits, and half of them appeared there only once. The next day’s dispatch was sure to bring some never read before. Even before choosing between notebooks and networks, it had to be decided how much probability to hold in reserve for them.</p>
       </section>
       <section id="verifica">
-        <h2>Test the ideas</h2>
-        <p>Explain your reasoning before choosing an answer. If you get stuck, use the hint or open the worked solution.</p>
-        <div class="quiz" data-hint="The sigmoid grows when its argument increases.">
-          <h3>Basic · The sign of the second weight</h3>
-          <p>If <i>v</i> is negative and <i>h</i> increases, what happens to σ(vh)?</p>
-          <div class="tools js"><button>It rises</button><button data-ok>It falls</button><button>It stays the same</button></div>
+        <h2>Exercises on the device and the strips</h2>
+        <div class="quiz" data-hint="Which factor appears in the slope of the first weight and is missing from that of the second?">
+          <h3>I. A moonless night</h3>
+          <p>With the photocell at zero and no constant term, which slope is certainly zero?</p>
+          <div class="tools js"><button data-ok>That of w</button><button>That of v</button><button>Both</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Worked solution</summary><p>The product vh becomes more negative. The sigmoid returns a lower number. That's the reason for the first counterintuitive update.</p></details>
+          <details><summary>Worked solution</summary><p>The slope of w contains the factor x. That of v contains h, which for x = 0 is σ(0) = 0.5. This can be checked in the <a href="#laboratorio">lab</a> by taking the light to zero.</p></details>
         </div>
-        <div class="quiz" data-hint="Which product contains directly x?">
-          <h3>Intermediate · A photocell in the dark</h3>
-          <p>With x = 0, which gradient is necessarily zero in our network?</p>
-          <div class="tools js"><button data-ok>The one for w</button><button>The one for v</button><button>Both</button></div>
+        <div class="quiz" data-hint="The weight moves in the direction opposite to the slope.">
+          <h3>II. A bright morning</h3>
+          <p>With x = 1 the slope of the second weight is −0.712. Starting from −1, what value results from a rate of 0.5?</p>
+          <div class="tools js"><button>−1.356</button><button data-ok>−0.644</button><button>−0.288</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Worked solution</summary><p>The gradient of the first weight contains the factor x. The hidden signal is σ(0) = 0.5 and reaches the second weight.</p></details>
+          <details><summary>Worked solution</summary><p>We have −1 − 0.5 · (−0.712) = −0.644. The value −1.356 comes from mistaking the direction, −0.288 from forgetting the <a href="#laboratorio">rate</a>.</p></details>
         </div>
-        <div class="quiz" data-hint="Compare 0.20 with 0.125.">
-          <h3>Intermediate · The sampling threshold</h3>
-          <p>After A, the probability of A is 1/8. The random draw is 0.20. Which beat do you choose?</p>
-          <div class="tools js"><button>A</button><button data-ok>B</button><button>A new number</button></div>
+        <div class="quiz" data-hint="Consult the row of the last digit written.">
+          <h3>III. The wheel stops</h3>
+          <p>After a zero the Nereide-7 wheel stops at 0.20. Which digit is written?</p>
+          <div class="tools js"><button>0</button><button data-ok>1</button><button>It is spun again</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Worked solution</summary><p>The number falls in the portion assigned to B. Always choosing the maximum would produce the same outcome here, but not for an extraction of 0.10.</p></details>
+          <details><summary>Worked solution</summary><p>The part reserved for zero ends at 1/8 = 0.125. The number falls beyond it and a one is written. After a one the same number would have given <a href="#ritmo">zero</a>.</p></details>
         </div>
-        <div class="quiz" data-hint="Check if the initial registration is rewritten.">
-          <h3>Advanced · Does the model change its mind?</h3>
-          <p>In the generator, what changes during the production of a sequence?</p>
-          <div class="tools js"><button>The learned counts</button><button>The weights of the photocell</button><button data-ok>The context of the prediction</button></div>
+        <div class="quiz" data-hint="Tell what has been learnt from what has just been written.">
+          <h3>IV. During the composition</h3>
+          <p>While the machine is composing a strip, what changes from one digit to the next?</p>
+          <div class="tools js"><button>The counts in the notebooks</button><button>The weights of the device</button><button data-ok>The notebook consulted</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Worked solution</summary><p>The counts stay fixed. The beat you just chose determines which row the model uses next.</p></details>
+          <details><summary>Worked solution</summary><p>The counts come from the archive strip and stay fixed. The digit just written settles which <a href="#contesto">row</a> to use for the next.</p></details>
         </div>
         <div class="row js"><output id="score">0 of 4 solved</output><button id="retry">Retry exercises</button></div>
       </section>
       <section id="letture">
-        <h2>Further reading</h2>
-        <p>During learning, gradients travel backwards through the computation to update parameters. During generation, the chosen symbol becomes part of the next input. We will now follow both processes in a language model.</p>
+        <h2>A problem and the sources</h2>
         <div class="bridge">
-          <h3>Further challenge</h3>
-          <p>Two paths from one weight to the loss contribute +3 and −2 to the derivative. What is the gradient for that weight?</p>
-          <details><summary>Check your reasoning</summary><p>The contributions add to +1. Look for products along individual paths and sums where the paths meet.</p></details>
-          <p><a href="../mathematica/#voce-backprop">Glossary entry</a> · <a href="../macchina/#neuroni">Weight register</a></p>
+          <h3>A strip for Helion-9</h3>
+          <p>The Helion-9 strip is 000000111111. Fill in the two notebooks with one initial tally for each outcome. Then calculate the probability and the cost of the continuation 011 after a zero, and the mean length of a run of zeros.</p>
+          <details><summary>Compare your reasoning</summary><p>After zero the tallies are 6 and 2, after one 1 and 6. The continuation 011 has probability 3/4 · 1/4 · 6/7 = 9/56, about 0.161, and costs 2.637 bits. At each zero the run is broken with probability 1/4, and its mean length is 4. In the real strip there were six zeros.</p></details>
+          <p><a href="../mathematica/#voce-backprop">Glossary entry</a> · <a href="../mathematica/#gradiente">Gradients</a></p>
         </div>
+        <h3>Historical notes and further reading</h3>
+        <p>The description of the symmetry experiment follows the 1986 article. The weights 4, 2 and 1 are a simplification of ours. The two hundred repetitions were carried out for this chapter, with rate 0.1, momentum 0.9 and 64 strips per pass. The stopping criterion differs from the authors’, and the two numbers of passes are not directly comparable. The lighthouse device and the practice strips belong to Eidra.</p>
         <ul class="sources">
-          <li><a href="{{fonte:mackay}}">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Chapters 6, 38, 41 and 44. Sequential prediction and learning in multilayer networks.</li>
-          <li><a href="{{fonte:murphy1}}">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. § 13.3 and Chapter 15. Backpropagation, recurrent networks and attention.</li>
-          <li><a href="{{fonte:murphy2}}">K. P. Murphy · <i>Probabilistic Machine Learning, Advanced Topics</i></a>. §§ 16.2–16.3 and 22.1–22.5. Differentiable circuits and autoregressive models.</li>
+          <li><a href="{{fonte:rumelhart1986}}">D. E. Rumelhart, G. E. Hinton, R. J. Williams · <i>Learning Representations by Back-Propagating Errors</i> (1986)</a>. The method, the symmetric strips and the family trees.</li>
+          <li><a href="{{fonte:baydin2018}}">A. G. Baydin, B. A. Pearlmutter, A. A. Radul, J. M. Siskind · <i>Automatic Differentiation in Machine Learning: a Survey</i> (2018)</a>. The origins of the backward calculation.</li>
+          <li><a href="{{fonte:mackay}}">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. § 6.3 on composing random strips, § 44.1 on multilayer networks.</li>
+          <li><a href="{{fonte:murphy1}}">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. § 13.3 on backpropagation and its cost.</li>
+          <li><a href="{{fonte:murphy2}}">K. P. Murphy · <i>Probabilistic Machine Learning, Advanced Topics</i></a>. § 2.6 on Markov chains and their estimation.</li>
+          <li><a href="{{fonte:floreano}}">D. Floreano, C. Mattiussi · <i>Bio-Inspired Artificial Intelligence</i> (2008)</a>. § 3.8.1 on the method described step by step.</li>
         </ul>
         <p><a href="#inizio">Back to the top</a> · <a href="../#libro">Book contents</a></p>
         <nav class="step-nav" aria-label="Chapters"><a href="../strutture/">06 · Splitting and clustering</a><a class="button primary" href="../testo/">08 · From text to prediction</a></nav>

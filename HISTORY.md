@@ -67,6 +67,14 @@ Il [lavoro di Lloyd](https://web.stanford.edu/class/ee398a/handouts/papers/Lloyd
 
 La successione dei lavori di Steinhaus, Lloyd, Forgy e MacQueen segue [Bock](https://emis.univie.ac.at/journals/JEHPS/Decembre2008/Bock.pdf), secondo cui il nome K-means, introdotto da MacQueen nel 1967, designava una variante diversa da quella oggi più diffusa. Per ID3 si è letto [Quinlan](https://www.cs.williams.edu/~andrea/cs374/Articles/Quinlan.pdf), sezioni 2, 4 e 5. I guadagni, le settanta disposizioni dei nomi, le cinque divisioni e le entropie dei gruppi sono stati calcolati per enumerazione completa. I due fasci sono costruzioni di Eidra e conservano i numeri dei laboratori precedenti.
 
+I lavori di Lloyd, Quinlan e Bock sono stati consultati attraverso riassunti automatici dei documenti e non sono stati letti per intero. Le date e i numeri di sezione citati nel capitolo 06 attendono un riscontro sugli originali.
+
+## La propagazione all’indietro e la lampada del faro
+
+L’esperimento sulle strisce simmetriche segue [l’articolo di Rumelhart, Hinton e Williams](https://www.cri.minesparis.psl.eu/people/silber/cours/2025/nlp/bib/RumelhartDE1986.pdf) del 1986. Se ne sono ripresi le sei cifre, le due unità nascoste, i 1.425 passaggi, il rapporto fra i pesi, il tasso 0,1 e l’inerzia 0,9. Anche questo documento è stato consultato attraverso un riassunto automatico, nel quale i numeri della prima figura erano poco leggibili. Perciò il capitolo non li riporta e adopera pesi scelti a mano. Per i precedenti di Linnainmaa e di Werbos si è seguita la rassegna di [Baydin e colleghi](https://arxiv.org/pdf/1502.05767), letta soltanto nel passo sulle origini.
+
+Le duecento prove sono state eseguite con la perdita quadratica, 64 strisce per passaggio, pesi iniziali uniformi fra −0,3 e 0,3 e il generatore moltiplicativo dei laboratori (16.807, modulo 2³¹ − 1, semi 13.007 · n con n da 1 a 200). Una prova è riuscita quando ogni striscia cade dalla parte giusta del 50%. Le prove riuscite entro 20.000 passaggi sono 193, con mediana 2.327. Con le due unità inizializzate allo stesso modo nessuna riesce. La figura dei pesi ricalcola la seconda prova, che termina dopo 1.359 passaggi.
+
 ## Letture di raccordo
 
 Nell’[indice di MacKay](https://www.inference.org.uk/mackay/itila/toc.html) i capitoli 2 e 4 permettono di preparare il passaggio dalle distribuzioni ai codici. I capitoli 8–10 riguardano dipendenza e canali. Per le parti IV e VI si leggano insieme i capitoli 31, 33 e 43, dedicati rispettivamente ai modelli di Ising, ai metodi variazionali e alle macchine di Boltzmann. Il capitolo 41 offre il collegamento con l’apprendimento come inferenza. Per gli sviluppi moderni affiancare i due volumi di Murphy e il lavoro originale del modello discusso.

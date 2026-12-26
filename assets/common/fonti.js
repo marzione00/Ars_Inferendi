@@ -9,6 +9,9 @@ export const links = Object.freeze({
     'https://web.stanford.edu/class/ee398a/handouts/papers/Lloyd%20-%20Least%20Squares%20Q%20in%20PCM.pdf',
   quinlan1986: 'https://www.cs.williams.edu/~andrea/cs374/Articles/Quinlan.pdf',
   bock2008: 'https://emis.univie.ac.at/journals/JEHPS/Decembre2008/Bock.pdf',
+  rumelhart1986:
+    'https://www.cri.minesparis.psl.eu/people/silber/cours/2025/nlp/bib/RumelhartDE1986.pdf',
+  baydin2018: 'https://arxiv.org/pdf/1502.05767',
   fisher1925: 'https://doi.org/10.1017/S0305004100009580',
   rao1945: 'https://gwern.net/doc/statistics/1992-rao.pdf',
   markov1913: 'https://doi.org/10.1017/S0269889706001074',
