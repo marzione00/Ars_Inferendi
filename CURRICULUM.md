@@ -75,7 +75,7 @@ I testi si trovano in `content/notebooks`, una pagina per lingua, e adoperano le
 
 ### Ordine di lavoro
 
-1. Il riscontro sugli originali delle fonti rimaste, cioè Pearson 1894 e 1901, il manuale del Mark I, l’articolo di Boser, Guyon e Vapnik e la scheda di Oberwolfach.
+1. La lettura delle pagine originali del manuale del Mark I e dell’articolo di Boser, Guyon e Vapnik, finora riscontrati su trascrizioni.
 
 I quattordici capitoli, i sei quaderni e i testi dei laboratori sono stati letti di seguito in italiano e in inglese. La lettura comprende i suggerimenti degli esercizi, le spiegazioni dei termini nelle formule, le didascalie e le descrizioni delle figure. Le etichette composte dal programma sono controllate in ogni fotogramma da `tests/edition.mjs`, che in inglese verifica il plurale delle unità e le virgolette.
 
