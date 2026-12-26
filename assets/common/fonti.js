@@ -18,6 +18,12 @@ export const links = Object.freeze({
   rosenblatt1958: 'https://homepages.math.uic.edu/~lreyzin/papers/rosenblatt58.pdf',
   markone1960: 'https://apps.dtic.mil/sti/tr/pdf/AD0236965.pdf',
   oeisSoglie: 'https://oeis.org/A000609',
+  hopfield1982:
+    'https://hasler.ece.gatech.edu/Courses/ECE6435/Unit5/hopfield-1982-neural-networks-and-physical-systems-with-emergent-collective-computational-abilities.pdf',
+  elman1990: 'https://home.cs.colorado.edu/~mozer/Teaching/syllabi/3702/readings/Elman1990.pdf',
+  elman1991: 'https://www.coli.uni-saarland.de/~crocker/Teaching/Connectionist/ML91-Elman.pdf',
+  burks1946: 'https://www.cs.unc.edu/~adyilie/comp265/vonNeumann.html',
+  thompson1997: 'https://gwern.net/doc/ai/1997-thompson.pdf',
   fisher1925: 'https://doi.org/10.1017/S0305004100009580',
   rao1945: 'https://gwern.net/doc/statistics/1992-rao.pdf',
   markov1913: 'https://doi.org/10.1017/S0269889706001074',

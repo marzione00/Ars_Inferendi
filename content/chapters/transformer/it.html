@@ -1,15 +1,15 @@
-<meta name="description" content="Da «vicino» come si risale a «cane»? Il verbo dipende da una parola che abbiamo già superato. Costruiamo una riga di attenzione, seguiamo il viaggio di un indizio e verifichiamo se aiuta a prevedere la continuazione.">
+<meta name="description" content="Come ogni parola consulta le altre, perché la maschera causale è indispensabile e che cosa imparano le teste di attenzione di un piccolo modello.">
 <header class="cover">
     <div>
       <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; Capitolo 11</p>
       <h1>Dentro il<br><em>Transformer</em></h1>
-      <p class="ask">Da «vicino» come si risale a «cane»?</p>
-      <p class="lead">Il verbo dipende da una parola che abbiamo già superato. Costruiamo una riga di attenzione, seguiamo il viaggio di un indizio e verifichiamo se aiuta a prevedere la continuazione.</p>
+      <p class="ask">Gli annali di Mneme · La sala dei quattro banchi</p>
+      <p class="lead">Quattro scrivani, una parola ciascuno, e il permesso di consultare i fogli degli altri. In archivio la macchina costruita su quel modello non sbagliava quasi mai. La sera, davanti a un dispaccio vero, non sapeva da dove cominciare.</p>
       <div class="tools"><a class="button primary" href="#lettura">Inizia a leggere</a><a class="button" href="#laboratorio">Vai al laboratorio</a></div>
     </div>
     <figure class="clima">
       <img src="tavola.svg" width="640" height="286" alt="Maschera causale della frase «Il cane del vicino». I punti segnano le parole già disponibili a ogni posizione. Le celle tratteggiate nascondono quelle future.">
-      <figcaption><div><strong>Attenzione</strong><span>Quali posizioni consultare?</span></div><div><strong>Previsione</strong><span>Quanto costa il verbo?</span></div></figcaption>
+      <figcaption><div><strong>Attenzione</strong><span>I fogli consultati</span></div><div><strong>Maschera</strong><span>I fogli coperti</span></div></figcaption>
     </figure>
   </header>
   <div class="reading-grid">
@@ -17,15 +17,15 @@
       <details class="index" open>
         <summary><span class="long-title">In questo capitolo</span><span class="short-title">Indice</span></summary>
         <nav aria-label="Indice">
-          <a href="#lettura">Quattro parole, un verbo da scegliere</a>
-          <a href="#laboratorio">Tre usi dello stesso vettore</a>
-          <a href="#riga">Da un confronto a una media</a>
-          <a href="#ordine">Un compito con le risposte sul foglio</a>
+          <a href="#lettura">Quattro banchi e nessuna staffetta</a>
+          <a href="#laboratorio">La domanda, l’intestazione, il contenuto</a>
+          <a href="#riga">Una media di quattro foglietti</a>
+          <a href="#ordine">La risposta sul foglio</a>
           <a href="#teste">Due letture in parallelo</a>
-          <a href="#blocco">Che cosa rimane della parola iniziale?</a>
+          <a href="#blocco">La copia conservata</a>
           <a href="#famiglie">Leggere, completare, tradurre</a>
           {{indice-misure}}
-          <a href="#verifica">Metti alla prova le idee</a>
+          <a href="#verifica">Esercizi</a>
           <a href="../mathematica/">Mathematica</a>
           <a href="../mathematica/#glossario">Glossario</a>
           <a href="#letture">Per approfondire</a>
@@ -37,174 +37,174 @@
       <noscript><p>Puoi leggere il testo, le formule e le soluzioni anche senza JavaScript. Per muovere i diagrammi e avviare gli esperimenti, attivalo nel browser.</p></noscript>
 
       <section id="lettura">
-        <h2>Quattro parole, un verbo da scegliere</h2>
-        <p>Scrivi «I cani del vicino» su quattro foglietti, una parola per foglietto. L’ultimo nome che leggi è singolare. Se ti affidassi a quello, saresti tentato di continuare con «abbaia». Eppure sono i cani ad abbaiare. Come può l’informazione sul plurale arrivare alla fine della frase?</p>
-        <p>Nel capitolo precedente una rete ricorrente passava un riassunto da una parola all’altra. Avevamo anche dato al decodificatore la possibilità di consultare più punti del testo di partenza. Ora distribuiamo quella possibilità a <strong>ciascuna posizione della stessa frase</strong>. Questa operazione si chiama <em>self-attention</em>.</p>
-        <p>Al posto di ogni foglietto c’è un vettore, una lista di numeri. Il primo strato riceve una rappresentazione del token. Per ora lasciamo da parte l’informazione sulla posizione, così vedremo quando serve. Alla fine di uno strato, il vettore di «vicino» può contenere tracce di «cani». Nel frattempo «cani» avrà costruito il proprio nuovo vettore. Tutte le posizioni leggono dalla stessa versione precedente del testo.</p>
+        <h2>Quattro banchi e nessuna staffetta</h2>
+        <p>Nel giugno del 2017 otto ricercatori, quasi tutti di Google, pubblicarono un articolo sulla traduzione automatica dal titolo insolito, <i>Attention Is All You Need</i>. Vi si proponeva di abbandonare la lettura parola per parola. La consultazione degli appunti, che <a href="../memoria/#attenzione">Bahdanau e i suoi colleghi</a> avevano aggiunto a una rete ricorrente, diventava l’intera macchina (<a href="{{fonte:arxiv1706_03762}}">Vaswani e altri, 2017</a>).</p>
+        <p>Il direttore volle vedere l’idea messa in pratica prima di concedere altri fili. Fece sedere quattro scrivani in una sala, diede a ciascuno un foglietto con una parola del dispaccio, «il», «cane», «del», «vicino», e li autorizzò a consultarsi. Dopo un segnale ognuno riscriveva il proprio foglietto tenendo conto di ciò che aveva letto sugli altri. L’ultimo doveva proporre la parola seguente.</p>
+        {{figura:staffetta}}
+        <p>Con l’appunto passato di mano in mano il soggetto raggiunge il verbo dopo tante copiature quante sono le parole intermedie. Con la consultazione diretta ne basta una. Il guadagno si paga in confronti. Quattro scrivani che possono leggere i fogli precedenti e il proprio ne fanno dieci. Per mille parole i confronti sono 500.500. Tutti gli scrivani, però, lavorano nello stesso momento.</p>
       </section>
       <section id="laboratorio">
-        <h2>Tre usi dello stesso vettore</h2>
-        <p>Pensa a una biblioteca in cui ogni scheda porta un’intestazione e un breve appunto. Confronti ciò che cerchi con le intestazioni. Poi leggi gli appunti delle schede che ti interessano. L’intestazione che permette di trovare una scheda e il contenuto che vuoi portare via possono essere molto diversi.</p>
-        <p>Nel modello, da ogni vettore <i>x</i> ricaviamo tre liste. La <strong>query</strong> descrive ciò che quella posizione cerca. La <strong>key</strong>, o chiave, è ciò che le altre posizioni possono confrontare con la propria query. Il <strong>value</strong>, o valore, è il contenuto che verrà trasmesso. Usiamo tre matrici di pesi, condivise fra tutte le posizioni della stessa testa di attenzione.</p>
-        <div class="eq">q = x W<sub>Q</sub><br>k = x W<sub>K</sub><br>v = x W<sub>V</sub></div>
-        <p>I nomi delle tre liste indicano il loro ruolo nel calcolo. Ti può aiutare immaginare «cerco il soggetto», ma nessuno ha dovuto scrivere questa domanda nei pesi. Durante l’addestramento la rete riceve un segnale che dipende da quanto bene prevede i token.</p>
-        <p class="prompt">Fai partire la ricerca dall’ultima parola. Controlla da quale posizione proviene la query e da quale arriva ciascuna chiave. Quali due vettori moltiplicheresti per verificare il legame con la seconda parola?</p>
+        <h2>La domanda, l’intestazione, il contenuto</h2>
+        <p>Per consultarsi senza parlare gli scrivani adottarono tre foglietti in luogo di uno. Sul primo scrivevano che cosa cercavano, sul secondo un’intestazione con cui farsi trovare, sul terzo il contenuto da consegnare a chi ne avesse bisogno. Nella macchina i tre foglietti sono liste di numeri, ricavate dal medesimo vettore con tre tabelle di pesi. Si chiamano <strong>query</strong>, <strong>chiave</strong> e <strong>valore</strong>, e le tabelle sono le stesse per tutte le parole.</p>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="Ciò che la posizione cerca.">q</button> = x W<sub>Q</sub><br><button type="button" data-term="L’intestazione con cui la posizione si fa trovare.">k</button> = x W<sub>K</sub><br><button type="button" data-term="Il contenuto che la posizione consegna.">v</button> = x W<sub>V</sub></div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
+        {{figura:banchi}}
+        <p>Le parole «cercare» e «trovare» descrivono l’impiego dei numeri. Nessuno scrive nelle tabelle che «vicino» debba cercare il soggetto. Se l’addestramento lo rende conveniente, i pesi vi giungono da soli.</p>
+        <p class="prompt">Parti da «vicino» e segui le tre liste. Calcola il prodotto fra la sua query e la chiave di «cane» prima che compaia.</p>
         <figure class="panel lab" data-lesson="qkv">
-          <div class="strip">Query, chiave e valore <span class="position"></span></div>
+          <div class="strip">Tre liste per ogni parola <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>Segui separatamente le tre proiezioni. Per calcolare un punteggio moltiplica le coordinate corrispondenti della query e della chiave, poi somma i prodotti. Conserva il valore per la fase successiva. <a href="../#qkv">Apri il laboratorio separato</a></figcaption>
+          <figcaption>La query di «vicino» è (1, −1), la chiave di «cane» (1, 1), e il prodotto è zero. I vettori di questo laboratorio sono scelti a mano. <a href="../#qkv">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:qkv}}
       </section>
       <section id="riga">
-        <h2>Da un confronto a una media</h2>
-        <p>Una query può somigliare a più chiavi. Invece di scegliere un unico vincitore, il modello ripartisce fra le posizioni accessibili un totale pari a uno. Più alto è il punteggio di una chiave rispetto agli altri, più conta il suo valore nella media.</p>
-        <div class="formula-box"><div class="eq"><button type="button" data-term="Punteggio assegnato dalla posizione i alla posizione j.">sᵢⱼ</button> = <button type="button" data-term="Prodotto scalare fra la query di partenza e la chiave consultata.">qᵢ · kⱼ</button> / <button type="button" data-term="Radice del numero di componenti di una chiave. Regola la scala dei punteggi.">√dₖ</button></div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
-        <p>Applichiamo la <strong>softmax</strong> alla riga dei punteggi. Per ciascun numero calcoliamo l’esponenziale e dividiamo il risultato per la somma di tutti gli esponenziali della riga. Otteniamo così i coefficienti di una media pesata dei valori, calcolata coordinata per coordinata.</p>
-        <details data-depth="2" open><summary>Una riga che puoi ricostruire a mano</summary>
-        <p>Riduciamo il problema a due sole schede e una coordinata per vettore. La query vale 1. Scegliamo come chiavi ln 3 e 0. La prima chiave è il numero il cui esponenziale vale 3. Con una sola coordinata il divisore è 1.</p>
-        <div class="sheet"><table>
-          <tr><th scope="col">Scheda</th><th scope="col">Punteggio</th><th scope="col">Peso</th><th scope="col">Valore</th></tr>
-          <tr><th scope="row">A</th><td>ln 3</td><td>3/4</td><td>2</td></tr>
-          <tr><th scope="row">B</th><td>0</td><td>1/4</td><td>−2</td></tr>
-        </table></div>
-        <p>La prima scheda fornisce (3/4) × 2 = 1,5. La seconda contribuisce per (1/4) × (−2) = −0,5. L’uscita è 1. Se le due chiavi fossero uguali, i pesi sarebbero entrambi 1/2 e l’uscita varrebbe zero. Se fossero uguali i due valori, qualunque scelta dei pesi produrrebbe lo stesso risultato.</p>
+        <h2>Una media di quattro foglietti</h2>
+        <p>Il confronto fra una query e una chiave è la somma dei prodotti delle coordinate, divisa per la radice del loro numero. I punteggi di una riga passano per la <a href="../strati/#softmax">softmax</a> e diventano pesi positivi di somma uno. L’uscita è la media dei valori, ciascuno contato secondo il proprio peso.</p>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="Punteggio che la posizione i dà alla posizione j.">sᵢⱼ</button> = <button type="button" data-term="Somma dei prodotti fra le coordinate della query e della chiave.">qᵢ · kⱼ</button> / <button type="button" data-term="Radice del numero delle coordinate della chiave.">√d</button></div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
+        <details data-depth="2" open><summary>Il conto di «vicino»</summary>
+          <div class="sheet"><table>
+            <thead><tr><th scope="col">Parola</th><th scope="col">Chiave</th><th scope="col">Prodotto</th><th scope="col">Peso</th><th scope="col">Valore</th></tr></thead><tbody>
+            <tr><th scope="row">il</th><td>(0, 1)</td><td>−1</td><td>0,131</td><td>(1, 0)</td></tr>
+            <tr><th scope="row">cane</th><td>(1, 1)</td><td>0</td><td>0,266</td><td>(1, 2)</td></tr>
+            <tr><th scope="row">del</th><td>(1, 0)</td><td>1</td><td>0,539</td><td>(0, 2)</td></tr>
+            <tr><th scope="row">vicino</th><td>(−1, 1)</td><td>−2</td><td>0,065</td><td>(1, −2)</td></tr>
+            </tbody></table></div>
+          <p>I prodotti si dividono per √2 prima della softmax. La media dei valori è circa (0,461, 1,480). Il peso maggiore va a «del», perché i vettori, scelti per esercitarsi con il calcolo, ignorano la grammatica.</p>
         </details>
+        {{figura:leggio}}
+        <p class="prompt">Scegli una riga e controlla che i pesi sommino a uno. Prevedi una coordinata dell’uscita prima di rivelarla.</p>
         <figure class="panel lab" data-lesson="attenzione">
-          <div class="strip">Una riga di attenzione <span class="position"></span></div>
+          <div class="strip">La media di una riga <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>Individua le colonne accessibili nella riga scelta e verifica che i pesi sommino a uno, salvo arrotondamenti. Usa i valori per prevedere almeno una coordinata dell’uscita prima di rivelarla. <a href="../#attenzione">Apri il laboratorio separato</a></figcaption>
+          <figcaption>Per «vicino» l’uscita è (0,461, 1,480). La prima parola può leggere soltanto sé stessa e le assegna peso uno. <a href="../#attenzione">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:attenzione}}
-        <details data-depth="3"><summary>Perché dividiamo per una radice?</summary>
-        <p>Immagina che le componenti di query e chiave siano tutte indipendenti, con media zero e varianza uno. Ogni prodotto ha media zero e varianza uno. La somma di <i>dₖ</i> prodotti ha varianza <i>dₖ</i>. Per riportare la deviazione standard a uno dividiamo per √dₖ.</p>
-        <p>Se i punteggi fossero molto distanti, la softmax potrebbe concentrare quasi tutto il peso su una sola posizione. Piccole variazioni dei punteggi cambierebbero pochissimo il risultato e i gradienti potrebbero diventare molto piccoli. L’argomento sulla varianza motiva il fattore di scala anche se le coordinate apprese possono essere correlate.</p>
-        </details>
-        <details data-depth="2" open><summary>Il conto per «vicino» nel simulatore</summary>
-        <p>Per seguire le quattro parole usiamo la variante singolare «il cane del vicino». Scegliamo a mano i vettori per esercitarci con le operazioni. Qui la query copia l’ingresso, la chiave scambia le due coordinate e il valore raddoppia la seconda. La query di «vicino» vale (1, −1).</p>
-        <div class="sheet"><table>
-          <tr><th scope="col">Token</th><th scope="col">Chiave</th><th scope="col">Prodotto</th><th scope="col">Peso</th></tr>
-          <tr><th scope="row">il</th><td>(0, 1)</td><td>−1</td><td>0,131</td></tr>
-          <tr><th scope="row">cane</th><td>(1, 1)</td><td>0</td><td>0,266</td></tr>
-          <tr><th scope="row">del</th><td>(1, 0)</td><td>1</td><td>0,539</td></tr>
-          <tr><th scope="row">vicino</th><td>(−1, 1)</td><td>−2</td><td>0,065</td></tr>
-        </table></div>
-        <p>Abbiamo diviso i prodotti per √2 prima della softmax. I valori sono (1, 0), (1, 2), (0, 2) e (1, −2). Con i pesi a piena precisione, la loro media pesata vale circa (0,461, 1,480). La posizione più pesante è «del». Il calcolo è riuscito, ma i pesi di questo esempio non sono stati addestrati a trovare il soggetto.</p>
+        <p>Il divisore pareva una pedanteria, e l’officina provò a farne a meno. Con chiavi e query casuali di 256 coordinate, fra dieci foglietti uno solo raccoglieva in media il 93% del peso. Con il divisore il peso maggiore restava intorno al 32%, quale che fosse il numero delle coordinate.</p>
+        {{figura:radice}}
+        <details data-depth="3"><summary>Perché proprio una radice</summary>
+          <p>Se le coordinate della query e della chiave sono indipendenti, di media zero e varianza uno, ogni prodotto ha media zero e varianza uno, e la somma di <i>d</i> prodotti ha varianza <i>d</i>. Lo scarto tipico è √<i>d</i>. Dividendo per esso i punteggi conservano la medesima ampiezza a qualunque dimensione. Una softmax troppo concentrata avrebbe pendenze quasi nulle e imparerebbe lentamente (<a href="{{fonte:murphy1}}">Murphy, § 15.4.3</a>).</p>
         </details>
       </section>
       <section id="ordine">
-        <h2>Un compito con le risposte sul foglio</h2>
-        <p>Durante l’addestramento leggiamo anche il verbo corretto. Il vettore di «vicino» deve servire a prevederlo. Se potesse consultare direttamente «abbaia», la rete potrebbe imparare a copiare un’informazione che mancherà quando dovrà completare una frase nuova.</p>
+        <h2>La risposta sul foglio</h2>
+        <p>La macchina costruita sul modello della sala fu addestrata su ventotto dispacci. Il compito di ogni posizione era prevedere la parola seguente, e il foglio intero stava sul tavolo. Il costo scese con una rapidità che l’officina non aveva mai veduto. Su quattro dispacci tenuti da parte era di 0,032 bit per parola, quasi nulla.</p>
+        <p>La sera la si collegò al telegrafo. Le parole arrivavano una alla volta, e quelle future non c’erano. Il costo degli stessi quattro dispacci salì a 3,689 bit per parola. Dopo «i cani del vicino» la macchina proponeva «abbaia». Durante le lezioni ogni scrivano aveva guardato il foglietto del vicino di destra, dove stava scritta la risposta. Era stato addestrato a copiare.</p>
+        {{figura:sbirciata}}
+        <p>Il rimedio è coprire i fogli successivi già durante le lezioni. Nella tabella dei punteggi si scrive meno infinito in tutte le caselle a destra della diagonale. I loro esponenziali sono nulli, e il peso si ripartisce fra i fogli permessi. È la <strong>maschera causale</strong>. Con la maschera la stessa macchina, partita dagli stessi pesi, arriva a 1,578 bit per parola, in archivio come la sera.</p>
         {{figura:maschera}}
-        <p>La <strong>maschera causale</strong> esclude i posti futuri prima della softmax. Scriviamo idealmente meno infinito al posto dei loro punteggi. Il loro esponenziale vale zero e le posizioni consentite si dividono tutto il peso. Alla posizione due si leggono le prime due parole, compresa quella corrente. Da lì si prevede la terza.</p>
+        <p class="prompt">Osserva la seconda posizione. Scambia i due foglietti successivi con accesso libero, poi sostituiscine uno. Stabilisci quale delle due prove riveli che il futuro è visibile.</p>
         <figure class="panel lab" data-lesson="causalita">
-          <div class="strip">Chi può leggere chi? <span class="position"></span></div>
+          <div class="strip">Due prove per una maschera <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>Osserva la posizione due. Scambia «del» e «vicino», poi modifica il contenuto dell’ultima posizione. Prova entrambe le operazioni con attenzione libera e con maschera causale. Il semplice scambio può trarti in inganno. <a href="../#causalita">Apri il laboratorio separato</a></figcaption>
+          <figcaption>Lo scambio lascia l’uscita uguale anche quando i fogli sono scoperti. La sostituzione la cambia soltanto se la posizione li legge. <a href="../#causalita">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:causalita}}
-        <p>Senza informazioni di posizione e con attenzione libera, lo scambio dei due foglietti successivi cambia l’ordine delle colonne. Ogni chiave porta con sé il suo valore. La somma alla seconda posizione rimane uguale anche se quei foglietti erano visibili. Per controllare la causalità conviene <strong>cambiare il contenuto</strong> di un foglietto futuro e verificare anche la maschera.</p>
-        <p>Una codifica di posizione permette di distinguere lo stesso token quando cambia posto. Un metodo consiste nell’aggiungere al suo vettore un vettore che dipende dall’indice. Più avanti vedremo come ottenere un effetto di posizione ruotando query e chiavi.</p>
-        <details data-depth="3"><summary>Perché la protezione resiste a molti strati</summary>
-        <p>Prendi due frasi uguali fino alla posizione <i>i</i>. Supponi che le rappresentazioni iniziali del prefisso dipendano solo dai rispettivi token e dalle loro posizioni. Prima del primo blocco quelle rappresentazioni coincidono.</p>
-        <p>Se coincidono all’ingresso di un blocco, per ogni riga fino a <i>i</i> le query coincidono e tutte le chiavi e i valori ammessi coincidono. Anche le medie coincidono. Le altre operazioni del blocco che useremo agiscono separatamente a ogni posizione. Ritroviamo dunque lo stesso prefisso in uscita.</p>
-        <p>Possiamo ripetere l’argomento per tutti gli strati, fino ai punteggi del vocabolario. Il confronto assume pesi e posizioni uguali e operazioni deterministiche, con la disattivazione casuale dei neuroni, o <em>dropout</em>, spenta.</p>
+        {{figura:scambio}}
+        <p>Lo scambio rivela anche un’altra mancanza. Una media non dipende dall’ordine degli addendi, e per questi scrivani «il cane del vicino» e «il vicino del cane» sono lo stesso mucchio di foglietti. Occorre scrivere su ciascuno anche il suo posto. Il modo più semplice consiste nel sommare al vettore della parola un vettore che dipende dal numero d’ordine. Un altro, che ruota query e chiavi, si vedrà nel <a href="../scala/#posizione">capitolo sulla scala</a>.</p>
+        <details data-depth="3"><summary>La protezione vale per tutti gli strati</summary>
+          <p>Si prendano due dispacci uguali fino alla posizione <i>i</i>. All’ingresso le righe fino a <i>i</i> coincidono. Se coincidono all’ingresso di uno strato, coincidono le query di quelle righe e tutte le chiavi e i valori che la maschera permette loro di leggere, e quindi anche le uscite. Le altre operazioni agiscono su una posizione alla volta. L’uguaglianza si trasmette così di strato in strato fino alle probabilità. Una parola futura non può influire su una previsione passata, qualunque siano i pesi.</p>
         </details>
       </section>
       <section id="teste">
         <h2>Due letture in parallelo</h2>
-        <p>Una <strong>testa</strong> è un calcolo di attenzione con le proprie proiezioni. Due teste possono usare la stessa frase e raccogliere indizi differenti. Concateniamo le uscite, cioè le scriviamo una di seguito all’altra. Una nuova matrice ne combina le coordinate. La rete impara anche questa trasformazione.</p>
+        <p>Uno scrivano può avere più di una ragione per consultare i colleghi. La macchina fa eseguire a ogni posizione due letture indipendenti, ciascuna con le proprie tabelle. Ogni lettura si chiama <strong>testa</strong>. Le uscite si scrivono una di seguito all’altra, e una nuova tabella le ricombina.</p>
+        <p>Finita l’istruzione, l’officina aprì la macchina mascherata e lesse i pesi della prima testa alla posizione di «vicino». Il 96% andava a «cane». Nel dispaccio al plurale l’84% andava a «cani». Era il collegamento che il direttore aveva sperato fin dal <a href="../testo/#laboratorio">primo registro</a>, e nessuno lo aveva scritto.</p>
+        {{figura:testine}}
+        <p>Un peso alto dice che un foglio è stato letto. Quanto quella lettura serva alla previsione è un’altra questione, e per rispondere si spegne la testa e si misura il costo.</p>
+        <p class="prompt">Spegni una testa alla volta. Prima dell’ultimo passaggio prevedi quale delle due serva di più sulle frasi di prova.</p>
         <figure class="panel lab" data-lesson="teste">
-          <div class="strip">Il costo di spegnere una testa <span class="position"></span></div>
+          <div class="strip">Spegnere una testa <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>Confronta le probabilità di «abbaia» e «abbaiano» prima e dopo aver azzerato il contributo di una testa. Ripeti il confronto per l’altra testa. La distribuzione sui due verbi è una semplificazione del vocabolario. <a href="../#teste">Apri il laboratorio separato</a></figcaption>
+          <figcaption>Con la sola prima testa il costo di prova diminuisce di 0,041 bit per token. Con la sola seconda aumenta di 0,497. <a href="../#teste">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:teste}}
         <figure class="panel readings" id="confronto" data-study="teste">
-          <div class="strip">Un verbo e quattro frasi di test</div>
-          <p>Nel primo blocco lascia attiva una sola testa. Il primo numero è il costo di «abbaia» dopo «il cane del vicino», limitando la scelta ai due verbi. La barra mostra Δ, la variazione del costo medio su tutti i token delle quattro frasi, con il vocabolario completo. Lo zero è al centro.</p>
+          <div class="strip">Un verbo e quattro dispacci</div>
+          <p>Il primo numero è il costo di «abbaia» dopo «il cane del vicino», quando si può scegliere soltanto fra «abbaia» e «abbaiano». La barra riporta la variazione del costo medio su tutte le parole dei quattro dispacci di prova. Lo zero è al centro.</p>
           {{confronto:teste}}
-          <figcaption>Con la sola prima testa il verbo costa di più, ma sul test si risparmiano circa 0,041 bit per token. Cambiano sia i bersagli sia l’insieme delle alternative. Torna indietro di un fotogramma per vedere il confronto fra i due verbi. Quattro frasi sono troppo poche per concludere che convenga eliminare una testa.</figcaption>
+          <figcaption>La testa che legge il soggetto è quella di cui non si può fare a meno. Con essa sola il verbo costa un poco di più e l’insieme un poco di meno. Quattro dispacci non bastano per decidere di togliere l’altra.</figcaption>
         </figure>
-        <p>Un peso di attenzione del 60% indica la quota attribuita a un valore nella media di quella testa. La probabilità del verbo si ottiene molto più avanti, con una seconda softmax su un insieme diverso, quello dei token candidati. Fra le due operazioni un contributo può venire attenuato o cancellato.</p>
-        <details data-depth="2" open><summary>Misurare l’effetto in bit</summary>
-        <p>Prova ora un esempio numerico distinto da quello del laboratorio. Supponi che il verbo osservato sia un solo token. Se con entrambe le teste riceve probabilità 0,80, costa circa 0,322 bit. Se spegnendo una testa scende a 0,25, costa 2 bit. Su quel caso la differenza vale circa 1,678 bit.</p>
-        <div class="eq">ΔL = log₂ (Q<sub>completa</sub> / Q<sub>ridotta</sub>)</div>
-        <p>Per valutare l’intervento, media le differenze sugli stessi bersagli in molte frasi nuove. Cambia il numero del soggetto e prova «Il cane dei vicini», dove il nome più vicino suggerisce il plurale. Una singola differenza può anche essere negativa. È l’effetto di un intervento su un modello preciso. Per parlare di informazione mutua servirebbe una distribuzione congiunta ben definita delle variabili da confrontare.</p>
+        <details data-depth="2" open><summary>La differenza in bit</summary>
+          <p>Se la parola osservata aveva probabilità 0,80 con la macchina intera e 0,25 dopo l’intervento, il suo costo sale da 0,322 a 2 bit.</p>
+          <div class="eq">ΔL = log₂ (Q<sub>completa</sub> / Q<sub>ridotta</sub>)</div>
+          <p>La differenza, 1,678 bit, riguarda quella parola e quel modello. La media su molte frasi nuove può essere molto diversa, e anche di segno opposto.</p>
         </details>
       </section>
       <section id="blocco">
-        <h2>Che cosa rimane della parola iniziale?</h2>
-        <p>Se sostituissimo ogni vettore con la media appena calcolata rischieremmo di perdere dettagli della posizione di partenza. Una <strong>connessione residua</strong> tiene una copia dell’ingresso e vi somma la correzione proposta. Basta che il ramo di correzione produca zero per lasciare il vettore intatto.</p>
-        <p>Nel piccolo decodificatore del prossimo capitolo, ogni ramo parte da una normalizzazione. La <em>LayerNorm</em> sottrae la media delle coordinate di una posizione e divide per la radice della loro varianza aumentata di un piccolo numero, così evita di dividere per zero. Spesso si aggiungono una scala e uno spostamento appresi. Il nostro esempio usa soltanto la normalizzazione. Il nome <em>pre-LN</em> indica che normalizziamo prima di entrare nel ramo.</p>
+        <h2>La copia conservata</h2>
+        <p>Riscrivendo il foglietto con la media degli altri, uno scrivano rischia di perdere la propria parola. Il capo officina ordinò che il foglietto originale restasse sotto quello nuovo e che i due si sommassero. È la <strong>connessione residua</strong>. Se la lettura non trova nulla di utile può dare zero, e il vettore prosegue intatto.</p>
         <div class="eq">u = x + Attenzione(LN₁(x))<br>y = u + FFN(LN₂(u))</div>
-        <p>La rete <em>feed-forward</em>, abbreviata FFN, applica gli stessi pesi a ogni posizione separatamente. Qui espande 32 coordinate a 64, applica una funzione non lineare chiamata GELU e torna a 32. Questa dimensione finale permette di eseguire la seconda somma.</p>
+        {{figura:residuo}}
+        <p>Dopo la consultazione ogni posizione elabora da sola ciò che ha raccolto. Una <a href="../strati/#strati">rete a uno strato nascosto</a>, la stessa per tutte, allarga il vettore da 32 a 64 coordinate, lo piega con una curva detta GELU e lo riporta a 32. Prima di ciascuno dei due rami le coordinate vengono centrate e divise per il loro scarto tipico, con l’operazione detta LayerNorm.</p>
+        <p class="prompt">Segui la prima coordinata attraverso i sette passaggi e trova i due punti in cui il ramo si ricongiunge alla copia.</p>
         <figure class="panel lab" data-lesson="blocco">
-          <div class="strip">Dentro un blocco del piccolo GPT <span class="position"></span></div>
+          <div class="strip">Un blocco, sette passaggi <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>Segui un vettore e cerca i due punti in cui si riunisce con la propria copia. Le due teste usano 16 coordinate ciascuna. La concatenazione ne restituisce 32. Il modello impila due blocchi. <a href="../#blocco">Apri il laboratorio separato</a></figcaption>
+          <figcaption>Le due teste lavorano su 16 coordinate ciascuna. Riunite ne danno 32, quante ne servono per la somma. Il modello mette in fila due blocchi. <a href="../#blocco">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:blocco}}
       </section>
       <section id="famiglie">
         <h2>Leggere, completare, tradurre</h2>
-        <p>Un correttore deve ricostruire la parola mancante in «I … del vicino abbaiano». Il verbo è un ottimo indizio. Un codificatore bidirezionale come quello di BERT può usare sia ciò che precede sia ciò che segue la lacuna.</p>
-        <p>Un generatore causale come GPT deve continuare «I cani del vicino». In ogni riga può leggere il prefisso disponibile. Un modello come T5 combina le due possibilità. Un codificatore legge tutta la richiesta. Un decodificatore genera la risposta in modo causale e consulta il testo codificato tramite un’attenzione incrociata. In quel passaggio le query arrivano dal decodificatore, le chiavi e i valori dal codificatore.</p>
+        <p>La maschera serve quando la frase va continuata. Chi debba restaurare una parola cancellata nel mezzo, «i … del vicino abbaiano», ha davanti anche il seguito, e il verbo è un ottimo indizio. Un modello come BERT legge senza maschera in tutte e due le direzioni. Un modello come GPT legge soltanto ciò che precede. Un modello come T5 legge liberamente la richiesta e scrive la risposta con la maschera, consultando gli appunti sulla richiesta a ogni parola.</p>
+        <p class="prompt">Scegli la prima riga in ciascuna famiglia e conta i fogli che può leggere.</p>
         <figure class="panel lab" data-lesson="famiglie">
-          <div class="strip">Tre modi di leggere <span class="position"></span></div>
+          <div class="strip">Tre regolamenti per la sala <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>Segui una posizione in ciascuna architettura. Distingui sempre la frase fornita per intero dalla risposta in costruzione. Leggere la fine della richiesta può essere necessario anche quando leggere la fine della risposta sarebbe un errore. <a href="../#famiglie">Apri il laboratorio separato</a></figcaption>
+          <figcaption>Nel primo ogni posizione legge tutte le altre. Nel terzo legge sé stessa e le precedenti. Nel secondo le due regole valgono per due parti diverse del testo. <a href="../#famiglie">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:famiglie}}
+        {{figura:permessi}}
+        <p>Per il telegrafo del faro serviva la seconda specie di lettura, quella che ignora il futuro. L’officina ne aveva ormai un esemplare funzionante, con due blocchi e due teste. Il contabile, che da anni pagava le linee, si accorse di poterne fare un uso al quale nessuno aveva pensato.</p>
       </section>
       {{misure}}
       <section id="verifica">
-        <h2>Metti alla prova le idee</h2>
-        <p>Prima di scegliere, prova a motivare la risposta. Se sbagli, troverai un indizio. Puoi sempre aprire la soluzione per confrontare i passaggi.</p>
+        <h2>Esercizi sulla sala dei banchi</h2>
         <div class="quiz" data-hint="Il divisore è una radice.">
-          <h3>Base · La scala</h3>
-          <p>Il prodotto scalare vale 6 e la chiave ha 4 coordinate. Quale punteggio entra nella softmax prima della maschera?</p>
+          <h3>I. Un punteggio</h3>
+          <p>Il prodotto fra una query e una chiave di 4 coordinate è 6. Quale punteggio entra nella softmax?</p>
           <div class="tools js"><button>1,5</button><button data-ok>3</button><button>6</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Soluzione ragionata</summary><p>La radice di 4 è 2. Il punteggio vale 6/2 = 3.</p></details>
+          <details><summary>Soluzione ragionata</summary><p>La <a href="#riga">radice</a> di 4 è 2, e 6/2 = 3.</p></details>
         </div>
-        <div class="quiz" data-hint="Somma entrambi i contributi.">
-          <h3>Intermedio · Stesso contenuto</h3>
-          <p>I due valori sono entrambi 7. Quanto vale l’uscita della testa prima della proiezione, con pesi 0,9 e 0,1?</p>
+        <div class="quiz" data-hint="Una media di numeri uguali non dipende dai pesi.">
+          <h3>II. Due contenuti uguali</h3>
+          <p>Una testa dà pesi 0,9 e 0,1 a due valori entrambi uguali a 7. Quale uscita produce?</p>
           <div class="tools js"><button>6,3</button><button data-ok>7</button><button>14</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Soluzione ragionata</summary><p>0,9 × 7 + 0,1 × 7 = 7. La ripartizione è irrilevante quando i valori coincidono.</p></details>
+          <details><summary>Soluzione ragionata</summary><p>0,9 · 7 + 0,1 · 7 = 7. I pesi contano quando i <a href="#riga">contenuti</a> differiscono.</p></details>
         </div>
-        <div class="quiz" data-hint="Immagina di riordinare gli addendi di una somma.">
-          <h3>Intermedio · Una prova ambigua</h3>
-          <p>Scambi due token futuri e l’uscita resta uguale. Hai dimostrato la causalità?</p>
-          <div class="tools js"><button>Sì, sempre</button><button data-ok>No, lo scambio può conservare la media</button><button>Sì, con due teste</button></div>
+        <div class="quiz" data-hint="Chiediti dove si trovasse la risposta durante le lezioni.">
+          <h3>III. Un successo sospetto</h3>
+          <p>Una macchina prevede la parola seguente con 0,03 bit in archivio e con 3,7 bit la sera. Quale spiegazione conviene esaminare per prima?</p>
+          <div class="tools js"><button>Le teste sono troppo poche</button><button>Il tasso di correzione è troppo piccolo</button><button data-ok>Le posizioni leggevano in avanti</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Soluzione ragionata</summary><p>Anche l’attenzione libera senza informazioni di posizione può dare lo stesso risultato. Verifica gli accessi consentiti e prova a sostituire un token.</p></details>
+          <details><summary>Soluzione ragionata</summary><p>È il caso della <a href="#ordine">macchina senza maschera</a>. In archivio la risposta era sul foglio.</p></details>
         </div>
-        <div class="quiz" data-hint="Calcola il rapporto tra le probabilità.">
-          <h3>Avanzato · Un verbo più caro</h3>
-          <p>Spegni una testa e la probabilità del verbo osservato scende da 0,6 a 0,3. Come cambia la sorpresa?</p>
-          <div class="tools js"><button>Scende di 0,3 bit</button><button>Resta uguale</button><button data-ok>Sale di 1 bit</button></div>
+        <div class="quiz" data-hint="Un dimezzamento della probabilità costa un bit.">
+          <h3>IV. Una testa spenta</h3>
+          <p>Spenta una testa, la probabilità della parola osservata scende da 0,6 a 0,3. Di quanto cambia il costo?</p>
+          <div class="tools js"><button>Diminuisce di 0,3 bit</button><button data-ok>Aumenta di un bit</button><button>Raddoppia</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Soluzione ragionata</summary><p>Ogni dimezzamento della probabilità aggiunge un bit al costo di quell’esito. Per estendere il risultato ad altre frasi occorre ripetere la misura.</p></details>
+          <details><summary>Soluzione ragionata</summary><p>Si ha log₂(0,6/0,3) = 1. La <a href="#teste">misura</a> riguarda quella parola.</p></details>
         </div>
         <div class="row js"><output id="score">0 di 4 risolti</output><button id="retry">Ripeti gli esercizi</button></div>
       </section>
       <section id="letture">
-        <h2>Per approfondire</h2>
-        <p>Ora puoi seguire l’indizio dall’ingresso fino alla rappresentazione finale di una posizione. Nel prossimo capitolo collegheremo quella rappresentazione a un vocabolario italiano e misureremo cosa succede quando la rete impara davvero dai testi.</p>
+        <h2>Un problema e le fonti</h2>
         <div class="bridge">
-          <h3>Prova di approfondimento</h3>
-          <p>Una testa assegna pesi 1/4 e 3/4 ai valori 6 e −2. Quanto produce?</p>
-          <details><summary>Confronta il ragionamento</summary><p>I due contributi sono 1,5 e −1,5 e si cancellano. Leggendo la formula di attenzione segui anche i valori dopo la matrice dei pesi.</p></details>
-          <p><a href="../mathematica/#voce-attenzione">Termine nel glossario</a> · <a href="../macchina/#attenzione">Attenzione causale</a></p>
+          <h3>Sei parole in ogni ordine</h3>
+          <p>Una testa senza informazione di posizione e senza maschera legge sei foglietti diversi. In quanti ordini si possono disporre senza che l’uscita alla posizione di una data parola cambi? Quanti ne restano indistinguibili, per l’ultima posizione, con la maschera causale?</p>
+          <details><summary>Confronta il ragionamento</summary><p>Senza maschera tutti i 6! = 720 ordini danno a quella parola la stessa media. Con la maschera l’ultima posizione legge ancora tutti e sei i foglietti, e l’ordine dei cinque precedenti rimane indifferente, cioè 5! = 120 disposizioni. Per distinguere l’ordine del passato occorre scrivere il posto sui foglietti.</p></details>
+          <p><a href="../mathematica/#voce-attenzione">Termine nel glossario</a> · <a href="../gpt/#banco">La macchina al lavoro</a></p>
         </div>
+        <h3>Note storiche e letture</h3>
+        <p>La macchina senza maschera e quella mascherata hanno la stessa struttura del modello del <a href="../gpt/">prossimo capitolo</a>, partono dagli stessi pesi e ricevono 120 correzioni sugli stessi gruppi. Il costo della sera si misura applicando la maschera a entrambe. I pesi della figura 11.8 sono quelli del modello incluso nel libro. La sala, gli scrivani e i dispacci sono costruzioni di Eidra.</p>
         <ul class="sources">
-          <li><a href="{{fonte:mackay}}">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Capitoli 2, 8 e 44. Sorpresa, dipendenza tra variabili e apprendimento multistrato.</li>
-          <li><a href="{{fonte:murphy1}}">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. §§ 15.4, 15.5 e 15.7. Attenzione, Transformer e modelli linguistici.</li>
-          <li><a href="{{fonte:murphy2}}">K. P. Murphy · <i>Probabilistic Machine Learning, Advanced Topics</i></a>. §§ 16.2.7, 16.3.5 e 22.4. Strati di attenzione e generazione di testo.</li>
-          <li><a href="{{fonte:arxiv1706_03762}}">Vaswani e colleghi · Attention Is All You Need</a></li>
+          <li><a href="{{fonte:arxiv1706_03762}}">A. Vaswani e altri · <i>Attention Is All You Need</i> (2017)</a>. L’architettura descritta in questo capitolo.</li>
+          <li><a href="{{fonte:arxiv1409_0473}}">D. Bahdanau, K. Cho, Y. Bengio · <i>Neural Machine Translation by Jointly Learning to Align and Translate</i> (2014)</a>. La consultazione aggiunta a una rete ricorrente.</li>
+          <li><a href="{{fonte:murphy1}}">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. § 15.4 per l’attenzione, § 15.5 per i Transformer, § 15.7 per le tre famiglie.</li>
+          <li><a href="{{fonte:murphy2}}">K. P. Murphy · <i>Probabilistic Machine Learning, Advanced Topics</i></a>. §§ 16.2.7 e 16.3.5 per gli strati di attenzione.</li>
         </ul>
         <p><a href="#inizio">Torna all’inizio</a> · <a href="../#libro">Indice del libro</a></p>
         <nav class="step-nav" aria-label="Capitoli"><a href="../memoria/">10 · La memoria di una sequenza</a><a class="button primary" href="../gpt/">12 · Un piccolo GPT in italiano</a></nav>

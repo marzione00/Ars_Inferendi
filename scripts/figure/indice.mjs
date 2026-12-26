@@ -7,6 +7,11 @@ import { centres } from './centri.mjs';
 import { backward } from './ritroso.mjs';
 import { dispatches } from './dispacci.mjs';
 import { knobs } from './manopole.mjs';
+import { notes } from './appunti.mjs';
+import { readers } from './banchi.mjs';
+import { twins } from './sosia.mjs';
+import { stores } from './depositi.mjs';
+import { delegates } from './delegati.mjs';
 import { physics } from './fisica.mjs';
 import assert from 'node:assert/strict';
 import { escape } from '../../assets/solidi.js';
@@ -25,6 +30,11 @@ export const plates = {
   ...backward,
   ...dispatches,
   ...knobs,
+  ...notes,
+  ...readers,
+  ...twins,
+  ...stores,
+  ...delegates,
   ...first,
   ...physics,
   ...chapters,

@@ -5,8 +5,8 @@ export const copy = {
   original: localize('Originale ', 'Original '),
   measuring: localize('Misura in corso…', 'Measuring…'),
   medianOf7TestsOnThe: localize(
-    'Mediana di 7 prove sul test di quattro frasi. Entrambe le versioni eseguono calcoli in virgola mobile. La matrice ridotta è già ricostruita. I tempi dipendono anche dal carico del browser.',
-    'Median of 7 tests on the four sentences test. Both versions perform floating-point calculations. The reduced matrix is already reconstructed. The times also depend on the browser load.',
+    'Mediana di sette misure sulle quattro frasi di prova. Le due versioni eseguono gli stessi calcoli, perché la tabella ridotta è già stata ricostruita. I tempi dipendono anche dal lavoro del browser.',
+    'Median of seven measurements on the four test sentences. The two versions carry out the same calculations, since the reduced table has already been reconstructed. The times also depend on what else the browser is doing.',
   ),
   measureTheTimeOnTheDevice: localize(
     'Misura il tempo sul dispositivo',

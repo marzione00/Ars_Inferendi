@@ -1,15 +1,15 @@
-<meta name="description" content="How do we trace “vicino” back to “cane”? The verb depends on a word we have already passed. Build one row of the attention matrix, trace a clue through the network and test whether it helps predict the next word.">
+<meta name="description" content="How every word consults the others, why the causal mask is indispensable, and what the attention heads of a small model learn.">
 <header class="cover">
     <div>
       <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; Chapter 11</p>
       <h1>Inside the<br><em>Transformer</em></h1>
-      <p class="ask">How do we trace “vicino” back to “cane”?</p>
-      <p class="lead">The verb depends on a word we have already passed. Build one row of the attention matrix, trace a clue through the network and test whether it helps predict the next word.</p>
+      <p class="ask">The Annals of Mneme · The room with four desks</p>
+      <p class="lead">Four scribes, one word each, and permission to consult the sheets of the others. In the archive the machine built on that model was almost never wrong. In the evening, before a real dispatch, it did not know where to begin.</p>
       <div class="tools"><a class="button primary" href="#lettura">Start reading</a><a class="button" href="#laboratorio">Open the lab</a></div>
     </div>
     <figure class="clima">
-      <img src="tavola.svg" width="640" height="286" alt="Causal mask for “Il cane del vicino”. Dots mark the words available at each position.">
-      <figcaption><div><strong>Attention</strong><span>What positions to consult?</span></div><div><strong>Prediction</strong><span>How much does the verb cost?</span></div></figcaption>
+      <img src="tavola.svg" width="640" height="286" alt="Causal mask for “Il cane del vicino”. Dots mark the words available at each position. Dashed cells hide the future ones.">
+      <figcaption><div><strong>Attention</strong><span>The sheets consulted</span></div><div><strong>Mask</strong><span>The sheets covered</span></div></figcaption>
     </figure>
   </header>
   <div class="reading-grid">
@@ -17,15 +17,15 @@
       <details class="index" open>
         <summary><span class="long-title">In this chapter</span><span class="short-title">Contents</span></summary>
         <nav aria-label="Contents">
-          <a href="#lettura">Four words, a verb to choose</a>
-          <a href="#laboratorio">Three uses for one vector</a>
-          <a href="#riga">From a comparison to an average</a>
-          <a href="#ordine">A task with answers on the sheet</a>
+          <a href="#lettura">Four desks and no relay</a>
+          <a href="#laboratorio">The question, the heading, the content</a>
+          <a href="#riga">A mean of four slips</a>
+          <a href="#ordine">The answer on the sheet</a>
           <a href="#teste">Two readings in parallel</a>
-          <a href="#blocco">What remains of the initial word?</a>
-          <a href="#famiglie">Read, complete, translate</a>
+          <a href="#blocco">The copy kept</a>
+          <a href="#famiglie">Reading, completing, translating</a>
           {{indice-misure}}
-          <a href="#verifica">Test the ideas</a>
+          <a href="#verifica">Exercises</a>
           <a href="../mathematica/">Mathematica</a>
           <a href="../mathematica/#glossario">Glossary</a>
           <a href="#letture">Further reading</a>
@@ -37,174 +37,174 @@
       <noscript><p>You can read the text, formulas and solutions without JavaScript. Enable it in your browser to animate the diagrams and run the experiments.</p></noscript>
 
       <section id="lettura">
-        <h2>Four words, a verb to choose</h2>
-        <p>Write “I cani del vicino” on four slips of paper, one word per slip. The last noun is singular, yet the verb must agree with the plural “cani”. Which slip should we consult?</p>
-        <p>A recurrent network passes a summary from word to word. We also let a decoder look back at several notes. Now let each position in the same sentence consult the others it is allowed to see. This is <strong>self-attention</strong>.</p>
-        <p>Instead of each piece of paper, there is a vector, a list of numbers. The first layer receives a representation of the token. For now, let’s leave aside the information about the position, so we’ll see when it’s needed. At the end of a layer, the vector of “vicino” may contain traces of “cani”‘dogs’. Meanwhile“cani” “dogs” will have built their new vector. All positions read from the same previous version of the text.</p>
+        <h2>Four desks and no relay</h2>
+        <p>In June 2017 eight researchers, almost all of them at Google, published an article on machine translation with an unusual title, <i>Attention Is All You Need</i>. It proposed to abandon reading word by word. The consultation of notes, which <a href="../memoria/#attenzione">Bahdanau and his colleagues</a> had added to a recurrent network, became the whole machine (<a href="{{fonte:arxiv1706_03762}}">Vaswani and others, 2017</a>).</p>
+        <p>The director wished to see the idea put into practice before granting more wires. He had four scribes sit in a room, gave each a slip with one word of the dispatch, “il”, “cane”, “del”, “vicino”, the dog of the neighbour, and authorised them to consult one another. At a signal each rewrote his own slip taking account of what he had read on the others. The last had to propose the next word.</p>
+        {{figura:staffetta}}
+        <p>With the note passed from hand to hand the subject reaches the verb after as many copyings as there are words in between. With direct consultation one is enough. The gain is paid for in comparisons. Four scribes who can read the preceding sheets and their own make ten. For a thousand words the comparisons are 500,500. All the scribes, however, work at the same moment.</p>
       </section>
       <section id="laboratorio">
-        <h2>Three uses for one vector</h2>
-        <p>Think of a library where each card carries a header and a short note. Compare what you look for with headers. Then read the notes of the cards that interest you. The header that allows you to find a tab and the content you want to take away can be very different.</p>
-        <p>Each input vector <i>x</i> gives us three vectors. A <strong>query</strong> describes what this position seeks. A <strong>key</strong> lets other positions compare it with their queries. A <strong>value</strong> carries the content that enters the weighted average.</p>
-        <div class="eq">q = x W<sub>Q</sub><br>k = x W<sub>K</sub><br>v = x W<sub>V</sub></div>
-        <p>The names of the three lists describe their roles in the calculation. It can help to imagine a request such as “find the subject”. During training the network learns from the quality of its next-token predictions. Nobody needs to write that request into the weights.</p>
-        <p class="prompt">Start from the last word. Where does the query come from? Which key would you use to calculate its score for the second word?</p>
+        <h2>The question, the heading, the content</h2>
+        <p>To consult one another without speaking the scribes adopted three slips in place of one. On the first they wrote what they were looking for, on the second a heading by which to be found, on the third the content to be handed to whoever needed it. In the machine the three slips are lists of numbers, obtained from the same vector with three tables of weights. They are called <strong>query</strong>, <strong>key</strong> and <strong>value</strong>, and the tables are the same for all the words.</p>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="What the position is looking for.">q</button> = x W<sub>Q</sub><br><button type="button" data-term="The heading by which the position is found.">k</button> = x W<sub>K</sub><br><button type="button" data-term="The content that the position hands over.">v</button> = x W<sub>V</sub></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
+        {{figura:banchi}}
+        <p>The words “look for” and “find” describe the use made of the numbers. Nobody writes in the tables that “vicino” must look for the subject. If training makes it worth while, the weights arrive there by themselves.</p>
+        <p class="prompt">Start from “vicino” and follow the three lists. Calculate the product of its query and the key of “cane” before it appears.</p>
         <figure class="panel lab" data-lesson="qkv">
-          <div class="strip">Query, key and value <span class="position"></span></div>
+          <div class="strip">Three lists for every word <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>Follow the three projections separately. To calculate a score, multiply the corresponding coordinates of the query and key, then add up the products. Keep the value for the next stage. <a href="../#qkv">Open the standalone lab</a></figcaption>
+          <figcaption>The query of “vicino” is (1, −1), the key of “cane” (1, 1), and the product is zero. The vectors of this lab are chosen by hand. <a href="../#qkv">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:qkv}}
       </section>
       <section id="riga">
-        <h2>From a comparison to an average</h2>
-        <p>A query may look like multiple keys. Instead of choosing a single winner, the model distributes a total of one among the accessible positions. The higher the score of one key than the others, the more counts its average value.</p>
-        <div class="formula-box"><div class="eq"><button type="button" data-term="Score assigned from position i to position j.">sᵢⱼ</button> = <button type="button" data-term="Dot product between the starting query and the key you have consulted.">qᵢ · kⱼ</button> / <button type="button" data-term="Root of the number of components of a key. Adjust the scale of the scores.">√dₖ</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
-        <p>Apply softmax to one row of scores. Exponentiate each allowed score and divide by the sum of those exponentials. Multiply each value by its weight, then add the results coordinate by coordinate.</p>
-        <details data-depth="2" open><summary>A row you can reconstruct by hand</summary>
-        <p>Try two cards and one coordinate per vector. The query is 1 and the keys are ln 3 and 0. Here the scale factor is one. Exponentiating gives 3 and 1, so the weights are 3/4 and 1/4.</p>
-        <div class="sheet"><table>
-          <tr><th scope="col">Card</th><th scope="col">Score</th><th scope="col">Weight</th><th scope="col">Value</th></tr>
-          <tr><th scope="row">A</th><td>ln 3</td><td>3/4</td><td>2</td></tr>
-          <tr><th scope="row">B</th><td>0</td><td>1/4</td><td>−2</td></tr>
-        </table></div>
-        <p>The first card provides (3/4) × 2 = 1.5. The second contributes (1/4) × (−2) = −0.5. The output is 1. If the two keys were the same, the weights would be both 1/2 and the output would be zero. If the two values were the same, any choice of weights would produce the same result.</p>
+        <h2>A mean of four slips</h2>
+        <p>The comparison between a query and a key is the sum of the products of the coordinates, divided by the root of their number. The scores of a row pass through <a href="../strati/#softmax">softmax</a> and become positive weights that add up to one. The output is the mean of the values, each counted according to its own weight.</p>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="Score that position i gives to position j.">sᵢⱼ</button> = <button type="button" data-term="Sum of the products of the coordinates of the query and the key.">qᵢ · kⱼ</button> / <button type="button" data-term="Root of the number of coordinates of the key.">√d</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
+        <details data-depth="2" open><summary>The calculation of “vicino”</summary>
+          <div class="sheet"><table>
+            <thead><tr><th scope="col">Word</th><th scope="col">Key</th><th scope="col">Product</th><th scope="col">Weight</th><th scope="col">Value</th></tr></thead><tbody>
+            <tr><th scope="row">il</th><td>(0, 1)</td><td>−1</td><td>0.131</td><td>(1, 0)</td></tr>
+            <tr><th scope="row">cane</th><td>(1, 1)</td><td>0</td><td>0.266</td><td>(1, 2)</td></tr>
+            <tr><th scope="row">del</th><td>(1, 0)</td><td>1</td><td>0.539</td><td>(0, 2)</td></tr>
+            <tr><th scope="row">vicino</th><td>(−1, 1)</td><td>−2</td><td>0.065</td><td>(1, −2)</td></tr>
+            </tbody></table></div>
+          <p>The products are divided by √2 before softmax. The mean of the values is about (0.461, 1.480). The largest weight goes to “del”, since the vectors, chosen for practice with the calculation, know nothing of grammar.</p>
         </details>
+        {{figura:leggio}}
+        <p class="prompt">Choose a row and check that the weights add up to one. Predict one coordinate of the output before revealing it.</p>
         <figure class="panel lab" data-lesson="attenzione">
-          <div class="strip">One row of attention <span class="position"></span></div>
+          <div class="strip">The mean of a row <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>Locate the columns accessible in the chosen row and verify that the weights add to one, except rounding. Use the values to predict at least one output coordinate before revealing it. <a href="../#attenzione">Open the standalone lab</a></figcaption>
+          <figcaption>For “vicino” the output is (0.461, 1.480). The first word can read only itself and gives itself weight one. <a href="../#attenzione">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:attenzione}}
-        <details data-depth="3"><summary>Why divide by a square root?</summary>
-        <p>Imagine that the query and key components are all independent, with zero average and one variance. Each product has average zero and variance one. The sum of <i>dₖ</i> products has variance <i>dₖ</i>. To bring the standard deviation back to one we divide by √dₖ.</p>
-        <p>If the scores were very far apart, the softmax could focus almost the entire weight on a single position. Small changes in scores would change the result very little and the gradients could become very small. The variance argument motivates the scale factor even if the learned coordinates can be related.</p>
-        </details>
-        <details data-depth="2" open><summary>Calculating attention for “vicino”</summary>
-        <p>To follow the four words we use the singular variant “il cane del vicino”. We choose vectors by hand to practice with operations. Here the query copies the input, the key exchanges the two coordinates and the value doubles the second. The query of “vicino” is worth (1, −1).</p>
-        <div class="sheet"><table>
-          <tr><th scope="col">Token</th><th scope="col">Key</th><th scope="col">Product</th><th scope="col">Weight</th></tr>
-          <tr><th scope="row">il</th><td>(0, 1)</td><td>−1</td><td>0.131</td></tr>
-          <tr><th scope="row">cane</th><td>(1, 1)</td><td>0</td><td>0.266</td></tr>
-          <tr><th scope="row">del</th><td>(1, 0)</td><td>1</td><td>0.539</td></tr>
-          <tr><th scope="row">vicino</th><td>(−1, 1)</td><td>−2</td><td>0.065</td></tr>
-        </table></div>
-        <p>Divide the dot products by √2 before softmax. The values are (1, 0), (1, 2), (0, 2) and (1, −2). Using unrounded weights, the average is about (0.461, 1.480). The largest weight goes to “del”. These hand-picked projections were never trained to locate a subject.</p>
+        <p>The divisor seemed a pedantry, and the workshop tried to do without it. With random keys and queries of 256 coordinates, among ten slips a single one collected 93% of the weight on average. With the divisor the largest weight stayed around 32%, whatever the number of coordinates.</p>
+        {{figura:radice}}
+        <details data-depth="3"><summary>Why a root</summary>
+          <p>If the coordinates of the query and the key are independent, with mean zero and variance one, every product has mean zero and variance one, and the sum of <i>d</i> products has variance <i>d</i>. The typical deviation is √<i>d</i>. When divided by it the scores keep the same size at any dimension. A softmax that is too concentrated would have slopes close to zero and would learn slowly (<a href="{{fonte:murphy1}}">Murphy, § 15.4.3</a>).</p>
         </details>
       </section>
       <section id="ordine">
-        <h2>A task with answers on the sheet</h2>
-        <p>During training we can read the correct verb too. The vector for “vicino” must predict that verb. If the vector could already see the answer, the model could copy it.</p>
+        <h2>The answer on the sheet</h2>
+        <p>The machine built on the model of the room was trained on twenty-eight dispatches. The task of every position was to predict the next word, and the whole sheet lay on the table. The cost fell with a rapidity the workshop had never seen. On four dispatches kept aside it was 0.032 bits per word, almost nothing.</p>
+        <p>In the evening it was connected to the telegraph. The words arrived one at a time, and the future ones were not there. The cost of the same four dispatches rose to 3.689 bits per word. After “i cani del vicino”, the neighbour’s dogs, the machine proposed “abbaia”, barks. During the lessons every scribe had looked at the slip of the neighbour on his right, where the answer was written. He had been trained to copy.</p>
+        {{figura:sbirciata}}
+        <p>The remedy is to cover the later sheets already during the lessons. In the table of scores minus infinity is written in all the boxes to the right of the diagonal. Their exponentials are zero, and the weight is shared among the sheets permitted. This is the <strong>causal mask</strong>. With the mask the same machine, started from the same weights, arrives at 1.578 bits per word, in the archive as in the evening.</p>
         {{figura:maschera}}
-        <p>The <strong>causal mask</strong> excludes future positions before softmax. In the ideal calculation we replace their scores with negative infinity. Their exponentials are zero, so the visible positions share all the weight. At position two the network reads the first two words, including the current one, and predicts the third.</p>
+        <p class="prompt">Observe the second position. Exchange the two later slips with free access, then replace one of them. Decide which of the two trials reveals that the future is visible.</p>
         <figure class="panel lab" data-lesson="causalita">
-          <div class="strip">Which positions are visible? <span class="position"></span></div>
+          <div class="strip">Two trials for a mask <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>Watch position two. Swap “del” and “vicino”, then replace the last word. Compare full access with causal access. <a href="../#causalita">Open the standalone lab</a></figcaption>
+          <figcaption>The exchange leaves the output the same even when the sheets are uncovered. The replacement changes it only if the position reads them. <a href="../#causalita">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:causalita}}
-        <p>With full attention and no position information, swapping the later slips permutes the columns. Each key travels with its value, so the sum at position two remains unchanged even though those positions were visible. Replace a word to test the difference.</p>
-        <p>A position encoding allows you to distinguish the same token when changing place. One method consists of adding to its vector a vector that depends on the index. Later we will see how to achieve a position effect by rotating queries and keys.</p>
-        <details data-depth="3"><summary>Why masking works across layers</summary>
-        <p>Take two sequences that match up to position <i>i</i>. Assume the initial vector at each position depends only on its token and position. Their prefix vectors must match.</p>
-        <p>If the prefix vectors match at the input of a block, their queries and all permitted keys and values match. The weighted sums agree. Residual connections and operations applied separately at each position preserve that equality.</p>
-        <p>Repeat the argument through every layer up to the vocabulary scores. The comparison assumes identical weights, positions and deterministic operations.</p>
+        {{figura:scambio}}
+        <p>The exchange also reveals another lack. A mean does not depend on the order of its terms, and for these scribes “il cane del vicino” and “il vicino del cane” are the same heap of slips. The place of each must be written on it too. The simplest way is to add to the vector of the word a vector that depends on its number in the line. Another, which rotates queries and keys, will be seen in the <a href="../scala/#posizione">chapter on scale</a>.</p>
+        <details data-depth="3"><summary>The protection holds for every layer</summary>
+          <p>Take two dispatches that are equal up to position <i>i</i>. At the input the rows up to <i>i</i> coincide. If they coincide at the input of a layer, so do the queries of those rows and all the keys and values that the mask allows them to read, and therefore the outputs too. The other operations act on one position at a time. Equality is thus handed on from layer to layer as far as the probabilities. A future word cannot affect a past prediction, whatever the weights.</p>
         </details>
       </section>
       <section id="teste">
         <h2>Two readings in parallel</h2>
-        <p>A <strong>head</strong> is a calculation of attention with its own projections. Two heads can use the same sentence and collect different clues. Let’s concate the outputs, that is, we write them one after the other. A new matrix combines the coordinates. The network also learns this transformation.</p>
+        <p>A scribe may have more than one reason to consult his colleagues. The machine has every position carry out two independent readings, each with its own tables. Each reading is called a <strong>head</strong>. The outputs are written one after the other, and a new table recombines them.</p>
+        <p>When the instruction was over, the workshop opened the masked machine and read the weights of the first head at the position of “vicino”. 96% went to “cane”. In the dispatch in the plural 84% went to “cani”. It was the link the director had hoped for ever since the <a href="../testo/#laboratorio">first register</a>, and nobody had written it.</p>
+        {{figura:testine}}
+        <p>A high weight says that a sheet has been read. How much that reading serves the prediction is another question, and to answer it the head is switched off and the cost measured.</p>
+        <p class="prompt">Switch off one head at a time. Before the last step predict which of the two is more useful on the test sentences.</p>
         <figure class="panel lab" data-lesson="teste">
-          <div class="strip">The cost of turning off a head <span class="position"></span></div>
+          <div class="strip">Switching off a head <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>Compare the probabilities of “abbaia” and “abbaiano” before and after zeroing in on the contribution of a head. Repeat the comparison for the other head. The distribution on the two verbs is a simplification of vocabulary. <a href="../#teste">Open the standalone lab</a></figcaption>
+          <figcaption>With the first head alone the test cost decreases by 0.041 bits per token. With the second alone it increases by 0.497. <a href="../#teste">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:teste}}
         <figure class="panel readings" id="confronto" data-study="teste">
-          <div class="strip">One verb and four test sentences</div>
-          <p>Keep just one head active in the first block. The first number is the cost of “abbaia” after “il cane del vicino” when choosing between the two verbs. The bar shows Δ, the change in mean cost across all tokens in four test sentences using the full vocabulary. Zero is in the middle.</p>
+          <div class="strip">One verb and four dispatches</div>
+          <p>The first number is the cost of “abbaia” after “il cane del vicino”, when the choice is only between “abbaia” and “abbaiano”. The bar gives the change in the mean cost over all the words of the four test dispatches. Zero is in the middle.</p>
           {{confronto:teste}}
-          <figcaption>With the first head alone the verb costs more, yet the test saves about 0.041 bits per token. Both the targets and the set of alternatives change. Step back one frame to see the two verbs. Four sentences are too few to recommend removing a head.</figcaption>
+          <figcaption>The head that reads the subject is the one that cannot be spared. With it alone the verb costs a little more and the whole a little less. Four dispatches are not enough to decide to remove the other.</figcaption>
         </figure>
-        <p>An attention weight of 60% describes one value’s share of a weighted average. A later softmax assigns probabilities to a different set, the candidate tokens. Between these operations the contribution may shrink or cancel out.</p>
-        <details data-depth="2" open><summary>Measuring the effect in bits</summary>
-        <p>Try a separate numerical example with a one-token verb. Give it probability 0.80 with both heads active and 0.25 after disabling one head. Its cost rises from about 0.322 bits to 2 bits. For this one target, the difference is about 1.678 bits.</p>
-        <div class="eq">ΔL = log₂ (Q<sub>full</sub> / Q<sub>reduced</sub>)</div>
-        <p>To assess the intervention, average the differences for the same targets over many fresh sentences. Change the number of the subject. Try “Il cane dei vicini”, where the nearer noun suggests the plural. An individual difference can even be negative. It measures the effect of an intervention on this particular model. To speak of mutual information we would need a well-defined joint distribution over the variables being compared.</p>
+        <details data-depth="2" open><summary>The difference in bits</summary>
+          <p>If the word observed had probability 0.80 with the whole machine and 0.25 after the intervention, its cost rises from 0.322 to 2 bits.</p>
+          <div class="eq">ΔL = log₂ (Q<sub>full</sub> / Q<sub>reduced</sub>)</div>
+          <p>The difference, 1.678 bits, concerns that word and that model. The mean over many new sentences may be very different, and even of the opposite sign.</p>
         </details>
       </section>
       <section id="blocco">
-        <h2>What remains of the initial word?</h2>
-        <p>If we replaced each vector with the average just calculated, we would risk losing details of the starting position. A <strong>residual connection</strong> holds a copy of the input and adds to it the proposed correction. Just the correction branch produces zero to leave the vector intact.</p>
-        <p>In the small decoder of the next chapter, each branch starts from a normalization. The <em>LayerNorm</em> subtracts the average of the coordinates of a position and divides by the root of their increased variance of a small number, so avoid dividing by zero. Often a learned scale and shift are added. Our example only uses normalization. The <em>pre-LN</em> name indicates that we normalize before entering the branch.</p>
+        <h2>The copy kept</h2>
+        <p>In rewriting the slip with the mean of the others, a scribe risks losing his own word. The head of the workshop ordered that the original slip should stay under the new one and that the two should be added. This is the <strong>residual connection</strong>. If the reading finds nothing useful it can give zero, and the vector goes on intact.</p>
         <div class="eq">u = x + Attention(LN₁(x))<br>y = u + FFN(LN₂(u))</div>
-        <p>The <em>feed-forward</em> network applies the same weights to each position separately. Here it expands 32 coordinates to 64, applies a non-linear function called GELU and goes back to 32. This final dimension allows you to perform the second sum.</p>
+        {{figura:residuo}}
+        <p>After the consultation every position works out on its own what it has gathered. A <a href="../strati/#strati">network with one hidden layer</a>, the same for all, widens the vector from 32 to 64 coordinates, bends it with a curve called GELU and brings it back to 32. Before each of the two branches the coordinates are centred and divided by their typical deviation, an operation called LayerNorm.</p>
+        <p class="prompt">Follow the first coordinate through the seven steps and find the two points at which the branch rejoins the copy.</p>
         <figure class="panel lab" data-lesson="blocco">
-          <div class="strip">Inside a block of the tiny GPT <span class="position"></span></div>
+          <div class="strip">One block, seven steps <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>Follow a vector and search for the two points where it meets with your copy. The two heads use 16 coordinates each. The concatenation returns 32. The model stacks two blocks. <a href="../#blocco">Open the standalone lab</a></figcaption>
+          <figcaption>The two heads work on 16 coordinates each. Together they give 32, as many as the sum requires. The model puts two blocks in a row. <a href="../#blocco">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:blocco}}
       </section>
       <section id="famiglie">
-        <h2>Read, complete, translate</h2>
-        <p>A proofreader must fill the gap in “I … del vicino abbaiano”. The verb is useful evidence and appears after the gap. An encoder can look both ways.</p>
-        <p>A causal generator such as GPT continues “I cani del vicino”. Each position sees only the prefix up to that point. An encoder–decoder model such as T5 reads a complete source and generates the target one token at a time.</p>
+        <h2>Reading, completing, translating</h2>
+        <p>The mask is needed when the sentence has to be continued. Someone who has to restore a word erased in the middle, “i … del vicino abbaiano”, has what follows in front of him as well, and the verb is an excellent clue. A model such as BERT reads without a mask in both directions. A model such as GPT reads only what comes before. A model such as T5 reads the request freely and writes the answer with the mask, consulting the notes on the request at every word.</p>
+        <p class="prompt">Choose the first row in each family and count the sheets it can read.</p>
         <figure class="panel lab" data-lesson="famiglie">
-          <div class="strip">Three ways of reading <span class="position"></span></div>
+          <div class="strip">Three regulations for the room <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>Follow a position in each architecture. Separate the complete input from the answer under construction. Reading the end of a request can be necessary even when reading the end of the answer would leak the target. <a href="../#famiglie">Open the standalone lab</a></figcaption>
+          <figcaption>In the first every position reads all the others. In the third it reads itself and the preceding ones. In the second the two rules hold for two different parts of the text. <a href="../#famiglie">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:famiglie}}
+        {{figura:permessi}}
+        <p>The lighthouse telegraph needed the kind of reading that ignores the future. The workshop by now had a working specimen, with two blocks and two heads. The clerk, who had been paying for the lines for years, realised that it could be put to a use nobody had thought of.</p>
       </section>
       {{misure}}
       <section id="verifica">
-        <h2>Test the ideas</h2>
-        <p>Explain your reasoning before choosing an answer. If you get stuck, use the hint or open the worked solution.</p>
-        <div class="quiz" data-hint="The divider is a root.">
-          <h3>Basic · The scale</h3>
-          <p>The scalar product is worth 6 and the key has 4 coordinates. Which score enters the softmax before the mask?</p>
+        <h2>Exercises on the room with desks</h2>
+        <div class="quiz" data-hint="The divisor is a root.">
+          <h3>I. A score</h3>
+          <p>The product of a query and a key of 4 coordinates is 6. Which score enters softmax?</p>
           <div class="tools js"><button>1.5</button><button data-ok>3</button><button>6</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Worked solution</summary><p>The root of 4 is 2. The score is worth 6/2 = 3.</p></details>
+          <details><summary>Worked solution</summary><p>The <a href="#riga">root</a> of 4 is 2, and 6/2 = 3.</p></details>
         </div>
-        <div class="quiz" data-hint="Add up both contributions.">
-          <h3>Intermediate · Same content</h3>
-          <p>The two values are both 7. How much is the output of the head before the projection, with weights 0.9 and 0.1?</p>
+        <div class="quiz" data-hint="A mean of equal numbers does not depend on the weights.">
+          <h3>II. Two equal contents</h3>
+          <p>A head gives weights 0.9 and 0.1 to two values both equal to 7. What output does it produce?</p>
           <div class="tools js"><button>6.3</button><button data-ok>7</button><button>14</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Worked solution</summary><p>0.9 × 7 + 0.1 × 7 = 7. The breakdown is irrelevant when the values coincide.</p></details>
+          <details><summary>Worked solution</summary><p>0.9 · 7 + 0.1 · 7 = 7. The weights matter when the <a href="#riga">contents</a> differ.</p></details>
         </div>
-        <div class="quiz" data-hint="Imagine tidying the addends of a sum.">
-          <h3>Intermediate · An ambiguous test</h3>
-          <p>You swap two future tokens and the output stays the same. Have you proved causality?</p>
-          <div class="tools js"><button>Yes, always</button><button data-ok>No, the exchange can retain the average</button><button>Yes, with two heads</button></div>
+        <div class="quiz" data-hint="Ask yourself where the answer was during the lessons.">
+          <h3>III. A suspicious success</h3>
+          <p>A machine predicts the next word with 0.03 bits in the archive and 3.7 bits in the evening. Which explanation should be examined first?</p>
+          <div class="tools js"><button>There are too few heads</button><button>The rate of correction is too small</button><button data-ok>The positions were reading ahead</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Worked solution</summary><p>Even free attention without position information can give the same result. Check for allowed accesses and try to replace a token.</p></details>
+          <details><summary>Worked solution</summary><p>This is the case of the <a href="#ordine">machine without a mask</a>. In the archive the answer was on the sheet.</p></details>
         </div>
-        <div class="quiz" data-hint="Calculate the ratio of probabilities.">
-          <h3>Advanced · A more expensive verb</h3>
-          <p>Turn off a head and the probability of the observed verb drops from 0.6 to 0.3. How does the surprise change?</p>
-          <div class="tools js"><button>It falls by 0.3 bits</button><button>It stays the same</button><button data-ok>It rises by 1 bit</button></div>
+        <div class="quiz" data-hint="A halving of the probability costs one bit.">
+          <h3>IV. A head switched off</h3>
+          <p>With one head switched off, the probability of the word observed falls from 0.6 to 0.3. By how much does the cost change?</p>
+          <div class="tools js"><button>It decreases by 0.3 bits</button><button data-ok>It increases by one bit</button><button>It doubles</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Worked solution</summary><p>Each probability halving adds a bit to the cost of that outcome. To extend the result to other sentences, the measure must be repeated.</p></details>
+          <details><summary>Worked solution</summary><p>log₂(0.6/0.3) = 1. The <a href="#teste">measurement</a> concerns that word.</p></details>
         </div>
         <div class="row js"><output id="score">0 of 4 solved</output><button id="retry">Retry exercises</button></div>
       </section>
       <section id="letture">
-        <h2>Further reading</h2>
-        <p>Now you can follow the clue from the input to the final representation of a position. In the next chapter we will link that representation to an Italian vocabulary and measure what happens when the network really learns from the texts.</p>
+        <h2>A problem and the sources</h2>
         <div class="bridge">
-          <h3>Further challenge</h3>
-          <p>One head gives weights 1/4 and 3/4 to values 6 and −2. What is its output?</p>
-          <details><summary>Check your reasoning</summary><p>The contributions are 1.5 and −1.5 and cancel. When reading the attention formula, trace the values after the weight matrix too.</p></details>
-          <p><a href="../mathematica/#voce-attenzione">Glossary entry</a> · <a href="../macchina/#attenzione">Causal attention</a></p>
+          <h3>Six words in every order</h3>
+          <p>A head with no information about position and no mask reads six different slips. In how many orders can they be arranged without the output at the position of a given word changing? How many remain indistinguishable, for the last position, with the causal mask?</p>
+          <details><summary>Compare your reasoning</summary><p>Without a mask all the 6! = 720 orders give that word the same mean. With the mask the last position still reads all six slips, and the order of the five before it remains indifferent, that is 5! = 120 arrangements. To tell the order of the past, the place has to be written on the slips.</p></details>
+          <p><a href="../mathematica/#voce-attenzione">Glossary entry</a> · <a href="../gpt/#banco">The machine at work</a></p>
         </div>
+        <h3>Historical notes and further reading</h3>
+        <p>The machine without a mask and the masked one have the same structure as the model of the <a href="../gpt/">next chapter</a>, start from the same weights and receive 120 corrections on the same batches. The cost of the evening is measured by applying the mask to both. The weights of figure 11.8 are those of the model included in the book. The room, the scribes and the dispatches are constructions of Eidra.</p>
         <ul class="sources">
-          <li><a href="{{fonte:mackay}}">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Chapters 2, 8 and 44. Surprise, dependency between variables and multilayer learning.</li>
-          <li><a href="{{fonte:murphy1}}">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. §§ 15.4, 15.5 and 15.7. Attention, Transformer and language models.</li>
-          <li><a href="{{fonte:murphy2}}">K. P. Murphy · <i>Probabilistic Machine Learning, Advanced Topics</i></a>. §§ 16.2.7, 16.3.5 and 22.4. Layers of attention and text generation.</li>
-          <li><a href="{{fonte:arxiv1706_03762}}">Vaswani and colleagues · Attention Is All You Need</a></li>
+          <li><a href="{{fonte:arxiv1706_03762}}">A. Vaswani and others · <i>Attention Is All You Need</i> (2017)</a>. The architecture described in this chapter.</li>
+          <li><a href="{{fonte:arxiv1409_0473}}">D. Bahdanau, K. Cho, Y. Bengio · <i>Neural Machine Translation by Jointly Learning to Align and Translate</i> (2014)</a>. Consultation added to a recurrent network.</li>
+          <li><a href="{{fonte:murphy1}}">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. § 15.4 on attention, § 15.5 on Transformers, § 15.7 on the three families.</li>
+          <li><a href="{{fonte:murphy2}}">K. P. Murphy · <i>Probabilistic Machine Learning, Advanced Topics</i></a>. §§ 16.2.7 and 16.3.5 on attention layers.</li>
         </ul>
         <p><a href="#inizio">Back to the top</a> · <a href="../#libro">Book contents</a></p>
         <nav class="step-nav" aria-label="Chapters"><a href="../memoria/">10 · Memory in a sequence</a><a class="button primary" href="../gpt/">12 · A tiny GPT in Italian</a></nav>

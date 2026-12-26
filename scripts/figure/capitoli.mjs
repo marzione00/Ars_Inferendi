@@ -80,31 +80,6 @@ function repetition() {
       .join('') + label(454, 36, t('Inversione', 'Flip'), amber, 19)
   );
 }
-function memory() {
-  return ['i', 'cani', 'del', 'vicino']
-    .map((word, i) => {
-      const x = 107 + 167 * i,
-        p = plane(x, 137, 0.78);
-      return (
-        p.base(103, 87) +
-        p.box(-36, -20, 0, 72, 40, 28, 'teal') +
-        p.mark(0, 21, 14, 'h' + '₁₂₃₄'[i], paper, 17) +
-        p.box(-25, -13, 28, 50, 26, 11, i === 1 ? 'sun' : 'brass') +
-        label(x, 48, word, i === 1 ? amber : paper) +
-        line(
-          [
-            [x, 60],
-            [x, 89],
-          ],
-          dim,
-          2,
-        ) +
-        label(x, 215, 't = ' + (i + 1), ice, 18) +
-        (i < 3 ? link(x + 59, x + 107, 140, ice) : '')
-      );
-    })
-    .join('');
-}
 function mask() {
   const words = ['i', 'cani', 'del', 'vicino'];
   return words
@@ -165,7 +140,7 @@ function storage() {
   return (
     p.base(118, 95) +
     repeat(5, (i) => p.box(-40, -35, i * 13, 82, 70, 10, 'brass')) +
-    label(359, 219, 'W', amber, 23) +
+    label(359, 232, 'W', amber, 23) +
     [2, 6]
       .map((n, i) => {
         const x = 119 + i * 481,
@@ -175,7 +150,7 @@ function storage() {
           repeat(2, (j) =>
             repeat(n, (k) => q.box(-50 + 53 * j, -28, k * 14, 45, 56, 11, j ? 'teal' : 'cyan')),
           ) +
-          label(x, 217, 'K · V', ice) +
+          label(x, 228, 'K · V', ice) +
           line(
             [
               [x + (i ? -88 : 88), 129],
@@ -192,18 +167,18 @@ function storage() {
 function archives() {
   return repeat(3, (i) => {
     const x = 128 + i * 232,
-      p = plane(x, 144, 0.92);
+      p = plane(x, 156, 0.86);
     return (
       p.base(140, 90) +
       repeat(4, (j) => p.box(-51, -25 + 12 * j, 0, 102, 5, 69 - j * 5, i === 1 ? 'cyan' : 'wood')) +
       p.box(-59, 25, 0, 118, 9, 39, i === 1 ? 'teal' : 'brass') +
       p.mark(0, 35, 19, 'F' + (i + 1), paper, 20) +
       (i === 1
-        ? label(x, 44, '9:00', ice, 25) +
+        ? label(x, 42, '9:00', ice, 24) +
           line(
             [
-              [x, 49],
-              [x, 70],
+              [x, 50],
+              [x, 66],
             ],
             ice,
             2,
@@ -234,14 +209,6 @@ export const chapters = {
       'The two unchanged copies allow the receiver to recover the transmitted bit by majority vote.',
     ),
     repetition,
-  ),
-  stati: figure(
-    t('Quattro stati consecutivi, uno per parola.', 'Four successive states, one for each word.'),
-    t(
-      'Lo stato che accompagna la lettura di «vicino» ha ricevuto l’informazione sul plurale attraverso i passaggi intermedi. La sua conservazione dipende dai pesi.',
-      'The state at “vicino” receives information about the plural through earlier steps. Retention depends on the weights.',
-    ),
-    memory,
   ),
   maschera: figure(
     t(
@@ -278,12 +245,12 @@ export const chapters = {
   ),
   schedario: figure(
     t(
-      'La seconda scheda della biblioteca Faro indica le nove.',
-      'The second card at Faro library gives nine o’clock.',
+      'La seconda scheda della sala di lettura indica le nove.',
+      'The second card of the reading room gives nine o’clock.',
     ),
     t(
-      'Nell’archivio della biblioteca la scheda F2 documenta l’apertura del martedì. La medesima scheda non permette di stabilire l’orario della domenica.',
-      'Library record F2 documents Tuesday opening. The same record leaves Sunday hours undetermined.',
+      'Fra gli avvisi della sala di lettura la scheda F2 documenta l’apertura del martedì. La medesima scheda non permette di stabilire l’orario della domenica.',
+      'Among the notices of the reading room, card F2 documents the opening on Tuesday. The same card does not settle the hours of Sunday.',
     ),
     archives,
   ),

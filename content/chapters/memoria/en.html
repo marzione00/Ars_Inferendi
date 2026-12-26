@@ -1,15 +1,15 @@
-<meta name="description" content="How does the plural in “dogs” reach the verb? Read one word, then cover it. You can keep a note, choose when to update it or look back at earlier words. We will measure the cost of each strategy in bits.">
+<meta name="description" content="How many memories a Hopfield network retains, how much information about the subject survives after many words, and what gates and rereading change.">
 <header class="cover">
     <div>
       <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; Chapter 10</p>
       <h1>Memory<br><em>in a sequence</em></h1>
-      <p class="ask">How does the plural in “dogs” reach the verb?</p>
-      <p class="lead">Read one word, then cover it. You can keep a note, choose when to update it or look back at earlier words. We will measure the cost of each strategy in bits.</p>
+      <p class="ask">The Annals of Mneme · The interrupted dispatch</p>
+      <p class="lead">The telegraph fell silent before the verb. The machine still had the last two words before its eyes, and no trace remained of the subject. It had to learn to keep a note.</p>
       <div class="tools"><a class="button primary" href="#lettura">Start reading</a><a class="button" href="#laboratorio">Open the lab</a></div>
     </div>
     <figure class="clima">
       <img src="tavola.svg" width="640" height="286" alt="Four identical stations receive “Il”, “cane”, “del” and “vicino” in that order. The memory state passes from one station to the next.">
-      <figcaption><div><strong>Memory</strong><span>A trace of the past</span></div><div><strong>Attention</strong><span>A choice between multiple tracks</span></div></figcaption>
+      <figcaption><div><strong>Memory</strong><span>The note rewritten at every word</span></div><div><strong>Attention</strong><span>The choice among many notes</span></div></figcaption>
     </figure>
   </header>
   <div class="reading-grid">
@@ -17,14 +17,15 @@
       <details class="index" open>
         <summary><span class="long-title">In this chapter</span><span class="short-title">Contents</span></summary>
         <nav aria-label="Contents">
-          <a href="#lettura">A note on the margin</a>
-          <a href="#laboratorio">The same network at every word</a>
-          <a href="#ritorno">Tracing the error backwards</a>
-          <a href="#lstm">Preserving and showing are different actions</a>
-          <a href="#gru">Two gates and a single state</a>
-          <a href="#riassunto">Two words in reverse order</a>
-          <a href="#attenzione">Re-reading at the right time</a>
-          <a href="#verifica">Test the ideas</a>
+          <a href="#lettura">A memory from a fragment</a>
+          <a href="#ricordi">The panel of letters</a>
+          <a href="#laboratorio">A note that is rewritten</a>
+          <a href="#ritorno">The signal that travels back</a>
+          <a href="#lstm">A memory with three gates</a>
+          <a href="#gru">Two gates and one state</a>
+          <a href="#riassunto">The black dog and the white dog</a>
+          <a href="#attenzione">Rereading the notes</a>
+          <a href="#verifica">Exercises</a>
           <a href="../mathematica/">Mathematica</a>
           <a href="../mathematica/#glossario">Glossary</a>
           <a href="#letture">Further reading</a>
@@ -36,177 +37,196 @@
       <noscript><p>You can read the text, formulas and solutions without JavaScript. Enable it in your browser to animate the diagrams and run the experiments.</p></noscript>
 
       <section id="lettura">
-        <h2>A note on the margin</h2>
-        <p>“I cani del vicino…” means “The neighbour’s dogs…”. The last noun you read, “vicino”, is singular. To choose between “abbaia” (barks) and “abbaiano” (bark), you need the earlier noun, “cani” (dogs). Insert “in fondo alla strada” (at the end of the street) before the verb and you still need the plural.</p>
-        <p>Try this in pairs. One person reads aloud and the other keeps a single note. At each word the listener can revise the note but cannot add a line. What should the listener keep in order to predict a plural verb?</p>
-        <p>For this test it would be enough to write “plural” and leave it there. Knowing <strong>when to</strong> write it and <strong>when</strong> to ignore another name is the hard part. We will start with a controlled case, where we are the ones to deliver the subject number to the network. Then we'll introduce a clue in the opposite direction.</p>
+        <h2>A memory from a fragment</h2>
+        <p>Anyone who remembers only one of the authors of a physics paper and its year can almost always find it again, and would find it even if the name had reached him with a wrong letter. John Hopfield used this example in 1982 to describe a memory in which one searches by content. A part of the memory, provided it is large enough, is sufficient to recall the rest (<a href="{{fonte:hopfield1982}}">Hopfield, 1982</a>).</p>
+        <p>Eight years later Jeffrey Elman took up another difficulty. Words arrive one after the other, and the meaning of each depends on those that can no longer be heard. He added to the network some units that at every step received a copy of the previous hidden layer, and had it read sentences one word at a time (<a href="{{fonte:elman1990}}">Elman, 1990</a>).</p>
+        <p>On Eidra the two questions arose in the same week. The letters of the stations arrived deformed by the storms, and the <a href="../strati/#vettori">dispatch about the neighbour’s dogs</a> had broken off when the subject had already left the window of the machine. The clerk began with the letters.</p>
+      </section>
+      <section id="ricordi">
+        <h2>The panel of letters</h2>
+        <p>The panel had twenty-five lamps, five to a side. A lit lamp counted +1, an unlit one −1. Every pair of lamps was joined by a wire. To teach the panel a letter all the pairs were gone through, strengthening by one the wire between two lamps in the same state and weakening it by one in the other cases. A second letter was added on the same wires.</p>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="Strength of the wire between lamps i and j.">wᵢⱼ</button> = ∑ₙ <button type="button" data-term="Equal to +1 if in memory n the two lamps are in the same state, −1 otherwise.">xᵢⁿ xⱼⁿ</button> &nbsp; &nbsp; <button type="button" data-term="New state of lamp i.">xᵢ</button> = sgn ∑ⱼ wᵢⱼ xⱼ</div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
+        <p>To recall a memory the lamps are set as they have arrived and questioned one at a time. Each adds up the signals of the others and turns on or off according to the sign. When none changes any more, the panel has answered.</p>
+        {{figura:sigle}}
+        <p>With the letters of Helion-9 and Nereide-7 stored, the panel found them again in 97 cases out of a hundred from copies with three wrong lamps. The director wished to add Vesper-3. With three letters that of Nereide-7 was no longer stable. Placed in the exact form, the panel changed one lamp and stayed there. The H and the N differ in only four lamps, and memories that are too similar spoil one another.</p>
+        <p>For memories drawn at random the capacity grows with the number of lamps. Hopfield observed that beyond 0.15 memories per unit the errors become severe. The calculation for very large networks gives 0.138 (<a href="{{fonte:mackay}}">MacKay, § 42.7</a>). We have repeated the trial starting from copies with a tenth of the lamps wrong. A panel of a hundred lamps finds 98% of the memories when it stores ten, half of them when it stores twenty.</p>
+        {{figura:capienza}}
+        <details data-depth="3"><summary>How many bits per wire</summary>
+          <p>A random memory of <i>I</i> lamps contains <i>I</i> bits. At the threshold 0.138 <i>I</i> of them are stored, on about <i>I</i>²/2 wires. Every memory, however, returns with 1.6% of its lamps wrong, and the uncertainty of that part has to be deducted.</p>
+          <div class="eq">0.138 I² (1 − H₂(0.016)) / (I²/2) ≈ 0.24</div>
+          <p>The panel stores about a quarter of a bit per wire. The <a href="../strati/#xor">neuron that classifies</a> reached two bits per weight. The rule that strengthens the wires merely adds up pairs, and does not correct the errors that follow from it (<a href="{{fonte:mackay}}">§§ 42.7–42.8</a>).</p>
+        </details>
       </section>
       <section id="laboratorio">
-        <h2>The same network at every word</h2>
-        <p>A recurrent neural network, often abbreviated to <strong>RNN</strong>, receives two inputs at each step. One represents the word just read. The other is the result that the network had kept at the previous step. We call this note <strong>hidden and</strong> indicate it with <i>h</i>.</p>
-        {{figura:stati}}
-        <p>Our first experiment uses a single number for the state. Start at +1 for “cani” and −1 for “cane”. To isolate the effect of distance we treat intervening words as neutral inputs. For now even “vicino” has value zero. The network multiplies the previous state by 0.8, adds the input and applies a curve that keeps the state between −1 and 1.</p>
-        <div class="formula-box"><div class="eq"><button type="button" data-term="The state after step t.">hₜ</button> = <button type="button" data-term="The hyperbolic tangent retains the sign and limits the extreme values.">tanh</button> ( <button type="button" data-term="How much comes from the previous state.">0.8 hₜ₋₁</button> + <button type="button" data-term="Sign of the new word. It's worth zero in neutral passes.">xₜ</button> )</div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
-        <p>Draw one box per step. It looks like a chain of separate networks, but every box reuses the same weights. Only the input and the state change.</p>
-        <p class="prompt">Before stretching the sentence try to guess if, with only neutral inputs, a positive state can ever become negative.</p>
+        <h2>A note that is rewritten</h2>
+        <p>The panel recalled what it had been taught. The dispatch called for a memory that would form during the reading. The workshop took the machine with the knobs and brought its output back to the input. At every word the middle stage received the new word and the value it had itself produced at the word before. A network made in this way is called recurrent, or <strong>RNN</strong>, and the note it carries is called the <strong>hidden state</strong>.</p>
+        {{figura:appunto}}
+        <p>In the simplest case the note is a single number, <i>h</i>. It is +1 after “cani”, dogs, and −1 after “cane”, dog. Let the words that follow be indifferent for the moment, that is, let them bring a zero input. The machine multiplies the note by 0.8 and passes it through the hyperbolic tangent, an S-shaped curve that keeps the result between −1 and 1.</p>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="The note after word t.">hₜ</button> = tanh ( <button type="button" data-term="How much arrives from the previous note.">0.8 hₜ₋₁</button> + <button type="button" data-term="Signal of the new word. It is zero for indifferent words.">xₜ</button> )</div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
+        <p class="prompt">Before starting, decide whether a positive note can become negative by reading only indifferent words. Then lengthen the sentence and compare the three curves.</p>
         <figure class="panel lab" data-lesson="rnn">
-          <div class="strip">One word after another <span class="position"></span></div>
+          <div class="strip">The note word by word <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>Increase the distance from the subject. Follow the value that goes from one box to the next and compare trust in the correct verb at different distances. <a href="../#rnn">Open the standalone lab</a></figcaption>
+          <figcaption>After four words the note is 0.288 and the plural costs 0.507 bits. After twelve it is 0.046 and the cost is 0.904. <a href="../#rnn">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:rnn}}
-        <details data-depth="2" open><summary>From hidden state to bits</summary>
-        <p>We use the <a href="../generazione/#avanti">sigmoid</a> of the lighthouse lamp to convert <i>3h</i> into the probability of the plural. The singular receives the remaining probability. With “cani”“cani” the correct verb “abbaiano” “abbaiano”, therefore its surprise is −log₂ σ(3h).</p>
-        <div class="sheet"><table>
-          <tr><th scope="col">Neutral steps</th><th scope="col">State</th><th scope="col">Probability</th><th scope="col">Bits</th></tr>
-          <tr><th scope="row">0</th><td>1</td><td>0.953</td><td>0.070</td></tr>
-          <tr><th scope="row">1</th><td>0.664</td><td>0.880</td><td>0.184</td></tr>
-          <tr><th scope="row">2</th><td>0.486</td><td>0.811</td><td>0.302</td></tr>
-          <tr><th scope="row">4</th><td>0.288</td><td>0.704</td><td>0.507</td></tr>
-        </table></div>
-        <p>The value remains positive at each finite step in exact arithmetic. The most likely answer remains the correct one, but the surprise increases. With “cane” the state changes sign and the two outcomes exchange. The cost of the correct verb is the same for symmetry.</p>
+        <details data-depth="2" open><summary>From the note to bits</summary>
+          <p>The probability of the plural is the <a href="../generazione/#avanti">sigmoid</a> of 3<i>h</i>. With “cani” the right verb is “abbaiano”, and its cost is −log₂ σ(3<i>h</i>).</p>
+          <div class="sheet"><table>
+            <thead><tr><th scope="col">Words read</th><th scope="col">Note</th><th scope="col">Probability</th><th scope="col">Bits</th></tr></thead><tbody>
+            <tr><th scope="row">0</th><td>1</td><td>0.953</td><td>0.070</td></tr>
+            <tr><th scope="row">1</th><td>0.664</td><td>0.880</td><td>0.184</td></tr>
+            <tr><th scope="row">2</th><td>0.486</td><td>0.811</td><td>0.302</td></tr>
+            <tr><th scope="row">4</th><td>0.288</td><td>0.704</td><td>0.507</td></tr>
+            <tr><th scope="row">12</th><td>0.046</td><td>0.535</td><td>0.904</td></tr>
+            </tbody></table></div>
+          <p>The sign never changes. Anyone who could read it without error would know the subject even after a thousand words.</p>
         </details>
-        <h3>When the network remembers but hesitates</h3>
-        <p>Suppose singular and plural subjects are equally common. Seeing only “del vicino” leaves one bit of uncertainty about the verb’s number. In exact arithmetic, the sign of the state still reveals the number perfectly. The half-bit we pay after four steps reflects how the model turns the state into confidence. It does not mean that half the information about the subject has been erased.</p>
-        <details data-depth="3"><summary>Erase a distinction with a single rounding step</summary>
-        <p>After four neutral words the states are about +0.288 and −0.288. Round to the nearest integer just before predicting the verb. Both become zero. With equally likely subjects, uncertainty about the verb’s number rises from zero to one bit. No rule reading only the rounded state can recover the distinction. We will encounter this risk again in <a href="../scala/#precisione">quantisation</a>.</p>
+        <p>Exact arithmetic is a luxury that instruments do not have. The clerk supposed that at every copying a random disturbance of size 0.2 was added, and asked how many bits about the subject remained in the note. After four words half a bit is left, after eight a twentieth. Every word is a <a href="../comunicazione/#capacita">noisy channel</a>, and the note passes through them all in a row.</p>
+        {{figura:eco}}
+        <p>With a weight of 1.5 things go differently. The curve then has two positions of rest, 0.86 and −0.86, and the disturbed note returns to them by itself. After forty words it keeps 0.993 bits. This is the stability of the panel of lamps, reduced to two memories. The same note, however, would not easily let itself be corrected when another sentence begins. Keeping and updating call for different weights.</p>
+        <details data-depth="3"><summary>A true erasure</summary>
+          <p>Round the note to the nearest integer after four words. The values 0.288 and −0.288 both become zero. With equally likely subjects the uncertainty about the verb passes from zero to one bit, and no rule that reads only the note can remedy it. The danger will return when one wishes to <a href="../scala/#precisione">keep the weights with few digits</a>.</p>
         </details>
       </section>
       <section id="ritorno">
-        <h2>Tracing the error backwards</h2>
-        <p>Now suppose we want to learn the recurrent weight. We see the correct verb and measure the loss at the end of the sentence. Backpropagation through time traces the error back through each step to the subject.</p>
-        <p>Isolate the effect with six identical linear steps. If each passes on just six tenths of a change, little signal reaches the first box. A factor of 1.6 makes the signal grow rapidly instead.</p>
+        <h2>The signal that travels back</h2>
+        <p>The weight 0.8 had been set by the workshop. For the machine to find it by itself, the error on the verb had to travel back as far as the subject, passing backwards through all the words in between. The <a href="../generazione/#errore">backward calculation</a> is that of the lamp, applied to the successive copies of the same stage.</p>
+        <p>At every step the signal is multiplied by a factor. If the factor is 0.6, after six steps less than a twentieth of it arrives. If it is 1.6, almost seventeen times as much arrives.</p>
+        {{figura:fattori}}
+        <p class="prompt">Compare the two factors, then apply the limit. Decide which of the two troubles the limit can correct.</p>
         <figure class="panel lab" data-lesson="bptt">
           <div class="strip">Six steps backwards <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>Compare the two factors, then clip the final gradient norm to one. Distinguish the raw gradient from the value used to update the weight. <a href="../#bptt">Open the standalone lab</a></figcaption>
+          <figcaption>The factor 0.6 leaves 0.047 of the signal, the factor 1.6 takes it to 16.78. The limit brings the second back to one and does not help the first. <a href="../#bptt">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:bptt}}
-        <details data-depth="2" open><summary>Repeated multiplication</summary>
-        <p>With a final derivative of one, going up six steps, the result is the product of the six local factors.</p>
-        <div class="eq">0.6⁶ ≈ 0.0467<br>1.6⁶ ≈ 16.7772</div>
-        <p>These are examples of <strong>vanishing</strong> and <strong>exploding gradients</strong>. Clipping limits an excessive gradient before the update. A gradient already below the threshold is unchanged.</p>
+        <details data-depth="2" open><summary>Vanishing, explosion and clipping</summary>
+          <div class="eq">0.6⁶ ≈ 0.0467<br>1.6⁶ ≈ 16.7772</div>
+          <p>The first case is called a vanishing gradient, the second an exploding one. Explosion is remedied by limiting the size of the correction while keeping its direction, an operation called clipping. A vanished signal remains so, and the machine learns from nearby words long before it learns from distant ones (<a href="{{fonte:murphy1}}">Murphy, § 15.2.6</a>).</p>
         </details>
-        <details data-depth="3"><summary>The gradient with respect to the state and that with respect to the weight</summary>
-        <p>For the first RNN, write <i>hₜ = tanh(w hₜ₋₁ + xₜ)</i>. The derivative for a single step is</p>
-        <div class="eq">∂hₜ/∂hₜ₋₁ = w(1 − hₜ²)</div>
-        <p>To move from the final loss to a distant state we multiply these factors along the way. To find the derivative with respect to the shared weight we must then consider each point where that weight was used.</p>
-        <div class="eq">∂L/∂w = ∑ₜ (∂L/∂hₜ)(1 − hₜ²) hₜ₋₁</div>
-        <p>Here ∂L/∂hₜ includes how much comes back from the next steps. The sum is born because changing only one weight simultaneously modifies all the applications.</p>
+        <details data-depth="3"><summary>A weight used many times</summary>
+          <p>In the network of the lab the factor of every step also contains the slope of the curve.</p>
+          <div class="eq">∂hₜ/∂hₜ₋₁ = w(1 − hₜ²)</div>
+          <p>After four words the product is 0.138, after twelve 0.020. The same weight has been used at every word, and its correction adds up the contributions of all the uses.</p>
+          <div class="eq">∂L/∂w = ∑ₜ (∂L/∂hₜ)(1 − hₜ²) hₜ₋₁</div>
         </details>
       </section>
       <section id="lstm">
-        <h2>Preserving and showing are different actions</h2>
-        <p>Imagine writing the subject’s number in pencil. You can erase a fraction of the note, add a new observation, or cover it while keeping it intact. An <strong>LSTM</strong> (long short-term memory) separates the stored cell value <i>c</i> from the visible state <i>h</i>.</p>
-        <p>The forget gate <i>f</i> controls how much of the old memory survives. The input gate <i>i</i> controls how much of the candidate <i>g</i> is written. The output gate <i>o</i> controls how much the rest of the network sees.</p>
-        <div class="formula-box"><div class="eq"><button type="button" data-term="The updated memory.">cₜ</button> = <button type="button" data-term="Preserved part of the previous memory.">fₜ cₜ₋₁</button> + <button type="button" data-term="Part of the new proposal entering the cell.">iₜ gₜ</button> <br> <button type="button" data-term="State exposed to the rest of the network.">hₜ</button> = <button type="button" data-term="The output gate adjusts the memory reading.">oₜ tanh(cₜ)</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
+        <h2>A memory with three gates</h2>
+        <p>The keeper had a habit that resolved the difficulty. He wrote the news to be kept on a sheet he never copied, and the calculations of the moment on another. The workshop gave the machine the same arrangement. A <strong>memory</strong> <i>c</i> crosses the sentence almost unaltered, and three <strong>gates</strong>, values between zero and one, decide how much of it to keep, how much to add and how much to show. Sepp Hochreiter and Jürgen Schmidhuber had proposed a cell of this kind in 1997, the <strong>LSTM</strong> (<a href="{{fonte:murphy1}}">Murphy, § 15.2.7.2</a>).</p>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="The updated memory.">cₜ</button> = <button type="button" data-term="Part of the previous memory that is kept.">fₜ cₜ₋₁</button> + <button type="button" data-term="Part of the new proposal that is written.">iₜ gₜ</button> <br> <button type="button" data-term="The note shown to the rest of the machine.">hₜ</button> = <button type="button" data-term="The output gate governs the reading of the memory.">oₜ tanh(cₜ)</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
+        {{figura:celle}}
+        <p class="prompt">Close the output and compare <i>c</i> with <i>h</i>. Open it again and write an opposite clue at the second step. Tell the hidden memory from the lost one.</p>
         <figure class="panel lab" data-lesson="lstm">
-          <div class="strip">Cell gates <span class="position"></span></div>
+          <div class="strip">The three gates <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>Compare memory deletion with hidden output. Read separately c and h. Then try to write a competing clue and observe what happens to the prediction. <a href="../#lstm">Open the standalone lab</a></figcaption>
+          <figcaption>When 95% is kept at every word, after four words the plural costs 0.218 bits, against 0.507 for the simple network. With the output closed it costs one bit, although the memory is intact. <a href="../#lstm">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:lstm}}
-        <details data-depth="2" open><summary>Four steps without writing</summary>
-        <p>Let's start from c = 1. If the proposal is zero, each step retains 95% of the previous memory. After four steps it remains 0.95⁴ ≈ 0.815. With the output gate at 0.9 the visible state is 0.9 × tanh(0.815) ≈ 0.605. The probability of the plural comes to about 0.860 and the surprise drops to 0.218 bits compared to the 0.507 of the first network at the same distance.</p>
-        <p>Closing the output gate gives <i>h = 0</i>. The two forms are equally likely, but the memory may still be there. Reopening the gate can make it available again.</p>
+        <details data-depth="2" open><summary>Four words with the gates held still</summary>
+          <p>If nothing is written, after four words 0.95⁴ ≈ 0.815 of the memory is left. With the output gate at 0.9 the note is 0.9 · tanh(0.815) ≈ 0.605, the probability of the plural 0.860 and the cost 0.218 bits. Backwards, the factor of every step is the gate <i>f</i>, and it need only be close to one for the signal not to vanish.</p>
         </details>
-        <p>In a trained LSTM, gate values typically depend on the current word and previous state through learned weights and sigmoids. Here we fix them by hand, even at the extremes, to observe each effect separately.</p>
+        <p>In the lab the gates are held still. In a trained network the network itself decides them, word by word. Elman had shown that a simple recurrent network, with a lexicon of 23 entries, could learn to make the verb agree with the first noun across an intervening clause (<a href="{{fonte:elman1991}}">Elman, Machine Learning</a>). We have set small networks of four units a related task. They read a subject, then other nouns of random number, and must say whether the first was plural.</p>
+        <p>With eight nouns in between they all learn. With sixteen 85 simple networks out of a hundred succeed and only 63 LSTMs. The result is surprising until one looks at the gate that keeps. At the start of the training it is half open, and the memory is halved at every word. When the start is made with the gate more open, all hundred succeed. With thirty-two nouns the successful trials are 38, 1 and 56.</p>
+        {{figura:lontananza}}
       </section>
       <section id="gru">
-        <h2>Two gates and a single state</h2>
-        <p>A <strong>GRU</strong>, or gated recurrent unit, keeps one state. Its reset gate <i>r</i> controls how much of the past enters the candidate calculation. The update gate mixes that candidate with the old state. Here <i>z</i> is the fraction of the old state we retain.</p>
-        <p>With neutral input the candidate is tanh(rh). Setting <i>r</i> to zero makes the candidate zero. Some of the old state can still pass through the direct path.</p>
+        <h2>Two gates and one state</h2>
+        <p>The head of the workshop found it excessive to keep two sheets. A simpler cell, the <strong>GRU</strong>, has a single state and two gates. The first, <i>r</i>, decides how much of the past enters the calculation of a proposal. The second, <i>z</i>, establishes the part of the old state to be kept, and the rest is taken from the proposal (<a href="{{fonte:murphy1}}">Murphy, § 15.2.7.1</a>).</p>
+        <p class="prompt">Set one gate at a time to zero and identify the route left to the subject. Compare the cost with that of the LSTM.</p>
         <figure class="panel lab" data-lesson="gru">
-          <div class="strip">A more compact memory <span class="position"></span></div>
+          <div class="strip">The direct route and the proposal <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>Compare cases where you reset r or z. Identify the path that remains available for the subject track and measure the cost of the plural. <a href="../#gru">Open the standalone lab</a></figcaption>
+          <figcaption>After four words the plural costs 0.198 bits with both routes, 0.370 with the direct route alone and 0.883 with the proposal alone. <a href="../#gru">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:gru}}
-        <details data-depth="2" open><summary>The first neutral word</summary>
-        <p>With initial h equal to 1, r = 0.5 and z = 0.8, the proposal is worth tanh(0.5) ≈ 0.462. The new state is a weighted average.</p>
-        <div class="eq">h′ = z h + (1 − z) tanh(rh)<br>≈ 0.8 × 1 + 0.2 × 0.462 ≈ 0.892</div>
-        <p>With r = 0 and z unchanged, 0.8 remains. With z = 0 and r unchanged, only the candidate, about 0.462, survives.</p>
-        </details>
-        <details data-depth="3"><summary>How much does a gate cost?</summary>
-        <p>In a standard version with <i>d</i> incoming coordinates and <i>m</i> in the state, each gate uses an input matrix, one for the previous state and a vector of constants. The same goes for the proposal.</p>
-        <div class="eq">Parameters per transformation = m(d + m + 1)</div>
-        <p>With one bias per unit per transformation, the LSTM uses four transformations and the GRU three. With d = m = 1, this gives 12 and 9 parameters respectively, excluding the final readout. These counts apply to full cells. The experiments use simplified examples.</p>
+        {{figura:miscela}}
+        <details data-depth="3"><summary>The price of the gates</summary>
+          <p>With <i>d</i> coordinates at the input and <i>m</i> in the state, every gate and every proposal require a table for the input, one for the state and a constant term per unit, that is <i>m</i>(<i>d</i> + <i>m</i> + 1) weights. The simple network has one set of them, the GRU three, the LSTM four. The networks of four units in the trial, with two inputs, had 28 and 112 weights, plus five for the answer. The three calculations of the lab use gates chosen by hand and serve to tell the routes apart.</p>
         </details>
       </section>
       <section id="riassunto">
-        <h2>Two words in reverse order</h2>
-        <p>Let’s move from choosing a verb to the translation of “cane nero” into ‘black dog’. Here the output must begin with the colour, which in the original comes last. A network that reads the input, called an <strong>encoder</strong>, can entrust a final summary to a second network, the <strong>decoder</strong>, which produces one word at a time.</p>
+        <h2>The black dog and the white dog</h2>
+        <p>Among the dispatches there was one to be translated for a foreign ship. It spoke of a black dog, “cane nero”. Italian puts the colour after the noun, English before it, and the translation cannot begin until the last word has been read. The workshop connected two machines. The first, the <strong>encoder</strong>, reads the whole sentence and hands over the final note. The second, the <strong>decoder</strong>, receives it and writes the translation.</p>
+        <p class="prompt">Try “cane nero” and “cane bianco”, with and without the trace of the colour. Find the step at which the two phrases become indistinguishable.</p>
         <figure class="panel lab" data-lesson="encoder">
-          <div class="strip">From noun to colour and back <span class="position"></span></div>
+          <div class="strip">One note for two machines <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>Try “cane nero” and “cane bianco”. Compare summaries when the colour track is preserved or deleted. Where do the two sentences become indistinguishable? <a href="../#encoder">Open the standalone lab</a></figcaption>
+          <figcaption>If the note keeps the colour the translation is certain. If it keeps only the noun, the colour costs one bit. <a href="../#encoder">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:encoder}}
-        <p>If both inputs produce the same summary and the decoder has no other clues, it must predict the same distribution for the first word. With two equally likely colours, the best possible mean cost is one bit. The second word, “dog”, is certain. This time a distinction really has been lost.</p>
+        {{figura:valigia}}
+        <p>Two phrases that leave the same note receive the same translation. When the sentence is lengthened the note stays the same size, and sooner or later something is left out of it. In September 2014 Dzmitry Bahdanau, Kyunghyun Cho and Yoshua Bengio identified this bottleneck as the limit of the translating machines of the time (<a href="{{fonte:arxiv1409_0473}}">Bahdanau, Cho and Bengio</a>).</p>
       </section>
       <section id="attenzione">
-        <h2>Re-reading at the right time</h2>
-        <p>We leave the intermediate notes of the encoder on the table. Before choosing the next word, the decoder can compare your request with each note. It produces a score per position, transforms scores into weights with softmax and builds a weighted average of the available values. This is called <strong>attention</strong>.</p>
-        <p>In additive attention, a small network adds up two transformed signals, one from the request and one from each note. Then apply a nonlinear function and produce a score. The name “additive” describes that first encounter between the two signals.</p>
+        <h2>Rereading the notes</h2>
+        <p>The remedy was simple to state. The first machine leaves all its notes on the table, one for each word, and the second consults them before writing. To each it assigns a score according to what it needs at that moment, turns the scores into weights with <a href="../strati/#softmax">softmax</a> and reads the weighted mean of the notes. The operation is called <strong>attention</strong>. In this form, known as additive, the score is obtained by adding a signal that comes from the request and one that comes from the note.</p>
+        <p class="prompt">Return to the neighbour’s dogs. The first note indicates the plural, the third the singular. Remove the first and observe the weights of the other two.</p>
         <figure class="panel lab" data-lesson="additiva">
-          <div class="strip">The subject and a competing noun <span class="position"></span></div>
+          <div class="strip">The subject and a rival noun <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>Let's go back to the plural. The first clue favors it, the second is neutral and the third suggests the singular. Take off the first one and check if the weights of the others remain the same. <a href="../#additiva">Open the standalone lab</a></figcaption>
+          <figcaption>With the three notes the plural has probability 0.801 and costs 0.320 bits. With the subject removed it falls to 0.278 and costs 1.847. <a href="../#additiva">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:additiva}}
+        {{figura:rilettura}}
         <details data-depth="2" open><summary>Three notes and a request</summary>
-        <p>Set the query to zero. Use +1, 0 and −1 as both keys and values. The scores are the hyperbolic tangents of the keys. Their exponentials are about 2.142, 1 and 0.467. Divide by the sum to get attention weights of about 0.593, 0.277 and 0.129.</p>
-        <div class="eq">h ≈ 0.593 × 1 + 0.277 × 0 − 0.129 ≈ 0.464</div>
-        <p>The weight of 0.593 concerns the first position. To obtain the probability of the plural, it is still necessary to calculate σ(3h), about 0.801. Removed the first note, the softmax distributes all the weight between the two remaining and the average becomes negative, about −0.318. The cost of the plural rises from 0.320 to 1.847 bits. The concurrent clue takes over.</p>
+          <p>To keep the calculation short the request is zero, and the notes are +1, 0 and −1. The scores are their hyperbolic tangents, the exponentials 2.142, 1 and 0.467. Dividing by the sum gives the weights 0.593, 0.277 and 0.129.</p>
+          <div class="eq">0.593 · 1 + 0.277 · 0 + 0.129 · (−1) ≈ 0.464</div>
+          <p>The weight 0.593 says how much the first note counts in the mean. The probability of the plural is calculated afterwards, and is σ(3 · 0.464) ≈ 0.801.</p>
         </details>
+        <p>With the notes on the table the distance between the subject and the verb had ceased to matter. The machine, however, still read one word at a time, passing the note from one to the next as before. The director remarked that this passing from hand to hand was no longer of much use. If every word could be consulted directly, what prevented them from being read all together?</p>
       </section>
       <section id="verifica">
-        <h2>Test the ideas</h2>
-        <p>Explain your reasoning before choosing an answer. If you get stuck, use the hint or open the worked solution.</p>
-        <div class="quiz" data-hint="Both probabilities exceed one half, but their logarithms differ.">
-          <h3>Basic · A less confident prediction</h3>
-          <p>The probability of the correct verb goes from 0.9 to 0.6. What happens to surprise?</p>
-          <div class="tools js"><button>It falls</button><button data-ok>It rises</button><button>It stays the same</button></div>
+        <h2>Exercises on memory</h2>
+        <div class="quiz" data-hint="Multiply the number of lamps by the threshold.">
+          <h3>I. The capacity of the panel</h3>
+          <p>A panel of a thousand lamps stores random memories with the rule of the wires. About how many can it retain?</p>
+          <div class="tools js"><button>14</button><button data-ok>138</button><button>500</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Worked solution</summary><p>The cost goes from about 0.152 to 0.737 bits. The favorite verb remains the same.</p></details>
+          <details><summary>Worked solution</summary><p>The <a href="#ricordi">threshold</a> is 0.138 memories per lamp. With memories that resemble one another the capacity is smaller.</p></details>
         </div>
-        <div class="quiz" data-hint="Compare the product to the thresholds.">
-          <h3>Intermediate · The six factors</h3>
-          <p>Each backward step multiplies a unit gradient by 0.6. After six steps, which clipping threshold can restore the weakened signal?</p>
-          <div class="tools js"><button>Clip the norm to 1</button><button>Clip the norm to 2</button><button data-ok>Neither</button></div>
+        <div class="quiz" data-hint="The limit acts only on signals that are too large.">
+          <h3>II. A vanished signal</h3>
+          <p>The signal that returns to the subject is 0.047. Which measure brings it back to a useful size?</p>
+          <div class="tools js"><button>Limiting it to one</button><button>Limiting it to two</button><button data-ok>Neither of the two</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Worked solution</summary><p>The product is worth about 0.047. An upper limit does not increase it.</p></details>
+          <details><summary>Worked solution</summary><p>The <a href="#ritorno">limit</a> reduces the signals that exceed it and leaves the others as they are.</p></details>
         </div>
-        <div class="quiz" data-hint="Look which gate appears only in the formula of h.">
-          <h3>Intermediate · A closed gate</h3>
-          <p>Which LSTM gate can you close to hide memory without directly changing the value you just wrote?</p>
-          <div class="tools js"><button data-ok>Output</button><button>Input</button><button>Forget</button></div>
+        <div class="quiz" data-hint="Look for the gate that appears only in the formula of h.">
+          <h3>III. The hidden memory</h3>
+          <p>Which gate can be closed without altering the memory already written?</p>
+          <div class="tools js"><button data-ok>The output gate</button><button>The gate that keeps</button><button>Both</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Worked solution</summary><p>The output regulates the reading. If it's worth zero, h is also null and void with c other than zero.</p></details>
+          <details><summary>Worked solution</summary><p>With the output closed <i>h</i> is zero and <i>c</i> stays as it was. This can be checked in the <a href="#lstm">lab</a>.</p></details>
         </div>
-        <div class="quiz" data-hint="The sum of the exponentials now has one less term.">
-          <h3>Advanced · The new denominator</h3>
-          <p>You remove one position with positive weight, leaving all other scores unchanged. What happens to the remaining weights after softmax?</p>
-          <div class="tools js"><button>They decrease</button><button data-ok>They increase</button><button>They stay the same</button></div>
+        <div class="quiz" data-hint="The sum of the remaining weights must return to one.">
+          <h3>IV. One note fewer</h3>
+          <p>A note that had a positive weight is removed. What happens to the weights of the others?</p>
+          <div class="tools js"><button>They decrease</button><button>They stay the same</button><button data-ok>They increase</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Worked solution</summary><p>The numerators remain the same and the denominator decreases. The sum of the remaining weights goes back to one.</p></details>
+          <details><summary>Worked solution</summary><p>The numerators of the <a href="#attenzione">softmax</a> do not change and the denominator is reduced.</p></details>
         </div>
         <div class="row js"><output id="score">0 of 4 solved</output><button id="retry">Retry exercises</button></div>
       </section>
       <section id="letture">
-        <h2>Further reading</h2>
-        <p>In the next chapter, each position can directly query other positions of the same sentence. We will find the scores, their transformation into weights and the final sum. To predict the next token we will also have to decide precisely which words to leave visible.</p>
+        <h2>A problem and the sources</h2>
         <div class="bridge">
-          <h3>Further challenge</h3>
-          <p>A gate retains half the state per step with no new input. How much of 8 remains after three steps?</p>
-          <details><summary>Check your reasoning</summary><p>The sequence is 8, 4, 2, 1. An attenuated trace may still distinguish states given enough precision. In the LSTM reading identify the term that adds content too.</p></details>
+          <h3>The life of a note</h3>
+          <p>A gate keeps 95% of the memory at every word. After how many words is less than half of it left? And with a gate at 99%?</p>
+          <details><summary>Compare your reasoning</summary><p>One looks for the first n for which 0.95ⁿ is less than 1/2. The ratio of the logarithms, ln 2 / −ln 0.95, is 13.5, and fourteen words are needed. With 0.99 the ratio is 68.97 and sixty-nine are needed. A small difference in the gate makes the memory five times longer.</p></details>
           <p><a href="../mathematica/#voce-stato">Glossary entry</a> · <a href="../mathematica/#vettori">Matrices and vectors</a></p>
         </div>
+        <h3>Historical notes and further reading</h3>
+        <p>The trials on the panel use random memories, a thousand panels of a hundred lamps and sixty of four hundred, and count as found a memory with no more than 5% of errors. The networks on agreement have four units, 3,000 corrections with Adam on batches of sixteen sentences, and are counted as successful if they answer correctly at least 990 times out of 1,000. The panel of letters, the telegraph and the foreign ship are constructions of Eidra.</p>
         <ul class="sources">
-          <li><a href="{{fonte:mackay}}">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Chapters 8 and 44. Dependencies between variables and multilayer learning, useful for reasoning about passages over time.</li>
-          <li><a href="{{fonte:murphy1}}">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. §§ 15.2.3–15.2.7 and 15.4.3–15.4.4. Encoder and decoder, gradient over time, gates and attention.</li>
-          <li><a href="{{fonte:murphy2}}">K. P. Murphy · <i>Probabilistic Machine Learning, Advanced Topics</i></a>. §§ 16.2.7–16.2.8 and 16.3.4. Layers of attention and recurring. § 29.2 offers a comparison with the hidden states of Markov's models.</li>
-          <li><a href="{{fonte:arxiv1409_0473}}">Bahdanau, Cho and Bengio · Attention in translation</a></li>
+          <li><a href="{{fonte:hopfield1982}}">J. J. Hopfield · <i>Neural Networks and Physical Systems with Emergent Collective Computational Abilities</i> (1982)</a>. Memory by content and its capacity.</li>
+          <li><a href="{{fonte:elman1990}}">J. L. Elman · <i>Finding Structure in Time</i> (1990)</a>. The copy of the hidden layer and reading word by word.</li>
+          <li><a href="{{fonte:elman1991}}">J. L. Elman · <i>Distributed Representations, Simple Recurrent Networks, and Grammatical Structure</i></a>. Agreement across relative clauses.</li>
+          <li><a href="{{fonte:arxiv1409_0473}}">D. Bahdanau, K. Cho, Y. Bengio · <i>Neural Machine Translation by Jointly Learning to Align and Translate</i> (2014)</a>. The consultation of all the notes.</li>
+          <li><a href="{{fonte:mackay}}">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Chapter 42 on Hopfield networks.</li>
+          <li><a href="{{fonte:floreano}}">D. Floreano, C. Mattiussi · <i>Bio-Inspired Artificial Intelligence</i></a>. § 3.4 on recurrent networks, § 3.7.5 on the formation of memories.</li>
+          <li><a href="{{fonte:murphy1}}">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. §§ 15.2.5–15.2.7 on the gradient through time and the gates, § 15.4 on attention.</li>
         </ul>
         <p><a href="#inizio">Back to the top</a> · <a href="../#libro">Book contents</a></p>
         <nav class="step-nav" aria-label="Chapters"><a href="../strati/">09 · Layers and representations</a><a class="button primary" href="../transformer/">11 · Inside the Transformer</a></nav>

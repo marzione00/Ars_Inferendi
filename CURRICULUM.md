@@ -27,9 +27,9 @@ Il [capitolo 01](https://marzione00.github.io/Ars_Inferendi/informazione/) segue
 
 Le revisioni successive conserveranno questa regola di lavoro. Si sostituiscono i paragrafi interessati mantenendo i rimandi ai laboratori. Ogni figura deve essere leggibile al punto in cui compare. Si rileggono entrambe le edizioni su carta, si rifanno gli esempi senza il simulatore e si controllano i riferimenti storici con le fonti originali. Una futura storia delle idee potrà raccogliere i rimandi alle premesse già scritte nei capitoli.
 
-## Programma dei prossimi capitoli
+## Stato dei capitoli e programma dei quaderni
 
-I capitoli 01–09 sono stati riscritti e rinviano ai libri nel punto in cui se ne adopera un risultato. Restano da rifare i capitoli 10–14 e i quaderni. Si procede nell’ordine della lettura, perché ogni capitolo raccoglie la difficoltà lasciata aperta dal precedente. Ciascuna riscrittura comprende l’edizione italiana, quella inglese e una decina di figure, e conserva i laboratori con i loro identificatori.
+I capitoli 01–14 sono stati riscritti e rinviano ai libri nel punto in cui se ne adopera un risultato. Ciascuno raccoglie la difficoltà lasciata aperta dal precedente, e l’ultimo ritorna alla data chiesta dai delegati nel primo. Restano da rifare i quaderni. Ogni riscrittura comprende l’edizione italiana, quella inglese e le figure, e conserva i laboratori con i loro identificatori.
 
 ### L’uso dei libri
 
@@ -48,20 +48,13 @@ Un rinvio ai libri accompagna il passaggio che sostiene e indica una sezione, po
 | 07 | Il costo del calcolo a ritroso, due apparecchi indistinguibili, l’esperimento della simmetria ripetuto, il compressore letto al contrario | MacKay, §§ 6.3 e 44.1 · M1, § 13.3 · M2, § 2.6 · FM, § 3.8.1 |
 | 08 | La riserva di Turing provata sui sette capitoli, il costo di una parola nuova, la riserva che dipende dal contesto | MacKay, § 18.2 · M1, §§ 1.5.4 e 6.1.5 · M2, § 3.7.3 · PW, § 10.2 |
 | 09 | Le tabelle fuori della portata di un neurone, la capacità di due bit per peso, la differenza fra esprimere e trovare, il credito fra parole simili | MacKay, §§ 39, 40.2 e 40.3 · M1, §§ 10.2.5, 13.2 e 20.5.2 · FM, §§ 3.5, 3.8 e 3.11 |
+| 10 | La capienza del quadro ripetuta su cento e quattrocento lampade, i bit che restano in un appunto disturbato, la concordanza fra soggetto e verbo a otto, sedici e trentadue nomi di distanza | MacKay, §§ 42.7 e 42.8 · M1, §§ 15.2.5–15.2.7 e 15.4 · FM, §§ 3.4 e 3.7.5 |
+| 11 | L’addestramento senza maschera e il suo costo la sera, il divisore provato a cinque dimensioni, i pesi letti nella prima testa | M1, §§ 15.4, 15.5 e 15.7 · M2, §§ 16.2.7 e 16.3.5 |
+| 12 | Le quattro frasi di prova spedite con 43 cifre, il prezzo del modello, l’esperimento sul posto dell’ultima parola | MacKay, §§ 6.1 e 6.2 · M1, § 15.7.2 · M2, § 22.4.1 · PW, § 13.1 |
+| 13 | Il piccolo GPT misurato sulla memoria del 1946, la lunghezza alla quale la cache raggiunge i pesi, tutte le tabelle arrotondate da otto a due cifre | MacKay, § 28.3 · M1, §§ 13.6.2 e 15.6 · PW, § 24.1 |
+| 14 | L’effetto dello stesso giudice su una domanda nota e su una ignota, la soglia per astenersi, il valore del nastro | MacKay, cap. 36 · M1, §§ 5.1 e 15.7.2 · M2, § 35.3.4 · FM, §§ 1.19.3 e 6.6.3 |
 
-### Dalla memoria agli assistenti
-
-| Capitolo | Problema storico da ricostruire | Passaggio da rendere calcolabile | Letture |
-| --- | --- | --- | --- |
-| 10 · Memoria | Hopfield, nel 1982, ricostruisce un ricordo da una copia alterata. Elman, nel 1990, fa leggere a una rete una parola alla volta | Quanti ricordi trattiene una rete, e che cosa sopravvive dopo molti passi | MacKay, § 42.7 · M1, §§ 15.2.5, 15.2.6, 15.2.7 e 15.4 · FM, §§ 3.4 e 3.7.5 |
-| 11 · Transformer | La traduzione di frasi lunghe con un solo vettore, da Bahdanau (2014) a Vaswani (2017) | Pesi, medie e maschera su quattro parole | M1, §§ 15.4, 15.5.1, 15.5.2 e 15.5.3 |
-| 12 · GPT | Il lettore gemello di Shannon, incontrato nel capitolo 03, diventa un programma | Lo stesso conto letto come previsione e come compressione | MacKay, §§ 6.1 e 6.2 · M1, § 15.7.2 · M2, § 22.4.1 · PW, § 13.1 |
-| 13 · Scala | Lo spazio e il tempo richiesti dalla memoria di un calcolatore, da scegliere fra documenti degli anni Quaranta | Byte dei pesi, byte della cache e perdita in bit per token | MacKay, § 28.3 · M1, §§ 13.6.2 e 15.6 · PW, § 24.1 |
-| 14 · Assistente | Un circuito evoluto da Thompson funziona soltanto alle temperature in cui era stato premiato | La distanza fra ciò che si misura e ciò che si desidera, poi il costo di una decisione | MacKay, § 36.1 · M1, §§ 5.1 e 15.7.2 · M2, § 35.3.4 · FM, §§ 1.6, 1.19.3 e 6.6.3 |
-
-La vicenda di Eidra prosegue dalla fine del capitolo 09. Il dispaccio «i cani del vicino in fondo alla strada» si interrompe prima del verbo, e il soggetto è uscito dalla finestra di due parole. La macchina deve tenere un appunto mentre legge.
-
-Per le posizioni rotanti, le query raggruppate, la cache, LoRA, DPO, il recupero dei documenti e il campionamento nucleus i cinque libri non offrono una trattazione. Nei capitoli 12, 13 e 14 si lavora sugli articoli originali.
+Per le posizioni rotanti, le query raggruppate, la cache, LoRA, DPO, il recupero dei documenti e il campionamento nucleus i cinque libri non offrono una trattazione. I capitoli 12, 13 e 14 rinviano agli articoli originali.
 
 ### I quaderni
 
@@ -78,8 +71,9 @@ Il nuovo quaderno segue «Azioni». Una popolazione di stringhe binarie viene se
 
 ### Ordine di lavoro
 
-1. Capitoli 10, 11 e 12, con il piccolo GPT come punto di arrivo.
-2. Capitoli 13 e 14, sugli articoli originali.
-3. Quaderni, a cominciare da «Proiezioni», e infine «Selezione».
+1. «Proiezioni», per la regola di Oja.
+2. «Confini», «Visione», «Sintesi» e «Azioni».
+3. «Selezione», dopo aver ritrovato con la simulazione il rapporto indicato da MacKay.
+4. Una rilettura continua dei quattordici capitoli, per i rimandi e le ripetizioni.
 
-Le date e le attribuzioni della seconda colonna sono un punto di partenza. Prima di entrare in un capitolo vanno riscontrate sul documento originale e registrate nella guida storica.
+Le notizie storiche consultate attraverso riassunti automatici sono indicate nella [guida storica](HISTORY.md) e vanno riscontrate sugli originali.

@@ -1,15 +1,15 @@
-<meta name="description" content="Quando è giusto rispondere «Non lo so»? Una biblioteca ha pubblicato orari incompleti. Proviamo a insegnare a un modello a rispondere, a leggere una fonte e a fermarsi quando la risposta manca.">
+<meta name="description" content="Come un generatore di testo diventa un assistente, che cosa imparano i pesi dai giudizi umani e quando conviene rispondere «non lo so».">
 <header class="cover">
     <div>
       <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; Capitolo 14</p>
       <h1>Dal testo<br><em>all’assistente</em></h1>
-      <p class="ask">Quando è giusto rispondere «Non lo so»?</p>
-      <p class="lead">Una biblioteca ha pubblicato orari incompleti. Proviamo a insegnare a un modello a rispondere, a leggere una fonte e a fermarsi quando la risposta manca.</p>
+      <p class="ask">Gli annali di Mneme · La domanda dei delegati</p>
+      <p class="lead">La macchina sapeva continuare qualunque frase. Le si insegnò a rispondere, poi a piacere, e infine a tacere. L’ultima lezione fu la più lunga.</p>
       <div class="tools"><a class="button primary" href="#lettura">Inizia a leggere</a><a class="button" href="#laboratorio">Vai al laboratorio</a></div>
     </div>
     <figure class="clima">
-      <img src="tavola.svg" width="640" height="286" alt="Dagli scaffali della biblioteca a una pagina. La lente isola il passaggio da confrontare con la risposta.">
-      <figcaption><div><strong>Addestramento</strong><span>Quali pesi cambiano?</span></div><div><strong>Verifica</strong><span>Quale fonte sostiene la risposta?</span></div></figcaption>
+      <img src="tavola.svg" width="640" height="286" alt="Dagli scaffali dell’archivio a una pagina. La lente isola il passaggio da confrontare con la risposta.">
+      <figcaption><div><strong>Lezioni</strong><span>Quali pesi cambiano</span></div><div><strong>Fonti</strong><span>Quale documento sostiene la risposta</span></div></figcaption>
     </figure>
   </header>
   <div class="reading-grid">
@@ -17,14 +17,16 @@
       <details class="index" open>
         <summary><span class="long-title">In questo capitolo</span><span class="short-title">Indice</span></summary>
         <nav aria-label="Indice">
-          <a href="#lettura">Un biglietto sulla porta</a>
-          <a href="#laboratorio">Imparare da una buona risposta</a>
-          <a href="#lora">Correggere una matrice con pochi numeri</a>
-          <a href="#preferenze">Due possibili risposte</a>
-          <a href="#dpo">Imparare direttamente dalla coppia</a>
-          <a href="#fonti">Aprire l’archivio prima di rispondere</a>
-          <a href="#controllo">L’esame della domenica</a>
-          <a href="#verifica">Metti alla prova le idee</a>
+          <a href="#lettura">Un esame superato</a>
+          <a href="#laboratorio">La risposta giusta del martedì</a>
+          <a href="#lora">Due strisce sottili</a>
+          <a href="#preferenze">Il giudizio dei visitatori</a>
+          <a href="#dpo">Dalle coppie, senza giudice</a>
+          <a href="#fonti">L’avviso sulla porta</a>
+          <a href="#controllo">Sette risposte</a>
+          <a href="#soglia">Quattro ore di viaggio</a>
+          <a href="#delegati">Il dodicesimo giorno</a>
+          <a href="#verifica">Esercizi</a>
           <a href="../mathematica/">Mathematica</a>
           <a href="../mathematica/#glossario">Glossario</a>
           <a href="#letture">Per approfondire</a>
@@ -36,171 +38,191 @@
       <noscript><p>Puoi leggere il testo, le formule e le soluzioni anche senza JavaScript. Per muovere i diagrammi e avviare gli esperimenti, attivalo nel browser.</p></noscript>
 
       <section id="lettura">
-        <h2>Un biglietto sulla porta</h2>
-        <p>È martedì mattina. Davanti alla biblioteca Faro trovi un biglietto con gli orari. Li trascrivi in un piccolo archivio per aiutare chi vorrebbe organizzare una visita. Per il nostro esperimento la biblioteca è immaginaria e l’archivio contiene soltanto tre informazioni.</p>
-        <div class="sheet"><table>
-          <tr><th scope="col">Giorno</th><th scope="col">Avviso</th></tr>
-          <tr><th scope="row">Lunedì</th><td>Chiuso</td></tr>
-          <tr><th scope="row">Martedì</th><td>Apertura alle 9</td></tr>
-          <tr><th scope="row">Mercoledì</th><td>Apertura alle 10</td></tr>
-        </table></div>
-        <p>Un’amica chiede a che ora può entrare martedì. Le rispondi «Alle 9, secondo l’avviso del martedì». Poi chiede se può venire domenica. Torni sul biglietto. Il silenzio sulla domenica è compatibile sia con una biblioteca aperta sia con una chiusa.</p>
-        <p>Un modello bravissimo a proseguire una serie di orari potrebbe riempire il vuoto con un orario plausibile. Per essere utile dovrebbe accorgersi che la seconda domanda richiede una risposta di tipo diverso. Dovrebbe anche saper indicare da dove proviene la prima.</p>
-        <p>In questo capitolo ridurremo alcune decisioni alla scelta fra «9» e «10». Potremo così vedere tutti i calcoli. Per studiare le fonti e la possibilità di astenersi allargheremo poi l’insieme delle risposte. Sono esperimenti separati, ciascuno costruito per isolare un meccanismo.</p>
+        <h2>Un esame superato</h2>
+        <p>Verso la metà degli anni Novanta Adrian Thompson, all’Università del Sussex, lasciò che un algoritmo evolutivo scegliesse le connessioni di cento celle in un circuito riconfigurabile. Il circuito doveva distinguere due segnali, l’uno di mille oscillazioni al secondo, l’altro di diecimila. Si conservavano le disposizioni che li distinguevano meglio, se ne traevano varianti e si ricominciava. Dopo cinquemila generazioni la prova era superata (<a href="{{fonte:thompson1997}}">Thompson, 1997</a>).</p>
+        {{figura:cellette}}
+        <p>Nessuno aveva previsto un orologio, e il circuito ne faceva a meno. Neppure i suoi autori riuscirono a spiegare del tutto come funzionasse. Quando la temperatura usciva dall’intervallo incontrato durante la selezione, o quando si trasferiva la stessa disposizione in un’altra zona del dispositivo, le prestazioni peggioravano. La selezione aveva premiato il superamento dell’esame, nelle condizioni in cui l’esame si svolgeva.</p>
+        <p>A Mneme la grande macchina prevedeva la parola seguente meglio di qualunque archivista. Era ciò che le si era chiesto. Interrogata sull’orario della sala di lettura, aggiungeva altre domande, perché nei verbali del Consiglio alle domande seguivano altre domande. Per farne un assistente bisognava cambiare l’esame.</p>
+        <p>Per le prove si scelse l’avviso appeso alla porta della sala. Il lunedì era chiusa, il martedì apriva alle 9, il mercoledì alle 10. Della domenica l’avviso non parlava. Quasi tutto il capitolo si svolge fra due sole risposte, «9» e «10», in modo che ogni conto si possa rifare a mano.</p>
       </section>
       <section id="laboratorio">
-        <h2>Imparare da una buona risposta</h2>
-        <p>Il modello di base ha fatto pratica prevedendo il token successivo. Per mostrargli come comportarsi in una conversazione, prepariamo coppie formate da una richiesta e da un esempio di buona risposta. Chiamiamo questa fase <strong>adattamento supervisionato</strong>, o SFT, dall’inglese <em>supervised fine-tuning</em>.</p>
-        <p>Considera la richiesta «Quando apre martedì?» seguita dalla risposta «9». Il modello legge l’intera richiesta. Nel nostro esercizio assegniamo un costo soltanto alla previsione del token della risposta. Diamo quindi peso zero agli errori nel ricostruire la domanda, pur lasciandola disponibile come contesto.</p>
-        <div class="formula-box"><div class="eq"><button type="button" data-term="Costo totale della risposta in bit.">L</button> = −∑ᵢ <button type="button" data-term="Maschera della perdita. Vale uno sui bersagli della risposta e zero sugli altri.">mᵢ</button> · log₂ <button type="button" data-term="Probabilità assegnata al token osservato usando soltanto ciò che lo precede.">Q(tᵢ ∣ prefisso)</button></div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
-        <p>La maschera della perdita decide <strong>quali errori contano</strong>. Quella causale del Transformer decide <strong>quali posizioni si possono leggere</strong>. Una parola della domanda può contribuire alla risposta attraverso l’attenzione anche se la sua previsione non riceve alcun costo diretto.</p>
-        <p class="prompt">Immagina che il modello assegni la stessa probabilità ai due orari. Quanto costa «9»? Dopo un aggiornamento a favore di «9», quale altro orario diventa più costoso?</p>
+        <h2>La risposta giusta del martedì</h2>
+        <p>Il primo rimedio fu quello delle scuole. Si scrissero domande con accanto la risposta voluta, e si continuò l’addestramento su quei fogli. La procedura si chiama adattamento supervisionato, o <strong>SFT</strong>, dall’inglese <i>supervised fine-tuning</i>. La macchina legge la domanda intera, e l’errore si misura soltanto sulle parole della risposta.</p>
+        <div class="formula-box"><div class="eq">L = −∑ᵢ <button type="button" data-term="Peso del costo. Vale zero sulle parole della domanda e uno su quelle della risposta.">mᵢ</button> · log₂ <button type="button" data-term="Probabilità data alla parola osservata dopo aver letto le precedenti.">Q(tᵢ ∣ prefisso)</button></div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
+        {{figura:coperta}}
+        <p>Questa maschera decide quali errori contino. Quella <a href="../transformer/#ordine">causale</a> decide quali fogli si possano leggere. Una parola della domanda pesa sulla risposta anche se nessuno controlla come era stata prevista.</p>
+        <p class="prompt">Prima di avanzare calcola il costo di «9» quando le due risposte sono equiprobabili. Poi osserva entrambi i giorni.</p>
         <figure class="panel lab" data-lesson="sft">
-          <div class="strip">Un solo parametro da correggere <span class="position"></span></div>
+          <div class="strip">Un solo peso da correggere <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>Individua il token su cui si calcola la perdita. Qui aggiorniamo solo un termine costante che favorisce un orario rispetto all’altro. In una rete completa molti pesi possono ricevere una correzione. <a href="../#sft">Apri il laboratorio separato</a></figcaption>
+          <figcaption>La macchina è ridotta a un peso b, il vantaggio di «9» su «10». Non può distinguere un giorno dall’altro. <a href="../#sft">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:sft}}
-        <details data-depth="2" open><summary>Il limite di una sola preferenza globale</summary>
-        <p>Con un vantaggio <i>b</i> di «9» rispetto a «10», la probabilità di «9» è σ(b). Se <i>b</i> parte da zero, ciascuna risposta costa un bit. Dopo varie correzioni immaginiamo che il vantaggio salga a ln 3. La probabilità di «9» sale a 3/4. Quella di «10» scende a 1/4.</p>
-        <div class="eq">−log₂(3/4) ≈ 0,415 bit<br>−log₂(1/4) = 2 bit</div>
-        <p>Se il modello usa solo quel termine costante, ripeterà la preferenza anche mercoledì. Su una prova con un martedì e un mercoledì il costo medio sale a circa 1,208 bit, peggio del punto di partenza. Per distinguere i giorni occorre un segnale che dipenda dalla richiesta.</p>
+        {{figura:tiro}}
+        <p>Cinque correzioni sul martedì portano il costo di quella risposta da 1 a 0,351 bit. Nello stesso tempo la risposta giusta del mercoledì sale a 2,212. Con un solo peso, ciò che si concede a un giorno si toglie all’altro. Per imparare tutti e due gli orari la correzione deve dipendere dalla domanda.</p>
+        <details data-depth="2" open><summary>Il conto dei due giorni</summary>
+          <p>La probabilità di «9» è σ(<i>b</i>). Con <i>b</i> = ln 3 vale 3/4. Il martedì costa −log₂(3/4) ≈ 0,415 bit e il mercoledì −log₂(1/4) = 2 bit. La media, 1,208 bit, supera quella di partenza, che era un bit.</p>
         </details>
       </section>
       <section id="lora">
-        <h2>Correggere una matrice con pochi numeri</h2>
-        <p>Supponi che una parte della rete abbia già prodotto due segnali. Il primo si accende il martedì, il secondo il mercoledì. Vorresti cambiare il modo in cui questi segnali influenzano gli orari, conservando una copia intatta della rete di partenza.</p>
-        <p>Con <strong>LoRA</strong>, abbreviazione di <em>Low-Rank Adaptation</em>, teniamo fissa una matrice <i>W</i> e impariamo una correzione costruita con due matrici più piccole. Una comprime l’ingresso in poche coordinate. L’altra espande quelle coordinate in una modifica dell’uscita.</p>
-        <div class="formula-box"><div class="eq"><button type="button" data-term="Nuova uscita per il vettore colonna x.">y</button> = <button type="button" data-term="Risultato della matrice congelata.">Wx</button> + <button type="button" data-term="Intensità della correzione.">s</button> · <button type="button" data-term="L’adattatore legge alcune combinazioni dell’ingresso e le usa per correggere l’uscita.">B(Ax)</button></div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
-        <details data-depth="2" open><summary>Un solo numero tra due matrici</summary>
-        <p>Prendiamo W uguale all’identità. Lascia passare il vettore senza modificarlo. La riga A = (1, 0) estrae la prima coordinata. La colonna B contiene 1 e −1. Per l’ingresso (1, 0) il numero intermedio vale 1. Con intensità 1, partiamo da (1, 0) e aggiungiamo (1, −1). Otteniamo (2, −1).</p>
-        <p>Per l’ingresso (0, 1) il numero intermedio vale zero. La correzione scompare. In entrambi i casi abbiamo usato le stesse matrici. La risposta cambia perché questa volta l’intervento dipende dall’ingresso.</p>
-        </details>
+        <h2>Due strisce sottili</h2>
+        <p>Il Consiglio non voleva che la grande macchina venisse riscritta a ogni nuovo incarico. L’officina lasciò intatte le tabelle e vi affiancò due strisce sottili. La prima riassume l’ingresso in pochi numeri, la seconda li trasforma in una correzione dell’uscita. Il metodo si chiama <strong>LoRA</strong>, da <i>low-rank adaptation</i> (<a href="{{fonte:arxiv2106_09685}}">Hu e altri, 2021</a>).</p>
+        <div class="formula-box"><div class="eq">y = <button type="button" data-term="Uscita della tabella originale, che resta ferma.">W x</button> + <button type="button" data-term="Intensità della correzione.">s</button> · <button type="button" data-term="La striscia A riassume l’ingresso, la striscia B lo espande.">B(A x)</button></div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
+        {{figura:adattatore}}
+        <p>Nell’esempio la tabella W lascia passare il vettore immutato. La riga A = (1, 0) legge soltanto la prima coordinata, che è accesa il martedì. La colonna B aggiunge uno a «9» e toglie uno a «10». Il martedì (1, 0) diventa (2, −1). Il mercoledì il numero intermedio è zero, e la correzione tace.</p>
+        <p class="prompt">Porta l’intensità a uno e confronta i due ingressi.</p>
         <figure class="panel lab" data-lesson="lora">
-          <div class="strip">Un adattatore di rango uno <span class="position"></span></div>
+          <div class="strip">Una correzione di rango uno <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>Parti dalla matrice originale e varia l’intensità della correzione. Nel laboratorio i fattori A e B sono già assegnati. Muovere il coefficiente permette di studiarne l’effetto senza eseguire un nuovo addestramento. <a href="../#lora">Apri il laboratorio separato</a></figcaption>
+          <figcaption>Le strisce sono già scritte. Cambiando l’intensità se ne vede l’effetto senza addestrare nulla. <a href="../#lora">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:lora}}
-        <details data-depth="3"><summary>Quanti parametri si risparmiano?</summary>
-        <p>Se W ha <i>m</i> righe e <i>n</i> colonne, può contenere <i>mn</i> pesi addestrabili. Con un passaggio intermedio largo <i>r</i>, A contiene <i>rn</i> pesi e B ne contiene <i>mr</i>. La correzione BA ha rango al massimo <i>r</i>. Le sue uscite sono combinazioni delle sole <i>r</i> colonne di B.</p>
-        <p>Nel nostro esempio 2 × 2, i due fattori contengono quattro numeri in tutto, esattamente quanti la matrice originale. Con una matrice quadrata di lato 1.024 e rango 4, invece, addestriamo 8.192 numeri al posto di 1.048.576. La matrice congelata continua a occupare spazio.</p>
+        <details data-depth="3"><summary>Quanti numeri si addestrano</summary>
+          <p>Se W ha <i>m</i> righe e <i>n</i> colonne, e il passaggio intermedio ha <i>r</i> numeri, le strisce ne contengono <i>r</i>(<i>m</i> + <i>n</i>). Con lato 1.024 e <i>r</i> = 4 sono 8.192, contro 1.048.576. Il prodotto BA ha rango al più <i>r</i>, e tutte le correzioni possibili sono combinazioni delle <i>r</i> colonne di B.</p>
+          <p>Nell’esempio 2 × 2 le strisce hanno quattro numeri, quanti la tabella. Il risparmio comincia con le tabelle grandi.</p>
         </details>
       </section>
       <section id="preferenze">
-        <h2>Due possibili risposte</h2>
-        <p>A volte è più facile scegliere fra due risposte che scriverne una ideale. Mostriamo la domanda sul martedì e chiediamo a più persone di scegliere fra «9» e «10». Da queste scelte possiamo stimare un punteggio per ogni risposta. Un <strong>modello di ricompensa</strong> impara a dare punteggi più alti alle risposte che le persone tendono a preferire.</p>
-        <p>In una forma di apprendimento per rinforzo con giudizi umani, chiamato <strong>RLHF</strong>, il generatore viene poi aggiornato per ottenere in media punteggi migliori. Se il giudice apprezza risposte molto sicure, potrebbe premiare anche una falsa certezza. Per limitare gli spostamenti introduciamo un costo per allontanarsi da un modello di riferimento.</p>
+        <h2>Il giudizio dei visitatori</h2>
+        <p>Scrivere risposte perfette costava tempo, e il direttore ne propose un uso più economico. Ai visitatori si mostravano due risposte alla stessa domanda, e quelli indicavano la migliore. Dalle scelte si ricava un punteggio, il <strong>modello di ricompensa</strong>, e la macchina si corregge in modo da ottenerlo alto. Il procedimento è noto con la sigla <strong>RLHF</strong> (<a href="{{fonte:rl}}">Ouyang e altri, 2022</a>).</p>
+        <p>Alla domanda sul martedì tre visitatori su quattro preferirono «9». Il giudice ne trasse un vantaggio di ln 3. Per impedire che la macchina rincorresse il punteggio fino a dimenticare la lingua, si mise in conto anche la distanza dalle probabilità di partenza, con un peso β.</p>
+        <p class="prompt">Confronta β = 4 con β = 0,25. Prevedi quale dei due lasci la macchina più vicina al riferimento.</p>
         <figure class="panel lab" data-lesson="rlhf">
-          <div class="strip">Un premio con un vincolo <span class="position"></span></div>
+          <div class="strip">Il premio e la distanza <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>Confronta le probabilità dei due orari con il riferimento, che qui li considera equiprobabili. Osserva come la pressione a restare vicini al riferimento cambia il risultato. Il laboratorio risolve un problema con due sole azioni. <a href="../#rlhf">Apri il laboratorio separato</a></figcaption>
+          <figcaption>Con β = 1 la probabilità di «9» è 0,75. Con β = 0,25 sale a 0,988. <a href="../#rlhf">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:rlhf}}
-        <details data-depth="3"><summary>Il prezzo di allontanarsi dal riferimento</summary>
-        <p>Indichiamo con π la distribuzione delle risposte dopo l’adattamento e con ρ quella di riferimento. La divergenza KL misura il <strong>costo medio in più</strong> che paghiamo usando ρ al posto di π per descrivere esiti distribuiti secondo π. In questa formula usiamo logaritmi naturali e misuriamo la divergenza in nat. Per convertirla in bit la dividiamo per ln 2.</p>
-        <div class="eq">KL(π ∥ ρ) = ∑ᵢ πᵢ ln(πᵢ / ρᵢ)</div>
-        <p>Cerchiamo di rendere grande il premio medio meno β volte questa divergenza. Con premi fissati, β positivo e probabilità di riferimento positive, otteniamo una regola semplice.</p>
-        <div class="eq">πᵢ = ρᵢ exp(rᵢ / β) / Z</div>
-        <p>La costante Z è la somma dei numeratori. Per verificarlo, chiama π° la distribuzione appena costruita. Espandendo i logaritmi, l’obiettivo per una qualunque π diventa β ln Z − β KL(π ∥ π°). Poiché la divergenza è sempre almeno zero, π° è una soluzione ottima. Con due orari equiprobabili, un vantaggio di premio pari a β ln 3 porta la probabilità del favorito a 3/4.</p>
+        <p>I visitatori furono poi interrogati sulla domenica. Una risposta diceva «Apre alle 10», l’altra «L’avviso non lo dice». Tre su quattro scelsero la prima, perché pareva più utile. Nessuno di loro aveva controllato l’avviso. Il giudice imparò a premiare la sicurezza, e la macchina lo assecondò. Più il premio pesava, meglio essa rispondeva il martedì e più volentieri inventava la domenica.</p>
+        {{figura:lusinga}}
+        <p>La frase onesta partiva da una probabilità di un mezzo. Con β = 1 scende a 0,25, con β = 0,25 a 0,012. Il circuito di Thompson aveva imparato la temperatura della stanza. La macchina di Mneme aveva imparato i visitatori.</p>
+        <details data-depth="3"><summary>La distribuzione migliore</summary>
+          <p>Siano ρ le probabilità di riferimento, <i>r</i> i premi e π le probabilità nuove. La distanza si misura con la divergenza di Kullback e Leibler, qui in nat, cioè con i logaritmi naturali.</p>
+          <div class="eq">KL(π ∥ ρ) = ∑ᵢ πᵢ ln(πᵢ / ρᵢ)</div>
+          <p>Si vuole grande il premio medio meno β volte la distanza. La soluzione è</p>
+          <div class="eq">π°ᵢ = ρᵢ exp(rᵢ / β) / Z</div>
+          <p>dove Z rende uguale a uno la somma. Sostituendo, il valore dell’obiettivo per una π qualunque risulta β ln Z − β KL(π ∥ π°), e la divergenza è nulla soltanto quando π = π°. Con due risposte equiprobabili e un vantaggio ln 3 si ha π₉ = 1/(1 + 3<sup>−1/β</sup>).</p>
         </details>
       </section>
       <section id="dpo">
-        <h2>Imparare direttamente dalla coppia</h2>
-        <p>La <strong>DPO</strong>, o ottimizzazione diretta delle preferenze, usa la coppia scelta e scartata per costruire una perdita direttamente sulle probabilità del generatore. Si evita così di addestrare prima un giudice separato e poi interrogarlo durante l’ottimizzazione.</p>
-        <p>Riprendiamo «9» come risposta preferita. Il riferimento le assegnava le stesse possibilità di «10». Se il nuovo modello assegna 0,75 a «9» e 0,25 a «10», il loro rapporto passa da uno a tre. Possiamo trasformare il cambiamento del rapporto in una previsione sulla preferenza.</p>
-        <details data-depth="2" open><summary>La probabilità di preferenza</summary>
-        <p>Usiamo il logaritmo naturale del rapporto nel nuovo modello e sottraiamo quello nel riferimento. Moltiplichiamo il risultato per β e applichiamo la sigmoide.</p>
-        <div class="eq">u = ln(π₉ / π₁₀) − ln(ρ₉ / ρ₁₀)<br>P(9 preferito a 10) = σ(βu)</div>
-        <p>Con β = 1 e riferimento uniforme troviamo σ(ln 3) = 3/4. La perdita per questa scelta, espressa in bit, è circa 0,415. La coincidenza numerica fra probabilità di produrre «9» e probabilità di preferirlo dipende dalle ipotesi speciali di questo esercizio. Con risposte di più token usiamo le probabilità delle sequenze, sommando i logaritmi dei singoli passi.</p>
+        <h2>Dalle coppie, senza giudice</h2>
+        <p>Il giudice era un’altra macchina, da addestrare e da custodire. Nel 2023 si mostrò che si può farne a meno. La <strong>DPO</strong>, da <i>direct preference optimization</i>, corregge il generatore sulle coppie stesse. Si guarda quanto il rapporto fra le probabilità delle due risposte sia cresciuto rispetto al riferimento, e lo si traduce nella probabilità che la prima venga preferita (<a href="{{fonte:arxiv2305_18290}}">Rafailov e altri</a>).</p>
+        {{figura:rapporto}}
+        <details data-depth="2" open><summary>Dal rapporto alla preferenza</summary>
+          <div class="eq">u = ln(π₉ / π₁₀) − ln(ρ₉ / ρ₁₀)<br>L = −log₂ σ(βu)</div>
+          <p>Se il riferimento dava un mezzo a ciascuna e la macchina dà ora 0,75 a «9», il rapporto è passato da uno a tre. Con β = 1 si ha σ(ln 3) = 3/4 e un costo di 0,415 bit. Per risposte di molte parole si sommano i logaritmi lungo la frase.</p>
         </details>
+        <p class="prompt">Sposta la probabilità di «9» da 0,25 a 0,75 e cerca il punto in cui le due risposte sono in equilibrio.</p>
         <figure class="panel lab" data-lesson="dpo">
-          <div class="strip">Una preferenza relativa <span class="position"></span></div>
+          <div class="strip">Il rapporto con il riferimento <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>Esamina separatamente il rapporto fra le risposte e quello del riferimento. Se i rapporti coincidono, la preferenza prevista è in equilibrio. Una preferenza molto netta può comunque riguardare un orario sbagliato. <a href="../#dpo">Apri il laboratorio separato</a></figcaption>
+          <figcaption>A 0,5 il rapporto è quello del riferimento e la perdita vale un bit. Il numero misura una preferenza, qualunque sia la risposta preferita. <a href="../#dpo">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:dpo}}
+        <p>Il calcolo è più breve e l’insegnamento il medesimo. Se nelle coppie la frase sicura vince sulla frase onesta, la macchina impara a essere sicura.</p>
       </section>
       <section id="fonti">
-        <h2>Aprire l’archivio prima di rispondere</h2>
-        <p>La biblioteca potrebbe cambiare l’orario martedì prossimo. Possiamo aggiornare l’avviso e farlo leggere al modello al momento della richiesta. Questa è l’idea della <strong>generazione con recupero di informazioni</strong>, spesso abbreviata in RAG.</p>
+        <h2>L’avviso sulla porta</h2>
+        <p>Alla fine dell’inverno la sala cambiò orario, e la macchina continuò a ripetere quello vecchio. La guardiana dell’archivio osservò che nessun archivista risponde a memoria. Va a prendere il documento, lo legge e poi parla. Si aggiunse dunque un cercatore, che trova gli avvisi pertinenti e li mette davanti alla domanda. I pesi rimangono fermi. Il metodo si chiama generazione con recupero, o <strong>RAG</strong> (<a href="{{fonte:arxiv2005_11401}}">Lewis e altri, 2020</a>).</p>
         {{figura:schedario}}
-        <p>Un primo sistema cerca passaggi pertinenti. Poi inseriamo i brani selezionati nel contesto insieme alla domanda. Infine il generatore produce una risposta che possiamo controllare sui documenti. In questa fase i pesi rimangono fermi.</p>
+        <p class="prompt">Fa’ la stessa domanda senza avviso, con quello del martedì e con quello del mercoledì. Leggi il foglio prima della risposta.</p>
         <figure class="panel lab" data-lesson="rag">
-          <div class="strip">Quale avviso è stato recuperato? <span class="position"></span></div>
+          <div class="strip">Quale foglio è arrivato <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>Confronta la domanda sul martedì in tre condizioni. Leggi il brano disponibile prima di guardare la risposta. Il laboratorio usa una regola esplicita per simulare l’effetto della fonte. Un documento autentico del mercoledì può portare fuori strada. <a href="../#rag">Apri il laboratorio separato</a></figcaption>
+          <figcaption>L’avviso del mercoledì è autentico, e fa sbagliare la risposta sul martedì. Le probabilità seguono una regola dichiarata nel laboratorio. <a href="../#rag">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:rag}}
         <figure class="panel readings" id="confronto" data-study="rag">
-          <div class="strip">Stessa domanda, fonti diverse</div>
-          <p>A che ora apre martedì? Mantieni fisso il bersaglio «9». La barra misura quanto costa questa risposta nelle tre condizioni. Le probabilità sono assegnate per l’esempio.</p>
+          <div class="strip">Il costo di «9» con tre fogli diversi</div>
+          <p>La domanda è a che ora apra il martedì. La barra misura quanti bit costa la risposta giusta nelle tre condizioni.</p>
           {{confronto:rag}}
-          <figcaption>Il documento giusto fa risparmiare circa 0,807 bit rispetto alla domanda da sola. Quello di mercoledì ne fa spendere due in più. Questo è il risultato di una singola prova. Per stimare il beneficio medio occorrono molte domande, incluse quelle senza risposta.</figcaption>
+          <figcaption>L’avviso del martedì fa risparmiare 0,807 bit, da 1 a 0,193. Quello del mercoledì ne fa spendere due in più.</figcaption>
         </figure>
-        <p>Supponiamo che la probabilità assegnata a «9» aumenti da 1/2 a 7/8 quando aggiungiamo l’avviso. La sorpresa scende da 1 bit a circa 0,193 bit. Il documento ha reso la risposta più prevedibile per il modello. Per stabilire se la sostiene davvero, dobbiamo leggere giorno e orario nel testo.</p>
+        <p>Il numero dice quanto il foglio abbia reso prevedibile la risposta. Se la sostenga davvero si stabilisce leggendovi il giorno e l’ora.</p>
       </section>
       <section id="controllo">
-        <h2>L’esame della domenica</h2>
-        <p>Una risposta può essere scorrevole, contenere un’ora esatta e citare perfino il nome dell’archivio. Prova a verificare «Domenica la biblioteca apre alle 10, come indica l’avviso di mercoledì». La fonte esiste e contiene quel numero. La frase attribuisce però l’orario a un giorno diverso.</p>
+        <h2>Sette risposte</h2>
+        <p>Il contabile tenne per una settimana un quaderno delle risposte. Accanto a ciascuna segnava quattro giudizi separati, sulla forma, sui fatti, sul sostegno dell’avviso citato e sull’opportunità di rispondere.</p>
+        <p class="prompt">Confronta le due risposte sulla domenica e quella giusta senza fonte. Individua in quale colonna cade ciascun errore.</p>
         <figure class="panel lab" data-lesson="verifica">
-          <div class="strip">Un registro degli errori <span class="position"></span></div>
+          <div class="strip">Il quaderno delle risposte <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>Prova sia il martedì sia la domenica. Valuta separatamente leggibilità, correttezza, sostegno della fonte e opportunità di astenersi. Controlla se una risposta prudente lascia senza aiuto qualcuno per cui il dato era disponibile. <a href="../#verifica">Apri il laboratorio separato</a></figcaption>
+          <figcaption>«Apre alle 10» detto della domenica è scritto bene e cita un avviso autentico, quello del mercoledì. L’avviso parla di un altro giorno. <a href="../#verifica">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:verifica}}
-        <p>Per la domenica una risposta utile potrebbe essere «L’avviso copre soltanto i giorni da lunedì a mercoledì. Per domenica serve un’altra fonte». Questa frase identifica il limite delle informazioni disponibili e lascia aperta la possibilità di verificare altrove.</p>
+        {{figura:verdetti}}
+        <p>Su sette risposte due sole erano senza macchia. Una indicava le 9 per il martedì e citava l’avviso giusto. L’altra, sulla domenica, diceva che quel giorno non era indicato. La quarta aveva taciuto pur avendo il documento sotto gli occhi, e il contabile la segnò come sbagliata al pari di un orario falso.</p>
+      </section>
+      <section id="soglia">
+        <h2>Quattro ore di viaggio</h2>
+        <p>Restava da decidere quando tacere. La vedetta del faro impiegava quattro ore ad andare e tornare da Mneme. Mandarla a una porta chiusa costava quattro ore. Rispondere «non lo so, chieda al custode» ne costava una, il tempo di trovare il custode.</p>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="Costo medio della risposta, in ore, se è giusta con probabilità p.">4 (1 − p)</button> &lt; <button type="button" data-term="Costo dell’astensione, in ore.">1</button> ⇔ p &gt; 3/4</div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
+        {{figura:rifiuto}}
+        <p>Con l’avviso del martedì <i>p</i> vale 7/8 e la risposta costa in media mezz’ora. Senza avviso <i>p</i> vale un mezzo e ne costa due. Conviene rispondere nel primo caso e tacere nel secondo. La soglia dipende dai due costi, e cambia con chi domanda (<a href="{{fonte:murphy1}}">Murphy, § 5.1</a>).</p>
+        <details data-depth="3"><summary>Che cosa bisogna sapere di p</summary>
+          <p>In generale, se l’errore costa <i>e</i> e l’astensione <i>a</i>, conviene rispondere quando <i>p</i> &gt; 1 − <i>a</i>/<i>e</i>. La regola presuppone una probabilità onesta. Fra le risposte date con <i>p</i> = 7/8 devono risultarne giuste circa sette su otto. Lo si controlla come si fece per le <a href="../apprendimento/#prova">curve</a>, su domande tenute da parte. Un giudice che premia la sicurezza altera <i>p</i>, e con essa la soglia.</p>
+        </details>
+      </section>
+      <section id="delegati">
+        <h2>Il dodicesimo giorno</h2>
+        <p>Il patto delle acque venne di nuovo a scadenza. I delegati delle serre, che della <a href="../informazione/#nastro">vecchia controversia</a> conservavano soltanto un racconto di famiglia, chiesero all’assistente in quale giorno di quel mese fosse piovuto a Helion-9.</p>
+        <p>Il cercatore trovò per primo il sommario mensile, che riportava una sola giornata di pioggia. Le date possibili erano trenta, e l’incertezza log₂ 30 ≈ 4,907 bit. In dodici casi su trenta avrebbero avuto ragione i delegati del bacino. La macchina addestrata dai visitatori avrebbe scelto un giorno e lo avrebbe detto con garbo. Questa rispose che il sommario non bastava, e indicò l’ufficio di Vesper-3, che conservava i nastri dei datari.</p>
+        {{figura:delegati}}
+        <p>Sul nastro si lesse 01011. Erano trascorsi undici giorni interi, e aveva piovuto il dodicesimo. L’assistente riportò la data, il numero del nastro e la regola per leggerlo, perché chiunque potesse rifare il conto.</p>
+        <p>Il segretario del Consiglio annotò che la risposta era la stessa ottenuta tanti anni prima grazie a una nota in margine a un conto. Il contabile vi aggiunse il costo della ricerca, e la spesa fu approvata.</p>
       </section>
       <section id="verifica">
-        <h2>Metti alla prova le idee</h2>
-        <p>Prima di scegliere, prova a motivare la risposta. Se sbagli, troverai un indizio. Puoi sempre aprire la soluzione per confrontare i passaggi.</p>
-        <div class="quiz" data-hint="Distingui i bersagli dalle posizioni leggibili.">
-          <h3>Base · Due maschere</h3>
-          <p>Se escludi la richiesta dal calcolo diretto della perdita, il modello può ancora usarla per rispondere?</p>
-          <div class="tools js"><button data-ok>Sì</button><button>No</button><button>Solo se è breve</button></div>
+        <h2>Esercizi sull’assistente</h2>
+        <div class="quiz" data-hint="Una maschera riguarda gli errori, l’altra la lettura.">
+          <h3>I. Una domanda senza costo</h3>
+          <p>Alle parole della domanda si dà peso zero nel costo. La macchina può ancora usarle per rispondere?</p>
+          <div class="tools js"><button data-ok>Sì</button><button>No</button><button>Solo se sono poche</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Soluzione ragionata</summary><p>La maschera della perdita seleziona gli errori. La risposta può usare il contesto della richiesta attraverso l’attenzione.</p></details>
+          <details><summary>Soluzione ragionata</summary><p>Il peso decide <a href="#laboratorio">quali errori contino</a>. La lettura è governata dalla maschera causale.</p></details>
         </div>
-        <div class="quiz" data-hint="Applica B al risultato intermedio.">
-          <h3>Intermedio · La correzione nulla</h3>
-          <p>Se Ax è zero, quanto vale il contributo di LoRA con i fattori del capitolo?</p>
-          <div class="tools js"><button>Uno</button><button data-ok>Zero</button><button>Dipende da W</button></div>
+        <div class="quiz" data-hint="Segui il numero che passa fra le due strisce.">
+          <h3>II. Una correzione che tace</h3>
+          <p>Con le strisce del capitolo, quanto aggiunge la correzione all’ingresso (0, 1)?</p>
+          <div class="tools js"><button>(1, −1)</button><button data-ok>(0, 0)</button><button>(2, −1)</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Soluzione ragionata</summary><p>La matrice B moltiplicata per un vettore nullo restituisce zero. L’uscita rimane Wx.</p></details>
+          <details><summary>Soluzione ragionata</summary><p>A = (1, 0) legge zero, e la <a href="#lora">seconda striscia</a> moltiplica per zero.</p></details>
         </div>
-        <div class="quiz" data-hint="Sottrai i logaritmi di due rapporti uguali.">
-          <h3>Intermedio · L’equilibrio</h3>
-          <p>In DPO il rapporto fra le due probabilità resta uguale a quello di riferimento. Quale preferenza prevede la formula?</p>
-          <div class="tools js"><button>0</button><button data-ok>1/2</button><button>1</button></div>
+        <div class="quiz" data-hint="Confronta 9 · (1 − p) con 1.">
+          <h3>III. Un errore più caro</h3>
+          <p>Sbagliare costa nove ore, astenersi una. La probabilità di dare la risposta giusta è 0,8. Che cosa conviene?</p>
+          <div class="tools js"><button>Rispondere</button><button data-ok>Astenersi</button><button>È indifferente</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Soluzione ragionata</summary><p>La differenza è zero e la sigmoide di zero vale 1/2.</p></details>
+          <details><summary>Soluzione ragionata</summary><p>Rispondere costa in media 9 · 0,2 = 1,8 ore. La <a href="#soglia">soglia</a> è 8/9, circa 0,889.</p></details>
         </div>
-        <div class="quiz" data-hint="Quali giorni compaiono sul biglietto?">
-          <h3>Avanzato · Il giorno mancante</h3>
-          <p>Che cosa dimostra il biglietto riguardo alla domenica?</p>
-          <div class="tools js"><button>La biblioteca è chiusa</button><button>Apre alle 10</button><button data-ok>L’orario è ignoto</button></div>
+        <div class="quiz" data-hint="Che cosa c’è scritto sul foglio?">
+          <h3>IV. La domenica</h3>
+          <p>Che cosa si può dire della domenica con il solo avviso?</p>
+          <div class="tools js"><button>La sala è chiusa</button><button>Apre alle 10</button><button data-ok>L’orario è ignoto</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Soluzione ragionata</summary><p>Il documento tace sulla domenica. Indicare il limite della fonte è più preciso che estendere l’orario di un altro giorno.</p></details>
+          <details><summary>Soluzione ragionata</summary><p>L’avviso <a href="#controllo">tace</a>. Il silenzio è compatibile con una porta aperta e con una chiusa.</p></details>
         </div>
         <div class="row js"><output id="score">0 di 4 risolti</output><button id="retry">Ripeti gli esercizi</button></div>
       </section>
       <section id="letture">
-        <h2>Per approfondire</h2>
-        <p>Dal primo bit alla risposta finale abbiamo misurato quanto un evento sorprende un modello. Davanti a un assistente possiamo aggiungere una domanda decisiva. Quale prova, indipendente dalla sicurezza con cui il testo è scritto, ci permette di fidarci di quella risposta?</p>
+        <h2>Un problema e le fonti</h2>
         <div class="bridge">
-          <h3>Prova di approfondimento</h3>
-          <p>Una risposta preferita ottiene un punteggio maggiore ma cita un orario assente dalla fonte. Quale verifica manca?</p>
-          <details><summary>Confronta il ragionamento</summary><p>Il punteggio ordina risposte secondo un criterio appreso. Verifica a parte se il documento giustifica l’orario. Leggi gli studi sulle preferenze separando i due giudizi.</p></details>
-          <p><a href="../mathematica/#voce-rag">Termine nel glossario</a> · <a href="../azioni/#policy">Premi e preferenze</a></p>
+          <h3>Quanto vale il nastro</h3>
+          <p>Con il sommario ogni data ha probabilità 1/30. Indicarne una sbagliata costa quattro ore, astenersi una. Quanto costa in media tirare a indovinare? Quante ore conviene spendere, al più, per farsi mandare il nastro, se dopo averlo letto si risponde senza errore?</p>
+          <details><summary>Confronta il ragionamento</summary><p>Indovinare costa 4 · 29/30 ≈ 3,87 ore, e dunque senza nastro conviene astenersi, al costo di un’ora. Con il nastro il costo scende a zero. Il nastro vale al più un’ora, benché porti quasi cinque bit. Il valore di un documento dipende dalla decisione che permette di cambiare.</p></details>
+          <p><a href="../mathematica/#voce-rag">Termine nel glossario</a> · <a href="../informazione/#lettura">Dove il racconto era cominciato</a></p>
         </div>
+        <h3>Note storiche e letture</h3>
+        <p>Sul circuito di Thompson le fonti differiscono in un particolare. Il primo articolo riferisce prove di temperatura e di spostamento sullo stesso dispositivo, il manuale di Floreano e Mattiussi, che cita lavori posteriori, anche quelle su un altro esemplare. Le probabilità dei visitatori, i premi e i costi in ore sono scelti per l’esempio, e gli aggiornamenti dei laboratori riguardano una sola risposta fra due. La sala di lettura, i visitatori e i delegati appartengono al racconto di Eidra.</p>
         <ul class="sources">
-          <li><a href="{{fonte:mackay}}">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Capitoli 2, 36 e 44. Inferenza, decisioni e apprendimento supervisionato.</li>
-          <li><a href="{{fonte:murphy1}}">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. §§ 5.1, 6.2 e 15.7. Decisioni, divergenza KL e modelli linguistici.</li>
-          <li><a href="{{fonte:murphy2}}">K. P. Murphy · <i>Probabilistic Machine Learning, Advanced Topics</i></a>. §§ 5.1, 22.4.1 e 35.3. Divergenza KL, grandi modelli linguistici e ottimizzazione delle politiche.</li>
-          <li><a href="{{fonte:arxiv2106_09685}}">Hu e colleghi · LoRA</a></li>
-          <li><a href="{{fonte:rl}}">Ouyang e colleghi · Istruzioni e preferenze</a></li>
-          <li><a href="{{fonte:arxiv2305_18290}}">Rafailov e colleghi · DPO</a></li>
-          <li><a href="{{fonte:arxiv2005_11401}}">Lewis e colleghi · RAG</a></li>
+          <li><a href="{{fonte:thompson1997}}">A. Thompson · <i>An Evolved Circuit, Intrinsic in Silicon, Entwined with Physics</i> (1997)</a>. Il circuito che distingue due frequenze.</li>
+          <li><a href="{{fonte:floreano}}">D. Floreano, C. Mattiussi · <i>Bio-Inspired Artificial Intelligence</i></a>. § 1.19.3 per il circuito evoluto, § 6.6.3 per l’apprendimento per imitazione.</li>
+          <li><a href="{{fonte:mackay}}">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Capitolo 36 per le decisioni e il valore di un’informazione.</li>
+          <li><a href="{{fonte:murphy1}}">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. § 5.1 per la possibilità di astenersi, § 15.7.2 per i modelli istruiti con giudizi umani.</li>
+          <li><a href="{{fonte:murphy2}}">K. P. Murphy · <i>Probabilistic Machine Learning, Advanced Topics</i></a>. § 35.3.4 per le correzioni limitate dalla distanza da un riferimento.</li>
+          <li><a href="{{fonte:arxiv2106_09685}}">E. J. Hu e altri · <i>LoRA</i> (2021)</a>. Le due strisce.</li>
+          <li><a href="{{fonte:rl}}">L. Ouyang e altri · <i>Training Language Models to Follow Instructions with Human Feedback</i> (2022)</a>. Dimostrazioni, giudizi e ricompensa.</li>
+          <li><a href="{{fonte:arxiv2305_18290}}">R. Rafailov e altri · <i>Direct Preference Optimization</i> (2023)</a>. Le preferenze senza un giudice separato.</li>
+          <li><a href="{{fonte:arxiv2005_11401}}">P. Lewis e altri · <i>Retrieval-Augmented Generation</i> (2020)</a>. Il cercatore davanti al generatore.</li>
         </ul>
         <p><a href="#inizio">Torna all’inizio</a> · <a href="../#libro">Indice del libro</a></p>
         <nav class="step-nav" aria-label="Capitoli"><a href="../scala/">13 · Alla scala degli LLM</a><a class="button primary" href="../#libro">Tutti i capitoli</a></nav>

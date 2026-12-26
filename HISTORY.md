@@ -89,6 +89,36 @@ Le tabelle realizzabili da una somma pesata sono state enumerate con pesi interi
 
 Le prove sullo strato nascosto sono mille per ogni caso, con pesi iniziali fra −1 e 1, tasso 0,5 e ventimila correzioni sul gruppo. Le medie sul credito fra «cane» e «cucciolo» riguardano mille partenze fra −0,3 e 0,3, tasso 0,75 e diciotto coppie.
 
+## Hopfield, Elman e l’appunto che si perde
+
+L’esempio della citazione ricostruita da un frammento, la soglia di circa 0,15 ricordi per unità e le reti di 30 e 100 unità vengono dall’[articolo di Hopfield](https://hasler.ece.gatech.edu/Courses/ECE6435/Unit5/hopfield-1982-neural-networks-and-physical-systems-with-emergent-collective-computational-abilities.pdf) del 1982. Il valore 0,138 e l’1,6% di errori alla soglia seguono MacKay, § 42.7. Le unità di contesto che copiano lo strato nascosto sono descritte da [Elman nel 1990](https://home.cs.colorado.edu/~mozer/Teaching/syllabi/3702/readings/Elman1990.pdf). La concordanza attraverso le proposizioni relative, con un lessico di 23 voci e 70 unità, si trova nel suo [lavoro successivo](https://www.coli.uni-saarland.de/~crocker/Teaching/Connectionist/ML91-Elman.pdf) per «Machine Learning». I tre testi sono stati consultati attraverso riassunti automatici. Per la LSTM e la GRU si seguono le sezioni di Murphy.
+
+Le prove sul quadro usano ricordi casuali, mille quadri di cento lampade e sessanta di quattrocento, con un decimo di lampade alterate in partenza. Un ricordo è contato come ritrovato con non più del 5% di errori. Le reti sulla concordanza hanno quattro unità, cento partenze per caso, 3.000 correzioni con Adam su gruppi di sedici frasi, e riescono se rispondono bene almeno 990 volte su 1.000. I bit rimasti nell’appunto si ottengono propagando la distribuzione dello stato con un disturbo gaussiano di ampiezza 0,2.
+
+## La maschera e la risposta sul foglio
+
+L’attenzione aggiunta a una rete ricorrente è di [Bahdanau, Cho e Bengio](https://arxiv.org/abs/1409.0473), depositata il 1° settembre 2014, che indica nel vettore di lunghezza fissa la strettoia da rimuovere. L’articolo è stato consultato attraverso un riassunto automatico. L’architettura senza ricorrenza è di [Vaswani e altri](https://arxiv.org/abs/1706.03762), del giugno 2017.
+
+La macchina senza maschera del capitolo 11 ha la struttura del piccolo GPT, le stesse partenze casuali, gli stessi gruppi e 120 correzioni. Sulle quattro frasi di prova costa 0,032 bit per token se può leggere in avanti e 3,689 quando la maschera viene applicata soltanto alla fine. Con la maschera fin dall’inizio il costo è 1,578. La prova sul divisore confronta dieci chiavi casuali con una query casuale, 4.000 volte per dimensione.
+
+## Il lettore gemello e il posto delle parole
+
+Il gioco delle lettere e il gemello risalgono all’[articolo di Shannon](https://doi.org/10.1002/j.1538-7305.1951.tb01366.x) del 1951, già usato nel capitolo 03. Le lunghezze del capitolo 12 sono ⌈L⌉ + 1 cifre per frase, dove L è il costo in bit secondo il modello incluso nel libro. Le quattro frasi costano 9,929, 10,866, 9,318 e 7,749 bit.
+
+L’esperimento sul posto sostituisce soltanto le righe della tabella delle posizioni. Con la riga quattro all’ultima parola di «il cane dei vicini del vicino» la probabilità di «abbaia» passa da 0,004 a 0,966. Dando a «del vicino», nella frase breve, i posti cinque e sei il punto riceve 0,947. Nelle ventotto frasi di addestramento alla settima posizione si trova sempre un punto.
+
+## La memoria del 1946
+
+La [relazione di Burks, Goldstine e von Neumann](https://www.cs.unc.edu/~adyilie/comp265/vonNeumann.html), del 28 giugno 1946, fissa in circa quattromila parole di quaranta cifre binarie la memoria della macchina e propone una gerarchia di memorie più capaci e più lente. È stata consultata attraverso un riassunto automatico. La conversione in 20.480 byte e il confronto con il piccolo GPT sono nostri.
+
+Le pagine su posizioni rotanti, query raggruppate e miscele di esperti seguono gli articoli di Su, Ainslie e Jiang con i rispettivi colleghi. Le prove di arrotondamento usano una scala di quattro byte per tabella.
+
+## Thompson e l’esame dell’assistente
+
+L’[articolo di Thompson](https://gwern.net/doc/ai/1997-thompson.pdf) descrive un circuito di non più di cento celle, senza orologio, selezionato per distinguere segnali da 1 e da 10 kHz lungo 5.000 generazioni. Secondo il riassunto automatico consultato, le prestazioni cedevano fuori dell’intervallo di temperatura incontrato durante la selezione, e lo spostamento sullo stesso dispositivo costava circa il 7%. Floreano e Mattiussi, § 1.19.3, che citano lavori del 1999, aggiungono il peggioramento su un altro esemplare. Il capitolo riporta soltanto i fatti comuni alle due fonti e segnala la differenza.
+
+I voti dei visitatori, i premi, i costi in ore e la regola che dà 7/8 all’ora letta sull’avviso sono scelti per l’esempio. Il ritorno di Helion-9 usa i dati del capitolo 01, trenta date con il sommario e il nastro 01011.
+
 ## Letture di raccordo
 
 Nell’[indice di MacKay](https://www.inference.org.uk/mackay/itila/toc.html) i capitoli 2 e 4 permettono di preparare il passaggio dalle distribuzioni ai codici. I capitoli 8–10 riguardano dipendenza e canali. Per le parti IV e VI si leggano insieme i capitoli 31, 33 e 43, dedicati rispettivamente ai modelli di Ising, ai metodi variazionali e alle macchine di Boltzmann. Il capitolo 41 offre il collegamento con l’apprendimento come inferenza. Per gli sviluppi moderni affiancare i due volumi di Murphy e il lavoro originale del modello discusso.
