@@ -12,6 +12,7 @@ import { readers } from './banchi.mjs';
 import { twins } from './sosia.mjs';
 import { stores } from './depositi.mjs';
 import { delegates } from './delegati.mjs';
+import { shades } from './ombre.mjs';
 import { physics } from './fisica.mjs';
 import assert from 'node:assert/strict';
 import { escape } from '../../assets/solidi.js';
@@ -35,6 +36,7 @@ export const plates = {
   ...twins,
   ...stores,
   ...delegates,
+  ...shades,
   ...first,
   ...physics,
   ...chapters,

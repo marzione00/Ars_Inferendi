@@ -1,0 +1,232 @@
+<meta name="description" content="Come ridurre due misure a una perdendo il meno possibile, come un neurone trova da solo la direzione giusta e come due campane si dividono mille granchi.">
+<header class="cover">
+    <div>
+      <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; <a href="../#quaderni">Quaderni</a> &nbsp; / &nbsp; 02</p>
+      <h1>Proiezioni<br><em>e miscele</em></h1>
+      <p class="ask">Quaderni di Mneme · Una misura di troppo</p>
+      <p class="lead">Due aste graduate dicevano quasi la stessa cosa, e il contabile volle pagarne una sola. Nel fascio accanto una sola misura mescolava due provenienze, e gliene sarebbero servite due.</p>
+      <div class="tools"><a class="button primary" href="#lettura">Inizia a leggere</a><a class="button" href="#pca">Vai al laboratorio</a></div>
+    </div>
+    <figure class="clima">
+      <img src="tavola.svg" width="640" height="286" alt="Tre stadi in fila. I dati, la loro ombra su un asse e la probabilità di ciascun gruppo.">
+      <figcaption><div><strong>Una sola lettura</strong><span>Due misure ridotte a un’ombra</span></div><div><strong>Due provenienze</strong><span>Una misura divisa fra due campane</span></div></figcaption>
+    </figure>
+  </header>
+  <div class="reading-grid">
+    <aside class="rail" aria-label="Navigazione del capitolo">
+      <details class="index" open>
+        <summary><span class="long-title">In questo capitolo</span><span class="short-title">Indice</span></summary>
+        <nav aria-label="Indice">
+          <a href="#lettura">Due problemi di Karl Pearson</a>
+          <a href="#pca">L’ombra più lunga</a>
+          <a href="#rette">Tre rette per quattro maree</a>
+          <a href="#cifre">Il conto in cifre</a>
+          <a href="#oja">Un neurone senza maestro</a>
+          <a href="#deriva">La diga insabbiata</a>
+          <a href="#miscela">Una scheda fra due stazioni</a>
+          <a href="#granchi">Mille granchi di Napoli</a>
+          <a href="#specie">Il nome delle campane</a>
+          <a href="#verifica">Esercizi</a>
+          <a href="../mathematica/">Mathematica</a>
+          <a href="../mathematica/#glossario">Glossario</a>
+          <a href="#letture">Per approfondire</a>
+        </nav>
+      </details>
+      {{preferenze}}
+    </aside>
+    <article>
+      <noscript><p>Puoi leggere il testo, le formule e le soluzioni anche senza JavaScript. Per muovere i diagrammi e avviare gli esperimenti, attivalo nel browser.</p></noscript>
+
+      <section id="lettura">
+        <h2>Due problemi di Karl Pearson</h2>
+        <p>Nella primavera del 1892 lo zoologo Walter Weldon misurò mille granchi del golfo di Napoli. Di ventitré caratteri ventidue seguivano la campana di Gauss. Il ventitreesimo, la larghezza della fronte, disegnava una curva asimmetrica. Weldon si rivolse a un collega matematico dell’University College di Londra, Karl Pearson, che nel 1894 cercò di scomporla in due campane, come se nel golfo vivessero due popolazioni (<a href="{{fonte:pearson1894}}">Pearson, 1894</a>).</p>
+        <p>Sette anni più tardi lo stesso Pearson affrontò il problema opposto. Date due o più misure per ogni individuo, cercò la retta e il piano che passano più vicino a tutti i punti (<a href="{{fonte:pearson1901}}">Pearson, 1901</a>). Nel primo lavoro una misura sola nascondeva due gruppi. Nel secondo molte misure si lasciavano riassumere da una.</p>
+        <p>Il contabile di Mneme trovò i due problemi sullo stesso tavolo. Il porto di Nereide-7 spediva a ogni marea due livelli, letti su un’asta al molo e su una alla diga, e pagava due volte la linea. Dal magazzino erano intanto riemerse le <a href="../strutture/#confronto">schede di temperatura</a> senza provenienza, che i centri avevano diviso con troppa sicurezza.</p>
+        {{figura:aste}}
+      </section>
+      <section id="pca">
+        <h2>L’ombra più lunga</h2>
+        <p>Il contabile segnò quattro maree su un foglio quadrettato, il molo in orizzontale e la diga in verticale, in decimetri dal livello medio. Le coppie erano (2, 1), (1, 2), (−1, −2) e (−2, −1). Voleva spedire un numero solo per marea, dal quale il destinatario potesse ricostruire entrambe le letture.</p>
+        <p>Tracciò una retta per l’origine e fece cadere da ogni punto la perpendicolare. Il piede della perpendicolare è l’ombra del punto, e la sua distanza dall’origine, con il segno, è il numero da spedire. Chi conosce la retta rimette l’ombra al suo posto. Lo scarto fra il punto e l’ombra va perduto.</p>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="L’ombra, cioè il numero spedito.">z</button> = u₁ x₁ + u₂ x₂ &nbsp;&nbsp; <button type="button" data-term="La marea ricostruita da chi riceve.">x̂</button> = z <button type="button" data-term="La direzione della retta, un vettore di lunghezza uno.">u</button></div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
+        {{figura:ombre}}
+        <p class="prompt">Porta la retta da 45° a −45° e prevedi quanta varianza rimanga. Cerca poi una direzione in cui ne resti la metà.</p>
+        <figure class="panel lab" data-lesson="pca">
+          <div class="strip">Una retta per quattro maree <span class="position"></span></div>
+          {{fotogramma:pca}}
+          <div class="playground js"></div>
+          <figcaption>A 45° le ombre conservano il 90% della varianza. L’errore quadratico medio è 0,5 per marea.</figcaption>
+        </figure>
+        {{nota:pca}}
+        <p>La somma dei quadrati delle due letture non dipende dalla retta. Per il teorema di Pitagora si divide fra il quadrato dell’ombra e quello dello scarto. Rendere minimo l’errore equivale dunque a rendere massima la varianza delle ombre. La direzione che vi riesce si chiama <strong>prima componente principale</strong>, e il metodo analisi delle componenti principali, in sigla <strong>PCA</strong>.</p>
+        {{figura:angolo}}
+        <details data-depth="2" open><summary>Una marea fino in fondo</summary>
+          <p>Per la marea (2, 1) e la direzione u = (1, 1)/√2 l’ombra è 3/√2 ≈ 2,121. La ricostruzione è (1,5, 1,5) e lo scarto (0,5, −0,5).</p>
+          <div class="eq">2² + 1² = 4,5 + 0,5</div>
+          <p>Per simmetria le altre tre maree danno lo stesso conto. In media si conservano 4,5 parti su 5, cioè il 90%.</p>
+        </details>
+        <details data-depth="3"><summary>L’asse come autovettore</summary>
+          <p>Si raccolgano nella tabella C le medie dei prodotti fra le letture. Sulla diagonale stanno le varianze, 2,5 ciascuna, fuori la covarianza, 2. La varianza delle ombre lungo u è uᵀCu. La si vuole massima fra i vettori di lunghezza uno, e con un moltiplicatore λ per il vincolo si trova</p>
+          <div class="eq">C u = λ u</div>
+          <p>L’asse è un autovettore di C, e la varianza che conserva è il suo autovalore. Qui (1, 1) dà 4,5 e (1, −1) dà 0,5. Con molte misure si prendono gli autovettori con gli autovalori più grandi (<a href="{{fonte:murphy1}}">Murphy, § 20.1.2</a>).</p>
+        </details>
+      </section>
+      <section id="rette">
+        <h2>Tre rette per quattro maree</h2>
+        <p>La direttrice osservò che di rette fra due misure il contabile ne aveva già tracciate, quando <a href="../apprendimento/">il vento serviva a prevedere gli errori</a>. Allora una misura era data e si voleva indovinare l’altra. Gli scarti si contavano in verticale. Applicata alle maree, quella regola dà alla diga otto decimi del livello del molo. Se si scambiano le parti dà al molo otto decimi del livello della diga, e sul foglio le due rette non coincidono.</p>
+        {{figura:rette}}
+        <p>Pearson muoveva da questa difficoltà. Quando nessuna delle due misure ha il privilegio di spiegare l’altra, e tutte e due sono soggette a errore, conviene misurare la distanza dalla retta lungo la perpendicolare. La sua retta passa fra le altre due. Per dieci punti che pubblicò a titolo di esempio il nostro calcolo ritrova la pendenza e l’ordinata che gli vengono attribuite.</p>
+        <details data-depth="2" open><summary>I dieci punti del 1901</summary>
+          <div class="sheet"><table>
+            <thead><tr><th scope="col">Retta</th><th scope="col">Pendenza</th><th scope="col">Ordinata</th></tr></thead><tbody>
+            <tr><th scope="row">Seconda misura dalla prima</th><td>−0,5396</td><td>5,761</td></tr>
+            <tr><th scope="row">Distanza perpendicolare</th><td>−0,5456</td><td>5,784</td></tr>
+            <tr><th scope="row">Prima misura dalla seconda</th><td>−0,5659</td><td>5,862</td></tr>
+            </tbody></table></div>
+          <p>I punti stanno quasi in fila, e le tre rette differiscono di poco. L’asse conserva il 99,2% della varianza.</p>
+        </details>
+        <p>La distanza perpendicolare ha però un inconveniente che la distanza verticale non conosceva. Il contabile fece incidere sull’asta della diga tacche dieci volte più fitte. I numeri di quella lettura crebbero di dieci volte, e l’asse si piegò verso la diga. Riportato sul foglio di prima, passò da 45 a 51,2 gradi. Il mare era lo stesso. Prima di cercare un asse occorre decidere in quali unità le misure si possano confrontare, e spesso si divide ciascuna per il proprio scarto tipico (<a href="{{fonte:murphy1}}">Murphy, § 20.1.3</a>).</p>
+      </section>
+      <section id="cifre">
+        <h2>Il conto in cifre</h2>
+        <p>Il capo dell’ufficio di Nereide-7 non volle rinunciare al 10% che andava perduto. Una differenza insolita fra le due aste poteva segnalare un guasto. Il contabile gli propose allora di spedire tutti e due i numeri, l’ombra sull’asse e lo scarto, in luogo delle due letture. La rotazione non perde nulla, e il conto della linea diminuiva ugualmente.</p>
+        {{figura:cambio}}
+        <p>Le due letture sono ugualmente incerte e si ripetono a vicenda. L’asse raccoglie quasi tutta l’incertezza, e allo scarto bastano poche cifre. Se le maree seguono una campana di Gauss e si tollera un errore quadratico medio di 0,1 per numero, si passa da 4,644 a 3,907 cifre per marea (<a href="{{fonte:polyanskiyWu}}">Polyanskiy e Wu, § 26.1.2</a>).</p>
+        <details data-depth="2" open><summary>Da dove vengono 0,737 cifre</summary>
+          <p>Per descrivere un numero gaussiano di varianza σ² con errore D occorrono ½ log₂(σ²/D) cifre, in media su blocchi lunghi e se σ² supera D. Il risparmio è</p>
+          <div class="eq">½ log₂ [(2,5 · 2,5) / (4,5 · 0,5)] ≈ 0,737</div>
+          <p>Il valore dell’errore scompare. Per due letture gaussiane quel numero è la loro <a href="../comunicazione/#capacita">informazione mutua</a>, −½ log₂(1 − 0,8²), dove 0,8 è la correlazione fra le aste. Ruotando si smette di pagare due volte ciò che le due aste hanno in comune.</p>
+        </details>
+      </section>
+      <section id="oja">
+        <h2>Un neurone senza maestro</h2>
+        <p>Per trovare l’asse il contabile aveva avuto bisogno di tutte le maree insieme. Il porto chiese un apparecchio che le leggesse una alla volta e poi le dimenticasse. L’officina prese un neurone con due ingressi, y = w₁x₁ + w₂x₂, e provò una regola antica nello studio del cervello. Quando ingresso e risposta sono forti insieme, il collegamento si rafforza (<a href="{{fonte:floreano}}">Floreano e Mattiussi, § 3.7.1</a>).</p>
+        <p>I pesi si volsero verso la direzione delle maree e continuarono a crescere. Un peso maggiore dà una risposta maggiore, che accresce ancora il peso. Dopo dodici maree la loro lunghezza era quasi otto volte quella di partenza.</p>
+        {{figura:freno}}
+        <p>Erkki Oja propose nel 1982 di togliere a ogni peso una parte di sé, proporzionale al quadrato della risposta (<a href="{{fonte:oja1982}}">Oja, 1982</a>). Quando il neurone risponde con forza, impara e dimentica nello stesso tempo.</p>
+        <div class="formula-box"><div class="eq">wᵢ′ = wᵢ + η <button type="button" data-term="Il rafforzamento, quando ingresso e risposta sono concordi.">y xᵢ</button> − η <button type="button" data-term="Il freno. Ogni peso ne ha bisogno di due soli numeri, sé stesso e la risposta comune.">y² wᵢ</button></div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
+        <p class="prompt">Segui la freccia con il freno e poi senza. Con la partenza opposta prevedi dove si fermerà.</p>
+        <figure class="panel lab" data-lesson="oja">
+          <div class="strip">Un peso che cerca la direzione <span class="position"></span></div>
+          {{fotogramma:oja}}
+          <div class="playground js"></div>
+          <figcaption>Con il freno la lunghezza resta vicina a uno e la direzione si avvicina a 45°. Dalla partenza opposta il neurone trova la stessa retta con il verso contrario.</figcaption>
+        </figure>
+        {{nota:oja}}
+        <p>La direzione trovata è la prima componente principale, e nessuno l’ha indicata al neurone. Non aveva un maestro né un errore da correggere. Gli bastavano la marea del momento e la propria risposta.</p>
+        <details data-depth="3"><summary>Perché si ferma proprio lì</summary>
+          <p>In media su molte maree la correzione è η[Cw − (wᵀCw) w]. Si annulla quando Cw è proporzionale a w e, insieme, w ha lunghezza uno. La lunghezza segue da sola, perché</p>
+          <div class="eq">d‖w‖²/dt = 2 (wᵀCw)(1 − ‖w‖²)</div>
+          <p>Ogni autovettore è un punto di equilibrio. Scomponendo w sugli autovettori si vede che la parte lungo quello con l’autovalore maggiore prevale su tutte le altre, purché all’inizio non sia nulla. Con un passo costante il neurone continua a oscillare un poco attorno all’asse.</p>
+        </details>
+      </section>
+      <section id="deriva">
+        <h2>La diga insabbiata</h2>
+        <p>In autunno la diga cominciò a insabbiarsi, e l’asta che vi era fissata prese a muoversi meno. La varianza del molo restò di 2,5, quella della diga scese a 1 e la covarianza a 1. L’asse calcolato dal contabile in primavera era ormai sbagliato. Chi avesse conservato la vecchia tabella avrebbe perduto a ogni marea 0,75 in luogo di 0,5.</p>
+        {{figura:deriva}}
+        <p>Il neurone non aveva una tabella da rifare. In una prova con mille apparecchi e maree simulate la direzione mediana arriva a meno di cinque gradi dal primo asse dopo una sessantina di maree, e dal secondo dopo una cinquantina. Il prezzo è un’oscillazione che non cessa mai. Otto neuroni su dieci restano entro quattro o cinque gradi dall’asse. Con un passo più piccolo l’oscillazione diminuisce e l’inseguimento rallenta.</p>
+      </section>
+      <section id="miscela">
+        <h2>Una scheda fra due stazioni</h2>
+        <p>Restava il fascio delle temperature. Nel dividerlo il contabile aveva trovato due centri, a 2 e a circa 8 gradi, e attribuito ogni scheda al più vicino. Una scheda da 5,1 gradi riceveva lo stesso nome di una da 9, e con la medesima sicurezza.</p>
+        <p>Si supponga ora che ciascuna stazione produca temperature secondo una propria campana, e che una scheda venga dall’una o dall’altra con una certa quota. L’insieme si chiama <strong>miscela</strong>. Data una temperatura, le altezze delle due campane dicono quanto ciascuna stazione l’avrebbe prevista. La <a href="../inferenza/">regola di Bayes</a> le trasforma in probabilità.</p>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="La responsabilità del secondo gruppo, cioè la probabilità che la scheda venga di là.">r(x)</button> = <button type="button" data-term="La quota del gruppo per l’altezza della sua campana.">π₂ f₂(x)</button> / [π₁ f₁(x) + π₂ f₂(x)]</div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
+        {{figura:stazioni}}
+        <p class="prompt">Confronta 5, 7 e 9 gradi. Trova di quanti bit cresca la testimonianza a ogni grado.</p>
+        <figure class="panel lab" data-lesson="miscela">
+          <div class="strip">A quale stazione appartiene <span class="position"></span></div>
+          {{fotogramma:miscela}}
+          <div class="playground js"></div>
+          <figcaption>I centri sono a 2 e 8 gradi, lo scarto tipico è 2, le quote sono uguali. A 7 gradi la seconda stazione ha il 95,3%.</figcaption>
+        </figure>
+        {{nota:miscela}}
+        <details data-depth="2" open><summary>Il peso di un grado</summary>
+          <p>Con campane della stessa larghezza i quadrati si semplificano, e il logaritmo del rapporto fra le due altezze cresce in linea retta con la temperatura.</p>
+          <div class="eq">[(x − 2)² − (x − 8)²] / (8 ln 2) ≈ 2,164 (x − 5)</div>
+          <p>Ogni grado sopra cinque porta 2,164 bit a favore della seconda stazione. È la stessa curva a esse del <a href="../strati/">neurone che classifica</a>. Restringendo le campane il pendio diventa un gradino, e si ritrovano i centri.</p>
+        </details>
+      </section>
+      <section id="granchi">
+        <h2>Mille granchi di Napoli</h2>
+        <p>Le campane del laboratorio sono date. Pearson doveva ricavarle dai granchi. Cinque numeri erano ignoti, la quota del primo gruppo, i due centri e le due larghezze. Egli impose che la miscela avesse gli stessi cinque momenti dei dati e, dopo un lungo calcolo, si ridusse a un’equazione di nono grado. Ne ricavò due soluzioni accettabili, e per scegliere confrontò il sesto momento.</p>
+        <p>Oggi si procede a turno, come con i <a href="../strutture/#centri">centri</a>. Con le campane fissate si calcola la responsabilità di ciascun gruppo per ogni granchio. Con le responsabilità fissate ogni campana prende la media e lo scarto dei granchi che le spettano, contati ciascuno per la propria frazione. Il procedimento è noto con la sigla <strong>EM</strong>, dalle parole <i>expectation</i> e <i>maximization</i>, e a ogni giro il costo dei dati diminuisce o resta uguale (<a href="{{fonte:mackay}}">MacKay, § 22.2</a> · <a href="{{fonte:murphy1}}">Murphy, § 21.4.1</a>).</p>
+        {{figura:granchi}}
+        <div class="sheet"><table>
+          <thead><tr><th scope="col">Giri</th><th scope="col">Quota</th><th scope="col">Centri</th><th scope="col">Bit per granchio</th></tr></thead><tbody>
+          <tr><th scope="row">0</th><td>50,0%</td><td>0,6300 e 0,6600</td><td>4,3336</td></tr>
+          <tr><th scope="row">1</th><td>48,1%</td><td>0,6317 e 0,6568</td><td>4,2665</td></tr>
+          <tr><th scope="row">10</th><td>46,7%</td><td>0,6326 e 0,6553</td><td>4,2617</td></tr>
+          <tr><th scope="row">100</th><td>45,0%</td><td>0,6324 e 0,6548</td><td>4,2616</td></tr>
+          <tr><th scope="row">1.000</th><td>43,3%</td><td>0,6317 e 0,6546</td><td>4,2616</td></tr>
+          </tbody></table></div>
+        <p>La soluzione preferita da Pearson aveva una quota del 41,45% e centri a 0,6306 e 0,6547. Senza alcuna macchina era arrivato a un passo da quella trovata qui dopo mille giri. Fra il decimo giro e il millesimo la quota scende di oltre tre punti, mentre il costo diminuisce di appena 0,0002 bit per granchio. I dati distinguono male quelle quote.</p>
+        {{figura:valle}}
+        <details data-depth="3"><summary>Perché il costo scende</summary>
+          <p>Sia L il logaritmo della verosimiglianza e rₙ la responsabilità del gruppo per il dato n. Derivando rispetto al centro si trova</p>
+          <div class="eq">∂L/∂μ = ∑ₙ rₙ (xₙ − μ) / σ²</div>
+          <p>che si annulla quando μ è la media dei dati pesata con le responsabilità. Le responsabilità dipendono però da μ, e per questo occorre ripetere. Se la larghezza di una campana può scendere a zero attorno a un solo dato, l’altezza cresce senza limite e il procedimento va fuori strada (<a href="{{fonte:mackay}}">MacKay, § 22.4</a>).</p>
+        </details>
+      </section>
+      <section id="specie">
+        <h2>Il nome delle campane</h2>
+        <p>Una campana sola costa 4,2999 bit per granchio, due ne costano 4,2616. Su mille granchi il risparmio è di 38,4 bit. Per descrivere la seconda campana servono tre numeri in più, e a questa quantità di dati ciascuno ne vale circa cinque, metà del logaritmo di mille. Restano poco più di 23 bit a favore della miscela (<a href="{{fonte:mackay}}">MacKay, § 28.3</a>).</p>
+        <p>Le due campane descrivono meglio una curva asimmetrica. Pearson vi lesse il segno di due specie. Un’altra famiglia di curve, asimmetrica di natura e con un gruppo solo, è stata provata sugli stessi dati e si adatta peggio della miscela. Al livello dell’1% non viene tuttavia respinta (<a href="{{fonte:granchi}}">Macdonald, esempio dei granchi</a>). Il conto premia la forma. A decidere se nel golfo vivessero due popolazioni poteva servire soltanto un’altra osservazione sugli animali.</p>
+        <p>Anche ammettendo i due gruppi, la fronte di un granchio ne rivela poco. Prima della misura il gruppo vale 0,987 bit. Dopo ne restano in media 0,662. Il contabile annotò lo stesso avvertimento sul fascio delle schede. Le campane avevano quote, centri e larghezze. Per scrivere il nome di una stazione aspettò che un guardiano ne riconoscesse la mano.</p>
+      </section>
+      <section id="verifica">
+        <h2>Esercizi sulle ombre e sulle campane</h2>
+        <div class="quiz" data-hint="Usa il teorema di Pitagora.">
+          <h3>I. Ciò che si perde</h3>
+          <p>Le letture hanno varianza totale 5 e lungo una direzione le ombre ne conservano 2. Quanto vale l’errore quadratico medio?</p>
+          <div class="tools js"><button>2</button><button data-ok>3</button><button>2,5</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Soluzione ragionata</summary><p>La varianza totale si divide fra ombra e scarto, e 5 − 2 = 3. Si veda <a href="#pca">la figura dell’angolo</a>.</p></details>
+        </div>
+        <div class="quiz" data-hint="Che cosa accade a z e a z u se si cambia segno a u?">
+          <h3>II. Il verso opposto</h3>
+          <p>Un neurone si ferma su −u in luogo di u. Che cosa cambia nelle maree ricostruite?</p>
+          <div class="tools js"><button data-ok>Nulla</button><button>Il loro segno</button><button>La varianza conservata</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Soluzione ragionata</summary><p>Cambiano segno sia l’ombra sia la direzione, e il prodotto resta lo stesso. Basta che chi riceve usi il <a href="#oja">medesimo verso</a>.</p></details>
+        </div>
+        <div class="quiz" data-hint="Elimina il fattore comune.">
+          <h3>III. Due altezze uguali</h3>
+          <p>A una certa temperatura le due campane hanno la stessa altezza. La seconda stazione produce tre schede su quattro. Qual è la sua responsabilità?</p>
+          <div class="tools js"><button>1/2</button><button data-ok>3/4</button><button>1</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Soluzione ragionata</summary><p>La temperatura non aggiunge nulla, e resta la <a href="#miscela">quota</a> di partenza.</p></details>
+        </div>
+        <div class="quiz" data-hint="Calcola una media pesata.">
+          <h3>IV. Il nuovo centro</h3>
+          <p>Due schede da 2 e 8 gradi appartengono a un gruppo per 1/4 e per 3/4. Dove si porta il suo centro?</p>
+          <div class="tools js"><button>5</button><button data-ok>6,5</button><button>8</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Soluzione ragionata</summary><p>(2 · 1/4 + 8 · 3/4) / (1/4 + 3/4) = 6,5. È il <a href="#granchi">secondo tempo</a> del procedimento a turno.</p></details>
+        </div>
+        <div class="row js"><output id="score">0 di 4 risolti</output><button id="retry">Ripeti gli esercizi</button></div>
+      </section>
+      <section id="letture">
+        <h2>Un problema e le fonti</h2>
+        <div class="bridge">
+          <h3>L’asse d’autunno</h3>
+          <p>Dopo l’insabbiamento le varianze sono 2,5 al molo e 1 alla diga, la covarianza 1. Verificare che la direzione (2, 1) è un asse principale, trovare quanta varianza conserva e quanta ne perde chi usa ancora la direzione (1, 1).</p>
+          <details><summary>Confronta il ragionamento</summary><p>La tabella porta (2, 1) in (2,5 · 2 + 1, 2 + 1) = (6, 3), cioè tre volte sé stesso. La varianza conservata è 3 su un totale di 3,5, e se ne perde 0,5. Lungo (1, 1)/√2 la varianza è (2,5 + 1 + 2 · 1)/2 = 2,75, e se ne perde 0,75. L’angolo del nuovo asse ha tangente 1/2, circa 26,6 gradi.</p></details>
+          <p><a href="../mathematica/#voce-varianza">Termine nel glossario</a> · <a href="../strutture/#centri">Due operazioni a turno</a> · <a href="../macchina/#gruppi">Sposta i centri</a></p>
+        </div>
+        <h3>Note storiche e letture</h3>
+        <p>I conteggi dei granchi sono quelli pubblicati nel 1894, in ventinove classi larghe 0,004. Il costo in bit usa l’altezza della curva al centro di ogni classe. L’articolo del 1901 è stato consultato soltanto nell’apertura, e i dieci punti provengono da una trascrizione posteriore. Le maree, le aste e le schede sono costruzioni di Eidra. Le maree simulate sono gaussiane, con le varianze indicate nel testo.</p>
+        <ul class="sources">
+          <li><a href="{{fonte:pearson1894}}">K. Pearson · <i>Contributions to the Mathematical Theory of Evolution</i> (1894)</a>. I granchi di Weldon e l’equazione di nono grado.</li>
+          <li><a href="{{fonte:pearson1901}}">K. Pearson · <i>On Lines and Planes of Closest Fit to Systems of Points in Space</i> (1901)</a>. La retta delle distanze perpendicolari.</li>
+          <li><a href="{{fonte:oja1982}}">E. Oja · <i>A Simplified Neuron Model as a Principal Component Analyzer</i> (1982)</a>. La regola con il termine che dimentica.</li>
+          <li><a href="{{fonte:granchi}}">P. Macdonald · I granchi di Karl Pearson</a>. Le quote del 1894 e il confronto con una curva sola.</li>
+          <li><a href="{{fonte:murphy1}}">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. § 20.1 per la PCA, § 21.4 per le miscele.</li>
+          <li><a href="{{fonte:mackay}}">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Capitolo 22 per le miscele, § 28.3 per il prezzo dei parametri.</li>
+          <li><a href="{{fonte:floreano}}">D. Floreano, C. Mattiussi · <i>Bio-Inspired Artificial Intelligence</i></a>. § 3.7.1 per la regola di Oja e le sue estensioni a più neuroni.</li>
+          <li><a href="{{fonte:polyanskiyWu}}">Y. Polyanskiy, Y. Wu · <i>Information Theory: From Coding to Learning</i></a>. § 26.1.2 ed esercizio V.5 per le cifre di un vettore gaussiano.</li>
+        </ul>
+        <p><a href="#inizio">Torna all’inizio</a> · <a href="../#libro">Indice del libro</a></p>
+        <nav class="step-nav" aria-label="Capitoli"><a href="../confini/">01 · Margini, foreste e correzioni</a><a class="button primary" href="../visione/">03 · Come vede una rete</a></nav>
+      </section>
+    </article>
+  </div>

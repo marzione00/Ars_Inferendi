@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { chapters } from '../assets/indice.js';
+import { manuscripts } from '../scripts/atlante/manoscritti.mjs';
 import { traces, entropy } from '../assets/experiments.js';
 import { remainingCards } from '../assets/common/clues.js';
 
@@ -40,7 +41,7 @@ function expressions(html, italian) {
   });
 }
 let matched = 0;
-for (const { path } of chapters) {
+for (const path of [...chapters.map((c) => c.path), ...manuscripts]) {
   const [it, en] = ['', 'en/'].map((prefix) =>
     readFileSync('dist/' + prefix + path + '/index.html', 'utf8'),
   );

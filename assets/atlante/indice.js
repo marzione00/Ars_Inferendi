@@ -29,7 +29,7 @@ export const volumes = [
   {
     path: 'proiezioni',
     title: t('Proiezioni e miscele', 'Projections and mixtures'),
-    labs: ['pca', 'miscela'],
+    labs: ['pca', 'oja', 'miscela'],
   },
   {
     path: 'visione',

@@ -1,7 +1,20 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { initial, network, trainStep, forward } from '../assets/atlante/rete.js';
-import { models } from '../assets/atlante/modelli.js';
+import { manuscripts } from '../scripts/atlante/manoscritti.mjs';
+import {
+  crabs,
+  single,
+  alternate,
+  guess,
+  price,
+  height,
+  printed,
+  drift,
+  digits,
+  kept,
+} from '../scripts/figure/ombre.mjs';
+import { models, train } from '../assets/atlante/modelli.js';
 import { maths } from '../assets/atlante/matematica.js';
 import { volumes, machines } from '../assets/atlante/indice.js';
 import { chapters } from '../assets/indice.js';
@@ -15,7 +28,7 @@ const read = (file) => readFileSync(file, 'utf8');
 const book = (path) => read('dist/' + path + '/index.html');
 const ids = (s) => Array.from(s.matchAll(/\bid="([^"]+)"/g), (m) => m[1]);
 const experiments = { neuroni: network, ...models, ...maths };
-assert.equal(new Set(volumes.flatMap((v) => v.labs)).size, 26);
+assert.equal(new Set(volumes.flatMap((v) => v.labs)).size, 27);
 assert.equal(machines.length, 8);
 for (const [id] of machines) assert.ok(traces[id] || experiments[id]);
 for (const { path } of chapters) {
@@ -27,16 +40,22 @@ for (const { path, labs, title } of volumes) {
   const html = book(path);
   const english = book('en/' + path);
   const eq = (doc) => Array.from(doc.matchAll(/<div class="eq">([^]*?)<\/div>/g), (m) => m[1]);
-  if (path !== 'macchina') assert.deepEqual(eq(html), eq(english));
-  assert.equal((html.match(/data-term=/g) ?? []).length, labs.length);
+  const written = manuscripts.has(path);
+  // Le formule dei manoscritti seguono la notazione locale e sono confrontate in revisione.mjs.
+  if (path !== 'macchina' && !written) assert.deepEqual(eq(html), eq(english));
+  const terms = [html, english].map((s) => (s.match(/data-term=/g) ?? []).length);
+  assert.equal(terms[0], terms[1]);
+  assert.ok(written ? terms[0] >= labs.length : terms[0] === labs.length, path);
   assert.ok(html.includes('<title>' + title + ' · Ars Inferendi</title>'));
   assert.deepEqual(
     [...html.matchAll(/data-lesson="([^"]+)"/g)].map((m) => m[1]),
     labs,
   );
   assert.equal(new Set(ids(html)).size, ids(html).length);
-  assert.equal(exercises[path].length, 4);
-  for (const { prompt, answers, correct, hint, why } of exercises[path]) {
+  assert.equal(Object.hasOwn(exercises, path), !written);
+  assert.equal(html.split('<div class="quiz"').length - 1, 4);
+  if (written) assert.match(html, /class="bridge"/);
+  for (const { prompt, answers, correct, hint, why } of exercises[path] ?? []) {
     assert.equal(new Set(answers).size, 3);
     assert.ok(prompt && answers[correct] && hint && why);
   }
@@ -108,6 +127,45 @@ near(last('diffusione', 0).estimate, 2);
 near(models.diffusione.run(0.2)[2].measures.estimate, 1.6);
 near(models.qlearning.run(0.5)[2].measures.q, 1.875);
 near(last('policy', 2).p, 1 / (1 + Math.exp(-1)));
+// Il neurone di Oja trova l'asse delle maree. Senza freno la lunghezza cresce.
+for (const start of [
+  [1, 0],
+  [0, 1],
+  [-1, 0.2],
+]) {
+  const [a, b] = train(start, 0.01, true, 4000).at(-1);
+  near(Math.abs(a * 2 + b * 2) / Math.hypot(a, b) / Math.SQRT2 / 2, 1, 1e-4);
+  near(Math.hypot(a, b), 1, 0.01);
+}
+near(Math.hypot(...train([1, 0], 0.05, false, 12).at(-1)), 7.997, 1e-3);
+near(kept(45), 4.5);
+near(2 * digits(2.5) - digits(4.5) - digits(0.5), -0.5 * Math.log2(1 - 0.8 ** 2));
+const courses = drift();
+const reach = (rows, angle) => rows.findIndex((r) => Math.abs(r[1] - angle) < 5);
+assert.ok(Math.abs(reach(courses, 45) - 60) < 8);
+assert.ok(Math.abs(reach(courses.slice(600), 26.565) - 50) < 8);
+// Mille granchi. Il costo scende a ogni giro e i valori sono quelli stampati nel quaderno.
+assert.equal(
+  crabs.reduce((a, b) => a + b),
+  1000,
+);
+const spent = (p) => price((x) => height(x, p));
+let previous = Infinity;
+for (let p = guess, k = 0; k < 200; k++, p = alternate(p, 1)) {
+  const now = spent(p);
+  assert.ok(now <= previous + 1e-12);
+  previous = now;
+}
+const pair = alternate(guess, 1000);
+near(pair.q, 0.433, 5e-4);
+near(pair.a, 0.6317, 5e-5);
+near(pair.b, 0.6546, 5e-5);
+near(spent(pair), 4.2616, 5e-5);
+near(spent(printed[0]), 4.2617, 5e-5);
+const alone = price(
+  (x) => Math.exp(-(((x - single.m) / single.s) ** 2) / 2) / (single.s * Math.sqrt(2 * Math.PI)),
+);
+near(1000 * (alone - spent(pair)), 38.4, 0.05);
 console.log(
   'Atlante · ' +
     derivatives +

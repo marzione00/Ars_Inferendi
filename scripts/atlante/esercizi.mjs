@@ -158,60 +158,6 @@ export const exercises = {
       ),
     ),
   ],
-  proiezioni: [
-    quiz(
-      1,
-      t(
-        'Quante coordinate invii per punto sulla retta condivisa?',
-        'How many coordinates do you send per point on the shared line?',
-      ),
-      '0|1|2',
-      t('L’asse è già noto.', 'The axis is known.'),
-      t(
-        'Basta la coordinata con segno lungo l’asse.',
-        'The signed coordinate along the axis suffices.',
-      ),
-    ),
-    quiz(
-      2,
-      t(
-        'Con varianza totale 5 e proiettata 2, quanta ne perdi?',
-        'Total variance is 5, projected variance 2. How much is lost?',
-      ),
-      '2|7|3',
-      t('Usa Pitagora.', 'Use Pythagoras.'),
-      t(
-        'La componente perpendicolare contribuisce 5 − 2 = 3.',
-        'The perpendicular component contributes 5 − 2 = 3.',
-      ),
-    ),
-    quiz(
-      0,
-      t(
-        'Densità uguali e prior di B pari a 3/4. Qual è la sua responsabilità?',
-        'Equal densities and prior weight 3/4 for B. What is its responsibility?',
-      ),
-      '3/4|1/2|1',
-      t('Elimina il fattore comune.', 'Cancel the common factor.'),
-      t(
-        'Il dato è ugualmente plausibile. Le quote restano quelle iniziali.',
-        'The observation is equally plausible. The weights stay at their prior values.',
-      ),
-    ),
-    quiz(
-      1,
-      t(
-        'Posizioni 2 e 8, responsabilità 1/4 e 3/4. Nuovo centro?',
-        'Locations 2 and 8, responsibilities 1/4 and 3/4. New centre?',
-      ),
-      '5|13/2|6',
-      t('Calcola la media pesata.', 'Compute the weighted mean.'),
-      t(
-        'I pesi sommano a uno. Il numeratore è 2/4 + 24/4.',
-        'Weights sum to one. The numerator is 2/4 + 24/4.',
-      ),
-    ),
-  ],
   visione: [
     quiz(
       2,

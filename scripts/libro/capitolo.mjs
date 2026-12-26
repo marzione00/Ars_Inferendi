@@ -9,8 +9,14 @@ import { comparison, studies } from '../confronti.mjs';
 // Le direttive appartengono al manoscritto e sono risolte una volta sola.
 // Il compilatore non cerca punti di inserimento nell'HTML già pubblicato.
 export function chapterPage(chapter, draw) {
+  return manuscript('chapters', chapter, draw);
+}
+// Un quaderno con manoscritto usa le stesse direttive. Il fotogramma fissa il risultato
+// di un laboratorio per chi legge senza JavaScript.
+export const notebookPage = (volume, draw, still) => manuscript('notebooks', volume, draw, still);
+function manuscript(folder, chapter, draw, still) {
   const { path, labs } = chapter;
-  const source = readFileSync('content/chapters/' + path + '/' + lang + '.html', 'utf8');
+  const source = readFileSync('content/' + folder + '/' + path + '/' + lang + '.html', 'utf8');
   const meta = source.match(/^<meta name="description" content="([^"]+)">\n/);
   assert.ok(meta, path + ' · descrizione mancante');
   const nav = linksFor(path);
@@ -29,6 +35,7 @@ export function chapterPage(chapter, draw) {
       notes.push(key);
       return lens(key);
     }
+    if (still && kind === 'fotogramma' && labs.includes(key)) return still(key);
     if (kind === 'fonte' && Object.hasOwn(links, key)) return links[key];
     if (kind === 'confronto' && labs.includes(key) && Object.hasOwn(studies, key))
       return comparison(key, lang);
@@ -42,5 +49,6 @@ export function chapterPage(chapter, draw) {
   assert.ok(seen.has('preferenze'));
   assert.equal(seen.has('misure') && seen.has('indice-misure'), nav.length > 0);
   for (const id of labs) if (Object.hasOwn(studies, id)) assert.ok(seen.has('confronto:' + id), id);
-  return header(chapter, meta[1]) + '\n' + body + '</main>\n' + footer;
+  if (still) for (const id of labs) assert.ok(seen.has('fotogramma:' + id), id);
+  return header(chapter, meta[1], Boolean(still)) + '\n' + body + '</main>\n' + footer;
 }

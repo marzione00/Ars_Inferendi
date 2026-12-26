@@ -119,6 +119,14 @@ L’[articolo di Thompson](https://gwern.net/doc/ai/1997-thompson.pdf) descrive 
 
 I voti dei visitatori, i premi, i costi in ore e la regola che dà 7/8 all’ora letta sull’avviso sono scelti per l’esempio. Il ritorno di Helion-9 usa i dati del capitolo 01, trenta date con il sommario e il nastro 01011.
 
+## Pearson, i granchi e la retta più vicina
+
+Le misure di Weldon, mille granchi e ventitré caratteri nella primavera del 1892, seguono la [voce biografica](https://mathshistory.st-andrews.ac.uk/DNB/Weldon.html) di St Andrews. Le due soluzioni del 1894, la scelta secondo il sesto momento e la larghezza delle classi vengono dall’[articolo di Pearson](https://archive.org/details/philtrans02543681), consultato attraverso un riassunto automatico del testo digitalizzato. Le quote del 41,45% e del 53,28% sono confermate dalla [pagina di Macdonald](https://ms.mcmaster.ca/peter/mix/demex/excrabs.html), che riporta anche il confronto con una curva di Weibull. I ventinove conteggi sono stati letti dal pacchetto R MixtureInf e sommano a mille.
+
+Dell’[articolo del 1901](https://zenodo.org/records/1430636/files/article.pdf) si è veduta soltanto l’apertura. I dieci punti e la retta attribuita a Pearson, con ordinata 5,784 e pendenza −0,54556, provengono dal [codice d’esempio](https://www.astro.rug.nl/software/kapteyn-beta/EXAMPLES/kmpfit_Pearsonsdata.py) della libreria Kapteyn. Il calcolo del quaderno ritrova gli stessi valori.
+
+La regola con il termine che dimentica è nell’[articolo di Oja](https://hasler.ece.gatech.edu/Courses/MachineLearning/FoundationalPapers/Oja_1982.pdf) del 1982, consultato attraverso un riassunto automatico, e in Floreano e Mattiussi, § 3.7.1. La prova sulla diga usa mille neuroni, passo 0,01 e maree gaussiane, seicento prima e seicento dopo il cambiamento. Le due campane partono da centri a 0,63 e 0,66, scarti di 0,015 e quote uguali. Il costo usa l’altezza della curva al centro di ogni classe.
+
 ## Letture di raccordo
 
 Nell’[indice di MacKay](https://www.inference.org.uk/mackay/itila/toc.html) i capitoli 2 e 4 permettono di preparare il passaggio dalle distribuzioni ai codici. I capitoli 8–10 riguardano dipendenza e canali. Per le parti IV e VI si leggano insieme i capitoli 31, 33 e 43, dedicati rispettivamente ai modelli di Ising, ai metodi variazionali e alle macchine di Boltzmann. Il capitolo 41 offre il collegamento con l’apprendimento come inferenza. Per gli sviluppi moderni affiancare i due volumi di Murphy e il lavoro originale del modello discusso.

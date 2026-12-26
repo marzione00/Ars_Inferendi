@@ -85,7 +85,7 @@ for (const { path } of pages) {
             ? 19
             : ['compressione', 'comunicazione'].includes(path)
               ? 11
-              : 'apprendimento strutture generazione testo strati memoria transformer gpt scala assistente'
+              : 'apprendimento strutture generazione testo strati memoria transformer gpt scala assistente proiezioni'
                     .split(' ')
                     .includes(path)
                 ? 10

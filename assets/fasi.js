@@ -59,6 +59,13 @@ const groups = {
     stage(2, 'flow', 'Media', 'Mean'),
     stage(-1, 'lens', 'Stabilità', 'Stability'),
   ],
+  oja: [
+    stage(0, 'dial', 'Inizio', 'Start'),
+    stage(1, 'chip', 'Marea 1', 'Tide 1'),
+    stage(4, 'chip', 'Marea 4', 'Tide 4'),
+    stage(8, 'chip', 'Marea 8', 'Tide 8'),
+    stage(-1, 'lens', 'Marea 16', 'Tide 16'),
+  ],
   grafi: [
     stage(0, 'senses', 'Meteo', 'Weather'),
     stage(1, 'signal', 'Segnale', 'Signal'),

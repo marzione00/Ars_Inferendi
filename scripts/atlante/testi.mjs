@@ -182,46 +182,6 @@ export const lessons = {
       'Differentiating logistic loss in natural logs with respect to F gives p − y. The tree fits its negative. We report cost in bits by dividing by ln 2. With multiple cases a leaf can estimate their mean residual. Training error may fall while error on new fruit rises.',
     ),
   },
-  pca: {
-    title: t('PCA · L’ombra più lunga', 'PCA · The longest shadow'),
-    lead: t(
-      'Per ogni pacco misuri altezza e larghezza e sottrai le medie. Il registro ha spazio per un solo numero per pacco. Proietta i punti su una retta. Il destinatario, che conosce retta e medie, può usare l’ombra come ricostruzione.',
-      'Measure the height and width of each parcel and subtract their means. The log has room for one number per parcel. Project the points onto a line. A recipient who knows the line and means can use each shadow as a reconstruction.',
-    ),
-    try: t(
-      'Passa da 45° a −45°. Guarda le distanze tra punti e ombre.',
-      'Switch from 45° to −45°. Watch the distances between points and shadows.',
-    ),
-    eq: 'z = uᵀx · x̂ = zu · ‖x − x̂‖² = ‖x‖² − z²',
-    math: t(
-      'I punti sono ±(2, 1) e ±(1, 2). Ciascuno ha norma al quadrato cinque. A 45° proietti su u = (1, 1)/√2. Il quadrato dell’ombra vale 9/2, quindi conservi il 90% della varianza totale. L’errore quadratico medio per pacco è 1/2.',
-      'The points are ±(2, 1) and ±(1, 2). Each has squared norm five. At 45° the axis is u = (1, 1)/√2. Each squared projection is 9/2, so you retain 90% of the total variance. Mean squared distance per parcel is 1/2.',
-    ),
-    limit: t(
-      'Per il teorema di Pitagora il residuo è ortogonale alla proiezione. Massimizzare la media di z² equivale a minimizzare la perdita di ricostruzione. La matrice di covarianza ha diagonale 2,5 e termini misti 2. Le direzioni a 45° e −45° ne sono gli assi principali, con autovalori 4,5 e 0,5. Sono le varianze massima e minima. Il 90% della varianza non specifica quanti bit servano per scrivere z.',
-      'The residual is perpendicular to the projection. By Pythagoras, maximizing mean z² minimizes reconstruction loss. The covariance matrix has diagonal entries 2.5 and off-diagonal entries 2. The directions at 45° and −45° are its principal axes, with eigenvalues 4.5 and 0.5. These are the maximum and minimum variances. Retaining 90% of variance says nothing about the bits needed to store z.',
-    ),
-  },
-  miscela: {
-    title: t('Una casa fra due quartieri', 'A house between neighbourhoods'),
-    lead: t(
-      'Sulla strada ci sono due quartieri. Le distanze dei residenti dal centro del proprio quartiere seguono, con segno, una campana gaussiana. Vedendo una casa al chilometro cinque vorresti sapere a quale quartiere appartiene. Una miscela gaussiana lascia aperte entrambe le possibilità.',
-      'Two neighbourhoods lie along a road. Residents’ signed distances from their respective centres follow bell-shaped Gaussian distributions. For a house at kilometre five you would like to know its neighbourhood. A Gaussian mixture keeps both possibilities open.',
-    ),
-    try: t(
-      'Confronta la casa a metà strada con una al chilometro otto.',
-      'Compare a house halfway between the centres with one at kilometre eight.',
-    ),
-    eq: 'rᵦ = πᵦ fᵦ(x) / [πₐ fₐ(x) + πᵦ fᵦ(x)]',
-    math: t(
-      'I centri sono 2 e 8 km, i pesi π sono uguali e la deviazione standard è 2 km. Al chilometro cinque le densità f coincidono. La responsabilità di B è 1/2 e l’incertezza sul quartiere vale un bit. A otto il rapporto A/B scende a exp(−36/8).',
-      'Centres are at 2 and 8 km, weights π are equal and standard deviation is 2 km. At kilometre five both densities f agree. The responsibility of B is 1/2 and neighbourhood uncertainty is one bit. At eight the A/B ratio falls to exp(−36/8).',
-    ),
-    limit: t(
-      'Questo è il passo E dell’algoritmo EM. Nel passo M il nuovo centro di B è la somma delle posizioni pesate per rᵦ divisa per la somma dei pesi di responsabilità. Con uguali varianze che tendono a zero e centri distinti, lontano dai pareggi prevale il centro più vicino. Ritrovi l’assegnazione di K-means.',
-      'This is the E step of EM. In the M step, the new B centre is the sum of positions weighted by rᵦ divided by the sum of responsibilities. With equal variances shrinking to zero and distinct centres, the nearest centre dominates away from ties. This recovers the K-means assignment.',
-    ),
-  },
   cnn: {
     title: t('CNN · Dove finisce l’ombra?', 'CNN · Where does the shadow end?'),
     lead: t(

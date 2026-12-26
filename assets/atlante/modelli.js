@@ -165,18 +165,18 @@ function pca(angle) {
       'dial',
       t('Asse', 'Axis'),
       t(
-        'Ruota la retta dorata attorno alla media dei quattro punti azzurri.',
-        'Rotate the gold line about the mean of the four blue points.',
+        'Ruota la retta dorata attorno al livello medio. I punti azzurri sono le quattro maree.',
+        'Rotate the gold line about the mean level. The blue points are the four tides.',
       ),
       plot,
       'u = (' + fmt(u[0]) + ', ' + fmt(u[1]) + ')',
     ),
     step(
       'lens',
-      t('Proiezione', 'Projection'),
+      t('Ombra', 'Shadow'),
       t(
-        'Le distanze perpendicolari misurano ciò che perdi. Quando due proiezioni coincidono si vede un solo punto dorato.',
-        'Perpendicular distances measure what is lost. Coincident projections appear as one gold dot.',
+        'I tratti perpendicolari sono la parte perduta. Quando due ombre coincidono si vede un solo punto dorato.',
+        'The perpendicular segments are the part lost. When two shadows coincide a single gold dot is seen.',
       ),
       plot + residuals,
       t('Varianza conservata ', 'Variance retained ') +
@@ -187,6 +187,78 @@ function pca(angle) {
     ),
   ];
 }
+// Un neurone lineare legge una marea alla volta. Il freno è il termine −y²w di Oja.
+export const tides = [
+  [2, 1],
+  [1, 2],
+  [-1, -2],
+  [-2, -1],
+];
+export function train(w, eta, brake, count) {
+  const path = [w];
+  for (let k = 0; k < count; k++) {
+    const x = tides[k % 4],
+      y = w[0] * x[0] + w[1] * x[1];
+    w = w.map((v, i) => v + eta * y * (x[i] - (brake ? y * v : 0)));
+    path.push(w);
+  }
+  return path;
+}
+function oja(mode) {
+  const path = train(mode === 2 ? [-1, 0.2] : [1, 0], 0.05, mode !== 1, 16);
+  const norm = ([a, b]) => Math.hypot(a, b);
+  return path.map((w, k) => {
+    const seen = path.slice(0, k + 1);
+    const unit = 88 / Math.max(1.15, ...seen.map(norm));
+    const X = (x) => 150 + unit * x,
+      Y = (y) => 115 - unit * y;
+    const x = tides[(k + 3) % 4];
+    const y = k ? path[k - 1][0] * x[0] + path[k - 1][1] * x[1] : 0;
+    const plot =
+      line(45, 115, 255, 115) +
+      line(150, 10, 150, 220) +
+      '<circle cx="150" cy="115" r="' +
+      unit.toFixed(2) +
+      '" fill="none" stroke="' +
+      M +
+      '" stroke-dasharray="4 4"/>' +
+      seen
+        .slice(1)
+        .map((p, i) => line(X(seen[i][0]), Y(seen[i][1]), X(p[0]), Y(p[1]), C, 2))
+        .join('') +
+      line(150, 115, X(w[0]), Y(w[1]), G, 3) +
+      dot(X(w[0]), Y(w[1]), G, 6) +
+      text(390, 62, k ? 'x = (' + x.join(', ') + ')' : 'x = ?', C, 18) +
+      text(390, 107, k ? 'y = ' + fmt(y) : 'y = ?', C, 18) +
+      text(390, 152, 'w = (' + fmt(w[0]) + ', ' + fmt(w[1]) + ')', G, 18);
+    return step(
+      k ? 'chip' : 'dial',
+      k ? t('Marea ', 'Tide ') + k : t('Partenza', 'Start'),
+      k
+        ? mode === 1
+          ? t(
+              'Il peso cresce verso la marea, in proporzione alla risposta. Il cerchio tratteggiato ha raggio uno e la scala si restringe.',
+              'The weight grows towards the tide, in proportion to the response. The dashed circle has radius one and the scale shrinks.',
+            )
+          : t(
+              'Il peso si sposta verso la marea e perde una parte di sé, proporzionale al quadrato della risposta.',
+              'The weight moves towards the tide and loses a part of itself, proportional to the square of the response.',
+            )
+        : t(
+            'Il neurone comincia da una direzione qualunque. Il cerchio tratteggiato ha raggio uno.',
+            'The neuron begins from any direction. The dashed circle has radius one.',
+          ),
+      plot,
+      t('Lunghezza ', 'Length ') +
+        fmt(norm(w)) +
+        ' · ' +
+        t('direzione ', 'direction ') +
+        fmt((Math.atan2(w[1], w[0]) * 180) / Math.PI, 1) +
+        '°',
+      { w, norm: norm(w) },
+    );
+  });
+}
 function mixture(x) {
   const logits = [2, 8].map((mu) => -((x - mu) ** 2) / 8);
   const r = softmax(logits),
@@ -196,8 +268,8 @@ function mixture(x) {
       'bars',
       t('Densità', 'Density'),
       t(
-        'Confronta le altezze delle due campane nello stesso punto, omettendo il fattore comune.',
-        'Compare both bell heights at the same point, dropping the common factor.',
+        'Leggi l’altezza delle due campane alla temperatura scelta. Il fattore comune è omesso.',
+        'Read the height of the two bells at the temperature chosen. The common factor is left out.',
       ),
       bells({
         means: [2, 8],
@@ -212,8 +284,8 @@ function mixture(x) {
       'coins',
       t('Quote', 'Shares'),
       t(
-        'A priori i gruppi pesano uguale. Normalizza le due altezze per distribuire un caso fra i due gruppi.',
-        'Both groups have equal prior weights. Normalize the two heights to share one observation between them.',
+        'I due gruppi sono supposti ugualmente frequenti. Dividi ciascuna altezza per la loro somma.',
+        'The two groups are taken to be equally frequent. Divide each height by their sum.',
       ),
       bars(['A', 'B'], r, 1, 'P(Z | x)'),
       'P(B | x) = ' + pct(r[1]),
@@ -392,7 +464,18 @@ export const models = {
   foresta: slider(forest, t('Lunghezza', 'Length'), 4, 11, 1, 7, ' cm'),
   boosting: slider(boosting, t('Passo η', 'Step size η'), 0, 2, 0.1, 1),
   pca: slider(pca, t('Angolo', 'Angle'), -90, 90, 5, 45, '°'),
-  miscela: slider(mixture, t('Posizione x', 'Location x'), 0, 10, 0.5, 5, ' km'),
+  oja: {
+    run: oja,
+    control: [
+      t('Regola', 'Rule'),
+      [
+        t('Con il freno', 'With the brake'),
+        t('Senza freno', 'Without a brake'),
+        t('Partenza opposta', 'Opposite start'),
+      ],
+    ],
+  },
+  miscela: slider(mixture, t('Temperatura x', 'Temperature x'), 0, 10, 0.5, 5, ' °C'),
   cnn: slider(scan, t('Colonne scure', 'Dark columns'), 1, 5, 1, 3),
   resnet: slider(residual, t('Fattore k', 'Factor k'), -1, 1, 0.1, 0),
   autoencoder: slider(auto, t('Secondo pixel', 'Second pixel'), 0, 8, 1, 6),

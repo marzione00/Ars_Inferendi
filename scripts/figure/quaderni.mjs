@@ -86,38 +86,6 @@ function margin() {
     label(406, 83, '1', amber)
   );
 }
-function shadows() {
-  return (
-    line(
-      [
-        [79, 207],
-        [633, 32],
-      ],
-      dim,
-      2,
-    ) +
-    repeat(6, (i) => {
-      const x = 123 + i * 90,
-        y = 207 - ((x - 79) * 175) / 554,
-        offset = [-41, 56, -47, 59, -49, 36][i];
-      const a = x + (offset * 175) / 554,
-        b = y + offset;
-      return (
-        line(
-          [
-            [x, y],
-            [a, b],
-          ],
-          copper,
-          2,
-          'stroke-dasharray="4 4"',
-        ) +
-        node(a, b) +
-        node(x, y, false, 5)
-      );
-    })
-  );
-}
 function photo(id) {
   return repeat(3, (i) => {
     const x = 128 + 232 * i,
@@ -250,17 +218,6 @@ export const notebooks = {
       'The central threshold is one unit from each nearest observation. Any displacement shortens one of the distances.',
     ),
     margin,
-  ),
-  pca: figure(
-    t(
-      'Sei punti proiettati perpendicolarmente su una retta.',
-      'Six points projected orthogonally onto a line.',
-    ),
-    t(
-      'Le proiezioni in ocra identificano le ricostruzioni. Il quadrato di ciascuna distanza tratteggiata contribuisce all’errore complessivo.',
-      'Ochre projections show the reconstructions. Each squared dashed distance contributes to total error.',
-    ),
-    shadows,
   ),
   cnn: figure(
     t(

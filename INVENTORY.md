@@ -4,7 +4,7 @@ Generato da `npm run inventory`. Le parti seguono il [progetto del libro](CURRIC
 
 ## Consistenza di una edizione
 
-Le due lingue hanno ciascuna una pagina iniziale, 14 capitoli e 7 percorsi complementari. I testi includono 84 esercizi di capitolo, 21 copertine e 170 figure interne. Ogni edizione offre 56 laboratori del libro e 20 complementari, per un totale di 76 con altrettante schede In bit. I 7 approfondimenti propongono 21 casi riproducibili.
+Le due lingue hanno ciascuna una pagina iniziale, 14 capitoli e 7 percorsi complementari. I testi includono 84 esercizi di capitolo, 21 copertine e 179 figure interne. Ogni edizione offre 56 laboratori del libro e 21 complementari, per un totale di 77 con altrettante schede In bit. I 7 approfondimenti propongono 21 casi riproducibili.
 
 La macchina ripropone bayes, regressione, alberi, gruppi, cnn, attenzione, completa. Il conteggio li include una volta sola. L’identificatore `vettori` indica due lezioni autonome, sugli embedding in `strati` e sulle matrici in `mathematica`. Per i rimandi si usa la coppia pagina e identificatore.
 
@@ -41,7 +41,7 @@ I confronti statici derivati dalle simulazioni riguardano bayes, mutua, teste, a
 | [Imparare dagli errori](https://marzione00.github.io/Ars_Inferendi/apprendimento/) · [EN](https://marzione00.github.io/Ars_Inferendi/en/apprendimento/) | regressione, classificazione | meridiano, zeri, sere, quadrati, passi, calma, cubica, schede, sigmoide, campana | — |
 | [Dividere e raggruppare](https://marzione00.github.io/Ars_Inferendi/strutture/) · [EN](https://marzione00.github.io/Ars_Inferendi/en/strutture/) | alberi, gruppi | quanti, soglie, guadagni, albero, caso, coppie, baricentro, alternanza, stabili, scala | — |
 | [Margini, foreste e correzioni](https://marzione00.github.io/Ars_Inferendi/confini/) · [EN](https://marzione00.github.io/Ars_Inferendi/en/confini/) | svm, foresta, boosting | svm | — |
-| [Proiezioni e miscele](https://marzione00.github.io/Ars_Inferendi/proiezioni/) · [EN](https://marzione00.github.io/Ars_Inferendi/en/proiezioni/) | pca, miscela | pca | — |
+| [Proiezioni e miscele](https://marzione00.github.io/Ars_Inferendi/proiezioni/) · [EN](https://marzione00.github.io/Ars_Inferendi/en/proiezioni/) | pca, oja, miscela | aste, ombre, angolo, rette, cambio, freno, deriva, stazioni, granchi, valle | — |
 
 ### 6 · Reti e modelli generativi
 

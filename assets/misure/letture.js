@@ -751,22 +751,33 @@ const notes = {
     ['8', '20'],
     [
       'La direzione più variabile è la più utile?',
-      'Immagina che il colore della classe dipenda solo dal segno della coordinata corta, indipendente da quella lunga. Se i segni sono equi, tenere solo l’asse lungo perde un intero bit sulla classe.',
+      'Un’asta guasta si riconosca soltanto dal segno della differenza fra le due letture, con segni ugualmente frequenti e indipendenti dal livello. La somma conserva il 90% della varianza e nemmeno un bit sul guasto. Il bit intero si trova nella direzione che si era scartata.',
     ],
     [
-      'Is the most variable direction most useful?',
-      'Let the class colour depend only on the short coordinate’s sign, independent of the long one. With fair signs, keeping just the long axis loses a whole bit about class.',
+      'Is the most variable direction the most useful?',
+      'Let a faulty gauge be recognised only by the sign of the difference between the two readings, with signs equally frequent and independent of the level. The sum keeps 90% of the variance and not a single bit about the fault. The whole bit lies in the direction that was discarded.',
+    ],
+  ),
+  oja: note(
+    [null, '20'],
+    [
+      'Quanti bit occorrono per dire l’asse?',
+      'L’ombra ha lo stesso significato per chi scrive e per chi legge soltanto se entrambi conoscono l’asse. Con 720 posizioni equiprobabili, una ogni mezzo grado sull’intero giro, costa 9,492 bit una volta per tutte. Se il neurone cambia direzione a ogni marea la spesa si ripete, a meno che il gemello non riceva le stesse maree.',
+    ],
+    [
+      'How many bits does it take to state the axis?',
+      'The shadow means the same to writer and reader only if both know the axis. With 720 equally likely positions, half a degree apart over the full turn, it costs 9.492 bits once and for all. If the neuron changes direction at every tide the expense is repeated, unless its twin receives the same tides.',
     ],
   ),
   miscela: note(
     ['22', '21'],
     [
       'Quanto è incerta l’assegnazione?',
-      'Una responsabilità di 1/2 per ciascun quartiere lascia un bit di dubbio. Con 90% contro 10% ne restano 0,469. La media su tutte le case misura l’incertezza condizionata del modello.',
+      'A 5 gradi le due stazioni hanno un mezzo ciascuna e resta un bit di dubbio. A 7 gradi la seconda ha il 95,3% e il dubbio scende a 0,275 bit. La media su tutte le schede misura l’incertezza che la temperatura non toglie.',
     ],
     [
-      'How uncertain is assignment?',
-      'Responsibility of 1/2 for each district leaves one bit of doubt. At 90% versus 10%, 0.469 bits remain. Averaging over homes measures conditional uncertainty under the model.',
+      'How uncertain is the assignment?',
+      'At 5 degrees the two stations have one half each and one bit of doubt remains. At 7 degrees the second has 95.3% and the doubt falls to 0.275 bits. The mean over all the cards measures the uncertainty that temperature does not remove.',
     ],
   ),
   cnn: note(

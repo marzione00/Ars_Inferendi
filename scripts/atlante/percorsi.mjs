@@ -117,48 +117,6 @@ export const guides = {
       ],
     ],
   },
-  proiezioni: {
-    ask: t(
-      'Che cosa perdi riducendo due misure a una?',
-      'What gets lost when two measurements become one?',
-    ),
-    lead: t(
-      'Un corriere tiene due registri. Nel primo descrive le dimensioni dei pacchi. Nel secondo registra la posizione delle case. Ridurre le coordinate dei pacchi e stimare il quartiere di ogni casa richiedono due idee diverse di somiglianza.',
-      'A courier keeps two records. One describes parcel dimensions. The other records house locations. Reducing the parcel coordinates and estimating each house’s neighbourhood require two different notions of similarity.',
-    ),
-    caption: ['x → uᵀx', 'x → P(Z | x)'],
-    related: [
-      ['strutture/#centri', 'K-means'],
-      ['macchina/#gruppi', t('Sposta i centri', 'Move the centres')],
-      ['mathematica/#vettori', t('Vettori', 'Vectors')],
-    ],
-    sources: [
-      [
-        'mml',
-        'Deisenroth, Faisal & Ong · 10–11',
-        t(
-          'Confronta la derivazione geometrica della PCA con il modello probabilistico delle miscele.',
-          'Compare geometric PCA with the probabilistic mixture model.',
-        ),
-      ],
-      [
-        'pca',
-        'scikit-learn · PCA',
-        t(
-          'Controlla come si centrano le variabili e si misura la varianza spiegata.',
-          'Check feature centering and explained variance.',
-        ),
-      ],
-      [
-        'gauss',
-        'scikit-learn · Gaussian mixtures',
-        t(
-          'Esplora la forma delle componenti al variare della covarianza.',
-          'Explore how covariance changes component shapes.',
-        ),
-      ],
-    ],
-  },
   visione: {
     ask: t(
       'Come riconosci un bordo quando cambia posizione?',

@@ -1,6 +1,8 @@
 import { notebookArt } from '../figure/indice.mjs';
 import { lens } from '../../assets/misure/letture.js';
 import { tour } from '../../assets/misure/percorsi.js';
+import { notebookPage } from '../libro/capitolo.mjs';
+import { manuscripts } from './manoscritti.mjs';
 import { linksFor, sectionsFor } from './approfondimenti.mjs';
 import { header, prefs, footer } from '../libro/pagina.mjs';
 import { localize as t } from '../../assets/i18n/locale.js';
@@ -27,12 +29,17 @@ const custom = { ...maths, ...models, neuroni: network };
 const name = (id) => lessons[id]?.title ?? machines.find((m) => m[0] === id)[1];
 const nextLink = (url, title) => `<a href="../${url}">${title}</a>`;
 
+function still(id) {
+  const [, options, max, , start] = custom[id].control;
+  return frame(custom[id].run(Array.isArray(options) ? (max ?? 0) : start).at(-1));
+}
+const frame = ({ name, body, diagram, calc }) =>
+  `<div class="still"><p>${t('Esempio iniziale · ultimo passo', 'Default example · final step')}</p><svg role="img" aria-label="${escape(name + ' · ' + body).replaceAll('"', '&quot;')}" viewBox="0 0 520 230">${diagram}</svg><p>${escape(calc)}</p></div>`;
 function panel(id) {
   const experiment = custom[id];
   const [, options, max, , start] = experiment?.control ?? settings[id];
   const value = Array.isArray(options) ? (max ?? 0) : start;
   const frames = experiment ? experiment.run(value) : traces[id](value, 1);
-  const still = frames.at(-1);
   const register =
     id === 'neuroni'
       ? `<div class="register js">
@@ -43,7 +50,7 @@ function panel(id) {
       : '';
   return `<figure class="panel lab" data-lesson="${id}">
  <div class="strip">${t('Esperimento', 'Experiment')} <span class="position"></span></div>
- <div class="still"><p>${t('Esempio iniziale · ultimo passo', 'Default example · final step')}</p><svg role="img" aria-label="${escape(still.name + ' · ' + still.body).replaceAll('"', '&quot;')}" viewBox="0 0 520 230">${still.diagram}</svg><p>${escape(still.calc)}</p></div>
+ ${frame(frames.at(-1))}
  <div class="playground js"></div>${register}
  <figcaption>${lessons[id]?.try ?? original[id]?.try ?? t('Cambia l’esito y e confronta i segni dei gradienti al quinto passo. Ogni modifica ripete il calcolo dai sei pesi iniziali.', 'Switch the outcome y and compare gradient signs at step five. Each change repeats the calculation from the six initial weights.')}</figcaption>
  </figure>`;
@@ -90,8 +97,6 @@ const terms = {
   svm: 'margine',
   foresta: 'varianza',
   boosting: 'sigmoide',
-  pca: 'varianza',
-  miscela: 'densita',
   cnn: 'vettore',
   resnet: 'jacobiana',
   autoencoder: 'mse',
@@ -188,6 +193,11 @@ function grade(path) {
 
 export function renderPage(volume, i, draw) {
   const { path, title, labs } = volume;
+  if (manuscripts.has(path))
+    return {
+      [root + path + '/index.html']: notebookPage(volume, draw, still),
+      [root + path + '/tavola.svg']: cover(volume),
+    };
   const guide = guides[path];
   const machinePage = path === 'macchina',
     mathPage = path === 'mathematica';

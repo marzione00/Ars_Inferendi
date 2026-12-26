@@ -40,7 +40,7 @@ for (const edition of ['', 'en/']) {
       assert.ok(html.includes('data-deep="' + id + '"'));
     }
   }
-  assert.equal(n + 1, 76); // La rete a sei pesi si trova nella macchina.
+  assert.equal(n + 1, 77); // La rete a sei pesi si trova nella macchina.
 }
 assert.deepEqual(
   routes.map((r) => r[1]),
@@ -176,5 +176,5 @@ for (let b = 2; b <= 8; b++) {
   if (b === 3) assert.ok(delta < 0);
 }
 console.log(
-  'Misure · 76 schede, 7 esperimenti, 21 confronti, costi, gradienti e posteriori verificati.',
+  'Misure · 77 schede, 7 esperimenti, 21 confronti, costi, gradienti e posteriori verificati.',
 );

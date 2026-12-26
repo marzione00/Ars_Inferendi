@@ -9,6 +9,7 @@ Il libro ha due edizioni statiche. Un capitolo ha un indirizzo stabile, due mano
 | Ordine pubblico, titoli e laboratori | `assets/indice.js`, `assets/atlante/indice.js` | Percorsi e indirizzi delle due edizioni |
 | Home e selettore dei laboratori | `index.html`, `en/index.html`, `assets/app.js` | Due ingressi autonomi |
 | Corpo dei capitoli | `content/chapters/<percorso>/it.html` e `en.html` | Prosa, formule, esercizi e rimandi in posizione |
+| Corpo dei quaderni riscritti | `content/notebooks/<percorso>/it.html` e `en.html` | Le stesse direttive, con `{{fotogramma:…}}` per ogni laboratorio. L’elenco è in `scripts/atlante/manoscritti.mjs` |
 | Macchina, Mathematica e quaderni | `scripts/atlante/` | Pagine costruite da sezioni, guide ed esercizi |
 | Cornice delle pagine di lettura | `scripts/libro/pagina.mjs` | Metadati, stili, navigazione, preferenze, licenza |
 | Calcoli e interazione | `assets/` e `informazione/` | Risultati numerici e controlli locali |

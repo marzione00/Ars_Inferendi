@@ -29,7 +29,7 @@ Le revisioni successive conserveranno questa regola di lavoro. Si sostituiscono 
 
 ## Stato dei capitoli e programma dei quaderni
 
-I capitoli 01–14 sono stati riscritti e rinviano ai libri nel punto in cui se ne adopera un risultato. Ciascuno raccoglie la difficoltà lasciata aperta dal precedente, e l’ultimo ritorna alla data chiesta dai delegati nel primo. Restano da rifare i quaderni. Ogni riscrittura comprende l’edizione italiana, quella inglese e le figure, e conserva i laboratori con i loro identificatori.
+I capitoli 01–14 sono stati riscritti e rinviano ai libri nel punto in cui se ne adopera un risultato. Ciascuno raccoglie la difficoltà lasciata aperta dal precedente, e l’ultimo ritorna alla data chiesta dai delegati nel primo. Dei quaderni è stato riscritto «Proiezioni». Restano gli altri quattro e «Selezione», nuovo. Ogni riscrittura comprende l’edizione italiana, quella inglese e le figure, e conserva i laboratori con i loro identificatori.
 
 ### L’uso dei libri
 
@@ -61,7 +61,6 @@ Per le posizioni rotanti, le query raggruppate, la cache, LoRA, DPO, il recupero
 | Quaderno | Da rafforzare | Letture |
 | --- | --- | --- |
 | Confini | Margine, voto fra alberi e correzione degli scarti | M1, §§ 17.3, 18.4 e 18.5.5 |
-| Proiezioni | La regola di Oja, con cui un neurone trova la prima componente principale | M1, §§ 20.1 e 21.4 · MacKay, § 22.2 · FM, § 3.7.1 |
 | Visione | I campi recettivi nella corteccia e nella rete | M1, §§ 14.2.1 e 14.3.4 · FM, §§ 3.5 e 3.7.2 |
 | Sintesi | Il gioco fra generatore e giudice accanto alla coevoluzione competitiva, come confronto dell’autore | M2, §§ 21.2, 25.2 e 26.3 · FM, § 7.6.3 |
 | Azioni | Il merito di una scelta quando il premio arriva tardi | M2, §§ 35.2.5 e 35.3.2 · FM, §§ 3.9 e 6.6.1 |
@@ -69,10 +68,14 @@ Per le posizioni rotanti, le query raggruppate, la cache, LoRA, DPO, il recupero
 
 Il nuovo quaderno segue «Azioni». Una popolazione di stringhe binarie viene selezionata e mutata. Il lettore regola la mutazione e confronta tre curve, l’idoneità media, l’entropia di ciascuna posizione e i bit acquisiti. Nel modello di MacKay i bit crescono circa due volte più in fretta dell’idoneità, e la simulazione deve ritrovare questo rapporto prima della pubblicazione.
 
+### Il primo quaderno riscritto
+
+Il testo di «Proiezioni» si trova in `content/notebooks`, una pagina per lingua, e adopera le direttive dei capitoli. L’elenco dei quaderni riscritti è in `scripts/atlante/manoscritti.mjs`. Vi si trovano la regola di Oja con un laboratorio proprio, il risparmio in cifre dovuto alla rotazione e i granchi di Pearson ricalcolati a turno. Letture · M1, §§ 20.1 e 21.4 · MacKay, §§ 22.2, 22.4 e 28.3 · FM, § 3.7.1 · PW, § 26.1.2.
+
 ### Ordine di lavoro
 
-1. «Proiezioni», per la regola di Oja.
-2. «Confini», «Visione», «Sintesi» e «Azioni».
+1. «Confini».
+2. «Visione», «Sintesi» e «Azioni».
 3. «Selezione», dopo aver ritrovato con la simulazione il rapporto indicato da MacKay.
 4. Una rilettura continua dei quattordici capitoli, per i rimandi e le ripetizioni.
 
