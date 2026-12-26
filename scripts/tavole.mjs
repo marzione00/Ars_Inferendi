@@ -903,7 +903,7 @@ function library() {
 }
 // Il molo a forma di T, con i due depositi e la casa del registro.
 function wharf() {
-  const p = plane(371, 176, 1.05);
+  const p = plane(366, 186, 0.95);
   const wave = (x, y) =>
     line(
       range(9, 7).map((v, i) => [x + v, y + (i % 2 ? 4 : 0)]),
@@ -959,9 +959,9 @@ function wharf() {
     );
   return (
     s +
-    tag(528, 52, 'Levante', ice, [[444, 60]]) +
-    tag(98, 236, 'Ponente', ice, [[146, 196]]) +
-    tag(578, 212, 'Registro', amber, [[512, 222]])
+    tag(508, 72, 'Levante', ice, [[432, 81]]) +
+    tag(112, 240, 'Ponente', ice, [[162, 204]]) +
+    tag(556, 218, 'Registro', amber, [[494, 228]])
   );
 }
 const plates = {
