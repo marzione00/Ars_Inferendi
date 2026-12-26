@@ -30,27 +30,27 @@ export const copy = {
   rightP: localize('a destra · P', 'right · P'),
   leftPredictionM: localize('Previsione a sinistra · M', 'Left prediction · M'),
   lengthThreshold: localize('Soglia di lunghezza', 'Length threshold'),
-  minSlope: localize(' min² · Pendenza ', ' min² · Slope '),
-  minLoss: localize(' min · Perdita ', ' min · Loss '),
+  slope: localize(' · Pendenza ', ' · Slope '),
+  loss: localize(' cifre · Perdita ', ' digits · Loss '),
   prediction: localize('Previsione ', 'Prediction '),
   theAmberStraightRisesToThe: localize(
     'La retta ambra sale verso destra. Per ridurre la perdita diminuisci il peso.',
-    'The amber straight rises to the right. To reduce the loss decrease the weight.',
+    'The amber line rises to the right. To reduce the loss, decrease the weight.',
   ),
   theAmberStraightDownToThe: localize(
     'La retta ambra scende verso destra. Per ridurre la perdita aumenta il peso.',
-    'The amber straight down to the right. To reduce the loss increases the weight.',
+    'The amber line falls to the right. To reduce the loss, increase the weight.',
   ),
-  theTangentIsHorizontalThisOrder: localize(
-    'La tangente è orizzontale. Questo ordine è previsto esattamente.',
-    'The tangent is horizontal. This order is expected exactly.',
+  theTangentIsHorizontalThisEvening: localize(
+    'La tangente è orizzontale. Questa sera è prevista esattamente.',
+    'The tangent is horizontal. This evening is predicted exactly.',
   ),
   onTheHorizontalAxisTheWeight: localize(
-    'Sull’asse orizzontale il peso in minuti per pacco. ',
-    'On the horizontal axis the weight in minutes per package. ',
+    'Sull’asse orizzontale il peso, in cifre alterate per grado di vento. ',
+    'On the horizontal axis the weight, in altered digits per degree of wind. ',
   ),
-  lossInMin: localize('Perdita in min²', 'Loss in min²'),
-  minutesPerParcel: localize('Minuti per pacco', 'Minutes per parcel'),
+  lossOfTheEvening: localize('Perdita', 'Loss'),
+  digitsPerDegree: localize('Cifre per grado', 'Digits per degree'),
   vote: localize('% · Voto ', '% · Vote '),
   oneCopy: localize('Una copia ', 'One copy '),
   directVotingAmplifiesErrors: localize(

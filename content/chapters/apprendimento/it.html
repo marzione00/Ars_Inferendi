@@ -1,15 +1,15 @@
-<meta name="description" content="Come fa un numero a imparare dai propri errori? Al banco delle spedizioni si prevedono i minuti necessari per preparare un ordine. Nella scatola delle biglie si prevede un colore. Seguiamo la stessa correzione in due problemi con unità di misura diverse.">
+<meta name="description" content="Gli errori di una linea telegrafica e la forza del vento. Dai minimi quadrati di Legendre alla correzione di un peso, alla probabilità di perdere una scheda e alla campana di Gauss.">
 <header class="cover">
     <div>
       <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; Capitolo 05</p>
       <h1>Imparare<br><em>dagli errori</em></h1>
-      <p class="ask">Come fa un numero a imparare dai propri errori?</p>
-      <p class="lead">Al banco delle spedizioni si prevedono i minuti necessari per preparare un ordine. Nella scatola delle biglie si prevede un colore. Seguiamo la stessa correzione in due problemi con unità di misura diverse.</p>
+      <p class="ask">Gli annali di Mneme · La forza del vento</p>
+      <p class="lead">Per un anno la vedetta di Nereide-7 aveva annotato la forza del vento e il contabile le cifre corrette nelle schede del faro. Accostate sul medesimo tavolo, le due colonne sembravano salire insieme. Nessuna regola semplice le metteva però d’accordo in tutte le sere.</p>
       <div class="tools"><a class="button primary" href="#lettura">Inizia a leggere</a><a class="button" href="#laboratorio">Vai al laboratorio</a></div>
     </div>
     <figure class="clima">
-      <img src="tavola.svg" width="640" height="286" alt="Un banco con pacchi e orologio per misurare i tempi. Accanto, una scatola contiene otto biglie blu e due gialle.">
-      <figcaption><div><strong>Regressione</strong><span>Una durata in minuti</span></div><div><strong>Classificazione</strong><span>Una probabilità per colore</span></div></figcaption>
+      <img src="tavola.svg" width="640" height="286" alt="Un anemometro a coppe misura il vento accanto alla linea. Su un ripiano si trovano otto schede azzurre e due color ambra.">
+      <figcaption><div><strong>Regressione</strong><span>Cifre alterate su cento</span></div><div><strong>Classificazione</strong><span>Schede salve e perdute</span></div></figcaption>
     </figure>
   </header>
   <div class="reading-grid">
@@ -17,14 +17,18 @@
       <details class="index" open>
         <summary><span class="long-title">In questo capitolo</span><span class="short-title">Indice</span></summary>
         <nav aria-label="Indice">
-          <a href="#lettura">Un ritardo di quattro minuti</a>
-          <a href="#perdita">Quanto ci costa sbagliare?</a>
-          <a href="#pendenza">In che direzione muovere la retta?</a>
-          <a href="#laboratorio">Un ordine alla volta</a>
-          <a href="#colore">Quando la risposta è un colore</a>
-          <a href="#fiducia">Allenare la fiducia</a>
-          <a href="#unita">Dai minuti ai bit</a>
-          <a href="#verifica">Metti alla prova le idee</a>
+          <a href="#lettura">Le misure del meridiano</a>
+          <a href="#registro">Cento zeri al tramonto</a>
+          <a href="#perdita">Il prezzo di uno scarto</a>
+          <a href="#pendenza">La valle di una sera</a>
+          <a href="#laboratorio">Una correzione per sera</a>
+          <a href="#calma">La sera senza vento</a>
+          <a href="#prova">Le sere successive</a>
+          <a href="#colore">Schede salve e perdute</a>
+          <a href="#fiducia">Il peso di una fiducia</a>
+          <a href="#vento">Un grado di vento in bit</a>
+          <a href="#unita">La campana di Gauss</a>
+          <a href="#verifica">Esercizi</a>
           <a href="../mathematica/">Mathematica</a>
           <a href="../mathematica/#glossario">Glossario</a>
           <a href="#letture">Per approfondire</a>
@@ -36,150 +40,247 @@
       <noscript><p>Puoi leggere il testo, le formule e le soluzioni anche senza JavaScript. Per muovere i diagrammi e avviare gli esperimenti, attivalo nel browser.</p></noscript>
 
       <section id="lettura">
-        <h2>Un ritardo di quattro minuti</h2>
-        <p>Il primo giorno di lavoro al magazzino ti chiedono quando sarà pronto un ordine. Hai due scatole da chiudere. Calcoli un minuto per scatola e prometti di consegnarle fra due minuti. Il corriere torna puntuale, ma tu stai ancora cercando la seconda etichetta. Alla fine di minuti ne sono serviti sei.</p>
-        <p>Per il prossimo ordine puoi modificare la stima del tempo per pacco. Potresti anche aggiungere un tempo fisso per accendere la stampante o distinguere gli imballaggi fragili. Sono decisioni sul <strong>modello</strong>, cioè sulle relazioni che gli permetti di rappresentare. Iniziamo con una sola quantità regolabile.</p>
-        <p>Chiamiamo <i>x</i> il numero di pacchi e <i>w</i> i minuti che pensiamo di impiegare per ciascuno. La previsione è il loro prodotto. Il valore di <i>w</i> sarà il nostro <strong>parametro</strong>. Possiamo sbagliare e poi correggerlo senza riscrivere il programma.</p>
-        <div class="formula-box"><div class="eq"><button type="button" data-term="La y con il cappello indica la durata prevista. La y senza cappello sarà la durata misurata.">ŷ</button> = <button type="button" data-term="Il parametro da apprendere, misurato in minuti per pacco.">w</button> × <button type="button" data-term="Il dato di ingresso, qui il numero di pacchi dell’ordine.">x</button></div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
-        <p>La formula disegna una retta che passa per l’origine. Il punto a zero pacchi ha sempre durata zero. Puoi ruotare la retta cambiando <i>w</i>, ma non puoi alzarla tutta di due minuti. Vale la pena ricordare questa limitazione prima di attribuire ogni errore al metodo di addestramento.</p>
+        <h2>Le misure del meridiano</h2>
+        <p>Nel marzo del 1805 Adrien-Marie Legendre aggiunse un’appendice al suo lavoro sulle orbite delle comete. Vi esponeva un modo di trarre un risultato da osservazioni in disaccordo fra loro. Nelle questioni di fisica e di astronomia le equazioni sono quasi sempre più numerose delle incognite. Ogni misura, presa da sola, imporrebbe alle grandezze cercate un certo valore, e nessun valore le soddisfa tutte.</p>
+        <p>L’esempio era il meridiano di Francia. Jean-Baptiste Delambre e Pierre Méchain ne avevano misurato quattro archi consecutivi, da Dunkerque a Montjouy, presso Barcellona. Se la Terra fosse un ellissoide perfetto, una sola formula legherebbe la lunghezza di ciascun arco alle latitudini dei suoi estremi. Con i dati raccolti le equazioni si contraddicevano. Legendre attribuì a ogni latitudine un piccolo errore e si chiese come ripartirlo.</p>
+        {{figura:meridiano}}
+        <p>Una ripartizione a piacere avrebbe favorito una stazione a danno di un’altra. Il criterio proposto fu di rendere minima la somma dei quadrati degli errori. Si stabilisce così, a giudizio di Legendre, una specie di equilibrio, nel quale gli errori estremi non possono prevalere. Il conto conduce a tante equazioni quante sono le incognite. Il procedimento ricevette nella stessa appendice il nome di metodo dei <strong>minimi quadrati</strong>. La media aritmetica, adoperata da tempo dagli osservatori, ne risultava un caso particolare.</p>
+        <p>Il contabile di Mneme si sarebbe accontentato di sapere, in base al vento, quante cifre la linea del faro gli avrebbe guastato la sera successiva. Le sue misure andavano d’accordo quanto quelle del meridiano.</p>
+      </section>
+      <section id="registro">
+        <h2>Cento zeri al tramonto</h2>
+        <p>Il registro delle <a href="../comunicazione/#limiti">schede riparate</a> si rivelò presto inadatto allo scopo. Quando in una scheda si invertivano due cifre, il metodo di Hamming poteva indicare una terza posizione, e il contabile annotava come corretta una cifra che era giunta sana. Nelle sere di vento, in cui i doppi errori erano più frequenti, la colonna contava male proprio ciò che avrebbe dovuto misurare.</p>
+        <p>La vedetta propose di sacrificare qualche istante al tramonto. Dal faro sarebbero partiti cento zeri, concordati una volta per tutte. Ogni uno ricevuto a Mneme sarebbe stato un’alterazione. Alla stessa ora si sarebbe letta la forza del vento sulla scala del faro, graduata da zero a dieci.</p>
+        {{figura:zeri}}
+        <p>Le prime quattro sere diedero questi risultati.</p>
+        <div class="sheet"><table>
+          <thead><tr><th scope="col">Sera</th><th scope="col">Forza del vento</th><th scope="col">Cifre alterate su cento</th></tr></thead><tbody>
+          <tr><th scope="row">Prima</th><td>2</td><td>6</td></tr>
+          <tr><th scope="row">Seconda</th><td>4</td><td>8</td></tr>
+          <tr><th scope="row">Terza</th><td>3</td><td>5</td></tr>
+          <tr><th scope="row">Quarta</th><td>1</td><td>3</td></tr>
+        </tbody></table></div>
+        <p>Indichiamo con <i>x</i> la forza del vento e con <i>y</i> il numero delle cifre alterate. Il contabile cominciò dall’ipotesi più semplice, che ogni grado di vento ne guastasse sempre lo stesso numero. Chiamiamo <i>w</i> questo numero. È un <strong>parametro</strong>, detto anche peso. Lo si può cambiare senza toccare la forma della regola.</p>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="Il numero di cifre alterate che la regola prevede. Il segno sopra la lettera distingue la previsione dal conteggio y.">ŷ</button> = <button type="button" data-term="Il parametro da stabilire, in cifre alterate per grado di vento.">w</button> × <button type="button" data-term="La forza del vento letta al faro.">x</button></div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
+        <p>Sulla carta quadrettata la regola è una retta che parte dall’origine, e il peso ne stabilisce l’inclinazione. Il contabile provò con una cifra per grado. Per la prima sera la previsione era di due cifre e ne erano state contate sei. Anche nelle altre tre sere la retta passava troppo in basso.</p>
+        {{figura:sere}}
       </section>
       <section id="perdita">
-        <h2>Quanto ci costa sbagliare?</h2>
-        <p>Per misurare lo scarto facciamo previsione meno osservazione. Due minuti meno sei danno −4 minuti. Il segno indica che abbiamo sottostimato il lavoro. Se il secondo ordine avesse uno scarto di +4, una media ingenua degli scarti darebbe zero anche se nessun ordine è stato pronto all’ora promessa.</p>
-        {{figura:scatole}}
-        <p>Definiamo allora una <strong>perdita</strong>, un numero che penalizza le previsioni imprecise. Scegliamo metà del quadrato dello scarto. È sempre positiva o nulla. Un errore di quattro minuti costa quattro volte un errore di due minuti. Il fattore metà ci risparmierà un due quando calcoleremo la derivata.</p>
+        <h2>Il prezzo di uno scarto</h2>
+        <p>Chiamiamo <strong>scarto</strong> la previsione meno il conteggio. Per la prima sera vale 2 − 6 = −4, e il segno avverte che la regola ha promesso troppo poco. Al contabile parve naturale cercare il peso per il quale la somma degli scarti fosse nulla. Lo trovò in 2,2 cifre per grado. Gli scarti delle quattro sere erano allora −1,6, +0,8, +1,6 e −0,8. La somma tornava, e nessuna delle quattro previsioni era esatta.</p>
+        <p>Perché gli errori di segno opposto non si nascondano a vicenda si può prendere il quadrato di ciascuno. La quantità che ne risulta, un numero che cresce con l’errore, si chiama <strong>perdita</strong>. Prenderemo metà del quadrato, poiché il fattore un mezzo semplificherà un conto. Ecco la perdita della prima sera per alcuni valori del peso.</p>
         <div class="sheet"><table>
-          <tr><th scope="col">Previsione</th><th scope="col">Misura</th><th scope="col">Scarto</th><th scope="col">Perdita</th></tr>
-          <tr><th scope="row">2 min</th><td>6 min</td><td>−4 min</td><td>8 min²</td></tr>
-          <tr><th scope="row">4 min</th><td>6 min</td><td>−2 min</td><td>2 min²</td></tr>
-          <tr><th scope="row">6 min</th><td>6 min</td><td>0 min</td><td>0 min²</td></tr>
-          <tr><th scope="row">8 min</th><td>6 min</td><td>+2 min</td><td>2 min²</td></tr>
-        </table></div>
-        <p>Se ritardare un corriere fosse molto più grave che farlo aspettare in anticipo sul giro successivo, potremmo desiderare penalità diverse nei due versi. La scelta di come misurare l’errore è parte del problema che vogliamo risolvere.</p>
+          <thead><tr><th scope="col">Peso</th><th scope="col">Previsione</th><th scope="col">Scarto</th><th scope="col">Perdita</th></tr></thead><tbody>
+          <tr><th scope="row">1</th><td>2</td><td>−4</td><td>8</td></tr>
+          <tr><th scope="row">2</th><td>4</td><td>−2</td><td>2</td></tr>
+          <tr><th scope="row">3</th><td>6</td><td>0</td><td>0</td></tr>
+          <tr><th scope="row">4</th><td>8</td><td>+2</td><td>2</td></tr>
+        </tbody></table></div>
+        <p>Dimezzando lo scarto la perdita si riduce a un quarto. Con questa misura il contabile avrebbe accettato volentieri quattro piccoli errori pur di evitarne uno grande, come i geodeti del meridiano. Una sirena che suona a vuoto e una che tace possono avere conseguenze assai diverse. In quel caso si adotterebbe una perdita che distingua i due versi.</p>
+        {{figura:quadrati}}
+        <details data-depth="3"><summary>Gli scarti presi senza segno</summary>
+          <p>Un altro modo di impedire le compensazioni è di sommare i valori assoluti degli scarti. Per le quattro sere la somma vale</p>
+          <div class="eq">|2w − 6| + |4w − 8| + |3w − 5| + |w − 3|</div>
+          <p>È una linea spezzata, con il minimo in uno dei punti in cui un addendo si annulla. Il minimo si trova in <i>w</i> = 2, dove la somma è 4 e la seconda sera è prevista esattamente. Si supponga ora che nella quarta sera un impiegato trascriva 30 in luogo di 3. Con i valori assoluti il peso migliore rimane 2. Con i quadrati passa da 2,067 a 2,967, perché uno scarto dieci volte maggiore pesa cento volte tanto. Legendre conosceva il pericolo e consigliava, a conto finito, di togliere le equazioni il cui errore apparisse troppo grande.</p>
+        </details>
       </section>
       <section id="pendenza">
-        <h2>In che direzione muovere la retta?</h2>
-        <p>Immagina di provare molti valori di <i>w</i> per lo stesso ordine. Scrivi il peso sull’asse orizzontale e la perdita su quello verticale. Ottieni una valle. In fondo si trova il valore 3, perché tre minuti per ciascuno dei due pacchi fanno esattamente sei.</p>
-        <p>Ora mettiti nel punto corrispondente a un minuto per pacco. Facendo un piccolo passo verso destra scendi. La pendenza è negativa. Se invece partissi da quattro, un altro passo verso destra salirebbe. La pendenza è positiva. In entrambi i casi per scendere conviene muoversi in direzione opposta alla pendenza.</p>
+        <h2>La valle di una sera</h2>
+        <p>Si tenga ferma la prima sera e si faccia variare il peso. Segnando la perdita in verticale si ottiene una valle, con il fondo in corrispondenza di tre cifre per grado. Chi si trovasse a <i>w</i> = 1 vedrebbe il terreno scendere verso destra. Chi fosse a <i>w</i> = 4 lo vedrebbe scendere verso sinistra. In entrambi i casi la pendenza del luogo in cui ci si trova basta a indicare il verso del cammino.</p>
+        <p class="prompt">Prima di spostare il cursore, indica per quali valori del peso la pendenza è negativa e dove si annulla. Controlla poi se, allontanandosi dal fondo, la pendenza cresca con regolarità.</p>
         <figure class="panel compare" data-demo="apprendimento">
-          <div class="strip">La valle di un solo ordine</div>
+          <div class="strip">Vento di forza 2, sei cifre alterate</div>
           <div class="interactive js"></div>
-          <figcaption>Sposta il peso lungo l’asse orizzontale. Il punto indica la perdita per due pacchi e sei minuti. La linea tangente mostra quanto rapidamente cambia la perdita nei dintorni del peso scelto.</figcaption>
+          <figcaption>In orizzontale il peso, in verticale la perdita della prima sera. La tangente indica quanto rapidamente cambia la perdita nei dintorni del valore scelto. In tre la curva tocca lo zero e la tangente è orizzontale.</figcaption>
         </figure>
-        <details data-depth="2" open><summary>Dal grafico al gradiente</summary>
-        <p>Con un solo parametro il gradiente è la derivata della perdita rispetto al parametro. La regola della catena ci fa attraversare due passaggi. Se cambiamo la previsione, la pendenza della perdita è lo scarto. Se cambiamo il peso, la previsione varia di un fattore <i>x</i>.</p>
-        <div class="eq">L(w) = (wx − y)² / 2<br>dL/dw = (wx − y) x</div>
-        <p>Partiamo da <i>w</i> = 1. Lo scarto è −4 e il numero di pacchi è 2. Il gradiente vale −8. Una verifica indipendente consiste nel confrontare le perdite a 1,01 e a 0,99. Sono 7,9202 e 8,0802. La differenza divisa per 0,02 dà −8.</p>
+        <details data-depth="2" open><summary>Dalla tangente al gradiente</summary>
+          <p>La pendenza è la derivata della perdita rispetto al peso e prende il nome di <strong>gradiente</strong>, soprattutto quando i pesi sono più d’uno. Una piccola variazione del peso modifica la previsione di <i>x</i> volte tanto. Una piccola variazione della previsione modifica la perdita in proporzione allo scarto. I due effetti si moltiplicano.</p>
+          <div class="eq">L(w) = (wx − y)² / 2<br>g = dL/dw = (wx − y) x</div>
+          <p>Per <i>w</i> = 1 si ha <i>g</i> = −4 · 2 = −8. Lo si può controllare senza derivate. Con pesi di 1,01 e 0,99 la perdita vale 7,9202 e 8,0802. La differenza, divisa per 0,02, dà di nuovo −8.</p>
         </details>
       </section>
       <section id="laboratorio">
-        <h2>Un ordine alla volta</h2>
-        <p>Per scegliere quanto muoverci, moltiplichiamo il gradiente per un piccolo numero, il <strong>tasso di apprendimento</strong>. Lo indichiamo con la lettera greca eta. Con un tasso di 0,1 sottraiamo −0,8 al peso iniziale. Otteniamo 1,8 minuti per pacco. La previsione sul primo ordine passa a 3,6 minuti e la perdita scende da 8 a 2,88.</p>
-        <div class="formula-box"><div class="eq"><button type="button" data-term="Il peso che useremo dopo la correzione.">w′</button> = <button type="button" data-term="Il peso prima di vedere questo esempio.">w</button> − <button type="button" data-term="Tasso di apprendimento. Decide di quanto si muove il parametro a parità di gradiente.">η</button> · <button type="button" data-term="Il gradiente calcolato con il peso precedente. Un valore negativo fa aumentare il peso.">g</button></div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
+        <h2>Una correzione per sera</h2>
+        <p>Il contabile stabilì di correggere il peso ogni sera, appena ricevuti gli zeri. Il gradiente indica in quale verso la perdita cresce, sicché conviene muoversi nel verso opposto. Rimane da decidere di quanto. Si moltiplica il gradiente per un numero positivo e piccolo, il <strong>tasso di apprendimento</strong>, che si indica con la lettera greca eta.</p>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="Il peso che servirà per la previsione della sera seguente.">w′</button> = <button type="button" data-term="Il peso con cui si era fatta la previsione di questa sera.">w</button> − <button type="button" data-term="Tasso di apprendimento. A parità di gradiente stabilisce la lunghezza del passo.">η</button> · <button type="button" data-term="Scarto della sera moltiplicato per la forza del vento. Se è negativo il peso aumenta.">g</button></div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
+        <p>Con η = 0,1 la prima sera porta il peso da 1 a 1 + 0,8 = 1,8. Per quella stessa sera la nuova regola avrebbe previsto 3,6 cifre, con una perdita di 2,88 in luogo di 8. La seconda sera il vento è di forza 4 e la previsione sale a 7,2. Le cifre alterate sono otto, il gradiente vale −3,2 e il peso passa a 2,12.</p>
+        <p class="prompt">Avanza fino alla terza sera e fermati prima della correzione. Stabilisci se il peso dovrà crescere o diminuire. Ripeti poi le quattro sere con un tasso di 0,01.</p>
         <figure class="panel lab" data-lesson="regressione">
-          <div class="strip">Quattro ordini sul banco <span class="position"></span></div>
+          <div class="strip">Quattro sere alla linea del faro <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>Avanza di sei fotogrammi per entrare nel secondo ordine. Con tasso 0,1 i pesi dopo ciascun ordine sono 1,8, 2,12, 1,712 e 1,8408. Nel grafico la vecchia retta rimane tratteggiata durante la correzione. <a href="../#regressione">Apri il laboratorio separato</a></figcaption>
+          <figcaption>Ogni sera occupa sei fotogrammi. Con η = 0,1 i pesi successivi sono 1,8, 2,12, 1,712 e 1,8408. Nella correzione la retta precedente rimane tratteggiata. <a href="../#regressione">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:regressione}}
-        <p>Il secondo ordine contiene quattro pacchi e richiede otto minuti. Il nuovo peso 1,8 prevede 7,2 minuti. Lo scarto è −0,8 e il gradiente −3,2. Aggiungendo 0,32 al peso arriviamo a 2,12. Abbiamo oltrepassato la soluzione perfetta per questo ordine, che sarebbe 2, ma la previsione è comunque migliorata.</p>
-        <p class="prompt">Ripeti con un tasso di 0,01. Quale dei due percorsi passa più vicino alla prima misura dopo un aggiornamento? Per decidere quale usare in futuro avrai bisogno anche di ordini mai incontrati.</p>
-        <details data-depth="3"><summary>Quanto vale la soluzione su tutti e quattro gli ordini?</summary>
-        <p>Se volessimo minimizzare la somma delle perdite nello stesso momento, sommeremmo i quattro gradienti e cercheremmo il valore che li annulla. Con le coppie (2,6), (4,8), (3,5) e (1,3) otteniamo</p>
-        <div class="eq">∑ xᵢ (w xᵢ − yᵢ) = 0<br>w = ∑ xᵢ yᵢ / ∑ xᵢ² = 62 / 30 ≈ 2,067</div>
-        <p>La curvatura è positiva perché la somma dei quadrati degli ingressi è positiva. Il minimo è unico. Aggiornare dopo ogni esempio è una forma di discesa del gradiente stocastica. Una sola passata con tasso costante può terminare altrove e l’ordine degli esempi conta.</p>
-        <p>Per un solo esempio con <i>x</i> diverso da zero, lo scarto dopo l’aggiornamento è quello precedente moltiplicato per <i>1 − ηx²</i>. Per ridurne il valore assoluto, se era diverso da zero, occorre 0 &lt; η &lt; 2/x². Il passo adeguato cambia con la scala dei dati.</p>
+        <p>Ogni sera tira la retta verso il proprio punto. La prima vorrebbe un peso di tre, la seconda di due, la terza di cinque terzi, la quarta ancora di tre. Con una correzione per volta il peso oscilla fra queste richieste, e il valore finale dipende anche dall’ordine delle sere. La stessa regola di correzione fu applicata da Bernard Widrow e Marcian Hoff nel 1960 ai pesi di un neurone artificiale (<a href="{{fonte:floreano}}">Floreano e Mattiussi, § 3.8</a>).</p>
+        {{figura:passi}}
+        <details data-depth="2" open><summary>Le quattro sere in una sola equazione</summary>
+          <p>Se le misure sono già tutte disponibili si può seguire Legendre e rendere minima la somma delle perdite. Si moltiplica ogni scarto per la rispettiva forza del vento, si sommano i prodotti e si pone la somma uguale a zero.</p>
+          <div class="eq">2(2w − 6) + 4(4w − 8)<br> + 3(3w − 5) + 1(w − 3) = 0<br>30w = 62 &nbsp; ⇒ &nbsp; w ≈ 2,067</div>
+          <p>La somma dei gradienti si annulla in un solo punto, che è il fondo della valle comune. La somma dei quadrati degli scarti vale 5,867. Con il peso di 2,2, che bilanciava i segni, era di 6,4. Dopo le quattro correzioni serali, con il peso a 1,8408, è ancora di 7,397.</p>
+        </details>
+        <details data-depth="3"><summary>La lunghezza del passo</summary>
+          <p>Si sostituisca il nuovo peso nella previsione della medesima sera. Lo scarto si trova moltiplicato per un fattore che dipende dal vento.</p>
+          <div class="eq">w′x − y = (1 − ηx²)(wx − y)</div>
+          <p>Per ridurre la grandezza dello scarto il fattore deve essere compreso fra −1 e 1, ossia 0 &lt; η &lt; 2/<i>x</i>². Con vento di forza 4 il limite è 0,125. Un tasso di 0,2, innocuo nelle sere di forza 1, moltiplicherebbe per −2,2 lo scarto di una sera di forza 4. Quando la perdita è una somma di quadrati il limite dipende dalla curvatura della valle (<a href="{{fonte:murphy1}}">Murphy, § 8.2.2</a>).</p>
+        </details>
+      </section>
+      <section id="calma">
+        <h2>La sera senza vento</h2>
+        <p>La vedetta esaminò la regola e pose una sola obiezione. Per una sera di calma piatta la retta prometteva una linea perfetta. Chiunque fosse stato di servizio al faro sapeva che anche col bel tempo una cifra su cento arrivava alterata. Nessuna scelta del peso poteva rimediare, perché tutte le rette ammesse passavano per l’origine. L’errore apparteneva alla famiglia di regole che si era deciso di considerare.</p>
+        <p>Il contabile aggiunse un secondo parametro, il numero <i>a</i> delle cifre alterate in assenza di vento. La retta poteva ora essere sollevata oltre che inclinata. Ripetendo il conto con due incognite, trovò due cifre fisse e 1,4 per ogni grado.</p>
+        <div class="eq">ŷ = 2 + 1,4 x</div>
+        {{figura:calma}}
+        <details data-depth="2" open><summary>Due incognite e due equazioni</summary>
+          <p>Il secondo parametro moltiplica sempre uno, e la regola di Legendre fornisce una seconda equazione. La prima chiede che la somma degli scarti sia nulla, la seconda che lo sia la somma degli scarti moltiplicati per il vento. Con le quattro sere si ha</p>
+          <div class="eq">4a + 10b = 22<br>10a + 30b = 62 &nbsp; ⇒ &nbsp; a = 2, b = 1,4</div>
+          <p>Gli scarti sono −1,2, −0,4, +1,2 e +0,4. La somma dei quadrati scende da 5,867 a 3,2. In assenza di qualunque informazione sul vento rimarrebbe soltanto <i>a</i>, e la prima equazione darebbe la media dei quattro conteggi, 5,5 cifre. È il caso particolare ricordato da Legendre.</p>
+        </details>
+        <p>La retta con due parametri si avvicina di più ai quattro punti, e il fatto prova assai poco. La prima famiglia di rette è contenuta nella seconda, che dunque non può fare peggio sulle stesse sere. Per sapere se il miglioramento riguardasse la linea del faro o soltanto quel foglio occorrevano altre misure.</p>
+      </section>
+      <section id="prova">
+        <h2>Le sere successive</h2>
+        <p>Un giovane impiegato dell’archivio volle portare il ragionamento alle estreme conseguenze. Con quattro parametri esiste una curva di terzo grado che passa esattamente per i quattro punti. La disegnò con molta cura e la presentò come la sola regola priva di errori. Il contabile la appese accanto alla propria e attese.</p>
+        <p>Nella quinta sera il vento cadde del tutto e si contò una cifra alterata. Nella sesta fu di forza 5 e se ne contarono nove. Le tre regole avevano consegnato in anticipo le loro previsioni.</p>
+        <div class="sheet"><table>
+          <thead><tr><th scope="col">Regola</th><th scope="col">Somma dei quadrati, prime quattro sere</th><th scope="col">Vento 0, contata 1</th><th scope="col">Vento 5, contate 9</th></tr></thead><tbody>
+          <tr><th scope="row">Un parametro</th><td>5,867</td><td>0</td><td>10,3</td></tr>
+          <tr><th scope="row">Due parametri</th><td>3,2</td><td>2</td><td>9</td></tr>
+          <tr><th scope="row">Quattro parametri</th><td>0</td><td>−12</td><td>23</td></tr>
+        </tbody></table></div>
+        <p>La curva senza errori prometteva dodici cifre alterate in meno di nessuna. Aveva trattato come legge anche ciò che in quelle quattro sere era dovuto al caso. È lo stesso inconveniente del <a href="../compressione/#prova">quadro trascritto per intero</a>, buono a descrivere il mese passato e cattivo consigliere per il seguente. Si parla di <strong>sovradattamento</strong>.</p>
+        {{figura:cubica}}
+        <p>Da allora il contabile tenne da parte alcune sere. Con le une determinava i parametri, con le altre confrontava le regole. Queste ultime si chiamano dati di validazione. Se le stesse sere servono a scegliere fra molte regole, finiscono a loro volta per influenzare la scelta, e per il giudizio definitivo occorre un terzo gruppo mai consultato. Due sere soltanto, in ogni caso, sono un esame assai breve.</p>
+        <details data-depth="3"><summary>Quanto oscilla una sera</summary>
+          <p>Anche con una probabilità d’inversione costante il numero delle cifre alterate cambia da una prova all’altra. Per cento cifre indipendenti con probabilità <i>p</i> la deviazione standard è √[100 <i>p</i>(1 − <i>p</i>)]. Con <i>p</i> = 5,5% vale circa 2,28 cifre.</p>
+          <div class="eq">√(100 · 0,055 · 0,945) ≈ 2,28</div>
+          <p>Gli scarti trovati dal contabile sono più piccoli di così. Quattro sere fortunate possono dare l’impressione di una regola più precisa di quanto la linea consenta. Per dimezzare l’oscillazione relativa occorre spedire quattrocento zeri in luogo di cento.</p>
         </details>
       </section>
       <section id="colore">
-        <h2>Quando la risposta è un colore</h2>
-        <p>Passiamo al reparto che verifica i materiali. Una scatola contiene otto biglie blu e due gialle. Dopo ogni estrazione rimettiamo la biglia nella scatola e mescoliamo. Dovendo indovinare il colore conviene rispondere blu. Ma il responsabile vuole sapere anche quanto sia probabile ricevere il colore sbagliato.</p>
-        <p>Due programmi scelgono sempre blu. Il primo dichiara una fiducia del 60%, il secondo del 99%. Se contassimo solo quante volte indovinano, entrambi avrebbero in media l’80% di risposte giuste. Quando arriva il giallo, però, il primo gli aveva lasciato il 40% delle possibilità e il secondo appena l’1%.</p>
-        <p>Nel primo capitolo abbiamo dato un prezzo alla sorpresa. Un giallo costa circa 1,322 bit al primo e 6,644 al secondo. Per confrontarli su molte estrazioni dobbiamo includere anche le otto occasioni su dieci in cui arriva il blu.</p>
+        <h2>Schede salve e perdute</h2>
+        <p>Alle serre interessava una domanda diversa. Una scheda con una sola cifra alterata si ripara, una con due o più è perduta e va richiesta al passaggio seguente della ruota. L’archivio doveva dichiarare, insieme alla forza del vento, quanta fiducia riponesse nell’arrivo di una scheda riparabile. La risposta ammetteva due soli esiti.</p>
+        <p>Si considerino le sere di forza 4, nelle quali si salvavano otto schede su dieci. Due impiegati annunciavano entrambi che la scheda si sarebbe salvata. Il primo dichiarava una fiducia del 60%, il secondo del 99%. Contando le risposte esatte i due si equivalevano, con otto successi su dieci. Ben diversa era la loro posizione quando la scheda si perdeva. Il primo aveva lasciato a quell’esito quattro possibilità su dieci, il secondo una su cento.</p>
+        {{figura:schede}}
+        <p>Il <a href="../informazione/#modelli">primo capitolo</a> fornisce il modo di confrontarli. A ciascuno si addebita la sorpresa dell’esito, calcolata con la previsione che aveva formulato, e si fa la media sulle dieci schede.</p>
         <div class="sheet"><table>
-          <tr><th scope="col">Fiducia nel blu</th><th scope="col">Costo blu</th><th scope="col">Costo giallo</th><th scope="col">Media in bit</th></tr>
+          <thead><tr><th scope="col">Fiducia</th><th scope="col">Scheda salva</th><th scope="col">Scheda perduta</th><th scope="col">Media in bit</th></tr></thead><tbody>
           <tr><th scope="row">60%</th><td>0,737</td><td>1,322</td><td>0,854</td></tr>
           <tr><th scope="row">80%</th><td>0,322</td><td>2,322</td><td>0,722</td></tr>
           <tr><th scope="row">99%</th><td>0,014</td><td>6,644</td><td>1,340</td></tr>
-        </table></div>
-        <details data-depth="2" open><summary>Che cosa si può ancora migliorare?</summary>
-        <p>Se <i>q</i> è la previsione del blu, il giallo riceve 1 − <i>q</i>. Il costo medio è l’entropia incrociata della distribuzione reale <i>P</i> con la previsione <i>Q</i>.</p>
-        <div class="eq">L(q) = −0,8 log₂ q − 0,2 log₂(1 − q)</div>
-        <p>Sottraendo il costo ottenuto con la previsione reale, troviamo il sovraccosto della stima, la divergenza KL. Con fiducia al 99% è circa 1,340 − 0,722 = 0,618 bit per estrazione. Possiamo ridurre questo sovraccosto, mentre resta l’incertezza della scatola.</p>
+        </tbody></table></div>
+        <p>La previsione più sicura è anche la più costosa. Il minimo si ha dichiarando proprio l’80%, e non è nullo. Anche a chi conosca la frequenza esatta resta ignota la sorte della singola scheda.</p>
+        <details data-depth="2" open><summary>La parte del costo che si può evitare</summary>
+          <p>Se <i>q</i> è la fiducia dichiarata, il costo medio è l’entropia incrociata fra la frequenza osservata e la previsione.</p>
+          <div class="eq">L(q) = −0,8 log₂ q − 0,2 log₂(1 − q)</div>
+          <p>Sottraendo il minimo, 0,722 bit, si ottiene la divergenza di Kullback e Leibler. Per il secondo impiegato è di 0,618 bit per scheda, per il primo di 0,132. È questa eccedenza che la correzione dei parametri può ridurre.</p>
         </details>
       </section>
       <section id="fiducia">
-        <h2>Allenare la fiducia</h2>
-        <p>Se aggiornassimo direttamente una probabilità, un passo troppo lungo potrebbe portarla oltre uno. Usiamo invece un numero libero <i>z</i> e trasformiamolo con la <strong>sigmoide</strong>. Per un valore nullo produce ½. Per valori positivi produce una probabilità maggiore di ½. Per valori negativi la probabilità scende sotto ½.</p>
+        <h2>Il peso di una fiducia</h2>
+        <p>Applicata direttamente a una probabilità, la correzione serale potrebbe portarla sotto zero o sopra uno. Conviene spostare un’altra grandezza, il logaritmo del rapporto fra le probabilità dei due esiti. È il peso delle testimonianze incontrato a <a href="../inferenza/#bit">Vesper-3</a>, e può assumere qualunque valore. Lo chiamiamo <i>z</i> e usiamo per comodità il logaritmo naturale. Per tornare alla probabilità si applica la funzione <strong>sigmoide</strong>.</p>
+        <div class="eq">z = ln [q / (1 − q)] &nbsp; ⇔ &nbsp; q = 1 / (1 + e<sup>−z</sup>)</div>
+        <p>A <i>z</i> = 0 corrisponde una fiducia del 50%. I valori positivi favoriscono la scheda salva, i negativi la perdita.</p>
+        <p class="prompt">Parti dal 50% e segui la porzione azzurra della barra. Riparti poi dal 99% e stabilisci in quale verso si muoverà la fiducia. Infine parti dall’80% e leggi il gradiente.</p>
         <figure class="panel lab" data-lesson="classificazione">
-          <div class="strip">La scatola delle biglie <span class="position"></span></div>
+          <div class="strip">Dieci schede di forza quattro <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>Parti dal 50% e poi dal 99%. La porzione ambra rappresenta l’entropia della scatola. La parte azzurra è il sovraccosto. Prova a partire dall’80% e osserva il gradiente. <a href="../#classificazione">Apri il laboratorio separato</a></figcaption>
+          <figcaption>La parte ambra della barra è l’entropia delle dieci schede e rimane fissa. La parte azzurra è il costo dovuto alla previsione. Diminuisce a ogni passo e si annulla all’80%. <a href="../#classificazione">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:classificazione}}
-        <details data-depth="3"><summary>Perché il gradiente è così semplice?</summary>
-        <p>Poniamo <i>q = 1/(1 + e<sup>−z</sup>)</i>. La derivata della sigmoide è <i>q(1 − q)</i>. Derivando la perdita in bit rispetto a <i>q</i> compare lo stesso prodotto al denominatore. Con la regola della catena i due fattori si cancellano.</p>
-        <div class="eq">dL/dz = (q − 0,8) / ln 2</div>
-        <p>All’inizio <i>z</i> = 0. La probabilità è 0,5 e il gradiente circa −0,433. Con il passo 1,7 usato qui, il nuovo valore di <i>z</i> è circa 0,736. La probabilità sale a circa 67,6%. Il fattore ln 2 dipende dalla scelta dei bit come unità della perdita.</p>
+        <details data-depth="3"><summary>Perché rimane soltanto lo scarto</summary>
+          <p>La derivata della sigmoide è <i>q</i>(1 − <i>q</i>). Derivando il costo rispetto a <i>q</i> si trova una frazione con lo stesso prodotto al denominatore. Nella regola della catena i due fattori si semplificano.</p>
+          <div class="eq">dL/dz = (q − 0,8) / ln 2</div>
+          <p>Partendo da <i>z</i> = 0 il gradiente è circa −0,433. Con il passo di 1,7 usato nel laboratorio si arriva a <i>z</i> ≈ 0,736, cioè a una fiducia del 67,6%. Il fattore ln 2 proviene dalla scelta del bit come unità del costo.</p>
         </details>
+      </section>
+      <section id="vento">
+        <h2>Un grado di vento in bit</h2>
+        <p>Una fiducia per ogni forza del vento avrebbe richiesto una tabella, e per le sere più rare la tabella sarebbe rimasta vuota. Il contabile riunì i due problemi. Lasciò che fosse <i>z</i> a variare in linea retta con il vento, e affidò alla sigmoide il compito di trasformarlo in una probabilità. Aveva a disposizione venti schede per ciascuna delle prime quattro forze.</p>
+        <div class="eq">z = a + b x &nbsp; &nbsp; q = 1 / (1 + e<sup>−z</sup>)</div>
+        <div class="sheet"><table>
+          <thead><tr><th scope="col">Forza del vento</th><th scope="col">Schede salve su venti</th><th scope="col">Fiducia calcolata</th></tr></thead><tbody>
+          <tr><th scope="row">1</th><td>20</td><td>97,3%</td></tr>
+          <tr><th scope="row">2</th><td>18</td><td>94,5%</td></tr>
+          <tr><th scope="row">3</th><td>18</td><td>89,0%</td></tr>
+          <tr><th scope="row">4</th><td>16</td><td>79,2%</td></tr>
+        </tbody></table></div>
+        <p>I parametri che rendono minimo il costo totale sono <i>a</i> ≈ 4,353 e <i>b</i> ≈ −0,754. Diviso per ln 2, il secondo diventa −1,088 bit. Ogni grado di vento toglie dunque alla speranza di salvare la scheda poco più di un bit di peso, ossia riduce il rapporto fra salve e perdute a meno della metà. La regola si chiama <strong>regressione logistica</strong>.</p>
+        {{figura:sigmoide}}
+        <details data-depth="2" open><summary>La stessa correzione per i due problemi</summary>
+          <p>Per una singola scheda si ponga <i>t</i> = 1 se è salva e <i>t</i> = 0 se è perduta. Misurando il costo con logaritmi naturali, la derivata rispetto al parametro che moltiplica il vento ha la forma già trovata per la retta.</p>
+          <div class="eq">(ŷ − y) x &nbsp; &nbsp; (q − t) x</div>
+          <p>A sinistra lo scarto riguarda un numero di cifre, a destra una probabilità. In entrambi i casi il parametro si corregge in proporzione all’errore commesso e all’ingresso che lo ha accompagnato (<a href="{{fonte:mackay}}">MacKay, § 39.3</a>, <a href="{{fonte:murphy1}}">Murphy, § 10.2</a>). Per <i>a</i> l’ingresso vale sempre uno.</p>
+        </details>
+        <p>Per una sera di forza 5 la regola annuncia una fiducia del 64,1%. Vi si poteva giungere per un’altra strada. La retta prevede nove cifre alterate su cento, e con quel rischio una scheda di undici cifre subisce al più una inversione nel 74,0% dei casi. I due conti concordavano entro le forze osservate e si separavano appena fuori. Fra le ragioni possibili vi erano il piccolo numero delle schede e l’ipotesi che le inversioni fossero indipendenti. Il contabile segnò entrambe le cifre e pregò la vedetta di spedire più zeri nelle sere di burrasca.</p>
       </section>
       <section id="unita">
-        <h2>Dai minuti ai bit</h2>
-        <p>La perdita del magazzino si misurava in minuti quadrati. Quella della scatola si misura in bit. Per interpretare anche la prima come sorpresa serve un’ipotesi probabilistica. Immagina che tempi vicini alla previsione siano comuni e che gli scarti grandi seguano le code di una campana gaussiana di larghezza fissa.</p>
-        <p>A parità di precisione dell’orologio, chiedere al modello di rendere probabili i tempi osservati porta, nell’approssimazione di intervalli di misura piccoli, a penalizzare il quadrato degli scarti. È questo il collegamento fra i due problemi. Il numero di minuti da solo non determina un numero di bit.</p>
-        <details data-depth="3"><summary>La densità e la precisione dell’orologio</summary>
-        <p>Con rumore gaussiano di deviazione standard σ fissata, il negativo del logaritmo in base due della densità condizionata è</p>
-        <div class="eq">−log₂ f(y ∣ x) = (y − wx)² / (2σ² ln 2) + log₂(σ√(2π))</div>
-        <p>Per ottenere la probabilità di una lettura discreta si integra la densità sull’intervallo di arrotondamento. Se la larghezza Δ è piccola rispetto alla scala sulla quale cambia la densità, la massa è circa <i>f(y ∣ x) Δ</i>. Nel costo compare quindi anche −log₂ Δ. A precisione e varianza fissate, il termine che cambia con il peso è proporzionale alla perdita quadratica.</p>
+        <h2>La campana di Gauss</h2>
+        <p>I due problemi avevano dato perdite di natura diversa. Per le schede si contavano bit, per le cifre alterate quadrati di cifre. Il passaggio dagli uni agli altri si trova in un’opera sul moto dei corpi celesti che Carl Friedrich Gauss pubblicò nel 1809. Egli dichiarava di servirsi dei minimi quadrati fin dal 1795 e riconosceva che Legendre li aveva da poco dati alle stampe. La rivendicazione fu all’origine di una lunga controversia.</p>
+        <p>Gauss affrontò la questione dal lato delle probabilità. Ammise come assioma che, fra più osservazioni eseguite con la stessa cura, la media aritmetica desse il valore più probabile, e cercò quale legge degli errori lo rendesse vero. Trovò una curva a campana. Il numero σ ne misura la larghezza.</p>
+        {{figura:campana}}
+        <p>Assegnata una campana di larghezza fissa attorno alla previsione, la probabilità diminuisce con l’esponenziale del quadrato dello scarto. La sorpresa cresce quindi in proporzione al quadrato. Uno scarto pari a σ costa 0,721 bit in più di una previsione esatta, uno doppio ne costa 2,885. Rendere minima la somma dei quadrati equivale allora a scegliere la regola che rende più probabili i conteggi osservati.</p>
+        <details data-depth="3"><summary>La densità e il costo di una lettura</summary>
+          <p>Con rumore gaussiano di larghezza σ costante, il logaritmo della densità cambiato di segno è</p>
+          <div class="eq">−log₂ f(y ∣ x) = (y − ŷ)² / (2σ² ln 2)<br> + log₂[σ √(2π)]</div>
+          <p>Un conteggio ammette soltanto numeri interi. La sua probabilità si ottiene integrando la densità su un intervallo largo Δ, qui uguale a uno. Se Δ è piccolo rispetto a σ, il risultato è circa <i>f</i> · Δ e nel costo compare anche −log₂ Δ. Con scarti dell’ordine di una cifra l’approssimazione è grossolana, e serve a confrontare le regole più che a fissare il costo di una lettura.</p>
+          <p>Scegliendo σ² uguale alla media dei quadrati degli scarti, il costo medio di una sera differisce fra le due rette di</p>
+          <div class="eq">½ log₂(5,867 / 3,2) ≈ 0,437 bit</div>
+          <p>In quattro sere il secondo parametro fa risparmiare 1,749 bit, che difficilmente ripagano la spesa di comunicarlo. Se il risparmio si mantenesse per un anno sarebbe di circa 160 bit. È il confronto già compiuto per il <a href="../compressione/#regola">quadro degli strumenti</a>.</p>
         </details>
-        <p>Prova a rendere l’orologio dieci volte più preciso. Vicino alla stessa lettura, un intervallo dieci volte più stretto raccoglie circa un decimo della probabilità. Descrivere il tempo costa circa <strong>log₂ 10 ≈ 3,32 bit in più</strong>. A parità di rumore e per intervalli piccoli, questo incremento è comune a tutte le rette. La classifica dei modelli rimane la stessa.</p>
+        <p>Si potrebbe voler leggere la stessa grandezza con un decimale in più. A parità di oscillazioni, un intervallo dieci volte più stretto raccoglie circa un decimo della probabilità, e descrivere la lettura costa log₂ 10 ≈ 3,32 bit in più. L’aumento è lo stesso per tutte le rette e lascia immutata la loro graduatoria.</p>
+        <p>L’interpretazione probabilistica indica anche quando diffidare dei quadrati. La campana giudica quasi impossibili gli scarti molto grandi, e un errore di trascrizione come quello del numero 30 la costringe a spostarsi. Chi si attende simili incidenti può adottare una legge con code più ampie.</p>
+        <h3>Le schede senza nome</h3>
+        <p>Alla fine dell’anno la previsione del vento venne affissa accanto al quadro delle lampade. Riordinando gli scaffali per farle posto, il contabile trovò un fascio di vecchie schede delle quali nessuno aveva registrato la provenienza. Vi si leggevano le misure e mancava il nome della stazione. Per le une si poteva ancora domandare ai guardiani più anziani, e trarne qualche esempio sicuro. Per le altre non rimaneva che cercare quali si somigliassero. Sono i due problemi del <a href="../strutture/">prossimo capitolo</a>.</p>
       </section>
       <section id="verifica">
-        <h2>Metti alla prova le idee</h2>
-        <p>Prima di scegliere, prova a motivare la risposta. Se sbagli, troverai un indizio. Puoi sempre aprire la soluzione per confrontare i passaggi.</p>
-        <div class="quiz" data-hint="Lo scarto è previsione meno misura.">
-          <h3>Base · Il segno della correzione</h3>
-          <p>Con due pacchi prevedi otto minuti e ne osservi sei. Come deve cambiare il peso con un piccolo passo?</p>
-          <div class="tools js"><button>Aumenta</button><button data-ok>Diminuisce</button><button>Resta fermo</button></div>
+        <h2>Esercizi sul vento e sulla linea</h2>
+        <div class="quiz" data-hint="Lo scarto è la previsione meno il conteggio.">
+          <h3>I. Una previsione troppo alta</h3>
+          <p>Con vento di forza 2 la regola prevedeva otto cifre alterate e se ne contano sei. Come cambia il peso con un piccolo passo?</p>
+          <div class="tools js"><button>Aumenta</button><button data-ok>Diminuisce</button><button>Resta uguale</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Soluzione ragionata</summary><p>Lo scarto è +2, il gradiente è +4. Sottrarlo moltiplicato per un tasso positivo fa diminuire il peso.</p></details>
+          <details><summary>Soluzione ragionata</summary><p>Lo scarto è +2 e il gradiente +4. Sottraendolo, moltiplicato per un tasso positivo, il peso diminuisce. Si può controllare il verso sulla <a href="#pendenza">valle</a>.</p></details>
         </div>
-        <div class="quiz" data-hint="Il segno meno compare due volte.">
-          <h3>Intermedio · Il primo aggiornamento</h3>
-          <p>Con peso 1, gradiente −8 e tasso 0,05, quale sarà il nuovo peso?</p>
+        <div class="quiz" data-hint="Sottrarre un numero negativo equivale ad aggiungere.">
+          <h3>II. Un passo più corto</h3>
+          <p>Con peso 1, gradiente −8 e tasso 0,05, quale peso servirà per la sera seguente?</p>
           <div class="tools js"><button>0,6</button><button data-ok>1,4</button><button>1,8</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Soluzione ragionata</summary><p>Il nuovo peso è 1 − 0,05 × (−8) = 1,4. Con due pacchi la previsione sale da 2 a 2,8 minuti.</p></details>
+          <details><summary>Soluzione ragionata</summary><p>Si ha 1 − 0,05 · (−8) = 1,4. Per la stessa sera la previsione sale da 2 a 2,8 cifre. Il valore 1,8 si ottiene con il tasso doppio usato nel <a href="#laboratorio">laboratorio</a>.</p></details>
         </div>
-        <div class="quiz" data-hint="Quale parte della barra non cambia?">
-          <h3>Intermedio · Il limite della scatola</h3>
-          <p>Se impariamo la probabilità esatta del blu, quanto vale la perdita media?</p>
-          <div class="tools js"><button>0 bit</button><button>1 bit</button><button data-ok>Circa 0,722 bit</button></div>
+        <div class="quiz" data-hint="Calcola il fattore 1 − ηx².">
+          <h3>III. Un passo imprudente</h3>
+          <p>Il vento è di forza 3 e il tasso 0,3. Prima della correzione lo scarto è di una cifra. Quanto vale dopo, per la stessa sera?</p>
+          <div class="tools js"><button>0,1 cifre</button><button>−0,7 cifre</button><button data-ok>−1,7 cifre</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Soluzione ragionata</summary><p>Scompare la divergenza KL. La prossima biglia è ancora incerta e il suo costo medio è l’entropia binaria di 0,8.</p></details>
+          <details><summary>Soluzione ragionata</summary><p>Il fattore è 1 − 0,3 · 9 = −1,7. Lo scarto cambia segno e diventa più grande. Per forza 3 il <a href="#laboratorio">tasso</a> deve restare sotto 2/9, circa 0,222.</p></details>
         </div>
-        <div class="quiz" data-hint="Quanti dimezzamenti servono per arrivare a 1/16?">
-          <h3>Avanzato · Il costo di un giallo</h3>
-          <p>Un modello assegna al giallo una probabilità di 1/16. Quanto costa osservarlo?</p>
-          <div class="tools js"><button data-ok>4 bit</button><button>16 bit</button><button>0,25 bit</button></div>
+        <div class="quiz" data-hint="Quale parte della barra rimane fissa?">
+          <h3>IV. La fiducia esatta</h3>
+          <p>Nelle sere di forza 4 si salva l’80% delle schede e l’archivio dichiara proprio l’80%. Quanto vale il costo medio?</p>
+          <div class="tools js"><button>Zero bit</button><button data-ok>Circa 0,722 bit</button><button>Un bit</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Soluzione ragionata</summary><p>Quattro. Conoscere la probabilità dell’esito osservato basta per calcolarne la sorpresa, ma la perdita media richiede anche le altre probabilità.</p></details>
+          <details><summary>Soluzione ragionata</summary><p>La divergenza è nulla e rimane l’entropia binaria H₂(0,8) ≈ 0,722 bit. Varrebbe zero soltanto se la sorte di ogni scheda fosse certa. Si veda la <a href="#colore">tabella</a> dei due impiegati.</p></details>
         </div>
         <div class="row js"><output id="score">0 di 4 risolti</output><button id="retry">Ripeti gli esercizi</button></div>
       </section>
       <section id="letture">
-        <h2>Per approfondire</h2>
-        <p>Imparare richiede una previsione, un criterio di errore e una regola di aggiornamento. Nel capitolo seguente cambieremo il tipo di decisione. Invece di ruotare una retta, cercheremo dove dividere un insieme di esempi.</p>
+        <h2>Un problema e le fonti</h2>
         <div class="bridge">
-          <h3>Prova di approfondimento</h3>
-          <p>Il costo medio sul test scende da 2 a 1,5 bit per esito. Su 200 esiti quanto risparmi?</p>
-          <details><summary>Confronta il ragionamento</summary><p>Il risparmio ideale sul campione è 200 × 0,5 = 100 bit. Nel confrontare i modelli in MacKay chiediti anche se devi trasmettere i parametri.</p></details>
+          <h3>Tre sere ad Helion-9</h3>
+          <p>Anche Helion-9 spedisce cento zeri. Con vento di forza 0, 1 e 2 si contano 1, 5 e 6 cifre alterate. Determinare la retta con due parametri che rende minima la somma dei quadrati e controllare i segni degli scarti.</p>
+          <details><summary>Confronta il ragionamento</summary><p>Le due equazioni sono 3<i>a</i> + 3<i>b</i> = 12 e 3<i>a</i> + 5<i>b</i> = 17. Sottraendo si trova <i>b</i> = 2,5, quindi <i>a</i> = 1,5. Le previsioni sono 1,5, 4 e 6,5 e gli scarti +0,5, −1 e +0,5. La loro somma è zero, come richiede la prima equazione. La somma dei quadrati è 1,5.</p></details>
           <p><a href="../mathematica/#voce-grad">Termine nel glossario</a> · <a href="../mathematica/#ottimizzazione">Ottimizzazione</a></p>
         </div>
+        <h3>Note storiche e letture</h3>
+        <p>L’appendice di Legendre porta la data del 6 marzo 1805. La vicenda del meridiano è ricostruita su quel testo. Per Gauss si sono seguiti i passi dell’opera del 1809 riportati negli studi storici, soprattutto dai paragrafi 177, 178 e 186. Le sere del faro, le schede e i venti sono costruzioni di Eidra, con numeri scelti per rendere agevoli i conti.</p>
         <ul class="sources">
-          <li><a href="{{fonte:mackay}}">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Capitoli 41 e 44. Apprendimento come inferenza e propagazione delle derivate.</li>
-          <li><a href="{{fonte:murphy1}}">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. §§ 8.4, 10.2 e 11.2. Gradiente stocastico, classificazione logistica e minimi quadrati.</li>
+          <li><a href="{{fonte:legendre1805}}">A.-M. Legendre · <i>Nouvelles méthodes pour la détermination des orbites des comètes</i> (1805)</a>. Appendice sul metodo dei minimi quadrati, con l’applicazione al meridiano.</li>
+          <li><a href="{{fonte:gauss1809}}">C. F. Gauss · <i>Theoria motus corporum coelestium</i> (1809)</a>. Traduzione inglese di C. H. Davis (1857). Libro II, sezione III. La media aritmetica, la legge degli errori e i minimi quadrati.</li>
+          <li><a href="{{fonte:mackay}}">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. § 39.3 per la correzione di un singolo neurone, § 41.1 per la perdita come logaritmo di una probabilità.</li>
+          <li><a href="{{fonte:murphy1}}">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. §§ 8.2.2 e 8.4 per la lunghezza del passo, § 10.2 per la regressione logistica, § 11.2 per i minimi quadrati, § 4.5.5 per la validazione.</li>
           <li><a href="{{fonte:murphy2}}">K. P. Murphy · <i>Probabilistic Machine Learning, Advanced Topics</i></a>. § 6.3 e capitolo 15. Ottimizzazione stocastica e modelli lineari generalizzati.</li>
+          <li><a href="{{fonte:floreano}}">D. Floreano, C. Mattiussi · <i>Bio-Inspired Artificial Intelligence</i> (2008)</a>. § 3.8 per la regola di Widrow e Hoff, § 3.8.2 per il sovradattamento.</li>
         </ul>
         <p><a href="#inizio">Torna all’inizio</a> · <a href="../#libro">Indice del libro</a></p>
         <nav class="step-nav" aria-label="Capitoli"><a href="../comunicazione/">04 · Il segnale e il rumore</a><a class="button primary" href="../strutture/">06 · Dividere e raggruppare</a></nav>

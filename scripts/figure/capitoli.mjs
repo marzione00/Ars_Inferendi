@@ -82,26 +82,6 @@ function repetition() {
       .join('') + label(454, 36, t('Inversione', 'Flip'), amber, 19)
   );
 }
-function cases() {
-  const p = plane(151, 136, 1.04);
-  return (
-    p.base(143, 90) +
-    repeat(2, (j) => {
-      const a = j * 65 - 60;
-      return (
-        p.box(a, -23, 0, 54, 46, 46, 'wood') +
-        p.box(a + 19, -23, 0, 14, 46, 47, 'brass') +
-        p.mark(a + 26, 24, 21, j + 1, paper, 17)
-      );
-    }) +
-    scale(310, 177, 349, 7) +
-    repeat(8, (j) => label(310 + (j * 349) / 7, 202, j, paper, 17)) +
-    rect(310, 54, (349 * 2) / 7, 20, sea, ice) +
-    rect(310, 109, (349 * 6) / 7, 20, bronze, amber) +
-    label(491, 46, t('Previsione · 2 min', 'Prediction · 2 min'), ice, 19) +
-    label(491, 157, t('Osservazione · 6 min', 'Observation · 6 min'), amber, 19)
-  );
-}
 function fruit() {
   return (
     repeat(8, (i) => {
@@ -363,17 +343,6 @@ export const chapters = {
       'The two unchanged copies allow the receiver to recover the transmitted bit by majority vote.',
     ),
     repetition,
-  ),
-  scatole: figure(
-    t(
-      'Due pacchi, due minuti previsti e sei osservati.',
-      'Two packages, two predicted minutes and six observed.',
-    ),
-    t(
-      'Per lo stesso ordine lo scarto fra il tempo previsto e il tempo osservato è di −4 minuti.',
-      'For this order the predicted time minus the observed time is −4 minutes.',
-    ),
-    cases,
   ),
   frutti: figure(
     t(

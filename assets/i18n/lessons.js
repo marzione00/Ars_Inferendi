@@ -237,37 +237,37 @@ export const copy = {
     'MacKay §§ 2.6 and 41.1 · Murphy I §§ 6.1–6.2 and 10.2 · Murphy II §§ 5.1–5.2',
   ),
   withQPTheDivergenceKl: localize(
-    'Con q = p la divergenza KL è zero. Rimane l’incertezza della prossima estrazione.',
-    'With q = p the divergence KL is zero. The uncertainty of the next draw remains.',
+    'Con q = p la divergenza KL è zero. Rimane l’incertezza sulla sorte della prossima scheda.',
+    'With q = p the KL divergence is zero. The uncertainty about the fate of the next card remains.',
   ),
   whatProbabilityMinimizesTheAverageCost: localize(
-    'Quale probabilità minimizza il costo medio della scatola?',
-    'What probability minimizes the average cost of the box?',
+    'Quale fiducia rende minimo il costo medio delle dieci schede?',
+    'What confidence minimises the mean cost of the ten cards?',
   ),
   theModelLearnsOnlyOneParameter: localize(
     'Il modello impara un solo parametro z. La sigmoide 1/(1+exp(−z)) lo trasforma in probabilità q. Il gradiente della perdita in bit è (q−p)/ln 2. Su dati reali, P di solito è ignota e stimiamo la perdita su nuovi esempi.',
     'The model learns only one parameter z. The sigmoid 1/(1+exp(−z)) turns it into probability q. The gradient of the loss in bits is (q−p)/ln 2. On real data, P is usually unknown and we estimate the loss on new examples.',
   ),
   pIsTheDistributionOfThe: localize(
-    'P è la distribuzione della scatola, nota in questo esempio. Q è quella proposta dal modello. La cross-entropy è la sorpresa media calcolata con Q sugli esiti di P. La divergenza KL misura l’eccesso rispetto all’entropia di P. Con logaritmi in base due si misura in bit.',
-    'P is the distribution of the box, known in this example. Q is the one proposed by the model. Cross-entropy is the mean surprise calculated with Q on P outcomes. The KL divergence measures excess with respect to P entropy. With logarithms in base two is measured in bits.',
+    'P è la frequenza delle schede salve e perdute, nota in questo esempio. Q è la previsione del modello. La cross-entropy è la sorpresa media calcolata con Q sugli esiti di P. La divergenza KL misura l’eccesso rispetto all’entropia di P. Con logaritmi in base due si misura in bit.',
+    'P is the frequency of saved and lost cards, known in this example. Q is the prediction of the model. Cross-entropy is the mean surprise calculated with Q on the outcomes of P. The KL divergence measures the excess over the entropy of P. With logarithms to base two it is measured in bits.',
   ),
   changeTheInitialConfidenceAndStart: localize(
     'Cambia la fiducia iniziale e avvia l’apprendimento. Guarda quale parte del costo rimane anche se il modello trova la probabilità giusta.',
     'Change the initial confidence and start learning. See what part of the cost remains even if the model finds the right probability.',
   ),
-  inOneBoxEightOutOf: localize(
-    'In una scatola, otto biglie su dieci sono blu. Un modello sceglie sempre il blu, ma deve anche dichiarare quanto ne è convinto. Il 60% e il 99% danno la stessa scelta. Quando esce una biglia gialla, la seconda previsione costa molto di più.',
-    'In one box, eight out of ten marbles are blue. A model always chooses blue, but must also declare how convinced he is. 60% and 99% give the same choice. When a yellow marble comes out, the second prediction costs much more.',
+  ofTenCardsEightAreSaved: localize(
+    'Nelle sere di vento forte otto schede su dieci si possono riparare. Due impiegati annunciano sempre che la scheda si salverà, ma con fiducia diversa. Il 60% e il 99% portano alla stessa scelta. Quando una scheda si perde, la seconda previsione costa molto di più.',
+    'On evenings of strong wind eight cards in ten can be repaired. Two assistants always announce that the card will be saved, but with different confidence. 60% and 99% lead to the same choice. When a card is lost, the second prediction costs much more.',
   ),
   areTwoCorrectPredictionsEquallyGood: localize(
     'Due previsioni giuste valgono lo stesso?',
     'Are two correct predictions equally good?',
   ),
   learningInBits: localize('Imparare in bit', 'Learning in bits'),
-  mackayCh44MurphyI8: localize(
-    'MacKay cap. 44 · Murphy I §§ 8.4 e 11.2 · Murphy II § 15.2',
-    'MacKay ch. 44 · Murphy I §§ 8.4 and 11.2 · Murphy II § 15.2',
+  mackay39MurphyI8: localize(
+    'MacKay § 39.3 · Murphy I §§ 8.4 e 11.2 · Murphy II § 15.2',
+    'MacKay § 39.3 · Murphy I §§ 8.4 and 11.2 · Murphy II § 15.2',
   ),
   theGapIsNegativeSoThe: localize(
     'Lo scarto è negativo, quindi il gradiente è negativo. Sottraendolo aumenti il peso.',
@@ -280,13 +280,13 @@ export const copy = {
     'La stima è troppo bassa e x è positivo. Con un piccolo passo come cambia w?',
     'The estimate is too low and x is positive. With a small step how does it change w?',
   ),
-  thisLossIsInSquareMinutes: localize(
-    'Questa perdita è in minuti quadrati. Per interpretarla come costo informativo dovremmo scegliere un modello del rumore e una precisione di misura. La prossima lezione parte direttamente dalle probabilità.',
-    'This loss is in square minutes. To interpret it as an information cost we should choose a noise model and measurement accuracy. The next lesson starts directly from the odds.',
+  thisLossIsInSquareDigits: localize(
+    'Questa perdita è il quadrato di un numero di cifre. Per interpretarla come costo informativo occorre un modello del rumore e una precisione di lettura. La prossima lezione parte direttamente dalle probabilità.',
+    'This loss is the square of a number of digits. To interpret it as an information cost we need a noise model and a reading precision. The next lesson starts directly from probabilities.',
   ),
   isThePredictionAndYThe: localize(
-    'ŷ è la stima e y la misura. Il quadrato rende costosi gli scarti grandi. Il gradiente è la pendenza della perdita rispetto al peso. η, il tasso di apprendimento, decide la lunghezza del passo. Qui usiamo un esempio alla volta.',
-    'ŷ is the prediction and y the measurement. Squaring makes large errors expensive. The gradient measures the slope of the loss with respect to the weight. The learning rate η controls the step size.',
+    'ŷ è la previsione e y il conteggio. Il quadrato rende costosi gli scarti grandi. Il gradiente è la pendenza della perdita rispetto al peso. η, il tasso di apprendimento, decide la lunghezza del passo. Qui usiamo un esempio alla volta.',
+    'ŷ is the prediction and y the count. Squaring makes large errors expensive. The gradient measures the slope of the loss with respect to the weight. The learning rate η controls the length of the step. Here we use one example at a time.',
   ),
   wxLY2WW: localize(
     'ŷ = wx     L = (ŷ − y)² / 2     w nuovo = w − η(ŷ − y)x',
@@ -296,9 +296,9 @@ export const copy = {
     'Segui il primo esempio fino alla correzione del peso. Poi confronta due velocità di apprendimento sullo stesso esempio.',
     'Follow the first example until the weight changes. Then compare two learning rates on the same example.',
   ),
-  aLabEstimatesTheMinutesIt: localize(
-    'Un laboratorio stima i minuti necessari per confezionare x pacchi. Assume che ogni pacco richieda w minuti e che a zero pacchi corrisponda zero tempo. Per due pacchi osserva un tempo di sei minuti. Con w uguale a uno ne aveva previsti due.',
-    'A lab estimates the minutes it takes to pack x parcels. Assumes that each package takes minutes and that zero packs corresponds zero time. For two packages, observe a time of six minutes. With w equal to one he had two.',
+  aLineSendsAHundredZeros: localize(
+    'Ogni sera una linea telegrafica trasmette cento zeri e si contano le cifre arrivate alterate. La regola suppone che ogni grado x di vento ne guasti lo stesso numero w. Nella prima sera, con vento di forza 2, se ne contano sei. Con w uguale a uno se ne prevedevano due.',
+    'Every evening a telegraph line transmits a hundred zeros, and the digits that arrive altered are counted. The rule supposes that every degree x of wind spoils the same number w of them. On the first evening, with wind of force 2, six are counted. With w equal to one, two were predicted.',
   ),
   howDoYouCorrectANumerical: localize(
     'Come si corregge una previsione numerica?',

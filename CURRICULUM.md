@@ -29,7 +29,7 @@ Le revisioni successive conserveranno questa regola di lavoro. Si sostituiscono 
 
 ## Programma dei prossimi capitoli
 
-I capitoli 01–04 sono stati riscritti e rinviano ai libri nel punto in cui se ne adopera un risultato. Restano da rifare i capitoli 05–14 e i quaderni. Si procede nell’ordine della lettura, perché ogni capitolo raccoglie la difficoltà lasciata aperta dal precedente. Ciascuna riscrittura comprende l’edizione italiana, quella inglese e una decina di figure, e conserva i laboratori con i loro identificatori.
+I capitoli 01–05 sono stati riscritti e rinviano ai libri nel punto in cui se ne adopera un risultato. Restano da rifare i capitoli 06–14 e i quaderni. Si procede nell’ordine della lettura, perché ogni capitolo raccoglie la difficoltà lasciata aperta dal precedente. Ciascuna riscrittura comprende l’edizione italiana, quella inglese e una decina di figure, e conserva i laboratori con i loro identificatori.
 
 ### L’uso dei libri
 
@@ -43,18 +43,18 @@ Un rinvio ai libri accompagna il passaggio che sostiene e indica una sezione, po
 | 02 | I deciban di Bletchley Park e la regola per smettere di provare | MacKay, § 18.3 · PW, § 16.3 |
 | 03 | Il codice di Huffman, la mezza tacca nei taccuini, la descrizione breve come confronto bayesiano | MacKay, §§ 5.5 e 28.3 · PW, §§ 13.4 e 13.5 |
 | 04 | Il prezzo del rimescolamento, i due livelli sul filo, l’energia minima per bit | MacKay, § 11.4 · FM, § 1.16 · PW, § 21.1 |
+| 05 | La correzione serale, la lunghezza del passo, la regressione logistica sul vento, le sere di validazione | MacKay, §§ 39.3 e 41.1 · M1, §§ 4.5.5, 8.2.2, 10.2 e 11.2 · FM, §§ 3.8 e 3.8.2 |
 
 ### Dal vento alle reti
 
 | Capitolo | Problema storico da ricostruire | Passaggio da rendere calcolabile | Letture |
 | --- | --- | --- | --- |
-| 05 · Apprendimento | Legendre nel 1805 e Gauss nel 1809 combinano misure discordanti con i minimi quadrati | Dagli scarti al gradiente, poi dalla retta alla probabilità di un esito | MacKay, §§ 39.3 e 41.1 · M1, §§ 8.2.2, 10.2 e 11.2 · FM, §§ 3.8 e 3.8.2 |
 | 06 · Strutture | Lloyd, nel 1957, cerca i livelli migliori per rappresentare un segnale con poche cifre | Il guadagno di una domanda e l’alternanza fra assegnazioni e centri | MacKay, § 20.1 · M1, §§ 18.1, 21.3 e 21.3.7 · PW, § 24.1 · FM, § 3.7.3 |
 | 07 · Generazione | Rumelhart, Hinton e Williams, nel 1986, assegnano una parte dell’errore ai neuroni intermedi | Una derivata che percorre la rete a ritroso, su tre numeri scritti a mano | MacKay, § 44.1 · M1, § 13.3 · M2, § 2.6 · FM, § 3.8.1 |
 | 08 · Testo | Good, nel 1953, pubblica un’idea di Turing sulla frequenza delle specie mai osservate | La probabilità da riservare a una parola nuova e il costo in bit della riserva | MacKay, § 18.2 · M1, §§ 1.5.4 e 6.1.5 · M2, § 3.7.3 · PW, § 10.2 |
 | 09 · Strati | Rosenblatt costruisce il Mark I Perceptron, con pesi regolati da motori elettrici | Quali tabelle un solo neurone sa realizzare, e perché lo XOR ne richiede altri | MacKay, §§ 39.3 e 40.3 · M1, §§ 10.3, 13.2.1 e 20.5.2 · FM, §§ 3.3, 3.5 e 3.11 |
 
-La vicenda di Eidra prosegue dalla fine del capitolo 04. Il contabile dispone degli errori di un anno e della forza del vento annotata dalla vedetta. Nel capitolo 05 ne ricava una regola, e l’esempio attuale del ritardo in minuti lascia il posto a questi dati. I capitoli 07 e 09 parlano entrambi di derivate. Al primo spetta il calcolo a ritroso su una rete minima, al secondo ciò che uno strato aggiunge alle risposte possibili.
+La vicenda di Eidra prosegue dalla fine del capitolo 05. Il contabile ha trovato un fascio di schede senza provenienza. Di alcune i guardiani ricordano la stazione, delle altre si conoscono soltanto le misure. Nel capitolo 06 le prime conducono all’albero di decisione, le seconde ai centri. I capitoli 07 e 09 parlano entrambi di derivate. Al primo spetta il calcolo a ritroso su una rete minima, al secondo ciò che uno strato aggiunge alle risposte possibili.
 
 ### Dalla memoria agli assistenti
 
@@ -83,7 +83,7 @@ Il nuovo quaderno segue «Azioni». Una popolazione di stringhe binarie viene se
 
 ### Ordine di lavoro
 
-1. Capitoli 05 e 06, che chiudono la parte sui dati e fissano il lessico dell’errore.
+1. Capitolo 06, che chiude la parte sui dati.
 2. Capitoli 07, 08 e 09, da progettare insieme per ripartire derivate, corpus e vettori.
 3. Capitoli 10, 11 e 12, con il piccolo GPT come punto di arrivo.
 4. Capitoli 13 e 14, sugli articoli originali.

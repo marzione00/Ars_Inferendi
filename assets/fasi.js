@@ -37,10 +37,10 @@ const groups = {
     stage(2, 'bars', 'Riduzione', 'Reduction'),
   ],
   regressione: [
-    stage(0, 'parcel', 'Ordine 1', 'Order 1'),
-    stage(6, 'parcel', 'Ordine 2', 'Order 2'),
-    stage(12, 'parcel', 'Ordine 3', 'Order 3'),
-    stage(18, 'parcel', 'Ordine 4', 'Order 4'),
+    stage(0, 'dial', 'Sera 1', 'Evening 1'),
+    stage(6, 'dial', 'Sera 2', 'Evening 2'),
+    stage(12, 'dial', 'Sera 3', 'Evening 3'),
+    stage(18, 'dial', 'Sera 4', 'Evening 4'),
   ],
   classificazione: [
     stage(0, 'coins', 'Inizio', 'Start'),

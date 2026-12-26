@@ -138,7 +138,7 @@ export const settings = {
   canale: [copy.corruptedCopies, [copy.none, copy.first, copy.firstAndThird, copy.all], 1],
   mutua: [copy.bitFlipProbability, 0, 100, 5, 10, '%'],
   regressione: [copy.learningRate, 0.01, 0.12, 0.01, 0.1, ''],
-  classificazione: [copy.initialConfidenceInBlue, 1, 99, 1, 50, '%'],
+  classificazione: [copy.initialConfidenceSaved, 1, 99, 1, 50, '%'],
   alberi: [copy.lengthThreshold, 4, 10, 1, 6, ' cm'],
   gruppi: [copy.startingPositions, [copy.value1And4Km, copy.value6And10Km, copy.value2And9Km]],
   grafi: [copy.cameraError, 0, 50, 5, 10, '%'],
@@ -392,28 +392,24 @@ export const traces = {
       const steps = [
         [
           copy.readTheMeasurement,
-          copy.for + x + copy.parcelsTheObservedTimeIs + y + copy.minutesTheLineShowsTheEstimate,
+          copy.forWind + x + copy.theAlteredDigitsAre + y + copy.theLineShowsTheEstimate,
           'x = ' + x + '   y = ' + y + '   w = ' + fmt(w, 4),
         ],
         [
           copy.makeAPrediction,
-          copy.multiplyTheNumberOfParcelsBy,
+          copy.multiplyTheForceBy,
           fmt(w, 4) + ' × ' + x + ' = ' + fmt(pred, 4),
         ],
         [
-          copy.compareWithTheActualTime,
+          copy.compareWithTheCount,
           copy.theVerticalSegmentSeparatesThePrediction,
-          copy.residual + fmt(e, 4) + ' min',
+          copy.residual + fmt(e, 4),
         ],
-        [
-          copy.computeTheLoss,
-          copy.squareTheResidualAndDivideBy,
-          'L ≈ ' + fmt((e * e) / 2, 4) + ' min²',
-        ],
+        [copy.computeTheLoss, copy.squareTheResidualAndDivideBy, 'L ≈ ' + fmt((e * e) / 2, 4)],
         [copy.findTheGradient, copy.multiplyTheResidualByXThe, copy.gradient2 + fmt(g, 4)],
         [
           copy.updateTheWeight,
-          copy.subtractTheGradientMultipliedByThe + fmt(after * x, 4) + copy.minutes2,
+          copy.subtractTheGradientMultipliedByThe + fmt(after * x, 4) + copy.digits,
           copy.wFrom + fmt(w, 4) + copy.to + fmt(after, 4),
         ],
       ];
@@ -427,11 +423,11 @@ export const traces = {
             (j) =>
               line(54, Y(2 * j), 475, Y(2 * j), edge, 1) + txt(34, Y(2 * j) + 5, 2 * j, soft, 16),
           ) +
-          txt(55, 20, copy.minutes, ink, 17, 'start') +
-          txt(261, 20, copy.sample + (i + 1) + copy.of4, soft, 17) +
+          txt(55, 20, copy.alteredDigits, ink, 17, 'start') +
+          txt(261, 20, copy.evening + (i + 1) + copy.of4, soft, 17) +
           txt(480, 20, 'w = ' + fmt(m, 4), gold, 18, 'end') +
           list(4, (j) => txt(X(j + 1), 206, j + 1, soft, 16)) +
-          txt(59, 206, copy.parcels, ink, 16, 'start') +
+          txt(59, 206, copy.windForce, ink, 16, 'start') +
           (k === 5 ? line(X(0), Y(0), X(4), Y(4 * w), soft, 2, '5 6') : '') +
           `<g class="slope" data-delta="${k === 5 ? (15 * (after - w)) / 104 : 0}">` +
           line(X(0), Y(0), X(4), Y(4 * m), cyan, 3) +
@@ -464,9 +460,9 @@ export const traces = {
           10,
           (j) =>
             dot(50 + j * 46, 30, 15, j < 8 ? cyan : gold) +
-            txt(50 + j * 46, 36, j < 8 ? 'B' : 'G', 'var(--bg)', 16),
+            txt(50 + j * 46, 36, j < 8 ? copy.savedInitial : copy.lostInitial, 'var(--bg)', 16),
         ) +
-        meter(91, copy.predictedBlue, q, pct(q), cyan) +
+        meter(91, copy.predictedSaved, q, pct(q), cyan) +
         txt(24, 156, copy.entropy + fmt(h, 3), gold, 17, 'start') +
         txt(494, 156, 'KL ' + fmt(kl, 3), cyan, 17, 'end') +
         box(24, 168, 470, 18, edge, 'var(--line)') +

@@ -85,7 +85,9 @@ for (const { path } of pages) {
             ? 19
             : ['compressione', 'comunicazione'].includes(path)
               ? 11
-              : 1),
+              : path === 'apprendimento'
+                ? 10
+                : 1),
       path,
     );
     figures.push(ids);

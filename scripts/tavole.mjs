@@ -285,82 +285,74 @@ function radio() {
     )
   );
 }
-function packageBox(p, x, y, z, w) {
-  const h = w * 0.8;
-  return (
-    p.box(x, y, z, w, w, h, 'wood') +
-    p.wire(
-      [
-        [x + w / 2, y, z + h],
-        [x + w / 2, y + w, z + h],
-        [x + w / 2, y + w, z],
-      ],
-      amber,
-      3,
-    ) +
-    p.wire(
-      [
-        [x, y + w / 2, z + h],
-        [x + w, y + w / 2, z + h],
-        [x + w, y + w / 2, z],
-      ],
-      amber,
-      3,
-    ) +
-    p.flat(
-      [
-        [x + 5, y + w, z + 5],
-        [x + 17, y + w, z + 5],
-        [x + 17, y + w, z + 14],
-        [x + 5, y + w, z + 14],
-      ],
-      paper,
-      paper,
-    )
-  );
-}
-function time() {
-  const p = plane(160, 177),
-    q = plane(482, 154);
+// Anemometro del faro e dieci schede di una sera di forza quattro.
+function windGauge() {
+  const p = plane(162, 198),
+    q = plane(478, 166);
   let s =
-    p.base(162, 146) +
-    q.base(162, 146) +
-    p.box(-70, -58, 0, 16, 55, 82, 'wood') +
-    p.box(-77, -65, 82, 30, 69, 6, 'brass');
-  s +=
-    oval(134, 81, 39, 39, ink, amber, 2.5) +
-    rep(12, (i) => {
-      const dot = (r) => [
-        134 + r * Math.sin((i * Math.PI) / 6),
-        81 - r * Math.cos((i * Math.PI) / 6),
-      ];
-      return line([dot(29), dot(34)], copper, 2);
-    }) +
-    line(
-      [
-        [119, 72],
-        [134, 81],
-        [150, 57],
-      ],
-      ice,
-      2.6,
-    ) +
-    dot(134, 81, 3);
-  s += packageBox(p, -22, -55, 0, 50) + packageBox(p, -53, 8, 0, 48) + packageBox(p, 6, 7, 0, 58);
-  s +=
-    q.box(-66, -38, 0, 132, 76, 13, 'wood') +
-    q.box(-66, -38, 13, 132, 4, 25, 'dark') +
-    q.box(-66, -34, 13, 4, 72, 25, 'dark');
-  for (let i = 0; i < 10; i++) {
-    const x = -48 + (i % 5) * 24,
-      y = i < 5 ? -14 : 15,
-      c = i === 3 || i === 4 ? amber : ice;
-    const [a, b] = q.at(x, y, 26);
+    p.base(150, 134) +
+    q.base(176, 150) +
+    p.box(-26, -26, 0, 52, 52, 13, 'wood') +
+    p.disc(0, 0, 13, 9, 88, 'brass') +
+    p.disc(0, 0, 101, 13, 8, 'plate');
+  const [cx, cy] = p.at(0, 0, 124);
+  for (const [dx, dy] of [
+    [-62, 9],
+    [31, 26],
+    [36, -25],
+  ])
     s +=
-      oval(a, b, 13.2, 13.2, c === amber ? '#6c4d20' : '#214045', c, 1.75) +
-      dot(a - 4, b - 4, 3, c);
+      line(
+        [
+          [cx, cy],
+          [cx + dx, cy + dy],
+        ],
+        amber,
+        3,
+      ) +
+      oval(cx + dx, cy + dy, 14, 11, '#214045', ice, 2) +
+      oval(cx + dx - 3, cy + dy - 2, 7, 5, ink, ice, 1.2);
+  s += dot(cx, cy, 6, amber);
+  for (const [y, w] of [
+    [47, 74],
+    [72, 96],
+    [97, 66],
+  ])
+    s +=
+      '<path fill="none" stroke="' +
+      rim +
+      '" stroke-width="2" d="M' +
+      (250 - w / 4) +
+      ' ' +
+      y +
+      'q' +
+      w / 4 +
+      ' -13 ' +
+      w / 2 +
+      ' 0t' +
+      w / 2 +
+      ' 0"/>';
+  s += q.box(-74, -46, 0, 148, 92, 12, 'wood');
+  for (let i = 0; i < 10; i++) {
+    const x = -66 + (i % 5) * 27,
+      y = i < 5 ? -38 : 6,
+      lost = i === 3 || i === 4;
+    s +=
+      q.box(x, y, 12, 22, 32, 7, lost ? 'brass' : 'cyan') +
+      [9, 16, 23]
+        .map((v) =>
+          q.wire(
+            [
+              [x + 5, y + v, 19.5],
+              [x + (lost && v === 16 ? 10 : 17), y + v, 19.5],
+            ],
+            lost ? ink : paper,
+            1.7,
+          ),
+        )
+        .join('');
   }
-  return s + q.box(-66, 35, 13, 132, 4, 10, 'brass') + q.box(62, -38, 13, 4, 76, 10, 'brass');
+  return s;
 }
 function village() {
   // Il nastro conserva l'ordine del campione del capitolo.
@@ -1021,7 +1013,7 @@ const plates = {
   inferenza: relayCover,
   compressione: code,
   comunicazione: radio,
-  apprendimento: time,
+  apprendimento: windGauge,
   strutture: village,
   generazione: greenhouse,
   testo: press,

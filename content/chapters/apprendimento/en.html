@@ -1,15 +1,15 @@
-<meta name="description" content="How does a number learn from its mistakes? At a dispatch desk we predict how many minutes an order will take to prepare. With a box of marbles we predict a colour. Follow the same update through two problems with different units.">
+<meta name="description" content="The errors of a telegraph line and the force of the wind. From Legendre’s least squares to the correction of a weight, the probability of losing a card and the bell curve of Gauss.">
 <header class="cover">
     <div>
       <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; Chapter 05</p>
       <h1>Learning<br><em>from mistakes</em></h1>
-      <p class="ask">How does a number learn from its mistakes?</p>
-      <p class="lead">At a dispatch desk we predict how many minutes an order will take to prepare. With a box of marbles we predict a colour. Follow the same update through two problems with different units.</p>
+      <p class="ask">The Annals of Mneme · The force of the wind</p>
+      <p class="lead">For a year the lookout at Nereide-7 had noted the force of the wind, and the clerk the digits corrected in the cards from the lighthouse. Laid side by side on the same table, the two columns seemed to rise together. No simple rule, however, brought them into agreement on every evening.</p>
       <div class="tools"><a class="button primary" href="#lettura">Start reading</a><a class="button" href="#laboratorio">Open the lab</a></div>
     </div>
     <figure class="clima">
-      <img src="tavola.svg" width="640" height="286" alt="A counter with parcels and clock to measure the times. Next to it, one box contains eight blue and two yellow marbles.">
-      <figcaption><div><strong>Regression</strong><span>Time in minutes</span></div><div><strong>Classification</strong><span>A probability for each colour</span></div></figcaption>
+      <img src="tavola.svg" width="640" height="286" alt="A cup anemometer measures the wind beside the line. On a shelf lie eight blue cards and two amber ones.">
+      <figcaption><div><strong>Regression</strong><span>Altered digits per hundred</span></div><div><strong>Classification</strong><span>Cards saved and lost</span></div></figcaption>
     </figure>
   </header>
   <div class="reading-grid">
@@ -17,14 +17,18 @@
       <details class="index" open>
         <summary><span class="long-title">In this chapter</span><span class="short-title">Contents</span></summary>
         <nav aria-label="Contents">
-          <a href="#lettura">A delay of four minutes</a>
-          <a href="#perdita">How much does it cost us to be wrong?</a>
-          <a href="#pendenza">Which way should the line turn?</a>
-          <a href="#laboratorio">One order at a time</a>
-          <a href="#colore">When the answer is a colour</a>
-          <a href="#fiducia">Training confidence</a>
-          <a href="#unita">From minutes to bits</a>
-          <a href="#verifica">Test the ideas</a>
+          <a href="#lettura">Measuring the meridian</a>
+          <a href="#registro">A hundred zeros at sunset</a>
+          <a href="#perdita">The price of a residual</a>
+          <a href="#pendenza">The valley of one evening</a>
+          <a href="#laboratorio">One correction an evening</a>
+          <a href="#calma">The evening without wind</a>
+          <a href="#prova">The evenings that followed</a>
+          <a href="#colore">Cards saved and lost</a>
+          <a href="#fiducia">The weight of a confidence</a>
+          <a href="#vento">A degree of wind in bits</a>
+          <a href="#unita">The bell curve of Gauss</a>
+          <a href="#verifica">Exercises</a>
           <a href="../mathematica/">Mathematica</a>
           <a href="../mathematica/#glossario">Glossary</a>
           <a href="#letture">Further reading</a>
@@ -36,150 +40,247 @@
       <noscript><p>You can read the text, formulas and solutions without JavaScript. Enable it in your browser to animate the diagrams and run the experiments.</p></noscript>
 
       <section id="lettura">
-        <h2>A delay of four minutes</h2>
-        <p>On your first day at the warehouse, a courier asks when an order will be ready. Two boxes need sealing. You allow one minute per box and promise to finish in two minutes. When the courier returns, you are still looking for the second label. The job takes six minutes.</p>
-        <p>Next time you could revise the time per parcel, add a fixed delay for starting the printer or handle fragile goods separately. These are choices about what your <strong>model</strong> can represent. Start with one adjustable number.</p>
-        <p>We call <i>x</i> the number of parcels and <i>w</i> the minutes we think we will take for each. The prediction is their product. The value of <i>w</i> will be our <strong>parameter</strong>. We can go wrong and then correct it without rewriting the program.</p>
-        <div class="formula-box"><div class="eq"><button type="button" data-term="The y with the hat indicates the expected duration. The y without hat will be the measured duration.">ŷ</button> = <button type="button" data-term="The parameter to be learned, measured in minutes per package.">w</button> × <button type="button" data-term="The entry data, here is the number of parcels of the order.">x</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
-        <p>The line passes through the origin. Zero parcels always take zero minutes. Changing <i>w</i> rotates the line, but cannot shift it up by two minutes. Keep that limitation in mind when judging the training procedure.</p>
+        <h2>Measuring the meridian</h2>
+        <p>In March 1805 Adrien-Marie Legendre added an appendix to his work on the orbits of comets. In it he set out a way of drawing a result from observations that disagree. In questions of physics and astronomy there are almost always more equations than unknowns. Each measurement, taken by itself, would impose a certain value on the quantities sought, and no value satisfies them all.</p>
+        <p>His example was the meridian of France. Jean-Baptiste Delambre and Pierre Méchain had measured four consecutive arcs of it, from Dunkirk to Montjouy, near Barcelona. If the Earth were a perfect ellipsoid, a single formula would connect the length of each arc with the latitudes of its ends. With the data collected, the equations contradicted one another. Legendre assigned a small error to every latitude and asked how it should be shared out.</p>
+        {{figura:meridiano}}
+        <p>An arbitrary division would have favoured one station at the expense of another. The criterion he proposed was to make the sum of the squares of the errors as small as possible. In Legendre’s judgement this establishes a kind of balance, in which extreme errors cannot prevail. The calculation leads to as many equations as there are unknowns. The procedure received the name of the method of <strong>least squares</strong> in the same appendix. The arithmetic mean, long in use among observers, turned out to be a special case of it.</p>
+        <p>The clerk of Mneme would have been content to know, from the wind, how many digits the line from the lighthouse was going to spoil on the following evening. His measurements agreed about as well as those of the meridian.</p>
+      </section>
+      <section id="registro">
+        <h2>A hundred zeros at sunset</h2>
+        <p>The register of <a href="../comunicazione/#limiti">repaired cards</a> soon proved unsuitable for the purpose. When two digits of a card were flipped, Hamming’s method could point to a third position, and the clerk entered as corrected a digit that had arrived sound. On windy evenings, when double errors were more frequent, the column miscounted precisely what it was meant to measure.</p>
+        <p>The lookout proposed giving up a few moments at sunset. A hundred zeros would leave the lighthouse, agreed upon once and for all. Every one received at Mneme would be an alteration. At the same hour the force of the wind would be read on the lighthouse scale, graduated from zero to ten.</p>
+        {{figura:zeri}}
+        <p>The first four evenings gave these results.</p>
+        <div class="sheet"><table>
+          <thead><tr><th scope="col">Evening</th><th scope="col">Force of the wind</th><th scope="col">Altered digits per hundred</th></tr></thead><tbody>
+          <tr><th scope="row">First</th><td>2</td><td>6</td></tr>
+          <tr><th scope="row">Second</th><td>4</td><td>8</td></tr>
+          <tr><th scope="row">Third</th><td>3</td><td>5</td></tr>
+          <tr><th scope="row">Fourth</th><td>1</td><td>3</td></tr>
+        </tbody></table></div>
+        <p>Write <i>x</i> for the force of the wind and <i>y</i> for the number of altered digits. The clerk began with the simplest hypothesis, that every degree of wind always spoils the same number of them. Let us call this number <i>w</i>. It is a <strong>parameter</strong>, also known as a weight. It can be changed without touching the form of the rule.</p>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="The number of altered digits predicted by the rule. The mark above the letter distinguishes the prediction from the count y.">ŷ</button> = <button type="button" data-term="The parameter to be determined, in altered digits per degree of wind.">w</button> × <button type="button" data-term="The force of the wind read at the lighthouse.">x</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
+        <p>On squared paper the rule is a straight line that starts from the origin, and the weight fixes its slope. The clerk tried one digit per degree. For the first evening the prediction was two digits, and six had been counted. On the other three evenings too the line passed too low.</p>
+        {{figura:sere}}
       </section>
       <section id="perdita">
-        <h2>How much does it cost us to be wrong?</h2>
-        <p>Define the residual as prediction minus observation. Two minutes minus six gives −4 minutes. We underestimated the work. A second residual of +4 would make the mean zero even though both deliveries missed their deadlines.</p>
-        {{figura:scatole}}
-        <p>A <strong>loss</strong> penalises inaccurate predictions. We use half the squared residual. It is always nonnegative. A four-minute error costs four times as much as a two-minute error. The factor of ½ cancels a factor of two when we differentiate.</p>
+        <h2>The price of a residual</h2>
+        <p>We call the prediction minus the count the <strong>residual</strong>. For the first evening it is 2 − 6 = −4, and the sign tells us that the rule promised too little. It seemed natural to the clerk to look for the weight at which the residuals add up to nothing. He found it at 2.2 digits per degree. The residuals of the four evenings were then −1.6, +0.8, +1.6 and −0.8. The sum came out right, and none of the four predictions was exact.</p>
+        <p>To prevent errors of opposite sign from concealing one another, we may take the square of each. The resulting quantity, a number that grows with the error, is called the <strong>loss</strong>. We shall take half the square, since the factor of one half will simplify a calculation. Here is the loss of the first evening for several values of the weight.</p>
         <div class="sheet"><table>
-          <tr><th scope="col">Prediction</th><th scope="col">Measurement</th><th scope="col">Residual</th><th scope="col">Loss</th></tr>
-          <tr><th scope="row">2 min</th><td>6 min</td><td>−4 min</td><td>8 min²</td></tr>
-          <tr><th scope="row">4 min</th><td>6 min</td><td>−2 min</td><td>2 min²</td></tr>
-          <tr><th scope="row">6 min</th><td>6 min</td><td>0 min</td><td>0 min²</td></tr>
-          <tr><th scope="row">8 min</th><td>6 min</td><td>+2 min</td><td>2 min²</td></tr>
-        </table></div>
-        <p>If delaying a courier costs more than having a parcel ready early, we may want unequal penalties for the two directions of error.</p>
+          <thead><tr><th scope="col">Weight</th><th scope="col">Prediction</th><th scope="col">Residual</th><th scope="col">Loss</th></tr></thead><tbody>
+          <tr><th scope="row">1</th><td>2</td><td>−4</td><td>8</td></tr>
+          <tr><th scope="row">2</th><td>4</td><td>−2</td><td>2</td></tr>
+          <tr><th scope="row">3</th><td>6</td><td>0</td><td>0</td></tr>
+          <tr><th scope="row">4</th><td>8</td><td>+2</td><td>2</td></tr>
+        </tbody></table></div>
+        <p>When the residual is halved the loss falls to a quarter. By this measure the clerk would gladly have accepted four small errors in order to avoid a large one, like the surveyors of the meridian. A siren that sounds for nothing and one that stays silent may have very different consequences. In such a case one would adopt a loss that distinguishes the two directions.</p>
+        {{figura:quadrati}}
+        <details data-depth="3"><summary>Residuals taken without their sign</summary>
+          <p>Another way of preventing cancellation is to add the absolute values of the residuals. For the four evenings the sum is</p>
+          <div class="eq">|2w − 6| + |4w − 8| + |3w − 5| + |w − 3|</div>
+          <p>It is a broken line, with its minimum at one of the points where a term vanishes. The minimum lies at <i>w</i> = 2, where the sum is 4 and the second evening is predicted exactly. Suppose now that on the fourth evening an assistant writes 30 instead of 3. With absolute values the best weight remains 2. With squares it moves from 2.067 to 2.967, because a residual ten times as large weighs a hundred times as much. Legendre knew of the danger and advised removing, once the calculation was complete, any equations whose error appeared too large.</p>
+        </details>
       </section>
       <section id="pendenza">
-        <h2>Which way should the line turn?</h2>
-        <p>Try different values of <i>w</i> for the same order. Plot weight on the horizontal axis and loss on the vertical axis. The result is a valley. Its lowest point is at 3 because two parcels at three minutes each take exactly six minutes.</p>
-        <p>Start at one minute per parcel. A small step to the right takes you downhill, so the slope is negative. At four minutes a step to the right takes you uphill. Either way, to descend, move against the gradient.</p>
+        <h2>The valley of one evening</h2>
+        <p>Keep the first evening fixed and let the weight vary. If the loss is marked vertically, the result is a valley, with its floor at three digits per degree. From <i>w</i> = 1 the ground would be seen to fall towards the right. From <i>w</i> = 4 it would be seen to fall towards the left. In both cases the slope of the spot where one stands is enough to show which way to go.</p>
+        <p class="prompt">Before moving the cursor, state for which values of the weight the slope is negative and where it vanishes. Then check whether the slope grows steadily as you move away from the floor.</p>
         <figure class="panel compare" data-demo="apprendimento">
-          <div class="strip">The Valley of a Single Order</div>
+          <div class="strip">Wind of force 2, six altered digits</div>
           <div class="interactive js"></div>
-          <figcaption>Move the weight along the horizontal axis. The point indicates the loss for two parcels and six minutes. The tangent line shows how quickly the loss in the surroundings of the chosen weight changes.</figcaption>
+          <figcaption>The weight is shown horizontally, the loss of the first evening vertically. The tangent shows how quickly the loss changes in the neighbourhood of the chosen value. At three the curve touches zero and the tangent is horizontal.</figcaption>
         </figure>
-        <details data-depth="2" open><summary>From the graph to the gradient</summary>
-        <p>With a single parameter the gradient is the derivative of the loss with respect to the parameter. The chain rule makes us go through two steps. If we change the prediction, the slope of the loss is the gap. If we change the weight, the prediction varies by a factor <i>x</i>.</p>
-        <div class="eq">L(w) = (wx − y)² / 2<br>dL/dw = (wx − y) x</div>
-        <p>Let's start with <i>w</i> = 1. The gap is −4 and the number of parcels is 2. The gradient is worth −8. An independent verification consists of comparing losses to 1.01 and 0.99. That's 7.9202 and 8.0802. The difference divided by 0.02 gives −8.</p>
+        <details data-depth="2" open><summary>From the tangent to the gradient</summary>
+          <p>The slope is the derivative of the loss with respect to the weight. It is called the <strong>gradient</strong>, especially when there is more than one weight. A small change in the weight alters the prediction by <i>x</i> times as much. A small change in the prediction alters the loss in proportion to the residual. The two effects are multiplied together.</p>
+          <div class="eq">L(w) = (wx − y)² / 2<br>g = dL/dw = (wx − y) x</div>
+          <p>For <i>w</i> = 1 we have <i>g</i> = −4 · 2 = −8. This can be checked without derivatives. With weights of 1.01 and 0.99 the loss is 7.9202 and 8.0802. The difference divided by 0.02 gives −8 again.</p>
         </details>
       </section>
       <section id="laboratorio">
-        <h2>One order at a time</h2>
-        <p>Multiply the gradient by a positive number called the <strong>learning rate</strong>, written η. With η = 0.1, the new weight is 1 − 0.1 × (−8) = 1.8 minutes per parcel. The predicted time rises to 3.6 minutes and the loss drops from 8 to 2.88.</p>
-        <div class="formula-box"><div class="eq"><button type="button" data-term="The weight we will use after correction.">w′</button> = <button type="button" data-term="The weight before you see this example.">w</button> − <button type="button" data-term="Learning rate. It decides how much the parameter moves with the same gradient.">η</button> · <button type="button" data-term="The gradient calculated with the previous weight. A negative value increases the weight.">g</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
+        <h2>One correction an evening</h2>
+        <p>The clerk decided to correct the weight every evening, as soon as the zeros had come in. The gradient shows in which direction the loss increases, so it is best to move the opposite way. It remains to decide how far. The gradient is multiplied by a small positive number, the <strong>learning rate</strong>, denoted by the Greek letter eta.</p>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="The weight that will serve for the prediction of the following evening.">w′</button> = <button type="button" data-term="The weight with which this evening’s prediction was made.">w</button> − <button type="button" data-term="Learning rate. For a given gradient it fixes the length of the step.">η</button> · <button type="button" data-term="Residual of the evening multiplied by the force of the wind. If it is negative the weight increases.">g</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
+        <p>With η = 0.1 the first evening takes the weight from 1 to 1 + 0.8 = 1.8. For that same evening the new rule would have predicted 3.6 digits, with a loss of 2.88 instead of 8. On the second evening the wind is of force 4 and the prediction rises to 7.2. Eight digits are altered, the gradient is −3.2 and the weight passes to 2.12.</p>
+        <p class="prompt">Go forward to the third evening and stop before the correction. Decide whether the weight will have to rise or fall. Then repeat the four evenings with a learning rate of 0.01.</p>
         <figure class="panel lab" data-lesson="regressione">
-          <div class="strip">Four orders on the bench <span class="position"></span></div>
+          <div class="strip">Four evenings on the lighthouse line <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>Advance six frames to reach the second order. With a learning rate of 0.1, the successive weights are 1.8, 2.12, 1.712 and 1.8408. During each update the dotted line shows the previous prediction. <a href="../#regressione">Open the standalone lab</a></figcaption>
+          <figcaption>Each evening takes six frames. With η = 0.1 the successive weights are 1.8, 2.12, 1.712 and 1.8408. During a correction the previous line remains dashed. <a href="../#regressione">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:regressione}}
-        <p>The second order has four parcels and takes eight minutes. At 1.8 minutes per parcel the prediction is 7.2 minutes. The residual is −0.8 and the gradient −3.2. The update takes the weight to 2.12. We overshot the best value for this order, 2, yet the prediction improved.</p>
-        <p class="prompt">Try a learning rate of 0.01. Which rate gets closer to the first observation in one step? To decide which rate works better in general we will need fresh orders.</p>
-        <details data-depth="3"><summary>Which weight fits all four orders best?</summary>
-        <p>To minimise the sum of the four losses, add the gradients and set the result to zero. The pairs (parcels, minutes) are (2, 6), (4, 8), (3, 5) and (1, 3).</p>
-        <div class="eq">∑ xᵢ (w xᵢ − yᵢ) = 0<br>w = ∑ xᵢ yᵢ / ∑ xᵢ² = 62 / 30 ≈ 2.067</div>
-        <p>The sum of the squared inputs is positive, so the minimum is unique. Updating after each example is a form of stochastic gradient descent. One pass with a constant learning rate need not reach this minimum. The order of examples matters.</p>
-        <p>For one example with nonzero <i>x</i>, the update multiplies the residual by <i>1 − ηx²</i>. To shrink a nonzero residual in absolute value we need 0 &lt; η &lt; 2/x². The right step size depends on the scale of the data.</p>
+        <p>Every evening pulls the line towards its own point. The first would like a weight of three, the second of two, the third of five thirds, the fourth of three again. With one correction at a time the weight swings among these demands, and its final value depends on the order of the evenings as well. The same rule of correction was applied by Bernard Widrow and Marcian Hoff in 1960 to the weights of an artificial neuron (<a href="{{fonte:floreano}}">Floreano and Mattiussi, § 3.8</a>).</p>
+        {{figura:passi}}
+        <details data-depth="2" open><summary>The four evenings in a single equation</summary>
+          <p>If all the measurements are already to hand, we can follow Legendre and minimise the sum of the losses. Each residual is multiplied by the corresponding force of the wind, the products are added and the sum is set equal to zero.</p>
+          <div class="eq">2(2w − 6) + 4(4w − 8)<br> + 3(3w − 5) + 1(w − 3) = 0<br>30w = 62 &nbsp; ⇒ &nbsp; w ≈ 2.067</div>
+          <p>The sum of the gradients vanishes at one point only, the floor of the common valley. The sum of the squared residuals is 5.867. With the weight of 2.2, which balanced the signs, it was 6.4. After the four evening corrections, with the weight at 1.8408, it is still 7.397.</p>
+        </details>
+        <details data-depth="3"><summary>The length of the step</summary>
+          <p>Put the new weight into the prediction for the same evening. The residual is found multiplied by a factor that depends on the wind.</p>
+          <div class="eq">w′x − y = (1 − ηx²)(wx − y)</div>
+          <p>To reduce the size of the residual the factor must lie between −1 and 1, that is 0 &lt; η &lt; 2/<i>x</i>². With wind of force 4 the limit is 0.125. A learning rate of 0.2, harmless on evenings of force 1, would multiply the residual of an evening of force 4 by −2.2. When the loss is a sum of squares the limit depends on the curvature of the valley (<a href="{{fonte:murphy1}}">Murphy, § 8.2.2</a>).</p>
+        </details>
+      </section>
+      <section id="calma">
+        <h2>The evening without wind</h2>
+        <p>The lookout examined the rule and raised a single objection. For an evening of dead calm the line promised a perfect transmission. Anyone who had served at the lighthouse knew that even in fair weather one digit in a hundred arrived altered. No choice of weight could put this right, since every line allowed passed through the origin. The fault belonged to the family of rules that had been taken into consideration.</p>
+        <p>The clerk added a second parameter, the number <i>a</i> of digits altered in the absence of wind. The line could now be raised as well as tilted. On repeating the calculation with two unknowns he found two fixed digits and 1.4 for every degree.</p>
+        <div class="eq">ŷ = 2 + 1.4 x</div>
+        {{figura:calma}}
+        <details data-depth="2" open><summary>Two unknowns and two equations</summary>
+          <p>The second parameter is always multiplied by one, and Legendre’s rule supplies a second equation. The first requires the residuals to add up to zero, the second requires the same of the residuals multiplied by the wind. For the four evenings we have</p>
+          <div class="eq">4a + 10b = 22<br>10a + 30b = 62 &nbsp; ⇒ &nbsp; a = 2, b = 1.4</div>
+          <p>The residuals are −1.2, −0.4, +1.2 and +0.4. The sum of squares falls from 5.867 to 3.2. If nothing at all were known about the wind only <i>a</i> would remain, and the first equation would give the mean of the four counts, 5.5 digits. This is the special case mentioned by Legendre.</p>
+        </details>
+        <p>The line with two parameters comes closer to the four points, and the fact proves very little. The first family of lines is contained in the second, which therefore cannot do worse on the same evenings. To learn whether the improvement concerned the lighthouse line or only that sheet of paper, other measurements were needed.</p>
+      </section>
+      <section id="prova">
+        <h2>The evenings that followed</h2>
+        <p>A young assistant in the archive wished to carry the argument to its conclusion. With four parameters there is a curve of the third degree that passes exactly through the four points. He drew it with great care and presented it as the only rule free from error. The clerk hung it beside his own and waited.</p>
+        <p>On the fifth evening the wind dropped altogether and one altered digit was counted. On the sixth it was of force 5 and nine were counted. The three rules had handed in their predictions beforehand.</p>
+        <div class="sheet"><table>
+          <thead><tr><th scope="col">Rule</th><th scope="col">Sum of squares, first four evenings</th><th scope="col">Wind 0, one counted</th><th scope="col">Wind 5, nine counted</th></tr></thead><tbody>
+          <tr><th scope="row">One parameter</th><td>5.867</td><td>0</td><td>10.3</td></tr>
+          <tr><th scope="row">Two parameters</th><td>3.2</td><td>2</td><td>9</td></tr>
+          <tr><th scope="row">Four parameters</th><td>0</td><td>−12</td><td>23</td></tr>
+        </tbody></table></div>
+        <p>The curve without errors promised twelve altered digits fewer than none. It had treated as law even what was due to chance on those four evenings. This is the same drawback as that of the <a href="../compressione/#prova">board copied out in full</a>, good at describing the past month and a poor adviser for the next. It is known as <strong>overfitting</strong>.</p>
+        {{figura:cubica}}
+        <p>From then on the clerk kept some evenings aside. With the first group he determined the parameters, with the second he compared the rules. The latter are called validation data. If the same evenings are used to choose among many rules, they end by influencing the choice in their turn, and the final judgement calls for a third group that has never been consulted. Two evenings alone are, in any case, a very short examination.</p>
+        <details data-depth="3"><summary>How much one evening varies</summary>
+          <p>Even with a constant probability of inversion, the number of altered digits changes from one trial to the next. For a hundred independent digits with probability <i>p</i> the standard deviation is √[100 <i>p</i>(1 − <i>p</i>)]. With <i>p</i> = 5.5% it is about 2.28 digits.</p>
+          <div class="eq">√(100 · 0.055 · 0.945) ≈ 2.28</div>
+          <p>The residuals found by the clerk are smaller than this. Four lucky evenings can give the impression of a rule more precise than the line allows. To halve the relative variation, four hundred zeros must be sent instead of a hundred.</p>
         </details>
       </section>
       <section id="colore">
-        <h2>When the answer is a colour</h2>
-        <p>A box contains eight blue and two yellow marbles. After each draw, replace the marble and mix. Blue is the best guess, but the manager also wants to know the probability of getting the colour wrong.</p>
-        <p>Two programs always predict blue. One gives blue a 60% chance, the other 99%. Both average 80% accuracy. When yellow comes up, one has allowed a probability of 40% for it and the other just 1%.</p>
-        <p>In the first chapter we gave a price to the surprise. A yellow costs about 1.322 bits to the first and 6.644 to the second. To compare them on many draws we must also include the eight out of ten occasions when blue arrives.</p>
+        <h2>Cards saved and lost</h2>
+        <p>The glasshouses were interested in a different question. A card with a single altered digit can be repaired, one with two or more is lost and must be asked for again at the next passage of the wheel. Along with the force of the wind, the archive was to declare how much confidence it placed in the arrival of a repairable card. The answer allowed only two outcomes.</p>
+        <p>Consider the evenings of force 4, on which eight cards in ten were saved. Two assistants both announced that the card would be saved. The first declared a confidence of 60%, the second of 99%. If correct answers were counted the two were equal, with eight successes in ten. Their positions were very different when the card was lost. The first had left that outcome four chances in ten, the second one in a hundred.</p>
+        {{figura:schede}}
+        <p>The <a href="../informazione/#modelli">first chapter</a> supplies the means of comparing them. Each is charged the surprise of the outcome, calculated with the prediction he had made, and the mean is taken over the ten cards.</p>
         <div class="sheet"><table>
-          <tr><th scope="col">Confidence in blue</th><th scope="col">Blue cost</th><th scope="col">Yellow cost</th><th scope="col">Mean in bits</th></tr>
+          <thead><tr><th scope="col">Confidence</th><th scope="col">Card saved</th><th scope="col">Card lost</th><th scope="col">Mean in bits</th></tr></thead><tbody>
           <tr><th scope="row">60%</th><td>0.737</td><td>1.322</td><td>0.854</td></tr>
           <tr><th scope="row">80%</th><td>0.322</td><td>2.322</td><td>0.722</td></tr>
           <tr><th scope="row">99%</th><td>0.014</td><td>6.644</td><td>1.340</td></tr>
-        </table></div>
-        <details data-depth="2" open><summary>What can still be improved?</summary>
-        <p>If <i>q</i> is the predicted probability of blue, yellow receives 1 − <i>q</i>. The average cost is the cross-entropy of the true distribution <i>P</i> relative to the prediction <i>Q</i>.</p>
-        <div class="eq">L(q) = −0.8 log₂ q − 0.2 log₂(1 − q)</div>
-        <p>Subtract the cost of predicting the true probabilities. The difference is the KL divergence. At 99% confidence it is about 1.340 − 0.722 = 0.618 bits per draw. We can reduce that extra cost while the uncertainty in the box stays the same.</p>
+        </tbody></table></div>
+        <p>The most confident prediction is also the most expensive. The minimum is reached by declaring exactly 80%, and it is above zero. Even to someone who knows the exact frequency, the fate of the individual card remains unknown.</p>
+        <details data-depth="2" open><summary>The part of the cost that can be avoided</summary>
+          <p>If <i>q</i> is the confidence declared, the mean cost is the cross-entropy between the observed frequency and the prediction.</p>
+          <div class="eq">L(q) = −0.8 log₂ q − 0.2 log₂(1 − q)</div>
+          <p>Subtracting the minimum, 0.722 bits, gives the Kullback–Leibler divergence. For the second assistant it is 0.618 bits per card, for the first 0.132. It is this excess that the correction of the parameters can reduce.</p>
         </details>
       </section>
       <section id="fiducia">
-        <h2>Training confidence</h2>
-        <p>A large update to a probability could push it above one. Instead, update a real-valued score <i>z</i> and pass it through the <strong>sigmoid</strong>. Zero gives ½. Positive scores give probabilities above ½ and negative scores below it.</p>
+        <h2>The weight of a confidence</h2>
+        <p>Applied directly to a probability, the evening correction might take it below zero or above one. It is better to move another quantity, the logarithm of the ratio between the probabilities of the two outcomes. It is the weight of testimony met at <a href="../inferenza/#bit">Vesper-3</a>, and it can take any value. We call it <i>z</i> and use the natural logarithm for convenience. The <strong>sigmoid</strong> function brings us back to the probability.</p>
+        <div class="eq">z = ln [q / (1 − q)] &nbsp; ⇔ &nbsp; q = 1 / (1 + e<sup>−z</sup>)</div>
+        <p>A confidence of 50% corresponds to <i>z</i> = 0. Positive values favour the card being saved, negative values its loss.</p>
+        <p class="prompt">Start from 50% and follow the blue part of the bar. Then start again from 99% and decide which way the confidence will move. Finally start from 80% and read the gradient.</p>
         <figure class="panel lab" data-lesson="classificazione">
-          <div class="strip">The marble box <span class="position"></span></div>
+          <div class="strip">Ten cards at force four <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>Start at 50%, then at 99%. Amber shows the entropy of the box and blue the excess cost. Try starting at 80% and inspect the gradient. <a href="../#classificazione">Open the standalone lab</a></figcaption>
+          <figcaption>The amber part of the bar is the entropy of the ten cards and stays fixed. The blue part is the cost due to the prediction. It shrinks at every step and vanishes at 80%. <a href="../#classificazione">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:classificazione}}
-        <details data-depth="3"><summary>Why is the gradient so simple?</summary>
-        <p>Let <i>q = 1/(1 + e<sup>−z</sup>)</i>. The derivative of the sigmoid is <i>q(1 − q)</i>. Differentiating the loss in bits with respect to <i>q</i> gives the same product in the denominator. The two factors cancel when we apply the chain rule.</p>
-        <div class="eq">dL/dz = (q − 0.8) / ln 2</div>
-        <p>Initially <i>z</i> = 0. The probability is 0.5 and the gradient is about −0.433. With a step size of 1.7 the new value of <i>z</i> is about 0.736. The probability rises to about 67.6%. The factor ln 2 appears because we measure loss in bits.</p>
+        <details data-depth="3"><summary>Why only the residual remains</summary>
+          <p>The derivative of the sigmoid is <i>q</i>(1 − <i>q</i>). Differentiating the cost with respect to <i>q</i> gives a fraction with the same product in the denominator. In the chain rule the two factors cancel.</p>
+          <div class="eq">dL/dz = (q − 0.8) / ln 2</div>
+          <p>Starting from <i>z</i> = 0 the gradient is about −0.433. With the step of 1.7 used in the lab we arrive at <i>z</i> ≈ 0.736, that is at a confidence of 67.6%. The factor ln 2 comes from the choice of the bit as the unit of cost.</p>
         </details>
+      </section>
+      <section id="vento">
+        <h2>A degree of wind in bits</h2>
+        <p>A separate confidence for every force of the wind would have called for a table, and for the rarer evenings the table would have stayed empty. The clerk brought the two problems together. He let <i>z</i> vary in a straight line with the wind, and left the sigmoid to turn it into a probability. He had twenty cards for each of the first four forces.</p>
+        <div class="eq">z = a + b x &nbsp; &nbsp; q = 1 / (1 + e<sup>−z</sup>)</div>
+        <div class="sheet"><table>
+          <thead><tr><th scope="col">Force of the wind</th><th scope="col">Cards saved out of twenty</th><th scope="col">Calculated confidence</th></tr></thead><tbody>
+          <tr><th scope="row">1</th><td>20</td><td>97.3%</td></tr>
+          <tr><th scope="row">2</th><td>18</td><td>94.5%</td></tr>
+          <tr><th scope="row">3</th><td>18</td><td>89.0%</td></tr>
+          <tr><th scope="row">4</th><td>16</td><td>79.2%</td></tr>
+        </tbody></table></div>
+        <p>The parameters that minimise the total cost are <i>a</i> ≈ 4.353 and <i>b</i> ≈ −0.754. Divided by ln 2, the second becomes −1.088 bits. Each degree of wind thus takes a little more than one bit of weight away from the hope of saving the card, and reduces the ratio of saved to lost to less than half. The rule is called <strong>logistic regression</strong>.</p>
+        {{figura:sigmoide}}
+        <details data-depth="2" open><summary>The same correction for both problems</summary>
+          <p>For a single card put <i>t</i> = 1 if it is saved and <i>t</i> = 0 if it is lost. When the cost is measured with natural logarithms, the derivative with respect to the parameter that multiplies the wind has the form already found for the line.</p>
+          <div class="eq">(ŷ − y) x &nbsp; &nbsp; (q − t) x</div>
+          <p>On the left the residual concerns a number of digits, on the right a probability. In both cases the parameter is corrected in proportion to the error made and to the input that accompanied it (<a href="{{fonte:mackay}}">MacKay, § 39.3</a>, <a href="{{fonte:murphy1}}">Murphy, § 10.2</a>). For <i>a</i> the input is always one.</p>
+        </details>
+        <p>For an evening of force 5 the rule announces a confidence of 64.1%. There was another road to an answer. The line predicts nine altered digits per hundred, and at that risk a card of eleven digits suffers at most one inversion in 74.0% of cases. The two calculations agreed within the forces observed and parted company just outside them. Possible reasons included the small number of cards and the assumption that inversions were independent. The clerk wrote down both figures and asked the lookout to send more zeros on stormy evenings.</p>
       </section>
       <section id="unita">
-        <h2>From minutes to bits</h2>
-        <p>At the warehouse we measured loss in minutes squared. For the box we used bits. To connect them, suppose the timing errors follow a Gaussian distribution centred at zero with a fixed spread.</p>
-        <p>Keep the clock precision fixed. For sufficiently fine readings, making the observed times more probable amounts to penalising squared residuals. Converting a timing error to bits requires assumptions about both the noise and the clock.</p>
-        <details data-depth="3"><summary>Density and clock precision</summary>
-        <p>With Gaussian noise of fixed standard deviation <i>σ</i>, the negative base-two logarithm of the conditional density is</p>
-        <div class="eq">−log₂ f(y ∣ x) = (y − wx)² / (2σ² ln 2) + log₂(σ√(2π))</div>
-        <p>To get the probability of a clock reading, integrate the density over its rounding interval. For a sufficiently narrow interval of width Δ, this probability is about <i>f(y ∣ x) Δ</i>. The cost therefore includes −log₂ Δ. With fixed precision and variance, the only term that varies with the weight is proportional to squared error.</p>
+        <h2>The bell curve of Gauss</h2>
+        <p>The two problems had yielded losses of different kinds. For the cards one counted bits, for the altered digits squares of digits. The passage from one to the other is found in a work on the motion of the heavenly bodies that Carl Friedrich Gauss published in 1809. He declared that he had been using least squares since 1795 and acknowledged that Legendre had lately put them into print. The claim gave rise to a long dispute.</p>
+        <p>Gauss approached the question from the side of probability. He took it as an axiom that, among several observations made with equal care, the arithmetic mean gives the most probable value, and sought the law of errors that would make this true. He found a curve in the shape of a bell. The number σ measures its width.</p>
+        {{figura:campana}}
+        <p>If a bell of fixed width is assigned around the prediction, the probability falls with the exponential of the squared residual. The surprise therefore grows in proportion to the square. A residual equal to σ costs 0.721 bits more than an exact prediction, one twice as large costs 2.885. To minimise the sum of squares is then the same as to choose the rule that makes the observed counts most probable.</p>
+        <details data-depth="3"><summary>The density and the cost of a reading</summary>
+          <p>With Gaussian noise of constant width σ, the logarithm of the density with its sign changed is</p>
+          <div class="eq">−log₂ f(y ∣ x) = (y − ŷ)² / (2σ² ln 2)<br> + log₂[σ √(2π)]</div>
+          <p>A count allows only whole numbers. Its probability is obtained by integrating the density over an interval of width Δ, here equal to one. If Δ is small compared with σ, the result is about <i>f</i> · Δ and −log₂ Δ also appears in the cost. With residuals of the order of one digit the approximation is rough, and serves to compare the rules more than to fix the cost of a reading.</p>
+          <p>If σ² is set equal to the mean of the squared residuals, the mean cost of an evening differs between the two lines by</p>
+          <div class="eq">½ log₂(5.867 / 3.2) ≈ 0.437 bits</div>
+          <p>Over four evenings the second parameter saves 1.749 bits, which hardly repay the expense of communicating it. If the saving were maintained for a year it would be about 160 bits. The comparison is the one already made for the <a href="../compressione/#regola">instrument board</a>.</p>
         </details>
-        <p>Give the clock ten times the resolution. Near the same reading, a bin one tenth as wide collects about a tenth of the probability. Reporting the time costs about <strong>log₂ 10 ≈ 3.32 extra bits</strong>. For fixed noise and sufficiently narrow bins this adds the same amount to every line’s cost, preserving their ranking.</p>
+        <p>We might wish to read the same quantity to one more decimal place. If the variation is unchanged, an interval ten times as narrow collects about a tenth of the probability, and describing the reading costs log₂ 10 ≈ 3.32 bits more. The increase is the same for every line and leaves their ranking as it was.</p>
+        <p>The probabilistic reading also shows when to distrust squares. The bell judges very large residuals almost impossible, and an error of transcription like that of the number 30 forces it to shift. Anyone who expects such accidents may adopt a law with wider tails.</p>
+        <h3>The cards without a name</h3>
+        <p>At the end of the year the wind forecast was posted beside the board of lamps. While rearranging the shelves to make room for it, the clerk came across a bundle of old cards whose origin nobody had recorded. The measurements could be read and the name of the station was missing. For some of them it was still possible to ask the oldest keepers, and so obtain a few certain examples. For the others there was nothing to be done except look for those that resembled one another. These are the two problems of the <a href="../strutture/">next chapter</a>.</p>
       </section>
       <section id="verifica">
-        <h2>Test the ideas</h2>
-        <p>Explain your reasoning before choosing an answer. If you get stuck, use the hint or open the worked solution.</p>
-        <div class="quiz" data-hint="The gap is less measured prediction.">
-          <h3>Basic · The Sign of Correction</h3>
-          <p>With two packages you predict eight minutes and observe six. How should the weight change with a small step?</p>
-          <div class="tools js"><button>It rises</button><button data-ok>It falls</button><button>It stays still</button></div>
+        <h2>Exercises on the wind and the line</h2>
+        <div class="quiz" data-hint="The residual is the prediction minus the count.">
+          <h3>I. A prediction that is too high</h3>
+          <p>With wind of force 2 the rule predicted eight altered digits, and six are counted. How does the weight change with a small step?</p>
+          <div class="tools js"><button>It increases</button><button data-ok>It decreases</button><button>It stays the same</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Worked solution</summary><p>The gap is +2, the gradient is +4. Subtracting it multiplied by a positive rate decreases the weight.</p></details>
+          <details><summary>Worked solution</summary><p>The residual is +2 and the gradient +4. Subtracting it, multiplied by a positive learning rate, makes the weight decrease. The direction can be checked on the <a href="#pendenza">valley</a>.</p></details>
         </div>
-        <div class="quiz" data-hint="The minus sign appears twice.">
-          <h3>Intermediate · The first update</h3>
-          <p>With weight 1, gradient −8 and rate 0.05, what will be the new weight?</p>
+        <div class="quiz" data-hint="Subtracting a negative number is the same as adding.">
+          <h3>II. A shorter step</h3>
+          <p>With weight 1, gradient −8 and learning rate 0.05, what weight will serve for the following evening?</p>
           <div class="tools js"><button>0.6</button><button data-ok>1.4</button><button>1.8</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Worked solution</summary><p>The new weight is 1 − 0.05 × (−8) = 1.4. With two parcels the prediction rises from 2 to 2.8 minutes.</p></details>
+          <details><summary>Worked solution</summary><p>We have 1 − 0.05 · (−8) = 1.4. For the same evening the prediction rises from 2 to 2.8 digits. The value 1.8 comes from the doubled learning rate used in the <a href="#laboratorio">lab</a>.</p></details>
         </div>
-        <div class="quiz" data-hint="Which part of the bar does not change?">
-          <h3>Intermediate · The limit of the box</h3>
-          <p>If we learn the exact probability of blue, how much is the average loss worth?</p>
-          <div class="tools js"><button>0 bits</button><button>1 bit</button><button data-ok>About 0.722 bits</button></div>
+        <div class="quiz" data-hint="Calculate the factor 1 − ηx².">
+          <h3>III. A rash step</h3>
+          <p>The wind is of force 3 and the learning rate 0.3. Before the correction the residual is one digit. What is it afterwards, for the same evening?</p>
+          <div class="tools js"><button>0.1 digits</button><button>−0.7 digits</button><button data-ok>−1.7 digits</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Worked solution</summary><p>The KL divergence vanishes. The next marble is still uncertain, so the expected cost is the binary entropy at 0.8.</p></details>
+          <details><summary>Worked solution</summary><p>The factor is 1 − 0.3 · 9 = −1.7. The residual changes sign and grows larger. For force 3 the <a href="#laboratorio">learning rate</a> must stay below 2/9, about 0.222.</p></details>
         </div>
-        <div class="quiz" data-hint="How many halvings do you need to get to 1/16?">
-          <h3>Advanced · The cost of a yellow</h3>
-          <p>A model assigns the yellow a probability of 1/16. How much does it cost to observe it?</p>
-          <div class="tools js"><button data-ok>4 bits</button><button>16 bits</button><button>0.25 bits</button></div>
+        <div class="quiz" data-hint="Which part of the bar stays fixed?">
+          <h3>IV. The exact confidence</h3>
+          <p>On evenings of force 4, 80% of the cards are saved and the archive declares exactly 80%. What is the mean cost?</p>
+          <div class="tools js"><button>Zero bits</button><button data-ok>About 0.722 bits</button><button>One bit</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Worked solution</summary><p>Four. Knowing the probability of the observed outcome is enough to calculate the surprise, but the average loss also requires the other probabilities.</p></details>
+          <details><summary>Worked solution</summary><p>The divergence is zero and the binary entropy H₂(0.8) ≈ 0.722 bits remains. It would be zero only if the fate of every card were certain. See the <a href="#colore">table</a> of the two assistants.</p></details>
         </div>
         <div class="row js"><output id="score">0 of 4 solved</output><button id="retry">Retry exercises</button></div>
       </section>
       <section id="letture">
-        <h2>Further reading</h2>
-        <p>Learning requires a prediction, error policy, and update rule. In the following chapter we will change the type of decision. Instead of rotating a line, we will look for where to divide a set of examples.</p>
+        <h2>A problem and the sources</h2>
         <div class="bridge">
-          <h3>Further challenge</h3>
-          <p>Mean test cost falls from 2 to 1.5 bits per outcome. How much do you save on 200 outcomes?</p>
-          <details><summary>Check your reasoning</summary><p>Ideal savings on the sample are 200 × 0.5 = 100 bits. When comparing models in MacKay, ask whether parameters must also be transmitted.</p></details>
-          <p><a href="../mathematica/#voce-grad">Glossary entry</a> · <a href="../mathematica/#ottimizzazione">Optimization</a></p>
+          <h3>Three evenings at Helion-9</h3>
+          <p>Helion-9 sends a hundred zeros too. With wind of force 0, 1 and 2, the altered digits number 1, 5 and 6. Find the line with two parameters that minimises the sum of squares, and check the signs of the residuals.</p>
+          <details><summary>Compare your reasoning</summary><p>The two equations are 3<i>a</i> + 3<i>b</i> = 12 and 3<i>a</i> + 5<i>b</i> = 17. Subtracting gives <i>b</i> = 2.5, and so <i>a</i> = 1.5. The predictions are 1.5, 4 and 6.5, and the residuals +0.5, −1 and +0.5. They add up to zero, as the first equation requires. The sum of squares is 1.5.</p></details>
+          <p><a href="../mathematica/#voce-grad">Glossary entry</a> · <a href="../mathematica/#ottimizzazione">Optimisation</a></p>
         </div>
+        <h3>Historical notes and further reading</h3>
+        <p>Legendre’s appendix bears the date of 6 March 1805. The account of the meridian is reconstructed from that text. For Gauss we have followed the passages of the 1809 work quoted in historical studies, chiefly from articles 177, 178 and 186. The evenings at the lighthouse, the cards and the winds are constructions of Eidra, with numbers chosen to keep the arithmetic easy.</p>
         <ul class="sources">
-          <li><a href="{{fonte:mackay}}">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Chapters 41 and 44. Learning as inference and propagation of derivatives.</li>
-          <li><a href="{{fonte:murphy1}}">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. §§ 8.4, 10.2 and 11.2. Stochastic gradient, logistic classification and least squares.</li>
-          <li><a href="{{fonte:murphy2}}">K. P. Murphy · <i>Probabilistic Machine Learning, Advanced Topics</i></a>. § 6.3 and Chapter 15. Stochastic optimization and generalized linear models.</li>
+          <li><a href="{{fonte:legendre1805}}">A.-M. Legendre · <i>Nouvelles méthodes pour la détermination des orbites des comètes</i> (1805)</a>. Appendix on the method of least squares, with its application to the meridian.</li>
+          <li><a href="{{fonte:gauss1809}}">C. F. Gauss · <i>Theoria motus corporum coelestium</i> (1809)</a>. English translation by C. H. Davis (1857). Book II, section III. The arithmetic mean, the law of errors and least squares.</li>
+          <li><a href="{{fonte:mackay}}">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. § 39.3 on the correction of a single neuron, § 41.1 on the loss as the logarithm of a probability.</li>
+          <li><a href="{{fonte:murphy1}}">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. §§ 8.2.2 and 8.4 on the length of the step, § 10.2 on logistic regression, § 11.2 on least squares, § 4.5.5 on validation.</li>
+          <li><a href="{{fonte:murphy2}}">K. P. Murphy · <i>Probabilistic Machine Learning, Advanced Topics</i></a>. § 6.3 and chapter 15. Stochastic optimisation and generalised linear models.</li>
+          <li><a href="{{fonte:floreano}}">D. Floreano, C. Mattiussi · <i>Bio-Inspired Artificial Intelligence</i> (2008)</a>. § 3.8 on the Widrow–Hoff rule, § 3.8.2 on overfitting.</li>
         </ul>
         <p><a href="#inizio">Back to the top</a> · <a href="../#libro">Book contents</a></p>
         <nav class="step-nav" aria-label="Chapters"><a href="../comunicazione/">04 · Signal and noise</a><a class="button primary" href="../strutture/">06 · Splitting and clustering</a></nav>

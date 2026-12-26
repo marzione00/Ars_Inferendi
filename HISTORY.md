@@ -55,6 +55,12 @@ I pesi in deciban del secondo capitolo si leggono in MacKay, § 18.3, che si app
 
 La regola della mezza tacca nel terzo capitolo prende il nome dallo [studio di Krichevsky e Trofimov del 1981](https://doi.org/10.1109/TIT.1981.1056331). I confronti sulla marea e sulla striscia mescolata sono nostri. Nel quarto capitolo l’esempio delle scariche a blocchi proviene dall’esercizio 11.4 di MacKay. Il testo del libro indica un vantaggio di circa 1,6 volte, mentre dal rapporto fra le due capacità, 0,793 e 0,531, si ottiene 1,49. Il capitolo adotta quest’ultimo valore.
 
+## Legendre e Gauss alla linea del faro
+
+L’[appendice di Legendre](https://www.york.ac.uk/depts/maths/histstat/legendre2.pdf), datata 15 ventoso dell’anno XIII, cioè 6 marzo 1805, contiene il criterio dei quadrati, la media come caso particolare, il consiglio di togliere le equazioni con errori troppo grandi e l’applicazione al meridiano fra Dunkerque e Montjouy. Le latitudini della prima figura del quinto capitolo sono arrotondate al decimo di grado e vanno riscontrate sulla tabella originale.
+
+Per la *Theoria motus* di Gauss si sono usati i passi riportati da [Pulskamp](https://gtfp.cs.rhul.ac.uk/pulskamp/Gauss/Gauss.html) e da [Sheynin](https://arxiv.org/abs/1802.09966). Vi si trovano l’uso del principio dal 1795, il riconoscimento della pubblicazione di Legendre, l’assioma della media aritmetica (§ 177) e la misura di precisione (§ 178). Il volume tradotto da Davis è indicato nella bibliografia e non è stato riletto per intero. La regola del 1960 di Widrow e Hoff è citata attraverso Floreano e Mattiussi, § 3.8. I cento zeri, i venti e le ottanta schede sono costruzioni di Eidra.
+
 ## Letture di raccordo
 
 Nell’[indice di MacKay](https://www.inference.org.uk/mackay/itila/toc.html) i capitoli 2 e 4 permettono di preparare il passaggio dalle distribuzioni ai codici. I capitoli 8–10 riguardano dipendenza e canali. Per le parti IV e VI si leggano insieme i capitoli 31, 33 e 43, dedicati rispettivamente ai modelli di Ising, ai metodi variazionali e alle macchine di Boltzmann. Il capitolo 41 offre il collegamento con l’apprendimento come inferenza. Per gli sviluppi moderni affiancare i due volumi di Murphy e il lavoro originale del modello discusso.

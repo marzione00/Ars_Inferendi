@@ -3,6 +3,8 @@ export const links = Object.freeze({
   bayes1763: 'https://www2.isye.gatech.edu/isyebayes/bank/Bayesessay.pdf',
   laplace1774:
     'https://fr.wikisource.org/wiki/%C5%92uvres_compl%C3%A8tes_de_Laplace/M%C3%A9moire_sur_la_probabilit%C3%A9_des_causes_par_les_%C3%A9v%C3%A9nements',
+  legendre1805: 'https://www.york.ac.uk/depts/maths/histstat/legendre2.pdf',
+  gauss1809: 'https://books.google.com/books?id=HKsaAAAAYAAJ',
   fisher1925: 'https://doi.org/10.1017/S0305004100009580',
   rao1945: 'https://gwern.net/doc/statistics/1992-rao.pdf',
   markov1913: 'https://doi.org/10.1017/S0269889706001074',

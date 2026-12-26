@@ -152,7 +152,7 @@ export const demos = {
     },
   },
   apprendimento: {
-    label: copy.minutesPerParcel,
+    label: copy.digitsPerDegree,
     min: 0,
     max: 6,
     step: 0.1,
@@ -181,15 +181,15 @@ export const demos = {
           txt(44, 211, '0') +
           txt(260, 211, '3') +
           txt(476, 211, '6') +
-          txt(260, 29, copy.lossInMin),
+          txt(260, 29, copy.lossOfTheEvening),
         body:
           copy.onTheHorizontalAxisTheWeight +
           (g === 0
-            ? copy.theTangentIsHorizontalThisOrder
+            ? copy.theTangentIsHorizontalThisEvening
             : g < 0
               ? copy.theAmberStraightDownToThe
               : copy.theAmberStraightRisesToThe),
-        calc: copy.prediction + fmt(2 * w) + copy.minLoss + fmt(a) + copy.minSlope + fmt(g),
+        calc: copy.prediction + fmt(2 * w) + copy.loss + fmt(a) + copy.slope + fmt(g),
       };
     },
   },
