@@ -135,11 +135,11 @@ const notes = {
     [16, 3],
     [
       'Due indizi valgono il doppio?',
-      'Una copia esatta di un sensore S ha H(copia|S) = 0. Contarla due volte come prova indipendente raddoppia artificialmente il logaritmo del rapporto di verosimiglianza. Cerca il genitore comune.',
+      'Una copia esatta di un sensore S ha H(copia ∣ S) = 0. Contarla due volte come prova indipendente raddoppia artificialmente il logaritmo del rapporto di verosimiglianza. Cerca il genitore comune.',
     ],
     [
       'Do two clues count twice?',
-      'An exact copy of sensor S has H(copy|S) = 0. Counting it twice as independent evidence artificially doubles the log likelihood ratio. Look for the common parent.',
+      'An exact copy of sensor S has H(copy ∣ S) = 0. Counting it twice as independent evidence artificially doubles the log likelihood ratio. Look for the common parent.',
     ],
   ),
   complessita: note(
@@ -223,11 +223,11 @@ const notes = {
     [8, 4],
     [
       'Quanti esempi nuovi hai davvero?',
-      'Due copie esatte di un documento casuale X hanno insieme entropia H(X), perché H(X|X) = 0. Se una entra nel test, il punteggio può premiare il ricordo.',
+      'Due copie esatte di un documento casuale X hanno insieme entropia H(X), perché H(X ∣ X) = 0. Se una entra nel test, il punteggio può premiare il ricordo.',
     ],
     [
       'How many fresh examples do you really have?',
-      'Two exact copies of a random document X have joint entropy H(X), since H(X|X) = 0. If one enters the test set, the score may reward recall.',
+      'Two exact copies of a random document X have joint entropy H(X), since H(X ∣ X) = 0. If one enters the test set, the score may reward recall.',
     ],
   ),
   perplessita: note(

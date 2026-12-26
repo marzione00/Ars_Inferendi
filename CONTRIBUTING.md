@@ -23,7 +23,7 @@ Il sito usa soltanto risorse locali. Prettier è uno strumento di sviluppo con v
 | Responsabilità | Sorgenti e contratto |
 | --- | --- |
 | Struttura del libro | `assets/indice.js` contiene percorsi e associazioni capitolo–laboratori. Ogni ID è stabile e compare in un solo capitolo. |
-| Lettura senza JavaScript | `index.html` e `en/index.html` sono le home. I testi dei capitoli sono in `content/chapters/<percorso>/it.html` e `en.html`. Il modello di pagina comune si trova in `scripts/libro/pagina.mjs`. |
+| Lettura senza JavaScript | `index.html` e `en/index.html` sono le home. I testi sono in `content/chapters/<percorso>/` e `content/notebooks/<percorso>/`, uno per lingua. Il modello di pagina comune si trova in `scripts/libro/pagina.mjs`. |
 | Lingua | `assets/i18n/locale.js` legge `html[lang]`. I cataloghi in `assets/i18n/` hanno lo stesso nome del modulo che li usa. La guida e le pagine di servizio sono in `assets/pages.js` e `assets/i18n/pages.en.js`. |
 | Motore e teoria | `assets/experiments.js`, `assets/lessons.js` e `assets/prove.js` contengono i fondamenti. `informazione/calcoli.js` espone i calcoli specifici del primo capitolo. Le quantità in bit condivise sono in `assets/common/informazione.js`. |
 | Laboratori avanzati | `assets/percorso/registro.js` valida e registra le schede. `assets/percorso/indice.js` importa i moduli. Le fasi selezionabili sono in `assets/fasi.js`. |
@@ -93,7 +93,7 @@ Esegui `npm run build`. Il comando produce in `dist/` le due edizioni complete. 
 
 ## Macchina, Mathematica e quaderni
 
-I 15 capitoli numerati e i 62 laboratori conservano gli identificatori di origine. I percorsi complementari si trovano in `assets/atlante/indice.js`. Per inserire un modello nel selettore della macchina, associa un ID presente nei calcoli, il nome nelle due lingue e il rimando al capitolo. La versione per la stampa riporta tutte le schede e il risultato dell’esempio iniziale.
+I 15 capitoli numerati e i 62 laboratori conservano i propri identificatori. I percorsi complementari si trovano in `assets/atlante/indice.js`. Per inserire un modello nel selettore della macchina, associa un ID presente nei calcoli, il nome nelle due lingue e il rimando al capitolo. La versione per la stampa riporta tutte le schede e il risultato dell’esempio iniziale.
 
 | Modulo | Responsabilità |
 | --- | --- |
@@ -102,14 +102,13 @@ I 15 capitoli numerati e i 62 laboratori conservano gli identificatori di origin
 | `assets/atlante/popolazione.js` | Copia, incrocio e selezione di nastri binari. Serve ai due laboratori e alle figure del quaderno sulla selezione. |
 | `assets/atlante/matematica.js`, `modelli.js` e `curve.js` | Esempi e diagrammi. I metodi ricevono un valore e restituiscono fotogrammi senza leggere il DOM. |
 | `assets/atlante/studio.js` | Selezione della scheda, registro dei pesi e ricerca testuale nel glossario. La ricerca rimane locale. |
-| `scripts/atlante/` | Testi, glossario, esercizi, guide di lettura, tavole e generazione delle pagine. |
+| `scripts/atlante/` | Testi ed esercizi della macchina e di Mathematica, glossario, approfondimenti, copertine dei percorsi. |
 
 Scrivi l’esperimento con `control` e `run(value, params)`. Ogni parametro aggiuntivo ha chiave, etichetta, minimo, massimo, passo e valore iniziale. I fotogrammi espongono anche `icon`, un eventuale titolo breve `short` e i risultati grezzi in `measures`. Le fasi provengono da `assets/fasi.js` se la traccia è condivisa con il libro. Per le nuove simulazioni viene creato un comando per ogni fotogramma. Mantieni almeno due fasi anche nei casi limite. Le traduzioni editoriali delle pagine generate sono affiancate nei relativi moduli e usano `localize`. Le formule comuni si scrivono una volta.
 
 Questi otto percorsi condividono la cornice con i capitoli del libro. Esegui `npm run inventory` quando cambia la mappa. Il controllo `tests/build.mjs` verifica la riproducibilità e la corrispondenza delle figure nelle due lingue.
 
 Per ogni nuova lezione includi un esempio a mano, una condizione limite, la grandezza osservata e le sue unità. Spiega quali pesi sono scelti a mano, quali provengono da un modello e quale operazione è isolata. Aggiungi un esempio numerico a `tests/atlante.mjs` e verifica il collegamento al glossario. Per la rete confronta le sei derivate con differenze centrate sulla perdita in bit. Per i modelli generativi separa il termine KL, la perdita di classificazione e l’errore sul rumore. Un test numerico controlla l’implementazione. La revisione indipendente di testi, traduzioni e ipotesi richiede anche un lettore esterno.
-
 
 ### Schede In bit e approfondimenti
 
@@ -119,7 +118,6 @@ Per ogni nuova lezione includi un esempio a mano, una condizione limite, la gran
 - Scrivi le due versioni del racconto, della derivazione e della prova con soluzione in `scripts/atlante/approfondimenti.mjs`. Usa le stesse ipotesi e le stesse formule. Collega l’esperimento a una sezione del libro e, se serve, all’articolo originale.
 - Posiziona le note con `{{nota:id}}`. Se il capitolo ha approfondimenti, inserisci `{{indice-misure}}` nell’indice e `{{misure}}` nel corpo del capitolo. Il [contratto del manoscritto](ARCHITECTURE.md) descrive i richiami disponibili.
 - Verifica un’identità indipendente in `tests/misure.mjs`, i casi limite, i comandi da tastiera, la tavola statica e la parità fra lingue. Per il Transformer confronta la proiezione modificata con un intervento equivalente sulle colonne di V. I pesi in comune con il resto del sito devono rimanere invariati.
-
 
 ## Disegni e accessibilità
 
@@ -140,6 +138,6 @@ Il flusso `Pubblica` esegue `npm test` su `main` prima di distribuire il sito. L
 
 ## English contributor checklist
 
-Use Node.js 24. Run `npm ci --ignore-scripts` and `npm run check`. The build writes both editions to `dist/`. Serve that directory over HTTP. Edit `content/chapters/<path>/it.html` and `en.html` together. Shared templates live in `scripts/libro/`, with notebook sources in `scripts/atlante/` and diagrams in `scripts/figure/`. Run `npm run inventory` after changing the catalogue. Keep paths and anchors stable. Use one numerical model and preserve the Italian training data.
+Use Node.js 24. Run `npm ci --ignore-scripts` and `npm run check`. The build writes both editions to `dist/`. Serve that directory over HTTP. Edit the two manuscripts in `content/chapters/<path>/` or `content/notebooks/<path>/` together. Shared templates live in `scripts/libro/`, the sources of the machine and Mathematica in `scripts/atlante/`, the diagrams in `scripts/figure/`. Run `npm run inventory` after changing the catalogue. Keep paths and anchors stable. Use one numerical model and preserve the Italian training data.
 
 Read the lesson at all three levels. Check the worked example, quiz, references, keyboard controls, motion settings and narrow layout. Rebuild with `npm run build`. Inspect the printed page and the static examples with JavaScript off. Test each **Inspect** button against its lab and review any numerical claims in the surrounding text. Preserve the licence and attribution. Follow [SECURITY.md](SECURITY.md) and review all changes before publication. Verify both live editions after deployment.

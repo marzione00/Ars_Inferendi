@@ -139,7 +139,7 @@ function run(index, { window = 2, activation = 1, pixel = 6 } = {}) {
     ),
   );
   const [x, d, a, z] = states;
-  const stats = (s) => `I(X;Z) = ${bit(s.retained)} · I(Y;Z) = ${bit(s.orientation)}`;
+  const stats = (s) => `I(X; Z) = ${bit(s.retained)} · I(Y; Z) = ${bit(s.orientation)}`;
   const rule = activation ? '|u|' : 'ReLU(u)';
   return [
     step(
@@ -216,9 +216,9 @@ function run(index, { window = 2, activation = 1, pixel = 6 } = {}) {
         'Ochre marks your choice, blue its indistinguishable alternatives. Count the vertical edges. Change the postcard while holding the network fixed.',
       ),
       gallery(index, z.match),
-      'X | Z=z ∈ {' +
+      'X ∣ Z = z ∈ {' +
         z.match.map((i) => i + 1).join(', ') +
-        '} · H(X|Z=z) = ' +
+        '} · H(X ∣ Z = z) = ' +
         bit(Math.log2(z.match.length)),
       z,
     ),
@@ -231,7 +231,7 @@ function run(index, { window = 2, activation = 1, pixel = 6 } = {}) {
         'Weight each group by its frequency. The first two bars sum to the initial uncertainty. The third only concerns the question of vertical versus horizontal.',
       ),
       bars(
-        ['H(X|Z)', 'I(X;Z)', 'I(Y;Z)'],
+        ['H(X ∣ Z)', 'I(X; Z)', 'I(Y; Z)'],
         [z.lost, z.retained, z.orientation],
         2,
         z.count + t(' uscite distinte', ' distinct outputs'),

@@ -134,7 +134,7 @@ export const lessons = {
     question: copy.whatDoesAMachineSIndicator,
     intro: copy.anEngineRunsHalfTheTime,
     try: copy.try1050And100Reversals,
-    formula: 'I(X; Y) = H(X) − H(X | Y)',
+    formula: 'I(X; Y) = H(X) − H(X ∣ Y)',
     math: copy.xIsTheEngineAndY,
     bridge: copy.aVariableCanBeUsefulEven,
     quiz: [
@@ -166,7 +166,7 @@ export const lessons = {
     question: copy.areTwoCorrectPredictionsEquallyGood,
     intro: copy.ofTenCardsEightAreSaved,
     try: copy.changeTheInitialConfidenceAndStart,
-    formula: 'H(P,Q) = H(P) + Dₖₗ(P ‖ Q)',
+    formula: 'H(P,Q) = H(P) + KL(P ∥ Q)',
     math: copy.pIsTheDistributionOfThe,
     bridge: copy.theModelLearnsOnlyOneParameter,
     quiz: [
@@ -247,7 +247,7 @@ export const lessons = {
     question: copy.howIsANewStripComposed,
     intro: copy.theLookoutsNeedNewStrips,
     try: copy.changeTheStartingStripAndThen,
-    formula: 'P(s₁,…,sₙ) = P(s₁) × P(s₂ | s₁) × … × P(sₙ | s₁,…,sₙ₋₁)',
+    formula: 'P(s₁,…,sₙ) = P(s₁) × P(s₂ ∣ s₁) × … × P(sₙ ∣ s₁,…,sₙ₋₁)',
     math: copy.theChainRuleBreaksDownThe,
     bridge: copy.theCompressorUsesThePredictionTo,
     quiz: [

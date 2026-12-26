@@ -24,10 +24,10 @@ const guides = {
       'X identifica la cartolina, Y il suo orientamento e Z le due mappe prodotte dalla rete. Senza conoscere Z, scegliere una fra dodici costa log₂ 12 ≈ 3,585 bit. Con il valore assoluto e il massimo globale rimangono due firme, (1, 0) e (0, 1). Ognuna ammette sei originali. Restano log₂ 6 ≈ 2,585 bit da comunicare al restauratore. Il postino conosce già la risposta.',
       'X identifies the postcard, Y its orientation and Z the network’s pair of maps. Before seeing Z, choosing one of twelve costs log₂ 12 ≈ 3.585 bits. Absolute value and global maximum leave two signatures, (1, 0) and (0, 1). Each admits six originals. The conservator still needs log₂ 6 ≈ 2.585 bits. The postal worker already has the answer.',
     ),
-    equation: 'H(X|Z) = Σ_z (n_z / 12) log₂ n_z<br>I(Y;Z) = 1 − Σ_z (n_z / 12) H₂(v_z / n_z)',
+    equation: 'H(X ∣ Z) = Σ_z (n_z / 12) log₂ n_z<br>I(Y; Z) = 1 − Σ_z (n_z / 12) H₂(v_z / n_z)',
     proof: t(
-      'Raggruppa le immagini con la stessa firma z. Se sono n_z, di cui v_z verticali, la quota verticale vale v_z / n_z. H₂(p) è l’entropia di una scelta binaria con probabilità p e 1 − p. Pesa ogni gruppo per la sua massa. Ogni livello qui è deterministico, quindi I(X;Z) = H(Z). L’elaborazione successiva può solo unire gruppi, mai separare ingressi già confusi. Il conto è esatto per queste dodici immagini equiprobabili e questi filtri fissi.',
-      'Group images by signature z. With n_z images including v_z vertical ones, the vertical fraction is v_z / n_z. H₂(p) is the binary entropy at probabilities p and 1 − p. Weight groups by their mass. Every layer here is deterministic, so I(X;Z) = H(Z). Later processing can only merge groups, never separate inputs already confused. This count is exact for these twelve equally likely images and fixed filters.',
+      'Raggruppa le immagini con la stessa firma z. Se sono n_z, di cui v_z verticali, la quota verticale vale v_z / n_z. H₂(p) è l’entropia di una scelta binaria con probabilità p e 1 − p. Pesa ogni gruppo per la sua massa. Ogni livello qui è deterministico, quindi I(X; Z) = H(Z). L’elaborazione successiva può solo unire gruppi, mai separare ingressi già confusi. Il conto è esatto per queste dodici immagini equiprobabili e questi filtri fissi.',
+      'Group images by signature z. With n_z images including v_z vertical ones, the vertical fraction is v_z / n_z. H₂(p) is the binary entropy at probabilities p and 1 − p. Weight groups by their mass. Every layer here is deterministic, so I(X; Z) = H(Z). Later processing can only merge groups, never separate inputs already confused. This count is exact for these twelve equally likely images and fixed filters.',
     ),
     challenge: t(
       'Quale rete conserva più bit ma aiuta meno il postino?',
@@ -58,7 +58,7 @@ const guides = {
       'Keep three accounts separate. H(α) concerns the five visible positions including the start. H(P) concerns 26 possible next tokens. Surprise S concerns the observed verb alone. In the first example B1 · H1 has H(α) ≈ 0.277 bits. Turning it off adds about 1.51 bits to “abbaia”. The numbers answer different questions.',
     ),
     equation:
-      'α = softmax(QKᵀ / √16 + M)<br>ΔS(y) = log₂ [P(y) / Q′(y)]<br>Dₖₗ(P ‖ Q′) = Σ_y P(y) ΔS(y)',
+      'α = softmax(QKᵀ / √16 + M)<br>ΔS(y) = log₂ [P(y) / Q′(y)]<br>KL(P ∥ Q′) = Σ_y P(y) ΔS(y)',
     proof: t(
       'M impedisce di guardare a destra. Moltiplichiamo per il guadagno solo le sedici righe della proiezione di uscita associate alla testa scelta. Perciò il suo calcolo di α resta identico, ma i valori trasmessi e tutto il seguito possono cambiare. P è la previsione integra, Q′ quella modificata. Un singolo ΔS può essere negativo. La sua media sotto P è una KL non negativa. Questa prova misura sensibilità all’intervento su una frase. Non identifica una funzione universale della testa.',
       'M blocks looking ahead. Gain scales just the sixteen output projection rows belonging to the selected head. Its own α calculation stays identical, but transmitted values and downstream results can change. P is the intact prediction, Q′ the edited one. A single ΔS can be negative. Its average under P is a non-negative KL. The experiment measures sensitivity to an intervention on one sentence. It cannot identify a universal function for a head.',
@@ -92,10 +92,10 @@ const guides = {
       'Rate R measures mean divergence from encoder q(z|x) to prior p(z). Here both the prior and the aggregate code distribution are fair. R therefore equals mutual information. Distortion D is the average surprise of the data under the decoder. At e = 10% and d = 25%, nine times in ten you pay −log₂ 0.75 and once in ten you pay two bits.',
     ),
     equation:
-      'R = 1 − H₂(e) · D = −(1−e) log₂(1−d) − e log₂ d<br>−ELBO = R + D = 1 + Dₖₗ(Ber(e) ‖ Ber(d))',
+      'R = 1 − H₂(e) · D = −(1−e) log₂(1−d) − e log₂ d<br>−ELBO = R + D = 1 + KL(Ber(e) ∥ Ber(d))',
     proof: t(
-      'L’ELBO è un limite inferiore al logaritmo della probabilità del dato. Qui il modello genera X equo per ogni d, e Bayes dà al posteriore esatto probabilità d di disaccordo. Sottraendo H₂(e) da D ottieni la KL tra i due errori di Bernoulli. In generale R = I_q(X;Z) + KL(q(z) ‖ p(z)). La seconda parte si annulla qui per simmetria. Il costo è teorico, senza contare un formato di file.',
-      'The ELBO is a lower bound on log evidence. Here the model generates fair X for every d, and Bayes gives the exact posterior a mismatch probability d. Subtract H₂(e) from D to get the KL between the two Bernoulli error laws. In general R = I_q(X;Z) + KL(q(z) ‖ p(z)). The second term vanishes here by symmetry. This is a theoretical cost without file formatting.',
+      'L’ELBO è un limite inferiore al logaritmo della probabilità del dato. Qui il modello genera X equo per ogni d, e Bayes dà al posteriore esatto probabilità d di disaccordo. Sottraendo H₂(e) da D ottieni la KL tra i due errori di Bernoulli. In generale R = I_q(X; Z) + KL(q(z) ∥ p(z)). La seconda parte si annulla qui per simmetria. Il costo è teorico, senza contare un formato di file.',
+      'The ELBO is a lower bound on log evidence. Here the model generates fair X for every d, and Bayes gives the exact posterior a mismatch probability d. Subtract H₂(e) from D to get the KL between the two Bernoulli error laws. In general R = I_q(X; Z) + KL(q(z) ∥ p(z)). The second term vanishes here by symmetry. This is a theoretical cost without file formatting.',
     ),
     challenge: t(
       'Un limite esatto garantisce che il codice sia utile?',
@@ -126,7 +126,7 @@ const guides = {
       'Among a hundred expected items at Q(□) = 90%, count 25 real and 45 fake squares. Of the 70 squares, 25/70 are real. Of the 30 circles, 25/30 are real. Before seeing an item the judge spends one bit on origin. Afterwards the average is about 0.853 bits. Shape saves roughly 0.147 bits.',
     ),
     equation:
-      'M = (P + Q)/2 · D*(x) = P(x)/(P(x)+Q(x))<br>I(C;X) = ½ KL(P ‖ M) + ½ KL(Q ‖ M) = JS(P,Q)',
+      'M = (P + Q)/2 · D*(x) = P(x)/(P(x)+Q(x))<br>I(C; X) = ½ KL(P ∥ M) + ½ KL(Q ∥ M) = JS(P,Q)',
     proof: t(
       'La forma, condizionata all’origine, segue P oppure Q. Senza l’etichetta segue M. La media del logaritmo del rapporto tra queste leggi dà la divergenza di Jensen–Shannon. Nell’ultima scena impostiamo q = σ(a). La derivata della JS rispetto ad a vale ½ q(1−q) log₂[q M(○)/((1−q) M(□))]. Aggiorniamo a di meno η volte questa derivata. È una discesa sull’obiettivo minimax con giudice ottimo, distinta dall’aggiornamento non saturante del primo esempio GAN.',
       'Shape conditional on origin follows P or Q. Without labels it follows M. Averaging the log ratio of these laws gives the Jensen–Shannon divergence. In the last scene let q = σ(a). The JS derivative with respect to a is ½ q(1−q) log₂[q M(○)/((1−q) M(□))]. Subtract η times this derivative from a. This descends the minimax objective with an optimal judge, distinct from the first GAN example’s non-saturating update.',
@@ -162,7 +162,7 @@ const guides = {
       'Parti da cento lampadine, ottanta accese. Al primo passo con rumore al 10%, in media 72 restano accese e 2 si accendono. Di fronte a una luce accesa, la probabilità che lo fosse prima vale 72/74 ≈ 97,3%. Il canale in avanti è simmetrico. Quello inverso dipende dalla popolazione di partenza.',
       'Start with a hundred lamps, eighty on. After one step at 10% noise, on average 72 stay on and 2 turn on. Given an on lamp, the chance it was on before is 72/74 ≈ 97.3%. The forward channel is symmetric. The reverse one depends on the starting population.',
     ),
-    equation: 'eₜ = [1 − (1−2e)ᵗ]/2 · pₜ = p₀(1−eₜ) + (1−p₀)eₜ<br>I(X₀;Xₜ) = H₂(pₜ) − H₂(eₜ)',
+    equation: 'eₜ = [1 − (1−2e)ᵗ]/2 · pₜ = p₀(1−eₜ) + (1−p₀)eₜ<br>I(X₀; Xₜ) = H₂(pₜ) − H₂(eₜ)',
     proof: t(
       'La probabilità cumulata di disaccordo segue la ricorrenza eₜ₊₁ = e + (1−2e)eₜ. Sottrai 1/2 da entrambi i lati e ottieni una progressione geometrica. Dato X₀ resta soltanto il dubbio sull’inversione cumulata. Per invertire un passo moltiplica la probabilità precedente per la verosimiglianza della lettura e normalizza. Questa catena discreta isola il meccanismo della diffusione. Il modello gaussiano sopra usa un altro canale.',
       'Cumulative mismatch follows eₜ₊₁ = e + (1−2e)eₜ. Subtract 1/2 on both sides to get a geometric progression. Given X₀ the only uncertainty is the cumulative flip. To reverse a step multiply the previous probability by the likelihood of the observation and normalise. This discrete chain isolates the diffusion mechanism. The Gaussian model above uses another channel.',
@@ -194,7 +194,7 @@ const guides = {
       'Per valutare la frase riveliamo dopo ogni previsione la parola vera, anche quando il modello avrebbe scelto diversamente. Questo metodo si chiama teacher forcing. Nella prima frase con due token di storia, il modello prevede per sé circa 3,10 bit di sorpresa al verbo, ma su «abbaia» paga circa 7,37 bit. La prima è una media sulle sue ipotesi, la seconda il costo di un fatto osservato.',
       'To evaluate a sentence we reveal the true word after every prediction, even when the model would have chosen differently. This is teacher forcing. With two tokens of history in the first sentence the model expects about 3.10 bits of surprise at the verb but pays about 7.37 bits on “abbaia”. The first is a mean over its guesses and the second the cost of an observation.',
     ),
-    equation: 'L = −(1/n) Σ_t log₂ Q(xₜ | Bₜ) · PPL = 2ᴸ<br>H(Y|B) − H(Y|A,B) = I(Y;A|B)',
+    equation: 'L = −(1/n) Σ_t log₂ Q(xₜ ∣ Bₜ) · PPL = 2ᴸ<br>H(Y ∣ B) − H(Y ∣ A, B) = I(Y; A ∣ B)',
     proof: t(
       'Bₜ è il contesto visibile al passo t. Chiama A la storia remota, B quella recente, Y il prossimo token. Con le vere distribuzioni, la riduzione media del costo è l’informazione mutua condizionata. Con un modello approssimato entrano anche le differenze di KL dai veri condizionali. Inoltre ogni taglio riavvia le posizioni. Il risultato su queste frasi è una differenza di perdita empirica, che può anche cambiare segno.',
       'Bₜ is the visible context at step t. Let A be distant history, B recent history and Y the next token. With true distributions the average cost reduction is conditional mutual information. Approximate models add differences in KL from the true conditionals. Each cut also resets positions. On these sentences the result is an empirical loss difference, which can even change sign.',

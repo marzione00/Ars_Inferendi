@@ -15,7 +15,7 @@
   <div class="reading-grid">
     <aside class="rail" aria-label="Navigazione del capitolo">
       <details class="index" open>
-        <summary><span class="long-title">In questo capitolo</span><span class="short-title">Indice</span></summary>
+        <summary><span class="long-title">In questo quaderno</span><span class="short-title">Indice</span></summary>
         <nav aria-label="Indice">
           <a href="#lettura">L’esame che cerca gli errori</a>
           <a href="#gan">Il falsario e il giudice</a>
@@ -116,8 +116,8 @@
           <p>È l’<a href="../comunicazione/#capacita">informazione mutua</a> fra scheda e codice, la stessa formula incontrata per le <a href="../proiezioni/#cifre">maree</a>.</p>
         </details>
         <details data-depth="3"><summary>Il limite inferiore</summary>
-          <p>Il modello dà alla scheda la probabilità p(x) = ∑ p(z) p(x | z), sommata su tutti i codici e di solito impossibile da calcolare. Per qualunque campana q(z | x) vale</p>
-          <div class="eq">−log₂ p(x) = E[−log₂ p(x | z)] + KL(q(z | x), p(z)) − KL(q(z | x), p(z | x))</div>
+          <p>Il modello dà alla scheda la probabilità p(x) = ∑ p(z) p(x ∣ z), sommata su tutti i codici e di solito impossibile da calcolare. Per qualunque campana q(z ∣ x) vale</p>
+          <div class="eq">−log₂ p(x) = E[−log₂ p(x ∣ z)] + KL(q(z ∣ x) ∥ p(z)) − KL(q(z ∣ x) ∥ p(z ∣ x))</div>
           <p>L’ultimo termine si sottrae ed è positivo o nullo. I primi due sono dunque un limite superiore al costo della scheda, e rendendolo minimo si addestrano insieme le due parti. Con il segno cambiato la somma è nota come ELBO. MacKay presenta lo stesso principio come energia libera variazionale (<a href="{{fonte:mackay}}">MacKay, § 33.1</a>). Se la seconda parte della rete è tanto abile da fare a meno del codice, il minimo si raggiunge con tutte le campane uguali al riferimento, e il codice non dice più nulla (<a href="{{fonte:murphy2}}">Murphy, II, § 21.4</a>).</p>
         </details>
         <p>Le schede ottenute in questo modo erano plausibili e un poco sfocate. Quando più schede diverse condividono lo stesso codice, la ricostruzione che sbaglia meno in media è la loro via di mezzo. Era la vecchia obiezione del guardiano ai cinque gradi.</p>

@@ -139,7 +139,7 @@ export const copy = {
     'The letter o takes two values, umbrella present or absent. Multiply the probabilities along each path and add the contributions. Then apply Bayes’s rule using the original proportions of wet and dry crossings.',
   ),
   pSignalRainSumOverO: localize(
-    'P(segnale | pioggia) = somma su o di P(segnale | o) P(o | pioggia)',
+    'P(segnale ∣ pioggia) = somma su o di P(segnale ∣ o) P(o ∣ pioggia)',
     'P(signal ∣ rain) = sum over o of P(signal ∣ o) P(o ∣ rain)',
   ),
   followTheSignalFromTheCamera: localize(
@@ -327,7 +327,7 @@ export const copy = {
     'A variable can be useful even if it indicates an inverse relationship. In a tree we can measure in bits how much a question helps us.',
   ),
   xIsTheEngineAndY: localize(
-    'X è il motore e Y la spia. H(X | Y) è l’incertezza che rimane in media quando conosci Y. La differenza è l’informazione mutua. Qui i due stati sono equiprobabili e le inversioni sono simmetriche, quindi I = 1 − H₂(p).',
+    'X è il motore e Y la spia. H(X ∣ Y) è l’incertezza che rimane in media quando conosci Y. La differenza è l’informazione mutua. Qui i due stati sono equiprobabili e le inversioni sono simmetriche, quindi I = 1 − H₂(p).',
     'X is the engine and Y is the indicator. H(X ∣ Y) is the uncertainty that remains on average once you know Y. The difference is the mutual information. Here the two states are equally likely and the flips are symmetric, so I = 1 − H₂(p).',
   ),
   try1050And100Reversals: localize(
@@ -407,7 +407,7 @@ export const copy = {
     'q is the prediction made before reading the symbol. After each 0 or 1 we count separately the outcomes that follow. We start with one virtual count per outcome, Laplace’s rule. Arithmetic coding narrows an interval in proportion to the probability of the symbol observed. A binary code picks out a still smaller interval inside it.',
   ),
   idealCostSumOfLogQ: localize(
-    'Costo ideale = somma di −log₂ q(simbolo | passato)',
+    'Costo ideale = somma di −log₂ q(simbolo ∣ passato)',
     'Ideal cost = sum of −log₂ q(symbol ∣ past)',
   ),
   compareAlternatingAndShuffledAtThe: localize(

@@ -26,6 +26,8 @@ for (const id of units.flatMap((unit) => unit[4])) {
   for (const text of [name, question, intro, task, prompt, reason, ...answers]) {
     assert.ok(typeof text === 'string' && text.trim(), id);
     assert.doesNotMatch(text, /undefined|NaN|<script\b/, id);
+    // I decimali inglesi usano il punto anche nelle risposte. Le coppie hanno uno spazio.
+    if (language === 'en') assert.doesNotMatch(text, /(?<![\d,(])\d,\d{1,2}(?![\d,])/, id);
   }
   assert.ok(answers[correct], id);
   result.labs[id] = {

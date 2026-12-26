@@ -107,7 +107,7 @@ export const copy = {
     'Al primo passo Adam divide la pendenza per il suo valore assoluto. Lo spostamento è pari al tasso.',
     'At the first step Adam divides the slope by its absolute value. The displacement equals the rate.',
   ),
-  ottimizzatoriAnswers: ['1', '0,5', '0,75'],
+  ottimizzatoriAnswers: localize(['1', '0,5', '0,75'], ['1', '0.5', '0.75']),
   ottimizzatoriExplanation: localize(
     'Le risposte sono 1, 1, 1 e 0, e la media è 3/4. Partendo da q = 1/2 la pendenza del gruppo è metà di quella del primo sì.',
     'The answers are 1, 1, 1 and 0, and the mean is 3/4. Starting from q = 1/2 the slope of the batch is half that of the first yes.',

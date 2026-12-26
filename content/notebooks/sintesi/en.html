@@ -15,7 +15,7 @@
   <div class="reading-grid">
     <aside class="rail" aria-label="Chapter navigation">
       <details class="index" open>
-        <summary><span class="long-title">In this chapter</span><span class="short-title">Contents</span></summary>
+        <summary><span class="long-title">In this notebook</span><span class="short-title">Contents</span></summary>
         <nav aria-label="Contents">
           <a href="#lettura">The examination that looks for mistakes</a>
           <a href="#gan">The forger and the judge</a>
@@ -116,8 +116,8 @@
           <p>It is the <a href="../comunicazione/#capacita">mutual information</a> between card and code, the same formula met with the <a href="../proiezioni/#cifre">tides</a>.</p>
         </details>
         <details data-depth="3"><summary>The lower bound</summary>
-          <p>The model gives the card the probability p(x) = ∑ p(z) p(x | z), summed over all the codes and usually impossible to calculate. For any bell q(z | x) one has</p>
-          <div class="eq">−log₂ p(x) = E[−log₂ p(x | z)] + KL(q(z | x), p(z)) − KL(q(z | x), p(z | x))</div>
+          <p>The model gives the card the probability p(x) = ∑ p(z) p(x ∣ z), summed over all the codes and usually impossible to calculate. For any bell q(z ∣ x) one has</p>
+          <div class="eq">−log₂ p(x) = E[−log₂ p(x ∣ z)] + KL(q(z ∣ x) ∥ p(z)) − KL(q(z ∣ x) ∥ p(z ∣ x))</div>
           <p>The last term is subtracted and is positive or zero. The first two are therefore an upper bound on the cost of the card, and by making it smallest the two parts are trained together. With the sign changed the sum is known as the ELBO. MacKay presents the same principle as variational free energy (<a href="{{fonte:mackay}}">MacKay, § 33.1</a>). If the second part of the network is so able that it can do without the code, the minimum is reached with all the bells equal to the reference, and the code no longer says anything (<a href="{{fonte:murphy2}}">Murphy, II, § 21.4</a>).</p>
         </details>
         <p>The cards obtained in this way were plausible and a little blurred. When several different cards share the same code, the reconstruction that errs least on average is their middle. It was the old objection of the keeper to the five degrees.</p>

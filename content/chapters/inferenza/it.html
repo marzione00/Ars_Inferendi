@@ -17,17 +17,17 @@
       <details class="index" open>
         <summary><span class="long-title">In questo capitolo</span><span class="short-title">Indice</span></summary>
         <nav aria-label="Indice">
-          <a href="#lettura">Bayes e Laplace</a>
+          <a href="#lettura">Il tavolo di Bayes e le urne di Laplace</a>
           <a href="#condizione">Il registro dei collaudi</a>
-          <a href="#regola">La regola di Bayes</a>
-          <a href="#laboratorio">Le proporzioni iniziali</a>
-          <a href="#bit">Il peso in bit</a>
-          <a href="#equilibrio">La misura fisica</a>
+          <a href="#regola">Due letture della stessa casella</a>
+          <a href="#laboratorio">Il clima del banco e quello della città</a>
+          <a href="#bit">Il peso di una testimonianza</a>
+          <a href="#equilibrio">Il magnete visto attraverso il relè</a>
           <a href="#silenzi">Gli undici silenzi</a>
-          <a href="#grafo">Un indizio indiretto</a>
-          <a href="#inchiesta">Il fascicolo di Helion-9</a>
-          <a href="#limiti">Imparare la taratura</a>
-          <a href="#fisher-rao">Geometria dell’informazione</a>
+          <a href="#grafo">Un ombrello sulla passerella</a>
+          <a href="#inchiesta">La seduta del Consiglio</a>
+          <a href="#limiti">La taratura come problema di apprendimento</a>
+          <a href="#fisher-rao">La distanza fra due tarature</a>
           <a href="#verifica">Esercizi</a>
           <a href="../mathematica/">Mathematica</a>
           <a href="../mathematica/#glossario">Glossario</a>
@@ -315,7 +315,7 @@
           <p>Il maestro fissava in anticipo il numero delle prove. L’apprendista avrebbe potuto decidere strada facendo, sommando i pesi in bit degli esiti e fermandosi appena una taratura fosse diventata diciannove volte più credibile dell’altra, ossia a log₂ 19 ≈ 4,25 bit. È il metodo sequenziale esposto da Abraham Wald nel 1945.</p>
           <p>Col primo relè uno scatto sposta il conto di 2,585 bit verso il 6%, un silenzio di 0,075 bit verso l’1%. Se il relè tace sempre, la prova si chiude al cinquantasettesimo silenzio. Tenendo conto di tutte le successioni possibili e della moneta del maestro, servono in media 69 prove per il primo relè e 539 per il secondo, con il 3,9% e il 4,8% di errori. Con un numero di prove stabilito in anticipo ne occorrerebbero rispettivamente 144 e 1.106 per non sbagliare più spesso.</p>
           <p>La sproporzione fra i due relè dipende dalla <a href="../informazione/#modelli">divergenza</a>, che misura il guadagno medio di una prova. Con la vite all’1% è di 0,0482 bit, con la vite al 45% di 0,0072. Chiamiamo <i>N</i> il numero delle prove eseguite e <i>S</i> il peso raggiunto alla fine a favore della taratura vera. I due prodotti riguardano, nell’ordine, la vite all’1% e quella al 45%.</p>
-          <div class="eq">E[S] = E[N] · D₂(Pₚ ∥ P<sub>q</sub>)<br>83,2 · 0,0482 ≈ 4,01<br>539,6 · 0,00723 ≈ 3,90</div>
+          <div class="eq">E[S] = E[N] · KL(Pₚ ∥ P<sub>q</sub>)<br>83,2 · 0,0482 ≈ 4,01<br>539,6 · 0,00723 ≈ 3,90</div>
           <p>L’uguaglianza vale quando la decisione di fermarsi si basa soltanto sugli esiti già osservati (<a href="{{fonte:polyanskiyWu}}">Polyanskiy e Wu, § 16.3</a>). I valori medi restano sotto 4,25 perché qualche registro si chiude a favore della taratura sbagliata.</p>
         </details>
         <details data-depth="2" open><summary>Come si incidono le tacche</summary>
@@ -329,7 +329,7 @@
           <p>Per passare dal quadrato di una lunghezza alla lunghezza si estrae la radice. Il tratto infinitesimo misura perciò √J(p) |dp|. Integrando si ritrova l’arco del disegno.</p>
           <div class="eq">ds² = J(p) dp²<br>d(p, q) = 2 |arcsin √q − arcsin √p|</div>
           <p>Scriviamo <i>Pₚ</i> per la legge del relè. Se le due tarature sono molto vicine e <i>p</i> rimane fissato all’interno dell’intervallo, la divergenza di Kullback e Leibler misura il sovraccosto medio in bit di chi usa la seconda legge per descrivere esiti della prima.</p>
-          <div class="eq">D₂(Pₚ ∥ Pₚ₊ₕ) = J(p) h² / (2 ln 2) + o(h²)</div>
+          <div class="eq">KL(Pₚ ∥ Pₚ₊ₕ) = J(p) h² / (2 ln 2) + o(h²)</div>
           <p>Il termine finale diventa trascurabile rispetto a h² quando h tende a zero. La distanza d è simmetrica e non si misura in bit. È il suo quadrato, diviso per 2 ln 2, ad approssimare localmente il sovraccosto. Per una serie di n prove indipendenti l’informazione di Fisher si moltiplica per n e la distanza fra le leggi delle due serie per √n.</p>
         </details>
         <details><summary>Una prova per l’apprendista</summary>

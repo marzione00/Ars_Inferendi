@@ -165,5 +165,5 @@ assert.match(traces.dpo(75).at(-1).calc, /0,415/);
 assert.equal(retrieve('Quando apre martedì?'), 1);
 assert.equal(retrieve('Aperto domenica?'), -1);
 console.log(
-  'Percorso LLM · 48 lezioni, 15 matrici con gradiente verificato, causalità, cache KV, campionamento, quantizzazione e fonti.',
+  'Laboratori dei capitoli 8–15 · 48 lezioni, 15 matrici con gradiente verificato, causalità, cache KV, campionamento, quantizzazione e fonti.',
 );

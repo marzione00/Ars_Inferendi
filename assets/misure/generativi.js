@@ -20,7 +20,7 @@ function variational(noise, { decoder = 25 } = {}) {
         'An observer sees a fair coin X and leaves a trace Z. Sometimes they flip the face. Thicker paths carry more cases. How much can you infer from Z alone?',
       ),
       channel('X', 'Z', 0.5, e),
-      'q(Z ≠ X | X) = ' + pct(e) + ' · q(Z = 1) = 50%',
+      'q(Z ≠ X ∣ X) = ' + pct(e) + ' · q(Z = 1) = 50%',
       { e },
     ),
     step(
@@ -31,7 +31,7 @@ function variational(noise, { decoder = 25 } = {}) {
         'Prima di vedere X, i due codici sono equiprobabili. Dopo, resta l’incertezza del canale. La differenza è l’informazione media sul dato che passa attraverso Z.',
         'Before seeing X both codes are equally likely. Afterwards the channel still has uncertainty. The difference is the average information about the input carried by Z.',
       ),
-      bars(['H(Z)', 'H(Z|X)', 'I(X;Z)'], [1, h(e), rate], 2, 'q(Z) = p(Z)', bit),
+      bars(['H(Z)', 'H(Z|X)', 'I(X; Z)'], [1, h(e), rate], 2, 'q(Z) = p(Z)', bit),
       'R = 1 − ' + fmt(h(e)) + ' = ' + bit(rate),
       { rate },
     ),
@@ -71,7 +71,7 @@ function variational(noise, { decoder = 25 } = {}) {
         t('Costo e scarto', 'Cost and gap'),
         bit,
       ),
-      '−ELBO = ' + bit(bound) + ' · KL(q‖p(·|x)) = ' + bit(gap),
+      '−ELBO = ' + bit(bound) + ' · KL(q ∥ p(· ∣ x)) = ' + bit(gap),
       { bound, gap, rate, distortion },
     ),
     step(
@@ -173,7 +173,7 @@ function game(percent, { rate = 4 } = {}) {
         'Osserva solo la forma. Dividi la parte reale per il totale della sua riga. È la probabilità di provenienza reale che minimizza la perdita logaritmica del giudice.',
         'Observe only the shape. Divide the real contribution by the row total. This is the probability of real origin that minimises the judge’s log loss.',
       ),
-      bars(labels, real, 1, 'D*(x) = P(C = 1 | X = x)'),
+      bars(labels, real, 1, 'D*(x) = P(C = 1 ∣ X = x)'),
       'D*(□) = ' + fmt(0.25) + ' / ' + fmt(mix[1]) + ' = ' + pct(real[1]),
       { real },
     ),
@@ -185,7 +185,7 @@ function game(percent, { rate = 4 } = {}) {
         'Calcola l’incertezza sulla provenienza dopo ogni forma e fai la media con le frequenze del miscuglio. Ogni bit risparmiato dal giudice rivela una differenza fra gli atelier.',
         'Compute uncertainty about origin after each shape and average using the mixture frequencies. Every bit saved by the judge reveals a difference between the workshops.',
       ),
-      bars(['H(C)', 'H(C|X)', 'I(C;X)'], [1, remaining, js], 2, 'I(C;X) = JS(P,Q)', bit),
+      bars(['H(C)', 'H(C ∣ X)', 'I(C; X)'], [1, remaining, js], 2, 'I(C; X) = JS(P,Q)', bit),
       '1 − ' + fmt(remaining, 4) + ' = ' + bit(js),
       info,
     ),
@@ -286,7 +286,7 @@ function noise(s, { prior = 80, error = 10, observation = 1, draw = 60 } = {}) {
       ),
       graph(
         [path.map((z) => h(z.p)), path.map((z) => z.mutual)],
-        ['H(Xₜ)', 'I(X₀;Xₜ)'],
+        ['H(Xₜ)', 'I(X₀; Xₜ)'],
         s,
         '0 → ' + s + ' · bit',
       ),
@@ -302,7 +302,7 @@ function noise(s, { prior = 80, error = 10, observation = 1, draw = 60 } = {}) {
         'Keep only the two paths leading to the observed pixel. The bars show joint probabilities. Divide by their sum to get the reverse distribution.',
       ),
       bars(['0 → ' + observation, '1 → ' + observation], joint, 1, 'Xₜ = ' + observation),
-      'P(Xₜ₋₁ = 1 | Xₜ) = ' + fmt(joint[1], 5) + ' / ' + fmt(evidence, 5) + ' = ' + pct(posterior),
+      'P(Xₜ₋₁ = 1 ∣ Xₜ) = ' + fmt(joint[1], 5) + ' / ' + fmt(evidence, 5) + ' = ' + pct(posterior),
       state,
     ),
     step(
@@ -313,13 +313,13 @@ function noise(s, { prior = 80, error = 10, observation = 1, draw = 60 } = {}) {
         'Estrai 1 quando il numero u è nella fascia azzurra. Stai simulando un predecessore plausibile. La probabilità del pixel iniziale è un’altra domanda, salvo al primo passo.',
         'Draw 1 if u lies in the blue region. This simulates a plausible predecessor. Inferring the original pixel is a different question except at the first step.',
       ),
-      text(260, 30, 'P(Xₜ₋₁ = 1 | Xₜ) = ' + pct(posterior)) +
+      text(260, 30, 'P(Xₜ₋₁ = 1 ∣ Xₜ) = ' + pct(posterior)) +
         rect(40, 90, 440 * posterior, 38, C, C, 0.7) +
         rect(40 + 440 * posterior, 90, 440 * (1 - posterior), 38, G, G, 0.65) +
         text(40 + 4.4 * draw, 80, '▼', C) +
         text(260, 174, 'u = ' + fmt(draw / 100) + ' → ' + sample) +
-        text(260, 208, 'P(X₀ = 1 | Xₜ) = ' + pct(original), G, 18),
-      'Xₜ = ' + observation + ' → Xₜ₋₁ = ' + sample + ' · P(X₀ = 1 | Xₜ) = ' + pct(original),
+        text(260, 208, 'P(X₀ = 1 ∣ Xₜ) = ' + pct(original), G, 18),
+      'Xₜ = ' + observation + ' → Xₜ₋₁ = ' + sample + ' · P(X₀ = 1 ∣ Xₜ) = ' + pct(original),
       state,
     ),
   ];

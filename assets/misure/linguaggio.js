@@ -152,7 +152,7 @@ function examine(i, { unit = 0, gain = 0 } = {}) {
         bit(hq) +
         ' · ΔS = ' +
         bit(delta) +
-        ' · KL(P‖Q′) = ' +
+        ' · KL(P ∥ Q′) = ' +
         bit(div),
       { p, q, target, div, delta, hp, hq },
     ),

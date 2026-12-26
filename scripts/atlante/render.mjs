@@ -116,7 +116,7 @@ const net = {
     'Due sensori danno umidità e copertura nuvolosa su una scala da zero a uno. La rete assegna una probabilità alla pioggia. Fissa il cielo e cambia solo la pagina del diario. In quale direzione si sposteranno i pesi?',
     'Two sensors report humidity and cloud cover on a scale from zero to one. The network predicts a probability of rain. Hold the sky fixed and change only the diary entry. Which way will the weights move?',
   ),
-  eq: 'h = σ(Wx) · p = σ(vᵀh) · L = −log₂ P(y | x)',
+  eq: 'h = σ(Wx) · p = σ(vᵀh) · L = −log₂ P(y ∣ x)',
   math: t(
     'Le due righe di W sono (1, −0,5) e (−1, 1,5). Le uscite nascoste incontrano i pesi v = (1,2, −0,8). La sigmoide σ trasforma un punteggio z in 1/(1 + exp(−z)). Con x = (0,8, 0,4) si ottiene p ≈ 0,602. Per un giorno di pioggia il costo è 0,732 bit. Un passo di 0,5 lo porta a 0,621 bit.',
     'The two rows of W are (1, −0.5) and (−1, 1.5). The hidden outputs meet weights v = (1.2, −0.8). The sigmoid σ turns a score z into 1/(1 + exp(−z)). Input x = (0.8, 0.4) gives p ≈ 0.602. A rainy day costs 0.732 bits. A step size of 0.5 reduces this to 0.621 bits.',

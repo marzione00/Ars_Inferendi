@@ -37,7 +37,7 @@ for (const [i, [name, ids]] of sections.entries()) {
   table.push(
     '### ' + (i < 8 ? i + 1 + ' · ' : '') + name,
     '',
-    '| Pagina | Laboratori nel registro | Figure interne | Misure in bit |',
+    '| Pagina | Laboratori nel registro | Figure interne | Approfondimenti in bit |',
     '| --- | --- | --- | --- |',
   );
   for (const path of ids) {
@@ -64,7 +64,7 @@ assert.deepEqual(covered, new Set(pagesById.keys()));
 const output = [
   '# Inventario di Ars Inferendi',
   '',
-  'Generato da `npm run inventory`. Le parti seguono il [progetto del libro](CURRICULUM.md). Gli indirizzi portano alle pagine attuali, che conservano la propria numerazione.',
+  'Generato da `npm run inventory`. Le parti seguono il [progetto del libro](CURRICULUM.md). I capitoli conservano sul sito la propria numerazione.',
   '',
   '## Consistenza di una edizione',
   '',
@@ -79,9 +79,9 @@ const output = [
     '. I fotogrammi, il simbolo del sito e i disegni incorporati nei laboratori restano fuori dal conteggio delle figure interne.',
   '',
   ...table,
-  '## Interventi sulle sorgenti',
+  '## Sorgenti',
   '',
-  'I manoscritti conservano l’ordine dei paragrafi e dei richiami. Intestazioni, preferenze, licenza e navigazione delle pagine di lettura provengono dal modello condiviso. Un’unica compilazione produce le due edizioni, i confronti e le figure. Le due home mantengono il proprio HTML. La mappa dei moduli e i limiti della migrazione sono in [ARCHITECTURE.md](ARCHITECTURE.md).',
+  'Capitoli e quaderni provengono dai manoscritti in `content`. Intestazioni, preferenze, licenza e navigazione delle pagine di lettura provengono dal modello condiviso. Un’unica compilazione produce le due edizioni, i confronti e le figure. Le due home hanno un proprio HTML. La mappa dei moduli è in [ARCHITECTURE.md](ARCHITECTURE.md).',
   '',
 ].join('\n');
 if (process.argv.includes('--check'))

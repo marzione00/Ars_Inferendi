@@ -19,22 +19,22 @@
         <nav aria-label="Contents">
           <a href="#lettura">From heat to telegraphy</a>
           <a href="#mneme">The archive of Eidra</a>
-          <a href="#bit">Choice and the bit</a>
-          <a href="#sorpresa">Surprise</a>
-          <a href="#entropia">Shannon entropy</a>
-          <a href="#microstati">Microstates and multiplicity</a>
-          <a href="#equilibrio">Boltzmann and Gibbs</a>
-          <a href="#laboratorio">The diary experiment</a>
-          <a href="#compressione">Compression</a>
-          <a href="#canale">The noisy channel</a>
-          <a href="#modelli">The cost of a model</a>
-          <a href="#macchina">The inference machine</a>
-          <a href="#parole">The next word</a>
+          <a href="#bit">Measuring a choice</a>
+          <a href="#sorpresa">The surprise of an outcome</a>
+          <a href="#entropia">The entropy of a source</a>
+          <a href="#microstati">Six ways to obtain the same reading</a>
+          <a href="#equilibrio">The physical measure of entropy</a>
+          <a href="#laboratorio">From a probability law to a diary</a>
+          <a href="#compressione">Sending the record</a>
+          <a href="#canale">The signal at the far end of the line</a>
+          <a href="#modelli">The price of a prediction</a>
+          <a href="#macchina">Learning from an incomplete record</a>
+          <a href="#parole">The cost of a word</a>
           <a href="#nastro">The sluice register</a>
-          <a href="#verifica">Problems</a>
-          <a href="#letture">Problem and reading</a>
+          <a href="#verifica">Exercises</a>
           <a href="../mathematica/">Mathematica</a>
           <a href="../mathematica/#glossario">Glossary</a>
+          <a href="#letture">Further reading</a>
         </nav>
       </details>
       {{preferenze}}
@@ -204,8 +204,8 @@
         <p>At the extreme reading of four, the first part of the dispatch completes the operator’s task. It is a rare and therefore highly informative reading. Yet its multiplicity is as small as it can be. This example shows why identifying the surprise of a macrostate with its physical entropy would be misleading.</p>
         <details data-depth="2" open><summary>From individual dispatches to the grouping rule</summary>
           <p>The probabilities of the five readings of <i>K</i> are 1/16, 4/16, 6/16, 4/16 and 1/16. Shannon’s formula gives <i>H(K) ≈ 2.031</i> bits. To find the mean uncertainty left about the photograph <i>M</i>, weight each log₂ Ω by the probability of the corresponding reading.</p>
-          <div class="eq">H(M | K) = (8/16) log₂ 4 + (6/16) log₂ 6<br>H(M) = H(K) + H(M | K) = 4 bits</div>
-          <p>The symbol <i>H(M | K)</i> is read as “the entropy of M given K” and amounts to about 1.969 bits. The second line uses the fact that the photograph determines the reading with certainty. How the four bits divide between the two terms depends on what the instrument distinguishes. The same decomposition holds for a choice made in any number of steps (<a href="{{fonte:mackay}}">MacKay, § 2.5</a>).</p>
+          <div class="eq">H(M ∣ K) = (8/16) log₂ 4 + (6/16) log₂ 6<br>H(M) = H(K) + H(M ∣ K) = 4 bits</div>
+          <p>The symbol <i>H(M ∣ K)</i> is read as “the entropy of M given K” and amounts to about 1.969 bits. The second line uses the fact that the photograph determines the reading with certainty. How the four bits divide between the two terms depends on what the instrument distinguishes. The same decomposition holds for a choice made in any number of steps (<a href="{{fonte:mackay}}">MacKay, § 2.5</a>).</p>
         </details>
       </section>
       <section id="equilibrio">
@@ -296,7 +296,7 @@
         <p>It was the delegation from Helion-9 that had proposed keeping a monthly count of rainy days at Mneme. Their engineers needed the figure to plan the size of the reservoirs. When it was pointed out that the sequence of events would be lost, the delegates replied that no engineer of theirs had ever asked for it.</p>
         {{figura:sommario}}
         <p>Suppose successive days are independent and the climate is constant. Choose any one day of the month. The probability of rain on that day and sunshine on the other twenty-nine is 0.01 × 0.99<sup>29</sup>. The product is the same wherever the chosen day falls. Given that it rained just once, each of the thirty diaries therefore has probability 1/30. Writing <i>D</i> for the date and <i>K</i> for the number of rainy days, the uncertainty remaining in the case before the Council is</p>
-        <div class="eq">H(D | K = 1) = log₂ 30 ≈ 4.907 bits</div>
+        <div class="eq">H(D ∣ K = 1) = log₂ 30 ≈ 4.907 bits</div>
         <p>The summary has erased precisely the distinction between these diaries. It would have been possible to save space while retaining the means of reconstructing every one of them. We can work out the cost of a simple scheme that also covers months in which it rains more than once.</p>
         <p>The Helion-9 office could reserve one digit for each day, writing zero for sunshine and one for rain. Even a month of uninterrupted sunshine would then cost thirty digits. Instead, we agree with the recipient that an initial zero means “thirty days of sunshine”. If the record contains at least one rainy day, the operator sends a one followed by the complete record.</p>
         {{figura:calendario}}
@@ -343,16 +343,16 @@
         <h2>The signal at the far end of the line</h2>
         <p>So far the recipient has always read the signal the operator intended to send. Return to a single Nereide-7 report and suppose a disturbance flips a digit with probability <i>δ</i>, independently of which digit was sent. Write 1 for rain and 0 for sunshine. We shall distinguish the symbol <i>X</i> at the input of the line from the digit <i>Y</i> registered by the receiver.</p>
         {{figura:linea}}
-        <p>With a ten per cent error rate we expect forty-five of the fifty ones sent in a hundred transmissions to arrive intact, and five zeros to turn into ones. Of the fifty ones received, forty-five therefore came from a one and five from a zero. After reading a one, the recipient still has <i>H₂(0.1)</i> bits of uncertainty about the original. The expression <i>P(X = 1 | Y = 1)</i> denotes the probability that a one was sent given that a one arrived. In the account above this is 45/50, or 90%. The calculation for a zero is symmetric.</p>
+        <p>With a ten per cent error rate we expect forty-five of the fifty ones sent in a hundred transmissions to arrive intact, and five zeros to turn into ones. Of the fifty ones received, forty-five therefore came from a one and five from a zero. After reading a one, the recipient still has <i>H₂(0.1)</i> bits of uncertainty about the original. The expression <i>P(X = 1 ∣ Y = 1)</i> denotes the probability that a one was sent given that a one arrived. In the account above this is 45/50, or 90%. The calculation for a zero is symmetric.</p>
         <p>As in the example of photographs consistent with a reading, we subtract the average uncertainty left after reception from the initial uncertainty. The difference is the <strong>mutual information</strong> between the sent and received symbols. In the particular case of Nereide-7 the source is uniform and the channel symmetric, so</p>
-        <div class="eq">I(X; Y) = H(X) − H(X | Y) = 1 − H₂(δ)</div>
+        <div class="eq">I(X; Y) = H(X) − H(X ∣ Y) = 1 − H₂(δ)</div>
         <figure class="panel" id="ricevitore">
           <div class="strip">The Nereide-7 receiver</div>
           <div class="pad">
             <div class="js"><div class="row"><label for="noise">Probability of a flip</label><output for="noise" id="flip-rate">10%</output></div>
               <input id="noise" type="range" min="0" max="100" step="1" value="10">
               <div class="tools"><button data-flip="0">0%</button><button data-flip="10">10%</button><button data-flip="50">50%</button><button data-flip="100">100%</button></div></div>
-            <p class="spin-readout">P(X = 1 | Y = 1) = <b id="posterior">90%</b></p>
+            <p class="spin-readout">P(X = 1 ∣ Y = 1) = <b id="posterior">90%</b></p>
             <div class="line-meter js" aria-hidden="true"><span id="received-bit"></span></div>
             <div role="status"><div class="row"><span>Mutual information</span><b id="shared-bit">0.531 bits</b></div><div class="row"><span>Residual uncertainty</span><b id="lost-bit">0.469 bits</b></div></div>
           </div>
@@ -360,7 +360,7 @@
         </figure>
         <p>At the right-hand end of the scale the receiver reverses every digit. A recipient who knows the fault reverses the digits again and recovers a full bit per symbol. Complete loss occurs halfway along the scale, when either received digit is equally likely to have come from a zero or a one. A perfect line, a line that flips with probability one half, and a line that always flips all deliver equal proportions of zeros and ones on average. What distinguishes them is the relation between the two records.</p>
         <details data-depth="3"><summary>From mutual information to capacity</summary>
-          <p>The capacity <i>C</i> of a memoryless channel is the maximum of <i>I(X; Y)</i> over input distributions. Interchanging <i>X</i> and <i>Y</i> in the formula gives <i>H(Y) − H(Y | X)</i>. Given the input, the only uncertainty concerns the flip, so <i>H(Y | X) = H₂(δ)</i>. The first term cannot exceed one bit and reaches it with equally probable inputs. For this channel the value measured at Nereide-7 is therefore also its capacity, in bits per channel use.</p>
+          <p>The capacity <i>C</i> of a memoryless channel is the maximum of <i>I(X; Y)</i> over input distributions. Interchanging <i>X</i> and <i>Y</i> in the formula gives <i>H(Y) − H(Y ∣ X)</i>. Given the input, the only uncertainty concerns the flip, so <i>H(Y ∣ X) = H₂(δ)</i>. The first term cannot exceed one bit and reaches it with equally probable inputs. For this channel the value measured at Nereide-7 is therefore also its capacity, in bits per channel use.</p>
           <p>Helion-9’s raw input is biased. A one arrives with probability <i>0.01(1 − δ) + 0.99δ</i>. At <i>δ = 0.1</i> the difference <i>H₂(0.108) − H₂(0.1)</i> is about 0.025 bits per use. The <a href="../comunicazione/">chapter on communication</a> returns to the distinction between compressing at the source and adding redundancy to protect the signal.</p>
         </details>
       </section>
@@ -397,15 +397,15 @@
           </div>
           <p class="gloss" aria-live="polite">Select a term to find out what role the climate and model have.</p>
         </div>
-        <p>With the correct law Kade pays <i>H(P)</i> on average. Nyx’s expected excess of about 0.919 bits a day measures the consequence of using Nereide-7’s model to describe Helion-9. For any two distributions this excess is called the <strong>Kullback–Leibler divergence</strong>, written <i>D<sub>KL</sub>(P ‖ Q)</i>. The order of the distributions matters because changing the climate on which a forecast is judged changes the weights in the average.</p>
+        <p>With the correct law Kade pays <i>H(P)</i> on average. Nyx’s expected excess of about 0.919 bits a day measures the consequence of using Nereide-7’s model to describe Helion-9. For any two distributions this excess is called the <strong>Kullback–Leibler divergence</strong>, written <i>KL(P ∥ Q)</i>. The order of the distributions matters because changing the climate on which a forecast is judged changes the weights in the average.</p>
         <details data-depth="2" open><summary>The cost that can be saved</summary>
           <p>Subtracting the two expectations term by term gives an excess charge of log₂ P(x) − log₂ Q(x) for outcome <i>x</i>. Averaging the difference yields</p>
-          <div class="eq">D<sub>KL</sub>(P ‖ Q) = ∑<sub>x</sub> P(x) log₂ [P(x) / Q(x)]<br>H(P,Q) = H(P) + D<sub>KL</sub>(P ‖ Q)</div>
+          <div class="eq">KL(P ∥ Q) = ∑<sub>x</sub> P(x) log₂ [P(x) / Q(x)]<br>H(P,Q) = H(P) + KL(P ∥ Q)</div>
           <p>An individual difference may be negative, as Nyx found on the first day. Its average under <i>P</i> is always non-negative. This is a statement about expected cost even when the available diary is too short to show it.</p>
         </details>
         <details data-depth="3"><summary>Gibbs’ inequality and the coding bound</summary>
           <p>On outcomes with <i>P(x) &gt; 0</i> assume also <i>Q(x) &gt; 0</i>, since otherwise the divergence is infinite. The natural logarithm lies below its tangent at 1. Substitute <i>u = Q(x)/P(x)</i> in <i>ln u ≤ u − 1</i>, multiply by <i>P(x)</i> and sum to obtain</p>
-          <div class="eq">−ln(2) D<sub>KL</sub>(P ‖ Q) ≤ ∑<sub>x:P(x)&gt;0</sub> Q(x) − 1 ≤ 0</div>
+          <div class="eq">−ln(2) KL(P ∥ Q) ≤ ∑<sub>x:P(x)&gt;0</sub> Q(x) − 1 ≤ 0</div>
           <p>Dividing by the negative number −ln 2 proves the claim, with equality only if <i>P = Q</i>. To complete the earlier proof, let <i>ℓ(x)</i> be prefix code lengths, <i>A = ∑ₓ 2<sup>−ℓ(x)</sup> ≤ 1</i> their Kraft sum and <i>Q(x) = 2<sup>−ℓ(x)</sup>/A</i> the normalised weights. The mean length is then <i>H(P,Q) − log₂ A ≥ H(P)</i>. Taking blocks of <i>n</i> symbols as outcomes gives the lower bound.</p>
         </details>
       </section>
@@ -493,7 +493,7 @@
         <p>When the intervening phrase is extended to “il cane dei vicini del vicino”, the subject remains singular. Yet the model now gives the highest probability to a full stop. The apparent confidence of its first forecast must be understood in relation to a particular family of sentences resembling those in its small training corpus.</p>
         <details data-depth="2" open><summary>The chain rule</summary>
           <p>The vertical bar is read as “given”. The probability of two successive symbols is the probability of the first multiplied by the probability of the second given the first. The relation holds even when the symbols are dependent.</p>
-          <div class="eq">Q(a,b) = Q(a) Q(b | a)<br>−log₂ Q(a,b) = −log₂ Q(a) − log₂ Q(b | a)</div>
+          <div class="eq">Q(a,b) = Q(a) Q(b ∣ a)<br>−log₂ Q(a,b) = −log₂ Q(a) − log₂ Q(b ∣ a)</div>
           <p>Applying the rule to each new word gives the cost of the entire sequence. Division by the number of tokens scored gives the mean loss <i>b</i> in bits per token. Perplexity <i>2<sup>b</sup></i> is the number of equally probable alternatives that would yield the same mean cost. Comparing models requires the same test text and comparable counting units.</p>
         </details>
         <p>The weather offices of Eidra had a much smaller vocabulary. Yet even here there was a distinction that the designers of Mneme came to appreciate too late. One could forecast the average cost of a century of observations with great precision and have lost the means of saying what had happened on a particular day of that century.</p>
@@ -523,7 +523,7 @@
         <p>The Council’s conclusion rests on the assumption that the recorder worked properly. Had condensation occasionally closed the contact, even a faultless reading of the tape would leave some doubt about the rain. Reasoning from an instrument reading back to the event that might have produced it is the problem of <a href="../inferenza/">inference</a> that we shall take up in the next chapter.</p>
       </section>
       <section id="verifica">
-        <h2>Problems on records and signals</h2>
+        <h2>Exercises on records and signals</h2>
         <div class="quiz" data-hint="The reading must leave just one possible photograph.">
           <h3>I. A full-scale reading</h3>
           <p>The four magnets are independent, with both orientations equally likely. The dial indicates four upward arrows. How many bits of uncertainty remain about the photograph?</p>

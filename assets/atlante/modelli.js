@@ -288,8 +288,8 @@ function mixture(x) {
         'I due gruppi sono supposti ugualmente frequenti. Dividi ciascuna altezza per la loro somma.',
         'The two groups are taken to be equally frequent. Divide each height by their sum.',
       ),
-      bars(['A', 'B'], r, 1, 'P(Z | x)'),
-      'P(B | x) = ' + pct(r[1]),
+      bars(['A', 'B'], r, 1, 'P(Z ∣ x)'),
+      'P(B ∣ x) = ' + pct(r[1]),
       r,
     ),
   ];

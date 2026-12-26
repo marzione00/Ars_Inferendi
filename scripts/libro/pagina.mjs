@@ -85,7 +85,7 @@ export const prefs = `<div class="prefs js">
           <option value="3">${t('Avanzato', 'Advanced')}</option>
         </select>
         <p id="depth-note"></p>
-        <button id="print">${t('Stampa il capitolo', 'Print chapter')}</button>
+        <button id="print">${t('Stampa la pagina', 'Print this page')}</button>
       </div>`;
 export const footer = `<footer class="signature"><div>
   <p><strong>Marzio De Corato</strong> · ${t('Licenza', 'Licence')} <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.${lang}">CC BY-NC-SA 4.0</a></p>

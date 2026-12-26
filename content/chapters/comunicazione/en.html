@@ -21,12 +21,12 @@
           <a href="#controllo">The check digit</a>
           <a href="#copie">The door to the dock</a>
           <a href="#laboratorio">Three copies on the wire</a>
-          <a href="#rischio">The mean risk</a>
-          <a href="#posizione">Hamming’s checks</a>
+          <a href="#rischio">From a single error to the mean risk</a>
+          <a href="#posizione">Eleven digits for a card</a>
           <a href="#spia">The light for the pumps</a>
-          <a href="#capacita">Capacity</a>
-          <a href="#fruscio">Thermal noise</a>
-          <a href="#limiti">False alarms</a>
+          <a href="#capacita">The rate a line can sustain</a>
+          <a href="#fruscio">The hiss of the line</a>
+          <a href="#limiti">An alarm that seldom has cause to sound</a>
           <a href="#verifica">Exercises</a>
           <a href="../mathematica/">Mathematica</a>
           <a href="../mathematica/#glossario">Glossary</a>
@@ -145,7 +145,7 @@
         {{figura:pompa}}
         <p>The inspector noted that the indicator was wrong in every single case and proposed its removal. The lookout objected. For weeks he had been reading the light backwards and had never made a mistake. An indicator governed by the toss of a coin would have proved the inspector only half right, and would have been entirely useless. The frequency of errors, then, does not measure how much is learnt from a reading.</p>
         <p>Before we look at the board the two states of the engine are equally probable, and one bit is needed to know them. After the reading some uncertainty remains, calculated as the mean of the uncertainties left by each of the two indications. The difference, which in the <a href="../informazione/#canale">first chapter</a> we called <strong>mutual information</strong>, is the mean gain from a reading.</p>
-        <div class="formula-box"><div class="eq"><button type="button" data-term="Bits that reading the indicator Y reveals on average about the engine X.">I(X,Y)</button> = <button type="button" data-term="Initial uncertainty about the engine, equal to one bit if the two states are equally probable.">H(X)</button> − <button type="button" data-term="Mean of the residual uncertainties, one for each indication of the light, weighted by how often it appears.">H(X ∣ Y)</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="Bits that reading the indicator Y reveals on average about the engine X.">I(X; Y)</button> = <button type="button" data-term="Initial uncertainty about the engine, equal to one bit if the two states are equally probable.">H(X)</button> − <button type="button" data-term="Mean of the residual uncertainties, one for each indication of the light, weighted by how often it appears.">H(X ∣ Y)</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
         <figure class="panel lab" data-lesson="mutua">
           <div class="strip">The engine and the indicator <span class="position"></span></div>
           <div class="playground js"></div>
@@ -160,7 +160,7 @@
         </figure>
         <details data-depth="2" open><summary>Uncertainty after the reading</summary>
           <p>With 10% flips and equally probable states, the engine is running with probability 90% when the light is on. When it is off the proportions are exchanged. The two residual uncertainties are equal, and so is their mean.</p>
-          <div class="eq">H(X ∣ Y) = H₂(0.1) ≈ 0.469 bits<br>I(X,Y) = 1 − 0.469 ≈ 0.531 bits</div>
+          <div class="eq">H(X ∣ Y) = H₂(0.1) ≈ 0.469 bits<br>I(X; Y) = 1 − 0.469 ≈ 0.531 bits</div>
           <p>For an emergency pump, almost always at rest, the initial uncertainty would be much less than one bit. No indicator, however faithful, could reveal more than that uncertainty. The gain depends on the channel and also on how often the states occur.</p>
         </details>
       </section>
@@ -178,7 +178,7 @@
           <div class="eq">M ≲ 2<sup>n</sup> / 2<sup>nH₂(p)</sup> = 2<sup>n[1 − H₂(p)]</sup></div>
           <p>The rate log₂ <i>M</i>/<i>n</i> thus remains below <i>1 − H₂(p)</i>. Shannon showed that the limit can be approached as closely as desired. If the words of the code are chosen at random, the mean probability that two clouds interfere tends to zero as <i>n</i> grows, as long as the rate is below capacity. At least one of the codes drawn must do as well as the average. The proof guarantees that it exists and leaves open the problem of constructing it.</p>
           <p>The same quantity follows from the mutual information if we exchange the roles of input and output. Once the input is known, only the flip remains uncertain.</p>
-          <div class="eq">I(X,Y) = H(Y) − H₂(p) ≤ 1 − H₂(p)</div>
+          <div class="eq">I(X; Y) = H(Y) − H₂(p) ≤ 1 − H₂(p)</div>
         </details>
         <details data-depth="3"><summary>The price of shuffling</summary>
           <p><a href="#rischio">Interleaving</a> gives up a useful piece of news, since the flips caused by a discharge lie close together. To measure the loss, divide the transmission into blocks of a hundred digits and suppose that one in five is struck. In the blocks that are struck every digit arrives inverted with probability one half, and in the others it arrives intact. On average one digit in ten is flipped, as in the storm at the lighthouse.</p>

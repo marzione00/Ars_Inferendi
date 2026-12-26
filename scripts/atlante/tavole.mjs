@@ -168,7 +168,7 @@ const marks = {
   macchina: ['x', 'W · σ', 'P(y)'],
   mathematica: ['P(X)', '∇L', 'L(w)'],
   confini: ['SVM', 'Σ / T', 'F + ηr'],
-  proiezioni: ['x', 'uᵀx', 'P(Z | x)'],
+  proiezioni: ['x', 'uᵀx', 'P(Z ∣ x)'],
   visione: ['x', '[−1, +1]', 'u'],
   sintesi: ['xₜ', 'ε̂', 'x̂₀'],
   azioni: ['s', 'a', 's′'],

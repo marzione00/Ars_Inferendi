@@ -17,15 +17,15 @@
       <details class="index" open>
         <summary><span class="long-title">In questo capitolo</span><span class="short-title">Indice</span></summary>
         <nav aria-label="Indice">
-          <a href="#lettura">Markov e Shannon</a>
-          <a href="#deposito">Le tre strisce</a>
-          <a href="#mesi">Un codice per i mesi</a>
+          <a href="#lettura">Ventimila lettere e un lettore gemello</a>
+          <a href="#deposito">Le tre strisce del contabile</a>
+          <a href="#mesi">Un codice per i mesi di Helion-9</a>
           <a href="#memoria">Il taccuino delle transizioni</a>
-          <a href="#intervallo">La codifica aritmetica</a>
-          <a href="#laboratorio">La prova delle lampade</a>
-          <a href="#conto">Il prezzo di un taccuino</a>
+          <a href="#intervallo">Una striscia in un solo numero</a>
+          <a href="#laboratorio">La prova delle tre lampade</a>
+          <a href="#conto">Il prezzo di un taccuino vuoto</a>
           <a href="#regola">Il quadro degli strumenti</a>
-          <a href="#prova">Il quadro successivo</a>
+          <a href="#prova">Il quadro del mese successivo</a>
           <a href="#verifica">Esercizi</a>
           <a href="../mathematica/">Mathematica</a>
           <a href="../mathematica/#glossario">Glossario</a>
@@ -85,7 +85,7 @@
           <p>Trascuriamo per un momento l’obbligo di usare lunghezze intere e cerchiamo quelle che rendono minima la media <i>∑ pᵢℓᵢ</i> con il vincolo che la somma di Kraft sia uguale a uno. Con un moltiplicatore <i>λ</i>, la derivata rispetto a <i>ℓᵢ</i> si annulla quando</p>
           <div class="eq">pᵢ = λ ln(2) 2<sup>−ℓᵢ</sup> &nbsp; ⇒ &nbsp; ℓᵢ = −log₂ pᵢ</div>
           <p>La seconda relazione si ottiene sommando la prima su tutti gli esiti, da cui <i>λ ln 2 = 1</i>. La lunghezza migliore è la sorpresa. Viceversa, chi sceglie le lunghezze adotta implicitamente la distribuzione <i>qᵢ = 2<sup>−ℓᵢ</sup>/Z</i>, dove <i>Z</i> è la somma di Kraft. È la distribuzione di Gibbs per livelli di energia proporzionali a <i>ℓᵢ</i>, con <i>βε = ln 2</i> per ogni cifra. La media delle lunghezze vale</p>
-          <div class="eq">L = H(P) + D<sub>KL</sub>(P ‖ Q) − log₂ Z</div>
+          <div class="eq">L = H(P) + KL(P ∥ Q) − log₂ Z</div>
           <p>Nel codice dei mesi l’eccedenza sull’entropia è di 1,042 bit. Appena 0,023 dipendono dallo spazio inutilizzato, il resto dalla differenza fra le probabilità del clima e quelle sottintese dalle lunghezze.</p>
         </details>
         <p>Gran parte dell’eccedenza proviene proprio dai mesi sereni. La loro sorpresa è di 0,435 bit e per annunciarli occorre pur sempre una cifra. Finché a ogni mese spetta una parola separata, il conto si può chiudere soltanto su numeri interi. Il contabile provò a riunire i mesi in blocchi di due e di tre, e vide moltiplicarsi le voci della tabella. Per le lampade, della cui legge non sapeva nulla, una tabella non si poteva neppure cominciare.</p>

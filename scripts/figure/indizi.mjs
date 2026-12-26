@@ -123,7 +123,7 @@ function odds() {
     oval(x(b), 155, 6, 6, ice) +
     oval(x(2), 155, 6, 6, amber) +
     label(402, 70, '−log₂ 3', amber, 18) +
-    label(x(b), 132, fmt(b), ice, 20) +
+    label(x(b) + 34, 126, fmt(b), ice, 20) +
     label(80, 224, 'B', ice, 21) +
     label(631, 224, 'A', amber, 21)
   );
@@ -134,7 +134,7 @@ function profile() {
       const y = 40 + i * 56,
         c = i === 1 ? amber : ice;
       return (
-        label(87, y + 6, ['H(X)', 'H(X | R)', 'H(X | R̄)', 'H(X | Y)'][i], paper, 19) +
+        label(87, y + 6, ['H(X)', 'H(X ∣ R)', 'H(X ∣ R̄)', 'H(X ∣ Y)'][i], paper, 19) +
         rect(171, y - 12, 382, 24, ink, dim) +
         rect(171, y - 12, 382 * v, 24, i === 1 ? bronze : sea, c) +
         label(627, y + 7, fmt(v, 4), c, 20)

@@ -61,7 +61,7 @@ function derivative() {
     node(...at(2), false) +
     node(...at(3)) +
     label(359, 53, 'L = (w − 3)² / 2', paper) +
-    label(194, 126, 'L′(2) = −1', amber, 19) +
+    label(142, 172, 'L′(2) = −1', amber, 19) +
     repeat(7, (i) => label(69 + 97 * i, 223, i, paper, 16))
   );
 }

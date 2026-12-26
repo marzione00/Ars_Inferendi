@@ -111,7 +111,7 @@ export const lessons = {
       'Porta le piogge a zero e confronta le previsioni per una pioggia inattesa.',
       'Set the rain count to zero and compare forecasts for an unexpected shower.',
     ),
-    eq: '(p | k) ∼ Beta(k + 1, 9 − k) · E[p | k] = (k + 1)/10',
+    eq: '(p ∣ k) ∼ Beta(k + 1, 9 − k) · E[p ∣ k] = (k + 1)/10',
     math: t(
       'Partiamo da una densità uniforme su [0, 1]. Con sei piogge, la densità a posteriori è proporzionale a p⁶(1 − p)². La sua media è 7/10. Una pioggia domani costerebbe circa 0,515 bit.',
       'Start with a uniform density on [0, 1]. With six rainy days the posterior density is proportional to p⁶(1 − p)². Its mean is 7/10. Rain tomorrow would cost about 0.515 bits.',

@@ -17,15 +17,15 @@
       <details class="index" open>
         <summary><span class="long-title">In this chapter</span><span class="short-title">Contents</span></summary>
         <nav aria-label="Contents">
-          <a href="#lettura">Markov and Shannon</a>
-          <a href="#deposito">The three strips</a>
-          <a href="#mesi">A code for the months</a>
+          <a href="#lettura">Twenty thousand letters and an identical twin</a>
+          <a href="#deposito">The clerk’s three strips</a>
+          <a href="#mesi">A code for the months at Helion-9</a>
           <a href="#memoria">The transition notebook</a>
-          <a href="#intervallo">Arithmetic coding</a>
-          <a href="#laboratorio">The trial of the lamps</a>
-          <a href="#conto">The price of a notebook</a>
+          <a href="#intervallo">A strip in a single number</a>
+          <a href="#laboratorio">The trial of the three lamps</a>
+          <a href="#conto">The price of an empty notebook</a>
           <a href="#regola">The instrument board</a>
-          <a href="#prova">The next board</a>
+          <a href="#prova">The board a month later</a>
           <a href="#verifica">Exercises</a>
           <a href="../mathematica/">Mathematica</a>
           <a href="../mathematica/#glossario">Glossary</a>
@@ -85,7 +85,7 @@
           <p>Leave aside for a moment the requirement that lengths be whole numbers, and look for those that minimise the mean <i>∑ pᵢℓᵢ</i> when the Kraft sum is held equal to one. With a multiplier <i>λ</i>, the derivative with respect to <i>ℓᵢ</i> vanishes when</p>
           <div class="eq">pᵢ = λ ln(2) 2<sup>−ℓᵢ</sup> &nbsp; ⇒ &nbsp; ℓᵢ = −log₂ pᵢ</div>
           <p>The second relation follows on summing the first over all outcomes, which gives <i>λ ln 2 = 1</i>. The best length is the surprise. Conversely, whoever chooses the lengths tacitly adopts the distribution <i>qᵢ = 2<sup>−ℓᵢ</sup>/Z</i>, where <i>Z</i> is the Kraft sum. It is the Gibbs distribution for energy levels proportional to <i>ℓᵢ</i>, with <i>βε = ln 2</i> for each digit. The mean length is</p>
-          <div class="eq">L = H(P) + D<sub>KL</sub>(P ‖ Q) − log₂ Z</div>
+          <div class="eq">L = H(P) + KL(P ∥ Q) − log₂ Z</div>
           <p>In the code for the months the excess over the entropy is 1.042 bits. Only 0.023 of this is due to unused room. The rest arises from the difference between the probabilities of the climate and those implied by the lengths.</p>
         </details>
         <p>Much of the excess comes from the dry months themselves. Their surprise is 0.435 bits, and it still takes a digit to announce them. As long as each month has a word to itself, the account can be settled only in whole numbers. The clerk tried taking the months in blocks of two and of three, and watched the entries in his table multiply. For the lamps, whose law was entirely unknown to him, a table could not even be begun.</p>

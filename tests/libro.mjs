@@ -2,6 +2,7 @@ import { symmetry } from '../scripts/figure/ritroso.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { chapters } from '../assets/indice.js';
+import { notebooks } from '../assets/atlante/indice.js';
 import { lessons } from '../assets/lessons.js';
 import { pages } from '../assets/pages.js';
 import { demos, error3, loss, cost } from '../assets/prove.js';
@@ -69,6 +70,33 @@ for (const [i, { path, title, labs }] of chapters.entries()) {
       assert.ok(calc && body && diagram.includes('<text'), path);
       assert.doesNotMatch(calc + body + diagram, /NaN|undefined|Infinity/);
       states++;
+    }
+  }
+}
+
+// L'indice laterale riporta i titoli delle sezioni, i passaggi quelli dei capitoli.
+for (const lang of ['', 'en/']) {
+  for (const { path } of [...chapters, ...notebooks]) {
+    const html = readFileSync('dist/' + lang + path + '/index.html', 'utf8');
+    const plain = (s) => s.replace(/<[^>]+>/g, '').trim();
+    const heads = new Map(
+      [...html.matchAll(/<section[^>]*id="([a-z-]+)"[^>]*>\s*<h2[^>]*>([^]*?)<\/h2>/g)].map((m) => [
+        m[1],
+        plain(m[2]),
+      ]),
+    );
+    const contents = html.match(/<details class="index"[^]*?<\/nav>/)[0];
+    for (const [, id, label] of contents.matchAll(/href="#([a-z-]+)">([^<]+)</g))
+      if (!['verifica', 'letture'].includes(id) && heads.has(id))
+        assert.equal(label, heads.get(id), lang + path + '#' + id);
+    const title = plain(html.match(/<title>([^<]+) · Ars Inferendi</)[1]);
+    for (const other of [...chapters, ...notebooks]) {
+      if (other.path === path) continue;
+      const target = readFileSync('dist/' + lang + other.path + '/index.html', 'utf8');
+      for (const [, label] of target.matchAll(
+        new RegExp('href="\\.\\./' + path + '/">\\d\\d · ([^<]+)<', 'g'),
+      ))
+        assert.equal(label, title, lang + other.path);
     }
   }
 }

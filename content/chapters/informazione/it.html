@@ -19,22 +19,22 @@
         <nav aria-label="Indice">
           <a href="#lettura">Dal calore al telegrafo</a>
           <a href="#mneme">L’archivio di Eidra</a>
-          <a href="#bit">La scelta e il bit</a>
-          <a href="#sorpresa">La sorpresa</a>
-          <a href="#entropia">L’entropia di Shannon</a>
-          <a href="#microstati">Microstati e molteplicità</a>
-          <a href="#equilibrio">Boltzmann e Gibbs</a>
-          <a href="#laboratorio">La prova del diario</a>
-          <a href="#compressione">La compressione</a>
-          <a href="#canale">Il canale rumoroso</a>
-          <a href="#modelli">Il costo del modello</a>
-          <a href="#macchina">La macchina dell’inferenza</a>
-          <a href="#parole">La parola successiva</a>
+          <a href="#bit">La misura di una scelta</a>
+          <a href="#sorpresa">La sorpresa di un esito</a>
+          <a href="#entropia">L’entropia di una sorgente</a>
+          <a href="#microstati">Sei modi di ottenere la stessa lettura</a>
+          <a href="#equilibrio">La misura fisica dell’entropia</a>
+          <a href="#laboratorio">Dalla legge di probabilità al diario</a>
+          <a href="#compressione">La spedizione del registro</a>
+          <a href="#canale">Il segnale all’altro capo della linea</a>
+          <a href="#modelli">Il prezzo di una previsione</a>
+          <a href="#macchina">Imparare da un registro incompleto</a>
+          <a href="#parole">Il costo di una parola</a>
           <a href="#nastro">Il nastro della chiusa</a>
           <a href="#verifica">Esercizi</a>
-          <a href="#letture">Problema e letture</a>
           <a href="../mathematica/">Mathematica</a>
           <a href="../mathematica/#glossario">Glossario</a>
+          <a href="#letture">Per approfondire</a>
         </nav>
       </details>
       {{preferenze}}
@@ -204,8 +204,8 @@
         <p>Nel caso estremo in cui la lancetta segni quattro, la prima parte del dispaccio esaurisce il compito del telegrafista. È una lettura rara e perciò assai informativa. Proprio a questa lettura corrisponde la più piccola molteplicità possibile. Si vede qui la ragione per cui sarebbe fuorviante identificare la sorpresa di un macrostato con la sua entropia fisica.</p>
         <details data-depth="2" open><summary>Dai singoli dispacci alla regola di raggruppamento</summary>
           <p>La lettura <i>K</i> ha probabilità 1/16, 4/16, 6/16, 4/16 e 1/16. Applicando la formula di Shannon si trova <i>H(K) ≈ 2,031</i> bit. Per calcolare l’incertezza media che rimane sulla fotografia <i>M</i>, si dà a ciascun log₂ Ω il peso della lettura corrispondente.</p>
-          <div class="eq">H(M | K) = (8/16) log₂ 4 + (6/16) log₂ 6<br>H(M) = H(K) + H(M | K) = 4 bit</div>
-          <p>Il simbolo <i>H(M | K)</i> si legge «entropia di M dato K» e vale circa 1,969 bit. Nella seconda riga abbiamo usato il fatto che dalla fotografia si deduce con certezza la lettura. La ripartizione dei quattro bit fra i due addendi dipende da ciò che lo strumento distingue. La stessa scomposizione vale per una scelta compiuta in un numero qualsiasi di passaggi (<a href="{{fonte:mackay}}">MacKay, § 2.5</a>).</p>
+          <div class="eq">H(M ∣ K) = (8/16) log₂ 4 + (6/16) log₂ 6<br>H(M) = H(K) + H(M ∣ K) = 4 bit</div>
+          <p>Il simbolo <i>H(M ∣ K)</i> si legge «entropia di M dato K» e vale circa 1,969 bit. Nella seconda riga abbiamo usato il fatto che dalla fotografia si deduce con certezza la lettura. La ripartizione dei quattro bit fra i due addendi dipende da ciò che lo strumento distingue. La stessa scomposizione vale per una scelta compiuta in un numero qualsiasi di passaggi (<a href="{{fonte:mackay}}">MacKay, § 2.5</a>).</p>
         </details>
       </section>
       <section id="equilibrio">
@@ -296,7 +296,7 @@
         <p>Era stata la delegazione di Helion-9 a proporre che Mneme conservasse, per ogni mese, il numero delle giornate piovose. Le occorreva quel dato per dimensionare i bacini. A chi obiettava che in tal modo si sarebbe perduta la successione degli avvenimenti, i delegati avevano risposto che nessuno dei loro ingegneri ne aveva mai fatto richiesta.</p>
         {{figura:sommario}}
         <p>Supponiamo ancora che le giornate siano indipendenti e il clima costante. Scegliamo una data del mese. La probabilità che piova in quella data e che gli altri ventinove giorni siano sereni vale 0,01 × 0,99<sup>29</sup>. Il prodotto è lo stesso per tutte le posizioni. Sapendo che ha piovuto una sola volta, ciascuno dei trenta diari ha dunque probabilità 1/30. Se <i>D</i> indica la data e <i>K</i> il numero di giorni di pioggia, l’incertezza rimasta nel caso sottoposto al Consiglio è</p>
-        <div class="eq">H(D | K = 1) = log₂ 30 ≈ 4,907 bit</div>
+        <div class="eq">H(D ∣ K = 1) = log₂ 30 ≈ 4,907 bit</div>
         <p>Il sommario ha cancellato proprio la distinzione fra questi diari. Sarebbe stato possibile risparmiare spazio conservando la facoltà di ricostruirli tutti. Vediamo quanto sarebbe costata una prima soluzione, applicabile anche ai mesi in cui piove più volte.</p>
         <p>L’ufficio di Helion-9 potrebbe riservare una cifra a ciascun giorno del mese, ponendo zero per il sole e uno per la pioggia. Si spenderebbero trenta cifre anche per dire che il tempo è rimasto sempre sereno. Concordiamo invece con il destinatario che uno zero in apertura significhi «trenta giorni di sole» e che, quando il registro contiene almeno una giornata piovosa, lo preceda un uno e lo si trasmetta per intero.</p>
         {{figura:calendario}}
@@ -343,16 +343,16 @@
         <h2>Il segnale all’altro capo della linea</h2>
         <p>Finora il destinatario ha sempre letto il segnale che l’operatore intendeva trasmettere. Torniamo al singolo bollettino di Nereide-7 e ammettiamo che un disturbo possa scambiare le due cifre con probabilità <i>δ</i>, indipendentemente da quella inviata. Poniamo 1 per la pioggia e 0 per il sole. Distingueremo il simbolo <i>X</i> all’ingresso della linea dalla cifra <i>Y</i> che il ricevitore registra.</p>
         {{figura:linea}}
-        <p>Su cento trasmissioni, per un errore medio del dieci per cento, ci attendiamo che dei cinquanta uni inviati ne arrivino quarantacinque e che cinque zeri si trasformino in uni. Fra i cinquanta uni ricevuti, quarantacinque provengono quindi da un uno e cinque da uno zero. Chi legge un uno ha ancora un’incertezza di <i>H₂(0,1)</i> bit sull’originale. La scrittura <i>P(X = 1 | Y = 1)</i> esprime la probabilità che sia stato inviato un uno, sapendo che si è ricevuto un uno. Fra i bollettini appena contati essa vale 45/50, cioè il 90%. Per lo zero il ragionamento è simmetrico.</p>
+        <p>Su cento trasmissioni, per un errore medio del dieci per cento, ci attendiamo che dei cinquanta uni inviati ne arrivino quarantacinque e che cinque zeri si trasformino in uni. Fra i cinquanta uni ricevuti, quarantacinque provengono quindi da un uno e cinque da uno zero. Chi legge un uno ha ancora un’incertezza di <i>H₂(0,1)</i> bit sull’originale. La scrittura <i>P(X = 1 ∣ Y = 1)</i> esprime la probabilità che sia stato inviato un uno, sapendo che si è ricevuto un uno. Fra i bollettini appena contati essa vale 45/50, cioè il 90%. Per lo zero il ragionamento è simmetrico.</p>
         <p>Come nel calcolo delle fotografie compatibili con una lettura, sottraendo dall’incertezza iniziale quella che rimane in media dopo la ricezione, si ottiene l’<strong>informazione mutua</strong> fra il segnale inviato e quello ricevuto. Nel caso particolare di Nereide-7 la sorgente è equiprobabile e il canale è simmetrico, perciò</p>
-        <div class="eq">I(X; Y) = H(X) − H(X | Y) = 1 − H₂(δ)</div>
+        <div class="eq">I(X; Y) = H(X) − H(X ∣ Y) = 1 − H₂(δ)</div>
         <figure class="panel" id="ricevitore">
           <div class="strip">Il ricevitore di Nereide-7</div>
           <div class="pad">
             <div class="js"><div class="row"><label for="noise">Probabilità di inversione</label><output for="noise" id="flip-rate">10%</output></div>
               <input id="noise" type="range" min="0" max="100" step="1" value="10">
               <div class="tools"><button data-flip="0">0%</button><button data-flip="10">10%</button><button data-flip="50">50%</button><button data-flip="100">100%</button></div></div>
-            <p class="spin-readout">P(X = 1 | Y = 1) = <b id="posterior">90%</b></p>
+            <p class="spin-readout">P(X = 1 ∣ Y = 1) = <b id="posterior">90%</b></p>
             <div class="line-meter js" aria-hidden="true"><span id="received-bit"></span></div>
             <div role="status"><div class="row"><span>Informazione mutua</span><b id="shared-bit">0,531 bit</b></div><div class="row"><span>Incertezza residua</span><b id="lost-bit">0,469 bit</b></div></div>
           </div>
@@ -360,7 +360,7 @@
         </figure>
         <p>All’estremo destro della scala il ricevitore inverte tutte le cifre. Chi conosce il guasto ripristina il testo con una seconda inversione e recupera un bit intero per simbolo. La perdita completa si ha a metà corsa, quando ogni cifra ricevuta ha uguale probabilità di provenire da uno zero o da un uno. In tutte e tre le situazioni, linea integra, inversione casuale a metà e inversione certa, il registro di arrivo contiene in media altrettanti zeri che uni. A distinguerle è la relazione fra i due registri.</p>
         <details data-depth="3"><summary>Dall’informazione mutua alla capacità</summary>
-          <p>Per un canale senza memoria la capacità <i>C</i> è il massimo di <i>I(X; Y)</i> al variare della distribuzione d’ingresso. Invertendo i ruoli di <i>X</i> e <i>Y</i> nella formula si ottiene <i>H(Y) − H(Y | X)</i>. A ingresso noto l’incertezza riguarda soltanto l’inversione, quindi <i>H(Y | X) = H₂(δ)</i>. Il primo termine non può superare un bit e lo raggiunge per ingressi equiprobabili. In questo caso il valore misurato a Nereide-7 è dunque anche la capacità, in bit per uso del canale.</p>
+          <p>Per un canale senza memoria la capacità <i>C</i> è il massimo di <i>I(X; Y)</i> al variare della distribuzione d’ingresso. Invertendo i ruoli di <i>X</i> e <i>Y</i> nella formula si ottiene <i>H(Y) − H(Y ∣ X)</i>. A ingresso noto l’incertezza riguarda soltanto l’inversione, quindi <i>H(Y ∣ X) = H₂(δ)</i>. Il primo termine non può superare un bit e lo raggiunge per ingressi equiprobabili. In questo caso il valore misurato a Nereide-7 è dunque anche la capacità, in bit per uso del canale.</p>
           <p>Per Helion-9 l’ingresso grezzo è sbilanciato. L’uscita vale uno con probabilità <i>0,01(1 − δ) + 0,99δ</i>. Con <i>δ = 0,1</i> la differenza <i>H₂(0,108) − H₂(0,1)</i> è circa 0,025 bit per uso. Il <a href="../comunicazione/">capitolo sulla comunicazione</a> riprenderà la distinzione fra comprimere alla sorgente e aggiungere ridondanza per proteggere il segnale.</p>
         </details>
       </section>
@@ -397,15 +397,15 @@
           </div>
           <p class="gloss" aria-live="polite">Seleziona un termine per scoprire che ruolo hanno il clima e il modello.</p>
         </div>
-        <p>Con la legge corretta Kade spende in media <i>H(P)</i>. L’eccedenza del costo atteso di Nyx su questa cifra, circa 0,919 bit al giorno, misura la conseguenza di aver usato il modello di Nereide-7 per descrivere Helion-9. Per due distribuzioni qualsiasi, questa eccedenza si chiama <strong>divergenza di Kullback e Leibler</strong> e si indica con <i>D<sub>KL</sub>(P ‖ Q)</i>. L’ordine delle distribuzioni importa, poiché cambiare il clima sul quale si giudica una previsione cambia i pesi della media.</p>
+        <p>Con la legge corretta Kade spende in media <i>H(P)</i>. L’eccedenza del costo atteso di Nyx su questa cifra, circa 0,919 bit al giorno, misura la conseguenza di aver usato il modello di Nereide-7 per descrivere Helion-9. Per due distribuzioni qualsiasi, questa eccedenza si chiama <strong>divergenza di Kullback e Leibler</strong> e si indica con <i>KL(P ∥ Q)</i>. L’ordine delle distribuzioni importa, poiché cambiare il clima sul quale si giudica una previsione cambia i pesi della media.</p>
         <details data-depth="2" open><summary>Il costo che si può risparmiare</summary>
           <p>Sottraendo le due medie termine a termine, il costo in eccesso per l’esito <i>x</i> è log₂ P(x) − log₂ Q(x). La media di questa differenza dà</p>
-          <div class="eq">D<sub>KL</sub>(P ‖ Q) = ∑<sub>x</sub> P(x) log₂ [P(x) / Q(x)]<br>H(P,Q) = H(P) + D<sub>KL</sub>(P ‖ Q)</div>
+          <div class="eq">KL(P ∥ Q) = ∑<sub>x</sub> P(x) log₂ [P(x) / Q(x)]<br>H(P,Q) = H(P) + KL(P ∥ Q)</div>
           <p>Una singola differenza può avere segno negativo, come accadde il primo giorno a Nyx. La media presa rispetto a <i>P</i> è sempre maggiore o uguale a zero. La conclusione riguarda il costo atteso, anche quando il diario a disposizione è troppo breve per metterlo in evidenza.</p>
         </details>
         <details data-depth="3"><summary>La disuguaglianza di Gibbs e il limite dei codici</summary>
           <p>Sugli esiti con <i>P(x) &gt; 0</i> supponiamo anche <i>Q(x) &gt; 0</i>, altrimenti la divergenza è infinita. La curva del logaritmo naturale giace al di sotto della sua tangente in 1. Sostituendo <i>u = Q(x)/P(x)</i> nella disuguaglianza <i>ln u ≤ u − 1</i> e moltiplicando per <i>P(x)</i>, si trova per somma</p>
-          <div class="eq">−ln(2) D<sub>KL</sub>(P ‖ Q) ≤ ∑<sub>x:P(x)&gt;0</sub> Q(x) − 1 ≤ 0</div>
+          <div class="eq">−ln(2) KL(P ∥ Q) ≤ ∑<sub>x:P(x)&gt;0</sub> Q(x) − 1 ≤ 0</div>
           <p>Dividendo per la quantità negativa −ln 2 si ottiene la tesi, con uguaglianza soltanto per <i>P = Q</i>. Per completare la dimostrazione lasciata in sospeso, indichiamo con <i>ℓ(x)</i> le lunghezze di un codice a prefisso, con <i>A = ∑ₓ 2<sup>−ℓ(x)</sup> ≤ 1</i> la somma di Kraft e con <i>Q(x) = 2<sup>−ℓ(x)</sup>/A</i> i pesi normalizzati. Allora la lunghezza media è <i>H(P,Q) − log₂ A ≥ H(P)</i>. Basta prendere come esiti i blocchi di <i>n</i> simboli per ritrovare il limite inferiore.</p>
         </details>
       </section>
@@ -486,14 +486,14 @@
             <div class="token-row"><span>abbaia</span><div><i id="singular"></i></div><b id="sg-value"></b></div>
             <div class="token-row"><span>abbaiano</span><div><i id="plural"></i></div><b id="pl-value"></b></div>
             <div class="token-row"><span>Altri 24</span><div><i id="others"></i></div><b id="rest-value"></b></div>
-            <div role="status"><p id="token-explain"></p><div id="token-math">−log₂ Q(token osservato | contesto)</div></div>
+            <div role="status"><p id="token-explain"></p><div id="token-math">−log₂ Q(token osservato ∣ contesto)</div></div>
           </div>
           <figcaption>Le barre mostrano le probabilità del piccolo GPT prima del campionamento. Il modello è stato addestrato su 28 frasi costruite per il corso. Puoi ispezionare i pesi e i testi nel <a href="../gpt/#banco">laboratorio del capitolo 12</a>.</figcaption>
         </figure>
         <p>Prolungando l’inciso fino a «il cane dei vicini del vicino», il soggetto resta singolare. Il modello, tuttavia, assegna la probabilità maggiore al punto fermo. L’apparente sicurezza della prima previsione andava dunque riferita a una particolare famiglia di frasi, simili a quelle del piccolo corpus di addestramento.</p>
         <details data-depth="2" open><summary>La regola della catena</summary>
           <p>Il segno verticale si legge «dato». La probabilità di due simboli consecutivi è quella del primo moltiplicata per quella del secondo dato il primo. La relazione rimane valida in presenza di dipendenza.</p>
-          <div class="eq">Q(a,b) = Q(a) Q(b | a)<br>−log₂ Q(a,b) = −log₂ Q(a) − log₂ Q(b | a)</div>
+          <div class="eq">Q(a,b) = Q(a) Q(b ∣ a)<br>−log₂ Q(a,b) = −log₂ Q(a) − log₂ Q(b ∣ a)</div>
           <p>Applicando la regola a ogni nuova parola si ottiene il costo dell’intera sequenza. Dividendo per il numero dei token valutati si ricava la perdita media <i>b</i> in bit per token. La perplessità <i>2<sup>b</sup></i> è il numero di alternative equiprobabili che darebbero lo stesso costo medio. Per confrontare due modelli occorrono lo stesso testo di prova e unità di conteggio confrontabili.</p>
         </details>
         <p>Il linguaggio dei bollettini di Eidra era assai più povero di quello di queste frasi. Eppure anche nel suo piccolo repertorio vi era una distinzione di cui i progettisti di Mneme si erano accorti troppo tardi. Si poteva prevedere con grande precisione la spesa media di un secolo d’osservazioni e aver perduto la possibilità di dire che cosa fosse accaduto in un certo giorno di quel secolo.</p>

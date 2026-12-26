@@ -17,18 +17,18 @@
       <details class="index" open>
         <summary><span class="long-title">In this chapter</span><span class="short-title">Contents</span></summary>
         <nav aria-label="Contents">
-          <a href="#lettura">Bayes and Laplace</a>
+          <a href="#lettura">The table of Bayes and the urns of Laplace</a>
           <a href="#condizione">The test ledger</a>
-          <a href="#regola">Bayes’s rule</a>
-          <a href="#laboratorio">The initial proportions</a>
-          <a href="#bit">Weight in bits</a>
-          <a href="#equilibrio">A physical measurement</a>
+          <a href="#regola">Two readings of the same cell</a>
+          <a href="#laboratorio">The climate on the bench and in the city</a>
+          <a href="#bit">The weight of a report</a>
+          <a href="#equilibrio">A magnet seen through a relay</a>
           <a href="#silenzi">Eleven silences</a>
-          <a href="#grafo">Indirect evidence</a>
-          <a href="#inchiesta">The Helion-9 file</a>
-          <a href="#limiti">Learning the rates</a>
-          <a href="#fisher-rao">Information geometry</a>
-          <a href="#verifica">Problems</a>
+          <a href="#grafo">An umbrella on the walkway</a>
+          <a href="#inchiesta">The Council meets</a>
+          <a href="#limiti">Calibration as a learning problem</a>
+          <a href="#fisher-rao">The distance between two settings</a>
+          <a href="#verifica">Exercises</a>
           <a href="../mathematica/">Mathematica</a>
           <a href="../mathematica/#glossario">Glossary</a>
           <a href="#letture">Further reading</a>
@@ -315,7 +315,7 @@
           <p>The instructor fixed the number of trials beforehand. The apprentice might have decided on the way, adding up the weights of the outcomes in bits and stopping as soon as one setting had become nineteen times as credible as the other, that is at log₂ 19 ≈ 4.25 bits. This is the sequential method set out by Abraham Wald in 1945.</p>
           <p>With the first relay a signal moves the account 2.585 bits towards 6%, and a silence 0.075 bits towards 1%. If the relay is always silent, the test closes at the fifty-seventh silence. When every possible succession and the instructor’s coin are taken into account, the first relay needs 69 trials on average and the second 539, with errors in 3.9% and 4.8% of cases. With a number of trials fixed beforehand, 144 and 1,106 respectively would be needed to be wrong no more often.</p>
           <p>The disproportion between the two relays depends on the <a href="../informazione/#modelli">divergence</a>, which measures the mean gain from one trial. It is 0.0482 bits with the screw at 1% and 0.0072 with the screw at 45%. Let <i>N</i> be the number of trials carried out and <i>S</i> the final weight in favour of the true setting. The two products refer, in order, to the screw at 1% and at 45%.</p>
-          <div class="eq">E[S] = E[N] · D₂(Pₚ ∥ P<sub>q</sub>)<br>83.2 · 0.0482 ≈ 4.01<br>539.6 · 0.00723 ≈ 3.90</div>
+          <div class="eq">E[S] = E[N] · KL(Pₚ ∥ P<sub>q</sub>)<br>83.2 · 0.0482 ≈ 4.01<br>539.6 · 0.00723 ≈ 3.90</div>
           <p>The equality holds when the decision to stop rests only on outcomes already observed (<a href="{{fonte:polyanskiyWu}}">Polyanskiy and Wu, § 16.3</a>). The mean values stay below 4.25 because some records close in favour of the wrong setting.</p>
         </details>
         <details data-depth="2" open><summary>Marking out the scale</summary>
@@ -329,7 +329,7 @@
           <p>To recover a length from its square we take the square root. A small element of arc therefore has length √J(p) |dp|. Integration gives the arc on the dial.</p>
           <div class="eq">ds² = J(p) dp²<br>d(p, q) = 2 |arcsin √q − arcsin √p|</div>
           <p>Let <i>Pₚ</i> denote the law of the relay. Consider two nearby settings, with <i>p</i> fixed in the interior of the interval. The Kullback–Leibler divergence measures the mean extra cost in bits of using the second law to describe outcomes drawn from the first.</p>
-          <div class="eq">D₂(Pₚ ∥ Pₚ₊ₕ) = J(p) h² / (2 ln 2) + o(h²)</div>
+          <div class="eq">KL(Pₚ ∥ Pₚ₊ₕ) = J(p) h² / (2 ln 2) + o(h²)</div>
           <p>The last term becomes negligible compared with h² as h tends to zero. The distance d is symmetric and has no units of bits. Its square divided by 2 ln 2 gives a local approximation to the extra cost. For a series of n independent trials the Fisher information is multiplied by n and the distance between the laws of the two series by √n.</p>
         </details>
         <details><summary>An exercise for the apprentice</summary>
@@ -340,7 +340,7 @@
         <p>In the copy of the compact returned to Vesper-3 the date of the first shower was left blank. Against the twelfth the Council entered the wording suggested by the director. Henceforth the individual readings and the time each instrument went out of service were to be preserved along with the monthly totals. The clerk at Mneme, who had just secured a reduction in the size of the vaults, was left to find room for the additional records. This is the problem of the <a href="../compressione/">next chapter</a>.</p>
       </section>
       <section id="verifica">
-        <h2>Problems from the records of Eidra</h2>
+        <h2>Exercises from the records of Eidra</h2>
         <div class="quiz" data-hint="Keep only the column of silences.">
           <h3>I. A silent contact</h3>
           <p>A test record shows silence. What is the probability that the trial was dry?</p>

@@ -48,7 +48,7 @@
       </section>
       <section id="umido">
         <h2>Una stanza troppo umida</h2>
-        <p>I nastri dei datari si conservano all’asciutto. Nel deposito una lampada segnalava l’aria umida, e sbagliava spesso. Con l’aria umida si accendeva tre volte su quattro, con l’aria asciutta una su quattro. Ogni mattina, prima di guardarla, la guardiana riteneva i due casi ugualmente probabili.</p>
+        <p>Vesper-3 custodiva all’asciutto i nastri dei datari. Nel suo deposito una lampada segnalava l’aria umida, e sbagliava spesso. Con l’aria umida si accendeva tre volte su quattro, con l’aria asciutta una su quattro. Ogni mattina, prima di guardarla, la guardiana riteneva i due casi ugualmente probabili.</p>
         <p>Un giorno la trovò accesa. Ella si aspettava di vederla così una volta su due, e la sorpresa valeva un bit. La regola di Bayes porta la probabilità dell’umido a tre quarti. Se la guardiana si ferma invece su un’altra probabilità <i>q</i>, per fretta o per ostinazione, paga due costi.</p>
         <div class="formula-box"><div class="eq">F = <button type="button" data-term="Sorpresa dell’osservazione o, qui la lampada accesa. Non dipende dalla credenza.">−log₂ P(o)</button> + <button type="button" data-term="Distanza fra la credenza adottata Q e quella di Bayes. Vale zero quando coincidono.">KL(Q ∥ P(s ∣ o))</button></div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
         {{figura:conca}}
@@ -91,7 +91,7 @@
         {{nota:parete}}
         <details data-depth="2" open><summary>Due errori del dieci per cento</summary>
           <p>Il quaderno è in disaccordo con l’aria quando uno solo dei due passaggi ha sbagliato, con probabilità 2 · 0,1 · 0,9 = 0,18. L’aria vale un bit, e ne arrivano</p>
-          <div class="eq">1 − H(0,1) ≈ 0,531<br>1 − H(0,18) ≈ 0,320</div>
+          <div class="eq">1 − H₂(0,1) ≈ 0,531<br>1 − H₂(0,18) ≈ 0,320</div>
         </details>
         <p>La proprietà è statistica, e si trova una coperta anche intorno a un termometro appeso al muro. Nel 2022 Jelle Bruineberg e tre colleghi proposero due nomi diversi, l’uno per lo strumento di Pearl, l’altro per il confine reale che si vorrebbe riconoscere a un organismo. Il passaggio dal primo al secondo, a loro giudizio, richiede ipotesi che la matematica da sola non fornisce (<a href="{{fonte:bruineberg2022}}">Bruineberg e altri</a>).</p>
       </section>
@@ -122,7 +122,7 @@
           <p>Ridurre la sorpresa media e ridurre l’entropia sono due fini distinti, come avvertono anche gli autori (nota 2 al cap. 3). La prima dipende da ciò che ci si aspetta, la seconda soltanto da ciò che accade.</p>
         </details>
         <p>Vi è un’obiezione nota. Una stanza murata, sempre asciutta, costerebbe 0,193 bit a mattina. Se contasse soltanto la sorpresa del momento, una creatura prudente si chiuderebbe al buio e non ne uscirebbe più. La risposta della teoria è che si vive anche di osservazioni future, e che per giungere a quelle preferite bisogna spesso andare a cercarle.</p>
-        <p>Chi accende la stufa quando l’igrometro segna «umido» rimedia. Chi la accende prima della pioggia previene, e per farlo deve pesare letture che non ha ancora fatto. In fisiologia si parla allora di allostasi. A Mneme quel genere di conto toccava ogni mattina a una messaggera.</p>
+        <p>Chi accende la stufa quando l’igrometro segna «umido» rimedia. Chi la accende prima della pioggia previene, e per farlo deve pesare letture che non ha ancora fatto. In fisiologia si parla allora di allostasi. Nel porto di Nereide-7 quel genere di conto toccava ogni mattina a una messaggera.</p>
       </section>
       <section id="depositi">
         <h2>Due depositi e un registro</h2>
@@ -149,7 +149,7 @@
         {{figura:trequarti}}
         <p>Il cambiamento avviene a tre quarti. Al di sotto conviene informarsi, al di sopra andare. Il numero è lo stesso della <a href="../assistente/#soglia">soglia per tacere</a>, e la coincidenza dipende dai costi scelti nei due casi.</p>
         <details data-depth="2" open><summary>Il conto della soglia</summary>
-          <p>Con probabilità <i>b</i> il levante rende 3 + 3 bit, altrimenti −3 − 3. Il registro ne rende 0 + 3. Le due strade insegnano entrambe H(<i>b</i>), che si toglie dai due lati.</p>
+          <p>Con probabilità <i>b</i> il levante rende 3 + 3 bit, altrimenti −3 − 3. Il registro ne rende 0 + 3. Le due strade insegnano entrambe H₂(<i>b</i>), che si toglie dai due lati.</p>
           <div class="eq">6 (2b − 1) = 3 ⇔ b = 3/4</div>
         </details>
         <p>Il contabile notò che cosa era sparito. Il deposito e il registro insegnano la stessa quantità, l’informazione si semplifica e decide la preferenza. Una messaggera priva di curiosità, purché pensasse alla seconda tappa, avrebbe fatto ogni mattina la stessa scelta. Il labirinto prova che conviene informarsi. Se i bit valgano qualcosa per sé, non lo dice.</p>
@@ -163,7 +163,7 @@
         <p>Per distinguere le due messaggere occorreva una tappa che insegnasse qualcosa di inutile. Nella casa del custode, accanto al registro, si trovavano un dado e un vecchio almanacco.</p>
         <p>Il dado è imprevedibile. Il suo lancio ha un’entropia di 2,585 bit, e di questi nessuno si impara, perché l’esito non dipende da nulla che la messaggera voglia o possa conoscere. L’incertezza che resta sull’osservazione quando lo stato è già noto si chiama <strong>ambiguità</strong>, e nel conto dell’informazione si sottrae.</p>
         {{figura:dado}}
-        <p>L’almanacco riportava in quale dei trenta giorni di un mese lontano fosse piovuto a Helion-9. Leggerlo toglieva log₂ 30 ≈ 4,907 bit di vero dubbio, che al nastro del mattino non servivano. Costava una tappa, quanto il registro.</p>
+        <p>L’almanacco riportava in quale dei trenta giorni di un altro mese lontano fosse piovuto a Helion-9. Leggerlo toglieva log₂ 30 ≈ 4,907 bit di vero dubbio, che al nastro del mattino non servivano. Costava una tappa, quanto il registro.</p>
         <p class="prompt">Fa’ crescere il valore di una pagina e osserva quando le due messaggere tornano a scegliere la stessa tappa.</p>
         <figure class="panel lab" data-lesson="almanacco">
           <div class="strip">Due modi di contare <span class="position"></span></div>

@@ -21,12 +21,12 @@
           <a href="#controllo">La cifra di controllo</a>
           <a href="#copie">La porta del pontile</a>
           <a href="#laboratorio">Tre copie sul filo</a>
-          <a href="#rischio">Il rischio medio</a>
-          <a href="#posizione">I controlli di Hamming</a>
+          <a href="#rischio">Dal singolo errore al rischio medio</a>
+          <a href="#posizione">Undici cifre per una scheda</a>
           <a href="#spia">La spia delle pompe</a>
-          <a href="#capacita">La capacità</a>
-          <a href="#fruscio">Il rumore termico</a>
-          <a href="#limiti">I falsi allarmi</a>
+          <a href="#capacita">Il ritmo sostenibile di una linea</a>
+          <a href="#fruscio">Il fruscio della linea</a>
+          <a href="#limiti">Un allarme di rado fondato</a>
           <a href="#verifica">Esercizi</a>
           <a href="../mathematica/">Mathematica</a>
           <a href="../mathematica/#glossario">Glossario</a>
@@ -145,7 +145,7 @@
         {{figura:pompa}}
         <p>L’ispettore annotò che l’indicatore sbagliava nella totalità dei casi e ne propose la rimozione. La vedetta si oppose. Da settimane leggeva la spia al contrario e non aveva mai commesso un errore. Un indicatore comandato da una moneta avrebbe dato ragione all’ispettore soltanto per metà e sarebbe stato del tutto inutile. La frequenza degli errori non misura dunque quanto si apprende da una lettura.</p>
         <p>Prima di guardare il quadro i due stati del motore sono equiprobabili e manca un bit per conoscerli. Dopo la lettura rimane un’incertezza, che si calcola come media delle incertezze lasciate da ciascuna delle due indicazioni. La differenza, che nel <a href="../informazione/#canale">primo capitolo</a> abbiamo chiamato <strong>informazione mutua</strong>, è il guadagno medio di una lettura.</p>
-        <div class="formula-box"><div class="eq"><button type="button" data-term="Bit che la lettura della spia Y rivela in media sul motore X.">I(X,Y)</button> = <button type="button" data-term="Incertezza iniziale sul motore, pari a un bit se i due stati sono equiprobabili.">H(X)</button> − <button type="button" data-term="Media delle incertezze residue, una per ciascuna indicazione della spia, pesata per quanto spesso compare.">H(X ∣ Y)</button></div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="Bit che la lettura della spia Y rivela in media sul motore X.">I(X; Y)</button> = <button type="button" data-term="Incertezza iniziale sul motore, pari a un bit se i due stati sono equiprobabili.">H(X)</button> − <button type="button" data-term="Media delle incertezze residue, una per ciascuna indicazione della spia, pesata per quanto spesso compare.">H(X ∣ Y)</button></div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
         <figure class="panel lab" data-lesson="mutua">
           <div class="strip">Il motore e la spia <span class="position"></span></div>
           <div class="playground js"></div>
@@ -160,7 +160,7 @@
         </figure>
         <details data-depth="2" open><summary>L’incertezza dopo la lettura</summary>
           <p>Con il 10% di inversioni e stati equiprobabili, a spia accesa il motore è acceso con probabilità del 90%. A spia spenta le proporzioni si scambiano. Le due incertezze residue coincidono, e così la loro media.</p>
-          <div class="eq">H(X ∣ Y) = H₂(0,1) ≈ 0,469 bit<br>I(X,Y) = 1 − 0,469 ≈ 0,531 bit</div>
+          <div class="eq">H(X ∣ Y) = H₂(0,1) ≈ 0,469 bit<br>I(X; Y) = 1 − 0,469 ≈ 0,531 bit</div>
           <p>Per una pompa di emergenza, quasi sempre ferma, l’incertezza iniziale sarebbe assai minore di un bit. Nessuna spia, per quanto fedele, potrebbe rivelare più di quell’incertezza. Il guadagno dipende dal canale e insieme dalla frequenza con cui si presentano gli stati.</p>
         </details>
       </section>
@@ -178,7 +178,7 @@
           <div class="eq">M ≲ 2<sup>n</sup> / 2<sup>nH₂(p)</sup> = 2<sup>n[1 − H₂(p)]</sup></div>
           <p>Il ritmo log₂ <i>M</i>/<i>n</i> resta così al di sotto di <i>1 − H₂(p)</i>. Shannon mostrò che il limite si può avvicinare quanto si vuole. Scelte a caso le parole del codice, la probabilità media che due nubi interferiscano tende a zero al crescere di <i>n</i>, purché il ritmo sia inferiore alla capacità. Almeno uno dei codici sorteggiati deve fare altrettanto bene della media. La dimostrazione ne garantisce l’esistenza e lascia aperto il problema di costruirlo.</p>
           <p>La stessa grandezza si ricava dall’informazione mutua scambiando i ruoli di ingresso e uscita. A ingresso noto rimane incerta soltanto l’inversione.</p>
-          <div class="eq">I(X,Y) = H(Y) − H₂(p) ≤ 1 − H₂(p)</div>
+          <div class="eq">I(X; Y) = H(Y) − H₂(p) ≤ 1 − H₂(p)</div>
         </details>
         <details data-depth="3"><summary>Il prezzo del rimescolamento</summary>
           <p>L’<a href="#rischio">interlacciamento</a> rinuncia a una notizia utile, perché le inversioni prodotte da una scarica stanno vicine. Per misurare la perdita si divida la trasmissione in blocchi di cento cifre e si supponga che ne sia colpito uno su cinque. Nei blocchi colpiti ogni cifra arriva invertita con probabilità un mezzo, negli altri arriva intatta. In media si inverte una cifra su dieci, come nella tempesta del faro.</p>

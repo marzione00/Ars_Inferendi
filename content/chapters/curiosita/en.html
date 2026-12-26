@@ -48,7 +48,7 @@
       </section>
       <section id="umido">
         <h2>A room too damp</h2>
-        <p>The tapes of the date stampers are kept in the dry. In the depot a lamp gave warning of damp air, and was often wrong. In damp air it lit three times out of four, in dry air once out of four. Every morning, before looking at it, the keeper held the two cases equally probable.</p>
+        <p>Vesper-3 kept the tapes of the date stampers in the dry. In its depot a lamp gave warning of damp air, and was often wrong. In damp air it lit three times out of four, in dry air once out of four. Every morning, before looking at it, the keeper held the two cases equally probable.</p>
         <p>One day she found it lit. She expected to see it so one time in two, and the surprise was worth one bit. The rule of Bayes brings the probability of damp to three quarters. If the keeper stops instead at another probability <i>q</i>, out of haste or stubbornness, she pays two costs.</p>
         <div class="formula-box"><div class="eq">F = <button type="button" data-term="Surprise of the observation o, here the lamp being lit. It does not depend on the belief.">−log₂ P(o)</button> + <button type="button" data-term="Distance between the belief adopted, Q, and that of Bayes. It is zero when they coincide.">KL(Q ∥ P(s ∣ o))</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
         {{figura:conca}}
@@ -91,7 +91,7 @@
         {{nota:parete}}
         <details data-depth="2" open><summary>Two errors of ten per cent</summary>
           <p>The notebook disagrees with the air when only one of the two steps has gone wrong, with probability 2 · 0.1 · 0.9 = 0.18. The air is worth one bit, and of it there arrive</p>
-          <div class="eq">1 − H(0.1) ≈ 0.531<br>1 − H(0.18) ≈ 0.320</div>
+          <div class="eq">1 − H₂(0.1) ≈ 0.531<br>1 − H₂(0.18) ≈ 0.320</div>
         </details>
         <p>The property is statistical, and a blanket can be found even around a thermometer hung on the wall. In 2022 Jelle Bruineberg and three colleagues proposed two different names, one for the instrument of Pearl, the other for the real boundary that one would like to grant to an organism. The passage from the first to the second, in their judgement, needs assumptions that the mathematics alone does not provide (<a href="{{fonte:bruineberg2022}}">Bruineberg and others</a>).</p>
       </section>
@@ -122,7 +122,7 @@
           <p>To reduce mean surprise and to reduce entropy are two distinct ends, as the authors also warn (note 2 to ch. 3). The first depends on what one expects, the second only on what happens.</p>
         </details>
         <p>There is a well-known objection. A walled-up room, always dry, would cost 0.193 bits a morning. If only the surprise of the moment counted, a prudent creature would shut itself in the dark and never come out again. The answer of the theory is that one also lives by future observations, and that to reach the preferred ones it is often necessary to go and look for them.</p>
-        <p>Whoever lights the stove when the hygrometer shows “damp” makes a remedy. Whoever lights it before the rain prevents, and to do so must weigh readings not yet made. In physiology one then speaks of allostasis. At Mneme that kind of reckoning fell every morning to a messenger.</p>
+        <p>Whoever lights the stove when the hygrometer shows “damp” corrects. Whoever lights it before the rain prevents, and to do so must weigh readings not yet made. In physiology one then speaks of allostasis. In the port of Nereide-7 that kind of reckoning fell every morning to a messenger.</p>
       </section>
       <section id="depositi">
         <h2>Two depots and a register</h2>
@@ -149,7 +149,7 @@
         {{figura:trequarti}}
         <p>The change comes at three quarters. Below it is better to inquire, above to go. The number is the same as the <a href="../assistente/#soglia">threshold for keeping silent</a>, and the coincidence depends on the costs chosen in the two cases.</p>
         <details data-depth="2" open><summary>The calculation of the threshold</summary>
-          <p>With probability <i>b</i> the east yields 3 + 3 bits, otherwise −3 − 3. The register yields 0 + 3. Both ways teach H(<i>b</i>), which is taken from the two sides.</p>
+          <p>With probability <i>b</i> the east yields 3 + 3 bits, otherwise −3 − 3. The register yields 0 + 3. Both ways teach H₂(<i>b</i>), which is taken from the two sides.</p>
           <div class="eq">6 (2b − 1) = 3 ⇔ b = 3/4</div>
         </details>
         <p>The clerk noticed what had vanished. The depot and the register teach the same amount, the information cancels out and the preference decides. A messenger without curiosity, provided she thought of the second stage, would have made the same choice every morning. The maze proves that it is useful to inquire. Whether bits are worth anything in themselves it does not say.</p>
@@ -163,7 +163,7 @@
         <p>To tell the two messengers apart a stage was needed that taught something useless. In the custodian’s house, beside the register, there were a die and an old almanac.</p>
         <p>The die is unpredictable. Its throw has an entropy of 2.585 bits, and of these none is learned, because the outcome depends on nothing that the messenger wishes to know or can know. The uncertainty left about the observation when the state is already known is called <strong>ambiguity</strong>, and in the account of the information it is subtracted.</p>
         {{figura:dado}}
-        <p>The almanac recorded on which of the thirty days of a distant month it had rained at Helion-9. To read it removed log₂ 30 ≈ 4.907 bits of real doubt, which were of no use to the tape of the morning. It cost a stage, as much as the register.</p>
+        <p>The almanac recorded on which of the thirty days of another distant month it had rained at Helion-9. To read it removed log₂ 30 ≈ 4.907 bits of real doubt, which were of no use to the tape of the morning. It cost a stage, as much as the register.</p>
         <p class="prompt">Let the value of a page grow and observe when the two messengers choose the same stage again.</p>
         <figure class="panel lab" data-lesson="almanacco">
           <div class="strip">Two ways of counting <span class="position"></span></div>

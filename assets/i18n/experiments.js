@@ -91,7 +91,7 @@ export const copy = {
   compareTwoStrategies: localize('Confronta due strategie', 'Compare two strategies'),
   testOnFreshData: localize('Prova su dati nuovi', 'Test on fresh data'),
   training: localize('Addestramento', 'Training'),
-  pRainYes: localize('P(pioggia | sì) = ', 'P(rain ∣ yes) = '),
+  pRainYes: localize('P(pioggia ∣ sì) = ', 'P(rain ∣ yes) = '),
   weightTheTwoResultsByThe: localize(
     'Pesa i due risultati con il 30% e il 70% iniziali. Dividi il primo contributo per la loro somma.',
     'Weight the two results by the prior probabilities, 30% and 70%. Divide the first contribution by the sum of both.',
@@ -344,7 +344,7 @@ export const copy = {
   entropy2: localize('Entropia', 'Entropy'),
   theCurveShowsTheAverageUncertainty: localize(
     'La curva mostra l’incertezza media per lancio. Il punto indica la moneta scelta. Spostalo alle estremità e al centro.',
-    'The curve shows the average uncertainty per toss. At 50% the two outcomes are equally likely and uncertainty is greatest.',
+    'The curve shows the average uncertainty per toss. The point marks the chosen coin. Move it to the ends and to the middle.',
   ),
   weightTheTwoSurprises: localize('Pesa le due sorprese', 'Weight the two surprises'),
   surpriseLogP: localize('Sorpresa = −log₂ p', 'Surprise = −log₂ p'),
@@ -362,7 +362,7 @@ export const copy = {
   pHeads: localize('P(testa) = ', 'P(heads) = '),
   hStandsForHeadsAndT: localize(
     'Le lettere indicano testa e croce. Il disegno rappresenta le frequenze attese. In venti lanci reali i conteggi possono variare.',
-    'H stands for heads and T for tails. The diagram shows expected counts over 20 tosses.',
+    'H stands for heads and T for tails. The diagram shows the expected counts. In twenty actual tosses the counts may vary.',
   ),
   beforeTheToss: localize('Prima del lancio', 'Before the toss'),
   tails2: localize('   ·   Croce ', '   ·   Tails '),

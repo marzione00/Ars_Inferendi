@@ -6,7 +6,7 @@ Per ogni concetto nuovo si risale alla domanda alla quale rispondeva. Si cerca n
 
 Una fonte primaria stabilisce ciò che un autore scrisse. Per sostenere che un secondo autore ne fu influenzato serve un riscontro ulteriore, per esempio una citazione esplicita, uno scambio di lettere o una ricostruzione storiografica attendibile. Una somiglianza fra due formule autorizza a confrontarle. Da sola lascia aperta la questione della loro discendenza storica.
 
-## Scheda di lavoro per il primo capitolo
+## Shannon e Jaynes nel primo capitolo
 
 | Elemento | Riscontro |
 | --- | --- |
@@ -15,15 +15,7 @@ Una fonte primaria stabilisce ciò che un autore scrisse. Per sostenere che un s
 | Distinzione | Shannon caratterizza la misura media. La nostra derivazione del logaritmo a partire da due eventi indipendenti riguarda dapprima la sorpresa di un esito |
 | Esempio del libro | Il telegrafo a due livelli, le stazioni Nereide-7, Helion-9 e Vesper-3 e il diario meteorologico sono ricostruzioni didattiche. La vicenda di Eidra e dell’archivio orbitale di Mneme è di invenzione |
 | Rinvio | L’accenno di Shannon alla meccanica statistica può preparare il confronto con Gibbs. Va spiegato quali siano gli stati e in quali unità si esprima l’entropia |
-| Secondo documento | E. T. Jaynes, [Information Theory and Statistical Mechanics](https://doi.org/10.1103/PhysRev.106.620), 1957, pp. 620–630. Il problema della distribuzione da scegliere sotto vincoli merita una trattazione propria nella parte IV |
-
-### Esempio di apertura da discutere in redazione
-
-> Fra le caratteristiche di un telegrafo ve n’è una che si può studiare prima ancora di conoscere la lingua nella quale verranno redatti i dispacci. Fissata la durata della trasmissione, il numero dei segnali che l’apparecchio permette di distinguere pone un limite alla scelta del mittente. Se, per esempio, il tasto può trovarsi in ciascuno di cinque intervalli successivi in una delle due posizioni di riposo e di lavoro, il repertorio comprende trentadue sequenze, purché tutte siano ammesse e il ricevitore sappia riconoscerle senza errore.
->
-> Nel saggio che pubblicò nel 1948, Claude Shannon prese le mosse dalla scelta del messaggio fra quelli possibili. A chi volesse descrivere il traffico effettivo della linea si presentava però un’altra circostanza. Anche disponendo dello stesso apparecchio, due stazioni potevano fare un uso assai diverso del loro repertorio, poiché alcuni messaggi si ripetevano con una regolarità che rendeva facile prevederli.
-
-Qui si passa al bollettino e al primo diagramma. La figura specifica che cosa si considera distinguibile e la successiva tabella delle frequenze motiva la differenza fra repertorio e probabilità.
+| Secondo documento | E. T. Jaynes, [Information Theory and Statistical Mechanics](https://doi.org/10.1103/PhysRev.106.620), 1957, pp. 620–630. Il problema della distribuzione da scegliere sotto vincoli appartiene alla parte IV del piano |
 
 ## Il problema inverso nel secondo capitolo
 
@@ -57,7 +49,7 @@ La regola della mezza tacca nel terzo capitolo prende il nome dallo [studio di K
 
 ## Legendre e Gauss alla linea del faro
 
-L’[appendice di Legendre](https://www.york.ac.uk/depts/maths/histstat/legendre2.pdf), datata 15 ventoso dell’anno XIII, cioè 6 marzo 1805, contiene il criterio dei quadrati, la media come caso particolare, il consiglio di togliere le equazioni con errori troppo grandi e l’applicazione al meridiano fra Dunkerque e Montjouy. Le latitudini della prima figura del quinto capitolo sono arrotondate al decimo di grado e vanno riscontrate sulla tabella originale.
+L’[appendice di Legendre](https://www.york.ac.uk/depts/maths/histstat/legendre2.pdf), datata 15 ventoso dell’anno XIII, cioè 6 marzo 1805, contiene il criterio dei quadrati, la media come caso particolare, il consiglio di togliere le equazioni con errori troppo grandi e l’applicazione al meridiano fra Dunkerque e Montjouy. Le latitudini della prima figura del quinto capitolo sono arrotondate al decimo di grado e concordano con la tabella di pagina 76.
 
 Per la *Theoria motus* di Gauss si sono usati i passi riportati da [Pulskamp](https://gtfp.cs.rhul.ac.uk/pulskamp/Gauss/Gauss.html) e da [Sheynin](https://arxiv.org/abs/1802.09966). Vi si trovano l’uso del principio dal 1795, il riconoscimento della pubblicazione di Legendre, l’assioma della media aritmetica (§ 177) e la misura di precisione (§ 178). Il volume tradotto da Davis è indicato nella bibliografia e non è stato riletto per intero. La regola del 1960 di Widrow e Hoff è citata attraverso Floreano e Mattiussi, § 3.8. I cento zeri, i venti e le ottanta schede sono costruzioni di Eidra.
 
@@ -65,7 +57,7 @@ Per la *Theoria motus* di Gauss si sono usati i passi riportati da [Pulskamp](ht
 
 Il [lavoro di Lloyd](https://web.stanford.edu/class/ee398a/handouts/papers/Lloyd%20-%20Least%20Squares%20Q%20in%20PCM.pdf) fu stampato nel 1982 e riproduce quasi alla lettera un manoscritto registrato il 31 luglio 1957. La nota dell’autore spiega il ritardo. Le due condizioni si trovano nelle sezioni IV e V, i metodi nella sezione VI, le disposizioni stabili e non ottime nell’appendice B. I livelli per una campana di potenza uno sono stati ricalcolati applicando a turno le due condizioni. Il risultato per due livelli è √(2/π) ≈ 0,798.
 
-La successione dei lavori di Steinhaus, Lloyd, Forgy e MacQueen segue [Bock](https://www.jehps.net/Decembre2008/Bock.pdf), secondo cui il nome K-means, introdotto da MacQueen nel 1967, designava una variante diversa da quella oggi più diffusa. Per ID3 si è letto [Quinlan](https://hunch.net/~coms-4771/quinlan.pdf), sezioni 2, 4 e 5. I guadagni, le settanta disposizioni dei nomi, le cinque divisioni e le entropie dei gruppi sono stati calcolati per enumerazione completa. I due fasci sono costruzioni di Eidra e conservano i numeri dei laboratori precedenti.
+La successione dei lavori di Steinhaus, Lloyd, Forgy e MacQueen segue [Bock](https://www.jehps.net/Decembre2008/Bock.pdf), secondo cui il nome K-means, introdotto da MacQueen nel 1967, designava una variante diversa da quella oggi più diffusa. Per ID3 si è letto [Quinlan](https://hunch.net/~coms-4771/quinlan.pdf), sezioni 2, 4 e 5. I guadagni, le settanta disposizioni dei nomi, le cinque divisioni e le entropie dei gruppi sono stati calcolati per enumerazione completa. I due fasci sono costruzioni di Eidra.
 
 Le date, le sezioni e i livelli citati nel capitolo 06 sono stati riscontrati sulle pagine originali di Lloyd (129, 131–133, 136 e 137), Quinlan (84 e 93) e Bock (5–7). Quinlan conta in semimosse. Bock ricorda che la prima formulazione del problema a lui nota è di Dalenius, 1950. I tre lavori non sono stati letti per intero.
 
@@ -151,7 +143,7 @@ Le perline per ogni mossa, i premi e le 287 scatole sono quelli dell’[articolo
 
 ## Kimura e l’informazione accumulata
 
-I 0,29 bit per generazione compaiono nella tavola 5, a pagina 30, del [lavoro del 1960](https://www.jstage.jst.go.jp/article/ggs1921/35/1/35_1_7/_article), i cento milioni di bit dal Cambriano in quello del [1961](https://doi.org/10.1017/S0016672300000616). Di quest’ultimo si è letto soltanto il sommario. Nel 1960 il totale era di 4,83 · 10⁷ bit con generazioni di tre anni, e tre volte tanto con generazioni di un anno. Nessuna delle due bibliografie cita Shannon, e il quaderno non gli attribuisce più il punto di partenza. Il modello dei nastri è quello di MacKay, capitolo 19. Telai, controllore e battello postale sono costruzioni di Eidra.
+I 0,29 bit per generazione compaiono nella tavola 5, a pagina 30, del [lavoro del 1960](https://www.jstage.jst.go.jp/article/ggs1921/35/1/35_1_7/_article), i cento milioni di bit dal Cambriano in quello del [1961](https://doi.org/10.1017/S0016672300000616). Di quest’ultimo si è letto soltanto il sommario. Nel 1960 il totale era di 4,83 · 10⁷ bit con generazioni di tre anni, e tre volte tanto con generazioni di un anno. Nessuna delle due bibliografie cita Shannon, e perciò il quaderno non gli attribuisce il punto di partenza. Il modello dei nastri è quello di MacKay, capitolo 19. Telai, controllore e battello postale sono costruzioni di Eidra.
 
 ## Letture di raccordo
 
@@ -159,4 +151,4 @@ Nell’[indice di MacKay](https://www.inference.org.uk/mackay/itila/toc.html) i 
 
 ## Conservazione delle fonti
 
-Si registra l’URL nel catalogo comune, si indica il passo consultato nel riferimento locale e si mantiene la stessa attribuzione nelle due lingue. Se esistono edizioni con paginazione diversa si preferisce un riferimento a sezione, figura o teorema. Una futura *Historia idearum* raccoglierà rimandi ai luoghi del libro dove ciascuna vicenda è ricostruita. La prima redazione rimane nel capitolo, così una rettifica storica ha una sola sede per lingua.
+Si registra l’URL nel catalogo comune, si indica il passo consultato nel riferimento locale e si mantiene la stessa attribuzione nelle due lingue. Se esistono edizioni con paginazione diversa si preferisce un riferimento a sezione, figura o teorema. Il racconto di una vicenda sta soltanto nel capitolo, così una rettifica storica ha una sola sede per lingua.

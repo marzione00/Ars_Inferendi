@@ -2,15 +2,15 @@
 
 ## Dalla popolazione al singolo esito
 
-Si dichiara prima che cosa si osserva e come si ripete la prova. $X$ indica una variabile casuale, $x$ un suo valore, $P$ la legge di riferimento e $Q$ il modello. Quando la legge è ignota si indica con $\widehat P_n$ la distribuzione empirica di $n$ osservazioni. Nel libro le misure di informazione sono in bit salvo indicazione esplicita. Per ottenere bit dai nat si divide per $\ln 2$.
+Si dichiara prima che cosa si osserva e come si ripete la prova. $X$ indica una variabile casuale, $x$ un suo valore, $P$ la legge di riferimento e $Q$ il modello. Quando la legge è ignota si indica con $\widehat P_n$ la distribuzione empirica di $n$ osservazioni. Nel libro le misure di informazione sono in bit salvo indicazione esplicita. Per ottenere bit dai nat si divide per $\ln 2$. Nei testi e nei laboratori si scrive I(X; Y) per l’informazione mutua, KL(P ∥ Q) per la divergenza, P(x ∣ y) per una probabilità condizionata e H₂(p) per l’entropia di un esito binario.
 
 | Quantità discreta | Espressione | Lettura |
 | --- | --- | --- |
 | Sorpresa | $-\log_2 P(x)$ | Costo ideale di quell’esito |
 | Entropia | $H(P)=-\sum_x P(x)\log_2 P(x)$ | Media del costo sotto la legge di riferimento |
 | Entropia incrociata | $H(P,Q)=-\sum_x P(x)\log_2 Q(x)$ | Costo medio usando il modello |
-| Divergenza | $D_{\mathrm{KL}}(P\Vert Q)=H(P,Q)-H(P)$ | Eccesso di costo, con $P$ come legge della media |
-| Informazione mutua | $I(X\mathbin{,}Y)=H(X)-H(X\mid Y)$ | Riduzione media d’incertezza dopo avere osservato $Y$ |
+| Divergenza | $\mathrm{KL}(P\parallel Q)=H(P,Q)-H(P)$ | Eccesso di costo, con $P$ come legge della media |
+| Informazione mutua | $I(X;Y)=H(X)-H(X\mid Y)$ | Riduzione media d’incertezza dopo avere osservato $Y$ |
 
 Per gli eventi di massa nulla si usa $0\log 0=0$ nella somma. Se $P(x)>0$ e $Q(x)=0$, la perdita logaritmica attesa è infinita. Qualunque regolarizzazione modifica il modello e va dichiarata. La capacità di un canale discreto senza memoria si ottiene massimizzando l’informazione mutua sulle distribuzioni d’ingresso ammissibili. Un esperimento con una distribuzione fissata fornisce il valore relativo a quella scelta.
 

@@ -51,7 +51,7 @@ export const copy = {
   goTo1128: localize('Vai a 1/128', 'Go to 1/128'),
   double: localize('Raddoppia', 'Double'),
   goTo164: localize('Vai a 1/64', 'Go to 1/64'),
-  contextLog: localize('» | contesto) ≈ −log₂(', '” ∣ context) ≈ −log₂('),
+  contextLog: localize('» ∣ contesto) ≈ −log₂(', '” ∣ context) ≈ −log₂('),
   logQ: localize('−log₂ Q(«', '−log₂ Q(“'),
   itSpends: localize('» spende ', '” it spends '),
   whenItReads: localize('». Leggendo «', '”. When it reads “'),
