@@ -901,6 +901,69 @@ function library() {
     ])
   );
 }
+// Il molo a forma di T, con i due depositi e la casa del registro.
+function wharf() {
+  const p = plane(371, 176, 1.05);
+  const wave = (x, y) =>
+    line(
+      range(9, 7).map((v, i) => [x + v, y + (i % 2 ? 4 : 0)]),
+      rim,
+      1.2,
+    );
+  let s =
+    [
+      [96, 60],
+      [190, 38],
+      [560, 118],
+      [236, 238],
+      [330, 256],
+      [420, 268],
+    ]
+      .map((at) => wave(...at))
+      .join('') +
+    p.box(-118, -118, -9, 40, 236, 9, 'wood') +
+    p.box(-78, -20, -9, 150, 40, 9, 'wood');
+  for (let i = 0; i < 11; i++)
+    s += p.wire(
+      [
+        [-118, -108 + 21.6 * i, 0],
+        [-78, -108 + 21.6 * i, 0],
+      ],
+      shadow,
+    );
+  for (let i = 0; i < 7; i++)
+    s += p.wire(
+      [
+        [-62 + 21.6 * i, -20, 0],
+        [-62 + 21.6 * i, 20, 0],
+      ],
+      shadow,
+    );
+  s +=
+    house(p, -126, -150, 48, 46, 36, 'teal') +
+    p.disc(-98, 0, 0, 9, 4, 'brass') +
+    p.disc(-98, 0, 4, 5, 20, 'cyan') +
+    house(p, -126, 104, 48, 46, 36, 'teal') +
+    p.box(78, -24, -9, 52, 48, 9, 'board') +
+    p.box(84, -18, 0, 40, 36, 22, 'wood') +
+    p.box(88, -14, 22, 32, 28, 4, 'pale') +
+    rep(4, (i) =>
+      p.wire(
+        [
+          [92, -8 + 6 * i, 27],
+          [115 - (i % 2) * 7, -8 + 6 * i, 27],
+        ],
+        i === 1 ? '#087583' : shadow,
+        i === 1 ? 3 : 1.6,
+      ),
+    );
+  return (
+    s +
+    tag(528, 52, 'Levante', ice, [[444, 60]]) +
+    tag(98, 236, 'Ponente', ice, [[146, 196]]) +
+    tag(578, 212, 'Registro', amber, [[512, 222]])
+  );
+}
 const plates = {
   informazione: eidraCover,
   inferenza: relayCover,
@@ -916,6 +979,7 @@ const plates = {
   gpt: decoder,
   scala: cache,
   assistente: library,
+  curiosita: wharf,
 };
 // I due SVG hanno la stessa geometria e gli stessi dati del modello.
 const captions = new Map(
@@ -925,6 +989,9 @@ const captions = new Map(
     Codifica: 'Encode',
     Errore: 'Error',
     Fonte: 'Source',
+    Levante: 'East',
+    Ponente: 'West',
+    Registro: 'Register',
     'K · chiavi': 'K · keys',
     'V · valori': 'V · values',
     Maschera: 'Mask',

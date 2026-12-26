@@ -119,6 +119,12 @@ L’[articolo di Thompson](https://gwern.net/doc/ai/1997-thompson.pdf) descrive 
 
 I voti dei visitatori, i premi, i costi in ore e la regola che dà 7/8 all’ora letta sull’avviso sono scelti per l’esempio. Il ritorno di Helion-9 usa i dati del capitolo 01, trenta date con il sommario e il nastro 01011.
 
+## Friston, la civetta e il labirinto
+
+Lo [studio del 2016](https://doi.org/10.1016/j.neubiorev.2016.06.022) di Friston, FitzGerald, Rigoli, Schwartenbeck, O’Doherty e Pezzulo è stato letto per intero, tranne le equazioni dell’appendice. La civetta è a pagina 863, il labirinto alle pagine 871 e 872, con otto conteggi iniziali per parte, cibo al 98% e preferenze di 3 e −3 nat. Le sedici prove prima della scelta diretta e i quattro errori dopo il cambiamento sono a pagina 874, l’ammissione sulle previsioni di comportamento a pagina 876, quella sulla dopamina a pagina 877. Del [libro del 2022](https://doi.org/10.7551/mitpress/12441.001.0001) di Parr, Pezzulo e Friston si sono letti i §§ 2.4–2.8, 3.3–3.5, 3.7, 7.3, 7.4, 10.6 e 10.7.
+
+Le preferenze in bit, il premio certo e la seconda tappa scelta dopo la prima osservazione sono del capitolo. Lo scarto di 0,141 bit fra i due piani fissati alla partenza è un calcolo nostro sulle matrici della figura 3. L’almanacco, il copista e il confronto fra le due messaggere sono costruzioni di Eidra. Ogni numero è ricalcolato da `tests/curiosita.mjs` su un modello che elenca tutti gli stati. Coperte di Markov, omeostasi e autorganizzazione restano fuori dal libro.
+
 ## Pearson, i granchi e la retta più vicina
 
 Le misure di Weldon, mille granchi e ventitré caratteri nella primavera del 1892, seguono la [voce biografica](https://mathshistory.st-andrews.ac.uk/DNB/Weldon.html) di St Andrews. Le due soluzioni del 1894, la scelta secondo il sesto momento e la larghezza delle classi vengono dall’[articolo di Pearson](https://archive.org/details/philtrans02543681), letto alle pagine 71–90 nella trascrizione conservata dallo stesso archivio. I cinque momenti stampati e le due soluzioni sono stati ricalcolati dai ventinove conteggi e coincidono. L’accordo della prima soluzione con le altre misure di Weldon è riferito in nota a pagina 89. Le quote del 41,45% e del 53,28% sono confermate dalla [pagina di Macdonald](https://ms.mcmaster.ca/peter/mix/demex/excrabs.html), che riporta anche il confronto con una curva di Weibull. I ventinove conteggi sono stati letti dal pacchetto R MixtureInf e sommano a mille.

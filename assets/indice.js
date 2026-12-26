@@ -77,4 +77,10 @@ export const chapters = [
     labs: ['sft', 'lora', 'rlhf', 'dpo', 'rag', 'verifica'],
     question: copy.whenShouldAModelSayI,
   },
+  {
+    path: 'curiosita',
+    title: copy.actingToKnow,
+    labs: ['credenza', 'indizio', 'almanacco', 'abitudine'],
+    question: copy.whenIsItWorthLooking,
+  },
 ];

@@ -48,14 +48,14 @@ export const copy = {
   labsForChapter: localize('Laboratori del capitolo', 'Labs for chapter'),
   tryTheTinyGpt: localize('Prova il piccolo GPT', 'Try the tiny GPT'),
   exploreTheLlmTrack: localize('Vai al percorso LLM', 'Explore the LLM track'),
-  backToAll14Chapters: localize('Torna ai 14 capitoli', 'Back to all 14 chapters'),
+  backToAllChapters: localize('Torna ai 15 capitoli', 'Back to all 15 chapters'),
   followTheStoryExploreTheCalculations: localize(
     'Puoi seguire il racconto, aprire i calcoli e le dimostrazioni, oppure passare direttamente ai laboratori di ogni capitolo.',
     'Follow the story, explore the calculations and proofs, or jump straight into a chapter’s labs.',
   ),
-  fourteenIllustratedChapters: localize(
-    'Quattordici capitoli illustrati.',
-    'Fourteen illustrated chapters.',
+  fifteenIllustratedChapters: localize(
+    'Quindici capitoli illustrati.',
+    'Fifteen illustrated chapters.',
   ),
   sevenStagesFromLab15To: localize(
     'Sette tappe, dal laboratorio 15 al 56.',
@@ -111,7 +111,7 @@ export const copy = {
   labs1556: localize('Laboratori 15–56', 'Labs 15–56'),
   exercisesSolved: localize('esercizi risolti', 'exercises solved'),
   resume: localize('Riprendi · ', 'Resume · '),
-  all14Chapters: localize('Tutti i 14 capitoli', 'All 14 chapters'),
+  allChapters: localize('Tutti i 15 capitoli', 'All 15 chapters'),
   tryTheGpt: localize('Prova il GPT', 'Try the GPT'),
   theInferenceMachine: localize('Macchina dell’inferenza', 'The inference machine'),
   startWithChapter1: localize('Inizia dal primo', 'Start with chapter 1'),

@@ -22,6 +22,7 @@ const location = {
   apprendimento: 'regressione',
   strutture: 'gruppi',
   generazione: 'rete',
+  curiosita: '',
 };
 
 export function header({ path, title }, intro, notebook = false) {

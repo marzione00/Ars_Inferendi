@@ -1,0 +1,219 @@
+<meta name="description" content="Perché si parte a cercare un documento, quanto vale una notizia prima di averla letta e quando conviene smettere di informarsi. L’inferenza attiva di Karl Friston.">
+<header class="cover">
+    <div>
+      <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; Capitolo 15</p>
+      <h1>Agire<br><em>per sapere</em></h1>
+      <p class="ask">Gli annali di Mneme · Il nastro da cercare</p>
+      <p class="lead">La spesa della ricerca era stata approvata. Restava da capire perché si parta, e quando convenga smettere di cercare.</p>
+      <div class="tools"><a class="button primary" href="#lettura">Inizia a leggere</a><a class="button" href="#umido">Vai al laboratorio</a></div>
+    </div>
+    <figure class="clima">
+      <img src="tavola.svg" width="640" height="286" alt="Un molo a forma di T con due depositi alle estremità e un registro in fondo al braccio più corto.">
+      <figcaption><div><strong>Informazione</strong><span>Quanto insegna una tappa</span></div><div><strong>Preferenza</strong><span>Quanto rende</span></div></figcaption>
+    </figure>
+  </header>
+  <div class="reading-grid">
+    <aside class="rail" aria-label="Navigazione del capitolo">
+      <details class="index" open>
+        <summary><span class="long-title">In questo capitolo</span><span class="short-title">Indice</span></summary>
+        <nav aria-label="Indice">
+          <a href="#lettura">Il volo della civetta</a>
+          <a href="#umido">Una stanza troppo umida</a>
+          <a href="#depositi">Due depositi e un registro</a>
+          <a href="#indizio">Il valore della prima tappa</a>
+          <a href="#almanacco">Il dado e l’almanacco</a>
+          <a href="#abitudine">La diciottesima mattina</a>
+          <a href="#limiti">Il copista che non usciva</a>
+          <a href="#ritorno">Una voce in bianco</a>
+          <a href="#verifica">Esercizi</a>
+          <a href="../mathematica/">Mathematica</a>
+          <a href="../mathematica/#glossario">Glossario</a>
+          <a href="#letture">Per approfondire</a>
+        </nav>
+      </details>
+      {{preferenze}}
+    </aside>
+    <article>
+      <noscript><p>Puoi leggere il testo, le formule e le soluzioni anche senza JavaScript. Per muovere i diagrammi e avviare gli esperimenti, attivalo nel browser.</p></noscript>
+
+      <section id="lettura">
+        <h2>Il volo della civetta</h2>
+        <p>Nel 2016 Karl Friston e cinque colleghi pubblicarono uno studio sull’azione e sull’apprendimento. Fra i primi esempi vi è una civetta che cerca un topo di campo. Se sapesse dove si trova, le basterebbe volargli addosso. Poiché lo ignora, le conviene portarsi prima in alto e guardare (<a href="{{fonte:friston2016}}">Friston e altri, 2016</a>, § 1).</p>
+        {{figura:civetta}}
+        <p>Salendo la civetta si allontana dal topo. Chi contasse soltanto le prede direbbe che quel tratto di volo non rende nulla. Esso cambia però ciò che la civetta sa, e da questo dipende il tratto successivo.</p>
+        <p>A Mneme la questione era rimasta aperta. Interrogato dai delegati, l’assistente aveva mandato a cercare un nastro a Vesper-3. Secondo i <a href="../assistente/#letture">conti del capitolo precedente</a> quel nastro valeva al più un’ora di viaggio, benché portasse quasi cinque bit. Il direttore domandò al contabile se i bit avessero un prezzo proprio.</p>
+        <p>Vi è una teoria che risponde di sì. Si chiama <strong>inferenza attiva</strong>, e comincia dalla quantità con la quale si è aperto il <a href="../informazione/">primo capitolo</a>, la sorpresa.</p>
+      </section>
+      <section id="umido">
+        <h2>Una stanza troppo umida</h2>
+        <p>I nastri dei datari si conservano all’asciutto. Nel deposito una lampada segnalava l’aria umida, e sbagliava spesso. Con l’aria umida si accendeva tre volte su quattro, con l’aria asciutta una su quattro. Ogni mattina, prima di guardarla, la guardiana riteneva i due casi ugualmente probabili.</p>
+        <p>Un giorno la trovò accesa. Ella si aspettava di vederla così una volta su due, e la sorpresa valeva un bit. La regola di Bayes porta la probabilità dell’umido a tre quarti. Se la guardiana si ferma invece su un’altra probabilità <i>q</i>, per fretta o per ostinazione, paga due costi.</p>
+        <div class="formula-box"><div class="eq">F = <button type="button" data-term="Sorpresa dell’osservazione o, qui la lampada accesa. Non dipende dalla credenza.">−log₂ P(o)</button> + <button type="button" data-term="Distanza fra la credenza adottata Q e quella di Bayes. Vale zero quando coincidono.">KL(Q ∥ P(s ∣ o))</button></div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
+        {{figura:conca}}
+        <p>La somma F si chiama <strong>energia libera variazionale</strong>. La distanza non è mai negativa, e per questo F non scende sotto la sorpresa (<a href="{{fonte:parr2022}}">Parr, Pezzulo e Friston, § 2.6</a>). Con <i>q</i> uguale a un mezzo la guardiana paga 1,208 bit, con una certezza piena 1,415. La stessa disuguaglianza serviva ad <a href="../sintesi/#prezzo">addestrare un codice</a>.</p>
+        <p class="prompt">Cerca la credenza che costa meno. Individua quale dei due costi rimane.</p>
+        <figure class="panel lab" data-lesson="credenza">
+          <div class="strip">Una lampada accesa <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>Il cursore è la probabilità che la guardiana dà all’umido. L’ultimo passo mostra l’effetto della stufa, uguale per ogni credenza. <a href="../#credenza">Apri il laboratorio separato</a></figcaption>
+        </figure>
+        {{nota:credenza}}
+        <details data-depth="2" open><summary>I due costi della guardiana</summary>
+          <p>La probabilità della lampada accesa è ½ · ¾ + ½ · ¼ = ½. Con <i>q</i> = ½ la distanza dalla credenza di Bayes vale</p>
+          <div class="eq">½ log₂(½ / ¾) + ½ log₂(½ / ¼) ≈ 0,208</div>
+          <p>e la somma 1,208. Con <i>q</i> = 1 la distanza è log₂(4/3) ≈ 0,415.</p>
+        </details>
+        <p>Cambiare credenza porta il costo fino alla sorpresa. Per scendere oltre bisogna cambiare ciò che si osserva. La guardiana accese la stufa.</p>
+        {{figura:stufa}}
+        <p>Il suo compito era tenere la stanza asciutta, e asciutta si aspettava di trovarla sette volte su otto. Leggere «umido» sull’igrometro le costava 3 bit, leggere «asciutto» 0,193. La stufa gliene faceva risparmiare 2,807. Nell’inferenza attiva una preferenza è una previsione alla quale si tiene fermo. Percepire corregge la credenza, agire corregge il mondo, e i due movimenti riducono la stessa somma (§ 2.5).</p>
+        <details data-depth="3"><summary>Perché si chiama energia</summary>
+          <p>La somma F si può scrivere anche così</p>
+          <div class="eq">F = −E[log₂ P(o, s)] − H(Q) = KL(Q ∥ P(s)) + E[−log₂ P(o ∣ s)]</div>
+          <p>Nella prima forma il termine iniziale ha il posto dell’energia media di un corpo e il secondo quello della sua entropia, secondo l’analogia incontrata nel <a href="../informazione/#microstati">primo capitolo</a>. Nella seconda si legge un prezzo per la credenza che si è dovuta cambiare e uno per l’osservazione spiegata male. Le equazioni sono quelle della fisica statistica. Qui descrivono le credenze di chi osserva, e gli autori avvertono di non cercarvi l’energia delle particelle (riquadro 3.2).</p>
+        </details>
+      </section>
+      <section id="depositi">
+        <h2>Due depositi e un registro</h2>
+        <p>I nastri stavano in due depositi, l’uno sul molo di levante, l’altro su quello di ponente. Ogni mattina una messaggera riceveva il numero di un nastro da copiare. Il nastro si trovava in uno solo dei due, e un registro nella casa del custode diceva quale.</p>
+        {{figura:moli}}
+        <p>La giornata consentiva due tappe. Chi entrava in un deposito vi restava fino a sera, perché il battello non ripassava. Con il nastro davanti si copiava una pagina per tappa. Nel deposito sbagliato ogni tappa andava perduta, e bisognava renderne conto.</p>
+        <p>È il labirinto a forma di T dello studio del 2016. In uno dei due bracci si trova il cibo, in fondo al terzo un segnale indica quale. L’animale può compiere due mosse, e dai bracci del cibo non si esce (§ 4.1). Nell’articolo il segnale dice sempre il vero e il cibo si trova al posto giusto 98 volte su 100. I nostri nastri non mancano mai.</p>
+        <p>Se una preferenza è una previsione, la si può misurare in bit. La messaggera si aspetta di copiare una pagina otto volte più di una tappa neutra, spesa nella casa del custode, e quest’ultima otto volte più di una tappa perduta. La pagina vale dunque 3 bit, la casa del custode zero, la tappa perduta −3.</p>
+      </section>
+      <section id="indizio">
+        <h2>Il valore della prima tappa</h2>
+        <p>Sia <i>b</i> la probabilità che il nastro si trovi a levante. Di ogni prima tappa si può dire quanto insegnerà e quanto renderà la giornata che ne segue. La teoria somma le due quantità.</p>
+        <div class="formula-box"><div class="eq">−G = <button type="button" data-term="Informazione attesa. Quanto le osservazioni ridurranno in media il dubbio sullo stato.">I(S; O)</button> + <button type="button" data-term="Preferenza media. Quanto le osservazioni saranno vicine a quelle che ci si aspetta di fare.">E[log₂ P(O)]</button></div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
+        <p>G è l’<strong>energia libera attesa</strong>, e si sceglie la strada che la rende minima. Il primo termine è l’<a href="../comunicazione/#capacita">informazione mutua</a> fra il luogo del nastro e ciò che si vedrà. Il secondo prende il posto dell’utilità.</p>
+        <p>Con <i>b</i> uguale a un mezzo, andare dritti a levante insegna un bit, perché un deposito vuoto rivela che il nastro è nell’altro. In media non rende nulla, poiché le due tappe sono entrambe buone o entrambe perdute. Il registro insegna lo stesso bit e assicura una pagina. Il conto è 4 contro 1.</p>
+        {{figura:tappe}}
+        <p class="prompt">Aumenta la fiducia nel levante. Prevedi a quale valore il registro smetta di convenire.</p>
+        <figure class="panel lab" data-lesson="indizio">
+          <div class="strip">La messaggera sceglie <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>Le tre barre dell’informazione sono sempre uguali fra loro. A tre quarti due strade si equivalgono. <a href="../#indizio">Apri il laboratorio separato</a></figcaption>
+        </figure>
+        {{nota:indizio}}
+        {{figura:trequarti}}
+        <p>Il cambiamento avviene a tre quarti. Al di sotto conviene informarsi, al di sopra andare. Il numero è lo stesso della <a href="../assistente/#soglia">soglia per tacere</a>, e la coincidenza dipende dai costi scelti nei due casi.</p>
+        <details data-depth="2" open><summary>Il conto della soglia</summary>
+          <p>Con probabilità <i>b</i> il levante rende 3 + 3 bit, altrimenti −3 − 3. Il registro ne rende 0 + 3. Le due strade insegnano entrambe H(<i>b</i>), che si toglie dai due lati.</p>
+          <div class="eq">6 (2b − 1) = 3 ⇔ b = 3/4</div>
+        </details>
+        <p>Il contabile notò che cosa era sparito. Il deposito e il registro insegnano la stessa quantità, l’informazione si semplifica e decide la preferenza. Una messaggera priva di curiosità, purché pensasse alla seconda tappa, avrebbe fatto ogni mattina la stessa scelta. Il labirinto prova che conviene informarsi. Se i bit valgano qualcosa per sé, non lo dice.</p>
+        <details data-depth="3"><summary>I piani decisi alla partenza</summary>
+          <p>La nostra messaggera sceglie la seconda tappa dopo aver letto il registro. Nell’articolo del 2016 si valutano sequenze intere, fissate prima di muoversi, e la preferenza media di «registro e poi levante» è zero quanto quella di «levante e poi levante». Rifacendo il conto con i loro numeri, cibo al 98% e preferenze di 3 e −3 nat, il registro prevale per 0,141 bit. Tanto manca all’informazione del deposito, a causa dei due casi su cento in cui il cibo non è dove dovrebbe.</p>
+          <p>Fissando i piani alla partenza la curiosità è dunque necessaria. Con un piano che attende le notizie non lo è più.</p>
+        </details>
+      </section>
+      <section id="almanacco">
+        <h2>Il dado e l’almanacco</h2>
+        <p>Per distinguere le due messaggere occorreva una tappa che insegnasse qualcosa di inutile. Nella casa del custode, accanto al registro, si trovavano un dado e un vecchio almanacco.</p>
+        <p>Il dado è imprevedibile. Il suo lancio ha un’entropia di 2,585 bit, e di questi nessuno si impara, perché l’esito non dipende da nulla che la messaggera voglia o possa conoscere. L’incertezza che resta sull’osservazione quando lo stato è già noto si chiama <strong>ambiguità</strong>, e nel conto dell’informazione si sottrae.</p>
+        {{figura:dado}}
+        <p>L’almanacco riportava in quale dei trenta giorni di un mese lontano fosse piovuto a Helion-9. Leggerlo toglieva log₂ 30 ≈ 4,907 bit di vero dubbio, che al nastro del mattino non servivano. Costava una tappa, quanto il registro.</p>
+        <p class="prompt">Fa’ crescere il valore di una pagina e osserva quando le due messaggere tornano a scegliere la stessa tappa.</p>
+        <figure class="panel lab" data-lesson="almanacco">
+          <div class="strip">Due modi di contare <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>La prima messaggera somma informazione e preferenza. La seconda guarda alla sola preferenza, e non si lascia mai distrarre. <a href="../#almanacco">Apri il laboratorio separato</a></figcaption>
+        </figure>
+        {{nota:almanacco}}
+        {{figura:distrazione}}
+        <p>Con una pagina che vale 3 bit la messaggera curiosa apre l’almanacco, 5,907 contro 4, e poi sceglie un deposito alla cieca. L’altra apre il registro. Per richiamare la prima al suo incarico bisogna che una pagina superi i 4,907 bit, cioè che ella se l’aspetti più di trenta volte tanto rispetto a una tappa neutra.</p>
+        <p>Quale delle due ha ragione dipende da che cosa si conosce della domanda. Se è già stata posta, un documento vale quanto la decisione che permette di cambiare, e l’almanacco non vale nulla (<a href="{{fonte:mackay}}">MacKay, cap. 36</a>). Un archivio raccoglie però documenti per domande che nessuno ha ancora fatto. In quel caso una riserva a favore dei bit, quali che siano, può essere prudente. Quanto debba pesare lo decide chi costruisce il modello, quando fissa l’unità delle preferenze.</p>
+        <details data-depth="3"><summary>Notizia o rumore</summary>
+          <p>L’informazione attesa si calcola rispetto agli stati contenuti nel modello.</p>
+          <div class="eq">I(S; O) = H(O) − H(O ∣ S)</div>
+          <p>Se fra gli stati si mette la data della pioggia, l’almanacco porta 4,907 bit e la sua ambiguità è nulla. Se la si lascia fuori, la stessa pagina è imprevedibile quanto prima e la sua entropia diventa tutta ambiguità. Agli occhi di quella messaggera l’almanacco è un dado. La curiosità segue i confini di ciò che si è deciso di voler sapere.</p>
+        </details>
+      </section>
+      <section id="abitudine">
+        <h2>La diciottesima mattina</h2>
+        <p>Per molte settimane i nastri richiesti furono tutti a levante, e la messaggera prese a contarli. Cominciò come se ne avesse già trovati otto per parte, la stessa partenza dell’articolo, e ogni sera aggiunse uno al conto del deposito giusto. Dopo <i>n</i> mattine la sua fiducia era (8 + <i>n</i>)/(16 + <i>n</i>).</p>
+        <p>Dopo sedici mattine il conto era di 24 su 32, tre quarti esatti. La diciottesima mattina ella passò davanti alla casa del custode senza fermarsi. In una simulazione di Friston e colleghi l’animale smette di consultare il segnale dopo circa sedici prove (§ 5.1).</p>
+        {{figura:mattine}}
+        <p>Al trentatreesimo giorno i nastri furono trasferiti a ponente. La messaggera andò a levante per sei mattine di seguito prima di tornare al registro. Nel frattempo aveva trovato ogni volta un deposito vuoto, e ogni volta ne aveva preso nota.</p>
+        <p class="prompt">Allunga la serie delle mattine uguali e conta i viaggi a vuoto. Cerca la regola che lega i due numeri.</p>
+        <figure class="panel lab" data-lesson="abitudine">
+          <div class="strip">Il conto delle mattine <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>Fino a sedici mattine uguali il cambiamento non costa nulla, perché il registro viene ancora letto. <a href="../#abitudine">Apri il laboratorio separato</a></figcaption>
+        </figure>
+        {{nota:abitudine}}
+        {{figura:ritardo}}
+        <p>Ogni tre mattine oltre la sedicesima costano un viaggio a vuoto. Nell’articolo, dove la scelta segue regole più ricche, dopo trentadue prove uguali gli errori sono quattro. La messaggera applicava con esattezza un conto nel quale il passato pesa quanto il presente.</p>
+        <details data-depth="2"><summary>Tre mattine per un viaggio</summary>
+          <p>Dopo <i>n</i> mattine a levante e <i>k</i> a ponente il registro torna a convenire quando la fiducia non supera tre quarti.</p>
+          <div class="eq">(8 + n) / (16 + n + k) ≤ 3/4 ⇔ k ≥ (n − 16) / 3</div>
+          <p>Con <i>n</i> = 32 si ha <i>k</i> ≥ 5,33, e i viaggi sono sei.</p>
+        </details>
+        <p>Nello studio compare anche un’abitudine di altra natura. L’animale impara la sequenza che ha visto compiere a sé stesso, e finisce per ripeterla senza valutarla. Se il cibo perde valore prima che l’abitudine si sia formata, l’animale cambia strada subito. Se lo perde dopo, continua come prima (§ 5.2). Ripetere costa meno che decidere, e il risparmio si paga il giorno in cui la decisione sarebbe stata diversa.</p>
+      </section>
+      <section id="limiti">
+        <h2>Il copista che non usciva</h2>
+        <p>Un copista dell’archivio riceveva ogni mattina lo stesso incarico, e restava in casa. Il direttore lo accusò di sragionare. Il contabile provò a descriverne le preferenze. Se una tappa in casa vale per lui più di due bit, restarvi per due tappe rende più del registro, e la sua condotta è ottimale.</p>
+        {{figura:rovescio}}
+        <p>L’osservazione è generale. Per qualunque condotta si trovano preferenze che la rendono la migliore possibile, e gli autori dello studio richiamano il teorema che lo stabilisce. Alla domanda se la teoria preveda comportamenti mai osservati rispondono che probabilmente non ne prevede. Ne ricavano un impiego diverso, che consiste nel descrivere una persona attraverso le preferenze che spiegano le sue scelte (§ 6).</p>
+        <p>Le previsioni che si possono smentire riguardano il cervello. Un esito un poco sgradevole, che riduca però l’incertezza, dovrebbe provocare una risposta positiva della dopamina. Nel 2016, per quanto risultava agli autori, nessuno l’aveva ancora verificato.</p>
+        <p>Una lingua capace di descrivere ogni condotta si giudica come le altre del libro, contando le cifre. Se le preferenze del copista cambiano a ogni nuovo caso, la descrizione è lunga quanto il diario che dovrebbe spiegare. Se poche preferenze rendono conto di molti giorni, qualcosa si è <a href="../compressione/#regola">capito</a>.</p>
+      </section>
+      <section id="ritorno">
+        <h2>Una voce in bianco</h2>
+        <p>La sorpresa aveva misurato un giorno di pioggia, la lunghezza di un codice, lo scarto di una retta e un verbo mancante. Ora misurava la ragione di un viaggio.</p>
+        {{figura:impieghi}}
+        <p>Il contabile riaprì il conto dei delegati. Con il solo sommario la data costava 4,907 bit, con il nastro più nulla. L’ora di ricerca era stata ben spesa, perché una domanda attendeva risposta. Il nastro però era stato inciso e conservato molto tempo prima, da qualcuno che non poteva sapere se la domanda sarebbe mai venuta.</p>
+        <p>Accanto alla spesa scrisse due voci. La prima diceva «per rispondere», e portava la cifra di un’ora. La seconda diceva «per sapere». Il contabile vi pensò a lungo, e lasciò la cifra in bianco.</p>
+      </section>
+      <section id="verifica">
+        <h2>Esercizi sulla messaggera</h2>
+        <div class="quiz" data-hint="Quale dei due costi dipende dalla credenza?">
+          <h3>I. Una credenza corretta</h3>
+          <p>La guardiana vede la lampada accesa e adotta la credenza di Bayes. Quanto paga?</p>
+          <div class="tools js"><button>Nulla</button><button data-ok>1 bit</button><button>1,415 bit</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Soluzione ragionata</summary><p>La distanza si annulla e resta la <a href="#umido">sorpresa</a> della lampada, che si accende una volta su due.</p></details>
+        </div>
+        <div class="quiz" data-hint="Confronta 6 (2b − 1) con 3.">
+          <h3>II. Una fiducia dell’80%</h3>
+          <p>La messaggera dà al levante probabilità 0,8. Quale prima tappa le conviene?</p>
+          <div class="tools js"><button data-ok>Levante</button><button>Registro</button><button>Sono pari</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Soluzione ragionata</summary><p>Il levante rende in media 6 · 0,6 = 3,6 bit, il registro 3. La <a href="#indizio">soglia</a> è 0,75.</p></details>
+        </div>
+        <div class="quiz" data-hint="Che cosa resta incerto quando il luogo del nastro è già noto?">
+          <h3>III. Una moneta sul tavolo</h3>
+          <p>Il custode lancia una moneta equa, che non ha rapporto con il nastro. Quanti bit insegna il lancio sul luogo del nastro?</p>
+          <div class="tools js"><button>1</button><button>0,5</button><button data-ok>0</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Soluzione ragionata</summary><p>Il lancio ha un bit di entropia, ed è tutto <a href="#almanacco">ambiguità</a>.</p></details>
+        </div>
+        <div class="quiz" data-hint="Conta le mattine oltre la sedicesima e dividile per tre.">
+          <h3>IV. Una lunga abitudine</h3>
+          <p>I nastri restano a levante per 46 mattine e poi passano a ponente. Quanti viaggi a vuoto seguono?</p>
+          <div class="tools js"><button>6</button><button data-ok>10</button><button>15</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Soluzione ragionata</summary><p>Si ha (46 − 16)/3 = 10. Dopo dieci viaggi la <a href="#abitudine">fiducia</a> è 54 su 72, tre quarti esatti.</p></details>
+        </div>
+        <div class="row js"><output id="score">0 di 4 risolti</output><button id="retry">Ripeti gli esercizi</button></div>
+      </section>
+      <section id="letture">
+        <h2>Un problema e le fonti</h2>
+        <div class="bridge">
+          <h3>Il registro sulla porta</h3>
+          <p>Il custode propone di appendere il registro alla porta della messaggera, che potrebbe leggerlo senza spendere una tappa. Quanti bit di preferenza guadagnerebbe ella in media con <i>b</i> = 1/2, e quanti con <i>b</i> = 0,9? Confronta i due numeri con l’informazione che il registro porta nei due casi.</p>
+          <details><summary>Confronta il ragionamento</summary><p>Con il registro alla porta la giornata rende sempre 6 bit. Senza, con <i>b</i> = 1/2 conviene passare dal custode e se ne ottengono 3, dunque il guadagno è 3. Con <i>b</i> = 0,9 conviene andare dritti e se ne ottengono 6 · 0,8 = 4,8, dunque il guadagno è 1,2. L’informazione è 1 bit nel primo caso e 0,469 nel secondo. Le due misure si annullano entrambe quando <i>b</i> vale 1, e lungo la strada seguono leggi diverse.</p></details>
+          <p><a href="../mathematica/#voce-energia-libera">Termine nel glossario</a> · <a href="../azioni/#lettura">Imparare dai premi</a> · <a href="../informazione/#lettura">Dove il racconto era cominciato</a></p>
+        </div>
+        <h3>Note storiche e letture</h3>
+        <p>Dello studio del 2016 si riprendono il labirinto, le due mosse, i conteggi di partenza e l’ordine di grandezza delle preferenze. Le preferenze sono qui in bit e il premio è certo, per poter rifare a mano ogni conto. L’inferenza attiva ha ambizioni più ampie di quelle raccontate qui, e comprende anche il mantenersi in vita di un organismo. Quella parte resta fuori dal capitolo. La guardiana, la messaggera, i depositi e il copista appartengono al racconto di Eidra.</p>
+        <ul class="sources">
+          <li><a href="{{fonte:friston2016}}">K. Friston, T. FitzGerald, F. Rigoli, P. Schwartenbeck, J. O’Doherty, G. Pezzulo · <i>Active Inference and Learning</i> (2016)</a>. § 2.3 per le due energie libere, § 4 per il labirinto, § 5 per le abitudini, § 6 per ciò che la teoria non prevede.</li>
+          <li><a href="{{fonte:parr2022}}">T. Parr, G. Pezzulo, K. J. Friston · <i>Active Inference</i> (2022)</a>. §§ 2.5–2.8 per la percezione, l’azione e l’energia libera attesa, § 7.3 per il labirinto, § 10.7 per il confronto con l’utilità.</li>
+          <li><a href="{{fonte:mackay}}">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. § 33.1 per l’energia libera variazionale, capitolo 36 per il valore di un’informazione in vista di una scelta.</li>
+        </ul>
+        <p><a href="#inizio">Torna all’inizio</a> · <a href="../#libro">Indice del libro</a></p>
+        <nav class="step-nav" aria-label="Capitoli"><a href="../assistente/">14 · Dal testo all’assistente</a><a class="button primary" href="../#libro">Tutti i capitoli</a></nav>
+      </section>
+    </article>
+  </div>

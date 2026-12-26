@@ -15,7 +15,7 @@ const routes = new Set([
 ]);
 const matches = (html, re) => Array.from(html.matchAll(re), (m) => m[1]);
 const near = (a, b, tol = 1e-10) => assert.ok(Math.abs(a - b) < tol, a + ' ≠ ' + b);
-assert.equal(chapters.length, 14);
+assert.equal(chapters.length, 15);
 assert.deepEqual(chapters.flatMap((c) => c.labs).sort(), Object.keys(lessons).sort());
 assert.deepEqual(
   chapters
@@ -57,7 +57,7 @@ for (const [i, { path, title, labs }] of chapters.entries()) {
   assert.deepEqual(matches(html, /data-demo="([^"]+)"/g), i < 7 ? [path] : []);
   for (const lab of labs) assert.ok(html.includes('href="../#' + lab + '"'));
   if (i >= 7) {
-    assert.equal(labs.length, 6);
+    assert.equal(labs.length, path === 'curiosita' ? 4 : 6);
     continue;
   }
   const d = demos[path];

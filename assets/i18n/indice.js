@@ -1,6 +1,11 @@
 import { localize } from './locale.js';
 
 export const copy = {
+  whenIsItWorthLooking: localize(
+    'Quando conviene andare a vedere prima di decidere?',
+    'When is it worth going to look before deciding?',
+  ),
+  actingToKnow: localize('Agire per sapere', 'Acting to know'),
   whenShouldAModelSayI: localize(
     'Quando è giusto rispondere «Non lo so»?',
     'When should a model say “I don’t know”?',

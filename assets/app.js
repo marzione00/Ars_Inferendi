@@ -31,7 +31,7 @@ function home() {
   main.innerHTML = `<div class="opening"><div><h1>Ars <em>Inferendi</em></h1>
  <p class="ask">${copy.howDoWeLearnFromData}</p></div>
  <p class="lead">${copy.fromAYesOrNoQuestion}</p></div>
- <div class="book-entry"><div><span class="eyebrow">${copy.theInteractiveBook}</span><strong>${copy.fromShannonToLlms}</strong></div><div class="tools"><a class="button" href="informazione/">${copy.startWithChapter1}</a><a class="button" href="macchina/">${copy.theInferenceMachine}</a>${toolsLink}<a class="button" href="gpt/#banco">${copy.tryTheGpt}</a><a class="button primary" href="#libro">${copy.all14Chapters}</a></div></div>
+ <div class="book-entry"><div><span class="eyebrow">${copy.theInteractiveBook}</span><strong>${copy.fromShannonToLlms}</strong></div><div class="tools"><a class="button" href="informazione/">${copy.startWithChapter1}</a><a class="button" href="macchina/">${copy.theInferenceMachine}</a>${toolsLink}<a class="button" href="gpt/#banco">${copy.tryTheGpt}</a><a class="button primary" href="#libro">${copy.allChapters}</a></div></div>
  ${ids.includes(last) ? '<div class="again tools"><a class="button primary" href="#' + last + '">' + copy.resume + lessons[last].name + '</a><span>' + progress.size + copy.of + ids.length + ' ' + copy.exercisesSolved + '</span></div>' : ''}
  ${tour()}
  <ol class="choices">${units
@@ -57,6 +57,8 @@ function home() {
    .join('')}</ul></div></section>
  <p class="note">${copy.yourProgressStaysInThisBrowser} <a href="#fonti">${copy.referencesAndFurtherReading}</a></p>`;
 }
+// Il percorso LLM va dal capitolo 08 al 14. L’ultimo capitolo chiude il libro.
+const track = (i) => i > 6 && i < 14;
 function book(advanced = false) {
   const questions = [
     copy.howManyBitsIsARainy,
@@ -70,11 +72,11 @@ function book(advanced = false) {
   main.className = 'page book';
   main.innerHTML = `<div class="crumb"><a href="#inizio">${copy.allLabs}</a><span>/</span>${copy.theInteractiveBook}</div>
  <h1>${advanced ? copy.fromWordsToLlms : copy.fromShannonToLlms}</h1>
- <p class="lead">${advanced ? copy.sevenStagesFromLab15To : copy.fourteenIllustratedChapters} ${copy.followTheStoryExploreTheCalculations}</p>
- <div class="tools map-links">${toolsLink}<a class="button" href="macchina/">${copy.theInferenceMachine}</a><a class="button" href="${advanced ? '#libro' : '#percorso'}">${advanced ? copy.backToAll14Chapters : copy.exploreTheLlmTrack}</a><a class="button primary" href="gpt/#banco">${copy.tryTheTinyGpt}</a></div>
+ <p class="lead">${advanced ? copy.sevenStagesFromLab15To : copy.fifteenIllustratedChapters} ${copy.followTheStoryExploreTheCalculations}</p>
+ <div class="tools map-links">${toolsLink}<a class="button" href="macchina/">${copy.theInferenceMachine}</a><a class="button" href="${advanced ? '#libro' : '#percorso'}">${advanced ? copy.backToAllChapters : copy.exploreTheLlmTrack}</a><a class="button primary" href="gpt/#banco">${copy.tryTheTinyGpt}</a></div>
  <ol class="shelf">${chapters
    .map(({ path, title, labs, question }, i) =>
-     advanced && i < 7
+     advanced && !track(i)
        ? ''
        : `<li>
  <a href="${path}/" class="chapter-link">
@@ -128,7 +130,7 @@ function lab(id) {
     : `<output for="param" id="value"></output><input type="range" id="param" min="${choices}" max="${minmax}" step="${inc}" value="${value}">`;
   main.innerHTML = `<div class="crumb"><a href="#inizio">${copy.labs}</a><span>/</span>${unit[1]}<span class="count">${copy.lesson} ${idx + 1} ${copy.of2} ${ids.length}</span></div>
  <h1>${lesson.name}</h1>
- <div class="local-nav">${idx >= 14 ? '<a href="#percorso">' + copy.llmMap + '</a>' : ''}<a href="${chapters[bookIndex].path}/">${copy.chapter} ${String(bookIndex + 1).padStart(2, '0')} ${copy.theory}</a>${unit[4].map((key) => `<a href="#${key}" ${key === id ? 'aria-current="page"' : ''}>${lessons[key].name}</a>`).join('')}</div>
+ <div class="local-nav">${track(bookIndex) ? '<a href="#percorso">' + copy.llmMap + '</a>' : ''}<a href="${chapters[bookIndex].path}/">${copy.chapter} ${String(bookIndex + 1).padStart(2, '0')} ${copy.theory}</a>${unit[4].map((key) => `<a href="#${key}" ${key === id ? 'aria-current="page"' : ''}>${lessons[key].name}</a>`).join('')}</div>
  <div class="desk">
  <article class="study box"><div class="strip">${copy.lesson} <span class="phase-tip">${copy.chooseAStage}</span></div><div class="parts"></div><div class="prose">
  <h2>${lesson.question}</h2><p>${lesson.intro}</p>
@@ -284,7 +286,7 @@ function route() {
           `<a href="#${u[4][0]}" ${u[4].includes(id) ? 'aria-current="page"' : ''}>${u[0]}</a>`,
       )
       .join('') +
-    `<a href="#percorso" ${id === 'percorso' || ids.indexOf(id) >= 14 ? 'aria-current="page"' : ''}>LLM</a>`;
+    `<a href="#percorso" ${id === 'percorso' || track(chapters.findIndex((c) => c.labs.includes(id))) ? 'aria-current="page"' : ''}>LLM</a>`;
   const isLesson = ids.includes(id),
     isPage = Object.hasOwn(pages, id);
   document.title =

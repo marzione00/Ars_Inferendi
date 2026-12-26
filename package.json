@@ -6,7 +6,7 @@
   "license": "CC-BY-NC-SA-4.0",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "npm run build && node tests/build.mjs && node scripts/inventario.mjs --check && node tests/esperimenti.mjs && node tests/capitolo.mjs && node tests/inferenza.mjs && node tests/macchina.mjs && node tests/libro.mjs && node tests/percorso.mjs && node tests/disegni.mjs && node tests/bilingual.mjs && node tests/security.mjs && node tests/revisione.mjs && node tests/atlante.mjs && node tests/misure.mjs && node tests/quaderni.mjs",
+    "test": "npm run build && node tests/build.mjs && node scripts/inventario.mjs --check && node tests/esperimenti.mjs && node tests/capitolo.mjs && node tests/inferenza.mjs && node tests/macchina.mjs && node tests/libro.mjs && node tests/percorso.mjs && node tests/disegni.mjs && node tests/bilingual.mjs && node tests/security.mjs && node tests/revisione.mjs && node tests/atlante.mjs && node tests/misure.mjs && node tests/quaderni.mjs && node tests/curiosita.mjs",
     "tavole": "npm run build",
     "addestra": "node scripts/addestra.mjs",
     "format": "prettier --write \"{assets,informazione,scripts,tests}/**/*.{js,mjs,css}\" \"package.json\"",

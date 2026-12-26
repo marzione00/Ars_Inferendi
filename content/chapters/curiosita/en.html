@@ -1,0 +1,219 @@
+<meta name="description" content="Why one sets out to look for a document, how much a piece of news is worth before it is read, and when it is better to stop inquiring. The active inference of Karl Friston.">
+<header class="cover">
+    <div>
+      <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; Chapter 15</p>
+      <h1>Acting<br><em>to know</em></h1>
+      <p class="ask">The Annals of Mneme · The tape to be found</p>
+      <p class="lead">The expense of the search had been approved. It remained to understand why one sets out, and when it is better to stop searching.</p>
+      <div class="tools"><a class="button primary" href="#lettura">Start reading</a><a class="button" href="#umido">Open the lab</a></div>
+    </div>
+    <figure class="clima">
+      <img src="tavola.svg" width="640" height="286" alt="A quay in the shape of a T with two depots at the ends and a register at the foot of the shorter arm.">
+      <figcaption><div><strong>Information</strong><span>How much a stage teaches</span></div><div><strong>Preference</strong><span>How much it yields</span></div></figcaption>
+    </figure>
+  </header>
+  <div class="reading-grid">
+    <aside class="rail" aria-label="Chapter navigation">
+      <details class="index" open>
+        <summary><span class="long-title">In this chapter</span><span class="short-title">Contents</span></summary>
+        <nav aria-label="Contents">
+          <a href="#lettura">The flight of the owl</a>
+          <a href="#umido">A room too damp</a>
+          <a href="#depositi">Two depots and a register</a>
+          <a href="#indizio">The value of the first stage</a>
+          <a href="#almanacco">The die and the almanac</a>
+          <a href="#abitudine">The eighteenth morning</a>
+          <a href="#limiti">The copyist who did not go out</a>
+          <a href="#ritorno">An entry left blank</a>
+          <a href="#verifica">Exercises</a>
+          <a href="../mathematica/">Mathematica</a>
+          <a href="../mathematica/#glossario">Glossary</a>
+          <a href="#letture">Further reading</a>
+        </nav>
+      </details>
+      {{preferenze}}
+    </aside>
+    <article>
+      <noscript><p>You can read the text, formulas and solutions without JavaScript. Enable it in your browser to animate the diagrams and run the experiments.</p></noscript>
+
+      <section id="lettura">
+        <h2>The flight of the owl</h2>
+        <p>In 2016 Karl Friston and five colleagues published a study of action and learning. Among its first examples is an owl looking for a field mouse. If it knew where the mouse was, it would only have to fly at it. Since it does not, it does better to climb first and look (<a href="{{fonte:friston2016}}">Friston and others, 2016</a>, § 1).</p>
+        {{figura:civetta}}
+        <p>By climbing the owl moves away from the mouse. Anyone who counted only the prey would say that this stretch of flight yields nothing. Yet it changes what the owl knows, and on this the next stretch depends.</p>
+        <p>At Mneme the question had been left open. Questioned by the delegates, the assistant had sent for a tape at Vesper-3. According to the <a href="../assistente/#letture">calculations of the previous chapter</a> that tape was worth at most an hour of travel, although it carried almost five bits. The director asked the clerk whether bits had a price of their own.</p>
+        <p>There is a theory that answers yes. It is called <strong>active inference</strong>, and it begins from the quantity with which the <a href="../informazione/">first chapter</a> opened, surprise.</p>
+      </section>
+      <section id="umido">
+        <h2>A room too damp</h2>
+        <p>The tapes of the date stampers are kept in the dry. In the depot a lamp gave warning of damp air, and was often wrong. In damp air it lit three times out of four, in dry air once out of four. Every morning, before looking at it, the keeper held the two cases equally probable.</p>
+        <p>One day she found it lit. She expected to see it so one time in two, and the surprise was worth one bit. The rule of Bayes brings the probability of damp to three quarters. If the keeper stops instead at another probability <i>q</i>, out of haste or stubbornness, she pays two costs.</p>
+        <div class="formula-box"><div class="eq">F = <button type="button" data-term="Surprise of the observation o, here the lamp being lit. It does not depend on the belief.">−log₂ P(o)</button> + <button type="button" data-term="Distance between the belief adopted, Q, and that of Bayes. It is zero when they coincide.">KL(Q ∥ P(s ∣ o))</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
+        {{figura:conca}}
+        <p>The sum F is called <strong>variational free energy</strong>. The distance is never negative, and so F does not fall below the surprise (<a href="{{fonte:parr2022}}">Parr, Pezzulo and Friston, § 2.6</a>). With <i>q</i> equal to one half the keeper pays 1.208 bits, with full certainty 1.415. The same inequality served to <a href="../sintesi/#prezzo">train a code</a>.</p>
+        <p class="prompt">Look for the belief that costs least. Identify which of the two costs remains.</p>
+        <figure class="panel lab" data-lesson="credenza">
+          <div class="strip">A lamp that is lit <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>The slider is the probability the keeper gives to damp. The last step shows the effect of the stove, the same for every belief. <a href="../#credenza">Open the standalone lab</a></figcaption>
+        </figure>
+        {{nota:credenza}}
+        <details data-depth="2" open><summary>The two costs of the keeper</summary>
+          <p>The probability of the lamp being lit is ½ · ¾ + ½ · ¼ = ½. With <i>q</i> = ½ the distance from the belief of Bayes is</p>
+          <div class="eq">½ log₂(½ / ¾) + ½ log₂(½ / ¼) ≈ 0.208</div>
+          <p>and the sum 1.208. With <i>q</i> = 1 the distance is log₂(4/3) ≈ 0.415.</p>
+        </details>
+        <p>A change of belief brings the cost down to the surprise. To go lower one must change what is observed. The keeper lit the stove.</p>
+        {{figura:stufa}}
+        <p>Her task was to keep the room dry, and dry she expected to find it seven times out of eight. To read “damp” on the hygrometer cost her 3 bits, to read “dry” 0.193. The stove saved her 2.807. In active inference a preference is a prediction that one holds to. Perceiving corrects the belief, acting corrects the world, and the two movements reduce the same sum (§ 2.5).</p>
+        <details data-depth="3"><summary>Why it is called energy</summary>
+          <p>The sum F can also be written in this way</p>
+          <div class="eq">F = −E[log₂ P(o, s)] − H(Q) = KL(Q ∥ P(s)) + E[−log₂ P(o ∣ s)]</div>
+          <p>In the first form the opening term takes the place of the mean energy of a body and the second that of its entropy, by the analogy met in the <a href="../informazione/#microstati">first chapter</a>. In the second one reads a price for the belief that had to be changed and one for the observation poorly explained. The equations are those of statistical physics. Here they describe the beliefs of an observer, and the authors warn against looking in them for the energy of the particles (box 3.2).</p>
+        </details>
+      </section>
+      <section id="depositi">
+        <h2>Two depots and a register</h2>
+        <p>The tapes were in two depots, one on the east quay, the other on the west. Every morning a messenger received the number of a tape to be copied. The tape was in only one of the two, and a register in the custodian’s house said which.</p>
+        {{figura:moli}}
+        <p>The day allowed two stages. Whoever entered a depot stayed there until evening, because the boat did not come by again. With the tape at hand one page was copied per stage. In the wrong depot every stage was lost, and had to be accounted for.</p>
+        <p>It is the T-shaped maze of the 2016 study. In one of two arms there is food, at the foot of the third a signal shows which. The animal can make two moves, and there is no leaving the arms with the food (§ 4.1). In the article the signal always tells the truth and the food is in its right place 98 times out of 100. Our tapes are never missing.</p>
+        <p>If a preference is a prediction, it can be measured in bits. The messenger expects to copy a page eight times more than a neutral stage, spent in the custodian’s house, and the latter eight times more than a lost stage. The page is therefore worth 3 bits, the custodian’s house zero, the lost stage −3.</p>
+      </section>
+      <section id="indizio">
+        <h2>The value of the first stage</h2>
+        <p>Let <i>b</i> be the probability that the tape is to the east. Of every first stage one can say how much it will teach and how much the day that follows will yield. The theory adds the two quantities.</p>
+        <div class="formula-box"><div class="eq">−G = <button type="button" data-term="Expected information. How much the observations will on average reduce the doubt about the state.">I(S; O)</button> + <button type="button" data-term="Mean preference. How close the observations will be to those one expects to make.">E[log₂ P(O)]</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
+        <p>G is the <strong>expected free energy</strong>, and one chooses the way that makes it smallest. The first term is the <a href="../comunicazione/#capacita">mutual information</a> between the place of the tape and what will be seen. The second takes the place of utility.</p>
+        <p>With <i>b</i> equal to one half, going straight east teaches one bit, because an empty depot reveals that the tape is in the other. On average it yields nothing, since the two stages are both good or both lost. The register teaches the same bit and ensures a page. The count is 4 against 1.</p>
+        {{figura:tappe}}
+        <p class="prompt">Raise the confidence in the east. Predict at what value the register ceases to be the better choice.</p>
+        <figure class="panel lab" data-lesson="indizio">
+          <div class="strip">The messenger chooses <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>The three bars of the information are always equal to one another. At three quarters two ways are equivalent. <a href="../#indizio">Open the standalone lab</a></figcaption>
+        </figure>
+        {{nota:indizio}}
+        {{figura:trequarti}}
+        <p>The change comes at three quarters. Below it is better to inquire, above to go. The number is the same as the <a href="../assistente/#soglia">threshold for keeping silent</a>, and the coincidence depends on the costs chosen in the two cases.</p>
+        <details data-depth="2" open><summary>The calculation of the threshold</summary>
+          <p>With probability <i>b</i> the east yields 3 + 3 bits, otherwise −3 − 3. The register yields 0 + 3. Both ways teach H(<i>b</i>), which is taken from the two sides.</p>
+          <div class="eq">6 (2b − 1) = 3 ⇔ b = 3/4</div>
+        </details>
+        <p>The clerk noticed what had vanished. The depot and the register teach the same amount, the information cancels out and the preference decides. A messenger without curiosity, provided she thought of the second stage, would have made the same choice every morning. The maze proves that it is useful to inquire. Whether bits are worth anything in themselves it does not say.</p>
+        <details data-depth="3"><summary>Plans decided at the start</summary>
+          <p>Our messenger chooses the second stage after reading the register. In the 2016 article whole sequences are assessed, fixed before moving, and the mean preference of “register and then east” is zero, as is that of “east and then east”. When the calculation is done again with their numbers, food at 98% and preferences of 3 and −3 nats, the register prevails by 0.141 bits. That is what the information of the depot lacks, because of the two cases in a hundred in which the food is not where it should be.</p>
+          <p>When the plans are fixed at the start curiosity is therefore necessary. With a plan that waits for the news it is so no longer.</p>
+        </details>
+      </section>
+      <section id="almanacco">
+        <h2>The die and the almanac</h2>
+        <p>To tell the two messengers apart a stage was needed that taught something useless. In the custodian’s house, beside the register, there were a die and an old almanac.</p>
+        <p>The die is unpredictable. Its throw has an entropy of 2.585 bits, and of these none is learned, because the outcome depends on nothing that the messenger wishes to know or can know. The uncertainty left about the observation when the state is already known is called <strong>ambiguity</strong>, and in the account of the information it is subtracted.</p>
+        {{figura:dado}}
+        <p>The almanac recorded on which of the thirty days of a distant month it had rained at Helion-9. To read it removed log₂ 30 ≈ 4.907 bits of real doubt, which were of no use to the tape of the morning. It cost a stage, as much as the register.</p>
+        <p class="prompt">Let the value of a page grow and observe when the two messengers choose the same stage again.</p>
+        <figure class="panel lab" data-lesson="almanacco">
+          <div class="strip">Two ways of counting <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>The first messenger adds information and preference. The second looks at preference alone, and never lets herself be distracted. <a href="../#almanacco">Open the standalone lab</a></figcaption>
+        </figure>
+        {{nota:almanacco}}
+        {{figura:distrazione}}
+        <p>With a page worth 3 bits the curious messenger opens the almanac, 5.907 against 4, and then chooses a depot blindly. The other opens the register. To recall the first to her errand a page must exceed 4.907 bits, that is, she must expect it more than thirty times as much as a neutral stage.</p>
+        <p>Which of the two is right depends on what is known of the question. If it has already been asked, a document is worth as much as the decision it allows one to change, and the almanac is worth nothing (<a href="{{fonte:mackay}}">MacKay, ch. 36</a>). An archive, however, gathers documents for questions that nobody has yet asked. In that case a reserve in favour of bits, whatever they are, may be prudent. How much it should weigh is decided by whoever builds the model, when the unit of the preferences is fixed.</p>
+        <details data-depth="3"><summary>News or noise</summary>
+          <p>The expected information is calculated with respect to the states contained in the model.</p>
+          <div class="eq">I(S; O) = H(O) − H(O ∣ S)</div>
+          <p>If the date of the rain is placed among the states, the almanac carries 4.907 bits and its ambiguity is zero. If it is left out, the same page is as unpredictable as before and all its entropy becomes ambiguity. In the eyes of that messenger the almanac is a die. Curiosity follows the boundaries of what one has decided to want to know.</p>
+        </details>
+      </section>
+      <section id="abitudine">
+        <h2>The eighteenth morning</h2>
+        <p>For many weeks the tapes requested were all to the east, and the messenger took to counting them. She began as if she had already found eight on each side, the same start as in the article, and every evening added one to the count of the right depot. After <i>n</i> mornings her confidence was (8 + <i>n</i>)/(16 + <i>n</i>).</p>
+        <p>After sixteen mornings the count was 24 out of 32, exactly three quarters. On the eighteenth morning she passed the custodian’s house without stopping. In a simulation by Friston and colleagues the animal ceases to consult the signal after about sixteen trials (§ 5.1).</p>
+        {{figura:mattine}}
+        <p>On the thirty-third day the tapes were transferred to the west. The messenger went east for six mornings in a row before returning to the register. Meanwhile she had found an empty depot every time, and every time had made a note of it.</p>
+        <p class="prompt">Lengthen the series of equal mornings and count the wasted journeys. Look for the rule that ties the two numbers.</p>
+        <figure class="panel lab" data-lesson="abitudine">
+          <div class="strip">The count of the mornings <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>Up to sixteen equal mornings the change costs nothing, because the register is still being read. <a href="../#abitudine">Open the standalone lab</a></figcaption>
+        </figure>
+        {{nota:abitudine}}
+        {{figura:ritardo}}
+        <p>Every three mornings beyond the sixteenth cost a wasted journey. In the article, where the choice follows richer rules, after thirty-two equal trials the errors are four. The messenger was applying with exactness a count in which the past weighs as much as the present.</p>
+        <details data-depth="2"><summary>Three mornings for a journey</summary>
+          <p>After <i>n</i> mornings to the east and <i>k</i> to the west the register becomes the better choice again when the confidence does not exceed three quarters.</p>
+          <div class="eq">(8 + n) / (16 + n + k) ≤ 3/4 ⇔ k ≥ (n − 16) / 3</div>
+          <p>With <i>n</i> = 32 one has <i>k</i> ≥ 5.33, and the journeys are six.</p>
+        </details>
+        <p>In the study there is also a habit of another nature. The animal learns the sequence it has seen itself perform, and ends by repeating it without assessing it. If the food loses value before the habit has formed, the animal changes its way at once. If it loses it afterwards, it goes on as before (§ 5.2). Repeating costs less than deciding, and the saving is paid for on the day when the decision would have been different.</p>
+      </section>
+      <section id="limiti">
+        <h2>The copyist who did not go out</h2>
+        <p>A copyist of the archive received the same errand every morning, and stayed at home. The director accused him of being out of his mind. The clerk tried to describe his preferences. If a stage at home is worth more than two bits to him, staying there for two stages yields more than the register, and his conduct is optimal.</p>
+        {{figura:rovescio}}
+        <p>The observation is general. For any conduct preferences can be found that make it the best possible, and the authors of the study recall the theorem that establishes this. To the question whether the theory predicts behaviour never yet observed they answer that it probably does not. They draw from this a different use, which consists in describing a person through the preferences that explain his or her choices (§ 6).</p>
+        <p>The predictions that can be refuted concern the brain. An outcome a little unpleasant, which nevertheless reduces uncertainty, should provoke a positive response of dopamine. In 2016, as far as the authors knew, nobody had yet verified it.</p>
+        <p>A language able to describe every kind of conduct is judged like the others in the book, by counting the digits. If the preferences of the copyist change with every new case, the description is as long as the diary it should explain. If a few preferences account for many days, something has been <a href="../compressione/#regola">understood</a>.</p>
+      </section>
+      <section id="ritorno">
+        <h2>An entry left blank</h2>
+        <p>Surprise had measured a day of rain, the length of a code, the deviation of a line and a missing verb. Now it measured the reason for a journey.</p>
+        {{figura:impieghi}}
+        <p>The clerk reopened the account of the delegates. With the summary alone the date cost 4.907 bits, with the tape nothing more. The hour of searching had been well spent, because a question was waiting for an answer. The tape, however, had been engraved and kept a long time before, by someone who could not know whether the question would ever come.</p>
+        <p>Beside the expense he wrote two entries. The first said “for answering”, and bore the figure of one hour. The second said “for knowing”. The clerk thought about it for a long time, and left the figure blank.</p>
+      </section>
+      <section id="verifica">
+        <h2>Exercises on the messenger</h2>
+        <div class="quiz" data-hint="Which of the two costs depends on the belief?">
+          <h3>I. A correct belief</h3>
+          <p>The keeper sees the lamp lit and adopts the belief of Bayes. How much does she pay?</p>
+          <div class="tools js"><button>Nothing</button><button data-ok>1 bit</button><button>1.415 bits</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Worked solution</summary><p>The distance vanishes and the <a href="#umido">surprise</a> of the lamp is left, which lights one time in two.</p></details>
+        </div>
+        <div class="quiz" data-hint="Compare 6 (2b − 1) with 3.">
+          <h3>II. A confidence of 80%</h3>
+          <p>The messenger gives the east probability 0.8. Which first stage is better for her?</p>
+          <div class="tools js"><button data-ok>East</button><button>Register</button><button>They are level</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Worked solution</summary><p>The east yields on average 6 · 0.6 = 3.6 bits, the register 3. The <a href="#indizio">threshold</a> is 0.75.</p></details>
+        </div>
+        <div class="quiz" data-hint="What remains uncertain when the place of the tape is already known?">
+          <h3>III. A coin on the table</h3>
+          <p>The custodian tosses a fair coin, which has no relation to the tape. How many bits does the toss teach about the place of the tape?</p>
+          <div class="tools js"><button>1</button><button>0.5</button><button data-ok>0</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Worked solution</summary><p>The toss has one bit of entropy, and it is all <a href="#almanacco">ambiguity</a>.</p></details>
+        </div>
+        <div class="quiz" data-hint="Count the mornings beyond the sixteenth and divide them by three.">
+          <h3>IV. A long habit</h3>
+          <p>The tapes stay to the east for 46 mornings and then move to the west. How many wasted journeys follow?</p>
+          <div class="tools js"><button>6</button><button data-ok>10</button><button>15</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Worked solution</summary><p>One has (46 − 16)/3 = 10. After ten journeys the <a href="#abitudine">confidence</a> is 54 out of 72, exactly three quarters.</p></details>
+        </div>
+        <div class="row js"><output id="score">0 of 4 solved</output><button id="retry">Retry exercises</button></div>
+      </section>
+      <section id="letture">
+        <h2>A problem and the sources</h2>
+        <div class="bridge">
+          <h3>The register on the door</h3>
+          <p>The custodian proposes to hang the register on the messenger’s door, where she could read it without spending a stage. How many bits of preference would she gain on average with <i>b</i> = 1/2, and how many with <i>b</i> = 0.9? Compare the two numbers with the information the register carries in the two cases.</p>
+          <details><summary>Compare your reasoning</summary><p>With the register on the door the day always yields 6 bits. Without it, with <i>b</i> = 1/2 it is better to go to the custodian and 3 are obtained, so the gain is 3. With <i>b</i> = 0.9 it is better to go straight and 6 · 0.8 = 4.8 are obtained, so the gain is 1.2. The information is 1 bit in the first case and 0.469 in the second. The two measures both vanish when <i>b</i> is 1, and along the way they follow different laws.</p></details>
+          <p><a href="../mathematica/#voce-energia-libera">Glossary entry</a> · <a href="../azioni/#lettura">Learning from rewards</a> · <a href="../informazione/#lettura">Where the story had begun</a></p>
+        </div>
+        <h3>Historical notes and further reading</h3>
+        <p>From the 2016 study are taken the maze, the two moves, the starting counts and the order of magnitude of the preferences. Here the preferences are in bits and the reward is certain, so that every calculation can be done again by hand. Active inference has ambitions wider than those told here, and also includes the way an organism keeps itself alive. That part is left out of the chapter. The keeper, the messenger, the depots and the copyist belong to the story of Eidra.</p>
+        <ul class="sources">
+          <li><a href="{{fonte:friston2016}}">K. Friston, T. FitzGerald, F. Rigoli, P. Schwartenbeck, J. O’Doherty, G. Pezzulo · <i>Active Inference and Learning</i> (2016)</a>. § 2.3 on the two free energies, § 4 on the maze, § 5 on habits, § 6 on what the theory does not predict.</li>
+          <li><a href="{{fonte:parr2022}}">T. Parr, G. Pezzulo, K. J. Friston · <i>Active Inference</i> (2022)</a>. §§ 2.5–2.8 on perception, action and expected free energy, § 7.3 on the maze, § 10.7 on the comparison with utility.</li>
+          <li><a href="{{fonte:mackay}}">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. § 33.1 on variational free energy, chapter 36 on the value of information in view of a choice.</li>
+        </ul>
+        <p><a href="#inizio">Back to the top</a> · <a href="../#libro">Book contents</a></p>
+        <nav class="step-nav" aria-label="Chapters"><a href="../assistente/">14 · From text to assistant</a><a class="button primary" href="../#libro">All chapters</a></nav>
+      </section>
+    </article>
+  </div>

@@ -1,4 +1,4 @@
-# Revisione didattica dei 14 capitoli
+# Revisione didattica dei 15 capitoli
 
 La domanda guida è «quali informazioni ha il modello quando fa la previsione?». Per ogni capitolo la tabella indica un punto in cui il lettore rischia di fare un salto logico e una prova per controllare la spiegazione. I collegamenti portano alle due edizioni dello stesso esempio.
 
@@ -25,6 +25,7 @@ La domanda guida è «quali informazioni ha il modello quando fa la previsione?�
 | 12 · GPT [IT](https://marzione00.github.io/Ars_Inferendi/gpt/#gemello) · [EN](https://marzione00.github.io/Ars_Inferendi/en/gpt/#gemello) | Quattro previsioni esatte dimostrano che la regola del verbo è stata appresa? | Calcola le cifre necessarie alla prima frase da 9,929 bit. Prova poi la frase con due complementi. Dando all’ultima parola il posto quattro il verbo ricompare, e la causa dell’errore è il posto. |
 | 13 · Scala [IT](https://marzione00.github.io/Ars_Inferendi/scala/#confronto) · [EN](https://marzione00.github.io/Ars_Inferendi/en/scala/#confronto) | Un bit risparmiato sui pesi vale un bit risparmiato sul testo? | Il primo si paga una volta, il secondo a ogni parola. Da 4 a 2 cifre l’ultima tabella risparmia 208 byte e costa 0,418 bit in più per token. Ricava a mano a quante posizioni la cache del preventivo raggiunge i pesi. |
 | 14 · Assistente [IT](https://marzione00.github.io/Ars_Inferendi/assistente/#soglia) · [EN](https://marzione00.github.io/Ars_Inferendi/en/assistente/#soglia) | Quando la risposta più probabile non è quella da dare? | Con un errore da quattro ore e un’astensione da un’ora la soglia è 3/4. Ricalcolala per un errore da nove ore. Confronta poi, a parità di giudice, la risposta del martedì e quella della domenica al diminuire di β. |
+| 15 · Agire per sapere [IT](https://marzione00.github.io/Ars_Inferendi/curiosita/#almanacco) · [EN](https://marzione00.github.io/Ars_Inferendi/en/curiosita/#almanacco) | Se conviene informarsi, i bit valgono qualcosa per sé? | Togli l’informazione dai due lati del conto e verifica che la soglia resta 3/4. Confronta poi il registro e l’almanacco con una pagina da 3 e da 5 bit. Spiega infine perché un dado, pur imprevedibile, non insegna nulla. |
 
 ## Come interpretare le prove
 

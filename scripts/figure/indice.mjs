@@ -12,6 +12,7 @@ import { readers } from './banchi.mjs';
 import { twins } from './sosia.mjs';
 import { stores } from './depositi.mjs';
 import { delegates } from './delegati.mjs';
+import { journeys } from './messaggera.mjs';
 import { shades } from './ombre.mjs';
 import { fences } from './margini.mjs';
 import { gazes } from './pupille.mjs';
@@ -41,6 +42,7 @@ export const plates = {
   ...twins,
   ...stores,
   ...delegates,
+  ...journeys,
   ...shades,
   ...fences,
   ...gazes,

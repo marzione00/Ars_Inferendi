@@ -341,6 +341,29 @@ const groups = {
     stage(3, 'lens', 'Fonte', 'Source'),
     stage(4, 'choice', 'Esito', 'Outcome'),
   ],
+  credenza: [
+    stage(0, 'signal', 'Lampada', 'Lamp'),
+    stage(1, 'dial', 'Credenza', 'Belief'),
+    stage(2, 'bars', 'Costi', 'Costs'),
+    stage(3, 'gate', 'Stufa', 'Stove'),
+  ],
+  indizio: [
+    stage(0, 'lens', 'Informazione', 'Information'),
+    stage(1, 'coins', 'Preferenza', 'Preference'),
+    stage(2, 'choice', 'Scelta', 'Choice'),
+  ],
+  almanacco: [
+    stage(0, 'books', 'Informazione', 'Information'),
+    stage(1, 'coins', 'Preferenza', 'Preference'),
+    stage(2, 'bars', 'Curiosa', 'Curious'),
+    stage(3, 'compare', 'Confronto', 'Compare'),
+  ],
+  abitudine: [
+    stage(0, 'table', 'Partenza', 'Start'),
+    stage(1, 'stack', 'Conto', 'Count'),
+    stage(2, 'choice', 'Cambiamento', 'Change'),
+    stage(3, 'readout', 'Ritorno', 'Return'),
+  ],
 };
 
 export function stages(key, length) {

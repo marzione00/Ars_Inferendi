@@ -252,4 +252,22 @@ export const glossary = [
     'Adds selected passages from a collection to the context. The answer still needs checking against relevant evidence.',
     'assistente/#confronto',
   ],
+  [
+    'energia-libera',
+    'Energia libera variazionale',
+    'Variational free energy',
+    'F(Q, o)',
+    'Sorpresa di un’osservazione più la distanza fra la credenza adottata e quella di Bayes. È minima quando le due coincidono.',
+    'Surprise of an observation plus the distance between the belief adopted and that of Bayes. It is smallest when the two coincide.',
+    'curiosita/#umido',
+  ],
+  [
+    'inferenza-attiva',
+    'Inferenza attiva',
+    'Active inference',
+    '−G(π)',
+    'Sceglie le azioni che promettono più informazione e osservazioni più vicine a quelle preferite. Le due parti si misurano nella stessa unità.',
+    'Chooses the actions that promise more information and observations closer to the preferred ones. The two parts are measured in the same unit.',
+    'curiosita/#indizio',
+  ],
 ];

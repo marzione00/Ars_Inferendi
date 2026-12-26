@@ -4,7 +4,7 @@ import { units, lessons } from '../assets/lessons.js';
 import { python } from '../assets/python.js';
 
 const keys = units.flatMap((u) => u[4]);
-assert.equal(new Set(keys).size, 56);
+assert.equal(new Set(keys).size, 60);
 assert.deepEqual(keys, Object.keys(lessons));
 let checked = 0;
 for (const id of keys) {

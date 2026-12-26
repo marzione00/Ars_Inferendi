@@ -29,11 +29,11 @@ Le revisioni successive conserveranno questa regola di lavoro. Si sostituiscono 
 
 ## Stato dei capitoli e programma dei quaderni
 
-I capitoli 01–14 sono stati riscritti e rinviano ai libri nel punto in cui se ne adopera un risultato. Ciascuno raccoglie la difficoltà lasciata aperta dal precedente, e l’ultimo ritorna alla data chiesta dai delegati nel primo. Anche i sei quaderni hanno ormai un manoscritto proprio, compreso «Selezione», che è nuovo. Ogni riscrittura comprende l’edizione italiana, quella inglese e le figure, e conserva i laboratori con i loro identificatori.
+I capitoli 01–15 sono stati riscritti e rinviano ai libri nel punto in cui se ne adopera un risultato. Ciascuno raccoglie la difficoltà lasciata aperta dal precedente, e il quattordicesimo ritorna alla data chiesta dai delegati nel primo. Il quindicesimo chiede perché sia convenuto andare a cercarla, e chiude il libro sulla sorpresa con la quale si era aperto. Anche i sei quaderni hanno ormai un manoscritto proprio, compreso «Selezione», che è nuovo. Ogni riscrittura comprende l’edizione italiana, quella inglese e le figure, e conserva i laboratori con i loro identificatori.
 
 ### L’uso dei libri
 
-Un rinvio ai libri accompagna il passaggio che sostiene e indica una sezione, poiché la paginazione cambia con le edizioni. Il ragionamento si espone con parole ed esempi nostri. Ogni numero si ricalcola prima di stamparlo, anche quando proviene da una fonte autorevole. Per la storia si risale al documento originale, secondo la [guida storica](HISTORY.md). Nelle tabelle seguenti M1 e M2 sono i due volumi di Murphy, PW è il manoscritto di Polyanskiy e Wu, FM il libro di Floreano e Mattiussi.
+Un rinvio ai libri accompagna il passaggio che sostiene e indica una sezione, poiché la paginazione cambia con le edizioni. Il ragionamento si espone con parole ed esempi nostri. Ogni numero si ricalcola prima di stamparlo, anche quando proviene da una fonte autorevole. Per la storia si risale al documento originale, secondo la [guida storica](HISTORY.md). Nelle tabelle seguenti M1 e M2 sono i due volumi di Murphy, PW è il manoscritto di Polyanskiy e Wu, FM il libro di Floreano e Mattiussi, PPF quello di Parr, Pezzulo e Friston.
 
 ### Le letture già collocate
 
@@ -53,6 +53,7 @@ Un rinvio ai libri accompagna il passaggio che sostiene e indica una sezione, po
 | 12 | Le quattro frasi di prova spedite con 43 cifre, il prezzo del modello, l’esperimento sul posto dell’ultima parola | MacKay, §§ 6.1 e 6.2 · M1, § 15.7.2 · M2, § 22.4.1 · PW, § 13.1 |
 | 13 | Il piccolo GPT misurato sulla memoria del 1946, la lunghezza alla quale la cache raggiunge i pesi, tutte le tabelle arrotondate da otto a due cifre | MacKay, § 28.3 · M1, §§ 13.6.2 e 15.6 · PW, § 24.1 |
 | 14 | L’effetto dello stesso giudice su una domanda nota e su una ignota, la soglia per astenersi, il valore del nastro | MacKay, cap. 36 · M1, §§ 5.1 e 15.7.2 · M2, § 35.3.4 · FM, §§ 1.19.3 e 6.6.3 |
+| 15 | Il labirinto con l’indizio ricalcolato in bit, la soglia che la curiosità non sposta, l’almanacco che distrae, i viaggi a vuoto dovuti all’abitudine | PPF, §§ 2.5–2.8, 7.3 e 10.7 · MacKay, § 33.1 e cap. 36 |
 
 Per le posizioni rotanti, le query raggruppate, la cache, LoRA, DPO, il recupero dei documenti e il campionamento nucleus i cinque libri non offrono una trattazione. I capitoli 12, 13 e 14 rinviano agli articoli originali.
 
@@ -77,6 +78,6 @@ I testi si trovano in `content/notebooks`, una pagina per lingua, e adoperano le
 
 1. La lettura delle pagine originali del manuale del Mark I e dell’articolo di Boser, Guyon e Vapnik, finora riscontrati su trascrizioni.
 
-I quattordici capitoli, i sei quaderni e i testi dei laboratori sono stati letti di seguito in italiano e in inglese. La lettura comprende i suggerimenti degli esercizi, le spiegazioni dei termini nelle formule, le didascalie e le descrizioni delle figure. Le etichette composte dal programma sono controllate in ogni fotogramma da `tests/edition.mjs`, che in inglese verifica il plurale delle unità e le virgolette.
+I primi quattordici capitoli, i sei quaderni e i testi dei laboratori sono stati letti di seguito in italiano e in inglese. La lettura comprende i suggerimenti degli esercizi, le spiegazioni dei termini nelle formule, le didascalie e le descrizioni delle figure. Le etichette composte dal programma sono controllate in ogni fotogramma da `tests/edition.mjs`, che in inglese verifica il plurale delle unità e le virgolette.
 
 Lo stato del riscontro di ogni fonte è indicato nella [guida storica](HISTORY.md).

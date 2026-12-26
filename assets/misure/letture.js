@@ -637,6 +637,50 @@ const notes = {
       'Two predictions with 1% error risk have identical binary entropy. If one mistake costs a hundred times more the decision to ask can change. Specify the consequences too.',
     ],
   ),
+  credenza: note(
+    ['33', '5'],
+    [
+      'Quanto costa una certezza sbagliata?',
+      'Se, vista la lampada accesa, la guardiana si dicesse certa dell’aria asciutta, pagherebbe tre bit, uno di sorpresa e due di distanza. La certezza opposta ne costa 1,415. Nessuna delle due vale la credenza a tre quarti, che si ferma a un bit.',
+    ],
+    [
+      'What does a wrong certainty cost?',
+      'If, having seen the lamp lit, the keeper declared herself certain of dry air, she would pay three bits, one of surprise and two of distance. The opposite certainty costs 1.415. Neither equals the belief at three quarters, which stops at one bit.',
+    ],
+  ),
+  indizio: note(
+    ['36', '5'],
+    [
+      'Quanto dice il registro a chi è quasi sicuro?',
+      'Con fiducia del 90% il registro toglie ancora 0,469 bit di dubbio. Andare dritti a levante ne toglie altrettanti, e rende in media 4,8 bit di preferenza contro 3. Un documento può essere istruttivo e tuttavia non valere una tappa.',
+    ],
+    [
+      'What does the register tell someone almost sure?',
+      'With 90% confidence the register still removes 0.469 bits of doubt. Going straight east removes as many, and yields on average 4.8 bits of preference against 3. A document can be instructive and still not be worth a stage.',
+    ],
+  ),
+  almanacco: note(
+    ['36', '6'],
+    [
+      'Quante date bastano a distrarre?',
+      'Con una pagina che vale 3 bit, l’almanacco è alla pari con il registro quando elenca otto date equiprobabili, perché log₂ 8 = 3. Dalla nona in poi la messaggera curiosa cambia strada.',
+    ],
+    [
+      'How many dates are enough to distract?',
+      'With a page worth 3 bits, the almanac is level with the register when it lists eight equally probable dates, since log₂ 8 = 3. From the ninth on the curious messenger changes her way.',
+    ],
+  ),
+  abitudine: note(
+    ['3', '4'],
+    [
+      'Quanto sorprende il primo viaggio a vuoto?',
+      'Dopo 16 mattine uguali la messaggera dava al ponente un quarto, e il primo viaggio a vuoto vale 2 bit. Dopo 32 gli dava un sesto, e ne vale 2,585. L’abitudine rende più rara la sorpresa e più grande quando arriva.',
+    ],
+    [
+      'How surprising is the first wasted journey?',
+      'After 16 equal mornings the messenger gave the west one quarter, and the first wasted journey is worth 2 bits. After 32 she gave it one sixth, and it is worth 2.585. Habit makes surprise rarer and greater when it comes.',
+    ],
+  ),
   neuroni: note(
     ['44', '13'],
     [
