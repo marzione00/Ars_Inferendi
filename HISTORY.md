@@ -61,6 +61,12 @@ L’[appendice di Legendre](https://www.york.ac.uk/depts/maths/histstat/legendre
 
 Per la *Theoria motus* di Gauss si sono usati i passi riportati da [Pulskamp](https://gtfp.cs.rhul.ac.uk/pulskamp/Gauss/Gauss.html) e da [Sheynin](https://arxiv.org/abs/1802.09966). Vi si trovano l’uso del principio dal 1795, il riconoscimento della pubblicazione di Legendre, l’assioma della media aritmetica (§ 177) e la misura di precisione (§ 178). Il volume tradotto da Davis è indicato nella bibliografia e non è stato riletto per intero. La regola del 1960 di Widrow e Hoff è citata attraverso Floreano e Mattiussi, § 3.8. I cento zeri, i venti e le ottanta schede sono costruzioni di Eidra.
 
+## Lloyd, Quinlan e i due fasci di schede
+
+Il [lavoro di Lloyd](https://web.stanford.edu/class/ee398a/handouts/papers/Lloyd%20-%20Least%20Squares%20Q%20in%20PCM.pdf) fu stampato nel 1982 e riproduce quasi alla lettera un manoscritto registrato il 31 luglio 1957. La nota dell’autore spiega il ritardo. Le due condizioni si trovano nelle sezioni IV e V, i metodi nella sezione VI, le disposizioni stabili e non ottime nell’appendice B. I livelli per una campana di potenza uno sono stati ricalcolati applicando a turno le due condizioni. Il risultato per due livelli è √(2/π) ≈ 0,798.
+
+La successione dei lavori di Steinhaus, Lloyd, Forgy e MacQueen segue [Bock](https://emis.univie.ac.at/journals/JEHPS/Decembre2008/Bock.pdf), secondo cui il nome K-means, introdotto da MacQueen nel 1967, designava una variante diversa da quella oggi più diffusa. Per ID3 si è letto [Quinlan](https://www.cs.williams.edu/~andrea/cs374/Articles/Quinlan.pdf), sezioni 2, 4 e 5. I guadagni, le settanta disposizioni dei nomi, le cinque divisioni e le entropie dei gruppi sono stati calcolati per enumerazione completa. I due fasci sono costruzioni di Eidra e conservano i numeri dei laboratori precedenti.
+
 ## Letture di raccordo
 
 Nell’[indice di MacKay](https://www.inference.org.uk/mackay/itila/toc.html) i capitoli 2 e 4 permettono di preparare il passaggio dalle distribuzioni ai codici. I capitoli 8–10 riguardano dipendenza e canali. Per le parti IV e VI si leggano insieme i capitoli 31, 33 e 43, dedicati rispettivamente ai modelli di Ising, ai metodi variazionali e alle macchine di Boltzmann. Il capitolo 41 offre il collegamento con l’apprendimento come inferenza. Per gli sviluppi moderni affiancare i due volumi di Murphy e il lavoro originale del modello discusso.

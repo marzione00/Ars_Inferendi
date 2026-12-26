@@ -155,81 +155,84 @@ export const copy = {
     'What can an umbrella tell you about the weather?',
   ),
   messagesOnAGraph: localize('Messaggi su un grafo', 'Messages on a graph'),
-  mackayChs20And22Murphy: localize(
-    'MacKay capp. 20 e 22 · Murphy I cap. 21 · Murphy II cap. 28',
-    'MacKay chs. 20 and 22 · Murphy I ch. 21 · Murphy II ch. 28',
+  mackay20Murphy213: localize(
+    'MacKay §§ 20.1 e 20.2 · Murphy I § 21.3 · Murphy II § 28.2',
+    'MacKay §§ 20.1 and 20.2 · Murphy I § 21.3 · Murphy II § 28.2',
   ),
   theAverageIs249: localize(
-    'La media è (2 + 4 + 9) / 3 = 5. Con distanze assolute, invece, sceglieresti la mediana.',
-    'The average is (2 + 4 + 9) / 3 = 5. With absolute distances, however, you would choose the median.',
+    'La media è (2 + 4 + 9)/3 = 5. Con i valori assoluti degli scarti si sceglierebbe la mediana, 4.',
+    'The mean is (2 + 4 + 9)/3 = 5. With the absolute values of the residuals the choice would be the median, 4.',
   ),
-  whichPositionMinimisesTheSumOf: localize(
-    'Quale posizione minimizza la somma delle distanze al quadrato da 2, 4 e 9?',
-    'Which position minimises the sum of squared distances to 2, 4 and 9?',
+  whichValueMinimisesTheSumOf: localize(
+    'Quale valore rende minima la somma dei quadrati degli scarti da 2, 4 e 9?',
+    'Which value makes the sum of the squared residuals from 2, 4 and 9 smallest?',
   ),
   clusterMembershipIsHiddenInA: localize(
-    'L’appartenenza a un gruppo è nascosta. In una miscela probabilistica, una casa vicina al confine può avere una probabilità per ciascun gruppo. Qui la scelta è netta.',
-    'Cluster membership is hidden. In a probabilistic mixture, a house near a boundary can have a probability for each cluster. Here it gets just one assignment.',
+    'L’appartenenza a un gruppo è nascosta. In una miscela probabilistica una scheda vicina al confine può avere una probabilità per ciascun gruppo. Qui la scelta è netta.',
+    'Cluster membership is hidden. In a probabilistic mixture a card near the boundary can have a probability for each cluster. Here the choice is clear-cut.',
   ),
   theMeanMinimisesTheSumOf: localize(
-    'Il centro che minimizza la somma dei quadrati è la media. K-means alterna la scelta del centro più vicino e il ricalcolo delle medie. Il costo non aumenta, ma punti iniziali diversi possono portare a soluzioni diverse.',
-    'The mean minimises the sum of squared distances. K-means alternates between assigning each house to its nearest centre and recalculating the means. Cost never increases, although different starting points can lead to different solutions.',
+    'Il centro che rende minima la somma dei quadrati è la media. K-means alterna la scelta del centro più vicino e il ricalcolo delle medie. La somma non aumenta mai. Valori iniziali diversi possono portare a divisioni diverse.',
+    'The centre that makes the sum of squares smallest is the mean. K-means alternates between choosing the nearest centre and recalculating the means. The sum never increases. Different starting values can lead to different divisions.',
   ),
   costSumOfSquaredDistancesTo: localize(
-    'Costo = somma delle distanze al quadrato dal centro assegnato',
-    'Cost = sum of squared distances to the assigned centre',
+    'Costo = somma dei quadrati degli scarti dal centro assegnato',
+    'Cost = sum of the squared residuals from the assigned centre',
   ),
-  chooseTwoStartingPositionsPressStep: localize(
-    'Scegli due posizioni iniziali. Con Passo alterna assegnazione e spostamento. Controlla se una casa cambia gruppo.',
-    'Choose two starting positions. Press Step to alternate between assigning houses and moving centres. Watch for a house that switches clusters.',
+  chooseTwoStartingValuesPressStep: localize(
+    'Scegli i due valori iniziali. Con Passo alterna l’assegnazione delle schede e lo spostamento dei centri. Controlla se una scheda cambia gruppo.',
+    'Choose the two starting values. Press Step to alternate between assigning the cards and moving the centres. Watch for a card that changes cluster.',
   ),
-  sixHousesLieAlongAStreet: localize(
-    'Sei case sono allineate lungo un viale. Ogni famiglia sceglie il ritiro più vicino. I due gestori si spostano alla posizione media delle case servite. Le assegnazioni possono cambiare dopo ogni spostamento.',
-    'Six houses lie along a street. Each family uses the nearest pickup point. Each operator moves to the mean position of the houses served. Assignments may change after the move.',
+  sixTemperaturesOneDigit: localize(
+    'Sei temperature vanno spedite al faro con una cifra ciascuna. Ogni scheda usa il più vicino fra due valori concordati. I due valori si spostano nella media delle proprie schede, e dopo ogni spostamento le assegnazioni possono cambiare.',
+    'Six temperatures have to be sent to the lighthouse with one digit each. Every card uses the nearer of two agreed values. The two values move to the mean of their own cards, and after each move the assignments may change.',
   ),
-  whereWouldYouPutTwoPickup: localize(
-    'Dove metteresti due punti di ritiro?',
-    'Where would you put two pickup points?',
+  whichTwoValuesWouldYouAgreeOn: localize(
+    'Quali due valori converrebbe concordare?',
+    'Which two values would be worth agreeing on?',
   ),
   kMeansAndHiddenClusters: localize('K-means e gruppi nascosti', 'K-means and hidden clusters'),
   mackayCh8MurphyI6: localize(
     'MacKay cap. 8 · Murphy I §§ 6.3 e 18.1',
     'MacKay ch. 8 · Murphy I §§ 6.3 and 18.1',
   ),
-  ifTheGroupContainsOnlyApples: localize(
-    'Se il gruppo contiene solo mele, il tipo è già noto.',
-    'If the group contains only apples, the type is already known.',
+  ifTheGroupContainsOnlyHelion: localize(
+    'Se il gruppo contiene solo schede di Helion-9, il nome è già noto.',
+    'If the group contains only cards from Helion-9, the name is already known.',
   ),
-  oneAppleAndThreePears: localize('Una mela e tre pere', 'One apple and three pears'),
-  twoApplesAndTwoPears: localize('Due mele e due pere', 'Two apples and two pears'),
-  fourApples: localize('Quattro mele', 'Four apples'),
+  oneHelionAndThreeNereide: localize(
+    'Una di Helion-9 e tre di Nereide-7',
+    'One from Helion-9 and three from Nereide-7',
+  ),
+  twoAndTwo: localize('Due per stazione', 'Two per station'),
+  fourHelion: localize('Quattro di Helion-9', 'Four from Helion-9'),
   whichGroupHasZeroEntropyCompared: localize(
-    'Quale gruppo ha entropia zero rispetto al tipo di frutto?',
-    'Which group has zero entropy compared to the type of fruit?',
+    'Quale gruppo ha entropia zero rispetto alla stazione?',
+    'Which group has zero entropy with respect to the station?',
   ),
   aTreeCanRepeatTheSearch: localize(
-    'Un albero può ripetere la ricerca su ciascun ramo. Le soglie scelte sui dati di addestramento vanno poi verificate su frutti nuovi.',
-    'A tree can repeat the search on each branch. The thresholds chosen on the training data must then be verified on new fruits.',
+    'Un albero può ripetere la ricerca su ciascun ramo. Le soglie scelte su un fascio vanno poi verificate su schede nuove.',
+    'A tree can repeat the search on each branch. The thresholds chosen on one bundle must then be checked on new cards.',
   ),
   forEachGroupCalculatesTheEntropy: localize(
-    'Per ogni gruppo calcola l’entropia delle proporzioni di mele e pere. Poi pesa ciascuna entropia con la frazione di frutti che finisce in quel gruppo. Il guadagno è l’informazione mutua empirica fra risposta alla domanda e tipo di frutto.',
-    'For each group calculates the entropy of the proportions of apples and pears. Then it weighs each entropy with the fraction of fruits that ends up in that group. Gain is mutually empirical information between demand response and fruit type.',
+    'Per ogni gruppo si calcola l’entropia dei nomi delle stazioni. Ciascuna entropia si pesa con la frazione di schede che finisce in quel gruppo. Il guadagno è l’informazione mutua fra la risposta e la stazione, calcolata sulle frequenze del fascio.',
+    'For each group we calculate the entropy of the names of the stations. Each entropy is weighted by the fraction of cards that ends up in that group. The gain is the mutual information between the answer and the station, calculated on the frequencies of the bundle.',
   ),
   gainHBeforeWeightedAverageOf: localize(
     'Guadagno = H(prima) − media pesata delle entropie dopo',
     'Gain = H(before) − weighted average of entropies after',
   ),
   moveTheThresholdAndCompareThe: localize(
-    'Sposta la soglia e confronta le due parti. Il cerchio rappresenta una mela e il triangolo una pera. Guarda il guadagno prima di scegliere.',
-    'Move the threshold and compare the two parts. The circle represents an apple and the triangle a pear. Look at the gain before choosing.',
+    'Sposta la soglia e confronta le due parti. Il cerchio indica una scheda di Helion-9 e il triangolo una di Nereide-7. Leggi il guadagno prima di scegliere.',
+    'Move the threshold and compare the two parts. The circle marks a card from Helion-9 and the triangle one from Nereide-7. Read the gain before choosing.',
   ),
-  youHaveToRecognizeApplesAnd: localize(
-    'Devi riconoscere mele e pere da una fotografia. Puoi misurare soltanto la lunghezza in centimetri. Una domanda divide in due il cesto. Nei nuovi gruppi è più facile indovinare il frutto?',
-    'You have to recognize apples and pears from a photograph. You can only measure the length in centimeters. One question divides the basket in two. In the new groups, is it easier to guess the fruit?',
+  eightCardsTwoStations: localize(
+    'Otto schede provengono da due stazioni e riportano l’umidità dell’alba. Una domanda sull’umidità divide il fascio in due gruppi. In ciascuno il nome della stazione può diventare più facile da indovinare.',
+    'Eight cards come from two stations and give the humidity at dawn. A question about the humidity divides the bundle into two groups. In each of them the name of the station may become easier to guess.',
   ),
-  whichQuestionBestSeparatesTheFruit: localize(
-    'Quale domanda separa meglio i frutti?',
-    'Which question best separates the fruit?',
+  whichQuestionBestSeparatesTheCards: localize(
+    'Quale domanda separa meglio le schede?',
+    'Which question best separates the cards?',
   ),
   theDecisionTree: localize('L’albero di decisione', 'The decision tree'),
   mackay26And411: localize(

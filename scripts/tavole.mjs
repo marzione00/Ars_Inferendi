@@ -354,110 +354,54 @@ function windGauge() {
   }
   return s;
 }
-function village() {
-  // Il nastro conserva l'ordine del campione del capitolo.
-  let s =
-    plate(33, 25, 574, 92, copper, '#18160f') +
-    line(
-      [
-        [36, 85],
-        [605, 85],
-      ],
-      copper,
-      1.8,
-    );
+// Il fascio con i nomi passa per il cancelletto, l'altro sta sulla scala delle temperature.
+function twoBundles() {
+  const p = plane(166, 158),
+    q = plane(464, 150);
+  let s = p.base(214, 92) + p.box(-98, -20, 0, 196, 40, 10, 'wood');
   for (let i = 0; i < 8; i++) {
-    const x = 75 + i * 70;
-    const pear = i === 3 || i > 4;
-    s +=
-      '<g transform="translate(' +
-      x +
-      ' 68)">' +
-      (pear
-        ? '<path d="M-7 -16Q-8 -25 0 -25Q8 -25 8 -16C9 -10 17 -8 17 2Q17 15 0 15Q-17 15 -17 2C-17 -8 -9 -9 -7 -16Z" stroke="' +
-          ice +
-          '" fill="' +
-          lake +
-          '" stroke-width="1.7"/>'
-        : '<path d="M0 -13C-25 -25 -20 16 -6 15L0 14L6 15C20 16 25 -25 0 -13Z" stroke="' +
-          amber +
-          '" fill="#694821" stroke-width="1.7"/>') +
-      line(
+    const x = -92 + i * 21 + (i > 2 ? 14 : 0);
+    if (i === 3)
+      s += p.wire(
         [
-          [0, pear ? -23 : -11],
-          [2, pear ? -34 : -23],
+          [x - 9, -26, 10],
+          [x - 9, -26, 62],
+          [x - 9, 26, 62],
+          [x - 9, 26, 10],
         ],
         paper,
-        1.8,
-      ) +
-      face(
-        [
-          [1, -18],
-          [9, -25],
-          [17, -24],
-          [10, -18],
-        ],
-        '#3f5c50',
-        ice,
-        1,
-      ) +
-      '</g>' +
-      text(x, 108, i + 4, paper, 16);
+        3,
+      );
+    s += p.box(x, -13, 10, 6, 26, 32, i < 3 || i === 4 ? 'brass' : 'cyan');
   }
-  s +=
-    line(
+  s += q.base(214, 92) + q.box(-98, -20, 0, 196, 40, 10, 'plate');
+  for (let v = 0; v <= 10; v++)
+    s += q.wire(
       [
-        [250, 21],
-        [250, 121],
-      ],
-      amber,
-      2.4,
-    ) +
-    line(
-      [
-        [42, 213],
-        [601, 213],
-      ],
-      shadow,
-      9,
-    ) +
-    line(
-      [
-        [42, 213],
-        [601, 213],
+        [-90 + 18 * v, 8, 10.5],
+        [-90 + 18 * v, v % 5 ? 14 : 19, 10.5],
       ],
       paper,
-      1.1,
-      'stroke-dasharray="7 7"',
+      1.4,
     );
-  for (const i of [1, 2, 3, 6, 9, 10]) {
-    const p = plane(20 + 54 * i, 183);
-    s +=
-      p.base(28, 25, 'board', 0) +
-      house(p, -9, -9, 18, 18, 19, i < 4 ? 'teal' : 'wood') +
-      line(
-        [
-          [20 + 54 * i, 205],
-          [20 + 54 * i, 220],
-        ],
-        paper,
-      );
+  for (const v of [1, 2, 3, 6, 9, 10])
+    s += q.box(-93 + 18 * v, -15, 10, 6, 20, 26, v < 4 ? 'brass' : 'cyan');
+  for (const [v, c] of [
+    [2, amber],
+    [25 / 3, ice],
+  ]) {
+    const [x, y] = q.at(-90 + 18 * v, -5, 46);
+    s += face(
+      [
+        [x, y],
+        [x - 10, y - 18],
+        [x + 10, y - 18],
+      ],
+      ink,
+      c,
+      2.4,
+    );
   }
-  for (const [x, c] of [
-    [128, ice],
-    [470, amber],
-  ])
-    s +=
-      line(
-        [
-          [x, 214],
-          [x, 248],
-        ],
-        c,
-        2,
-      ) +
-      dot(x, 213, 5, c) +
-      tag(x, 247, 'Ritiro', c);
   return s;
 }
 function chip(cx, y, name, kind = 'wood', k = 1) {
@@ -1014,7 +958,7 @@ const plates = {
   compressione: code,
   comunicazione: radio,
   apprendimento: windGauge,
-  strutture: village,
+  strutture: twoBundles,
   generazione: greenhouse,
   testo: press,
   strati: switches,

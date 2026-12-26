@@ -49,13 +49,13 @@ const groups = {
     stage(9, 'bars', 'Passo 9', 'Step 9'),
   ],
   alberi: [
-    stage(0, 'table', 'Frutti', 'Fruit'),
+    stage(0, 'table', 'Schede', 'Cards'),
     stage(1, 'choice', 'Soglia', 'Threshold'),
     stage(2, 'bars', 'Guadagno', 'Gain'),
   ],
   gruppi: [
     stage(0, 'table', 'Centri', 'Centres'),
-    stage(1, 'cable', 'Case', 'Houses'),
+    stage(1, 'cable', 'Schede', 'Cards'),
     stage(2, 'flow', 'Media', 'Mean'),
     stage(-1, 'lens', 'Stabilità', 'Stability'),
   ],

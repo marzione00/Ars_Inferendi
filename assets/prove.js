@@ -194,30 +194,30 @@ export const demos = {
     },
   },
   strutture: {
-    label: copy.lengthThreshold,
+    label: copy.humidityThreshold,
     min: 4,
     max: 10,
     step: 1,
     start: 6,
-    unit: ' cm',
+    unit: '',
     show(t) {
-      const data = ['MMMPMPPP', 'MMMMPPPP'];
-      const err = (row) => [...row].filter((c, i) => c !== (i + 4 <= t ? 'M' : 'P')).length;
+      const data = ['HHHNHNNN', 'HHHHNNNN'];
+      const err = (row) => [...row].filter((c, i) => c !== (i + 4 <= t ? 'H' : 'N')).length;
       const x = (i) => 119 + 50 * i;
       const diagram =
-        txt(119, 28, copy.leftPredictionM, A, 'start', 16) +
-        txt(470, 28, copy.rightP, B, 'end', 16) +
+        txt(119, 28, copy.leftPredictionH, A, 'start', 16) +
+        txt(470, 28, copy.rightN, B, 'end', 16) +
         data
           .map((row, j) => {
             const y = 76 + 72 * j;
             return (
-              txt(14, y + 6, j ? copy.tryIt : copy.initial, T, 'start') +
+              txt(14, y + 6, j ? copy.second : copy.first, T, 'start') +
               [...row]
                 .map(
                   (c, i) =>
-                    dot(x(i), y, 17, c === 'M' ? A : B) +
+                    dot(x(i), y, 17, c === 'H' ? A : B) +
                     txt(x(i), y + 6, c, F) +
-                    (c !== (i + 4 <= t ? 'M' : 'P')
+                    (c !== (i + 4 <= t ? 'H' : 'N')
                       ? svg('M' + (x(i) - 12) + ' ' + (y + 22) + 'h24', R, 4)
                       : ''),
                 )
@@ -229,8 +229,8 @@ export const demos = {
         list(8, (i) => txt(x(i), 204, i + 4));
       return {
         diagram,
-        body: copy.theNumbersIndicateTheLengthIn,
-        calc: copy.errorsOnTheFirstBasket + err(data[0]) + copy.onTheNewOne + err(data[1]),
+        body: copy.theNumbersIndicateTheHumidity,
+        calc: copy.errorsOnTheFirstBundle + err(data[0]) + copy.onTheSecond + err(data[1]),
       };
     },
   },

@@ -5,6 +5,10 @@ export const links = Object.freeze({
     'https://fr.wikisource.org/wiki/%C5%92uvres_compl%C3%A8tes_de_Laplace/M%C3%A9moire_sur_la_probabilit%C3%A9_des_causes_par_les_%C3%A9v%C3%A9nements',
   legendre1805: 'https://www.york.ac.uk/depts/maths/histstat/legendre2.pdf',
   gauss1809: 'https://books.google.com/books?id=HKsaAAAAYAAJ',
+  lloyd1982:
+    'https://web.stanford.edu/class/ee398a/handouts/papers/Lloyd%20-%20Least%20Squares%20Q%20in%20PCM.pdf',
+  quinlan1986: 'https://www.cs.williams.edu/~andrea/cs374/Articles/Quinlan.pdf',
+  bock2008: 'https://emis.univie.ac.at/journals/JEHPS/Decembre2008/Bock.pdf',
   fisher1925: 'https://doi.org/10.1017/S0305004100009580',
   rao1945: 'https://gwern.net/doc/statistics/1992-rao.pdf',
   markov1913: 'https://doi.org/10.1017/S0269889706001074',

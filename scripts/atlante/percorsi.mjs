@@ -81,8 +81,8 @@ export const guides = {
   confini: {
     ask: t('Quale frutto rischiamo di classificare male?', 'Which fruit might we misclassify?'),
     lead: t(
-      'Torniamo al cesto del capitolo 6. Il righello ha un po’ di gioco. Puoi lasciare più spazio fra le classi, chiedere a più alberi o insegnare a un nuovo albero a correggere i precedenti.',
-      'Return to the fruit basket in chapter 6. The ruler wobbles. You could leave more room between classes, consult several trees or teach a new tree to correct its predecessors.',
+      'Un cesto contiene mele e pere, da riconoscere con un righello che ha un po’ di gioco. Puoi lasciare più spazio fra le classi, chiedere a più alberi o insegnare a un nuovo albero a correggere i precedenti.',
+      'A basket holds apples and pears, to be told apart with a ruler that wobbles. You could leave more room between classes, consult several trees or teach a new tree to correct its predecessors.',
     ),
     caption: ['SVM · d', 'F → F + ηr'],
     related: [

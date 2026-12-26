@@ -139,8 +139,11 @@ export const settings = {
   mutua: [copy.bitFlipProbability, 0, 100, 5, 10, '%'],
   regressione: [copy.learningRate, 0.01, 0.12, 0.01, 0.1, ''],
   classificazione: [copy.initialConfidenceSaved, 1, 99, 1, 50, '%'],
-  alberi: [copy.lengthThreshold, 4, 10, 1, 6, ' cm'],
-  gruppi: [copy.startingPositions, [copy.value1And4Km, copy.value6And10Km, copy.value2And9Km]],
+  alberi: [copy.humidityThreshold, 4, 10, 1, 6, ''],
+  gruppi: [
+    copy.startingValues,
+    [copy.value1And4Degrees, copy.value6And10Degrees, copy.value2And9Degrees],
+  ],
   grafi: [copy.cameraError, 0, 50, 5, 10, '%'],
   complessita: [copy.lightsOff, 0, 5, 1, 1, ''],
   rete: [copy.lightIntensity, 0, 1, 0.1, 0.8, ''],
@@ -485,35 +488,35 @@ export const traces = {
     return frames;
   },
   alberi(t) {
-    const fruit = [1, 1, 1, 0, 1, 0, 0, 0],
+    const cards = [1, 1, 1, 0, 1, 0, 0, 0],
       n = t - 3,
-      a = fruit.slice(0, n).reduce((x, y) => x + y),
+      a = cards.slice(0, n).reduce((x, y) => x + y),
       b = 4 - a;
     const h1 = entropy(a / n),
       h2 = entropy(b / (8 - n)),
       mean = (n * h1 + (8 - n) * h2) / 8;
     function plot(k) {
       return (
-        txt(260, 26, copy.lengthInCentimetres, soft) +
+        txt(260, 26, copy.humidityInNotches, soft) +
         list(8, (i) => {
           const x = 43 + i * 62;
           return (
-            (fruit[i] ? dot(x, 73, 14, gold) : curve('M' + x + ' 57l16 30h-32z', cyan, 4)) +
+            (cards[i] ? dot(x, 73, 14, gold) : curve('M' + x + ' 57l16 30h-32z', cyan, 4)) +
             txt(x, 115, i + 4, ink)
           );
         }) +
         (k
           ? line(12 + 62 * n, 45, 12 + 62 * n, 126, red, 3) +
-            node(129, 175, copy.upTo + t + ' cm', a + ' M · ' + (n - a) + ' P', gold, 183) +
-            node(388, 175, copy.over + t + ' cm', b + ' M · ' + (8 - n - b) + ' P', cyan, 183)
-          : txt(260, 176, copy.value4ApplesAnd4Pears, ink, 21))
+            node(129, 175, copy.upTo + t, a + ' H · ' + (n - a) + ' N', gold, 183) +
+            node(388, 175, copy.over + t, b + ' H · ' + (8 - n - b) + ' N', cyan, 183)
+          : txt(260, 176, copy.value4HelionAnd4Nereide, ink, 21))
       );
     }
     return [
-      f(copy.countTheFruit, copy.thereAreAsManyApplesAs, plot(0), 'H = 1 bit'),
+      f(copy.countTheCards, copy.theStationsAreLevel, plot(0), 'H = 1 bit'),
       f(
-        copy.splitTheBasket,
-        copy.eachFruitFollowsOneBranchM,
+        copy.splitTheBundle,
+        copy.eachCardFollowsOneBranch,
         plot(1),
         copy.hOnTheLeft + fmt(h1, 3) + copy.onTheRight + fmt(h2, 3),
       ),
@@ -539,7 +542,7 @@ export const traces = {
       X = (x) => 25 + 43 * x;
     function plot() {
       return (
-        txt(260, 28, copy.positionsAlongTheRoadKm, soft) +
+        txt(260, 28, copy.temperaturesAtDawn, soft) +
         line(25, 92, 495, 92) +
         list(11, (i) => txt(X(i), 75, i, soft, 16)) +
         points
@@ -565,9 +568,9 @@ export const traces = {
     frames.push(
       f(
         copy.chooseTwoCentres,
-        copy.circlesMarkHousesAndSquaresMark,
+        copy.circlesMarkCardsAndSquaresMark,
         plot(),
-        copy.centresAt + centers.join(copy.and) + ' km',
+        copy.centresAt + centers.join(copy.and),
       ),
     );
     for (let i = 0; i < 10; i++) {
@@ -576,33 +579,23 @@ export const traces = {
         frames.push(
           f(
             copy.theClustersAreStable,
-            copy.noHouseChangesClusterTheCost,
+            copy.noCardChangesClusterTheSum,
             plot(),
-            copy.cost + fmt(cost()) + ' km²',
+            copy.cost + fmt(cost()),
           ),
         );
         break;
       }
       groups = next;
       frames.push(
-        f(
-          copy.assignTheHouses,
-          copy.compareTheTwoDistancesForEach,
-          plot(),
-          copy.cost + fmt(cost()) + ' km²',
-        ),
+        f(copy.assignTheCards, copy.compareTheTwoDistancesForEach, plot(), copy.cost + fmt(cost())),
       );
       centers = centers.map((c, j) => {
         const a = points.filter((p, k) => groups[k] === j);
         return a.reduce((x, y) => x + y) / a.length;
       });
       frames.push(
-        f(
-          copy.moveTheCentres,
-          copy.eachSquareReachesTheAverageOf,
-          plot(),
-          copy.cost + fmt(cost()) + ' km²',
-        ),
+        f(copy.moveTheCentres, copy.eachSquareReachesTheAverageOf, plot(), copy.cost + fmt(cost())),
       );
     }
     return frames;

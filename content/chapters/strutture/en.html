@@ -1,15 +1,15 @@
-<meta name="description" content="Do two distinct clusters make good classes? A greengrocer knows the name of every fruit. A courier knows only where the houses are. Both need to divide a collection into groups. What makes a good split for each of them?">
+<meta name="description" content="Archive cards of unknown origin. From Lloyd’s levels to information gain, the decision tree, K-means and the number of values worth keeping.">
 <header class="cover">
     <div>
       <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; Chapter 06</p>
       <h1>Splitting<br><em>and clustering</em></h1>
-      <p class="ask">Do two distinct clusters make good classes?</p>
-      <p class="lead">A greengrocer knows the name of every fruit. A courier knows only where the houses are. Both need to divide a collection into groups. What makes a good split for each of them?</p>
+      <p class="ask">The Annals of Mneme · The cards without a name</p>
+      <p class="lead">Behind a shelf in the archive two bundles of cards were found, with the measurements and without the station. The oldest keepers recognised the handwriting of one. Of the other nobody could say anything, and the director asked for it to be sent all the same.</p>
       <div class="tools"><a class="button primary" href="#lettura">Start reading</a><a class="button" href="#laboratorio">Open the lab</a></div>
     </div>
     <figure class="clima">
-      <img src="tavola.svg" width="640" height="286" alt="Three apples to the left of the threshold of six centimeters, four pears and an apple on the right. On the avenue six houses are divided between two pickup points.">
-      <figcaption><div><strong>Tree</strong><span>How much does a question reveal?</span></div><div><strong>K-means</strong><span>How far are the centres?</span></div></figcaption>
+      <img src="tavola.svg" width="640" height="286" alt="Eight cards in a row, three amber ones before a small gate and one after it with four blue ones. Beside them, six cards on a graduated scale with two markers.">
+      <figcaption><div><strong>Tree</strong><span>Cards with a name</span></div><div><strong>K-means</strong><span>Cards without a name</span></div></figcaption>
     </figure>
   </header>
   <div class="reading-grid">
@@ -17,14 +17,17 @@
       <details class="index" open>
         <summary><span class="long-title">In this chapter</span><span class="short-title">Contents</span></summary>
         <nav aria-label="Contents">
-          <a href="#lettura">A basket and a street</a>
-          <a href="#domanda">Which question is worth more?</a>
-          <a href="#guadagno">Information gain</a>
+          <a href="#lettura">Lloyd’s levels</a>
+          <a href="#domanda">Eight cards recognised</a>
+          <a href="#guadagno">The gain of a question</a>
           <a href="#laboratorio">A tree with two leaves</a>
-          <a href="#gruppi">If the labels disappear</a>
-          <a href="#centri">One choice at a time</a>
-          <a href="#confronto">What structure did you discover?</a>
-          <a href="#verifica">Test the ideas</a>
+          <a href="#ramo">The questions that followed</a>
+          <a href="#gruppi">One digit per temperature</a>
+          <a href="#centri">Two operations in turn</a>
+          <a href="#arresto">Another stopping place</a>
+          <a href="#quanti">How many values to keep</a>
+          <a href="#confronto">The names of the groups</a>
+          <a href="#verifica">Exercises</a>
           <a href="../mathematica/">Mathematica</a>
           <a href="../mathematica/#glossario">Glossary</a>
           <a href="#letture">Further reading</a>
@@ -36,137 +39,226 @@
       <noscript><p>You can read the text, formulas and solutions without JavaScript. Enable it in your browser to animate the diagrams and run the experiments.</p></noscript>
 
       <section id="lettura">
-        <h2>A basket and a street</h2>
-        <p>Eight pieces of fruit travel along a conveyor belt. You know the length of each and its label, apple or pear. Tomorrow you will have only a ruler. How well can you guess the labels?</p>
-        <p>In the afternoon the problem changes. You have to serve six houses along a road and you have room for two pickup points. You know the position of the families, but no one has determined which should belong to the first group and which to the second. You'll be the one to propose a subdivision.</p>
-        <p>The fruit labels guide our choice of rule. This is <strong>supervised learning</strong>. On the street there are no labels. In <strong>unsupervised learning</strong> we must decide what makes a group useful. Here we start by defining distance.</p>
-        <p>In order of increasing length we have three apples, a pear, an apple and three pears. The lengths run from four to eleven centimetres in steps of one centimetre.</p>
+        <h2>Lloyd’s levels</h2>
+        <p>In the summer of 1957 a manuscript by Stuart P. Lloyd on sending signals as digits was circulating at Bell Laboratories. In pulse-code modulation the voltage of a telephone signal is measured at regular intervals. In place of the exact value, one of a few levels fixed beforehand is sent, and with those levels the receiver puts the signal together again. Between the original and the copy there remains a difference, which behaves like noise.</p>
+        {{figura:quanti}}
+        <p>Given the number of levels, they had to be placed so that the mean power of the noise was as small as possible. Lloyd divided the question into two parts. If the levels have already been chosen, every voltage should be assigned to the nearest one, and the boundary between two levels falls halfway. If the boundaries have already been chosen, the best level for each interval is its centre of mass. To prove it he treated probability as a mass spread along the voltage axis, and the noise as a moment of inertia.</p>
+        <p>The two conditions chase each other, since moving the levels moves the boundaries. One of the methods he proposed was to apply them in turn. The work was printed only in 1982, with a note in which the author explained that the numerical calculations had never been completed. In the meantime the procedure had been rediscovered by others as a way of dividing observations of every kind into groups. In 1967 James MacQueen had given a variant of his own the name of K-means, which later passed to the whole family.</p>
+        <p>The clerk of Mneme met the two parts of the question in two bundles of cards. In the first the boundary could be chosen with the help of names. In the second there were no names.</p>
       </section>
       <section id="domanda">
-        <h2>Which question is worth more?</h2>
-        <p>Pick a fruit at random from the eight. Before you measure it, apple and pear are equally likely. You need one bit to learn the label. How much will a single yes-or-no question save?</p>
-        <p>Ask whether it is at most seven centimetres long. Four fruits go each way. The shorter group has three apples and a pear. The longer group has one apple and three pears.</p>
-        {{figura:frutti}}
-        <p>Lower the threshold to six centimetres. The branches are less balanced, but now a “yes” identifies an apple with certainty.</p>
+        <h2>Eight cards recognised</h2>
+        <p>The first bundle held eight cards. Each gave the humidity at dawn, read on a hair hygrometer and entered in notches from zero to twelve. The oldest keepers examined the handwriting and could say of each whether it came from Helion-9 or from Nereide-7.</p>
         <div class="sheet"><table>
-          <tr><th scope="col">Threshold</th><th scope="col">Up to the threshold</th><th scope="col">Above the threshold</th></tr>
-          <tr><th scope="row">6 cm</th><td>3 apples, 0 pears</td><td>1 apple, 4 pears</td></tr>
-          <tr><th scope="row">7 cm</th><td>3 apples, 1 pear</td><td>1 apple, 3 pears</td></tr>
-          <tr><th scope="row">8 cm</th><td>4 apples, 1 pear</td><td>0 apples, 3 pears</td></tr>
-        </table></div>
-        <p>An even split in the number of fruits need not tell us the most about their labels. Compare the uncertainty left after each question.</p>
+          <thead><tr><th scope="col">Humidity, in notches</th><th scope="col">Station</th></tr></thead><tbody>
+          <tr><th scope="row">4, 5 and 6</th><td>Helion-9</td></tr>
+          <tr><th scope="row">7</th><td>Nereide-7</td></tr>
+          <tr><th scope="row">8</th><td>Helion-9</td></tr>
+          <tr><th scope="row">9, 10 and 11</th><td>Nereide-7</td></tr>
+          </tbody></table></div>
+        <p>At Helion-9 it hardly ever rains, and its cards gather among the low values. Those of Nereide-7, which stands on the sea, gather among the high ones. The card with seven notches and the one with eight, however, lie on the wrong side. Other bundles might come out of the storerooms when the old keepers were no longer there. It was worth drawing from the eight cards a rule that made use of humidity alone.</p>
+        <p>When a known answer guides the choice of the rule we speak of <strong>supervised learning</strong>, and the answer is called a label. The line drawn for the <a href="../apprendimento/#registro">wind</a> was already an example, with a count in place of the name. The clerk thought of a single question, whether or not the humidity exceeded a certain threshold. It remained to decide which threshold to adopt.</p>
+        {{figura:soglie}}
+        <p>The threshold at seven notches divides the bundle into two equal halves. The one at six divides it into three and five, and leaves only Helion-9 cards in the lower part. Going by the number of cards, one would prefer the first. The purpose, however, was to learn the name of the station, and what had to be measured was how much of it remained unknown after the answer.</p>
       </section>
       <section id="guadagno">
-        <h2>Information gain</h2>
-        <p>At six centimetres, one branch holds three apples. The label costs zero bits there. In the other branch we still face a choice between one apple and four pears.</p>
-        <p><strong>The information gain</strong> is the initial entropy of the classes minus the average of the entropies in the two branches. The weights of this average are the fractions of fruits that follow each path.</p>
-        <div class="formula-box"><div class="eq"><button type="button" data-term="Average reduction in uncertainty on the label, in bits per fruit.">G</button> = <button type="button" data-term="Entropy of the class before the measurement. Here are four apples and four pears.">H(Y)</button> − <button type="button" data-term="Medium uncertainty about the class after knowing the answer R to the question.">H(Y ∣ R)</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
-        <p>It's the same mutual information we used for the engine light. Here we estimate the distribution by counting the available examples. The number we get measures how much the question helps us on these eight fruits.</p>
-        <details data-depth="2" open><summary>Comparison between six and seven centimetres</summary>
-        <p>At the threshold of six centimetres the left branch has zero entropy. In the right one the apple share is 1/5. Its entropy is about 0.722 bits. We use the right branch in five out of eight cases.</p>
-        <div class="eq">H(after) = (3/8) × 0 + (5/8) × 0.722 ≈ 0.451<br>G(6) ≈ 1 − 0.451 = 0.549 bits</div>
-        <p>At the threshold of seven centimetres the two branches have mirror proportions, a quarter and three-quarters. The entropy of each is approximately 0.811 bits. The average remains 0.811 and the gain stops at 0.189 bits.</p>
+        <h2>The gain of a question</h2>
+        <p>Before the humidity is read the two stations are level, and the name is worth one bit. After the answer the card belongs to one of the two groups, and the uncertainty left is the entropy of the names in that group. We take the mean, counting each group in proportion to the cards that end up in it. The difference is called <strong>information gain</strong>.</p>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="Mean reduction of the uncertainty about the station, in bits per card.">G</button> = <button type="button" data-term="Entropy of the names before the question. With four cards per station it is one bit.">H(Y)</button> − <button type="button" data-term="Mean uncertainty about the name once the answer R has been received.">H(Y ∣ R)</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
+        <p>It is the <a href="../informazione/#canale">mutual information</a> between the answer and the name, calculated on the frequencies of the bundle. John Ross Quinlan made it the foundation of the program ID3, which arose from a chess problem. The task was to recognise, in an endgame of rook against knight, the positions in which the knight’s side is lost within a set number of moves (<a href="{{fonte:quinlan1986}}">Quinlan, 1986</a>).</p>
+        <details data-depth="2" open><summary>Six notches compared with seven</summary>
+          <p>With the threshold at six the lower group has zero entropy. In the other, one card in five is from Helion-9 and the entropy is 0.722 bits. Five cards in eight fall there.</p>
+          <div class="eq">G(6) = 1 − (3/8) · 0 − (5/8) · 0.722 ≈ 0.549<br>G(7) = 1 − 0.811 ≈ 0.189</div>
+          <p>With the threshold at seven the two groups have mirror proportions, three to one and one to three, and the same entropy of 0.811 bits. The more even division yields about a third of what the other does.</p>
+          <p>Other programs use the Gini index in place of entropy. It is the probability that two cards drawn from the same group, the first being put back, bear different names. For the thresholds of this bundle the ranking is the same.</p>
         </details>
+        {{figura:guadagni}}
       </section>
       <section id="laboratorio">
         <h2>A tree with two leaves</h2>
-        <p class="prompt">Step through to the information gain. Move the threshold one centimetre at a time. Find two cuts with the same maximum gain. Do they make the same mistakes?</p>
+        <p class="prompt">Go forward to the gain with the threshold at six notches, then move the threshold one notch at a time. Two different thresholds give the same greatest gain. Identify the card that each assigns to the wrong station.</p>
         <figure class="panel lab" data-lesson="alberi">
-          <div class="strip">Splitting the fruit <span class="position"></span></div>
+          <div class="strip">Eight cards and one threshold <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>Both 6 and 8 cm give about 0.549 bits. With majority voting in each leaf, the first cut misses the 8 cm apple and the second misses the 7 cm pear. <a href="../#alberi">Open the standalone lab</a></figcaption>
+          <figcaption>The thresholds at 6 and at 8 notches both give about 0.549 bits. If each group takes the more frequent name, the first misplaces the card with 8 notches and the second the one with 7. <a href="../#alberi">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:alberi}}
-        <p>The first question is the root of a tree. The answers lead to two branches. If we stop here, the endpoints are called leaves. We could also ask a second question in the branch above six centimetres.</p>
-        <p>Split that branch at eight centimetres. Only pears remain above eight. At seven and eight we have one pear and one apple. One more cut fits today’s basket perfectly. Will the tree still work tomorrow?</p>
+        <p>Drawn on paper, a question with its consequences looks like a tree turned upside down. The first question is its <strong>root</strong>, the answers are its branches. Where the questions stop there is a <strong>leaf</strong>, and the prediction is written there. Besides the more frequent name it is worth noting the proportions. A leaf with four cards in five from Nereide-7 declares a confidence of 80%, as the assistants did with the <a href="../apprendimento/#colore">cards saved</a>.</p>
+        <details data-depth="3"><summary>The gain as a saving in bits</summary>
+          <p>Let every leaf declare, as a probability, the frequency of the names it contains. The mean surprise of the cards in that leaf then coincides with its entropy, and the mean over the whole bundle with the uncertainty left after the question. The gain is therefore the saving, in bits per card, over someone who knows only the overall frequency of the two stations.</p>
+          <p>The calculation holds for the cards used in making the choice. A leaf that held only Helion-9 would give zero probability to Nereide-7, and a new card from that station would have infinite cost. The remedy is the one used for the <a href="../compressione/#prova">notebooks</a>, a fraction of a count added to every name.</p>
+        </details>
+      </section>
+      <section id="ramo">
+        <h2>The questions that followed</h2>
+        <p>Nothing prevents us from questioning one of the groups again. Above six notches there remain five cards, one from Helion-9 and four from Nereide-7. For this branch the best threshold is eight, with a gain of 0.322 bits. Three Nereide-7 cards are left on their own, and those with seven and eight notches stay together. A third question, at seven notches, separates these as well. All eight cards now lie under their own name.</p>
+        {{figura:albero}}
+        <p>Each question was chosen for its immediate advantage, without examining those that would follow it. A search for the best tree of all soon becomes impracticable, and the programs most widely used are content with this way of proceeding (<a href="{{fonte:murphy1}}">Murphy, § 18.1.2</a>).</p>
+        <p>Some weeks later a harbour keeper recognised eight more cards, with the same readings from four to eleven notches. This time the card with seven notches was from Helion-9 and the one with eight from Nereide-7. The tree with three questions got both of them wrong. The threshold at seven notches alone, which made two errors on the first bundle, made none on the second.</p>
         <figure class="panel compare" data-demo="strutture">
-          <div class="strip">The second delivery</div>
+          <div class="strip">The second bundle recognised</div>
           <div class="interactive js"></div>
-          <figcaption>Choose a threshold on the data of the first basket and compare it with a new illustrative basket, in which the fruit of 7 cm is an apple and that of 8 cm a pear. The model maintains the decisions learned about the first basket.</figcaption>
+          <figcaption>Choose a threshold on the first bundle and read the errors on the second. The two middle cards exchange stations. The other six stay where they were.</figcaption>
         </figure>
-        <details data-depth="3"><summary>From entropy reduction to log loss</summary>
-        <p>Suppose each leaf returns as a probability the fraction of apples observed inside it. The average logarithmic loss of the examples of that leaf coincides with its empirical entropy. Weighing by the number of examples we get exactly the cost after division.</p>
-        <p>The gain is therefore the average bit saving on the sample used to choose the cut. If a leaf composed only of apples received a new pear, the model would assign it zero probability. Adding virtual counts is a way to avoid an infinite loss. After this change, the loss of training no longer exactly coincides with empirical entropy.</p>
+        <p>It was the same drawback as that of the <a href="../apprendimento/#prova">third-degree curve</a>. The last two questions described two particular cards. The remedy is to stop asking when a group is too small, or else to let the tree grow and then prune the branches that fail when tried on cards kept aside (<a href="{{fonte:murphy1}}">Murphy, § 18.1.3</a>). The second bundle too, for that matter, numbered eight cards, and the judgement drawn from it is equally provisional.</p>
+        <details data-depth="3"><summary>A gain due to chance</summary>
+          <p>Shuffle the names of the eight cards and leave the humidities where they are. With four names on each side there are seventy arrangements. If the best of the seven possible thresholds is chosen for each, the mean gain is 0.325 bits, although the humidity no longer says anything about the station. In sixteen cases out of seventy the gain of 0.549 bits found by the clerk is reached or exceeded. A threshold fixed beforehand at seven notches would give 0.115 on average.</p>
+        {{figura:caso}}
+          <p>Searching too has its price, then, and the price grows with the number of questions tried. Quinlan accepted a question only if a statistical test ruled out, at a very high level of confidence, that the measurement was unrelated to the name (<a href="{{fonte:quinlan1986}}">§ 5</a>).</p>
+        </details>
+        <details data-depth="3"><summary>Two questions silent on their own</summary>
+          <p>Consider four cards with two measurements, humidity and temperature, each of them low or high. Those in which the two measurements agree come from Helion-9, those in which they disagree from Nereide-7. If humidity alone is asked for, one card per station remains in each group and the gain is zero. The same happens with temperature alone. The two answers together are worth a whole bit.</p>
+        {{figura:coppie}}
+          <p>Anyone who chooses each question for its immediate advantage stops before starting. This arrangement will return in the chapter on <a href="../strati/">layers</a>.</p>
         </details>
       </section>
       <section id="gruppi">
-        <h2>If the labels disappear</h2>
-        <p>Six houses lie at kilometres 1, 2, 3, 6, 9 and 10 along a road. Each family uses the nearer of two pickup points. Where should we place them to minimise the sum of squared distances?</p>
-        <p>Other goals would suggest other costs. For total walking distance we would add distances directly. To protect the most remote family we might minimise the largest distance. With squared distances we can use <strong>K-means</strong>.</p>
-        <p><i>K</i> is the number of centres, two here. To see where the means come from, try serving just three houses.</p>
-        <details data-depth="2" open><summary>One pickup point for three houses</summary>
-        <p>For houses at kilometres 1, 2 and 3, a centre at 1 costs 0² + 1² + 2² = 5 km². Moving it to 2 cuts the cost to 1 + 0 + 1 = 2 km².</p>
-        <p>In general, with centre <i>c</i> and assigned positions <i>xᵢ</i>, the cost is the sum of (xᵢ − c)². Its derivative with respect to <i>c</i> is twice the sum of (c − xᵢ). It cancels when the centre coincides with the average.</p>
+        <h2>One digit per temperature</h2>
+        <p>The second bundle bore no names, and nobody recognised the handwriting. It recorded the temperatures at dawn. The director wanted a copy to be kept at the lighthouse, but the line was taken up for most of the night by the protected cards. He allowed a single digit for each temperature.</p>
+        <p>With one digit it is possible to choose between two values agreed beforehand. Whoever receives zero writes the first, whoever receives one writes the second. Every copy will be wrong by a few degrees, and this is Lloyd’s problem. The clerk began with six cards, showing 1, 2, 3, 6, 9 and 10 degrees. He was looking for the two values that make the sum of the squared residuals smallest.</p>
+        <p>The reference values are called <strong>centres</strong>, and the cards that use the same centre form a cluster. No name guides the division. In this case we speak of <strong>unsupervised learning</strong>, and everything depends on the measure by which two temperatures are compared. The square of the residual is a choice. With absolute values the best centre would be the median. If only the largest error counted, the midpoint between the extremes would be preferable.</p>
+        <details data-depth="2" open><summary>One centre for three cards</summary>
+          <p>Let the cards with 1, 2 and 3 degrees use the same centre <i>c</i>. Placed at 1, it gives a sum of squares of 0 + 1 + 4 = 5. Placed at 2, the sum falls to 1 + 0 + 1 = 2. For any position we have</p>
+          <div class="eq">(1 − c)² + (2 − c)² + (3 − c)² = 2 + 3(c − 2)²</div>
+          <p>The minimum lies at the mean, as Legendre had observed for <a href="../apprendimento/#calma">repeated measurements</a>. The first term is the spread of the cards about the mean, the second the penalty for having moved away from it, multiplied by the number of cards. In mechanics the same equality connects the moments of inertia about two parallel axes.</p>
         </details>
+        {{figura:baricentro}}
       </section>
       <section id="centri">
-        <h2>One choice at a time</h2>
-        <p>Given the centres, assign each family to the nearest one. Given the assignments, move each centre to the mean of its group. Repeat.</p>
-        <p>Start at kilometres 1 and 4. The boundary is 2.5. The first two houses go left and the other four go right. The centres move to 1.5 and 7, so the boundary moves to 4.25. The house at kilometre 3 now prefers the other centre.</p>
+        <h2>Two operations in turn</h2>
+        <p>With the centres fixed, every card chooses the nearest. With the clusters fixed, every centre moves to the mean of its own cards. The clerk carried out the two operations in turn, beginning from two values taken almost at random, 1 and 4 degrees. The boundary falls halfway, at 2.5 degrees. The first two cards lie on one side and the other four on the other. The means are 1.5 and 7, and the boundary moves to 4.25. The card with 3 degrees changes cluster.</p>
+        <div class="sheet"><table>
+          <thead><tr><th scope="col">Centres</th><th scope="col">Boundary</th><th scope="col">Cold cluster</th><th scope="col">New centres</th><th scope="col">Sum of squares</th></tr></thead><tbody>
+          <tr><th scope="row">1 and 4</th><td>2.5</td><td>1 and 2</td><td>1.5 and 7</td><td>30.5</td></tr>
+          <tr><th scope="row">1.5 and 7</th><td>4.25</td><td>1, 2 and 3</td><td>2 and 8.33</td><td>10.67</td></tr>
+          <tr><th scope="row">2 and 8.33</th><td>5.17</td><td>1, 2 and 3</td><td>2 and 8.33</td><td>10.67</td></tr>
+          </tbody></table></div>
+        <p class="prompt">Start from 1 and 4 degrees and stop after each assignment, to predict where the centres will move. Repeat from 6 and 10 and compare the two final sums.</p>
         <figure class="panel lab" data-lesson="gruppi">
-          <div class="strip">The two pickup points <span class="position"></span></div>
+          <div class="strip">Two values for six temperatures <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>Start at 1 and 4 km, then at 6 and 10. The final costs are about 10.67 and 14.5 km² respectively. Both solutions are stable. Why do the updates stop? <a href="../#gruppi">Open the standalone lab</a></figcaption>
+          <figcaption>From 1 and 4 degrees the final sum is about 10.67. From 6 and 10 it is 14.5. Both divisions stay put. When the distances are equal the lab chooses the centre on the left. <a href="../#gruppi">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:gruppi}}
-        <details data-depth="3"><summary>Why the cost goes down and where it can stop</summary>
-        <p>Holding the centres still, assigning each point to the nearest separately minimizes each term of the sum. Keeping the assignments fixed, choosing the averages minimizes the cost of each non-empty group. Neither trade increases the cost.</p>
-        <p>With the initial centres 6 and 10, the first four houses form a group of average 3. The other two averaged 9.5. The new frontier is 6.25. No house changes group. To really improve we should allow a centre and assignments to change together.</p>
-        <p>A stable configuration can have a higher cost than another solution. Try several starting points. If a group ends up empty, the algorithm needs a rule for choosing a new centre.</p>
+        <p>At the third attempt no card changes cluster and the procedure stops. At the lighthouse 2 or 8.33 degrees would have been written. The mean of the squared residuals is 1.78, which corresponds to a typical residual of 1.33 degrees. Six digits were enough for the whole bundle, once the two values had been communicated.</p>
+        {{figura:alternanza}}
+        <details data-depth="3"><summary>Why the procedure stops</summary>
+          <p>When every card is assigned to the nearest centre no term of the sum can grow. When every centre moves to the mean, the sum of each cluster reaches its own minimum. Neither operation increases the total, and when something really changes the total goes down, except in the case of ties, for which a rule is fixed. There is a finite number of ways of dividing six cards into two clusters, and one already abandoned cannot come back. Sooner or later the assignments stay put (<a href="{{fonte:mackay}}">MacKay, § 20.1</a>).</p>
+        </details>
+        <details data-depth="3"><summary>One card at a time</summary>
+          <p>If the cards arrive one each evening, the nearest centre can be corrected at once, in the direction of the new temperature.</p>
+          <div class="eq">c′ = c + η (x − c)</div>
+          <p>This is the <a href="../apprendimento/#laboratorio">evening correction</a> applied to the loss (x − c)²/2, whose gradient with respect to <i>c</i> is c − x. If η is taken as the inverse of the number of cards gathered by the cluster, the last included, the centre always coincides with the mean. Let a card with 11 degrees join the cluster of mean 8.33. With η = 1/4 the centre moves to 9, which is the mean of 6, 9, 10 and 11.</p>
+          <p>The same rule describes a layer of competing neurons. The unit whose weights most resemble the input responds, and it alone, sometimes with its neighbours, moves its weights towards the input received (<a href="{{fonte:floreano}}">Floreano and Mattiussi, § 3.7.3</a>).</p>
+        </details>
+      </section>
+      <section id="arresto">
+        <h2>Another stopping place</h2>
+        <p>As a check the clerk began again from 6 and 10 degrees. The boundary is at 8, and four cards fall into the first cluster. The means are 3 and 9.5, the boundary becomes 6.25 and the card with 6 degrees stays where it was. The procedure stops at once, with a sum of 14.5. Every card uses the nearest centre and every centre is the mean of its own cards. The earlier division was better all the same.</p>
+        {{figura:stabili}}
+        <p>Lloyd had constructed examples of the same kind in an appendix to the manuscript. The two conditions are necessary for an arrangement to be the best, and they are not enough to guarantee it. To improve the clerk’s, a centre and a card would have to be moved together, and neither operation taken by itself allows that. In practice the calculation is repeated from several starting points and the lowest sum is kept. Even so, with many cards and several measurements, the certainty of having found the best is usually out of reach (<a href="{{fonte:polyanskiyWu}}">Polyanskiy and Wu, § 24.1.3</a>).</p>
+        <details data-depth="2"><summary>The five possible divisions</summary>
+          <p>With a single measurement the best clusters are made of consecutive cards, since the boundary is a point on the scale. For six cards and two non-empty clusters there are five divisions of this kind.</p>
+          <div class="sheet"><table>
+            <thead><tr><th scope="col">Cards in the cold cluster</th><th scope="col">Sum of squares</th></tr></thead><tbody>
+            <tr><th scope="row">1</th><td>50</td></tr>
+            <tr><th scope="row">2</th><td>30.5</td></tr>
+            <tr><th scope="row">3</th><td>10.67</td></tr>
+            <tr><th scope="row">4</th><td>14.5</td></tr>
+            <tr><th scope="row">5</th><td>42.8</td></tr>
+            </tbody></table></div>
+          <p>Here, then, we can state that 10.67 is the minimum. The second stable arrangement has a lower sum just one card away, and the procedure has no means of reaching it.</p>
+        </details>
+      </section>
+      <section id="quanti">
+        <h2>How many values to keep</h2>
+        <p>On seeing the result, the director asked how much a more faithful copy would cost. The clerk repeated the calculation with a growing number of centres, looking each time for the best division.</p>
+        <div class="sheet"><table>
+          <thead><tr><th scope="col">Centres</th><th scope="col">Clusters</th><th scope="col">Sum of squares</th><th scope="col">Digits per card</th></tr></thead><tbody>
+          <tr><th scope="row">1</th><td>All together</td><td>70.83</td><td>0</td></tr>
+          <tr><th scope="row">2</th><td>1 2 3 · 6 9 10</td><td>10.67</td><td>1</td></tr>
+          <tr><th scope="row">3</th><td>1 2 3 · 6 · 9 10</td><td>2.5</td><td>1.459</td></tr>
+          <tr><th scope="row">4</th><td>1 · 2 3 · 6 · 9 10</td><td>1</td><td>1.918</td></tr>
+          <tr><th scope="row">5</th><td>1 · 2 · 3 · 6 · 9 10</td><td>0.5</td><td>2.252</td></tr>
+          <tr><th scope="row">6</th><td>One for each</td><td>0</td><td>2.585</td></tr>
+          </tbody></table></div>
+        <p>The digits in the last column are the entropy of the clusters. A code suited to their frequencies comes as close to it as we like, provided the cards are sent <a href="../compressione/#mesi">in blocks</a>. The sum of squares decreases with every centre added and vanishes when each temperature has its own.</p>
+        {{figura:scala}}
+        <p>Keeping some cards aside, an effective remedy against the overgrown tree, is of little help here. The more closely the centres are packed, the easier it is for a new temperature to find one nearby, and the error usually falls on cards never seen before as well (<a href="{{fonte:murphy1}}">Murphy, § 21.3.7.1</a>). The number of centres has to be settled on other grounds. For the copy at the lighthouse the line provided them. Passing from two values to three costs 0.459 more digits per card, and the sum falls to less than a quarter. The director accepted the third value and refused the fourth.</p>
+        <details data-depth="3"><summary>The levels for a bell curve</summary>
+          <p>Lloyd calculated the levels for a signal distributed according to <a href="../apprendimento/#unita">Gauss’s bell curve</a>, with power equal to one. Applying the two conditions in turn, we recover his numbers.</p>
+          <div class="sheet"><table>
+            <thead><tr><th scope="col">Levels</th><th scope="col">Digits</th><th scope="col">Positive levels</th><th scope="col">Noise</th></tr></thead><tbody>
+            <tr><th scope="row">2</th><td>1</td><td>0.798</td><td>0.3634</td></tr>
+            <tr><th scope="row">4</th><td>2</td><td>0.453 and 1.510</td><td>0.1175</td></tr>
+            <tr><th scope="row">8</th><td>3</td><td>0.245, 0.756, 1.344 and 2.152</td><td>0.0345</td></tr>
+            </tbody></table></div>
+          <p>The levels are more closely spaced where the signal is found more often. Each added digit divides the noise by about three, and the divisor grows towards four when the levels become numerous. This is the rule of six decibels per bit, valid only in that limit (<a href="{{fonte:polyanskiyWu}}">Polyanskiy and Wu, § 24.1.1</a>).</p>
         </details>
       </section>
       <section id="confronto">
-        <h2>What structure did you discover?</h2>
-        <p>The tree used labels to choose a threshold. The two pickup points came from positions and a choice of distance. A cluster need not correspond to a category we want to predict.</p>
-        <p>To describe a house, send the index of its centre and then the signed offset from that centre. If small offsets are common, a suitable code can describe them cheaply. The centre coordinates and measurement precision must also be specified. A cost in km² alone does not determine a length in bits.</p>
-        <p>Describe the house at kilometre 3 with centres at 2 and 8⅓. Send just “first centre” and the receiver reconstructs 2, one kilometre off. To recover 3 exactly, also send the offset +1. The centres form a shared dictionary, like the <a href="../compressione/#regola">rules for the lamps</a>. Sending just the index gives lossy compression.</p>
+        <h2>The names of the groups</h2>
+        <p>To send the temperatures it had been enough to call the clusters first and second. The clerk was tempted to go further. The nights at Helion-9 are cold and those at Nereide-7 tempered by the sea, and the two centres seemed to be waiting for the names of the two stations. Nothing in the calculation, however, authorised it. The centres had been chosen to reduce a residual, and two would have been found even in six temperatures from the same station.</p>
+        <p>A few days later a keeper from Vesper-3, passing through the archive, recognised his own hand in the card with 6 degrees. With three centres that card did in fact form a cluster by itself. But the division into four had a smaller sum still, and separated two cards written in all probability by the same person. The sum of squares could not have said which of the two matched the history of the cards.</p>
+        <p>A cluster may serve to predict, to send or to discover an origin, and the same division is seldom good for all three purposes. For sending, the judgement is clear. Whoever receives the digit of the first centre writes 2 for the card with 3 degrees as well. To restore its exact value the residual, +1, must be sent. The centres are a table shared by writer and reader, and whoever sends only the index accepts the loss of the rest.</p>
+        <details data-depth="3"><summary>Membership measured in bits</summary>
+          <p>The card with 6 degrees and the one with 10 are both assigned to the centre 8.33, with the same assurance. It is possible to be more cautious. Place a bell curve around each centre, of the same width for both and with σ² = 1.78, and consider the two clusters equally frequent. The weight of evidence in favour of the mild cluster is</p>
+          <div class="eq">[(6 − 2)² − (6 − 8.33)²] / (2σ² ln 2) ≈ 4.28</div>
+          <p>That is 4.28 bits, equal to a probability of 95.1%. For the card with 3 degrees the weight is 11.14 bits in the opposite direction. If every card contributes to the means in proportion to these probabilities, the result is a gradual version of K-means (<a href="{{fonte:mackay}}">MacKay, § 20.2</a>). With narrower and narrower bells the probabilities tend to zero and to one, and we return to clear-cut assignments.</p>
+        </details>
+        <p>The tree had had a name for every card, the centres none. An intermediate case was now arising at the lighthouse. At the end of the day it was known whether a prediction had been right, but nobody indicated which distinctions it would have been best to make along the way. The director wished to know whether a machine could form them by itself, correcting them from the final error. This is the problem of the next chapter.</p>
       </section>
       <section id="verifica">
-        <h2>Test the ideas</h2>
-        <p>Explain your reasoning before choosing an answer. If you get stuck, use the hint or open the worked solution.</p>
-        <div class="quiz" data-hint="Are you uncertain about the label of an element already in the leaf?">
-          <h3>Basic · A pure leaf</h3>
-          <p>One leaf contains only pears. How much is the entropy of the class observed in the leaf worth?</p>
-          <div class="tools js"><button data-ok>0 bits</button><button>1 bit</button><button>Depends on the number of pears</button></div>
+        <h2>Exercises on the cards</h2>
+        <div class="quiz" data-hint="Weight each group by the number of its cards.">
+          <h3>I. Two unequal groups</h3>
+          <p>A question leaves two cards in a group of zero entropy and six in a group of entropy 0.650 bits. What is the mean uncertainty?</p>
+          <div class="tools js"><button>0.325</button><button data-ok>0.4875</button><button>0.650</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Worked solution</summary><p>Every fruit in the leaf has the same label. Its empirical probability is one and its surprise is zero.</p></details>
+          <details><summary>Worked solution</summary><p>The mean is (2 · 0 + 6 · 0.650)/8 = 0.4875 bits. The value 0.325 would come from giving the two groups the same weight, as if they received the same number of cards.</p></details>
         </div>
-        <div class="quiz" data-hint="Weigh the branches for how many fruits they contain.">
-          <h3>Intermediate · Branch weights</h3>
-          <p>A branch with three fruits has zero entropy. The other with five has entropy 0.722. How much is the average worth?</p>
-          <div class="tools js"><button>0.361</button><button data-ok>About 0.451</button><button>0.722</button></div>
+        <div class="quiz" data-hint="Compare the two thresholds on the second bundle.">
+          <h3>II. The threshold at eight notches</h3>
+          <p>In the second bundle the cards up to 7 notches are from Helion-9 and the others from Nereide-7. How many errors does the threshold at 8 notches make there?</p>
+          <div class="tools js"><button>None</button><button data-ok>One</button><button>Two</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Worked solution</summary><p>The average is (3 × 0 + 5 × 0.722) / 8. A simple average of the two numbers would implicitly give the same frequency to the branches.</p></details>
+          <details><summary>Worked solution</summary><p>The card with 8 notches is from Nereide-7 and is assigned to Helion-9. On the first bundle too the same threshold misplaced one card, the one with 7. This can be checked with the <a href="#ramo">slider</a>.</p></details>
         </div>
-        <div class="quiz" data-hint="It zeroes in on the sum of the residuals with sign.">
-          <h3>Intermediate · A single centre</h3>
-          <p>Where would you put one pickup point for houses at kilometres 3, 6 and 9 under squared distance?</p>
-          <div class="tools js"><button>3 km</button><button data-ok>6 km</button><button>9 km</button></div>
+        <div class="quiz" data-hint="The best centre makes the residuals add up to zero.">
+          <h3>III. A single value</h3>
+          <p>Which value makes the sum of squares smallest for the temperatures 2, 3 and 7?</p>
+          <div class="tools js"><button>3</button><button data-ok>4</button><button>4.5</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Worked solution</summary><p>The average is 18/3 = 6. The cost is 9 + 0 + 9 = 18 km² and increases in both directions.</p></details>
+          <details><summary>Worked solution</summary><p>The mean is 12/3 = 4 and the sum of squares is 4 + 1 + 9 = 14. The value 3 is the median, and makes the sum of absolute values smallest. The value 4.5 is the midpoint between the extremes. See again the <a href="#gruppi">choice of criterion</a>.</p></details>
         </div>
-        <div class="quiz" data-hint="Just an example with a lower cost.">
-          <h3>Advanced · A stable result</h3>
-          <p>Two initializations end with costs 10.67 and 14.5. What can we conclude?</p>
-          <div class="tools js"><button>The two costs are equivalent</button><button>Both are global minima</button><button data-ok>The second is suboptimal</button></div>
+        <div class="quiz" data-hint="Remember what happens when any centre is added.">
+          <h3>IV. A lower sum</h3>
+          <p>Passing from two centres to three, the sum falls from 10.67 to 2.5. What can be concluded?</p>
+          <div class="tools js"><button>There were three stations</button><button data-ok>The copy with three values is more faithful</button><button>Three is the best number</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Worked solution</summary><p>The first solution proves that the second is suboptimal. To prove that the first is best, we would have to rule out every better solution.</p></details>
+          <details><summary>Worked solution</summary><p>The sum measures how faithful the copy is, and it falls with every centre added. That there were three stations was learnt from a <a href="#confronto">keeper</a>. The right number depends on the price of the digits.</p></details>
         </div>
         <div class="row js"><output id="score">0 of 4 solved</output><button id="retry">Retry exercises</button></div>
       </section>
       <section id="letture">
-        <h2>Further reading</h2>
-        <p>A useful split depends on what you want to predict or encode. Next we will learn intermediate representations from errors in a neural network.</p>
+        <h2>A problem and the sources</h2>
         <div class="bridge">
-          <h3>Further challenge</h3>
-          <p>Two pure leaves contain one observation each. Is future classification certain?</p>
-          <details><summary>Check your reasoning</summary><p>Empirical entropy is zero, yet one new case can contradict the rule. Compare the threshold choice with Murphy’s discussion of trees.</p></details>
-          <p><a href="../mathematica/#voce-margine">Glossary entry</a> · <a href="../confini/">Forests and boosting</a></p>
+          <h3>Four dawns at Vesper-3</h3>
+          <p>The temperatures are 0, 2, 4 and 9 degrees, and two values are available. Starting from the centres 0 and 2, establish where the procedure stops. Then look for a division with a lower sum.</p>
+          <details><summary>Compare your reasoning</summary><p>The first boundary is at 1 and separates the card with 0 degrees from the others. The centres become 0 and 5, the boundary 2.5, and the card with 2 also passes into the first cluster. The means are 1 and 6.5, the boundary is 3.75 and nothing changes any more. The sum is 2 + 12.5 = 14.5. If the card with 9 degrees is left on its own the centres are 2 and 9 and the sum is 4 + 0 + 4 = 8. This division too stays put, with the boundary at 5.5.</p></details>
+          <p><a href="../mathematica/#voce-mutua">Glossary entry</a> · <a href="../confini/">Forests and boosting</a></p>
         </div>
+        <h3>Historical notes and further reading</h3>
+        <p>Lloyd’s manuscript bears in the laboratory’s records the date of 31 July 1957 and was printed almost unchanged in 1982. For its relations with the work of Steinhaus, Forgy and MacQueen we have followed the reconstruction by Hans-Hermann Bock. The idea had already been put forward by Hugo Steinhaus in 1956, for dividing a solid body into parts. The two bundles of cards, the keepers and the readings are constructions of Eidra, with numbers chosen to keep the arithmetic easy.</p>
         <ul class="sources">
-          <li><a href="{{fonte:mackay}}">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Chapters 8, 20 and 22. Information, grouping and maximum likelihood.</li>
-          <li><a href="{{fonte:murphy1}}">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. §§ 6.3, 18.1 and 21.3. Mutual information, trees and K-means.</li>
-          <li><a href="{{fonte:murphy2}}">K. P. Murphy · <i>Probabilistic Machine Learning, Advanced Topics</i></a>. §§ 5.3 and 28.2. Statistical dependence and mixture models.</li>
+          <li><a href="{{fonte:lloyd1982}}">S. P. Lloyd · <i>Least Squares Quantization in PCM</i> (1957, printed in 1982)</a>. Sections IV, V and VI on the two conditions and the methods, appendix B on arrangements that are stable and not optimal.</li>
+          <li><a href="{{fonte:quinlan1986}}">J. R. Quinlan · <i>Induction of Decision Trees</i> (1986)</a>. Section 4 on information gain, section 5 on noise.</li>
+          <li><a href="{{fonte:bock2008}}">H.-H. Bock · <i>Origins and Extensions of the k-Means Algorithm in Cluster Analysis</i> (2008)</a>. Section 3 on the history of the procedure.</li>
+          <li><a href="{{fonte:mackay}}">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Chapter 20 on the purposes of clustering, § 20.1 on K-means, § 20.2 on the gradual version.</li>
+          <li><a href="{{fonte:polyanskiyWu}}">Y. Polyanskiy, Y. Wu · <i>Information Theory: From Coding to Learning</i></a>. § 24.1 on quantisation and Lloyd’s algorithm.</li>
+          <li><a href="{{fonte:murphy1}}">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. § 18.1 on trees, § 21.3 on K-means, § 21.3.7 on the number of centres.</li>
+          <li><a href="{{fonte:murphy2}}">K. P. Murphy · <i>Probabilistic Machine Learning, Advanced Topics</i></a>. § 28.2 on mixture models.</li>
+          <li><a href="{{fonte:floreano}}">D. Floreano, C. Mattiussi · <i>Bio-Inspired Artificial Intelligence</i> (2008)</a>. § 3.7.3 on competing neurons.</li>
         </ul>
         <p><a href="#inizio">Back to the top</a> · <a href="../#libro">Book contents</a></p>
         <nav class="step-nav" aria-label="Chapters"><a href="../apprendimento/">05 · Learning from mistakes</a><a class="button primary" href="../generazione/">07 · From neurons to sequences</a></nav>

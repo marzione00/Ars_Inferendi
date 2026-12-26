@@ -10,7 +10,6 @@ import {
   dim,
   t,
   line,
-  oval,
   repeat,
   rect,
   label,
@@ -80,52 +79,6 @@ function repetition() {
         );
       })
       .join('') + label(454, 36, t('Inversione', 'Flip'), amber, 19)
-  );
-}
-function fruit() {
-  return (
-    repeat(8, (i) => {
-      const x = 74 + i * 82,
-        pear = [3, 5, 6, 7].includes(i),
-        y = 135 - i * 2;
-      const c = pear ? amber : ice;
-      return (
-        oval(x, 164, 29, 6, ink, dim) +
-        (pear
-          ? `<path d="M${x} ${y - 38} c-15 0 -12 22 -21 33 c-22 33 60 41 43 2 c-10 -16 -8 -35 -22 -35Z" fill="${bronze}" stroke="${amber}" stroke-width="2"/>`
-          : oval(x, y, 25, 24, sea, ice, 2)) +
-        line(
-          [
-            [x - 1, y - (pear ? 34 : 22)],
-            [x + 5, y - 49],
-          ],
-          c,
-          3,
-        ) +
-        oval(x + 11, y - 44, 10, 4, sea, ice) +
-        line(
-          [
-            [x - 14, y - 6],
-            [x - 17, y + 2],
-            [x - 13, y + 10],
-          ],
-          c,
-          1.4,
-        ) +
-        label(x, 207, i + 4, c)
-      );
-    }) +
-    line(
-      [
-        [278, 43],
-        [278, 220],
-      ],
-      amber,
-      2,
-      'stroke-dasharray="4 5"',
-    ) +
-    label(157, 49, '≤ 6 cm', paper) +
-    label(481, 49, '> 6 cm', paper)
   );
 }
 function relay() {
@@ -343,17 +296,6 @@ export const chapters = {
       'The two unchanged copies allow the receiver to recover the transmitted bit by majority vote.',
     ),
     repetition,
-  ),
-  frutti: figure(
-    t(
-      'Otto frutti ordinati per lunghezza, con la soglia posta dopo la terza mela.',
-      'Eight fruits ordered by length, with the threshold after the third apple.',
-    ),
-    t(
-      'A sinistra della soglia si trovano soltanto mele. Fra i cinque frutti più lunghi resta una mela, distinguibile dalle pere per il profilo e il colore.',
-      'Only apples lie on the left. The longer group still contains an apple, distinguished by shape and colour.',
-    ),
-    fruit,
   ),
   serra: figure(
     t(

@@ -3,6 +3,7 @@ import { chronicle } from './mneme.mjs';
 import { vaults } from './deposito.mjs';
 import { beacons } from './faro.mjs';
 import { winds } from './vento.mjs';
+import { centres } from './centri.mjs';
 import { physics } from './fisica.mjs';
 import assert from 'node:assert/strict';
 import { escape } from '../../assets/solidi.js';
@@ -17,6 +18,7 @@ export const plates = {
   ...vaults,
   ...beacons,
   ...winds,
+  ...centres,
   ...first,
   ...physics,
   ...chapters,

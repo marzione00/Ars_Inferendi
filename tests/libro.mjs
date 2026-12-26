@@ -83,7 +83,7 @@ for (let i = 0; i <= 100; i++) {
 }
 near(loss(1), 8);
 near(loss(3), 0);
-assert.match(demos.strutture.show(7).calc, /primo cesto 2 · Sul nuovo 0/);
+assert.match(demos.strutture.show(7).calc, /primo fascio 2 · Sul secondo 0/);
 const e = 1e-5;
 const gradients = [
   (cost(1 + e, -1) - cost(1 - e, -1)) / (2 * e),

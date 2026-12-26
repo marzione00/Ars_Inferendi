@@ -1,15 +1,15 @@
-<meta name="description" content="Due gruppi ben separati sono anche due buone classi? Un fruttivendolo conosce il nome di ogni frutto. Un corriere conosce soltanto la posizione delle case. Entrambi cercano una divisione, ma hanno ragioni diverse per preferirne una.">
+<meta name="description" content="Schede d’archivio senza provenienza. Dai livelli di Lloyd al guadagno di informazione, all’albero di decisione, a K-means e al numero di valori che conviene tenere.">
 <header class="cover">
     <div>
       <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; Capitolo 06</p>
       <h1>Dividere<br><em>e raggruppare</em></h1>
-      <p class="ask">Due gruppi ben separati sono anche due buone classi?</p>
-      <p class="lead">Un fruttivendolo conosce il nome di ogni frutto. Un corriere conosce soltanto la posizione delle case. Entrambi cercano una divisione, ma hanno ragioni diverse per preferirne una.</p>
+      <p class="ask">Gli annali di Mneme · Le schede senza nome</p>
+      <p class="lead">Dietro uno scaffale dell’archivio si trovarono due fasci di schede con le misure e senza la stazione. Di uno i guardiani più anziani riconobbero la scrittura. Dell’altro nessuno seppe dire nulla, e il direttore chiese che fosse spedito ugualmente.</p>
       <div class="tools"><a class="button primary" href="#lettura">Inizia a leggere</a><a class="button" href="#laboratorio">Vai al laboratorio</a></div>
     </div>
     <figure class="clima">
-      <img src="tavola.svg" width="640" height="286" alt="Tre mele a sinistra della soglia di sei centimetri, quattro pere e una mela a destra. Sul viale sei case si dividono fra due punti di ritiro.">
-      <figcaption><div><strong>Albero</strong><span>Quanto rivela una domanda?</span></div><div><strong>K-means</strong><span>Quanto distano i centri?</span></div></figcaption>
+      <img src="tavola.svg" width="640" height="286" alt="Otto schede in fila, tre color ambra prima di un cancelletto e una dopo, con quattro azzurre. Accanto, sei schede su una scala graduata con due segnali.">
+      <figcaption><div><strong>Albero</strong><span>Schede con un nome</span></div><div><strong>K-means</strong><span>Schede senza nome</span></div></figcaption>
     </figure>
   </header>
   <div class="reading-grid">
@@ -17,14 +17,17 @@
       <details class="index" open>
         <summary><span class="long-title">In questo capitolo</span><span class="short-title">Indice</span></summary>
         <nav aria-label="Indice">
-          <a href="#lettura">Il cesto e il viale</a>
-          <a href="#domanda">Quale domanda vale di più?</a>
-          <a href="#guadagno">Il guadagno di informazione</a>
+          <a href="#lettura">I livelli di Lloyd</a>
+          <a href="#domanda">Otto schede riconosciute</a>
+          <a href="#guadagno">Il guadagno di una domanda</a>
           <a href="#laboratorio">Un albero con due foglie</a>
-          <a href="#gruppi">Se scompaiono i cartellini</a>
-          <a href="#centri">Una scelta alla volta</a>
-          <a href="#confronto">Quale struttura hai scoperto?</a>
-          <a href="#verifica">Metti alla prova le idee</a>
+          <a href="#ramo">Le domande successive</a>
+          <a href="#gruppi">Una cifra per temperatura</a>
+          <a href="#centri">Due operazioni a turno</a>
+          <a href="#arresto">Un altro punto d’arresto</a>
+          <a href="#quanti">Quanti valori tenere</a>
+          <a href="#confronto">Il nome dei gruppi</a>
+          <a href="#verifica">Esercizi</a>
           <a href="../mathematica/">Mathematica</a>
           <a href="../mathematica/#glossario">Glossario</a>
           <a href="#letture">Per approfondire</a>
@@ -36,137 +39,226 @@
       <noscript><p>Puoi leggere il testo, le formule e le soluzioni anche senza JavaScript. Per muovere i diagrammi e avviare gli esperimenti, attivalo nel browser.</p></noscript>
 
       <section id="lettura">
-        <h2>Il cesto e il viale</h2>
-        <p>Su un nastro scorrono otto frutti. Per ciascuno hai misurato la lunghezza e qualcuno ha scritto su un cartellino «mela» oppure «pera». Domani dovrai classificare frutti senza cartellino usando soltanto il righello. Oggi puoi ancora controllare se le tue decisioni sarebbero corrette.</p>
-        <p>Nel pomeriggio il problema cambia. Devi servire sei case lungo una strada e hai spazio per due punti di ritiro. Conosci la posizione delle famiglie, ma nessuno ha stabilito quali dovrebbero appartenere al primo gruppo e quali al secondo. Sarai tu a proporre una suddivisione.</p>
-        <p>Nel cesto abbiamo un esempio di <strong>apprendimento supervisionato</strong>. C’è una risposta nota, detta etichetta, che guida la scelta della regola. Sul viale abbiamo un problema di <strong>apprendimento non supervisionato</strong>. Per decidere se una soluzione è buona dobbiamo esplicitare che cosa intendiamo per vicinanza.</p>
-        <p>Cominciamo dal nastro. In ordine di lunghezza, i frutti sono tre mele, una pera, una mela e tre pere. Le lunghezze crescono di un centimetro alla volta, da quattro a undici. C’è un piccolo intruso in ciascuna delle due metà.</p>
+        <h2>I livelli di Lloyd</h2>
+        <p>Nell’estate del 1957 circolava ai laboratori Bell un manoscritto di Stuart P. Lloyd sulla trasmissione dei segnali in cifre. Nella modulazione a impulsi codificati la tensione di un segnale telefonico viene misurata a intervalli regolari. In luogo del valore esatto si spedisce uno fra pochi livelli stabiliti in anticipo, e con quei livelli il ricevitore ricompone il segnale. Fra l’originale e la copia rimane una differenza, che si comporta come un rumore.</p>
+        {{figura:quanti}}
+        <p>Assegnato il numero dei livelli, occorreva disporli in modo che la potenza media del rumore fosse la minore possibile. Lloyd separò la questione in due parti. Se i livelli sono già scelti, ogni tensione va attribuita al più vicino, e il confine fra due livelli cade a metà strada. Se sono già scelti i confini, il livello migliore di ciascun intervallo è il suo baricentro. Per dimostrarlo egli trattò la probabilità come una massa distribuita lungo l’asse delle tensioni e il rumore come un momento d’inerzia.</p>
+        <p>Le due condizioni si rincorrono, perché spostando i livelli si spostano i confini. Uno dei metodi proposti consisteva nell’applicarle a turno. Il lavoro fu stampato soltanto nel 1982, con una nota in cui l’autore spiegava che i calcoli numerici non erano mai stati condotti a termine. Nel frattempo il procedimento era stato ritrovato da altri per dividere in gruppi osservazioni di ogni genere. Nel 1967 James MacQueen aveva dato a una sua variante il nome di K-means, rimasto poi all’intera famiglia.</p>
+        <p>Il contabile di Mneme incontrò le due parti della questione in due fasci di schede. Nel primo il confine si poteva scegliere con l’aiuto dei nomi. Nel secondo i nomi mancavano.</p>
       </section>
       <section id="domanda">
-        <h2>Quale domanda vale di più?</h2>
-        <p>Pesca un frutto a caso fra gli otto. Prima di misurarlo, mela e pera sono equiprobabili. Ti manca un bit per conoscere la classe. Ora hai il permesso di porre una sola domanda a risposta sì o no.</p>
-        <p>Una proposta naturale è «misura al massimo sette centimetri?». La domanda taglia il nastro a metà. Se la risposta è sì, fra i quattro frutti corti trovi tre mele e una pera. Se la risposta è no, fra i quattro lunghi trovi una mela e tre pere.</p>
-        {{figura:frutti}}
-        <p>Prova ora «misura al massimo sei centimetri?». La domanda divide i frutti in modo meno equilibrato, ma quando la risposta è sì sai con certezza di avere una mela. In caso contrario restano quattro pere e una mela.</p>
+        <h2>Otto schede riconosciute</h2>
+        <p>Il primo fascio conteneva otto schede. Ciascuna riportava l’umidità dell’alba, letta su un igrometro a capello e annotata in tacche da zero a dodici. I guardiani più anziani ne esaminarono la scrittura e seppero dire di ognuna se provenisse da Helion-9 o da Nereide-7.</p>
         <div class="sheet"><table>
-          <tr><th scope="col">Soglia</th><th scope="col">Fino alla soglia</th><th scope="col">Oltre la soglia</th></tr>
-          <tr><th scope="row">6 cm</th><td>3 mele, 0 pere</td><td>1 mela, 4 pere</td></tr>
-          <tr><th scope="row">7 cm</th><td>3 mele, 1 pera</td><td>1 mela, 3 pere</td></tr>
-          <tr><th scope="row">8 cm</th><td>4 mele, 1 pera</td><td>0 mele, 3 pere</td></tr>
-        </table></div>
-        <p>La prima domanda era perfettamente bilanciata rispetto al numero di oggetti. La seconda può dirti di più sul loro nome. Per confrontarle dobbiamo capire quanta incertezza sulla <strong>classe</strong> rimane in media dopo la risposta.</p>
+          <thead><tr><th scope="col">Umidità, in tacche</th><th scope="col">Stazione</th></tr></thead><tbody>
+          <tr><th scope="row">4, 5 e 6</th><td>Helion-9</td></tr>
+          <tr><th scope="row">7</th><td>Nereide-7</td></tr>
+          <tr><th scope="row">8</th><td>Helion-9</td></tr>
+          <tr><th scope="row">9, 10 e 11</th><td>Nereide-7</td></tr>
+          </tbody></table></div>
+        <p>A Helion-9 non piove quasi mai, e le sue schede si raccolgono fra i valori bassi. Quelle di Nereide-7, che sta sul mare, fra gli alti. La scheda con sette tacche e quella con otto si trovano tuttavia dalla parte sbagliata. Altri fasci sarebbero forse emersi dai magazzini quando i vecchi guardiani non ci fossero più stati. Conveniva ricavare dalle otto schede una regola che si servisse della sola umidità.</p>
+        <p>Quando una risposta nota guida la scelta della regola si parla di <strong>apprendimento supervisionato</strong>, e la risposta prende il nome di etichetta. La retta tracciata per il <a href="../apprendimento/#registro">vento</a> ne era già un esempio, con un conteggio al posto del nome. Il contabile pensò a una domanda sola, se l’umidità superasse o no una certa soglia. Restava da decidere quale soglia adottare.</p>
+        {{figura:soglie}}
+        <p>La soglia di sette tacche divide il fascio in due metà uguali. Quella di sei lo divide in tre e cinque, e nella parte bassa lascia soltanto schede di Helion-9. Badando al numero delle schede si preferirebbe la prima. Ma lo scopo era di conoscere il nome della stazione, e occorreva misurare quanto ne restasse ignoto dopo la risposta.</p>
       </section>
       <section id="guadagno">
-        <h2>Il guadagno di informazione</h2>
-        <p>Immagina che ogni risposta apra un cassetto. Dentro il primo ci sono tre mele. La sorpresa del cartellino è zero. Dentro il secondo trovi una mela ogni cinque frutti e quattro pere. Per quanto un ramo sia facile, conta anche quante volte lo visiterai.</p>
-        <p>Il <strong>guadagno di informazione</strong> è l’entropia iniziale delle classi meno la media delle entropie nei due rami. I pesi di questa media sono le frazioni di frutti che seguono ciascun percorso.</p>
-        <div class="formula-box"><div class="eq"><button type="button" data-term="Riduzione media dell’incertezza sul cartellino, in bit per frutto.">G</button> = <button type="button" data-term="Entropia della classe prima della misura. Qui ci sono quattro mele e quattro pere.">H(Y)</button> − <button type="button" data-term="Incertezza media sulla classe dopo aver conosciuto la risposta R alla domanda.">H(Y ∣ R)</button></div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
-        <p>È la stessa informazione mutua che abbiamo usato per la spia del motore. Qui stimiamo la distribuzione contando gli esempi disponibili. Il numero che otteniamo misura quanto la domanda ci aiuta su questi otto frutti.</p>
-        <details data-depth="2" open><summary>Confronto fra sei e sette centimetri</summary>
-        <p>Alla soglia di sei centimetri il ramo sinistro ha entropia zero. In quello destro la quota di mele è 1/5. La sua entropia è circa 0,722 bit. Usiamo il ramo destro in cinque casi su otto.</p>
-        <div class="eq">H(dopo) = (3/8) × 0 + (5/8) × 0,722 ≈ 0,451<br>G(6) ≈ 1 − 0,451 = 0,549 bit</div>
-        <p>Alla soglia di sette centimetri i due rami hanno proporzioni speculari, un quarto e tre quarti. L’entropia di ciascuno è circa 0,811 bit. La media resta 0,811 e il guadagno si ferma a 0,189 bit.</p>
+        <h2>Il guadagno di una domanda</h2>
+        <p>Prima che si legga l’umidità le due stazioni sono alla pari, e il nome vale un bit. Dopo la risposta la scheda appartiene a uno dei due gruppi, e l’incertezza rimasta è l’entropia dei nomi in quel gruppo. Se ne fa la media, contando ogni gruppo in proporzione alle schede che vi finiscono. La differenza si chiama <strong>guadagno di informazione</strong>.</p>
+        <div class="formula-box"><div class="eq"><button type="button" data-term="Riduzione media dell’incertezza sulla stazione, in bit per scheda.">G</button> = <button type="button" data-term="Entropia dei nomi prima della domanda. Con quattro schede per stazione vale un bit.">H(Y)</button> − <button type="button" data-term="Incertezza media sul nome dopo aver ricevuto la risposta R.">H(Y ∣ R)</button></div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
+        <p>È l’<a href="../informazione/#canale">informazione mutua</a> fra la risposta e il nome, calcolata sulle frequenze del fascio. John Ross Quinlan la mise a fondamento del programma ID3, nato da un problema di scacchi. Si trattava di riconoscere, in un finale di torre contro cavallo, le posizioni in cui il cavallo perde entro un numero stabilito di mosse (<a href="{{fonte:quinlan1986}}">Quinlan, 1986</a>).</p>
+        <details data-depth="2" open><summary>Il confronto fra sei e sette tacche</summary>
+          <p>Con la soglia a sei il gruppo basso ha entropia nulla. Nell’altro le schede di Helion-9 sono una su cinque e l’entropia è 0,722 bit. Vi cadono cinque schede su otto.</p>
+          <div class="eq">G(6) = 1 − (3/8) · 0 − (5/8) · 0,722 ≈ 0,549<br>G(7) = 1 − 0,811 ≈ 0,189</div>
+          <p>Con la soglia a sette i due gruppi hanno proporzioni speculari, tre a uno e uno a tre, e la medesima entropia di 0,811 bit. La divisione più equilibrata rende circa un terzo dell’altra.</p>
+          <p>Altri programmi usano in luogo dell’entropia l’indice di Gini, cioè la probabilità che due schede estratte dallo stesso gruppo, rimettendo la prima al suo posto, portino nomi diversi. Per le soglie di questo fascio la graduatoria è la stessa.</p>
         </details>
+        {{figura:guadagni}}
       </section>
       <section id="laboratorio">
         <h2>Un albero con due foglie</h2>
-        <p class="prompt">Fai avanzare il diagramma fino al guadagno. Muovi la soglia di un centimetro per volta. Cerca due tagli diversi con lo stesso guadagno massimo e verifica se commettono lo stesso errore.</p>
+        <p class="prompt">Avanza fino al guadagno con la soglia a sei tacche, poi sposta la soglia di una tacca per volta. Due soglie diverse danno lo stesso guadagno massimo. Individua la scheda che ciascuna attribuisce alla stazione sbagliata.</p>
         <figure class="panel lab" data-lesson="alberi">
-          <div class="strip">La domanda sul nastro <span class="position"></span></div>
+          <div class="strip">Otto schede e una soglia <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>Le soglie di 6 e 8 cm danno entrambe circa 0,549 bit. Se ogni ramo sceglie la classe più comune, a 6 cm sbagli la mela lunga 8. A 8 cm sbagli la pera lunga 7. <a href="../#alberi">Apri il laboratorio separato</a></figcaption>
+          <figcaption>Le soglie di 6 e di 8 tacche danno entrambe circa 0,549 bit. Se ogni gruppo prende il nome più frequente, la prima sbaglia la scheda con 8 tacche e la seconda quella con 7. <a href="../#alberi">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:alberi}}
-        <p>La domanda iniziale è la <strong>radice</strong> di un albero. Le sue risposte aprono due rami. Se ci fermiamo subito, le due estremità sono le <strong>foglie</strong> e contengono le previsioni. Possiamo anche porre una seconda domanda soltanto ai frutti che superano sei centimetri.</p>
-        <p>Per esempio, dividi quel ramo a otto centimetri. Oltre otto trovi solo pere. Fra sette e otto rimangono una pera e una mela. Con un ultimo taglio puoi classificare perfettamente il cesto di oggi. Prima di installare la macchina sul nastro, però, vorrai vederla lavorare sui frutti di domani.</p>
+        <p>Il disegno di una domanda con le sue conseguenze somiglia a un albero rovesciato. La prima domanda ne è la <strong>radice</strong>, le risposte sono i rami. Dove si smette di domandare si trova una <strong>foglia</strong>, e lì si scrive la previsione. Oltre al nome più frequente conviene annotarvi le proporzioni. Una foglia con quattro schede su cinque di Nereide-7 dichiara una fiducia dell’80%, come facevano gli impiegati con le <a href="../apprendimento/#colore">schede salve</a>.</p>
+        <details data-depth="3"><summary>Il guadagno come risparmio in bit</summary>
+          <p>Si faccia dichiarare a ogni foglia, come probabilità, la frequenza dei nomi che contiene. La sorpresa media delle schede di quella foglia coincide allora con la sua entropia, e la media su tutto il fascio con l’incertezza che resta dopo la domanda. Il guadagno è quindi il risparmio, in bit per scheda, rispetto a chi conosca soltanto la frequenza complessiva delle due stazioni.</p>
+          <p>Il conto vale per le schede usate nella scelta. Una foglia che contenga soltanto Helion-9 darebbe probabilità nulla a Nereide-7, e una nuova scheda di quella stazione avrebbe costo infinito. Vi si rimedia come nei <a href="../compressione/#prova">taccuini</a>, aggiungendo a ogni nome una frazione di conteggio.</p>
+        </details>
+      </section>
+      <section id="ramo">
+        <h2>Le domande successive</h2>
+        <p>Nulla vieta di interrogare di nuovo uno dei gruppi. Oltre le sei tacche rimangono cinque schede, una di Helion-9 e quattro di Nereide-7. Per questo ramo la soglia migliore è otto, con un guadagno di 0,322 bit. Tre schede di Nereide-7 restano da sole, e insieme rimangono quelle con sette e con otto tacche. Una terza domanda, a sette tacche, separa anche queste. Tutte e otto le schede si trovano ora sotto il proprio nome.</p>
+        {{figura:albero}}
+        <p>Ogni domanda è stata scelta per il vantaggio immediato, senza esaminare quelle che l’avrebbero seguita. Una ricerca dell’albero migliore fra tutti diventa presto impraticabile, e i programmi più usati si contentano di questo modo di procedere (<a href="{{fonte:murphy1}}">Murphy, § 18.1.2</a>).</p>
+        <p>Alcune settimane dopo un guardiano del porto riconobbe altre otto schede, con le stesse letture da quattro a undici tacche. Questa volta la scheda con sette tacche era di Helion-9 e quella con otto di Nereide-7. L’albero con tre domande le sbagliò entrambe. La sola soglia di sette tacche, che nel primo fascio commetteva due errori, nel secondo non ne commise alcuno.</p>
         <figure class="panel compare" data-demo="strutture">
-          <div class="strip">La seconda consegna</div>
+          <div class="strip">Il secondo fascio riconosciuto</div>
           <div class="interactive js"></div>
-          <figcaption>Scegli una soglia sui dati del primo cesto e confrontala con un nuovo cesto illustrativo, nel quale il frutto di 7 cm è una mela e quello di 8 cm una pera. Il modello mantiene le decisioni apprese sul primo cesto.</figcaption>
+          <figcaption>Scegli una soglia sul primo fascio e leggi gli errori sul secondo. Le due schede centrali si scambiano la stazione. Le altre sei restano dove erano.</figcaption>
         </figure>
-        <details data-depth="3"><summary>Dalla riduzione dell’entropia alla perdita del classificatore</summary>
-        <p>Supponiamo che ciascuna foglia restituisca come probabilità la frazione di mele osservate al suo interno. La perdita logaritmica media degli esempi di quella foglia coincide con la sua entropia empirica. Pesando per il numero di esempi otteniamo esattamente il costo dopo la divisione.</p>
-        <p>Il guadagno è quindi il risparmio medio in bit sul campione usato per scegliere il taglio. Se una foglia composta solo da mele ricevesse una pera nuova, il modello le assegnerebbe probabilità zero. Aggiungere conteggi virtuali è un modo per evitare una perdita infinita. Dopo questa modifica la perdita di addestramento non coincide più esattamente con l’entropia empirica.</p>
+        <p>Era lo stesso inconveniente della <a href="../apprendimento/#prova">curva di terzo grado</a>. Le ultime due domande descrivevano due schede particolari. Vi si rimedia smettendo di domandare quando un gruppo è troppo piccolo, oppure lasciando crescere l’albero e potandone poi i rami che non reggono alla prova di schede tenute da parte (<a href="{{fonte:murphy1}}">Murphy, § 18.1.3</a>). Anche il secondo fascio, del resto, contava otto schede, e il giudizio che se ne trae è altrettanto provvisorio.</p>
+        <details data-depth="3"><summary>Un guadagno dovuto al caso</summary>
+          <p>Si rimescolino i nomi delle otto schede lasciando ferme le umidità. Con quattro nomi per parte le disposizioni sono settanta. Se per ognuna si sceglie la soglia migliore fra le sette possibili, il guadagno medio è di 0,325 bit, sebbene l’umidità non dica più nulla della stazione. In sedici casi su settanta si raggiunge o si supera il guadagno di 0,549 bit trovato dal contabile. Una soglia fissata in anticipo a sette tacche ne darebbe in media 0,115.</p>
+        {{figura:caso}}
+          <p>Anche la ricerca ha dunque un prezzo, che cresce con il numero delle domande provate. Quinlan accettava una domanda soltanto se una prova statistica escludeva, con un livello di confidenza molto alto, che la misura fosse estranea al nome (<a href="{{fonte:quinlan1986}}">§ 5</a>).</p>
+        </details>
+        <details data-depth="3"><summary>Due domande che da sole tacciono</summary>
+          <p>Si considerino quattro schede con due misure, l’umidità e la temperatura, ciascuna bassa oppure alta. Provengono da Helion-9 quelle in cui le due misure concordano, da Nereide-7 quelle in cui discordano. Domandando la sola umidità restano in ogni gruppo una scheda per stazione, e il guadagno è nullo. Lo stesso accade con la sola temperatura. Le due risposte insieme valgono un bit intero.</p>
+        {{figura:coppie}}
+          <p>Chi scelga ogni domanda per il vantaggio immediato si ferma prima di cominciare. Questa disposizione tornerà nel capitolo sugli <a href="../strati/">strati</a>.</p>
         </details>
       </section>
       <section id="gruppi">
-        <h2>Se scompaiono i cartellini</h2>
-        <p>Sul viale ci sono case ai chilometri 1, 2, 3, 6, 9 e 10. Ciascuna famiglia userà il punto di ritiro più vicino. I due gestori possono spostare i banchi lungo il viale. Per scegliere dove fermarsi decidono di penalizzare maggiormente i tragitti lunghi, sommando le distanze al quadrato.</p>
-        <p>Questo criterio è una scelta. Se ci interessasse la distanza totale percorsa a piedi, useremmo distanze semplici. Se volessimo proteggere soprattutto la famiglia più lontana, guarderemmo il massimo. Con i quadrati otteniamo il problema che risolve, per approssimazioni successive, <strong>K-means</strong>.</p>
-        <p>La lettera <i>K</i> indica quanti centri vogliamo. Per noi sono due. La parola <i>means</i> indica le medie. Il motivo per cui compaiono le medie diventa evidente se congeliamo per un momento la scelta delle famiglie.</p>
-        <details data-depth="2" open><summary>Un banco per tre case</summary>
-        <p>Le case ai chilometri 1, 2 e 3 usano lo stesso banco. Se lo collochi al chilometro 1, il costo è 0² + 1² + 2² = 5. Al chilometro 2 scende a 1² + 0² + 1² = 2. Questa posizione è la media delle tre coordinate.</p>
-        <p>In generale, con centro <i>c</i> e posizioni <i>xᵢ</i> assegnate, il costo è la somma di (xᵢ − c)². La sua derivata rispetto a <i>c</i> è due volte la somma di (c − xᵢ). Si annulla quando il centro coincide con la media.</p>
+        <h2>Una cifra per temperatura</h2>
+        <p>Il secondo fascio non portava nomi, e nessuno ne riconobbe la scrittura. Vi erano segnate le temperature dell’alba. Il direttore voleva che una copia fosse conservata al faro, ma la linea era occupata per quasi tutta la notte dalle schede protette. Concesse una sola cifra per temperatura.</p>
+        <p>Con una cifra si può scegliere fra due valori concordati in anticipo. Chi riceve zero scrive il primo, chi riceve uno il secondo. Ogni copia sarà sbagliata di qualche grado, ed è il problema di Lloyd. Il contabile cominciò da sei schede, con 1, 2, 3, 6, 9 e 10 gradi. Cercava i due valori per i quali la somma dei quadrati degli scarti fosse la più piccola.</p>
+        <p>I valori di riferimento si chiamano <strong>centri</strong>, e le schede che adoperano il medesimo centro formano un gruppo. Nessun nome guida la divisione. In questo caso si parla di <strong>apprendimento non supervisionato</strong>, e tutto dipende dalla misura con cui si confrontano due temperature. Il quadrato dello scarto è una scelta. Con i valori assoluti il centro migliore sarebbe la mediana. Se contasse soltanto l’errore più grande, converrebbe il punto medio fra gli estremi.</p>
+        <details data-depth="2" open><summary>Un centro per tre schede</summary>
+          <p>Le schede con 1, 2 e 3 gradi usino lo stesso centro <i>c</i>. Collocandolo a 1 la somma dei quadrati è 0 + 1 + 4 = 5, collocandolo a 2 scende a 1 + 0 + 1 = 2. Per una posizione qualunque si ha</p>
+          <div class="eq">(1 − c)² + (2 − c)² + (3 − c)² = 2 + 3(c − 2)²</div>
+          <p>Il minimo si trova nella media, come Legendre aveva osservato per le <a href="../apprendimento/#calma">misure ripetute</a>. Il primo addendo è la dispersione delle schede attorno alla media, il secondo la penalità per essersene allontanati, moltiplicata per il numero delle schede. In meccanica la stessa uguaglianza lega i momenti d’inerzia rispetto a due assi paralleli.</p>
         </details>
+        {{figura:baricentro}}
       </section>
       <section id="centri">
-        <h2>Una scelta alla volta</h2>
-        <p>Se conosci già la posizione dei banchi, ogni famiglia può scegliere quello più vicino. Se conosci le famiglie di ogni banco, puoi ricalcolarne la media. K-means alterna queste due operazioni finché le assegnazioni restano ferme.</p>
-        <p>Inizia dai chilometri 1 e 4. Il confine è a 2,5. Le prime due case vanno a sinistra e tutte le altre a destra. Il primo banco raggiunge la media 1,5. Il secondo si sposta alla media di 3, 6, 9 e 10, cioè 7. Il confine si trasferisce a 4,25. La casa al chilometro 3 ha cambiato convenienza.</p>
+        <h2>Due operazioni a turno</h2>
+        <p>Con i centri fissati, ogni scheda sceglie il più vicino. Con i gruppi fissati, ogni centro si porta nella media delle proprie schede. Il contabile eseguì le due operazioni a turno, cominciando da due valori presi quasi a caso, 1 e 4 gradi. Il confine cade a metà, a 2,5 gradi. Le prime due schede stanno da una parte e le altre quattro dall’altra. Le medie sono 1,5 e 7, e il confine si sposta a 4,25. La scheda da 3 gradi cambia gruppo.</p>
+        <div class="sheet"><table>
+          <thead><tr><th scope="col">Centri</th><th scope="col">Confine</th><th scope="col">Gruppo freddo</th><th scope="col">Nuovi centri</th><th scope="col">Somma dei quadrati</th></tr></thead><tbody>
+          <tr><th scope="row">1 e 4</th><td>2,5</td><td>1 e 2</td><td>1,5 e 7</td><td>30,5</td></tr>
+          <tr><th scope="row">1,5 e 7</th><td>4,25</td><td>1, 2 e 3</td><td>2 e 8,33</td><td>10,67</td></tr>
+          <tr><th scope="row">2 e 8,33</th><td>5,17</td><td>1, 2 e 3</td><td>2 e 8,33</td><td>10,67</td></tr>
+          </tbody></table></div>
+        <p class="prompt">Parti da 1 e 4 gradi e fermati dopo ogni assegnazione, per prevedere dove si porteranno i centri. Ripeti da 6 e 10 e confronta le due somme finali.</p>
         <figure class="panel lab" data-lesson="gruppi">
-          <div class="strip">I due punti di ritiro <span class="position"></span></div>
+          <div class="strip">Due valori per sei temperature <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>Parti da 1 e 4 km, poi da 6 e 10. Nel primo caso il costo finale è circa 10,67 km². Nel secondo è 14,5 km². Entrambe le configurazioni sono stabili. In caso di parità il simulatore sceglie il banco a sinistra. <a href="../#gruppi">Apri il laboratorio separato</a></figcaption>
+          <figcaption>Da 1 e 4 gradi la somma finale è circa 10,67. Da 6 e 10 è 14,5. Entrambe le divisioni restano ferme. A parità di distanza il laboratorio sceglie il centro a sinistra. <a href="../#gruppi">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:gruppi}}
-        <details data-depth="3"><summary>Perché il costo scende e dove può fermarsi</summary>
-        <p>Tenendo fermi i centri, assegnare ogni punto al più vicino minimizza separatamente ciascun termine della somma. Tenendo fisse le assegnazioni, scegliere le medie minimizza il costo di ciascun gruppo non vuoto. Nessuna delle due operazioni aumenta il costo.</p>
-        <p>Con i centri iniziali 6 e 10, le prime quattro case formano un gruppo di media 3. Le altre due hanno media 9,5. La nuova frontiera è 6,25. Nessuna casa cambia gruppo. Per migliorare davvero dovremmo consentire a un centro e alle assegnazioni di cambiare insieme.</p>
-        <p>Questa è la differenza tra un punto stabile per le due operazioni e il minimo globale. In pratica si provano più inizializzazioni. Se un centro rimane senza punti, occorre una regola esplicita per riposizionarlo.</p>
+        <p>Alla terza prova nessuna scheda cambia gruppo e il procedimento si arresta. Al faro si sarebbe scritto 2 oppure 8,33 gradi. La media dei quadrati degli scarti è 1,78, che corrisponde a uno scarto tipico di 1,33 gradi. Sei cifre bastavano per l’intero fascio, dopo aver comunicato una volta per tutte i due valori.</p>
+        {{figura:alternanza}}
+        <details data-depth="3"><summary>Perché il procedimento si arresta</summary>
+          <p>Assegnando ogni scheda al centro più vicino nessun addendo della somma può crescere. Portando ogni centro nella media, la somma di ciascun gruppo raggiunge il proprio minimo. Nessuna delle due operazioni aumenta il totale, e quando qualcosa cambia davvero il totale diminuisce, salvo i casi di parità, per i quali si fissa una regola. I modi di dividere sei schede in due gruppi sono in numero finito, e uno già abbandonato non può ripresentarsi. Prima o poi le assegnazioni restano ferme (<a href="{{fonte:mackay}}">MacKay, § 20.1</a>).</p>
+        </details>
+        <details data-depth="3"><summary>Una scheda alla volta</summary>
+          <p>Se le schede arrivano una per sera, il centro più vicino si può correggere subito, nella direzione della nuova temperatura.</p>
+          <div class="eq">c′ = c + η (x − c)</div>
+          <p>È la <a href="../apprendimento/#laboratorio">correzione serale</a> applicata alla perdita (x − c)²/2, il cui gradiente rispetto a <i>c</i> è c − x. Prendendo η uguale all’inverso del numero di schede raccolte dal gruppo, compresa l’ultima, il centro coincide sempre con la media. Al gruppo di media 8,33 si aggiunga una scheda da 11 gradi. Con η = 1/4 il centro passa a 9, che è la media di 6, 9, 10 e 11.</p>
+          <p>La stessa regola descrive uno strato di neuroni in competizione. Risponde l’unità i cui pesi somigliano di più all’ingresso, e soltanto essa, talvolta con le vicine, avvicina i propri pesi all’ingresso ricevuto (<a href="{{fonte:floreano}}">Floreano e Mattiussi, § 3.7.3</a>).</p>
+        </details>
+      </section>
+      <section id="arresto">
+        <h2>Un altro punto d’arresto</h2>
+        <p>Per controllo il contabile ricominciò da 6 e 10 gradi. Il confine è a 8, e quattro schede cadono nel primo gruppo. Le medie sono 3 e 9,5, il confine diventa 6,25 e la scheda da 6 gradi rimane dov’era. Il procedimento si arresta subito, con una somma di 14,5. Ogni scheda usa il centro più vicino e ogni centro è la media delle proprie schede. Eppure la divisione precedente era migliore.</p>
+        {{figura:stabili}}
+        <p>Lloyd aveva costruito esempi dello stesso genere in un’appendice del manoscritto. Le due condizioni sono necessarie perché una disposizione sia la migliore, e non bastano a garantirlo. Per migliorare quella del contabile occorrerebbe spostare insieme un centro e una scheda, e nessuna delle due operazioni, presa da sola, lo consente. In pratica si ripete il calcolo da più punti di partenza e si conserva la somma più bassa. Anche così, con molte schede e più misure, la certezza di aver trovato la migliore è di solito fuori portata (<a href="{{fonte:polyanskiyWu}}">Polyanskiy e Wu, § 24.1.3</a>).</p>
+        <details data-depth="2"><summary>Le cinque divisioni possibili</summary>
+          <p>Con una sola misura i gruppi migliori sono formati da schede consecutive, perché il confine è un punto della scala. Per sei schede e due gruppi non vuoti le divisioni di questo tipo sono cinque.</p>
+          <div class="sheet"><table>
+            <thead><tr><th scope="col">Schede nel gruppo freddo</th><th scope="col">Somma dei quadrati</th></tr></thead><tbody>
+            <tr><th scope="row">1</th><td>50</td></tr>
+            <tr><th scope="row">2</th><td>30,5</td></tr>
+            <tr><th scope="row">3</th><td>10,67</td></tr>
+            <tr><th scope="row">4</th><td>14,5</td></tr>
+            <tr><th scope="row">5</th><td>42,8</td></tr>
+            </tbody></table></div>
+          <p>Qui si può dunque affermare che 10,67 è il minimo. La seconda disposizione stabile ha una somma più bassa a una sola scheda di distanza, e il procedimento non ha modo di raggiungerla.</p>
+        </details>
+      </section>
+      <section id="quanti">
+        <h2>Quanti valori tenere</h2>
+        <p>Il direttore, veduto il risultato, domandò quanto sarebbe costata una copia più fedele. Il contabile rifece il conto con un numero crescente di centri, cercando ogni volta la divisione migliore.</p>
+        <div class="sheet"><table>
+          <thead><tr><th scope="col">Centri</th><th scope="col">Gruppi</th><th scope="col">Somma dei quadrati</th><th scope="col">Cifre per scheda</th></tr></thead><tbody>
+          <tr><th scope="row">1</th><td>Tutte insieme</td><td>70,83</td><td>0</td></tr>
+          <tr><th scope="row">2</th><td>1 2 3 · 6 9 10</td><td>10,67</td><td>1</td></tr>
+          <tr><th scope="row">3</th><td>1 2 3 · 6 · 9 10</td><td>2,5</td><td>1,459</td></tr>
+          <tr><th scope="row">4</th><td>1 · 2 3 · 6 · 9 10</td><td>1</td><td>1,918</td></tr>
+          <tr><th scope="row">5</th><td>1 · 2 · 3 · 6 · 9 10</td><td>0,5</td><td>2,252</td></tr>
+          <tr><th scope="row">6</th><td>Una per ciascuna</td><td>0</td><td>2,585</td></tr>
+          </tbody></table></div>
+        <p>Le cifre dell’ultima colonna sono l’entropia dei gruppi. Un codice adatto alle loro frequenze vi si avvicina quanto si vuole, purché le schede siano spedite <a href="../compressione/#mesi">a blocchi</a>. La somma dei quadrati diminuisce a ogni centro aggiunto e si annulla quando ciascuna temperatura possiede il proprio.</p>
+        {{figura:scala}}
+        <p>Tenere da parte alcune schede, rimedio efficace contro l’albero troppo cresciuto, qui aiuta poco. Più i centri sono fitti, più è facile che una temperatura nuova ne trovi uno vicino, e di solito l’errore scende anche sulle schede mai viste (<a href="{{fonte:murphy1}}">Murphy, § 21.3.7.1</a>). Il numero dei centri va stabilito con un’altra considerazione. Per la copia del faro la forniva la linea. Passando da due a tre valori si spendono 0,459 cifre in più per scheda, e la somma scende a meno di un quarto. Il direttore accettò il terzo valore e rifiutò il quarto.</p>
+        <details data-depth="3"><summary>I livelli per una campana</summary>
+          <p>Lloyd calcolò i livelli per un segnale distribuito secondo la <a href="../apprendimento/#unita">campana di Gauss</a>, con potenza uguale a uno. Applicando a turno le due condizioni si ritrovano i suoi numeri.</p>
+          <div class="sheet"><table>
+            <thead><tr><th scope="col">Livelli</th><th scope="col">Cifre</th><th scope="col">Livelli positivi</th><th scope="col">Rumore</th></tr></thead><tbody>
+            <tr><th scope="row">2</th><td>1</td><td>0,798</td><td>0,3634</td></tr>
+            <tr><th scope="row">4</th><td>2</td><td>0,453 e 1,510</td><td>0,1175</td></tr>
+            <tr><th scope="row">8</th><td>3</td><td>0,245, 0,756, 1,344 e 2,152</td><td>0,0345</td></tr>
+            </tbody></table></div>
+          <p>I livelli sono più fitti dove il segnale si trova più spesso. Ogni cifra aggiunta divide il rumore per circa tre, e il divisore cresce verso quattro quando i livelli diventano numerosi. È la regola dei sei decibel per bit, valida soltanto in quel limite (<a href="{{fonte:polyanskiyWu}}">Polyanskiy e Wu, § 24.1.1</a>).</p>
         </details>
       </section>
       <section id="confronto">
-        <h2>Quale struttura hai scoperto?</h2>
-        <p>La soglia dell’albero è stata scelta usando i cartellini. La frontiera fra i banchi nasce dalle posizioni delle case e dalla misura di distanza. Puoi calcolare in entrambi i casi quante persone o quanti oggetti finiscono in ciascun gruppo. Quel numero da solo non ti dice se hai risposto alla domanda giusta.</p>
-        <p>Per descrivere una casa puoi inviare prima l’identità del banco e poi lo scarto dalla sua posizione. Se gli scarti piccoli sono frequenti, un codice adatto può spendere poco per descriverli. Devi però pagare anche le coordinate dei banchi e specificare la precisione delle misure. Una somma di chilometri quadrati non è ancora una lunghezza in bit.</p>
-        <p>Prova a descrivere la casa al chilometro 3 con i centri a 2 e a 8⅓. Se invii solo «primo centro», il destinatario ricostruisce 2 e sbaglia di un chilometro. Per riavere 3 invia anche lo scarto +1. I centri sono un dizionario condiviso, come le <a href="../compressione/#regola">regole del segnalatore</a>. Trasmettere solo l’indice comprime con perdita.</p>
+        <h2>Il nome dei gruppi</h2>
+        <p>Per spedire le temperature era bastato chiamare i gruppi primo e secondo. Il contabile fu tentato di andare oltre. Le notti di Helion-9 sono fredde e quelle di Nereide-7 temperate dal mare, e i due centri sembravano aspettare i nomi delle due stazioni. Nel calcolo però nulla lo autorizzava. I centri erano stati scelti per ridurre uno scarto, e se ne sarebbero trovati due anche in sei temperature della stessa stazione.</p>
+        <p>Qualche giorno più tardi un guardiano di Vesper-3, di passaggio in archivio, riconobbe nella scheda da 6 gradi la propria mano. Con tre centri quella scheda formava in effetti un gruppo a sé. Ma la divisione in quattro aveva una somma ancora minore, e separava due schede scritte con ogni probabilità dalla stessa persona. La somma dei quadrati non avrebbe saputo indicare quale delle due corrispondesse alla storia delle schede.</p>
+        <p>Un gruppo può servire a prevedere, a spedire oppure a scoprire una provenienza, e la stessa divisione è di rado buona per tutti e tre gli scopi. Per la spedizione il giudizio è netto. Chi riceve la cifra del primo centro scrive 2 anche per la scheda da 3 gradi. Per restituirle il valore esatto occorre inviare lo scarto, +1. I centri sono una tabella condivisa fra chi scrive e chi legge, e chi spedisce soltanto l’indice accetta di perdere il resto.</p>
+        <details data-depth="3"><summary>Un’appartenenza misurata in bit</summary>
+          <p>La scheda da 6 gradi e quella da 10 sono entrambe attribuite al centro 8,33, con la medesima sicurezza. Si può essere più cauti. Attorno a ciascun centro si ponga una campana, della stessa larghezza per entrambi e con σ² = 1,78, e si considerino i due gruppi ugualmente frequenti. Il peso della testimonianza a favore del gruppo tiepido è</p>
+          <div class="eq">[(6 − 2)² − (6 − 8,33)²] / (2σ² ln 2) ≈ 4,28</div>
+          <p>Sono 4,28 bit, pari a una probabilità del 95,1%. Per la scheda da 3 gradi il peso è di 11,14 bit nella direzione opposta. Se ogni scheda contribuisce alle medie in proporzione a queste probabilità si ottiene una versione graduale di K-means (<a href="{{fonte:mackay}}">MacKay, § 20.2</a>). Con campane sempre più strette le probabilità tendono a zero e a uno, e si ritorna alle assegnazioni nette.</p>
+        </details>
+        <p>L’albero aveva avuto un nome per ogni scheda, i centri nessuno. Al faro si presentava ormai un caso intermedio. A fine giornata si sapeva se una previsione era stata giusta, ma nessuno indicava quali distinzioni sarebbe convenuto fare lungo il cammino. Il direttore volle sapere se una macchina potesse formarle da sé, correggendole a partire dall’errore finale. È il problema del prossimo capitolo.</p>
       </section>
       <section id="verifica">
-        <h2>Metti alla prova le idee</h2>
-        <p>Prima di scegliere, prova a motivare la risposta. Se sbagli, troverai un indizio. Puoi sempre aprire la soluzione per confrontare i passaggi.</p>
-        <div class="quiz" data-hint="Sei incerto sul cartellino di un elemento già nella foglia?">
-          <h3>Base · Una foglia pura</h3>
-          <p>Una foglia contiene solo pere. Quanto vale l’entropia della classe osservata nella foglia?</p>
-          <div class="tools js"><button data-ok>0 bit</button><button>1 bit</button><button>Dipende dal numero di pere</button></div>
+        <h2>Esercizi sulle schede</h2>
+        <div class="quiz" data-hint="Pesa ogni gruppo per il numero delle sue schede.">
+          <h3>I. Due gruppi disuguali</h3>
+          <p>Una domanda lascia due schede in un gruppo di entropia nulla e sei in un gruppo di entropia 0,650 bit. Quanto vale l’incertezza media?</p>
+          <div class="tools js"><button>0,325</button><button data-ok>0,4875</button><button>0,650</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Soluzione ragionata</summary><p>Ogni frutto del campione ha la stessa etichetta. La sua probabilità empirica è uno e la sorpresa è zero.</p></details>
+          <details><summary>Soluzione ragionata</summary><p>La media è (2 · 0 + 6 · 0,650)/8 = 0,4875 bit. Il valore 0,325 si otterrebbe dando ai due gruppi lo stesso peso, come se ricevessero lo stesso numero di schede.</p></details>
         </div>
-        <div class="quiz" data-hint="Pesa i rami per quanti frutti contengono.">
-          <h3>Intermedio · Il peso dei rami</h3>
-          <p>Un ramo con tre frutti ha entropia zero. L’altro con cinque ha entropia 0,722. Quanto vale la media?</p>
-          <div class="tools js"><button>0,361</button><button data-ok>Circa 0,451</button><button>0,722</button></div>
+        <div class="quiz" data-hint="Confronta le due soglie sul secondo fascio.">
+          <h3>II. La soglia di otto tacche</h3>
+          <p>Nel secondo fascio le schede fino a 7 tacche sono di Helion-9 e le altre di Nereide-7. Quanti errori vi commette la soglia di 8 tacche?</p>
+          <div class="tools js"><button>Nessuno</button><button data-ok>Uno</button><button>Due</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Soluzione ragionata</summary><p>La media è (3 × 0 + 5 × 0,722) / 8. Una media semplice dei due numeri darebbe implicitamente la stessa frequenza ai rami.</p></details>
+          <details><summary>Soluzione ragionata</summary><p>La scheda con 8 tacche è di Nereide-7 e viene attribuita a Helion-9. Anche sul primo fascio la stessa soglia sbagliava una scheda, quella con 7. Si può verificare con il <a href="#ramo">cursore</a>.</p></details>
         </div>
-        <div class="quiz" data-hint="Azzera la somma degli scarti con segno.">
-          <h3>Intermedio · Un solo centro</h3>
-          <p>Dove collochi un banco per le case a 3, 6 e 9 km usando il costo quadratico?</p>
-          <div class="tools js"><button>3 km</button><button data-ok>6 km</button><button>9 km</button></div>
+        <div class="quiz" data-hint="Il centro migliore annulla la somma degli scarti.">
+          <h3>III. Un solo valore</h3>
+          <p>Quale valore rende minima la somma dei quadrati per le temperature 2, 3 e 7?</p>
+          <div class="tools js"><button>3</button><button data-ok>4</button><button>4,5</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Soluzione ragionata</summary><p>La media è 18/3 = 6. Il costo è 9 + 0 + 9 = 18 km² e aumenta in entrambe le direzioni.</p></details>
+          <details><summary>Soluzione ragionata</summary><p>La media è 12/3 = 4 e la somma dei quadrati è 4 + 1 + 9 = 14. Il valore 3 è la mediana e rende minima la somma dei valori assoluti. Il valore 4,5 è il punto medio fra gli estremi. Si riveda la <a href="#gruppi">scelta del criterio</a>.</p></details>
         </div>
-        <div class="quiz" data-hint="Basta un esempio con un costo minore.">
-          <h3>Avanzato · Un risultato stabile</h3>
-          <p>Due inizializzazioni terminano con costi 10,67 e 14,5. Che cosa possiamo concludere?</p>
-          <div class="tools js"><button>I due costi sono equivalenti</button><button>Entrambi sono minimi globali</button><button data-ok>Il secondo è migliorabile</button></div>
+        <div class="quiz" data-hint="Ricorda che cosa accade aggiungendo un centro qualunque.">
+          <h3>IV. Una somma più bassa</h3>
+          <p>Passando da due a tre centri la somma scende da 10,67 a 2,5. Che cosa se ne può concludere?</p>
+          <div class="tools js"><button>Le stazioni erano tre</button><button data-ok>La copia con tre valori è più fedele</button><button>Tre è il numero migliore</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Soluzione ragionata</summary><p>La prima soluzione è una prova concreta che la seconda non è ottima sullo stesso problema. Per dimostrare l’ottimalità della prima servirebbe un argomento ulteriore.</p></details>
+          <details><summary>Soluzione ragionata</summary><p>La somma misura la fedeltà della copia, e scende a ogni centro aggiunto. Che le stazioni fossero tre si è saputo da un <a href="#confronto">guardiano</a>. Il numero conveniente dipende dal prezzo delle cifre.</p></details>
         </div>
         <div class="row js"><output id="score">0 di 4 risolti</output><button id="retry">Ripeti gli esercizi</button></div>
       </section>
       <section id="letture">
-        <h2>Per approfondire</h2>
-        <p>Una divisione ha senso rispetto a ciò che vogliamo prevedere o rendere economico. Nelle reti neurali vedremo come imparare rappresentazioni intermedie a partire da un obiettivo finale, senza assegnare direttamente un’etichetta a ogni passaggio.</p>
+        <h2>Un problema e le fonti</h2>
         <div class="bridge">
-          <h3>Prova di approfondimento</h3>
-          <p>Due foglie pure contengono una sola osservazione ciascuna. La classificazione futura è certa?</p>
-          <details><summary>Confronta il ragionamento</summary><p>L’entropia empirica è zero, ma un nuovo caso può smentire la regola. Confronta la scelta della soglia con il trattamento degli alberi in Murphy.</p></details>
-          <p><a href="../mathematica/#voce-margine">Termine nel glossario</a> · <a href="../confini/">Foreste e boosting</a></p>
+          <h3>Quattro albe a Vesper-3</h3>
+          <p>Le temperature sono 0, 2, 4 e 9 gradi e si dispone di due valori. Cominciando dai centri 0 e 2, stabilire dove si arresta il procedimento. Cercare poi una divisione con una somma più bassa.</p>
+          <details><summary>Confronta il ragionamento</summary><p>Il primo confine è a 1 e separa la scheda da 0 gradi dalle altre. I centri diventano 0 e 5, il confine 2,5, e anche la scheda da 2 passa nel primo gruppo. Le medie sono 1 e 6,5, il confine è 3,75 e nulla cambia più. La somma è 2 + 12,5 = 14,5. Lasciando sola la scheda da 9 gradi i centri sono 2 e 9 e la somma è 4 + 0 + 4 = 8. Anche questa divisione resta ferma, con il confine a 5,5.</p></details>
+          <p><a href="../mathematica/#voce-mutua">Termine nel glossario</a> · <a href="../confini/">Foreste e boosting</a></p>
         </div>
+        <h3>Note storiche e letture</h3>
+        <p>Il manoscritto di Lloyd porta nei registri del laboratorio la data del 31 luglio 1957 e fu stampato quasi senza modifiche nel 1982. Per i rapporti con i lavori di Steinhaus, Forgy e MacQueen si è seguita la ricostruzione di Hans-Hermann Bock. L’idea era già stata avanzata da Hugo Steinhaus nel 1956, per dividere un corpo solido in parti. I due fasci di schede, i guardiani e le letture sono costruzioni di Eidra, con numeri scelti per rendere agevoli i conti.</p>
         <ul class="sources">
-          <li><a href="{{fonte:mackay}}">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Capitoli 8, 20 e 22. Informazione, raggruppamento e massima verosimiglianza.</li>
-          <li><a href="{{fonte:murphy1}}">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. §§ 6.3, 18.1 e 21.3. Informazione mutua, alberi e K-means.</li>
-          <li><a href="{{fonte:murphy2}}">K. P. Murphy · <i>Probabilistic Machine Learning, Advanced Topics</i></a>. §§ 5.3 e 28.2. Dipendenza statistica e modelli a miscela.</li>
+          <li><a href="{{fonte:lloyd1982}}">S. P. Lloyd · <i>Least Squares Quantization in PCM</i> (1957, stampato nel 1982)</a>. Sezioni IV, V e VI per le due condizioni e i metodi, appendice B per le disposizioni stabili e non ottime.</li>
+          <li><a href="{{fonte:quinlan1986}}">J. R. Quinlan · <i>Induction of Decision Trees</i> (1986)</a>. Sezione 4 per il guadagno di informazione, sezione 5 per il rumore.</li>
+          <li><a href="{{fonte:bock2008}}">H.-H. Bock · <i>Origins and Extensions of the k-Means Algorithm in Cluster Analysis</i> (2008)</a>. Sezione 3 per la storia del procedimento.</li>
+          <li><a href="{{fonte:mackay}}">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. Capitolo 20 per gli scopi del raggruppamento, § 20.1 per K-means, § 20.2 per la versione graduale.</li>
+          <li><a href="{{fonte:polyanskiyWu}}">Y. Polyanskiy, Y. Wu · <i>Information Theory: From Coding to Learning</i></a>. § 24.1 per la quantizzazione e l’algoritmo di Lloyd.</li>
+          <li><a href="{{fonte:murphy1}}">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. § 18.1 per gli alberi, § 21.3 per K-means, § 21.3.7 per il numero dei centri.</li>
+          <li><a href="{{fonte:murphy2}}">K. P. Murphy · <i>Probabilistic Machine Learning, Advanced Topics</i></a>. § 28.2 per i modelli a miscela.</li>
+          <li><a href="{{fonte:floreano}}">D. Floreano, C. Mattiussi · <i>Bio-Inspired Artificial Intelligence</i> (2008)</a>. § 3.7.3 per i neuroni in competizione.</li>
         </ul>
         <p><a href="#inizio">Torna all’inizio</a> · <a href="../#libro">Indice del libro</a></p>
         <nav class="step-nav" aria-label="Capitoli"><a href="../apprendimento/">05 · Imparare dagli errori</a><a class="button primary" href="../generazione/">07 · Dai neuroni alle sequenze</a></nav>
