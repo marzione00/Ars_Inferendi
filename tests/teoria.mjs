@@ -709,6 +709,97 @@ const near = (a, b, tolerance = 1e-9) => assert.ok(Math.abs(a - b) <= tolerance,
   );
   q(3 ** 10, 0, true);
 }
+// Capitolo «Le strutture nei dati».
+{
+  const q = (...args) => quote('strutture', ...args);
+  const doubt = (p) => (p % 1 ? -p * Math.log2(p) - (1 - p) * Math.log2(1 - p) : 0);
+  // Guadagni delle soglie sulle otto schede, con le settanta disposizioni dei nomi.
+  const names = [0, 0, 0, 1, 0, 1, 1, 1];
+  const gain = (list, cut) => {
+    const parts = [list.slice(0, cut), list.slice(cut)];
+    return (
+      doubt(sum(list) / list.length) -
+      sum(parts.map((x) => (x.length * doubt(sum(x) / x.length)) / list.length))
+    );
+  };
+  q(doubt(1 / 5), 3);
+  q(doubt(1 / 4), 3);
+  q(gain(names, 3), 3);
+  q(gain(names, 4), 3);
+  q(gain(names.slice(3), 2), 3);
+  near(gain(names, 3) + (5 / 8) * gain(names.slice(3), 2) + 2 / 8, 1);
+  q(Math.log2(7), 2);
+  q(8 * gain(names, 3), 2);
+  q(5 * gain(names.slice(3), 2), 2);
+  const shuffles = range(256)
+    .map((code) => range(8).map((i) => (code >> i) & 1))
+    .filter((list) => sum(list) === 4);
+  const best = shuffles.map((list) => Math.max(...range(7).map((i) => gain(list, i + 1))));
+  assert.equal(shuffles.length, 70);
+  q(sum(best) / 70, 3);
+  assert.equal(best.filter((g) => g > gain(names, 3) - 1e-9).length, 16);
+  q(sum(shuffles.map((list) => gain(list, 4))) / 70, 3);
+  // Le sei temperature: scomposizione e partenze.
+  const cards = [1, 2, 3, 6, 9, 10],
+    mean = (list) => sum(list) / list.length,
+    spread = (list) => sum(list.map((x) => (x - mean(list)) ** 2));
+  q(spread(cards), 2);
+  q(3 * (2 - mean(cards)) ** 2 + 3 * (25 / 3 - mean(cards)) ** 2, 2);
+  const settle = (a, b) => {
+    const near = cards.filter((x) => Math.abs(x - a) <= Math.abs(x - b)),
+      far = cards.filter((x) => !near.includes(x)),
+      next = [mean(near), mean(far)];
+    return next[0] === a && next[1] === b ? spread(near) + spread(far) : settle(...next);
+  };
+  const ends = cards.flatMap((a, i) => cards.slice(i + 1).map((b) => settle(a, b)));
+  assert.equal(ends.length, 15);
+  assert.equal(ends.filter((x) => Math.abs(x - 32 / 3) < 1e-9).length, 9);
+  for (const cut of range(5))
+    q(spread(cards.slice(0, cut + 1)) + spread(cards.slice(cut + 1)), [0, 1, 2, 1, 1][cut]);
+  // Un bit per una campana, la costante di Panter e Dite e il limite.
+  q(Math.sqrt(2 / Math.PI), 3);
+  q(1 - 2 / Math.PI, 3);
+  q(20 * Math.log10(2), 2);
+  const step = 0.001,
+    root = sum(
+      range(40000).map(
+        (i) => (Math.exp(-(((i - 20000) * step) ** 2) / 2) / Math.sqrt(2 * Math.PI)) ** (1 / 3),
+      ),
+    );
+  near((root * step) ** 3 / 12, (Math.PI * Math.sqrt(3)) / 2, 1e-6);
+  q((Math.PI * Math.sqrt(3)) / 2, 2);
+  for (const [bits, digits] of [
+    [1, 2],
+    [2, 4],
+    [3, 4],
+  ])
+    q(4 ** -bits, digits);
+  // Un giro del metodo EM sulle sei temperature.
+  const width = 16 / 9,
+    cost = (m) =>
+      -sum(
+        cards.map((x) =>
+          Math.log2(
+            sum(m.map((c) => Math.exp(-((x - c) ** 2) / 2 / width))) /
+              2 /
+              Math.sqrt(2 * Math.PI * width),
+          ),
+        ),
+      );
+  const start = [2, 25 / 3],
+    share = cards.map(
+      (x) => 1 / (1 + Math.exp(((x - start[0]) ** 2 - (x - start[1]) ** 2) / 2 / width)),
+    ),
+    moved = [share, share.map((w) => 1 - w)].map(
+      (w) => sum(w.map((v, i) => v * cards[i])) / sum(w),
+    );
+  for (const m of moved) q(m, 2);
+  q(cost(start), 3);
+  q(cost(moved), 3);
+  q(((6 - 2) ** 2 - (6 - 25 / 3) ** 2) / (2 * width * Math.LN2), 2);
+  q(((3 - 25 / 3) ** 2 - 1) / (2 * width * Math.LN2), 2);
+  q(100 * (1 - share[3]), 1);
+}
 function factorial(n) {
   return n ? n * factorial(n - 1) : 1;
 }

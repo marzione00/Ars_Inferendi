@@ -89,6 +89,7 @@ function compose(path, lang, source) {
             .split(/\n- /)
             .map((item) => `<li>${prose(item)}</li>`)
             .join('')}</ul>`;
+        if (/^\{\{figura:[a-z-]+\}\}$/.test(block)) return block;
         return block.startsWith('<') ? prose(block) : `<p>${prose(block)}</p>`;
       })
       .join('\n        ');

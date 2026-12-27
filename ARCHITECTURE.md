@@ -58,6 +58,7 @@ Il file di un capitolo è diviso in sezioni. Una riga `# riga` apre quella che i
 | `$$ … $$ {#nome}` | Formula a sé. Riceve un numero se il testo la richiama con `(@nome)`. Più righe si separano con `\\` e si allineano con `&` |
 | `:::proposizione{#nome} Titolo` … `:::` | Enunciato numerato, richiamato con `[@nome]`. Sono ammessi anche `definizione`, `teorema` ed `esempio` |
 | `:::dimostrazione` … `:::` | Dimostrazione, chiusa dal segno ∎ |
+| `{{figura:nome}}` | Figura, su una riga propria |
 | `0{,}841` | Decimale italiano. L’edizione inglese scrive `0.841` |
 
 `tests/teoria.mjs` richiede che le due lingue abbiano le stesse sezioni, le stesse formule, gli stessi numeri e gli stessi rinvii, e ricalcola i valori citati nel testo.
