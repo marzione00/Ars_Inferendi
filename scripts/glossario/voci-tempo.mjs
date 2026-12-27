@@ -1,4 +1,4 @@
-// Voci dei capitoli 7–9, nello stesso formato di voci-informazione.mjs.
+// Voci dei capitoli sulle misure nel tempo, nello stesso formato di voci-informazione.mjs.
 export const series = [
   [
     'serie-temporale',
@@ -16,7 +16,7 @@ export const series = [
     ['Autocorrelazione e modello autoregressivo', 'Autocorrelation and autoregressive model'],
     'xₜ = φ xₜ₋₁ + eₜ',
     'serie#cisterna serie#registro',
-    'media-mobile serie-temporale memoria-lunga markov',
+    'media-mobile serie-temporale memoria-lunga markov autoregressiva',
     [
       'Correlazione fra una serie e la stessa serie spostata di alcuni passi. In un modello autoregressivo ogni valore è una frazione del precedente più uno scarto nuovo, e la correlazione si riduce ogni volta nello stesso rapporto.',
       'The correlation between a series and the same series shifted by some steps. In an autoregressive model every value is a fraction of the previous one plus a new deviation, and the correlation shrinks each time in the same ratio.',
@@ -151,7 +151,7 @@ export const hidden = [
       'Finds the most probable succession of states given a tape. For every state and every step it keeps only the cheapest arrival, then goes back from the end.',
     ],
     [
-      'Dieci giorni con quattro segnali consecutivi. Il percorso in ambra, 6 giorni di pioggia e 4 asciutti, è la storia che costa meno.',
+      'Dieci giorni con quattro scatti consecutivi. Il percorso in ambra, 6 giorni di pioggia e 4 asciutti, è la storia che costa meno.',
       'Ten days with four signals in a row. The path in amber, 6 days of rain and 4 dry ones, is the story that costs least.',
     ],
   ],
@@ -184,7 +184,7 @@ export const filters = [
     ['Guadagno di Kalman', 'Kalman gain'],
     'K = P / (P + R)',
     'rotta#fusione rotta#guadagno',
-    'kalman innovazione varianza',
+    'kalman innovazione varianza guadagno',
     [
       'Peso della lettura nella nuova stima. È la parte della varianza totale che spetta alla previsione. Non dipende dai valori letti, e con il tempo si ferma.',
       'The weight of the reading in the new estimate. It is the part of the total variance that belongs to the prediction. It does not depend on the values read, and in time it settles.',
@@ -214,7 +214,7 @@ export const filters = [
     ['Lisciamento esponenziale', 'Exponential smoothing'],
     'K (1 − K)ᵏ',
     'rotta#guadagno rotta#fiume',
-    'kalman passeggiata arima',
+    'kalman passeggiata arima adam',
     [
       'Media di tutte le letture con pesi che si riducono ogni volta nello stesso rapporto. È il filtro di Kalman a regime per un livello che si sposta a caso.',
       'A mean of all the readings with weights that shrink each time in the same ratio. It is the steady Kalman filter for a level that drifts at random.',

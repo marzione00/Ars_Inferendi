@@ -1,14 +1,14 @@
 import { localize as t } from '../i18n/locale.js';
 import { plane } from '../solidi.js';
-import { series, sum } from '../percorso/decoder.js';
 import { text, rect, bars, fmt, G, C, T, M } from '../percorso/grafica.js';
 import { step, param, bit, h } from './strumenti.js';
+import { range, sum } from '../common/numeri.js';
 
-const images = series(12, (i) => {
+const images = range(12, (i) => {
   const axis = Math.floor(i / 6),
     cut = (i % 3) + 1,
     negative = i % 6 >= 3;
-  const pixels = series(16, (j) => Number((axis ? j >> 2 : j % 4) >= cut !== negative));
+  const pixels = range(16, (j) => Number((axis ? j >> 2 : j % 4) >= cut !== negative));
   return {
     axis,
     pixels,
@@ -29,10 +29,10 @@ function encode(pixels, abs, size) {
   const maps = diff.map((a) => a.map((v) => (abs ? Math.abs(v) : Math.max(0, v))));
   const n = 4 / size;
   const pooled = maps.map((a) =>
-    series(n * n, (i) => {
+    range(n * n, (i) => {
       const start = (Math.floor(i / n) * 4 + (i % n)) * size;
       return Math.max(
-        ...series(size * size, (k) => a[start + Math.floor(k / size) * 4 + (k % size)]),
+        ...range(size * size, (k) => a[start + Math.floor(k / size) * 4 + (k % size)]),
       );
     }),
   );

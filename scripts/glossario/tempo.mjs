@@ -1,8 +1,7 @@
-// Disegni delle voci sulle misure nel tempo. I valori provengono dai laboratori dei capitoli 7–9.
+// Disegni delle voci sulle misure nel tempo. I valori provengono dai laboratori degli stessi capitoli.
 import { echo, share, storage, strangers } from '../../assets/percorso/serie.js';
 import { pass, path, read, study, tapes } from '../../assets/percorso/catena.js';
 import {
-  bell,
   fuse,
   heap,
   heard,
@@ -23,7 +22,7 @@ import {
   ice,
   amber,
   legend,
-  list,
+  range,
   num,
   paper,
   plane,
@@ -35,10 +34,11 @@ import {
   t,
   tag,
   wall,
+  comma,
 } from './forme.mjs';
+import { bell } from '../../assets/common/numeri.js';
 
 const grouped = (v) => Math.round(v).toLocaleString(t('de-DE', 'en-US'));
-const comma = (s) => s.replaceAll(',', t(',', '.'));
 // Una serie di valori letta come una linea spezzata, per u da 0 a 1.
 const broken = (values, lo, hi) => (u) => {
   const x = u * (values.length - 1),
@@ -64,7 +64,7 @@ export const cisternWords = {
       ],
     ],
     art: (k) => {
-      const order = k ? shuffled : list(8, (i) => i);
+      const order = k ? shuffled : range(8, (i) => i);
       return columns(
         order.map((i) => eight[i]),
         {
@@ -82,11 +82,11 @@ export const cisternWords = {
   },
   autocorrelazione: {
     art: () => {
-      const r = list(5, (k) => share ** (k + 1));
+      const r = range(5, (k) => share ** (k + 1));
       return (
         columns(r, {
           values: r.map((v) => num(v)),
-          labels: list(5, (k) => String(k + 1)),
+          labels: range(5, (k) => String(k + 1)),
           gap: 56,
           w: 32,
           h: 104,
@@ -164,7 +164,7 @@ export const cisternWords = {
             gap: 42,
             w: 26,
             h: 104,
-            labels: list(8, (i) => String(i + 1)),
+            labels: range(8, (i) => String(i + 1)),
             lsize: 16,
           }),
   },
@@ -273,7 +273,7 @@ export const chainWords = {
         {
           values: (k ? table.smoothed : table.filtered).map((p) => num(100 * p[1], 0)),
           labels: [...tapes[0]],
-          tones: list(10, (i) => (i === 3 ? 'brass' : 'cyan')),
+          tones: range(10, (i) => (i === 3 ? 'brass' : 'cyan')),
           gap: 34,
           w: 22,
           h: 100,
@@ -379,7 +379,7 @@ export const courseWords = {
       const w = wall(),
         X = (u) => 94 + 14 * u,
         U = (x) => (x - 94) / 14,
-        draw = (m, v, c, width) => w.curve((u) => bell(X(u), m, v) / 0.5, c, width);
+        draw = (m, v, c, width) => w.curve((u) => bell(X(u), m, Math.sqrt(v)) / 0.5, c, width);
       return (
         w.s +
         draw(100, 4, amber, k ? 2.2 : 4) +
@@ -430,11 +430,11 @@ export const courseWords = {
   esponenziale: {
     art: () => {
       const { gain } = settled(nileDrift, nileError),
-        weights = list(6, (k) => gain * (1 - gain) ** k);
+        weights = range(6, (k) => gain * (1 - gain) ** k);
       return (
         columns(weights, {
           values: weights.map((v) => num(v)),
-          labels: list(6, (k) => String(k)),
+          labels: range(6, (k) => String(k)),
           gap: 50,
           w: 30,
           h: 104,
@@ -464,7 +464,7 @@ export const courseWords = {
       return (
         columns(share2, {
           values: share2.map((v) => (v ? num(200 * v, 0) : '')),
-          tones: list(12, (i) => (i < 6 ? 'brass' : 'cyan')),
+          tones: range(12, (i) => (i < 6 ? 'brass' : 'cyan')),
           gap: 26,
           w: 18,
           h: 104,

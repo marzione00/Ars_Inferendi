@@ -1,4 +1,4 @@
-// Disegni dei capitoli 1 e 2. Ogni valore stampato è calcolato qui o dalle funzioni del sito.
+// Disegni dei primi due capitoli. Ogni valore stampato è calcolato qui o dalle funzioni del sito.
 import { entropy, binaryEntropy, kl } from '../../assets/common/informazione.js';
 import {
   plane,
@@ -11,8 +11,8 @@ import {
   ink,
   dim,
   t,
-  series,
-  list,
+  repeat,
+  range,
   num,
   say,
   arrow,
@@ -30,8 +30,8 @@ import {
 } from './forme.mjs';
 
 const lg = Math.log2;
-const choose = (n, k) => list(k, (i) => (n - i) / (i + 1)).reduce((a, b) => a * b, 1);
-const six = list(16, (i) => [8, 4, 2, 1].map((b) => (i & b ? 1 : 0))).filter(
+const choose = (n, k) => range(k, (i) => (n - i) / (i + 1)).reduce((a, b) => a * b, 1);
+const six = range(16, (i) => [8, 4, 2, 1].map((b) => (i & b ? 1 : 0))).filter(
   (r) => r.reduce((a, b) => a + b) === 2,
 );
 const joint = [0.8 * 0.1, 0.2 * 0.3];
@@ -48,7 +48,7 @@ const beam = (left, right) => {
     p.box(-7, -7, 0, 14, 14, 92, 'wood') +
     line([L, R], amber, 5) +
     ball([240, 108], 8) +
-    series(2, (i) => {
+    repeat(2, (i) => {
       const [x, y] = i ? R : L;
       return (
         line(
@@ -77,7 +77,7 @@ export const probability = {
         p.box(-26, -26, 0, 52, 52, 40, 'teal') +
         p.disc(0, 0, 40, 9, 46, 'brass') +
         p.disc(0, 0, 86, 13, 8, 'cyan') +
-        series(3, (i) =>
+        repeat(3, (i) =>
           oval(...p.at(0, 0, 94), 22 + 13 * i, 11 + 7 * i, 'none', ice).replace(
             'stroke-width="1"',
             'stroke-width="1.4" opacity="' + (0.8 - i * 0.22) + '"',
@@ -179,7 +179,7 @@ export const probability = {
   },
   'entropia-fisica': {
     art: () => {
-      const W = list(5, (k) => choose(4, k));
+      const W = range(5, (k) => choose(4, k));
       return (
         columns(W, {
           labels: ['0', '1', '2', '3', '4'],
@@ -197,7 +197,7 @@ export const probability = {
   tipica: {
     art: () =>
       board(
-        list(5, (i) => list(20, (j) => Number(i * 20 + j === 57))),
+        range(5, (i) => range(20, (j) => Number(i * 20 + j === 57))),
         {
           cell: 15,
           y: 128,
@@ -226,7 +226,7 @@ export const probability = {
         dim,
         1.5,
       ) +
-      series(
+      repeat(
         2,
         (i) =>
           line(
@@ -291,7 +291,7 @@ export const probability = {
       const p = plane(240, 176);
       return (
         slab(p, 280, 104, 'board', 0) +
-        series(4, (i) => {
+        repeat(4, (i) => {
           const x = (i - 1.5) * 66;
           return (
             p.box(x - 14, -36, 0, 26, 26, 130 * 0.25, 'wood') +
@@ -321,7 +321,7 @@ export const inference = {
   condizionata: {
     art: () =>
       board(
-        list(5, (i) => list(20, (j) => i * 20 + j)),
+        range(5, (i) => range(20, (j) => i * 20 + j)),
         {
           cell: 15,
           y: 122,
@@ -436,7 +436,7 @@ export const inference = {
   deciban: {
     art: () =>
       beam(
-        (x, y) => series(3, (i) => weight(x - 26 + 26 * i, y - 8 + 6 * (i % 2), 20, 'cyan')),
+        (x, y) => repeat(3, (i) => weight(x - 26 + 26 * i, y - 8 + 6 * (i % 2), 20, 'cyan')),
         (x, y) => weight(x, y, 20, 'sun'),
       ) + tag(240, 40, 'log₂ 3 = ' + num(lg(3)) + t(' bit', ' bits'), ice),
   },
@@ -510,7 +510,7 @@ export const inference = {
         };
       const arc = (a, b, c, w) =>
         p.wire(
-          list(41, (i) => [...at(a + ((b - a) * i) / 40), 3]),
+          range(41, (i) => [...at(a + ((b - a) * i) / 40), 3]),
           c,
           w,
         );
@@ -518,7 +518,7 @@ export const inference = {
       return (
         slab(p, 214, 214) +
         p.wire(
-          list(41, (i) => [
+          range(41, (i) => [
             -95 + R * Math.cos((i * Math.PI) / 80),
             -95 + R * Math.sin((i * Math.PI) / 80),
             1,

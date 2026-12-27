@@ -17,8 +17,8 @@ const chain = (...errors) => errors.reduce((p, e) => p * (1 - e) + (1 - p) * e, 
 export const carried = (...errors) => 1 - binaryEntropy(chain(...errors));
 
 // La stanza passa da asciutta a umida una notte su sette. La stufa decide il ritorno.
-export const seep = 1 / 7,
-  expected = [1 / 8, 7 / 8];
+export const seep = 1 / 7;
+const expected = [1 / 8, 7 / 8];
 export const stoves = [1 / 7, 4 / 7, 1];
 export function room(dries) {
   const damp = seep / (seep + dries),
@@ -51,8 +51,8 @@ export function day(first, b = 0.5, page = 3) {
   }[first];
   return { information, preference, total: information + preference };
 }
-export const start = 8,
-  limit = 0.75;
+const start = 8;
+export const limit = 0.75;
 export const confidence = (east, west = 0) => (start + east) / (2 * start + east + west);
 export function wasted(mornings) {
   let k = 0;

@@ -1,11 +1,11 @@
-// Disegni dei capitoli 11–15. Pesi, punteggi e frequenze escono dalle macchine del sito.
+// Disegni dei capitoli dal Transformer all’ultimo. Pesi, punteggi e frequenze escono dalle macchine del sito.
 import { attention } from '../../assets/percorso/attenzione.js';
 import { run, tokens, vocab } from '../../assets/percorso/decoder.js';
 import { w, prompt, inspect, rank } from '../../assets/percorso/modello.js';
 import { belief, dates } from '../../assets/percorso/curiosita.js';
 import { quantize } from '../../assets/percorso/scala.js';
 import { diary } from '../figure/messaggera.mjs';
-import { list, num } from './forme.mjs';
+import { range, num, edge } from './forme.mjs';
 import {
   plane,
   line,
@@ -30,16 +30,6 @@ import {
   tag,
   legend,
 } from './forme.mjs';
-const edge = (p, a, b, c = copper, w = 2, extra = '') =>
-  p.wire(
-    [
-      [...a, 6],
-      [...b, 6],
-    ],
-    c,
-    w,
-    extra,
-  );
 const pct = (v, d = 0) => num(100 * v, d) + '%';
 const words = prompt.split(' ');
 const toy = attention();
@@ -48,7 +38,7 @@ const machine = run(w, ids);
 const head = (l, h) => {
   const A = machine.blocks[l].att[h],
     n = ids.length;
-  return list(n, (i) => list(n, (j) => (Array.isArray(A[i]) ? A[i][j] : A[i * n + j])));
+  return range(n, (i) => range(n, (j) => (Array.isArray(A[i]) ? A[i][j] : A[i * n + j])));
 };
 
 export const transformers = {
@@ -108,7 +98,7 @@ export const transformers = {
     ],
     art: (k) =>
       board(
-        list(4, (i) => list(4, (j) => (j > i ? '−∞' : ''))),
+        range(4, (i) => range(4, (j) => (j > i ? '−∞' : ''))),
         {
           cell: 48,
           y: 142,
@@ -125,7 +115,7 @@ export const transformers = {
       const side = (p, h) => {
         const A = head(0, h);
         return board(
-          list(5, (i) => A[i]),
+          range(5, (i) => A[i]),
           {
             p,
             cell: 24,
@@ -163,7 +153,7 @@ export const transformers = {
   },
   transformer: {
     art: () => {
-      const L = list(4, (i) =>
+      const L = range(4, (i) =>
         i % 2 ? [27, 'brass', 'FFN'] : [27, 'cyan', t('Attenzione', 'Attention')],
       );
       const p = plane(210, 218);
@@ -305,7 +295,7 @@ export const generators = {
       return (
         slab(p, 214, 214) +
         p.disc(0, 0, 0, 92, 12, 'dark') +
-        list(12, (n) => {
+        range(12, (n) => {
           const u = (n * Math.PI) / 6;
           return p.wire(
             [80, 90].map((r) => [r * Math.cos(u), r * Math.sin(u), 13]),
@@ -355,7 +345,7 @@ export const scaling = {
       const n = 8,
         side = (p, f) =>
           board(
-            list(n, (i) => list(n, (j) => Number(j <= i))),
+            range(n, (i) => range(n, (j) => Number(j <= i))),
             {
               p,
               cell: 14,
@@ -377,9 +367,11 @@ export const scaling = {
         Y = (i, n) => (i - (n - 1) / 2) * (168 / n);
       return (
         slab(p, 250, 196) +
-        list(8, (i) => edge(p, [-84, Y(i, 8)], [70, Y(Math.floor(i / 4), 2)], copper, 2)).join('') +
-        list(8, (i) => p.box(-96, Y(i, 8) - 8, 0, 24, 16, 16, 'cyan')).join('') +
-        list(
+        range(8, (i) => edge(p, [-84, Y(i, 8)], [70, Y(Math.floor(i / 4), 2)], copper, 2)).join(
+          '',
+        ) +
+        range(8, (i) => p.box(-96, Y(i, 8) - 8, 0, 24, 16, 16, 'cyan')).join('') +
+        range(
           2,
           (i) =>
             p.box(56, Y(i, 2) - 24, 0, 40, 48, 26, 'sun') +
@@ -429,7 +421,7 @@ export const scaling = {
         Y = (v) => 0.5 + v / 2;
       return (
         W.s +
-        list(15, (i) =>
+        range(15, (i) =>
           W.segment(
             [0, Y((i - 7) * q.scale)],
             [1, Y((i - 7) * q.scale)],
@@ -474,14 +466,19 @@ export const assistants = {
         n = 6;
       return (
         board(
-          list(n, () => list(n, () => 0)),
+          range(n, () => range(n, () => 0)),
           { p: A, cell: 21, tone: 'wood', height: () => 8 },
         ) +
         say(134, 224, 'W', amber, 22) +
-        board([list(n, () => 0)], { p: plane(366, 92), cell: 21, tone: 'cyan', height: () => 20 }) +
+        board([range(n, () => 0)], {
+          p: plane(366, 92),
+          cell: 21,
+          tone: 'cyan',
+          height: () => 20,
+        }) +
         say(424, 82, 'A', ice, 22) +
         board(
-          list(n, () => [0]),
+          range(n, () => [0]),
           { p: plane(334, 190), cell: 21, tone: 'cyan', height: () => 20 },
         ) +
         say(396, 214, 'B', ice, 22) +
@@ -564,7 +561,7 @@ export const assistants = {
         A = plane(406, 226);
       return (
         slab(S, 110, 110, 'board', 0) +
-        list(4, (i) => {
+        range(4, (i) => {
           const on = k && i === 2;
           return S.box(-44 + i * 23, -36, on ? 34 : 0, 15, 72, 48, on ? 'sun' : 'wood');
         }).join('') +

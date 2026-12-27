@@ -1,4 +1,4 @@
-// I luoghi del secondo capitolo e gli strumenti di misura.
+// Figure di «inferenza». I luoghi e gli strumenti di misura.
 import { plate, face } from '../../assets/solidi.js';
 import {
   plane,

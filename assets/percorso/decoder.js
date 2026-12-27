@@ -1,4 +1,5 @@
 import { bits } from '../common/informazione.js';
+import { range, sum } from '../common/numeri.js';
 // Decoder causale. Matrici in ordine di riga. Ogni operazione registra il
 // proprio aggiunto solo quando si richiede il gradiente. Nessuna libreria esterna.
 export const D = 32,
@@ -30,15 +31,12 @@ export const vocab = ['‹via›', '‹?›', ...new Set(train.join(' ').split('
 export const V = vocab.length;
 export const words = (s) => s.toLowerCase().match(/[\p{L}\p{M}]+|[^\s]/gu) || [];
 export const tokens = (s) => [0, ...words(s).map((t) => Math.max(1, vocab.indexOf(t)))];
-export const series = (n, fn) => Array.from({ length: n }, (_, i) => fn(i));
-export const sum = (a) => a.reduce((s, x) => s + x, 0);
 export const softmax = (a) => {
   const m = Math.max(...a),
     r = Array.from(a, (x) => Math.exp(x - m)),
     z = sum(r);
   return r.map((x) => x / z);
 };
-export const logistic = (x) => 1 / (1 + Math.exp(-x));
 export { bits };
 export function random(seed = 42) {
   return () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
@@ -179,11 +177,11 @@ export function run(w, ids, { grad, targets, cache, keepHeads = [1, 1] } = {}) {
     const ks = join(cache?.[l]?.k, k.v),
       vs = join(cache?.[l]?.v, v.v);
     if (cache) cache[l] = { k: ks, v: vs };
-    const att = series(H, (h) =>
-      series(N, (i) => {
+    const att = range(H, (h) =>
+      range(N, (i) => {
         const r = i * D + h * K;
         const prob = softmax(
-          series(offset + i + 1, (j) => {
+          range(offset + i + 1, (j) => {
             let z = 0;
             for (let u = 0; u < K; u++) z += q.v[r + u] * ks[j * D + h * K + u];
             return z * scale;
@@ -244,7 +242,7 @@ export function run(w, ids, { grad, targets, cache, keepHeads = [1, 1] } = {}) {
   if (cache) cache.length = N + offset;
   const final = norm(state),
     logits = linear(final, 'U', D, V);
-  const probs = series(N, (i) => softmax(logits.v.subarray(i * V, (i + 1) * V)));
+  const probs = range(N, (i) => softmax(logits.v.subarray(i * V, (i + 1) * V)));
   let loss = 0;
   if (targets)
     for (let i = 0; i < N; i++) {

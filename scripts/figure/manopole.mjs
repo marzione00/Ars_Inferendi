@@ -1,4 +1,4 @@
-// Figure del dodicesimo capitolo. I conteggi sono rifatti qui, le prove ripetute sono riportate come dati.
+// Figure di «strati». I conteggi sono rifatti qui, le prove ripetute sono riportate come dati.
 import {
   ice,
   amber,
@@ -16,27 +16,15 @@ import {
   link,
   figure,
 } from './incisione.mjs';
+import { logistic } from '../../assets/common/numeri.js';
+import { decimal, axes, dash, faint, rust } from './tratti.mjs';
 
-const dash = 'stroke-dasharray="5 5"';
-const rust = '#d19573';
-const faint = '#4a3b22';
-const decimal = (value) => t(String(value).replace('.', ','), String(value)).replace('-', '−');
 const cards = [
   [0, 0],
   [0, 1],
   [1, 0],
   [1, 1],
 ];
-const axes = (x, y, w, h) =>
-  line(
-    [
-      [x, y - h],
-      [x, y],
-      [x + w, y],
-    ],
-    dim,
-    1.4,
-  );
 
 // Correzioni di Rosenblatt. La spia è accesa se ax + by + c è almeno zero.
 function corrections(table, rounds) {
@@ -311,7 +299,6 @@ function verbs() {
   );
 }
 
-const logistic = (w) => 1 / (1 + Math.exp(-w));
 const mean = (w) => -0.75 * Math.log2(logistic(w)) - 0.25 * Math.log2(1 - logistic(w));
 function push() {
   const X = (w) => 118 + 380 * w,

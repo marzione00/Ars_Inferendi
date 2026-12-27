@@ -1,6 +1,5 @@
-// Figure dell'ottavo capitolo. Le probabilità provengono dalle funzioni del laboratorio.
+// Figure di «catena». Le probabilità provengono dalle funzioni del laboratorio.
 import {
-  alone,
   change,
   lasting,
   pass,
@@ -13,8 +12,8 @@ import {
   weigh,
 } from '../../assets/percorso/catena.js';
 import { nile } from '../../assets/common/annali.js';
-import { round, span, upright } from './cisterna.mjs';
 import {
+  nileX,
   ice,
   amber,
   paper,
@@ -38,12 +37,15 @@ import {
   cell,
   arrow,
   thousands,
+  round,
+  span,
+  upright,
 } from './tratti.mjs';
+import { range } from '../../assets/common/numeri.js';
 
-const range = (n, f) => Array.from({ length: n }, (_, i) => f(i));
 const tape = tapes[0],
   days = range(10, (i) => i);
-export const forward = pass(read(tape));
+const forward = pass(read(tape));
 const percent = (p, k = 1) => decimal(Number((100 * p).toFixed(k))) + '%';
 
 function curtain() {
@@ -329,7 +331,7 @@ function rounds() {
 
 function century() {
   const { levels, smoothed } = study(20),
-    X = (i) => 70 + (596 * i) / 99,
+    X = nileX,
     Y = (v) => 156 - (124 * (v - 400)) / 1000;
   return (
     axes(70, 156, 604, 130) +
@@ -413,7 +415,7 @@ function lengths() {
   );
 }
 
-// Probabilità del prossimo segnale dopo k segni uguali.
+// Probabilità del prossimo scatto dopo k segni uguali.
 export const sequel = (mark, k) => {
   const p = k ? pass(read(mark.repeat(k))).filtered.at(-1) : null;
   const next = p ? change[0].map((_, j) => p[0] * change[0][j] + p[1] * change[1][j]) : start;
@@ -437,12 +439,11 @@ function following() {
     draw('0', ice, true) +
     range(9, (k) => label(X(k), 214, k, paper, 16)).join('') +
     [0.15, 0.2].map((v) => label(52, Y(v) + 6, round(v, 2), paper, 16)).join('') +
-    label(480, Y(sequel('1', 6)) - 18, t('Dopo k segnali', 'After k signals'), amber, 17) +
+    label(480, Y(sequel('1', 6)) - 18, t('Dopo k scatti', 'After k signals'), amber, 17) +
     label(480, Y(sequel('0', 6)) + 24, t('Dopo k silenzi', 'After k silences'), ice, 17) +
     label(360, 238, 'k', dim, 16)
   );
 }
-export const saving = alone(tape) - forward.bits;
 
 export const curtains = {
   genio: figure(
@@ -480,7 +481,7 @@ export const curtains = {
   ),
   credenze: figure(
     t(
-      'La probabilità di pioggia per dieci giorni. Sale con i segnali fino al 76,1% e poi scende.',
+      'La probabilità di pioggia per dieci giorni. Sale con gli scatti fino al 76,1% e poi scende.',
       'The probability of rain over ten days. It rises with the signals up to 76.1% and then falls.',
     ),
     t(
@@ -495,7 +496,7 @@ export const curtains = {
       'Two curves of the probability of rain. On the fourth day the first is 31%, the second 61%.',
     ),
     t(
-      'Il quarto giorno il relè tacque. I tre segnali seguenti rendono probabile che piovesse già.',
+      'Il quarto giorno il relè tacque. I tre scatti seguenti rendono probabile che piovesse già.',
       'On the fourth day the relay was silent. The three signals that followed make it probable that it was already raining.',
     ),
     rethink,
@@ -568,11 +569,11 @@ export const curtains = {
   ),
   seguito: figure(
     t(
-      'Due curve che partono da 0,15. Dopo segnali ripetuti una sale verso 0,22, dopo silenzi ripetuti l’altra scende verso 0,14.',
+      'Due curve che partono da 0,15. Dopo scatti ripetuti una sale verso 0,22, dopo silenzi ripetuti l’altra scende verso 0,14.',
       'Two curves that start from 0.15. After repeated signals one rises towards 0.22, after repeated silences the other falls towards 0.14.',
     ),
     t(
-      'La probabilità di un segnale secondo il numero dei segni uguali che lo precedono. Continua a cambiare a ogni segno, sempre meno.',
+      'La probabilità di uno scatto secondo il numero dei segni uguali che lo precedono. Continua a cambiare a ogni segno, sempre meno.',
       'The probability of a signal by the number of equal marks that precede it. It goes on changing at every mark, less and less.',
     ),
     following,

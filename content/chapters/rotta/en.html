@@ -48,7 +48,7 @@
         <p>Every week a shuttle left Mneme to carry the tapes of the archive to the lighthouse. The flight table placed it, at a certain minute, 100 km away, and whoever had compiled it assigned it an uncertainty of 2 km. The antenna measured 103, with a typical error of 1.</p>
         <p>The clerk could have chosen the more precise source. He would have thrown away what the other knew. The <a href="../inferenza/#regola">rule of Bayes</a>, applied to two bells of Gauss, gives a third bell, which falls between the two and nearer the less uncertain.</p>
         <div class="formula-box"><div class="eq">estimate = x + <button type="button" data-term="The gain. The part of the deviation between reading and prediction that one decides to accept.">K</button> (<button type="button" data-term="Innovation. How far the reading y strays from the prediction x.">y − x</button>) &nbsp; &nbsp; K = <button type="button" data-term="Variance of the prediction, the square of its uncertainty. Here 4.">P</button> / (P + <button type="button" data-term="Variance of the reading. Here 1.">R</button>)</div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
-        <p>Here K is 4/5. The estimate is 100 + 0.8 · 3 = 102.4 km, and its variance 0.8, with an uncertainty of 0.894 km. Two imprecise witnesses make one that is better than both. The reading has brought ½ log₂ 5 ≈ 1.161 bits.</p>
+        <p>The fraction K is called the <strong>gain</strong>. It is the part of the discrepancy that is accepted, a number between zero and one, and it is not to be confused with the <a href="../strutture/#guadagno">information gain</a>, which is measured in bits. Here K is 4/5. The estimate is 100 + 0.8 · 3 = 102.4 km, and its variance 0.8, with an uncertainty of 0.894 km. Two imprecise witnesses make one that is better than both. The reading has brought ½ log₂ 5 ≈ 1.161 bits.</p>
         {{figura:bilancia}}
         <p class="prompt">Make the reading less and less precise. Predict where the estimate ends up when the error is 4 km.</p>
         <figure class="panel lab" data-lesson="fusione">
@@ -78,7 +78,7 @@
           <figcaption>The ratio q / r is the only number that counts. <a href="../serie/#bloccata">The stuck cistern</a> would be read without error, with a gain equal to one. <a href="../#guadagno">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:guadagno}}
-        <p>In the steady state every new estimate is the previous one plus a fixed part of the innovation. Those who kept warehouses already did this sum, under the name of <strong>exponential smoothing</strong>, choosing the part by eye. In 1960, the same year as Kalman, John Muth showed for what kind of quantity that rule was the best, a level that drifts at random and is read with an error (<a href="{{fonte:muth1960}}">Muth</a>). It is also the ARIMA (0, 1, 1) model of the <a href="../serie/#bloccata">seventh chapter</a>, written in another language.</p>
+        <p>In the steady state every new estimate is the previous one plus a fixed part of the innovation. Those who kept warehouses already did this sum, under the name of <strong>exponential smoothing</strong>, choosing the part by eye. In 1960, the same year as Kalman, John Muth showed for what kind of quantity that rule was the best, a level that drifts at random and is read with an error (<a href="{{fonte:muth1960}}">Muth</a>). It is also the ARIMA (0, 1, 1) model of the <a href="../serie/#bloccata">seventh chapter</a>, written in another language. In the terms of the <a href="../catena/#indietro">previous chapter</a> it is, despite its name, a filter, because it uses only the readings that have already arrived.</p>
         <details data-depth="3"><summary>The steady gain</summary>
           <p>Let P be the variance before the reading. After the reading it is P r/(P + r), and the drift brings it back to P.</p>
           <div class="eq">P = P r / (P + r) + q<br>P² − q P − q r = 0<br>P = (q + √(q² + 4qr)) / 2</div>
@@ -94,12 +94,12 @@
         <p>From the ninth minute the readings were missing. The antenna served the tide bulletin as well, and for four minutes it was given over to it. The clerk went on calculating the prediction alone, at 9.5 km a minute. The uncertainty rose to 4.7 km. When the reading came back, it was 7.3 km short of what had been predicted, and the gain, which had fallen to a third, was 0.65. The estimate moved back by 4.7 km, and the speed went down by 0.66.</p>
         <p class="prompt">Prolong the silence of the antenna. Predict how much weight the first reading afterwards will have.</p>
         <figure class="panel lab" data-lesson="navetta">
-          <div class="strip">Twenty minutes of flight <span class="position"></span></div>
+          <div class="strip">The first twenty minutes of flight <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>The shuttle and its readings are always the same. Only how many of them arrive changes. <a href="../#navetta">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:navetta}}
-        <p>A missing reading calls for no remedy. The correction is skipped, and the prediction goes on with its own declared uncertainty. Whoever had filled the empty minutes by copying the last reading would have stopped the shuttle halfway.</p>
+        <p>A missing reading calls for no remedy. The correction is skipped, and the prediction goes on with its own declared uncertainty. Whoever had filled the empty minutes by copying the last reading would have declared a shuttle in flight to be motionless for four minutes.</p>
         <details data-depth="3"><summary>Distance and speed together</summary>
           <p>The state is the pair (x, v), and the prediction transforms it with a table F. The variance becomes a table P of four numbers, with the two variances and the bond between the errors.</p>
           <div class="eq">x′ = F x &nbsp; &nbsp; P′ = F P Fᵀ + Q<br>K = P′Hᵀ (H P′Hᵀ + R)⁻¹<br>x = x′ + K (y − H x′) &nbsp; &nbsp; P = (I − K H) P′</div>

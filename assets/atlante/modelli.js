@@ -1,23 +1,24 @@
 import { bells } from './curve.js';
 import { localize as t } from '../i18n/locale.js';
-import { series, logistic, softmax, sum } from '../percorso/decoder.js';
+import { softmax } from '../percorso/decoder.js';
 import { text, line, rect, dot, fmt, pct, G, C, M, bars, flow } from '../percorso/grafica.js';
 import { step } from './matematica.js';
 import { evolve } from './popolazione.js';
 import { plane } from '../solidi.js';
+import { range, logistic, sum } from '../common/numeri.js';
+import { bits } from '../common/informazione.js';
 
 const decimal = (x) => fmt(x);
-const cost = (p) => -Math.log2(p);
 const split = (x, threshold) => Number(x > threshold);
 
 // Sezioni orizzontali di una scena. Il filtro orizzontale è condiviso fra le righe.
 export function scan(edge) {
-  const pixels = series(6, (i) => Number(i >= edge));
+  const pixels = range(6, (i) => Number(i >= edge));
   const outputs = pixels.slice(1).map((v, i) => v - pixels[i]);
   return outputs.map((value, i) => {
     const { box } = plane(128, 48, 0.94);
-    const img = series(4, (r) =>
-      series(6, (c) =>
+    const img = range(4, (r) =>
+      range(6, (c) =>
         box(
           c * 33,
           r * 33,
@@ -29,7 +30,7 @@ export function scan(edge) {
         ),
       ).join(''),
     ).join('');
-    const strip = series(
+    const strip = range(
       5,
       (j) =>
         dot(305 + 42 * j, 152, j <= i ? (outputs[j] ? C : G) : M, 8) +
@@ -58,7 +59,7 @@ function margin(b) {
   const plot =
     line(35, 133, 485, 133) +
     [4, 5, 6, 9, 10, 11].map((x) => dot(X(x), 133, x < 7 ? G : C, 11)).join('') +
-    series(8, (i) => text(X(4 + i), 176, 4 + i, M, 16)).join('') +
+    range(8, (i) => text(X(4 + i), 176, 4 + i, M, 16)).join('') +
     line(X(b), 65, X(b), 159, C, 3);
   const d = Math.min(b - 6, 9 - b);
   return [
@@ -120,7 +121,7 @@ function forest(x) {
 }
 function boosting(rate) {
   let F = 0;
-  return series(4, (i) => {
+  return range(4, (i) => {
     const p = logistic(F),
       residual = 1 - p;
     const frame = step(
@@ -130,9 +131,9 @@ function boosting(rate) {
         'Una sola scheda di Nereide-7. Il residuo 1 − p è ciò che manca alla certezza, e il nuovo albero ne aggiunge una parte al punteggio.',
         'A single card from Nereide-7. The residual 1 − p is what is missing from certainty, and the next tree adds a part of it to the score.',
       ),
-      bars(['p', '1 − p', 'L (bit)'], [p, residual, cost(p)], 1, 'F = ' + fmt(F), decimal),
-      'F = ' + fmt(F) + ' · p = ' + pct(p) + ' · L = ' + fmt(cost(p)) + ' bit',
-      { F, p, loss: cost(p) },
+      bars(['p', '1 − p', 'L (bit)'], [p, residual, bits(p)], 1, 'F = ' + fmt(F), decimal),
+      'F = ' + fmt(F) + ' · p = ' + pct(p) + ' · L = ' + fmt(bits(p)) + ' bit',
+      { F, p, loss: bits(p) },
     );
     F += rate * residual;
     return frame;
@@ -364,7 +365,7 @@ function vae(mu) {
 }
 function gan(theta) {
   const d = logistic(theta),
-    loss = cost(d);
+    loss = bits(d);
   return [
     step(
       'chip',
@@ -412,7 +413,7 @@ function diffusion(error) {
 function qlearning(gamma) {
   const target = 1 + 3 * gamma;
   let q = 0;
-  return series(4, (i) => {
+  return range(4, (i) => {
     const diff = target - q;
     const frame = step(
       'choice',
@@ -490,7 +491,7 @@ function policy(advantage) {
         'The ascent step uses the natural logarithm. A negative advantage makes the chosen action less likely.',
       ),
       bars(['A', 'B'], [p, 1 - p], 0, 'θ′ = ' + fmt(gradient)),
-      'P′(A) = ' + pct(p) + ' · −log₂ P′(A) = ' + fmt(cost(p)) + ' bit',
+      'P′(A) = ' + pct(p) + ' · −log₂ P′(A) = ' + fmt(bits(p)) + ' bit',
       { gradient, p },
     ),
   ];
@@ -499,8 +500,8 @@ function policy(advantage) {
 function herd(options) {
   return evolve({ size: 64, length: 64, ...options }).map(
     ({ t: age, mean, bits, entropy, tapes }) => {
-      const grid = series(12, (r) =>
-        series(22, (c) => {
+      const grid = range(12, (r) =>
+        range(22, (c) => {
           const on = (tapes[2 * r + (c >> 5)] >>> (c & 31)) & 1;
           return rect(
             20 + 10 * c,

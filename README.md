@@ -35,11 +35,11 @@ I [sei quaderni](https://marzione00.github.io/Ars_Inferendi/#quaderni) sono perc
 | [Imparare a scegliere](https://marzione00.github.io/Ars_Inferendi/azioni/) | Q-learning, premi lontani, policy gradient | Il merito di una scelta e RLHF |
 | [Popolazioni che imparano](https://marzione00.github.io/Ars_Inferendi/selezione/) | Mutazione, incrocio | Bit acquisiti per selezione |
 
-**English** · Explore the [inference machine](https://marzione00.github.io/Ars_Inferendi/en/macchina/), [Mathematica](https://marzione00.github.io/Ars_Inferendi/en/mathematica/), the [glossary](https://marzione00.github.io/Ars_Inferendi/en/glossario/), with a drawing for each of its 130 terms, and the [six notebooks](https://marzione00.github.io/Ars_Inferendi/en/#quaderni). The experiments isolate specific operations. The generative examples use scalar calculations and simulated populations for teaching. They do not train image generators.
+**English** · Explore the [inference machine](https://marzione00.github.io/Ars_Inferendi/en/macchina/), [Mathematica](https://marzione00.github.io/Ars_Inferendi/en/mathematica/), the [glossary](https://marzione00.github.io/Ars_Inferendi/en/glossario/), with a drawing for each of its 147 terms, and the [six notebooks](https://marzione00.github.io/Ars_Inferendi/en/#quaderni). The experiments isolate specific operations. The generative examples use scalar calculations and simulated populations for teaching. They do not train image generators.
 
 ## Sette esperimenti in bit
 
-Le 86 schede **In bit** propongono una domanda, un calcolo e un rimando ai principi di MacKay e Murphy. Nella pagina iniziale e nella macchina si può entrare direttamente nei sette approfondimenti. I pulsanti sotto il diagramma ricaricano casi riproducibili. I valori nell’esempio a mano si riferiscono ai parametri indicati nel testo.
+Le 98 schede **In bit** propongono una domanda, un calcolo e un rimando ai principi di MacKay e Murphy. Nella pagina iniziale e nella macchina si può entrare direttamente nei sette approfondimenti. I pulsanti sotto il diagramma ricaricano casi riproducibili. I valori nell’esempio a mano si riferiscono ai parametri indicati nel testo.
 
 | Esperimento | Cosa si confronta | English |
 | --- | --- | --- |
@@ -53,7 +53,7 @@ Le 86 schede **In bit** propongono una domanda, un calcolo e un rimando ai princ
 
 Il modello linguistico usa un vocabolario italiano di 26 token e quattro frasi di prova. I costi proiettati su testi più lunghi sono scenari ipotetici. Gli esempi di CNN e di generazione usano distribuzioni discrete scelte per permettere il calcolo a mano.
 
-**English** · Each of the 86 **In bits** notes pairs a question with a worked example and a reading pointer. Use the buttons below the diagrams to reproduce the comparisons. The language model has an Italian vocabulary of 26 tokens and four test sentences. Longer-text costs are projections. The vision and generative examples use discrete distributions to make exact calculations possible.
+**English** · Each of the 98 **In bits** notes pairs a question with a worked example and a reading pointer. Use the buttons below the diagrams to reproduce the comparisons. The language model has an Italian vocabulary of 26 tokens and four test sentences. Longer-text costs are projections. The vision and generative examples use discrete distributions to make exact calculations possible.
 
 ## Il libro interattivo
 
@@ -139,7 +139,7 @@ La suite controlla inoltre la separazione dei documenti, le proiezioni sul vocab
 
 ## Letture
 
-I riferimenti delle lezioni rimandano a C. E. Shannon, D. J. C. MacKay, *Information Theory, Inference, and Learning Algorithms*, a Y. Polyanskiy e Y. Wu, *Information Theory: From Coding to Learning*, ai due volumi *Probabilistic Machine Learning* di K. P. Murphy a D. Floreano e C. Mattiussi, *Bio-Inspired Artificial Intelligence*, e a T. Parr, G. Pezzulo e K. J. Friston, *Active Inference*. La pagina Bibliografia contiene i rimandi ai capitoli. I libri non sono inclusi nella distribuzione.
+I riferimenti delle lezioni rimandano a C. E. Shannon, D. J. C. MacKay, *Information Theory, Inference, and Learning Algorithms*, a Y. Polyanskiy e Y. Wu, *Information Theory: From Coding to Learning*, ai due volumi *Probabilistic Machine Learning* di K. P. Murphy, a D. Floreano e C. Mattiussi, *Bio-Inspired Artificial Intelligence*, e a T. Parr, G. Pezzulo e K. J. Friston, *Active Inference*. La pagina Bibliografia contiene i rimandi ai capitoli. I libri non sono inclusi nella distribuzione.
 
 ## Autore e licenza
 

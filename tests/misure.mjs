@@ -6,20 +6,10 @@ import { chain, judge } from '../assets/misure/generativi.js';
 import { bill } from '../assets/misure/linguaggio.js';
 import { h } from '../assets/misure/strumenti.js';
 import { w, choices } from '../assets/percorso/modello.js';
-import {
-  tokens,
-  test,
-  run,
-  evaluate,
-  sum,
-  softmax,
-  logistic,
-  D,
-  K,
-  H,
-} from '../assets/percorso/decoder.js';
+import { tokens, test, run, evaluate, softmax, D, K, H } from '../assets/percorso/decoder.js';
 import { chapters } from '../assets/indice.js';
 import { volumes } from '../assets/atlante/indice.js';
+import { sum, logistic } from '../assets/common/numeri.js';
 
 const near = (x, y, tol = 1e-10) => assert.ok(Math.abs(x - y) < tol, x + ' ≠ ' + y);
 const { pooling, ablazione, elbo, discriminatore, inversa, contesto, bilancio } = experiments;

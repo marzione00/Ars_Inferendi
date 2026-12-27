@@ -1,5 +1,5 @@
 import { line, text, dot, fmt, G, C, M } from '../percorso/grafica.js';
-import { series } from '../percorso/decoder.js';
+import { range } from '../common/numeri.js';
 
 // Due densità a varianza comune. Manteniamo fissa la scala, anche se la
 // verticale si sposta sulle code. Le altezze sono relative al picco unitario.
@@ -10,7 +10,7 @@ export function bells({ means, sd, position, domain, labels }) {
   const tick = (hi - lo) / 10;
   const axis =
     line(44, 180, 476, 180) +
-    series(
+    range(
       11,
       (i) =>
         line(x(lo + tick * i), 180, x(lo + tick * i), 186) +
@@ -19,7 +19,7 @@ export function bells({ means, sd, position, domain, labels }) {
   const curves = means
     .map((mu, i) => {
       const c = [G, C][i];
-      const points = series(101, (j) => {
+      const points = range(101, (j) => {
         const a = lo + (tick * j) / 10;
         return (j ? 'L' : 'M') + x(a).toFixed(2) + ' ' + y(a, mu).toFixed(2);
       });

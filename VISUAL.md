@@ -4,7 +4,7 @@
 
 Scegliere prima il gesto che il lettore deve poter seguire. Nel telegrafo la pressione sul tasto cambia il segnale ricevuto. Nei calendari trenta celle mostrano il costo di segnalare l’eccezione. Nell’immagine della convoluzione fra la griglia e la risposta compare il filtro, in modo che si possa rifare a mano la sottrazione. Una figura è riuscita quando il lettore sa indicare quale elemento del conto è cambiato.
 
-I moduli si trovano in `scripts/figure/`. Assi, curve, frecce e celle comuni stanno in `tratti.mjs`. I grafici sono calcolati durante la compilazione dalle funzioni che i moduli stessi contengono, e le popolazioni di mille nastri ne occupano la parte maggiore.
+I moduli si trovano in `scripts/figure/`. Assi, curve, frecce, celle e numeri comuni stanno in `tratti.mjs`. I grafici sono calcolati durante la compilazione dalle funzioni che i moduli stessi contengono, e le popolazioni di mille nastri ne occupano la parte maggiore.
 
 | Pagina | Figure | Modulo | Tinte |
 | --- | --- | --- | --- |

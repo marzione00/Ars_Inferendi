@@ -1,7 +1,8 @@
 import { copy } from '../i18n/assistente.js';
 import { lab } from './registro.js';
-import { series, bits, logistic as sig } from './decoder.js';
+import { bits } from './decoder.js';
 import { C, G, T, R, frame as f, row, bars, flow, fmt, pct, vec, text } from './grafica.js';
+import { range, logistic } from '../common/numeri.js';
 
 const hours = [copy.value9Am, copy.value10Am];
 lab({
@@ -34,9 +35,9 @@ lab({
         ) + row([0, 0, 0, 1], 3, 158),
         copy.oneActiveTarget,
       ),
-      ...series(6, (j) => {
-        if (j) b -= (0.5 * (sig(b) - a)) / Math.LN2;
-        const q = sig(b);
+      ...range(6, (j) => {
+        if (j) b -= (0.5 * (logistic(b) - a)) / Math.LN2;
+        const q = logistic(b);
         return f(
           j ? copy.update + j : copy.initialModel,
           copy.updateOnlyBWithStep0,
@@ -112,7 +113,7 @@ lab({
   },
   run: (b) => {
     const r = Math.log(3),
-      p = sig(r / b),
+      p = logistic(r / b),
       kl = p * Math.log(2 * p) + (1 - p) * Math.log(2 * (1 - p));
     return [
       f(
@@ -155,7 +156,7 @@ lab({
   run: (v) => {
     const p = v / 100,
       u = Math.log(p / (1 - p)),
-      pred = sig(u);
+      pred = logistic(u);
     return [
       f(
         copy.reference,

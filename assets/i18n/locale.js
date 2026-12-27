@@ -18,3 +18,6 @@ export const minus = (number) =>
   String(number)
     .replace(/^-(?=0(?:[.,]0+)?$)/, '')
     .replace(/^-/, '−');
+// Al massimo k decimali, con i separatori della lingua.
+export const number = (x, k) =>
+  minus(Number(x.toFixed(k)).toLocaleString(locale, { maximumFractionDigits: k }));

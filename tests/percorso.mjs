@@ -15,7 +15,6 @@ import {
   blank,
   evaluate,
   update,
-  sum,
   bits,
   softmax,
 } from '../assets/percorso/decoder.js';
@@ -27,6 +26,7 @@ import { compare } from '../assets/percorso/gpt.js';
 import { cachedCheck, quantize } from '../assets/percorso/scala.js';
 import { retrieve } from '../assets/percorso/assistente.js';
 import { corpus, count, merge } from '../assets/percorso/testo.js';
+import { sum } from '../assets/common/numeri.js';
 const near = (x, y, tol = 1e-8) => assert.ok(Math.abs(x - y) < tol, x + ' ≠ ' + y);
 const equal = (a, b) => {
   assert.equal(a.length, b.length);

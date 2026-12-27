@@ -88,6 +88,18 @@ const output = [
   'Capitoli e quaderni provengono dai manoscritti in `content`, il glossario da `scripts/glossario`. Intestazioni, preferenze, licenza e navigazione delle pagine di lettura provengono dal modello condiviso. Un’unica compilazione produce le due edizioni, i confronti e le figure. Le due home hanno un proprio HTML. La mappa dei moduli è in [ARCHITECTURE.md](ARCHITECTURE.md).',
   '',
 ].join('\n');
-if (process.argv.includes('--check'))
+if (process.argv.includes('--check')) {
   assert.ok(read('INVENTORY.md') === output, 'Aggiornare INVENTORY.md con npm run inventory');
-else writeFileSync('INVENTORY.md', output);
+  // Il README ripete alcuni di questi conteggi nelle due lingue.
+  const readme = read('README.md');
+  for (const count of [
+    chapters.length + ' capitoli',
+    bookLabs.length + ' laboratori',
+    entries + ' termini',
+    entries + ' terms',
+    'Le ' + total + ' schede',
+    'Each of the ' + total,
+    pages.length + ' copertine e le ' + figures + ' figure interne',
+  ])
+    assert.ok(readme.includes(count), 'Aggiornare README.md · ' + count);
+} else writeFileSync('INVENTORY.md', output);

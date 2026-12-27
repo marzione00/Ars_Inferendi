@@ -1,4 +1,4 @@
-// Figure del diciottesimo capitolo. Le curve usano le funzioni del laboratorio.
+// Figure di «curiosita». Le curve usano le funzioni del laboratorio.
 import {
   belief,
   confidence,
@@ -34,8 +34,8 @@ import {
   cell,
   arrow,
 } from './tratti.mjs';
+import { range } from '../../assets/common/numeri.js';
 
-const range = (n, f) => Array.from({ length: n }, (_, i) => f(i));
 const bird = (x, y, k = 1, c = ice) =>
   line(
     [

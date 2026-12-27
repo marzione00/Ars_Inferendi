@@ -1,9 +1,8 @@
-// Figure del settimo capitolo. Le curve usano i registri veri e le funzioni del laboratorio.
+// Figure di «serie». Le curve usano i registri veri e le funzioni del laboratorio.
 import {
   ahead,
   chance,
   echo,
-  follow,
   fractional,
   late,
   leap,
@@ -17,6 +16,7 @@ import {
 } from '../../assets/percorso/serie.js';
 import { nile, sunspots } from '../../assets/common/annali.js';
 import {
+  nileX,
   ice,
   amber,
   paper,
@@ -40,33 +40,14 @@ import {
   cell,
   arrow,
   thousands,
+  round,
+  span,
+  upright,
 } from './tratti.mjs';
-
-const range = (n, f) => Array.from({ length: n }, (_, i) => f(i));
-export const round = (v, k = 3) => decimal(Number(v.toFixed(k)));
-export const span = (a, b, y, c, w = 1.4, extra) =>
-  line(
-    [
-      [a, y],
-      [b, y],
-    ],
-    c,
-    w,
-    extra,
-  );
-export const upright = (x, a, b, c, w = 1.4, extra) =>
-  line(
-    [
-      [x, a],
-      [x, b],
-    ],
-    c,
-    w,
-    extra,
-  );
+import { range } from '../../assets/common/numeri.js';
 
 // A sinistra un pendolo misurato male, a destra un pendolo colpito dai piselli.
-export function pendulums() {
+function pendulums() {
   const { normal } = chance(1911);
   const steady = range(61, (i) => Math.sin((2 * Math.PI * i) / 12)),
     marks = steady.map((v) => v + 0.32 * normal());
@@ -152,7 +133,7 @@ function float() {
   );
 }
 
-export function correlograms() {
+function correlograms() {
   const bars = (x, values, c, name, fill) =>
     span(x, x + 270, 188, dim) +
     values
@@ -222,7 +203,6 @@ function strangersPlate() {
   );
 }
 
-export const spotted = { from: 1749, turn: 1924 };
 function spots() {
   const from = 49,
     values = sunspots.slice(from),
@@ -448,7 +428,7 @@ function trials() {
 }
 
 function twoHeights() {
-  const X = (i) => 70 + (596 * i) / 99,
+  const X = nileX,
     Y = (v) => 196 - (160 * (v - 400)) / 1000,
     [a, b] = levels.map(mean);
   return (
@@ -474,7 +454,6 @@ function twoHeights() {
     [500, 1000].map((v) => label(42, Y(v) + 6, thousands(v), paper, 15)).join('')
   );
 }
-export const fortnight = follow(share);
 
 export const cisterns = {
   piselli: figure(

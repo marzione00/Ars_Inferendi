@@ -3,8 +3,8 @@ import { copy } from '../i18n/serie.js';
 import { lab } from './registro.js';
 import { nile, sunspots } from '../common/annali.js';
 import { bars, fmt, frame as f, plot } from './grafica.js';
+import { range, sum } from '../common/numeri.js';
 
-const sum = (a) => a.reduce((x, y) => x + y, 0);
 export const mean = (a) => sum(a) / a.length;
 export const variance = (a) => {
   const m = mean(a);
@@ -182,8 +182,7 @@ export function ahead(phi, days) {
   return { value: today * phi ** days, error: Math.sqrt(error) };
 }
 
-const bit = (x) => fmt(x),
-  range = (n, fn) => Array.from({ length: n }, (_, i) => fn(i));
+const bit = (x) => fmt(x);
 lab({
   id: 'ieri',
   name: copy.ieriTitle,

@@ -1,10 +1,8 @@
-// Figure del nono capitolo. Stime, incertezze e costi provengono dalle funzioni del laboratorio.
+// Figure di «rotta». Stime, incertezze e costi provengono dalle funzioni del laboratorio.
 import {
-  bell,
   bill,
   echoes,
   exact,
-  fault,
   fuse,
   gaps,
   heap,
@@ -21,8 +19,8 @@ import {
   voyage,
 } from '../../assets/percorso/rotta.js';
 import { nile } from '../../assets/common/annali.js';
-import { round, span, upright } from './cisterna.mjs';
 import {
+  nileX,
   ice,
   amber,
   paper,
@@ -44,11 +42,14 @@ import {
   curve,
   arrow,
   thousands,
+  round,
+  span,
+  upright,
 } from './tratti.mjs';
+import { range, bell } from '../../assets/common/numeri.js';
 
-const range = (n, f) => Array.from({ length: n }, (_, i) => f(i)),
-  root = Math.sqrt;
-export const ribbon = (upper, lower, fill, opacity = 0.6) =>
+const root = Math.sqrt;
+const ribbon = (upper, lower, fill, opacity = 0.6) =>
   '<path d="M' +
   [...upper, ...lower.toReversed()].map((p) => p.map((v) => v.toFixed(1)).join(' ')).join('L') +
   'Z" fill="' +
@@ -101,14 +102,14 @@ function cabin() {
   );
 }
 
-export const merged = fuse(100, 4, 103, 1);
+const merged = fuse(100, 4, 103, 1);
 function scales() {
   const X = (x) => 70 + (580 * (x - 93)) / 16,
     Y = (p) => 194 - 360 * p,
     at = range(129, (i) => 93 + i / 8),
     draw = (m, v, c) =>
       curve(
-        at.map((x) => [X(x), Y(bell(x, m, v))]),
+        at.map((x) => [X(x), Y(bell(x, m, root(v)))]),
         c,
       );
   return (
@@ -121,7 +122,7 @@ function scales() {
       [merged.value, ice, merged.uncertainty],
       [103, paper, 1],
     ]
-      .map(([x, c, v]) => upright(X(x), Y(bell(x, x, v)), 194, c, 1.2, dash))
+      .map(([x, c, v]) => upright(X(x), Y(bell(x, x, root(v))), 194, c, 1.2, dash))
       .join('') +
     label(X(100), 220, 100, amber, 17) +
     label(X(merged.value) - 10, 220, round(merged.value), ice, 17) +
@@ -132,7 +133,7 @@ function scales() {
   );
 }
 
-export function sawtooth(steps, begin = 3) {
+function sawtooth(steps, begin = 3) {
   let after = begin;
   return range(steps, () => {
     const before = after + 1;
@@ -172,7 +173,7 @@ function cycles() {
   );
 }
 
-export const beginnings = [100, 1, 0];
+const beginnings = [100, 1, 0];
 export function gains(begin, steps = 8) {
   let after = begin;
   return range(steps, () => {
@@ -292,7 +293,7 @@ function bond() {
   );
 }
 
-const X = (i) => 70 + (596 * i) / 99,
+const X = nileX,
   flows = (Y, c = dim, r = 2.2) => nile.map((v, i) => node(X(i), Y(v), c === ice, r)).join(''),
   years = (list, y = 222) => list.map((s) => label(X(s - 1871), y, s, paper, 16)).join('');
 const steps = track(nile, nileDrift, nileError),
@@ -439,7 +440,7 @@ function sides() {
       ice,
     ) +
     curve(
-      seen.map(([x]) => [Z(x), Y(bell(x, mean, v))]),
+      seen.map(([x]) => [Z(x), Y(bell(x, mean, root(v)))]),
       amber,
       2.2,
       dash,
@@ -492,7 +493,6 @@ function crowd() {
     label(360, 232, t('A ponente e a levante del faro', 'West and east of the lighthouse'), dim, 15)
   );
 }
-export const accuracy = fault;
 
 export const flights = {
   lune: figure(

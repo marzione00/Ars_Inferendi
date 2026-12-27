@@ -809,9 +809,6 @@ article li::marker {
     font-size: 1.04rem;
     margin: 12px 0 16px;
   }
-  .cover .button {
-    padding-inline: 11px;
-  }
   .cover h1 {
     margin: 14px 0;
   }

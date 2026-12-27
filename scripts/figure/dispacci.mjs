@@ -1,4 +1,4 @@
-// Figure dell'ottavo capitolo. I quattro dispacci sono quelli del laboratorio.
+// Figure di «testo». I quattro dispacci sono quelli del laboratorio.
 import { corpus, count, merge } from '../../assets/percorso/testo.js';
 import {
   ice,
@@ -17,10 +17,8 @@ import {
   link,
   figure,
 } from './incisione.mjs';
+import { decimal, thousands, rust } from './tratti.mjs';
 
-const rust = '#d19573';
-const decimal = (value) => t(String(value).replace('.', ','), String(value)).replace('-', '−');
-const thousands = (n) => t(n.toLocaleString('de-DE'), n.toLocaleString('en-US'));
 const words = corpus.flat();
 const once = new Set(words.filter((w) => words.filter((v) => v === w).length === 1));
 const word = (x, y, w, s, on, size = 18) =>

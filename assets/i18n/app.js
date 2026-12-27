@@ -113,8 +113,8 @@ export const copy = {
   time: localize('Tempo', 'Time'),
   measurementsInTime: localize('Misure nel tempo', 'Measurements in time'),
   followACisternATapeAndAShuttle: localize(
-    'Prevedi il livello di una cisterna, ricostruisci il tempo da un nastro di segnali e segui una navetta quando le misure mancano. Il secolo del Nilo ritorna in tutti e tre i capitoli.',
-    'Predict the level of a cistern, reconstruct the weather from a tape of signals and follow a shuttle when the readings are missing. The century of the Nile returns in all three chapters.',
+    'Prevedi il livello di una cisterna, ricostruisci il tempo dal nastro di un relè e segui una navetta quando le misure mancano. Il secolo del Nilo ritorna in tutti e tre i capitoli.',
+    'Predict the level of a cistern, reconstruct the weather from the tape of a relay and follow a shuttle when the readings are missing. The century of the Nile returns in all three chapters.',
   ),
   openTheThreeChapters: localize('Apri i tre capitoli', 'Open the three chapters'),
   exercisesSolved: localize('esercizi risolti', 'exercises solved'),

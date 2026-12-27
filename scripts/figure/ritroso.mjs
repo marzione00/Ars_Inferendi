@@ -1,4 +1,4 @@
-// Figure del decimo capitolo. I pesi, le correzioni e le estrazioni sono ricalcolati qui.
+// Figure di «generazione». I pesi, le correzioni e le estrazioni sono ricalcolati qui.
 import {
   ice,
   amber,
@@ -17,11 +17,9 @@ import {
   link,
   figure,
 } from './incisione.mjs';
+import { decimal, dash, rust } from './tratti.mjs';
 
-const dash = 'stroke-dasharray="5 5"';
-const rust = '#d19573',
-  ember = '#513121';
-const decimal = (value) => t(String(value).replace('.', ','), String(value)).replace('-', '−');
+const ember = '#513121';
 const sigmoid = (a) => 1 / (1 + Math.exp(-a));
 const lamp = (x, y, on, r = 13) =>
   `<circle cx="${x}" cy="${y}" r="${r}" fill="${on ? bronze : ink}" stroke="${on ? amber : dim}" stroke-width="2"/>`;

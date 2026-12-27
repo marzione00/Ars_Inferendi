@@ -2,8 +2,8 @@ import { escapeText } from '../common/diagram.js';
 import { copy } from '../i18n/grafica.js';
 import { agree, minus } from '../i18n/locale.js';
 import { tile3 } from '../solidi.js';
+import { range } from '../common/numeri.js';
 // Diagrammi calcolati a partire dallo stato della simulazione.
-import { series } from './decoder.js';
 export const G = 'var(--gold)',
   C = 'var(--cyan)',
   T = 'var(--ink)',
@@ -266,7 +266,7 @@ export const tile = (a, n = 8, x = 26, y = 64, w = 468, h = 122) => {
   const dw = w / n,
     dh = h / Math.ceil(a.length / n),
     m = Math.max(...a.map(Math.abs), 0.001);
-  return series(a.length, (i) =>
+  return range(a.length, (i) =>
     rect(
       x + (i % n) * dw,
       y + Math.floor(i / n) * dh,

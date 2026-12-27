@@ -1,4 +1,4 @@
-// Figure dell'undicesimo capitolo. I pesi del laboratorio sono ricalcolati, le prove ripetute sono riportate come dati.
+// Figure di «transformer». I pesi del laboratorio sono ricalcolati, le prove ripetute sono riportate come dati.
 import { attention } from '../../assets/percorso/attenzione.js';
 import { run, tokens } from '../../assets/percorso/decoder.js';
 import { w } from '../../assets/percorso/modello.js';

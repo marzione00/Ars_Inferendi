@@ -225,7 +225,7 @@ export const beliefs = [
     ['Regola di Bayes', 'Bayes’s rule'],
     'P(H ∣ O) = P(O ∣ H) P(H) / P(O)',
     'inferenza#regola inferenza#lettura',
-    'condizionata posteriore prior marginale',
+    'condizionata posteriore prior marginale kalman',
     [
       'Relazione fra le due letture di una probabilità congiunta. Permette di risalire dall’effetto osservato alle cause che avrebbero potuto produrlo.',
       'The relation between the two readings of a joint probability. It lets one go back from the observed effect to the causes that could have produced it.',
@@ -403,7 +403,7 @@ export const codes = [
     ['Catena di Markov', 'Markov chain'],
     'P(xₜ ∣ xₜ₋₁)',
     'compressione#lettura compressione#memoria generazione#contesto',
-    'entropia-condizionata ngramma stato indipendenza',
+    'entropia-condizionata ngramma stato indipendenza hmm',
     [
       'Successione nella quale la probabilità del passo seguente dipende soltanto dallo stato presente. Una tabella con una riga per stato la descrive per intero.',
       'A succession in which the probability of the next step depends only on the present state. A table with one row per state describes it in full.',

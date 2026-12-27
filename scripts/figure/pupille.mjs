@@ -21,8 +21,8 @@ import {
   arrow,
   link,
 } from './tratti.mjs';
+import { range } from '../../assets/common/numeri.js';
 
-const series = (n, f) => Array.from({ length: n }, (_, i) => f(i));
 const normal = (rand) => Math.sqrt(-2 * Math.log(1 - rand())) * Math.cos(2 * Math.PI * rand());
 
 // Campo recettivo a tre strisce. La risposta è la somma pesata della luce, zero se negativa.
@@ -88,7 +88,7 @@ function tuned() {
       .join('') +
     axes(X(-45), 196, 380, 176) +
     curve(
-      series(136, (i) => {
+      range(136, (i) => {
         const a = i - 45;
         return [X(a), Y(answer(a))];
       }),
@@ -201,7 +201,7 @@ function places() {
     [1, 3, 5]
       .map((edge, r) => {
         const y = 34 + 62 * r;
-        const x = series(6, (i) => Number(i >= edge)),
+        const x = range(6, (i) => Number(i >= edge)),
           u = x.slice(1).map((v, i) => v - x[i]);
         return (
           x.map((v, i) => cell(44 + 36 * i, y, 33, 40, v, v ? 1 : 0, 17)).join('') +
@@ -230,7 +230,7 @@ function pyramid() {
     rows
       .slice(1)
       .map(([y], r) =>
-        series(17, (i) =>
+        range(17, (i) =>
           seen(r + 1, i)
             ? [-1, 0, 1]
                 .map((d) =>
@@ -251,7 +251,7 @@ function pyramid() {
     rows
       .map(
         ([y], r) =>
-          series(17, (i) => (i >= r && i < 17 - r ? node(X(i), y, seen(r, i), 7) : '')).join('') +
+          range(17, (i) => (i >= r && i < 17 - r ? node(X(i), y, seen(r, i), 7) : '')).join('') +
           label(640, y + 6, [t('Ingressi', 'Inputs'), '3', '5', '7'][r], r ? ice : paper, 18),
       )
       .join('')
@@ -333,7 +333,7 @@ const depths = [2, 5, 10, 20, 40];
 let trials;
 export const towers = () =>
   (trials ??= [false, true].map((skip) =>
-    depths.map((l) => series(15, (s) => train(l, skip, s + 1)).sort((a, b) => a - b)[7]),
+    depths.map((l) => range(15, (s) => train(l, skip, s + 1)).sort((a, b) => a - b)[7]),
   ));
 function tower() {
   const X = (i) => 130 + 105 * i,
@@ -362,15 +362,15 @@ export function climb(skip, { layers = 40, n = 32, runs = 40, seed = 2015 } = {}
     scale = skip ? 1 / Math.sqrt(layers) : 1;
   const log = new Array(layers + 1).fill(0);
   for (let r = 0; r < runs; r++) {
-    let x = series(n, () => normal(rand));
+    let x = range(n, () => normal(rand));
     const nets = [];
     for (let l = 0; l < layers; l++) {
-      const w = series(n, () => series(n, () => normal(rand) / Math.sqrt(n)));
+      const w = range(n, () => range(n, () => normal(rand) / Math.sqrt(n)));
       const v = w.map((row) => Math.tanh(row.reduce((s, a, j) => s + a * x[j], 0)));
       nets.push([w, v.map((a) => scale * (1 - a * a))]);
       x = v.map((a, i) => (skip ? x[i] + scale * a : a));
     }
-    let g = series(n, () => normal(rand));
+    let g = range(n, () => normal(rand));
     const start = Math.hypot(...g);
     for (let l = layers - 1; l >= 0; l--) {
       const [w, d] = nets[l],
@@ -431,12 +431,12 @@ function way() {
   );
 }
 // Diciassette posizioni possibili dello scafo su sedici fotocellule.
-const poses = series(17, (k) => series(16, (i) => Number(i >= k)));
+const poses = range(17, (k) => range(16, (i) => Number(i >= k)));
 export const spectrum = (() => {
   const n = 16,
-    mean = series(n, (i) => poses.reduce((s, r) => s + r[i], 0) / poses.length);
-  let C = series(n, (i) =>
-    series(
+    mean = range(n, (i) => poses.reduce((s, r) => s + r[i], 0) / poses.length);
+  let C = range(n, (i) =>
+    range(
       n,
       (j) => poses.reduce((s, r) => s + (r[i] - mean[i]) * (r[j] - mean[j]), 0) / poses.length,
     ),
@@ -444,7 +444,7 @@ export const spectrum = (() => {
   const total = C.reduce((s, r, i) => s + r[i], 0),
     left = [1];
   for (let k = 0; k < 8; k++) {
-    let v = series(n, (i) => Math.sin(1 + i * (k + 1))),
+    let v = range(n, (i) => Math.sin(1 + i * (k + 1))),
       size = 0;
     for (let s = 0; s < 2000; s++) {
       const w = C.map((r) => r.reduce((a, c, j) => a + c * v[j], 0));

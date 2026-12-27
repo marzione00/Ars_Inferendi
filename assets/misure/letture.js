@@ -684,8 +684,8 @@ const notes = {
   avanti: note(
     ['25', '3', '9'],
     [
-      'Perché il terzo segnale sorprende meno?',
-      'A giorni indipendenti ogni segnale costa 2,737 bit. Nel nastro 0010111000 il quinto, il sesto e il settimo giorno ne costano 2,669, 2,431 e 2,301. Ogni segnale prepara il successivo, perché rende più probabile che piova ancora.',
+      'Perché il terzo scatto sorprende meno?',
+      'A giorni indipendenti ogni scatto costa 2,737 bit. Nel nastro 0010111000 il quinto, il sesto e il settimo giorno ne costano 2,669, 2,431 e 2,301. Ogni scatto prepara il successivo, perché rende più probabile che piova ancora.',
     ],
     [
       'Why does the third signal surprise less?',
@@ -707,7 +707,7 @@ const notes = {
     ['25', '3', '9'],
     [
       'Perché vince la storia asciutta?',
-      'Quattro segnali e sei silenzi danno 4,164 bit a favore di dieci giorni di pioggia. Prima di leggere il nastro, però, una pioggia di dieci giorni era sfavorita di 4,848. La storia asciutta vince per 0,683 bit. Le storie intermedie pagano in più i passaggi.',
+      'Quattro scatti e sei silenzi danno 4,164 bit a favore di dieci giorni di pioggia. Prima di leggere il nastro, però, una pioggia di dieci giorni era sfavorita di 4,848. La storia asciutta vince per 0,683 bit. Le storie intermedie pagano in più i passaggi.',
     ],
     [
       'Why does the dry story win?',

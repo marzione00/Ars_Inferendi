@@ -1,8 +1,9 @@
 import { closingQuote } from '../i18n/locale.js';
 import { copy } from '../i18n/testo.js';
 import { lab } from './registro.js';
-import { series, bits, sum } from './decoder.js';
+import { bits } from './decoder.js';
 import { G, C, T, frame as f, row, bars, flow, fmt, pct, vec, text, rect } from './grafica.js';
+import { range, sum } from '../common/numeri.js';
 
 export const corpus = [
   'il cane del vicino abbaia',
@@ -36,7 +37,7 @@ lab({
   },
   run: (n) => {
     const ctx = tail.slice(4 - n);
-    return series(5, (i) => {
+    return range(5, (i) => {
       const docs = corpus.slice(0, i),
         nums = verbs.map((t) => count(docs, ctx, t)[0]),
         total = count(docs, ctx, 'abbaia')[1];
@@ -56,7 +57,7 @@ lab({
           ? bars(verbs, p, 0, ctx.join(' ') || copy.noContext)
           : row(
               tail,
-              series(n, (j) => 4 - n + j),
+              range(n, (j) => 4 - n + j),
               90,
             ) + text(260, 169, copy.whichVerbComesNext, G, 24),
         total ? 'P(abbaia) = ' + nums[0] + ' / ' + total + ' = ' + pct(p[0]) : copy.noObservations,
@@ -206,7 +207,7 @@ lab({
         [0, 1],
       ],
       a = m.map((_, j) => Number(j === s));
-    return series(4, (i) => {
+    return range(4, (i) => {
       const v = [0, 1].map((k) => sum(a.slice(0, i).map((b, j) => b * m[j][k])));
       return f(
         i ? copy.addTheRow + i : copy.activateASingleIndex,

@@ -1,5 +1,5 @@
 // Figure del quaderno sulla selezione.
-import { evolve, acquired, entropy } from '../../assets/atlante/popolazione.js';
+import { evolve, acquired } from '../../assets/atlante/popolazione.js';
 import {
   ice,
   amber,
@@ -18,8 +18,9 @@ import {
   axes,
   curve,
 } from './tratti.mjs';
+import { range, bell } from '../../assets/common/numeri.js';
+import { binaryEntropy } from '../../assets/common/informazione.js';
 
-const series = (n, f) => Array.from({ length: n }, (_, i) => f(i));
 const eta = Math.sqrt(2 / (Math.PI + 2));
 const memory = new Map();
 // Le popolazioni più grandi servono a più figure e sono calcolate una volta sola.
@@ -37,8 +38,8 @@ function tapes() {
       const x = 34 + 168 * i,
         { tapes: words, mean } = log[k];
       return (
-        series(12, (r) =>
-          series(24, (c) =>
+        range(12, (r) =>
+          range(24, (c) =>
             (words[r * 2 + (c >> 5)] >>> c) & 1
               ? rect(x + 6.2 * c, 30 + 13.5 * r, 5.2, 11.5, '#6fb5bf', '#6fb5bf')
               : rect(x + 6.2 * c, 30 + 13.5 * r, 5.2, 11.5, '#1b1a15', '#3b3223'),
@@ -136,7 +137,7 @@ function gait() {
       .map(
         ([d, c]) =>
           curve(
-            series(201, (i) => [X(i / 20), Y(pace(i / 20, d))]).filter(([, y]) => y < 212),
+            range(201, (i) => [X(i / 20), Y(pace(i / 20, d))]).filter(([, y]) => y < 212),
             c,
           ) + node(X(1 / (16 * d * d)), Y(1 / (8 * d)), c === ice, 6),
       )
@@ -177,7 +178,7 @@ function limit() {
       1.6,
       dash,
     ) +
-    curve([[X(0), Y(1)], ...series(87, (i) => [X(1 + i / 10), Y(balance(1 + i / 10))])], amber) +
+    curve([[X(0), Y(1)], ...range(87, (i) => [X(1 + i / 10), Y(balance(1 + i / 10))])], amber) +
     loads.map((f) => node(X(f), Y(settled(f)), true, 6)).join('') +
     label(650, 60, t('Previsto', 'Predicted'), amber, 17) +
     label(650, 92, t('Simulato', 'Simulated'), ice, 17) +
@@ -186,7 +187,6 @@ function limit() {
     [0.5, 0.75, 1].map((v) => label(76, Y(v) + 6, 100 * v + '%', paper, 16)).join('')
   );
 }
-const bell = (x, m, s) => Math.exp(-(((x - m) / s) ** 2) / 2) / (s * Math.sqrt(2 * Math.PI));
 // Figli di nastri con 600 posizioni giuste su mille. Errore di copia con un cambiamento per nastro, oppure incrocio.
 export const broods = {
   copy: { mean: 600 - 0.2, sd: 1 },
@@ -197,7 +197,7 @@ function children() {
     Y = (v) => 200 - 420 * v;
   const wave = ({ mean, sd }, c, extra = 1) =>
     curve(
-      series(161, (i) => {
+      range(161, (i) => {
         const F = 560 + i / 2;
         return [X(F), Y(extra * bell(F, mean, sd))];
       }),
@@ -263,11 +263,11 @@ function roots() {
     [10, 100, 1000, 10000].map((k) => label(76, Y(k) + 6, thousands(k), paper, 15)).join('')
   );
 }
-export const unlikely = (f) => 1 - entropy(f);
+export const unlikely = (f) => 1 - binaryEntropy(f);
 function bill() {
   const X = (f) => 110 + 920 * (f - 0.5),
     Y = (v) => 200 - 172 * v,
-    fs = series(51, (i) => 0.5 + i / 100);
+    fs = range(51, (i) => 0.5 + i / 100);
   return (
     axes(110, 200, 478, 186) +
     curve(

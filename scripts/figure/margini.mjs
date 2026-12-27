@@ -19,10 +19,9 @@ import {
   curve,
   cell,
 } from './tratti.mjs';
+import { range, logistic, sum, normal } from '../../assets/common/numeri.js';
+import { binaryEntropy } from '../../assets/common/informazione.js';
 
-const series = (n, f) => Array.from({ length: n }, (_, i) => f(i));
-const sum = (a) => a.reduce((x, y) => x + y, 0);
-const logistic = (x) => 1 / (1 + Math.exp(-x));
 export const notches = [4, 5, 6, 7, 8, 9, 10, 11];
 export const first = [0, 0, 0, 1, 0, 1, 1, 1];
 export const second = [0, 0, 0, 0, 1, 1, 1, 1];
@@ -72,14 +71,14 @@ const tail = (z) => {
   const n = 4000,
     h = (8 - z) / n;
   return (
-    (sum(series(n, (i) => Math.exp(-((z + (i + 0.5) * h) ** 2) / 2))) * h) / Math.sqrt(2 * Math.PI)
+    (sum(range(n, (i) => Math.exp(-((z + (i + 0.5) * h) ** 2) / 2))) * h) / Math.sqrt(2 * Math.PI)
   );
 };
 export const slip = (b) => tail(Math.min(b - 6, 9 - b));
 function tremble() {
   const X = (b) => 120 + 150 * (b - 6),
     Y = (p) => 196 - 320 * p;
-  const points = series(61, (i) => 6 + i / 20);
+  const points = range(61, (i) => 6 + i / 20);
   return (
     axes(120, 196, 460, 176) +
     curve(
@@ -130,14 +129,14 @@ function prices() {
       2.2,
     ) +
     curve(
-      series(45, (i) => {
+      range(45, (i) => {
         const m = -2.2 + i / 10;
         return [X(m), Y(hinge(m))];
       }),
       amber,
     ) +
     curve(
-      series(45, (i) => {
+      range(45, (i) => {
         const m = -2.2 + i / 10;
         return [X(m), Y(Math.log2(1 + Math.exp(-m)))];
       }),
@@ -233,7 +232,7 @@ function bend() {
       1.4,
     ) +
     curve(
-      series(56, (i) => [X(0.3 + i / 5), Y((0.3 + i / 5 - 6) ** 2)]).filter(([, y]) => y > 40),
+      range(56, (i) => [X(0.3 + i / 5), Y((0.3 + i / 5 - 6) ** 2)]).filter(([, y]) => y > 40),
       faint,
       1.6,
       dash,
@@ -270,8 +269,6 @@ function bend() {
     label(300, 31, '(x − 6)²', dim, 16)
   );
 }
-export const entropy = (p) =>
-  p <= 0 || p >= 1 ? 0 : -p * Math.log2(p) - (1 - p) * Math.log2(1 - p);
 // Le soglie migliori per otto schede contate più volte.
 export function thresholds(counts, names = first) {
   let least = Infinity,
@@ -280,7 +277,7 @@ export function thresholds(counts, names = first) {
     const side = (from, to) => {
       const n = sum(counts.slice(from, to));
       const y = sum(counts.slice(from, to).map((c, i) => c * names[from + i]));
-      return n ? n * entropy(y / n) : 0;
+      return n ? n * binaryEntropy(y / n) : 0;
     };
     const cost = side(0, k) + side(k, 8);
     if (cost < least - 1e-12) [least, best] = [cost, [k]];
@@ -373,16 +370,16 @@ export function forest(
 ) {
   const D = 6,
     rand = random(seed);
-  const normal = () => Math.sqrt(-2 * Math.log(1 - rand())) * Math.cos(2 * Math.PI * rand());
+  const gauss = normal(rand);
   const draw = (n) =>
-    series(n, () => {
-      const x = series(D, normal);
+    range(n, () => {
+      const x = range(D, gauss);
       return { x, y: Number(rand() < logistic(1.5 * sum(x))) };
     });
   const grow = (S) => {
     const ones = sum(S.map((p) => p.y));
     if (!ones || ones === S.length) return Number(ones > 0);
-    const pool = series(D, (i) => i);
+    const pool = range(D, (i) => i);
     for (let i = 0; i < offered; i++) {
       const j = i + Math.floor(rand() * (D - i));
       [pool[i], pool[j]] = [pool[j], pool[i]];
@@ -418,7 +415,7 @@ export function forest(
     floor += sum(fresh.map((p) => Number(sum(p.x) > 0 !== (p.y === 1)))) / tests / sets;
     let before;
     for (let k = 0; k < trees; k++) {
-      const tree = grow(series(size, () => known[Math.floor(rand() * size)]));
+      const tree = grow(range(size, () => known[Math.floor(rand() * size)]));
       const now = fresh.map((p) => ask(tree, p.x));
       if (before)
         agreement += sum(now.map((v, i) => Number(v === before[i]))) / tests / sets / (trees - 1);
@@ -444,7 +441,7 @@ function wood() {
   const [bags, random2] = woods();
   const path = (o, c) =>
     curve(
-      series(64, (i) => [X(i + 1), Y(o.errors[i])]),
+      range(64, (i) => [X(i + 1), Y(o.errors[i])]),
       c,
     );
   return (

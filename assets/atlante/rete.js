@@ -1,15 +1,16 @@
 import { agree, localize as t } from '../i18n/locale.js';
-import { logistic as sigmoid, bits } from '../percorso/decoder.js';
+import { bits } from '../percorso/decoder.js';
 import { tile3 } from '../solidi.js';
 import { text, dot, line, fmt, pct, G, C, M, T, F } from '../percorso/grafica.js';
+import { logistic } from '../common/numeri.js';
 
 // Due ingressi, due unità sigmoidi e un'uscita Bernoulli, senza bias.
 // I primi quattro pesi seguono le righe di W, gli ultimi due sono v.
 export const initial = Object.freeze([1, -0.5, -1, 1.5, 1.2, -0.8]);
 export function forward([a, b], y, [u, v, r, s, p, q]) {
-  const h = [sigmoid(a * u + b * v), sigmoid(a * r + b * s)];
+  const h = [logistic(a * u + b * v), logistic(a * r + b * s)];
   const z = h[0] * p + h[1] * q,
-    probability = sigmoid(z);
+    probability = logistic(z);
   return { h, z, probability, loss: bits(y ? probability : 1 - probability) };
 }
 

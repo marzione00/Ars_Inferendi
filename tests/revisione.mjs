@@ -13,22 +13,16 @@ const labels = new Map([
   ['stima', 'estimate'],
   ['tutto il nastro', 'whole tape'],
   ['A e B', 'A and B'],
-  ['Media su n giorni', 'Mean over n days'],
-  ['sì ∣ pioggia', 'yes ∣ rain'],
-  ['sì ∣ sole', 'yes ∣ sun'],
   ['contesto', 'context'],
   ['Nuovo inizio', 'New start'],
   ['Nuova ampiezza', 'New width'],
   ['dati', 'data'],
   ['L totale', 'L(total)'],
   ['errore', 'error'],
-  ['dopo', 'after'],
-  ['Parametri per trasformazione', 'Parameters per transformation'],
   ['completa', 'full'],
   ['ridotta', 'reduced'],
   ['Attenzione', 'Attention'],
   ['prefisso', 'prefix'],
-  ['preferito a', 'preferred to'],
 ]);
 function expressions(html, italian) {
   return Array.from(html.matchAll(/<div class="eq"[^>]*>([\s\S]*?)<\/div>/g), ([, eq]) => {
@@ -101,6 +95,30 @@ assert.deepEqual(
   [0, 1, 2].map((i) => round(read('rag', i).correctBits)),
   [0.193, 1, 3],
 );
+// Un rinvio che nomina un capitolo per posto deve condurre al capitolo che occupa quel posto.
+const ordinals = {
+  it: 'primo secondo terzo quarto quinto sesto settimo ottavo nono decimo undicesimo dodicesimo tredicesimo',
+  en: 'first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth thirteenth',
+};
+let ranked = 0;
+for (const [i, { path }] of chapters.entries())
+  for (const lang of ['it', 'en']) {
+    const html = readFileSync(`content/chapters/${path}/${lang}.html`, 'utf8');
+    for (const [, target, words] of html.matchAll(
+      /<a href="\.\.\/([a-z]+)\/[^"]*">([^<]*(?:capitolo|chapter)[^<]*)<\/a>/g,
+    )) {
+      const at = ordinals[lang].split(' ').findIndex((word) => words.includes(word + ' '));
+      const place = /precedente|previous/.test(words)
+        ? i - 1
+        : /prossimo|next/.test(words)
+          ? i + 1
+          : at;
+      assert.doesNotMatch(words, /\d/, path + ' · ' + words);
+      if (place < 0) continue;
+      assert.equal(chapters[place].path, target, path + ' · ' + lang + ' · ' + words);
+      ranked++;
+    }
+  }
 console.log(
-  `Revisione · ${matched} formule confrontate tra IT ed EN, quattro combinazioni XOR e risultati dei confronti verificati.`,
+  `Revisione · ${ranked} rinvii per posto, ${matched} formule confrontate tra IT ed EN, quattro combinazioni XOR e risultati dei confronti verificati.`,
 );

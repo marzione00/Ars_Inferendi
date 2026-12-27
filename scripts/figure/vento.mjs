@@ -1,4 +1,4 @@
-// Figure del quinto capitolo. Sere, rette e probabilità sono quelle del testo.
+// Figure di «apprendimento». Sere, rette e probabilità sono quelle del testo.
 // I parametri si ricavano qui dagli stessi conteggi, senza ricopiare i risultati.
 import {
   ice,
@@ -18,11 +18,9 @@ import {
   node,
   figure,
 } from './incisione.mjs';
+import { decimal, dash, rust } from './tratti.mjs';
 
-const dash = 'stroke-dasharray="5 5"';
-const rust = '#d19573',
-  ember = '#513121';
-const decimal = (value) => t(String(value).replace('.', ','), String(value)).replace('-', '−');
+const ember = '#513121';
 const nights = [
   [2, 6],
   [4, 8],

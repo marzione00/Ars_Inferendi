@@ -1,4 +1,4 @@
-// Voci dei capitoli 6 e 10–13, nello stesso formato di voci-informazione.mjs.
+// Voci dei capitoli su alberi, reti, testo e memoria, nello stesso formato di voci-informazione.mjs.
 export const structures = [
   [
     'supervisionato',
@@ -20,7 +20,7 @@ export const structures = [
     ['Guadagno di informazione', 'Information gain'],
     'G = H(Y) − H(Y ∣ R)',
     'strutture#guadagno',
-    'albero mutua entropia-condizionata',
+    'albero mutua entropia-condizionata guadagno-kalman',
     [
       'Riduzione media dell’entropia delle classi dopo la risposta a una domanda. Un albero sceglie a ogni nodo la domanda per la quale è maggiore.',
       'The mean reduction of the entropy of the classes after the answer to a question. A tree chooses at each node the question for which it is greatest.',
@@ -101,7 +101,7 @@ export const nets = [
     ['Campionamento', 'Sampling'],
     'x ∼ Q',
     'generazione#ritmo gpt#scelta',
-    'autoregressiva temperatura nucleo',
+    'autoregressiva temperatura nucleo particelle',
     [
       'Scelta di un esito a sorte, con le probabilità stabilite da un modello. Un numero fra zero e uno cade in uno dei tratti in cui il segmento è stato diviso.',
       'The choice of an outcome at random, with the probabilities set by a model. A number between zero and one falls in one of the stretches into which the segment has been divided.',
@@ -116,7 +116,7 @@ export const nets = [
     ['Generazione autoregressiva', 'Autoregressive generation'],
     '∏ P(xₜ ∣ x₁ … xₜ₋₁)',
     'generazione#ritmo gpt#bersaglio',
-    'campionamento markov gpt ngramma',
+    'campionamento markov gpt ngramma autocorrelazione',
     [
       'Generazione nella quale ogni elemento prodotto rientra fra gli ingressi del passo seguente. Un errore resta scritto e influisce su tutto ciò che viene dopo.',
       'Generation in which each element produced goes back among the inputs of the next step. An error stays on record and affects all that follows.',
@@ -141,7 +141,7 @@ export const language = [
   ],
   [
     'smoothing',
-    ['Smoothing', 'Smoothing'],
+    ['Smoothing dei conteggi', 'Smoothing of counts'],
     '(c + α)/(N + α V)',
     'testo#ignoto testo#riserva',
     'ngramma good-turing perplessita prior',
@@ -329,10 +329,10 @@ export const layers = [
     ['Adam', 'Adam'],
     'm̂ / √v̂',
     'strati#ottimizzatore gpt#allenamento',
-    'sgd tasso grad',
+    'sgd tasso grad esponenziale',
     [
-      'Metodo che tiene per ogni peso una media recente del gradiente e una del suo quadrato, e divide la prima per la radice della seconda. Pesi con gradienti molto diversi compiono così passi di grandezza simile.',
-      'A method that keeps for each weight a recent average of the gradient and one of its square, and divides the first by the root of the second. Weights with very different gradients thus take steps of similar size.',
+      'Metodo che tiene per ogni peso un lisciamento esponenziale del gradiente e uno del suo quadrato, e divide il primo per la radice del secondo. Pesi con gradienti molto diversi compiono così passi di grandezza simile.',
+      'A method that keeps for each weight an exponential smoothing of the gradient and one of its square, and divides the first by the root of the second. Weights with very different gradients thus take steps of similar size.',
     ],
     [
       'Due gradienti di grandezza assai diversa e i passi che ne ricavano i due metodi.',
@@ -374,7 +374,7 @@ export const memories = [
   [
     'hopfield',
     ['Rete di Hopfield', 'Hopfield network'],
-    'sᵢ ← sgn ∑ wᵢⱼ sⱼ',
+    'xᵢ ← sgn ∑ wᵢⱼ xⱼ',
     'memoria#lettura memoria#ricordi',
     'oja stato energia-libera',
     [
@@ -401,11 +401,11 @@ export const memories = [
     'stato',
     ['Stato nascosto', 'Hidden state'],
     'hₜ',
-    'memoria#laboratorio compressione#memoria',
-    'rnn lstm markov nascosto',
+    'memoria#laboratorio catena#lettura',
+    'rnn lstm markov nascosto hmm',
     [
-      'Lista di numeri con la quale una rete ricorrente riassume tutto ciò che ha letto. La sua lunghezza è fissa, qualunque sia quella del testo.',
-      'The list of numbers with which a recurrent network sums up all that it has read. Its length is fixed, whatever the length of the text.',
+      'In una rete ricorrente è la lista di numeri che riassume tutto ciò che essa ha letto. La sua lunghezza è fissa, qualunque sia quella del testo. In un modello di Markov nascosto la stessa espressione indica lo stato vero della catena, che nessuno osserva.',
+      'In a recurrent network it is the list of numbers that sums up all that the network has read. Its length is fixed, whatever the length of the text. In a hidden Markov model the same expression denotes the true state of the chain, which nobody observes.',
     ],
     [
       'Un appunto riscritto cinque volte senza nuove letture. Ne resta meno di un quarto.',
@@ -426,7 +426,7 @@ export const memories = [
   [
     'lstm',
     ['LSTM', 'LSTM'],
-    'cₜ = f ⊙ cₜ₋₁ + i ⊙ c̃ₜ',
+    'cₜ = fₜ cₜ₋₁ + iₜ gₜ',
     'memoria#lstm',
     'gru svanito stato rnn',
     [
@@ -441,7 +441,7 @@ export const memories = [
   [
     'gru',
     ['GRU', 'GRU'],
-    'hₜ = (1 − z) hₜ₋₁ + z h̃ₜ',
+    'hₜ = z hₜ₋₁ + (1 − z) gₜ',
     'memoria#gru',
     'lstm rnn stato',
     [

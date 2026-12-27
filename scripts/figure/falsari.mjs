@@ -16,9 +16,7 @@ import {
   axes,
   curve,
 } from './tratti.mjs';
-
-const series = (n, f) => Array.from({ length: n }, (_, i) => f(i));
-const bell = (x, m, s) => Math.exp(-(((x - m) / s) ** 2) / 2) / (s * Math.sqrt(2 * Math.PI));
+import { range, bell, normal } from '../../assets/common/numeri.js';
 
 // Reti che ordinano. Ogni confronto scambia due valori se il superiore è maggiore.
 export const four = [
@@ -52,7 +50,7 @@ export const eight = [
 export function failures(net, n) {
   let count = 0;
   for (let m = 0; m < 1 << n; m++) {
-    const a = series(n, (i) => (m >> i) & 1);
+    const a = range(n, (i) => (m >> i) & 1);
     for (const [i, j] of net) if (a[i] > a[j]) [a[i], a[j]] = [a[j], a[i]];
     if (a.some((v, i) => i && v < a[i - 1])) count++;
   }
@@ -122,7 +120,7 @@ function exam() {
   return (
     axes(110, 200, 470, 184) +
     curve(
-      series(101, (n) => [X(n), Y(pass(n))]),
+      range(101, (n) => [X(n), Y(pass(n))]),
       amber,
     ) +
     [10, 50]
@@ -148,7 +146,7 @@ function exam() {
   );
 }
 const truth = (x) => (bell(x, 2, 1) + bell(x, 8, 1)) / 2;
-const total = (f) => series(1201, (i) => f(-5 + i / 60)).reduce((a, b) => a + b, 0) / 60;
+const total = (f) => range(1201, (i) => f(-5 + i / 60)).reduce((a, b) => a + b, 0) / 60;
 export const judge = (x, q) => truth(x) / (truth(x) + q(x));
 export const spread = (x) => bell(x, 5, 3.1);
 // Costo del generatore davanti al giudice migliore, in bit.
@@ -176,7 +174,7 @@ export const distance = (m, s) =>
   });
 function expert() {
   const X = (x) => 90 + 50 * x,
-    xs = series(141, (i) => -1 + i * 0.0857);
+    xs = range(141, (i) => -1 + i * 0.0857);
   const P = (v) => 116 - 440 * v,
     D = (v) => 216 - 78 * v;
   return (
@@ -239,7 +237,7 @@ function expert() {
 function valleys() {
   const X = (m) => 110 + 46 * m,
     Y = (v) => 206 - 24 * v,
-    ms = series(101, (i) => i / 10);
+    ms = range(101, (i) => i / 10);
   return (
     axes(110, 206, 470, 186) +
     curve(
@@ -343,7 +341,7 @@ function clouds() {
       1.4,
     ) +
     curve(
-      series(101, (i) => {
+      range(101, (i) => {
         const z = -2.5 + i / 20;
         return [X(z), prior(z)];
       }),
@@ -354,7 +352,7 @@ function clouds() {
     cards
       .map((x) =>
         curve(
-          series(41, (i) => {
+          range(41, (i) => {
             const z = gain * x + (i - 20) * 0.05;
             return [X(z), 200 - 60 * bell(z, gain * x, Math.sqrt(blur)) * 0.8];
           }),
@@ -375,7 +373,7 @@ export const rate = (v, x = 1.5) => ((gain * x) ** 2 + v - 1 - Math.log(v)) / (2
 function width() {
   const X = (v) => 110 + (470 * Math.log10(v / 0.01)) / 2,
     Y = (c) => 204 - 26 * c,
-    vs = series(81, (i) => 0.01 * 10 ** (i / 40));
+    vs = range(81, (i) => 0.01 * 10 ** (i / 40));
   const wave = (f, c) =>
     curve(
       vs.map((v) => [X(v), Y(f(v))]).filter(([, y]) => y > 18),
@@ -398,7 +396,7 @@ function width() {
 // Sessanta passi di nebbia. Le due stazioni stanno a −1 e +1, con scarto 1/3. La temperatura è 5 + 3x.
 export const steps = 60,
   own = 1 / 3;
-const beta = series(steps, (i) => 0.001 + (0.179 * i) / (steps - 1));
+const beta = range(steps, (i) => 0.001 + (0.179 * i) / (steps - 1));
 export const kept = beta.reduce((a, b) => [...a, a.at(-1) * (1 - b)], [1]);
 const fog = (x, A) => {
   const v = Math.sqrt(A * own * own + 1 - A);
@@ -428,7 +426,7 @@ function mist() {
           1.4,
         ) +
         curve(
-          series(91, (j) => {
+          range(91, (j) => {
             const x = -3 + j / 15;
             return [cx + 24 * x, 190 - 250 * fog(x, A)];
           }),
@@ -477,7 +475,7 @@ function hunch() {
     ]
       .map(([k, c]) =>
         curve(
-          series(113, (i) => {
+          range(113, (i) => {
             const x = -2.8 + i / 20;
             return [X(x), Y(origin(x, kept[k]))];
           }).filter(([, y]) => y > 16 && y < 206),
@@ -494,16 +492,16 @@ function hunch() {
 }
 export function descend(count, seed = 2020) {
   const rand = random(seed),
-    normal = () => Math.sqrt(-2 * Math.log(1 - rand())) * Math.cos(2 * Math.PI * rand());
-  return series(count, () => {
-    let x = normal();
+    gauss = normal(rand);
+  return range(count, () => {
+    let x = gauss();
     const path = [x];
     for (let k = steps; k > 0; k--) {
       const [A, B, b] = [kept[k], kept[k - 1], beta[k - 1]];
       x =
         ((Math.sqrt(B) * b) / (1 - A)) * origin(x, A) +
         ((Math.sqrt(1 - b) * (1 - B)) / (1 - A)) * x +
-        (k > 1 ? Math.sqrt((b * (1 - B)) / (1 - A)) * normal() : 0);
+        (k > 1 ? Math.sqrt((b * (1 - B)) / (1 - A)) * gauss() : 0);
       path.push(x);
     }
     return path;

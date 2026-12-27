@@ -22,8 +22,8 @@ import {
   curve,
   cell,
 } from './tratti.mjs';
+import { range, bell, normal } from '../../assets/common/numeri.js';
 
-const series = (n, f) => Array.from({ length: n }, (_, i) => f(i));
 const sea = [
   [2, 1],
   [1, 2],
@@ -140,7 +140,7 @@ function turning() {
     ) +
     label(655, Y(5) + 6, t('Totale', 'Total'), dim, 16) +
     curve(
-      series(181, (i) => [X(i - 90), Y(kept(i - 90))]),
+      range(181, (i) => [X(i - 90), Y(kept(i - 90))]),
       ice,
     ) +
     [-45, 45]
@@ -228,17 +228,17 @@ function brake() {
 // Mille neuroni leggono maree gaussiane. Dopo 600 cambia la covarianza.
 export function drift(runs = 1000, eta = 0.01) {
   const rand = random(1926);
-  const normal = () => Math.sqrt(-2 * Math.log(1 - rand())) * Math.cos(2 * Math.PI * rand());
+  const gauss = normal(rand);
   const factor = (a, b, c) => [Math.sqrt(a), b / Math.sqrt(a), Math.sqrt(c - (b * b) / a)];
   const laws = [factor(2.5, 2, 2.5), factor(2.5, 1, 1)];
-  const angles = series(1200, () => new Float64Array(runs));
+  const angles = range(1200, () => new Float64Array(runs));
   for (let r = 0; r < runs; r++) {
     let a = 1,
       b = 0;
     for (let k = 0; k < 1200; k++) {
       const [l, m, n] = laws[Number(k >= 600)],
-        p = normal(),
-        q = normal();
+        p = gauss(),
+        q = gauss();
       const x = l * p,
         z = m * p + n * q,
         y = a * x + b * z;
@@ -256,7 +256,7 @@ function compass() {
   track ??= drift();
   const X = (k) => 92 + (k * 520) / 1200,
     Y = (a) => 200 - 3.2 * a;
-  const picks = series(121, (i) => (i ? 10 * i - 1 : 0));
+  const picks = range(121, (i) => (i ? 10 * i - 1 : 0));
   const band = [
     ...picks.map((k) => [X(k), Y(track[k][0])]),
     ...picks.toReversed().map((k) => [X(k), Y(track[k][2])]),
@@ -304,7 +304,7 @@ function slope() {
       dash,
     ) +
     curve(
-      series(101, (i) => [X(i / 10), Y(share(i / 10))]),
+      range(101, (i) => [X(i / 10), Y(share(i / 10))]),
       ice,
     ) +
     [3, 5, 7]
@@ -332,7 +332,6 @@ export const crabs = [
   5, 0, 1,
 ];
 const ratio = crabs.map((_, i) => 0.5815 + 0.004 * i);
-const bell = (x, m, s) => Math.exp(-(((x - m) / s) ** 2) / 2) / (s * Math.sqrt(2 * Math.PI));
 export const height = (x, { q, a, b, s, u }) => q * bell(x, a, s) + (1 - q) * bell(x, b, u);
 export const price = (f) =>
   -crabs.reduce((sum, n, i) => sum + n * Math.log2(0.004 * f(ratio[i])), 0) / 1000;
@@ -378,7 +377,7 @@ function catchOf() {
   const p = optimum();
   const wave = (f, c, w, extra) =>
     curve(
-      series(117, (i) => {
+      range(117, (i) => {
         const x = 0.5795 + 0.001 * i;
         return [X(x), Y(4 * f(x))];
       }),
@@ -411,7 +410,7 @@ function valley() {
     Y = (v) => 192 - 33 * v;
   const floor = price((x) => height(x, optimum()));
   const extra = (p) => 1000 * (price((x) => height(x, p)) - floor);
-  const curvePoints = series(27, (i) => {
+  const curvePoints = range(27, (i) => {
     const q = 0.2 + 0.02 * i;
     return [X(q), Y(extra(alternate({ ...guess, q }, 1500, true)))];
   });

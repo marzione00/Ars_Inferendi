@@ -1,4 +1,4 @@
-// Figure del quindicesimo capitolo. Le probabilità provengono dal modello incluso nel progetto.
+// Figure di «gpt». Le probabilità provengono dal modello incluso nel progetto.
 import {
   run,
   tokens,

@@ -1,7 +1,7 @@
 import { agree, localize as t } from '../i18n/locale.js';
-import { series } from '../percorso/decoder.js';
 import { entropy } from '../experiments.js';
 import { text, line, dot, fmt, pct, G, C, M, bars, row } from '../percorso/grafica.js';
+import { range } from '../common/numeri.js';
 
 export function step(icon, name, body, diagram, calc, measures) {
   return { icon, name, body, diagram: agree(diagram), calc: agree(calc), measures };
@@ -12,10 +12,10 @@ function bowl(w, gradient = false, next = w) {
     Y = (y) => 190 - y * 34;
   return (
     line(40, 190, 485, 190) +
-    series(60, (i) =>
+    range(60, (i) =>
       line(X(i / 10), Y(loss(i / 10)), X((i + 1) / 10), Y(loss((i + 1) / 10)), C, 3),
     ).join('') +
-    series(7, (i) => text(X(i), 214, i, M, 15)).join('') +
+    range(7, (i) => text(X(i), 214, i, M, 15)).join('') +
     (gradient
       ? line(X(w - 0.5), Y(loss(w) - 0.5 * (w - 3)), X(w + 0.5), Y(loss(w) + 0.5 * (w - 3)), G, 3)
       : '') +
@@ -33,7 +33,7 @@ export const maths = {
     run(n) {
       const p = n / 10,
         twice = [(1 - p) ** 2, 2 * p * (1 - p), p * p];
-      const balls = series(10, (i) => dot(53 + 46 * i, 110, i < n ? C : G, 16)).join('');
+      const balls = range(10, (i) => dot(53 + 46 * i, 110, i < n ? C : G, 16)).join('');
       return [
         step(
           'drawers',
@@ -157,9 +157,9 @@ export const maths = {
       const cols = 2 ** Math.ceil(k / 2),
         rows = count / cols;
       const pitch = Math.min(34, 176 / rows, 232 / cols);
-      return series(k + 1, (i) => {
+      return range(k + 1, (i) => {
         const n = count / 2 ** i;
-        const grid = series(count, (j) =>
+        const grid = range(count, (j) =>
           dot(
             132 + ((j % cols) - (cols - 1) / 2) * pitch,
             115 + (Math.floor(j / cols) - (rows - 1) / 2) * pitch,
@@ -205,8 +205,8 @@ export const maths = {
             'Days are sorted by outcome. Count the rain symbols.',
           ),
           row(
-            series(8, (i) => (i < n ? '☂' : '☀')),
-            series(n, (i) => i),
+            range(8, (i) => (i < n ? '☂' : '☀')),
+            range(n, (i) => i),
             110,
           ),
           'f = ' + n + '/8 = ' + pct(p),

@@ -25,7 +25,7 @@ Il sito usa soltanto risorse locali. Prettier è uno strumento di sviluppo con v
 | Struttura del libro | `assets/indice.js` contiene percorsi e associazioni capitolo–laboratori. Ogni ID è stabile e compare in un solo capitolo. |
 | Lettura senza JavaScript | `index.html` e `en/index.html` sono le home. I testi sono in `content/chapters/<percorso>/` e `content/notebooks/<percorso>/`, uno per lingua. Il modello di pagina comune si trova in `scripts/libro/pagina.mjs`. |
 | Lingua | `assets/i18n/locale.js` legge `html[lang]`. I cataloghi in `assets/i18n/` hanno lo stesso nome del modulo che li usa. La guida e le pagine di servizio sono in `assets/pages.js` e `assets/i18n/pages.en.js`. |
-| Motore e teoria | `assets/experiments.js`, `assets/lessons.js` e `assets/prove.js` contengono i fondamenti. `informazione/calcoli.js` espone i calcoli specifici del primo capitolo. Le quantità in bit condivise sono in `assets/common/informazione.js`. |
+| Motore e teoria | `assets/experiments.js`, `assets/lessons.js` e `assets/prove.js` contengono i fondamenti. `informazione/calcoli.js` espone i calcoli specifici del primo capitolo. Le quantità in bit condivise sono in `assets/common/informazione.js`, le operazioni elementari in `assets/common/numeri.js`. |
 | Laboratori avanzati | `assets/percorso/registro.js` valida e registra le schede. `assets/percorso/indice.js` importa i moduli. Le fasi selezionabili sono in `assets/fasi.js`. |
 | GPT | `decoder.js` esegue il modello, `modello.js` prepara i dati e `banco.js` gestisce i controlli. Tutti e tre sono in `assets/percorso/`. |
 | Presentazione | `assets/app.js` instrada la home. `assets/libro.js` monta i laboratori del libro. `assets/lettura.js` gestisce livelli, formule, stampa ed esercizi. `assets/common/` contiene i comportamenti condivisi. |
@@ -69,7 +69,7 @@ export const copy = {
 };
 ```
 
-Usa chiavi stabili che descrivano la funzione del testo. Preferisci frasi intere e parametri nominati per i messaggi con quantità variabili. Le unità inglesi si accordano con `agree`, i numeri negativi passano per `minus`, entrambe in `assets/i18n/locale.js`. Scrivi entrambe le versioni nello stesso intervento. Controlla titoli, descrizioni, testo alternativo, comandi, unità, suggerimenti, messaggi di errore, fonti ed etichette SVG. Per numeri mostrati a schermo usa la lingua del documento. Mantieni invariati i numeri usati dal programma.
+Usa chiavi stabili che descrivano la funzione del testo. Preferisci frasi intere e parametri nominati per i messaggi con quantità variabili. Le unità inglesi si accordano con `agree`, i numeri negativi passano per `minus`, i decimali per `number`, tutte in `assets/i18n/locale.js`. Scrivi entrambe le versioni nello stesso intervento. Controlla titoli, descrizioni, testo alternativo, comandi, unità, suggerimenti, messaggi di errore, fonti ed etichette SVG. Per numeri mostrati a schermo usa la lingua del documento. Mantieni invariati i numeri usati dal programma.
 
 Il modello incluso lavora su frasi in italiano. Le frasi di addestramento e test, i token, i prefissi, gli indici e i pesi sono dati. Traduci la spiegazione e affianca una glossa quando serve. Cambiare il corpus è una modifica del modello da valutare separatamente.
 

@@ -1,4 +1,4 @@
-// Figure del quarto capitolo. Parole, controlli e probabilità sono quelli del testo.
+// Figure di «comunicazione». Parole, controlli e probabilità sono quelli del testo.
 // Le posizioni sorvegliate si ricavano dai pesi binari, come nella spiegazione.
 import {
   plane,
@@ -21,10 +21,9 @@ import {
   node,
   figure,
 } from './incisione.mjs';
+import { dash, rust } from './tratti.mjs';
 
-const dash = 'stroke-dasharray="5 5"';
-const rust = '#d19573',
-  ember = '#513121';
+const ember = '#513121';
 const decimal = (value) => t(value.replace('.', ','), value);
 const cell = (x, y, w, h, value, fill, edge, size = 21) =>
   rect(x, y, w, h, fill, edge) + label(x + w / 2, y + h / 2 + size * 0.34, value, edge, size);

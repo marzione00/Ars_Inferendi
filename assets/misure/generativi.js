@@ -1,7 +1,8 @@
 import { localize as t } from '../i18n/locale.js';
-import { series, sum, bits, logistic } from '../percorso/decoder.js';
+import { bits } from '../percorso/decoder.js';
 import { bars, flow, graph, fmt, pct, rect, text, C, G } from '../percorso/grafica.js';
 import { step, param, channel, h, kl, binary, bit } from './strumenti.js';
+import { range, sum, logistic } from '../common/numeri.js';
 
 function variational(noise, { decoder = 25 } = {}) {
   const e = noise / 100,
@@ -89,7 +90,7 @@ function variational(noise, { decoder = 25 } = {}) {
   ];
 }
 function objective(d, e, rate) {
-  const curve = series(
+  const curve = range(
     50,
     (i) => rate + (1 - e) * bits(1 - (i + 1) / 100) + e * bits((i + 1) / 100),
   );
@@ -229,7 +230,7 @@ export function chain(prior, e, s) {
 function noise(s, { prior = 80, error = 10, observation = 1, draw = 60 } = {}) {
   const x = prior / 100,
     e = error / 100;
-  const path = series(s + 1, (j) => chain(x, e, j));
+  const path = range(s + 1, (j) => chain(x, e, j));
   const { flip, p, mutual } = path[s],
     before = path[s - 1].p;
   const joint = binary(before).map((v, i) => v * (i === observation ? 1 - e : e));

@@ -22,7 +22,7 @@ export const copy = {
     'What is known of the weather on the evening of each day?',
   ),
   avantiInstructions: localize(
-    'Segui i dieci giorni, poi scegli il nastro con tre segnali distanti fra loro.',
+    'Segui i dieci giorni, poi scegli il nastro con gli scatti distanti fra loro.',
     'Follow the ten days, then choose the tape with signals far apart.',
   ),
   avantiMath: localize(
@@ -34,10 +34,10 @@ export const copy = {
     'This evening rain has probability 0.3. How much will it have tomorrow, before the relay is read?',
   ),
   avantiExplanation: localize(
-    'Si pesano i due passaggi, 0,3 · 0,7 + 0,7 · 0,1 = 0,28. Leggere un segnale la porterebbe poi a 0,538.',
+    'Si pesano i due passaggi, 0,3 · 0,7 + 0,7 · 0,1 = 0,28. Uno scatto la porterebbe poi a 0,538.',
     'The two passages are weighed, 0.3 · 0.7 + 0.7 · 0.1 = 0.28. A signal would then bring it to 0.538.',
   ),
-  signal: localize(' · segnale', ' · signal'),
+  signal: localize(' · scatto', ' · signal'),
   silence: localize(' · silenzio', ' · silence'),
   signalBody: localize(
     'Il relè è scattato. Con la pioggia accade tre volte più spesso che all’asciutto, e la probabilità sale.',

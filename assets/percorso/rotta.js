@@ -6,13 +6,11 @@ import { nile } from '../common/annali.js';
 import { chance, echo, mean, variance } from './serie.js';
 import { study } from './catena.js';
 import { bars, fmt, frame as f, pct, plot } from './grafica.js';
+import { range, sum, bell } from '../common/numeri.js';
 
-const sum = (a) => a.reduce((x, y) => x + y, 0),
-  range = (n, fn) => Array.from({ length: n }, (_, i) => fn(i)),
-  root = Math.sqrt,
+const root = Math.sqrt,
   log = Math.log2;
 const TURN = 2 * Math.PI;
-export const bell = (x, m, v) => Math.exp(-((x - m) ** 2) / (2 * v)) / root(TURN * v);
 // Costo di una lettura che dista e dalla previsione, quando ci si aspettava la varianza v.
 export const toll = (e, v) => 0.5 * log(TURN * v) + (e * e) / (2 * v * Math.LN2);
 
@@ -196,10 +194,10 @@ export function exact(readings = echoes, step = 0.1) {
   readings.forEach((d, t) => {
     if (t) {
       const reach = Math.round((stride + 5 * sway) / step),
-        kernel = range(2 * reach + 1, (j) => bell((j - reach) * step, stride, sway * sway));
+        kernel = range(2 * reach + 1, (j) => bell((j - reach) * step, stride, sway));
       p = at.map((_, i) => sum(kernel.map((k, j) => k * (p[i - j + reach] ?? 0))));
     }
-    p = p.map((v, i) => v * bell(d, Math.abs(at[i]), hush * hush));
+    p = p.map((v, i) => v * bell(d, Math.abs(at[i]), hush));
     const total = sum(p);
     p = p.map((v) => v / total);
     out.push({
@@ -216,7 +214,7 @@ export function swarm(count, readings = echoes, seed = 1993) {
   let cloud = range(count, () => 20 * uniform() - 10);
   return readings.map((d, t) => {
     if (t) cloud = cloud.map((x) => x + stride + sway * sway1());
-    const weights = cloud.map((x) => bell(d, Math.abs(x), hush * hush)),
+    const weights = cloud.map((x) => bell(d, Math.abs(x), hush)),
       total = sum(weights);
     // Le estrazioni a distanza regolare conservano ogni particella in proporzione al peso.
     const drawn = [];
@@ -267,7 +265,7 @@ lab({
     const r = s * s,
       { gain, value, uncertainty, information } = fuse(100, 4, 103, r),
       at = range(97, (i) => 92 + i / 6),
-      shape = (m, v) => at.map((x) => bell(x, m, v));
+      shape = (m, v) => at.map((x) => bell(x, m, root(v)));
     return [
       f(
         copy.twoClaims,
@@ -314,7 +312,7 @@ lab({
 export const drifts = [1 / 90, 1 / 12, 1 / 2, 1, 9 / 4];
 const { normal: shake } = chance(618);
 const shakes = range(40, () => [shake(), shake()]);
-export function wander(drift) {
+function wander(drift) {
   let x = 0;
   const truth = shakes.map(([a]) => (x += root(drift) * a));
   return { truth, readings: truth.map((v, t) => v + shakes[t][1]) };

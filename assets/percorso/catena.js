@@ -1,12 +1,10 @@
-// Due stati che nessuno vede e un nastro di segnali. Lo stesso passaggio in avanti e a ritroso
+// Due stati che nessuno vede e un nastro di scatti. Lo stesso passaggio in avanti e a ritroso
 // serve al relè di Vesper-3 e alle portate del Nilo.
 import { copy } from '../i18n/catena.js';
 import { lab } from './registro.js';
 import { nile } from '../common/annali.js';
 import { bars, C, fmt, frame as f, G, pct, plot, row } from './grafica.js';
-
-const sum = (a) => a.reduce((x, y) => x + y, 0),
-  range = (n, fn) => Array.from({ length: n }, (_, i) => fn(i));
+import { range, sum, bell } from '../common/numeri.js';
 
 // Asciutto è lo stato 0, pioggia lo stato 1.
 export const change = [
@@ -76,7 +74,6 @@ export const tapes = ['0010111000', '0000100000', '0011110000', '1001001001'];
 export const alone = (tape) => -sum([...tape].map((s) => Math.log2(s === '1' ? 0.15 : 0.85)));
 
 // Regolazione di Baum e Welch con due livelli e un'ampiezza comune.
-const bell = (x, m, s) => Math.exp(-((x - m) ** 2) / (2 * s * s)) / (s * Math.sqrt(2 * Math.PI));
 export const opening = {
   levels: [1000, 700],
   spread: 150,
@@ -86,9 +83,9 @@ export const opening = {
   ],
   first: [0.5, 0.5],
 };
-export const weightsOf = (model, series = nile) =>
+const weightsOf = (model, series = nile) =>
   series.map((x) => model.levels.map((m) => bell(x, m, model.spread)));
-export function retune(model, series = nile) {
+function retune(model, series = nile) {
   const l = weightsOf(model, series),
     { filtered, back, chances, smoothed } = pass(l, model.moves, model.first);
   const jumps = model.moves.map((r, i) =>

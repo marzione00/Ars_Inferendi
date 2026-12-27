@@ -18,7 +18,7 @@
         <summary><span class="long-title">In questo capitolo</span><span class="short-title">Indice</span></summary>
         <nav aria-label="Indice">
           <a href="#lettura">Il genio e le urne</a>
-          <a href="#nastro">Dieci giorni di segnali</a>
+          <a href="#nastro">Dieci giorni di scatti</a>
           <a href="#avanti">La tabella in avanti</a>
           <a href="#indietro">Il futuro corregge il passato</a>
           <a href="#cammino">La storia più probabile</a>
@@ -44,15 +44,15 @@
         <p>La stessa forma aveva il problema del Nilo. Un fiume in un regime sconosciuto lascia ogni anno una portata. Prima di tornare a quel secolo, il contabile volle provare con un registro più breve, del quale conosceva tutte le probabilità.</p>
       </section>
       <section id="nastro">
-        <h2>Dieci giorni di segnali</h2>
-        <p>Al <a href="../inferenza/#condizione">relè</a> di Vesper-3 la pioggia dà un segnale tre volte su dieci, l’asciutto una su dieci. Il tempo ha una sua costanza. Dopo un giorno asciutto piove una volta su dieci, dopo un giorno di pioggia sette su dieci. A lungo andare piove un giorno su quattro.</p>
+        <h2>Dieci giorni di scatti</h2>
+        <p>Il <a href="../inferenza/#condizione">relè</a> di Vesper-3 scatta tre volte su dieci con la pioggia, una su dieci all’asciutto. Per i primi bollettini si era supposto che le <a href="../informazione/#mneme">giornate fossero indipendenti</a>. Il tempo ha invece una sua costanza. Dopo un giorno asciutto piove una volta su dieci, dopo un giorno di pioggia sette su dieci. A lungo andare piove ancora un giorno su quattro.</p>
         {{figura:nascosti}}
         <p>Del periodo in questione restava il nastro 0010111000. Il relè era scattato il terzo giorno, il quinto, il sesto e il settimo. La direttrice dei collaudi pose tre domande. Quanto era credibile quel nastro? Che tempo faceva in ciascun giorno? E se le probabilità fossero state ignote, si sarebbero potute ricavare dal nastro?</p>
         <p>Sono, nello stesso ordine, i tre problemi che Rabiner riprende da Ferguson. Alla prima domanda si potrebbe rispondere elencando tutte le successioni di pioggia e di asciutto. In dieci giorni sono 1.024. In cento il loro numero avrebbe trentuno cifre.</p>
         <details data-depth="2" open><summary>Un giorno su quattro</summary>
           <p>Sia u la frequenza dei giorni di pioggia. A regime ne cominciano quanti ne finiscono.</p>
           <div class="eq">(1 − u) · 0,1 = u · 0,3<br>u = 1/4</div>
-          <p>Un segnale capita dunque in ¼ · 0,3 + ¾ · 0,1 = 0,15 dei giorni.</p>
+          <p>Uno scatto capita dunque in ¼ · 0,3 + ¾ · 0,1 = 0,15 dei giorni.</p>
         </details>
       </section>
       <section id="avanti">
@@ -66,16 +66,16 @@
         {{figura:credenze}}
         <p class="prompt">Segui il nastro giorno per giorno. Prevedi in quale sera la pioggia supera per la prima volta la metà.</p>
         <figure class="panel lab" data-lesson="avanti">
-          <div class="strip">Segnale, silenzio, segnale <span class="position"></span></div>
+          <div class="strip">Scatto, silenzio, scatto <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>I nastri sono quattro. Dopo i dieci giorni l’ultimo passo ne fa il conto in bit. <a href="../#avanti">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:avanti}}
-        <p>Il prodotto delle somme è la probabilità del nastro. In bit vale 11,832. Se i giorni fossero stati indipendenti, con un segnale ogni 0,15, il nastro sarebbe costato 12,355. I tre segnali consecutivi diventano meno sorprendenti quando si ammette che il tempo duri.</p>
+        <p>Il prodotto delle somme è la probabilità del nastro. In bit vale 11,832. Se i giorni fossero stati indipendenti, con uno scatto nel 15% dei casi, il nastro sarebbe costato 12,355. I tre scatti consecutivi diventano meno sorprendenti quando si ammette che il tempo duri.</p>
       </section>
       <section id="indietro">
         <h2>Il futuro corregge il passato</h2>
-        <p>Il quarto giorno il relè aveva taciuto. La sera la probabilità di pioggia era del 31%, e una guardiana avrebbe scritto «asciutto». Nei tre giorni seguenti il relè scattò tre volte. Chi conosce il seguito rivede quel giudizio, perché tre segnali di fila si spiegano meglio se la pioggia era già cominciata.</p>
+        <p>Il quarto giorno il relè aveva taciuto. La sera la probabilità di pioggia era del 31%, e una guardiana avrebbe scritto «asciutto». Nei tre giorni seguenti il relè scattò tre volte. Chi conosce il seguito rivede quel giudizio, perché tre scatti di fila si spiegano meglio se la pioggia era già cominciata.</p>
         {{figura:ripensamento}}
         <p>Il conto si fa con una seconda tabella, riempita dall’ultimo giorno verso il primo. Essa dice quanto siano probabili i segni successivi a partire da ciascuno stato. Per il quarto giorno il peso del futuro è di 1,811 bit a favore della pioggia, più del silenzio di quella giornata. La probabilità sale al 61,2%.</p>
         <div class="formula-box"><div class="eq">P(sₜ ∣ tutto il nastro) ∝ <button type="button" data-term="Tabella in avanti. Raccoglie i segni fino al giorno t.">aₜ(s)</button> · <button type="button" data-term="Tabella a ritroso. Raccoglie i segni dopo il giorno t. L’ultimo giorno vale uno per tutti gli stati.">bₜ(s)</button></div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
@@ -108,7 +108,7 @@
           <figcaption>Ogni passaggio e ogni segno costano alcuni bit. Le due storie rispondono a due domande diverse. <a href="../#cammino">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:cammino}}
-        <p>Con segnali distanti tre giorni l’uno dall’altro il diario giorno per giorno riporta quattro piogge isolate. Costa 25,5 bit, contro i 16,0 della storia asciutta, ed è settecento volte meno probabile. Ogni riga è la migliore possibile e il diario intero è inverosimile. Per sapere se piovesse un certo giorno si usa il lisciamento, per una vicenda completa si usa Viterbi.</p>
+        <p>Con scatti distanti tre giorni l’uno dall’altro il diario giorno per giorno riporta quattro piogge isolate. Costa 25,5 bit, contro i 16,0 della storia asciutta, ed è settecento volte meno probabile. Ogni riga è la migliore possibile e il diario intero è inverosimile. Per sapere se piovesse un certo giorno si usa il lisciamento, per una vicenda completa si usa Viterbi.</p>
         <details data-depth="2"><summary>Un costo per ogni casella</summary>
           <p>Il primo giorno, con un silenzio, l’asciutto costa −log₂(0,75 · 0,9) ≈ 0,567 bit e la pioggia −log₂(0,25 · 0,7) ≈ 2,515. Il secondo giorno la casella «pioggia» si raggiunge in due modi.</p>
           <div class="eq">0,567 − log₂ 0,1 ≈ 3,889<br>2,515 − log₂ 0,7 ≈ 3,029</div>
@@ -145,7 +145,7 @@
         <p>La catena dimentica da quanto tempo si trova in uno stato. Una pioggia continua ogni notte con probabilità 0,7, sia cominciata ieri o da una settimana. Le durate brevi sono perciò sempre le più frequenti, e la più comune è di un giorno solo. In media sono 3,3.</p>
         {{figura:durate}}
         <p>Dove le durate hanno una misura propria, come nelle vocali di una parola, si preferiscono modelli nei quali lo stato porta con sé un tempo di permanenza. Rabiner ne discute nel suo articolo, scritto per chi si occupava di <strong>riconoscimento della voce</strong>. James Baker alla Carnegie Mellon e Frederick Jelinek all’IBM avevano adottato le catene nascoste negli anni Settanta, e per molto tempo quasi ogni macchina capace di trascrivere il parlato ne contenne una.</p>
-        <p>Lo stato nascosto dà al modello qualcosa che un <a href="../testo/#lettura">conto delle ultime lettere</a> non possiede. La probabilità di un nuovo segnale dipende da tutti i precedenti. Vale 0,15 all’inizio, 0,18 dopo un segnale, 0,20 dopo due, 0,21 dopo tre. Nessuna finestra di lunghezza fissa la riproduce esattamente, e tuttavia l’intero passato è riassunto in un solo numero, la probabilità di pioggia di quella sera.</p>
+        <p>Lo stato nascosto dà al modello qualcosa che un <a href="../testo/#lettura">conto delle ultime lettere</a> non possiede. La probabilità di un nuovo scatto dipende da tutti i segni precedenti. Vale 0,15 all’inizio, 0,18 dopo uno scatto, 0,20 dopo due, 0,21 dopo tre. Nessuna finestra di lunghezza fissa la riproduce esattamente, e tuttavia l’intero passato è riassunto in un solo numero, la probabilità di pioggia di quella sera.</p>
         {{figura:seguito}}
         <p>Una sintesi del passato che si aggiorna a ogni segno e basta a prevedere il successivo si incontrerà di nuovo nelle <a href="../memoria/#laboratorio">reti ricorrenti</a>. Lì il riassunto sarà composto di molti numeri, e nessuno avrà detto che cosa significhino.</p>
         <details data-depth="3"><summary>Quanti stati</summary>
@@ -170,8 +170,8 @@
           <details><summary>Soluzione ragionata</summary><p>I segni dei giorni <a href="#indietro">successivi</a> non sono ancora arrivati, e l’unico conto disponibile è quello in avanti.</p></details>
         </div>
         <div class="quiz" data-hint="Applica la regola di Bayes partendo da 1/4.">
-          <h3>III. Un segnale al primo giorno</h3>
-          <p>Il nastro comincia con un segnale. Quanto è probabile che piovesse quel giorno, prima di leggere il resto?</p>
+          <h3>III. Uno scatto al primo giorno</h3>
+          <p>Il nastro comincia con uno scatto. Quanto è probabile che piovesse quel giorno, prima di leggere il resto?</p>
           <div class="tools js"><button>30%</button><button data-ok>50%</button><button>75%</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Soluzione ragionata</summary><p>Si ha 0,25 · 0,3 = 0,075 e 0,75 · 0,1 = 0,075. Le due spiegazioni sono pari, come mostra la prima riga della <a href="#avanti">tabella</a> per il nastro 1001001001.</p></details>
