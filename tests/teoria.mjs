@@ -3,7 +3,23 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { chapters } from '../assets/indice.js';
 import { attention } from '../assets/percorso/attenzione.js';
-import { D, F, H, L, V, random } from '../assets/percorso/decoder.js';
+import {
+  D,
+  F,
+  H,
+  L,
+  V,
+  evaluate,
+  init,
+  random,
+  run,
+  softmax,
+  test,
+  tokens,
+  train,
+  valid,
+} from '../assets/percorso/decoder.js';
+import { w } from '../assets/percorso/modello.js';
 import { sum, range as list } from '../assets/common/numeri.js';
 
 const range = (n) => list(n, (i) => i);
@@ -29,7 +45,7 @@ function anatomy(path, lang) {
   const rest = source.replace(/\$\$[^$]+\$\$/g, '');
   const inline = [...rest.matchAll(/\$([^$]+)\$/g)].map((m) => neutral(m[1]));
   const prose = rest.replace(
-    /§§? [\d.–, §]+|\$[^$]+\$|\]\([^)]*\)|\{#[^}]*\}|\(@[^)]*\)|\[@[^\]]*\]/g,
+    /(?:§§?|esercizio|exercise|teorema|theorem) [\d.]+(?:(?:,| e| and) [\d.]+\d)*|\$[^$]+\$|\]\([^)]*\)|\{#[^}]*\}|\(@[^)]*\)|\[@[^\]]*\]/g,
     ' ',
   );
   const numbers = [...prose.matchAll(/\d+(?:[.,]\d+)*/g)].map(([n]) =>
@@ -146,6 +162,59 @@ const near = (a, b, tolerance = 1e-9) => assert.ok(Math.abs(a - b) <= tolerance,
   for (const m of range(9))
     for (const n of range(9))
       near(m * m + (n * (n + 1)) / 2 + n * m - ((m + n) * (m + n + 1)) / 2, (m * (m - 1)) / 2);
+}
+
+// Capitolo «Un piccolo GPT in italiano».
+{
+  const q = (...args) => quote('gpt', ...args);
+  const all = [...train, ...valid, ...test];
+  const costs = (doc) => {
+    const ids = tokens(doc),
+      { probs } = run(w, ids.slice(0, -1));
+    return sum(ids.slice(1).map((id, i) => -Math.log2(probs[i][id])));
+  };
+  const total = all.map(costs),
+    mean = sum(total) / all.length,
+    mass = sum(total.map((c) => 2 ** -c));
+  assert.deepEqual([all.length, train.length], [36, 28]);
+  for (const n of [36, 28, 9]) q(Math.log2(n), 3);
+  q(mean, 3);
+  q(mean - Math.log2(36), 3);
+  q(mass, 3);
+  q(-Math.log2(mass), 3);
+  q(mean - Math.log2(36) + Math.log2(mass), 3);
+  // La prova di MacKay, § 6.1: tentativi per ciascuno dei 36 caratteri della frase.
+  const guesses = '1 1 1 5 1 1 2 1 1 2 1 1 15 1 17 1 1 1 2 1 3 2 1 2 2 7 1 1 1 1 4 1 1 1 1 1'.split(
+      ' ',
+    ),
+    tally = [...new Set(guesses)].map((g) => guesses.filter((x) => x === g).length);
+  assert.deepEqual([guesses.length, tally[0], tally[2]], [36, 24, 6]);
+  q(sum(tally.map((n) => (-n / 36) * Math.log2(n / 36))), 3);
+  q(Math.log2(27), 3);
+  // Lunghezze del codice dell'intervallo.
+  const digits = test.map((doc) => (q(costs(doc), 3), Math.ceil(costs(doc)) + 1));
+  assert.deepEqual(digits, [11, 12, 11, 9]);
+  assert.equal(sum(digits), 43);
+  q(evaluate(init(), train), 3);
+  // Punteggi dopo «il cane»: temperatura, filtri e valore ideale.
+  const ids = tokens('il cane'),
+    z = Array.from(run(w, ids).logits).slice(-V);
+  const entropy = (T) => sum(softmax(z.map((x) => x / T)).map((p) => (p ? -p * Math.log2(p) : 0)));
+  for (const T of [0.5, 1, 2]) q(entropy(T), 3);
+  const p = softmax(z),
+    average = sum(p.map((x, i) => x * z[i])),
+    variance = sum(p.map((x, i) => x * (z[i] - average) ** 2)),
+    h = 1e-4;
+  near(((entropy(1 + h) - entropy(1 - h)) / (2 * h)) * Math.LN2, variance, 1e-6);
+  q((4 / 9) * Math.log2(4.5) + (5 / 9) * Math.log2(9), 3);
+  const ranked = [...p].sort((a, b) => b - a),
+    head = (k) => sum(ranked.slice(0, k));
+  assert.ok(head(5) < 0.9 && head(6) >= 0.9);
+  q(head(6), 3);
+  q(-Math.log2(head(6)), 3);
+  q(-Math.log2(head(3)), 3);
+  q(100 * (1 - 0.05 ** (1 / 4)), 1);
+  assert.ok(1 - 0.05 ** (1 / 100) < 0.03);
 }
 function factorial(n) {
   return n ? n * factorial(n - 1) : 1;

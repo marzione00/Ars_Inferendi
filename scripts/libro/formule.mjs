@@ -83,6 +83,8 @@ const SIGNS = {
   '}': '}',
   '|': '‖',
 };
+/** Dopo uno di questi segni il meno e il più appartengono al numero che segue. */
+const RELATIONS = new Set('cdot times le ge ne approx equiv to in'.split(' '));
 const LARGE = { sum: '∑', prod: '∏', int: '∫' };
 const FENCES = '()[]{}⌈⌉⌊⌋|‖';
 const NAMES = new Set(
@@ -148,6 +150,8 @@ function parse(tex) {
       if (!name) fail('comando mancante');
       i += name.length + 1;
       if (Object.hasOwn(LETTERS, name)) return `<mi>${LETTERS[name]}</mi>`;
+      // Un punto che occupa il posto dell'argomento è una lettera, senza gli spazi di un prodotto.
+      if (name === 'cdot' && /[(,]\s*\\cdot$/.test(tex.slice(0, i))) return '<mi>·</mi>';
       if (Object.hasOwn(SIGNS, name))
         return FENCES.includes(SIGNS[name]) ? fence(SIGNS[name]) : `<mo>${SIGNS[name]}</mo>`;
       if (Object.hasOwn(LARGE, name)) return `<mo largeop="true">${LARGE[name]}</mo>`;
@@ -193,9 +197,8 @@ function parse(tex) {
         .replace(/(?:\\[,;]|\\quad|\s|&)+$/, '')
         .at(-1);
       const sign = c === '-' ? '−' : '+';
-      return !before ||
-        '([{=,<>+-^_'.includes(before) ||
-        /\\[a-z]+$/.test(tex.slice(0, i - 1).trimEnd())
+      const last = /\\([a-z]+)$/.exec(tex.slice(0, i - 1).trimEnd())?.[1];
+      return !before || '([{=,<>+-^_'.includes(before) || RELATIONS.has(last)
         ? `<mo form="prefix" lspace="0" rspace="0">${sign}</mo>`
         : `<mo>${sign}</mo>`;
     }

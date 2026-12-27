@@ -106,6 +106,8 @@ export const links = Object.freeze({
   arxiv2305_18290: 'https://arxiv.org/abs/2305.18290',
   arxiv2005_11401: 'https://arxiv.org/abs/2005.11401',
   arxiv1409_0473: 'https://arxiv.org/abs/1409.0473',
+  arxiv1711_03953: 'https://arxiv.org/abs/1711.03953',
+  arxiv1904_09751: 'https://arxiv.org/abs/1904.09751',
   arxiv1912_10077: 'https://arxiv.org/abs/1912.10077',
   arxiv2103_03404: 'https://arxiv.org/abs/2103.03404',
   arxiv2203_16634: 'https://arxiv.org/abs/2203.16634',

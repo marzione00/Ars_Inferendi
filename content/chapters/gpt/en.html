@@ -45,6 +45,7 @@
         <p>The clerk therefore proposed to have two built, one for the lighthouse and the other for Mneme. The first would turn every dispatch into the few digits that its predictions left uncertain. The second, making the same predictions, would put it together again.</p>
         {{figura:sosia}}
         <p>The machine belongs to the family that reads only what comes before. The letters <strong>GPT</strong> stand for <i>Generative Pre-trained Transformer</i>. The one in this chapter has 18,560 weights, knows 26 entries and nothing beyond the grammar of thirty-six sentences. Every one of its numbers can be read.</p>
+        {{trattazione:lettura}}
       </section>
       <section id="banco">
         <h2>The machine at work</h2>
@@ -58,6 +59,7 @@
         {{figura:corpo}}
         <p>The words of the test are all known. The combination is new. A success would show that the machine has separated the subject from the complement. On the reading of a novel the test is silent.</p>
         <p>The text is put into lower case, divided into words and the full stop detached. Index 0 marks the beginning, index 1 the unknown words. The other entries are numbered in the order in which they appear in the twenty-eight sentences.</p>
+        {{trattazione:laboratorio}}
         <p class="prompt">Follow the words to their indices and then back again. Try “lupo”, wolf, which the lexicon does not contain, and observe what is left of it.</p>
         <figure class="panel lab" data-lesson="lessico">
           <div class="strip">Twenty-six entries <span class="position"></span></div>
@@ -70,6 +72,7 @@
         <h2>The answer is the next word</h2>
         <p>Nobody has to write the answers. For every position the right answer is the word that follows in the text, and it is enough to shift the row by one place. The learning is called self-supervised. The <a href="../transformer/#ordine">mask</a> prevents every position from reading its own answer, and so all the positions can be instructed in the same pass.</p>
         {{figura:bersagli}}
+        {{trattazione:bersaglio}}
         <p class="prompt">Advance from the beginning to the full stop and predict which words will cost most.</p>
         <figure class="panel lab" data-lesson="bersagli">
           <div class="strip">The row shifted by one place <span class="position"></span></div>
@@ -87,6 +90,7 @@
         <h2>From place and word to a score</h2>
         <p>To every entry corresponds a row of 32 numbers, and another to each of the sixteen places. The machine adds the row of the word and that of the place, passes the result through the <a href="../transformer/#blocco">two blocks</a>, normalises it and compares it with a column of 32 weights for every entry. Out come 26 scores, and softmax converts them into probabilities.</p>
         {{figura:tabelle}}
+        {{trattazione:calcolo}}
         <p class="prompt">Follow the last position from one step to the next. At the seventh the 32 contributions to the most probable entry appear.</p>
         <figure class="panel lab" data-lesson="forward">
           <div class="strip">The path of the last position <span class="position"></span></div>
@@ -109,6 +113,7 @@
         <p>At the start the weights were random numbers and the machine spent 4.8 bits per word, a little more than choosing at random among 26 entries. A hundred and twenty times eight sentences were drawn from the twenty-eight, the error calculated, carried back as far as the tables and the weights corrected with <a href="../strati/#ottimizzatore">Adam</a>.</p>
         {{figura:discesa}}
         <p>The cost on the sentences read falls until the last step. That on the sentences for checking touches its minimum, 1.258, after a hundred steps and then rises to 1.285. We have kept the machine of step 120, fixed in advance. It is the same signal as that of the <a href="../apprendimento/#prova">curves that were too faithful</a>.</p>
+        {{trattazione:allenamento}}
         <p class="prompt">Continue the training with a single sentence and observe the two curves. Repeat with four sentences.</p>
         <figure class="panel lab" data-lesson="addestramento">
           <div class="strip">Five more corrections <span class="position"></span></div>
@@ -135,11 +140,13 @@
         <details id="prezzo-macchina" data-depth="2" open><summary>The price of the machine</summary>
           <p>The twin has to be sent too. At 16 digits per weight the tables take up 296,960, while the twenty-eight sentences of the register, written with equal digits for all the entries, would take up 766. On the test sentences the machine saves on average 3.122 bits per word compared with that writing, and the cost of the tables is recovered after about 95,100 words. This is the criterion of the <a href="../compressione/#regola">shortest description</a>. For a register of a few sentences it is better to send the register.</p>
         </details>
+        {{trattazione:gemello}}
       </section>
       <section id="scelta">
         <h2>The word drawn</h2>
         <p>The same machine can write practice dispatches. After every word a number between zero and one is drawn and one looks at the stretch of the ruler on which it falls, as with the <a href="../generazione/#ritmo">wheel of the strips</a>. The word drawn is added to the sentence, and one begins again.</p>
         {{figura:righello}}
+        {{trattazione:scelta}}
         <p class="prompt">Hold the number 0.42 still and change the rule. Find which rules exclude some entries and which only change their share.</p>
         <figure class="panel lab" data-lesson="campionamento">
           <div class="strip">One number and five rules <span class="position"></span></div>
@@ -147,14 +154,11 @@
           <figcaption>After “il cane” the rule of the maximum always chooses “dei”. With 0.42 other rules reach less probable entries. <a href="../#campionamento">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:campionamento}}
-        <details id="temperatura-filtri" data-depth="2" open><summary>Temperature and filters</summary>
-          <p>Temperature divides the scores before softmax. Below one it heightens the differences, above one it softens them. The top-k filter keeps the <i>k</i> most probable entries, the top-p filter the most probable until a share <i>p</i> of the total is reached. After the cut the shares left are rescaled so as to add up to one.</p>
-          <p>Anyone who compresses must use the probabilities of the machine, without retouching. A filter would give infinite cost to an excluded word that did appear.</p>
-        </details>
       </section>
       <section id="limiti">
         <h2>A sentence too long</h2>
         <p>The four test sentences were all passed. The right verb was the most probable every time, while the <a href="../testo/#costo">trigrams</a>, which after “del vicino” had seen only cats, gave “abbaia” 1/28. The keeper, satisfied, wrote a sentence with two complements, “il cane dei vicini del vicino”, the dog of the neighbours of the neighbour. The machine answered with a full stop.</p>
+        {{trattazione:limiti}}
         <p class="prompt">Compare the four test sentences with the fifth. The cost concerns the verb alone.</p>
         <figure class="panel lab" data-lesson="completa">
           <div class="strip">Four successes and a full stop <span class="position"></span></div>
@@ -215,6 +219,8 @@
           <li><a href="{{fonte:shannon1951}}">C. E. Shannon · <i>Prediction and Entropy of Printed English</i> (1951)</a>. The reduced text and the twin reader.</li>
           <li><a href="{{fonte:mackay}}">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. §§ 6.1 and 6.2 on the guessing game and the interval code.</li>
           <li><a href="{{fonte:polyanskiyWu}}">Y. Polyanskiy, Y. Wu · <i>Information Theory: From Coding to Learning</i></a>. § 13.1 on arithmetic coding.</li>
+          <li><a href="{{fonte:arxiv1711_03953}}">Z. Yang and others · <i>Breaking the Softmax Bottleneck</i> (2018)</a>. The rank of the distributions that can be reached.</li>
+          <li><a href="{{fonte:arxiv1904_09751}}">A. Holtzman and others · <i>The Curious Case of Neural Text Degeneration</i> (2020)</a>. The top-p filter and repetitive texts.</li>
           <li><a href="{{fonte:murphy1}}">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. § 15.7.2 on generative models.</li>
           <li><a href="{{fonte:murphy2}}">K. P. Murphy · <i>Probabilistic Machine Learning, Advanced Topics</i></a>. § 22.4.1 on text generation.</li>
           <li><a href="{{fonte:arxiv2305_07759}}">R. Eldan, Y. Li · <i>TinyStories</i> (2023)</a>. What small models learn from a restricted corpus.</li>
