@@ -23,6 +23,7 @@ import { w } from '../assets/percorso/modello.js';
 import { quantize } from '../assets/percorso/scala.js';
 import { sum, range as list } from '../assets/common/numeri.js';
 import { nile } from '../assets/common/annali.js';
+import { tuned } from '../assets/percorso/catena.js';
 
 const range = (n) => list(n, (i) => i);
 const file = (path, lang) => `content/theory/${path}/${lang}.md`;
@@ -586,6 +587,62 @@ const near = (a, b, tolerance = 1e-9) => assert.ok(Math.abs(a - b) <= tolerance,
     q(own * (1 - share) + share, 2);
   }
   q(Math.log2(99), 1);
+}
+// Capitolo «Gli stati nascosti», con il calcolo rifatto su tutte le storie.
+{
+  const q = (...args) => quote('catena', ...args);
+  const [first, moves, signs] = [
+    [0.75, 0.25],
+    [
+      [0.9, 0.1],
+      [0.3, 0.7],
+    ],
+    [0.1, 0.3],
+  ];
+  const chance = (tape, story) =>
+    [...tape].reduce((p, sign, t) => {
+      const s = (story >> t) & 1,
+        before = (story >> (t - 1)) & 1;
+      return p * (t ? moves[before][s] : first[s]) * (sign === '1' ? signs[s] : 1 - signs[s]);
+    }, 1);
+  const rain = (tape, day) => {
+    const all = range(2 ** tape.length).map((story) => [story, chance(tape, story)]);
+    return (
+      sum(all.filter(([story]) => (story >> day) & 1).map((x) => x[1])) / sum(all.map((x) => x[1]))
+    );
+  };
+  const doubt = (p) => -p * Math.log2(p) - (1 - p) * Math.log2(1 - p);
+  const tape = '0010111000',
+    total = sum(range(1024).map((story) => chance(tape, story)));
+  q(-Math.log2(total), 3);
+  q(-4 * Math.log2(0.15) - 6 * Math.log2(0.85), 3);
+  const smooth = range(10).map((day) => rain(tape, day)),
+    online = range(10).map((day) => rain(tape.slice(0, day + 1), day));
+  q(100 * smooth[3], 1);
+  q(Math.log2(smooth[3] / (1 - smooth[3])) - Math.log2(online[3] / (1 - online[3])), 3);
+  q(sum(online.map(doubt)), 3);
+  q(sum(smooth.map(doubt)), 3);
+  // I due diari, con gli errori attesi e la probabilità di essere esatti.
+  const wet = sum([2, 3, 4, 5, 6].map((t) => 2 ** t));
+  for (const story of [wet, 0]) {
+    q(sum(smooth.map((p, t) => ((story >> t) & 1 ? 1 - p : p))), 2);
+    q((100 * chance(tape, story)) / total, 1);
+  }
+  assert.ok(range(1024).every((story) => chance(tape, story) <= chance(tape, 0)));
+  // Covarianza fra scatti e previsione dopo una serie di scatti.
+  q(0.2 ** 2 * 0.25 * 0.75 * 0.6, 4);
+  let next = 0.25;
+  for (const k of range(4)) {
+    near(0.1 + 0.2 * next, [0.15, 0.18, 0.2, 0.21][k]);
+    next = 0.1 + (0.6 * 0.3 * next) / (0.1 + 0.2 * next);
+  }
+  q(0.1 + 0.2 * range(200).reduce((x) => 0.1 + (0.18 * x) / (0.1 + 0.2 * x), 0.25), 3);
+  // Il Nilo: prove annuali e svantaggio iniziale.
+  const { levels, spread, moves: jumps } = tuned(60);
+  q((levels[0] - levels[1]) ** 2 / (2 * spread ** 2 * Math.LN2), 1);
+  q(jumps[0][1], 3);
+  q(-Math.log2(jumps[0][1]), 1);
+  q(spread, 0);
 }
 function factorial(n) {
   return n ? n * factorial(n - 1) : 1;

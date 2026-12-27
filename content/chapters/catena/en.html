@@ -43,6 +43,7 @@
         {{figura:genio}}
         <p>The example is found in an article by Lawrence Rabiner of 1989, which credits it to the lectures of Jack Ferguson (<a href="{{fonte:rabiner1989}}">Rabiner</a>, p. 260). It describes a <strong>hidden Markov model</strong>. A chain passes from one state to another like the letters of <a href="../compressione/#memoria">Markov</a>, and leaves at every step a mark that depends on the state. The marks are kept, and the chain is sought.</p>
         <p>The problem of the Nile had the same form. A river in an unknown regime leaves a flow every year. Before going back to that century, the clerk wished to try with a shorter register, of which he knew all the probabilities.</p>
+        {{trattazione:lettura}}
       </section>
       <section id="nastro">
         <h2>Ten days of signals</h2>
@@ -50,11 +51,7 @@
         {{figura:nascosti}}
         <p>Of the period in question the tape 0010111000 was left. The relay had tripped on the third day, the fifth, the sixth and the seventh. The director of the testing office asked three questions. How credible was that tape? What was the weather on each day? And had the probabilities been unknown, could they have been drawn from the tape?</p>
         <p>They are, in the same order, the three problems that Rabiner takes up from Ferguson. The first question could be answered by listing all the successions of rain and dry weather. In ten days there are 1,024. In a hundred their number would have thirty-one digits.</p>
-        <details id="giorno-quattro" data-depth="2" open><summary>One day in four</summary>
-          <p>Let u be the frequency of days of rain. In the long run as many begin as end.</p>
-          <div class="eq">(1 − u) · 0.1 = u · 0.3<br>u = 1/4</div>
-          <p>A signal therefore occurs on ¼ · 0.3 + ¾ · 0.1 = 0.15 of the days.</p>
-        </details>
+        {{trattazione:nastro}}
       </section>
       <section id="avanti">
         <h2>The forward table</h2>
@@ -65,6 +62,7 @@
         <p>For ten days it is a matter of some forty products in place of about twenty thousand. The growth is proportional to the length, and this makes the procedure workable even on very long tapes.</p>
         <p>Divided by their sum, the two numbers say how probable rain is that evening. Before the first reading it is one quarter. The silence of the first day brings it to 20.6%. During the night the chain may change state, and the probability becomes 0.206 · 0.7 + 0.794 · 0.1 ≈ 22.4%. In the morning another mark is read. Every day therefore comprises a prediction and a correction.</p>
         {{figura:credenze}}
+        {{trattazione:avanti}}
         <p class="prompt">Follow the tape day by day. Predict on which evening rain first exceeds one half.</p>
         <figure class="panel lab" data-lesson="avanti">
           <div class="strip">Signal, silence, signal <span class="position"></span></div>
@@ -81,6 +79,7 @@
         <p>The calculation uses a second table, filled in from the last day towards the first. It says how probable the later marks are starting from each state. For the fourth day the weight of the future is 1.811 bits in favour of rain, more than that of the day’s own silence. The probability rises to 61.2%.</p>
         <div class="formula-box"><div class="eq">P(sₜ ∣ whole tape) ∝ <button type="button" data-term="Forward table. It gathers the marks up to day t.">aₜ(s)</button> · <button type="button" data-term="Backward table. It gathers the marks after day t. On the last day it is one for every state.">bₜ(s)</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
         <p>To use only the marks already received is called filtering. To use the whole tape is called <strong>smoothing</strong>, because the resulting curve is more regular. The keeper who must decide that same evening can only filter. The archivist, who reads years later, has both calculations at his disposal.</p>
+        {{trattazione:indietro}}
         <p class="prompt">Choose the fourth day, then the tenth. Explain why the second does not change.</p>
         <figure class="panel lab" data-lesson="indietro">
           <div class="strip">What came later <span class="position"></span></div>
@@ -88,11 +87,6 @@
           <figcaption>The tape is always 0010111000. The day to be reconstructed changes. <a href="../#indietro">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:indietro}}
-        <details id="conto-ritroso" data-depth="3"><summary>Where the backward table comes from</summary>
-          <p>The table satisfies a rule similar to the first, travelled in the opposite direction.</p>
-          <div class="eq">bₜ(i) = Σⱼ P(j ∣ i) P(oₜ₊₁ ∣ j) bₜ₊₁(j)</div>
-          <p>For a chain, day t separates the past from the future. Once the state of that day is known, the earlier marks and the later ones have nothing more to say to each other, and the two probabilities are multiplied. The same separation is met in the passing of messages on a <a href="../inferenza/#grafo">graph</a>, of which this is the simplest case (<a href="{{fonte:mackay}}">MacKay, ch. 25</a>).</p>
-        </details>
       </section>
       <section id="cammino">
         <h2>The most probable story</h2>
@@ -102,6 +96,7 @@
         {{figura:conteggio}}
         <p>To find the best story it is not necessary to examine them all. If two stories reach the same state on the same evening, what follows is identical, and the dearer one can be dropped. One story is left for each state. The procedure bears the name of Andrew <strong>Viterbi</strong>, who published it in 1967 to decode messages sent over a <a href="../comunicazione/#capacita">noisy channel</a>.</p>
         <p>Viterbi presented it as an instrument for a proof, and in the article he held it to fall short of the best. David Forney later showed that it reached that best, and drew the trellis that is still used to explain it (<a href="{{fonte:forney2005}}">Forney</a>).</p>
+        {{trattazione:cammino}}
         <p class="prompt">Choose the tape 1001001001 and compare the two diaries. Find the one that the chain would hardly ever have produced.</p>
         <figure class="panel lab" data-lesson="cammino">
           <div class="strip">One diary among 1,024 <span class="position"></span></div>
@@ -110,11 +105,6 @@
         </figure>
         {{nota:cammino}}
         <p>With signals three days apart the day-by-day diary records four isolated rains. It costs 25.5 bits, against the 16.0 of the dry story, and is seven hundred times less probable. Every line is the best possible and the whole diary is implausible. To know whether it was raining on a given day one uses smoothing, for a complete history one uses Viterbi.</p>
-        <details id="costo-casella" data-depth="2"><summary>A cost for every box</summary>
-          <p>On the first day, with a silence, dry weather costs −log₂(0.75 · 0.9) ≈ 0.567 bits and rain −log₂(0.25 · 0.7) ≈ 2.515. On the second day the box “rain” can be reached in two ways.</p>
-          <div class="eq">0.567 − log₂ 0.1 ≈ 3.889<br>2.515 − log₂ 0.7 ≈ 3.029</div>
-          <p>The second is kept, the cost of the silence, 0.515, is added, and the origin is noted. At the end one goes back from box to box.</p>
-        </details>
       </section>
       <section id="taratura">
         <h2>Tuning without seeing</h2>
@@ -124,6 +114,7 @@
         <p>It is the same method by which <a href="../proiezioni/#granchi">Pearson’s crabs</a> are divided between two bells, applied to measurements laid out in time. At every round the register costs less or as much. The point of arrival depends on the start, as happened to the centres of <a href="../strutture/#arresto">Lloyd</a>.</p>
         <p>The clerk tried it on the hundred flows of the Nile. He supposed two levels, with the same spread, and so as not to help the calculation he set them at 1,000 and at 700, both wrong.</p>
         {{figura:riprese}}
+        {{trattazione:taratura}}
         <p class="prompt">Go forward one round at a time. Watch when the probability of the high level becomes a step.</p>
         <figure class="panel lab" data-lesson="regimi">
           <div class="strip">A hundred flows, two levels <span class="position"></span></div>
@@ -140,6 +131,7 @@
         {{figura:attesa}}
         <p>The register costs 908.8 bits, against the 918.9 of the model with long memory. Adding the description, five numbers in one case and three in the other, one arrives at 925.4 and 928.9. The difference is a few bits over a century. It makes the step preferable, and leaves room for doubt.</p>
         <p>Another number calls for caution. The probability of returning to the high level has fallen to zero, because in seventy-two years it had not happened. The count confuses a passage never seen with an impossible one, like the clerk’s notebooks before <a href="../compressione/#conto">a notch in advance</a> was written in them.</p>
+        {{trattazione:fiume}}
       </section>
       <section id="limiti">
         <h2>How long a rain lasts</h2>
@@ -149,10 +141,8 @@
         <p>The hidden state gives the model something that a <a href="../testo/#lettura">count of the latest letters</a> does not possess. The probability of a new signal depends on all the earlier marks. It is 0.15 at the start, 0.18 after one signal, 0.20 after two, 0.21 after three. No window of fixed length reproduces it exactly, and yet the whole past is summed up in a single number, the probability of rain that evening.</p>
         {{figura:seguito}}
         <p>A summary of the past that is updated at every mark and is enough to predict the next will be met again in <a href="../memoria/#laboratorio">recurrent networks</a>. There the summary will be made of many numbers, and no one will have said what they mean.</p>
-        <details id="conto-stati" data-depth="3"><summary>How many states</summary>
-          <p>With two levels and a single spread the Nile requires five numbers. With N states the free passages are N(N − 1), and the data must pay for them all. A third level can only lower the cost of the flows, and the description length says whether it is worth while. In a century with a single change the answer is almost always no. It is the same balance found for the <a href="../strutture/#quanti">number of centres</a>.</p>
-        </details>
         <p>The weather of Vesper-3 was dry or rainy, and the Nile stood on one level or the other. In that period a shuttle was leaving Mneme for the lighthouse. Its position too was hidden, but between two positions there is always a third, and a table with a box for each would not have been enough. This is the subject of the <a href="../rotta/">next chapter</a>.</p>
+        {{trattazione:limiti}}
       </section>
       {{teoria}}
       <section id="verifica">

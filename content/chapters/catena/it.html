@@ -43,6 +43,7 @@
         {{figura:genio}}
         <p>L’esempio si trova in un articolo di Lawrence Rabiner del 1989, che lo attribuisce alle lezioni di Jack Ferguson (<a href="{{fonte:rabiner1989}}">Rabiner</a>, p. 260). Descrive un <strong>modello di Markov nascosto</strong>. Una catena passa da uno stato all’altro come le lettere di <a href="../compressione/#memoria">Markov</a>, e lascia a ogni passo un segno che dipende dallo stato. Si conservano i segni e si cerca la catena.</p>
         <p>La stessa forma aveva il problema del Nilo. Un fiume in un regime sconosciuto lascia ogni anno una portata. Prima di tornare a quel secolo, il contabile volle provare con un registro più breve, del quale conosceva tutte le probabilità.</p>
+        {{trattazione:lettura}}
       </section>
       <section id="nastro">
         <h2>Dieci giorni di scatti</h2>
@@ -50,11 +51,7 @@
         {{figura:nascosti}}
         <p>Del periodo in questione restava il nastro 0010111000. Il relè era scattato il terzo giorno, il quinto, il sesto e il settimo. La direttrice dei collaudi pose tre domande. Quanto era credibile quel nastro? Che tempo faceva in ciascun giorno? E se le probabilità fossero state ignote, si sarebbero potute ricavare dal nastro?</p>
         <p>Sono, nello stesso ordine, i tre problemi che Rabiner riprende da Ferguson. Alla prima domanda si potrebbe rispondere elencando tutte le successioni di pioggia e di asciutto. In dieci giorni sono 1.024. In cento il loro numero avrebbe trentuno cifre.</p>
-        <details id="giorno-quattro" data-depth="2" open><summary>Un giorno su quattro</summary>
-          <p>Sia u la frequenza dei giorni di pioggia. A regime ne cominciano quanti ne finiscono.</p>
-          <div class="eq">(1 − u) · 0,1 = u · 0,3<br>u = 1/4</div>
-          <p>Uno scatto capita dunque in ¼ · 0,3 + ¾ · 0,1 = 0,15 dei giorni.</p>
-        </details>
+        {{trattazione:nastro}}
       </section>
       <section id="avanti">
         <h2>La tabella in avanti</h2>
@@ -65,6 +62,7 @@
         <p>Per dieci giorni si tratta di una quarantina di prodotti in luogo di circa ventimila. L’aumento è proporzionale alla durata, e questo rende praticabile il procedimento anche su nastri lunghissimi.</p>
         <p>Divisi per la loro somma, i due numeri dicono quanto sia probabile la pioggia quella sera. Prima della prima lettura è un quarto. Il silenzio del primo giorno la porta al 20,6%. Durante la notte la catena può cambiare stato, e la probabilità diventa 0,206 · 0,7 + 0,794 · 0,1 ≈ 22,4%. Al mattino si legge un altro segno. Ogni giorno comprende dunque una previsione e una correzione.</p>
         {{figura:credenze}}
+        {{trattazione:avanti}}
         <p class="prompt">Segui il nastro giorno per giorno. Prevedi in quale sera la pioggia supera per la prima volta la metà.</p>
         <figure class="panel lab" data-lesson="avanti">
           <div class="strip">Scatto, silenzio, scatto <span class="position"></span></div>
@@ -81,6 +79,7 @@
         <p>Il conto si fa con una seconda tabella, riempita dall’ultimo giorno verso il primo. Essa dice quanto siano probabili i segni successivi a partire da ciascuno stato. Per il quarto giorno il peso del futuro è di 1,811 bit a favore della pioggia, più del silenzio di quella giornata. La probabilità sale al 61,2%.</p>
         <div class="formula-box"><div class="eq">P(sₜ ∣ tutto il nastro) ∝ <button type="button" data-term="Tabella in avanti. Raccoglie i segni fino al giorno t.">aₜ(s)</button> · <button type="button" data-term="Tabella a ritroso. Raccoglie i segni dopo il giorno t. L’ultimo giorno vale uno per tutti gli stati.">bₜ(s)</button></div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
         <p>Usare i soli segni già arrivati si chiama filtrare. Usare il nastro intero si dice <strong>lisciamento</strong>, perché la curva che ne risulta è più regolare. La guardiana che deve decidere la sera stessa può soltanto filtrare. L’archivista, che legge anni dopo, dispone di entrambi i conti.</p>
+        {{trattazione:indietro}}
         <p class="prompt">Scegli il quarto giorno, poi il decimo. Spiega perché il secondo non cambia.</p>
         <figure class="panel lab" data-lesson="indietro">
           <div class="strip">Quel che venne dopo <span class="position"></span></div>
@@ -88,11 +87,6 @@
           <figcaption>Il nastro è sempre 0010111000. Cambia il giorno da ricostruire. <a href="../#indietro">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:indietro}}
-        <details id="conto-ritroso" data-depth="3"><summary>Da dove viene il ritroso</summary>
-          <p>La tabella soddisfa una regola simile alla prima, percorsa in senso inverso.</p>
-          <div class="eq">bₜ(i) = Σⱼ P(j ∣ i) P(oₜ₊₁ ∣ j) bₜ₊₁(j)</div>
-          <p>Per una catena il giorno t separa il passato dal futuro. Noto lo stato di quel giorno, i segni precedenti e quelli successivi non hanno più nulla da dirsi, e le due probabilità si moltiplicano. La stessa separazione si incontra nella propagazione dei messaggi su un <a href="../inferenza/#grafo">grafo</a>, della quale questo è il caso più semplice (<a href="{{fonte:mackay}}">MacKay, cap. 25</a>).</p>
-        </details>
       </section>
       <section id="cammino">
         <h2>La storia più probabile</h2>
@@ -102,6 +96,7 @@
         {{figura:conteggio}}
         <p>Per trovare la storia migliore non occorre esaminarle tutte. Se due storie arrivano allo stesso stato nella stessa sera, il loro seguito è identico, e quella più cara si può abbandonare. Resta una storia per stato. Il procedimento porta il nome di Andrew <strong>Viterbi</strong>, che lo pubblicò nel 1967 per decodificare messaggi trasmessi su un <a href="../comunicazione/#capacita">canale disturbato</a>.</p>
         <p>Viterbi lo presentò come uno strumento per una dimostrazione, e nell’articolo lo riteneva inferiore al meglio. David Forney mostrò in seguito che quel meglio lo raggiungeva, e disegnò il reticolo che si usa ancora per spiegarlo (<a href="{{fonte:forney2005}}">Forney</a>).</p>
+        {{trattazione:cammino}}
         <p class="prompt">Scegli il nastro 1001001001 e confronta i due diari. Trova quello che la catena non avrebbe quasi mai prodotto.</p>
         <figure class="panel lab" data-lesson="cammino">
           <div class="strip">Un diario fra 1.024 <span class="position"></span></div>
@@ -110,11 +105,6 @@
         </figure>
         {{nota:cammino}}
         <p>Con scatti distanti tre giorni l’uno dall’altro il diario giorno per giorno riporta quattro piogge isolate. Costa 25,5 bit, contro i 16,0 della storia asciutta, ed è settecento volte meno probabile. Ogni riga è la migliore possibile e il diario intero è inverosimile. Per sapere se piovesse un certo giorno si usa il lisciamento, per una vicenda completa si usa Viterbi.</p>
-        <details id="costo-casella" data-depth="2"><summary>Un costo per ogni casella</summary>
-          <p>Il primo giorno, con un silenzio, l’asciutto costa −log₂(0,75 · 0,9) ≈ 0,567 bit e la pioggia −log₂(0,25 · 0,7) ≈ 2,515. Il secondo giorno la casella «pioggia» si raggiunge in due modi.</p>
-          <div class="eq">0,567 − log₂ 0,1 ≈ 3,889<br>2,515 − log₂ 0,7 ≈ 3,029</div>
-          <p>Si conserva il secondo, si aggiunge il costo del silenzio, 0,515, e si annota la provenienza. Alla fine si risale di casella in casella.</p>
-        </details>
       </section>
       <section id="taratura">
         <h2>Regolare senza vedere</h2>
@@ -124,6 +114,7 @@
         <p>È lo stesso metodo con il quale si dividono i <a href="../proiezioni/#granchi">granchi di Pearson</a> fra due campane, applicato a misure disposte nel tempo. A ogni giro il registro costa meno o altrettanto. Il punto d’arrivo dipende dalla partenza, come accadeva ai centri di <a href="../strutture/#arresto">Lloyd</a>.</p>
         <p>Il contabile lo provò sulle cento portate del Nilo. Suppose due livelli, della stessa ampiezza, e per non aiutare il calcolo li fissò a 1.000 e a 700, entrambi sbagliati.</p>
         {{figura:riprese}}
+        {{trattazione:taratura}}
         <p class="prompt">Avanza di un giro alla volta. Osserva quando la probabilità del livello alto diventa un gradino.</p>
         <figure class="panel lab" data-lesson="regimi">
           <div class="strip">Cento portate, due livelli <span class="position"></span></div>
@@ -140,6 +131,7 @@
         {{figura:attesa}}
         <p>Il registro costa 908,8 bit, contro i 918,9 del modello con la memoria lunga. Aggiungendo la descrizione, cinque numeri in un caso e tre nell’altro, si arriva a 925,4 e 928,9. La differenza è di pochi bit su un secolo. Rende preferibile il gradino, e lascia posto al dubbio.</p>
         <p>Un altro numero merita prudenza. La probabilità di ritornare al livello alto è scesa a zero, perché in settantadue anni non era accaduto. Il conto confonde un passaggio mai visto con uno impossibile, come i taccuini del contabile prima che vi si scrivesse <a href="../compressione/#conto">una tacca in anticipo</a>.</p>
+        {{trattazione:fiume}}
       </section>
       <section id="limiti">
         <h2>Quanto dura una pioggia</h2>
@@ -149,10 +141,8 @@
         <p>Lo stato nascosto dà al modello qualcosa che un <a href="../testo/#lettura">conto delle ultime lettere</a> non possiede. La probabilità di un nuovo scatto dipende da tutti i segni precedenti. Vale 0,15 all’inizio, 0,18 dopo uno scatto, 0,20 dopo due, 0,21 dopo tre. Nessuna finestra di lunghezza fissa la riproduce esattamente, e tuttavia l’intero passato è riassunto in un solo numero, la probabilità di pioggia di quella sera.</p>
         {{figura:seguito}}
         <p>Una sintesi del passato che si aggiorna a ogni segno e basta a prevedere il successivo si incontrerà di nuovo nelle <a href="../memoria/#laboratorio">reti ricorrenti</a>. Lì il riassunto sarà composto di molti numeri, e nessuno avrà detto che cosa significhino.</p>
-        <details id="conto-stati" data-depth="3"><summary>Quanti stati</summary>
-          <p>Con due livelli e una sola ampiezza il Nilo richiede cinque numeri. Con N stati i passaggi liberi sono N(N − 1), e i dati devono pagarli tutti. Un terzo livello può soltanto abbassare il costo delle portate, e la lunghezza della descrizione dice se ne valga la pena. In un secolo con un solo cambiamento la risposta è quasi sempre negativa. È lo stesso equilibrio trovato per il <a href="../strutture/#quanti">numero dei centri</a>.</p>
-        </details>
         <p>Il tempo di Vesper-3 era asciutto oppure piovoso, e il Nilo stava su un livello o sull’altro. In quel periodo una navetta partiva da Mneme verso il faro. Anche la sua posizione era nascosta, ma fra due posizioni ve n’è sempre una terza, e una tabella con una casella per ciascuna non sarebbe bastata. Se ne occupa il <a href="../rotta/">prossimo capitolo</a>.</p>
+        {{trattazione:limiti}}
       </section>
       {{teoria}}
       <section id="verifica">
