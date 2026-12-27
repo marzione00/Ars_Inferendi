@@ -311,7 +311,7 @@ The maximum of $I(X; Y)$ as the input frequencies vary is the [capacity](../comu
 ### Cross-entropy and divergence
 
 :::definizione{#costo-risparmiare} The cost that can be saved
-If the outcomes have distribution $P$ and the model declares $Q$, the mean cost is the cross-entropy $H(P, Q) = -\sum_x P(x) \log_2 Q(x)$. The Kullback–Leibler divergence is its excess over the entropy,
+If the outcomes have distribution $P$ and the model declares $Q$, the mean cost is the cross-entropy $H(P, Q) = -\sum_x P(x) \log_2 Q(x)$. The Kullback–Leibler divergence, also written $\KL(P \,\|\, Q)$, is its excess over the entropy,
 
 $$D(P \,\|\, Q) = H(P, Q) - H(P) = \sum_x P(x) \log_2 \frac{P(x)}{Q(x)}.$$ {#divergenza}
 :::

@@ -44,6 +44,10 @@ Il sito usa soltanto risorse locali. Prettier è uno strumento di sviluppo con v
 
 Individua il problema storico che motiva la lezione e il conto che il lettore dovrà saper ripetere. Scegli un esempio quotidiano e una piccola modifica che produca una conseguenza osservabile. Mostra una previsione prima del calcolo, il calcolo e l’interpretazione del risultato. Chiudi con un esercizio diverso dall’esempio guidato.
 
+Nei capitoli la teoria è sempre in vista. Definizioni, enunciati, dimostrazioni ed esempi svolti si scrivono in `content/theory/`, e il manoscritto li accoglie con `{{trattazione:nome}}` prima della consegna del laboratorio.
+
+Nei quaderni e nelle pagine della macchina e di Mathematica i conti stanno in riquadri che il lettore apre con il livello di lettura.
+
 - **Intuitivo** presenta il problema, il diagramma, un caso concreto e il significato della misura.
 - **Matematico** apre i calcoli numerici, con simboli selezionabili, unità e ipotesi dichiarate. Usa `details[data-depth="2"]`.
 - **Avanzato** aggiunge derivazione, limiti, controesempio e riferimenti puntuali in `details[data-depth="3"]`.
@@ -143,4 +147,4 @@ Il flusso `Pubblica` esegue `npm test` su `main` prima di distribuire il sito. L
 
 Use Node.js 24. Run `npm ci --ignore-scripts` and `npm run check`. The build writes both editions to `dist/`. Serve that directory over HTTP. Edit the two manuscripts in `content/chapters/<path>/`, `content/theory/<path>/` or `content/notebooks/<path>/` together. Shared templates live in `scripts/libro/`, the sources of the machine and Mathematica in `scripts/atlante/`, the diagrams in `scripts/figure/`. Run `npm run inventory` after changing the catalogue. Keep paths and anchors stable. Use one numerical model and preserve the Italian training data.
 
-Read the lesson at all three levels. Check the worked example, quiz, references, keyboard controls, motion settings and narrow layout. Rebuild with `npm run build`. Inspect the printed page and the static examples with JavaScript off. Test each **Inspect** button against its lab and review any numerical claims in the surrounding text. Preserve the licence and attribution. Follow [SECURITY.md](SECURITY.md) and review all changes before publication. Verify both live editions after deployment.
+Read the lesson from beginning to end, and a notebook at all three levels. Check the worked example, quiz, references, keyboard controls, motion settings and narrow layout. Rebuild with `npm run build`. Inspect the printed page and the static examples with JavaScript off. Test each **Inspect** button against its lab and review any numerical claims in the surrounding text. Preserve the licence and attribution. Follow [SECURITY.md](SECURITY.md) and review all changes before publication. Verify both live editions after deployment.

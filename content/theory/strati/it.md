@@ -88,6 +88,10 @@ Un neurone ricorda qualunque tabella fino a $K$ schede, e ne ricorda la metà qu
 Se $\mathbf{h} = \mathbf{x} A + \mathbf{b}$ e $\mathbf{z} = \mathbf{h} B + \mathbf{d}$, si ha $\mathbf{z} = \mathbf{x}(AB) + (\mathbf{b}B + \mathbf{d})$, che è ancora una trasformazione affine.
 :::
 
+:::dimostrazione
+Sostituendo la prima espressione nella seconda si ha $(\mathbf{x} A + \mathbf{b}) B + \mathbf{d}$. Il prodotto di tabelle è distributivo rispetto alla somma e associativo, e i termini che non contengono $\mathbf{x}$ si raccolgono in un solo vettore.
+:::
+
 Per ottenere qualcosa di nuovo occorre interporre un’operazione che affine non sia. Con la ReLU, o con la soglia della spia, un solo strato intermedio basta a realizzare ogni tabella.
 
 :::proposizione{#ogni-tabella} Ogni tabella con uno strato nascosto

@@ -63,6 +63,7 @@ function anatomy(path, lang) {
 const written = chapters.map((entry) => entry.path);
 const text = {};
 let formulas = 0;
+const kinds = { ':::definizione': 0, ':::esempio': 0, ':::teorema': 0, ':::proposizione': 0 };
 for (const path of written) {
   const [it, en] = ['it', 'en'].map((lang) => anatomy(path, lang));
   same(it.marks, en.marks, path);
@@ -71,7 +72,28 @@ for (const path of written) {
     same(sorted(it[key]), sorted(en[key]), path + ' · ' + key);
   formulas += it.display.length;
   text[path] = [it.source, en.source];
+  for (const [i, mark] of it.marks.entries()) {
+    if (Object.hasOwn(kinds, mark)) kinds[mark]++;
+    // Dopo il nome dell'enunciato e quelli delle sue formule si chiude il riquadro e si apre la dimostrazione.
+    if (mark === ':::teorema' || mark === ':::proposizione')
+      assert.equal(
+        it.marks.slice(i + 2).filter((next) => next.startsWith(':::'))[1],
+        ':::dimostrazione',
+        path + ' · senza dimostrazione · ' + it.marks[i + 1],
+      );
+  }
 }
+const readme = readFileSync('README.md', 'utf8');
+const proved = kinds[':::teorema'] + kinds[':::proposizione'];
+assert.ok(
+  readme.includes(
+    `${kinds[':::definizione']} definizioni, ${kinds[':::esempio']} esempi svolti e ${proved} teoremi e proposizioni`,
+  ) &&
+    readme.includes(
+      `${kinds[':::definizione']} definitions, ${kinds[':::esempio']} worked examples and ${proved} theorems and propositions`,
+    ),
+  JSON.stringify(kinds),
+);
 
 /** Il valore calcolato, arrotondato, deve comparire nei testi delle due lingue. */
 let quoted = 0;
@@ -666,13 +688,13 @@ const near = (a, b, tolerance = 1e-9) => assert.ok(Math.abs(a - b) <= tolerance,
     return gains;
   };
   let gains;
-  for (const _ of range(8)) {
+  for (let round = 0; round < 8; round++) {
     ahead();
     gains = listen();
   }
   for (const x of [...gains, p, c, v]) q(x, 3);
   const quiet = p + 8 * c + 16 * v + (0.09 * 4 * 63) / 12;
-  for (const _ of range(4)) ahead();
+  for (let round = 0; round < 4; round++) ahead();
   near(p, quiet);
   q(quiet, 2);
   q(Math.sqrt(quiet), 1);
@@ -862,7 +884,7 @@ const near = (a, b, tolerance = 1e-9) => assert.ok(Math.abs(a - b) <= tolerance,
     saved = [20, 18, 18, 16];
   let [a, b] = [0, 0],
     table;
-  for (const _ of range(40)) {
+  for (let round = 0; round < 40; round++) {
     const p = saved.map((_, i) => sigmoid(a + b * (i + 1)));
     const slope = [0, 1].map((k) => sum(p.map((v, i) => (20 * v - saved[i]) * (i + 1) ** k)));
     table = [0, 1, 2].map((k) =>

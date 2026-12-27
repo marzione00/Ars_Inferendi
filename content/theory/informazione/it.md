@@ -311,7 +311,7 @@ Il massimo di $I(X; Y)$ al variare delle frequenze d’ingresso è la [capacità
 ### Entropia incrociata e divergenza
 
 :::definizione{#costo-risparmiare} Il costo che si può risparmiare
-Se gli esiti hanno distribuzione $P$ e il modello dichiara $Q$, il costo medio è l’entropia incrociata $H(P, Q) = -\sum_x P(x) \log_2 Q(x)$. La divergenza di Kullback e Leibler è la sua eccedenza sull’entropia,
+Se gli esiti hanno distribuzione $P$ e il modello dichiara $Q$, il costo medio è l’entropia incrociata $H(P, Q) = -\sum_x P(x) \log_2 Q(x)$. La divergenza di Kullback e Leibler, indicata anche con $\KL(P \,\|\, Q)$, è la sua eccedenza sull’entropia,
 
 $$D(P \,\|\, Q) = H(P, Q) - H(P) = \sum_x P(x) \log_2 \frac{P(x)}{Q(x)}.$$ {#divergenza}
 :::

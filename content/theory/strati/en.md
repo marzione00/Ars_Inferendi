@@ -88,6 +88,10 @@ A neuron remembers any table up to $K$ cards, and remembers half of them when th
 If $\mathbf{h} = \mathbf{x} A + \mathbf{b}$ and $\mathbf{z} = \mathbf{h} B + \mathbf{d}$, one has $\mathbf{z} = \mathbf{x}(AB) + (\mathbf{b}B + \mathbf{d})$, which is again an affine transformation.
 :::
 
+:::dimostrazione
+Substituting the first expression in the second one has $(\mathbf{x} A + \mathbf{b}) B + \mathbf{d}$. The product of tables is distributive with respect to addition and associative, and the terms that do not contain $\mathbf{x}$ are gathered into a single vector.
+:::
+
 To obtain something new one must interpose an operation that is not affine. With the ReLU, or with the threshold of the lamp, a single intermediate layer is enough to produce every table.
 
 :::proposizione{#ogni-tabella} Every table with one hidden layer

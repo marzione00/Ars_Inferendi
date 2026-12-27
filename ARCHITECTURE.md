@@ -39,7 +39,7 @@ La prima riga contiene la descrizione in un elemento `meta`. Seguono la copertin
 | Richiamo | Effetto |
 | --- | --- |
 | `{{preferenze}}` | Comandi di lettura della lingua corrente |
-| `{{trattazione:riga}}` | Trattazione della sezione omonima, da `content/theory/` |
+| `{{trattazione:riga}}` | Parte della trattazione con quel nome, da `content/theory/` |
 | `{{teoria}}` | «La teoria in breve», obbligatoria nei capitoli |
 | `{{figura:gradini}}` | Disegno, testo alternativo, numero e didascalia |
 | `{{nota:entropia}}` | Scheda In bit, nell’ordine dei laboratori del capitolo |
@@ -50,7 +50,7 @@ La prima riga contiene la descrizione in un elemento `meta`. Seguono la copertin
 
 ## Trattazione teorica
 
-Il file di un capitolo è diviso in sezioni. Una riga `# riga` apre quella che il manoscritto accoglie con `{{trattazione:riga}}`. `scripts/libro/trattazione.mjs` compone il testo e assegna i numeri, `scripts/libro/formule.mjs` traduce le formule in MathML. Un comando sconosciuto o un richiamo senza destinazione interrompono la compilazione.
+Il file di un capitolo è diviso in sezioni. Una riga `# riga` apre quella che il manoscritto accoglie con `{{trattazione:riga}}`. Il nome è di norma quello della sezione del capitolo, che può accoglierne più d’una. `scripts/libro/trattazione.mjs` compone il testo e assegna i numeri, `scripts/libro/formule.mjs` traduce le formule in MathML. Un comando sconosciuto o un richiamo senza destinazione interrompono la compilazione.
 
 | Scrittura | Effetto |
 | --- | --- |

@@ -31,9 +31,9 @@ Il racconto introduce la difficoltà, la trattazione la risolve. In ogni sezione
 - Una formula porta un numero se il testo la richiama. I conti lunghi si dividono in righe che entrino nello schermo di un telefono.
 - I personaggi del racconto restano negli esempi e nei dati. Definizioni ed enunciati ne fanno a meno.
 
-## Tre profondità di lettura
+## Ciò che resta in vista
 
-La pagina visibile al primo ingresso deve reggersi da sola. Il problema, l’argomento, le ipotesi indispensabili, il risultato e la sua portata restano nel testo principale. La prima apertura contiene il conto eseguibile a mano, con denominatore e unità. La seconda può ospitare una dimostrazione, un controesempio o una discussione delle approssimazioni. Una cautela che cambia il significato del risultato appartiene al testo principale.
+Un capitolo si legge di seguito, senza riquadri da aprire. Il racconto, la trattazione e gli esempi svolti stanno nel testo principale. Un conto già compiuto nel racconto non si ripete nella trattazione, che lo richiama o lo generalizza. Un risultato si dimostra una volta sola nel libro, e gli altri capitoli vi rinviano. Nei quaderni il testo principale contiene il problema, le ipotesi indispensabili e il risultato, il primo riquadro il conto eseguibile a mano, il secondo una derivazione o un controesempio. Una cautela che cambia il significato del risultato appartiene sempre al testo principale.
 
 L’esperimento segue la formulazione di una previsione. La didascalia insegna a leggere la figura iniziale e il paragrafo successivo interpreta ciò che cambia variando un parametro. Una pagina stampata deve lasciare al lettore dati sufficienti per compiere almeno un controllo. I richiami storici, le immagini e le simulazioni prendono il posto delle ripetizioni che rendono superflue.
 

@@ -58,7 +58,7 @@ $$I(x_t; x_{t-1}) = \frac{1}{2} \log_2 \frac{1}{1 - \varphi^2}, \quad I(x_t; x_{
 Senza il passato la varianza è $\sigma^2/(1 - \varphi^2)$, con la misura di ieri è $\sigma^2$, e la metà del logaritmo del rapporto è la prima formula. Data $x_{t-1}$, il valore $x_t$ è $\varphi x_{t-1}$ più uno scarto indipendente da tutto ciò che precede, e le misure anteriori non ne modificano la distribuzione.
 :::
 
-Per $\varphi = 0{,}6$ il risparmio è $\log_2 1{,}25 \approx 0{,}322$ bit. La seconda delle (@risparmio-ieri) è la proprietà di Markov. La correlazione fra oggi e l’altro ieri è 0,36 e non è nulla, ma si annulla quando il livello di ieri è fissato. Una correlazione segnala una dipendenza e non dice attraverso quali passaggi essa si trasmetta.
+Per $\varphi = 0{,}6$ il risparmio è $\log_2 1{,}25 \approx 0{,}322$ bit. La seconda delle (@risparmio-ieri) è la proprietà di Markov. La correlazione fra oggi e l’altro ieri è 0,36, e si annulla quando il livello di ieri è fissato. Una correlazione segnala una dipendenza e non dice attraverso quali passaggi essa si trasmetta.
 
 Per una serie gaussiana qualunque il risparmio consentito dall’intero passato è $\frac{1}{2} \log_2 (\gamma_0/s^2)$, dove $s^2$ è la varianza minima dell’errore di previsione a un passo. [Polyanskiy e Wu (§ 6.7)]({{fonte:polyanskiyWu}}) mostrano come ricavare questa varianza dalle sole covarianze, con un teorema di Szegő sul determinante delle loro matrici.
 

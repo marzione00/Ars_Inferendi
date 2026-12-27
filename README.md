@@ -22,7 +22,9 @@ Le tavole interne accompagnano i passaggi del conto. Sono ventidue nel primo cap
 
 La pagina iniziale è l’indice del libro e riporta, sotto ogni capitolo, i concetti che esso spiega. Dal menu si raggiunge il primo capitolo di ciascuna parte, e i laboratori hanno una [pagina propria](https://marzione00.github.io/Ars_Inferendi/#laboratori). Ogni laboratorio si apre con il rinvio alla sezione che ne contiene la teoria.
 
-In fondo a ogni capitolo «La teoria in breve» elenca le definizioni, i calcoli e le dimostrazioni con il collegamento al punto in cui si trovano. Nei capitoli dal 14 al 17, a cominciare da quello sul [Transformer](https://marzione00.github.io/Ars_Inferendi/transformer/#riga), la trattazione è scritta per esteso, con formule numerate, enunciati, dimostrazioni e discussione delle ipotesi. Segue i libri di MacKay, di Murphy, di Polyanskiy e Wu e di Floreano e Mattiussi, citati con il paragrafo. Gli altri capitoli la riceveranno nella stessa forma.
+In ogni capitolo la teoria è scritta per esteso accanto al racconto e precede i laboratori, come in quello sul [Transformer](https://marzione00.github.io/Ars_Inferendi/transformer/#riga). Comprende 51 definizioni, 58 esempi svolti e 250 teoremi e proposizioni con la dimostrazione, seguiti dalla discussione delle ipotesi. Le formule richiamate nel testo sono numerate. La trattazione segue i libri di MacKay, di Murphy, di Polyanskiy e Wu, di Floreano e Mattiussi e di Parr, Pezzulo e Friston, citati con il paragrafo. In fondo al capitolo «La teoria in breve» riunisce i concetti e gli enunciati con il collegamento al punto in cui si trovano.
+
+**English** · In every chapter the theory is set out in full beside the story, before the laboratories. It contains 51 definitions, 58 worked examples and 250 theorems and propositions with their proofs, and follows the reference books paragraph by paragraph. “The theory in brief” closes each chapter with links to every statement.
 
 ## Strumenti e quaderni
 
@@ -86,7 +88,7 @@ L’[indice](https://marzione00.github.io/Ars_Inferendi/#libro) riunisce diciott
 | [17 · Dal testo all’assistente](https://marzione00.github.io/Ars_Inferendi/assistente/) | Sposta il peso del premio, cambia l’avviso consultato e giudica sette risposte. |
 | [18 · Agire per sapere](https://marzione00.github.io/Ars_Inferendi/curiosita/) | Cerca la credenza meno costosa, tieni asciutta una stanza, scegli la prima tappa e conta i viaggi a vuoto. |
 
-Il selettore del livello di lettura regola l’apertura dei calcoli e delle dimostrazioni. Il testo, le formule e le soluzioni sono disponibili anche senza JavaScript. Le risposte ai 72 esercizi del libro restano nella pagina fino a quando la si chiude o ricarica. I 74 esercizi dei laboratori autonomi hanno un conteggio separato.
+Il testo, le formule, le dimostrazioni e le soluzioni sono disponibili anche senza JavaScript. Nei quaderni un selettore regola l’apertura dei calcoli e delle derivazioni. Le risposte ai 72 esercizi del libro restano nella pagina fino a quando la si chiude o ricarica. I 74 esercizi dei laboratori autonomi hanno un conteggio separato.
 
 Nei capitoli 2, 4, 14, 15, 16 e 17 il pulsante **Verifica** accanto a un risultato apre il laboratorio al passo corrispondente. Nel capitolo 12 puoi [rivelare le leve di XOR](https://marzione00.github.io/Ars_Inferendi/strati/#indizi) e misurare quanta incertezza rimane.
 
