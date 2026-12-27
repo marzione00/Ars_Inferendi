@@ -200,8 +200,7 @@ article {
   font: 400 1.13rem/1.73 var(--sans);
   overflow-wrap: anywhere;
 }
-article section,
-article figure {
+article :is(section, figure, .statement, .equation) {
   scroll-margin-top: 26px;
 }
 article section + section {
@@ -912,8 +911,7 @@ math {
     width: 1px;
     overflow: hidden;
   }
-  .ready article section,
-  .ready article figure {
+  .ready article :is(section, figure, .statement, .equation) {
     scroll-margin-top: 68px;
   }
   .ready article section + section {
