@@ -64,7 +64,9 @@ function compose(path, lang, source) {
               .replace(/\*([^*]+)\*/g, '<i>$1</i>')
               .replace(/\n/g, ' '),
       )
-      .join('');
+      .join('')
+      // La punteggiatura non va a capo da sola dopo una formula.
+      .replace(/(<math>(?:(?!<math>).)*?<\/math>)([.,;:)?]+)/g, '<span class="joined">$1$2</span>');
   const found = [];
   function blocks(text) {
     return text

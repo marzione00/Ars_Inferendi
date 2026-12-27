@@ -45,6 +45,7 @@
         <p>Nell’esperimento del 1986 nessuno aveva scritto quei numeri. La macchina era partita da pesi casuali e, dopo 1.425 passaggi sulle 64 strisce possibili, ne aveva trovati di opposti ai due lati del centro, con grandezze nel rapporto di uno a due a quattro. A guidarla era stato soltanto l’errore dell’uscita, riportato a ritroso di stadio in stadio.</p>
         <p>Il metodo prese il nome di <strong>propagazione all’indietro</strong>. Altri lo avevano descritto prima, in forme diverse. Seppo Linnainmaa l’aveva esposto nel 1970 per un calcolo qualunque, Paul Werbos nel 1974 l’aveva formulato in termini generali (<a href="{{fonte:baydin2018}}">Baydin e colleghi, 2018</a>). L’articolo del 1986 lo fece conoscere a chi si occupava di macchine che imparano (<a href="{{fonte:murphy1}}">Murphy, § 13.3</a>).</p>
         <p>Il direttore dell’archivio aveva chiesto se una macchina potesse formare da sé le <a href="../rotta/#stato">distinzioni</a> che nessuno le indicava. La prima occasione per provarlo fu la lampada del faro.</p>
+        {{trattazione:lettura}}
       </section>
       <section id="avanti">
         <h2>La lampada del faro</h2>
@@ -62,34 +63,26 @@
           <tr><th scope="row">Annuncio</th><td>σ(−0,6900)</td><td>0,3340</td></tr>
           </tbody></table></div>
         <p>Per l’apparecchio la probabilità che fosse giorno era del 33,4%, e la lampada rimase accesa. Il guardiano annotò nel registro che il sole era sorto da due ore.</p>
+        {{trattazione:avanti}}
       </section>
       <section id="errore">
         <h2>Un errore e due manopole</h2>
         <p>All’apparecchio si addebita la <a href="../informazione/#sorpresa">sorpresa</a> dell’esito, −log₂ q, che qui vale 1,582 bit. Un annuncio del 50% sarebbe costato un bit. L’errore si manifesta all’uscita, e tutte e due le manopole vi hanno contribuito.</p>
         <p>Per la seconda basta il ragionamento già fatto con la <a href="../apprendimento/#pendenza">forza del vento</a>. Lo stadio finale riceve un numero positivo e lo moltiplica per −1. Se il peso diventa meno negativo la probabilità del giorno aumenta. La prima manopola agisce da lontano. Alzandola cresce il valore intermedio, che viene poi moltiplicato per un numero negativo, e la probabilità diminuisce. Conviene dunque abbassare la prima manopola mentre si alza la seconda.</p>
+        {{trattazione:errore}}
         <p class="prompt">Sposta di poco un peso alla volta, lasciando fermo l’altro, e confronta le due perdite ai lati del punto iniziale. Le due pendenze hanno segni opposti.</p>
         <figure class="panel compare" data-demo="generazione">
           <div class="strip">Una manopola alla volta</div>
           <div class="interactive js"></div>
           <figcaption>In orizzontale lo spostamento del peso scelto, in verticale la perdita in bit. La pendenza si ricava da due misure e si confronta con quella calcolata a ritroso.</figcaption>
         </figure>
-        <details id="conto-ritroso" data-depth="2" open><summary>Il conto a ritroso</summary>
-          <p>Si comincia dall’uscita. La derivata della perdita rispetto al secondo prodotto è lo scarto fra annuncio ed esito, diviso per ln 2. Lo chiamiamo segnale d’errore e lo indichiamo con δ.</p>
-          <div class="eq">δ = (q − 1) / ln 2 ≈ −0,961</div>
-          <p>Per giungere al secondo peso lo si moltiplica per ciò che quel peso aveva ricevuto, cioè h. Per giungere al primo occorre attraversare il secondo peso, la sigmoide intermedia, la cui derivata è h(1 − h), e infine la lettura x.</p>
-          <div class="eq">∂L/∂v = δ h ≈ −0,6629<br>∂L/∂w = δ v h(1 − h) x ≈ 0,1644</div>
-          <p>Il segnale δ serve a entrambi i pesi e si calcola una volta sola. In una rete più grande, quando un’unità ne alimenta parecchie, i segnali che ritornano da ciascuna si sommano.</p>
-        </details>
         {{figura:ritorno}}
-        <details id="due-letture-peso" data-depth="3"><summary>Due letture per ogni peso</summary>
-          <p>La derivata si può anche misurare, come nel laboratorio. Con v uguale a −0,99 e a −1,01 la perdita è 1,5753 e 1,5885 bit. La differenza, divisa per 0,02, dà −0,6629. Il metodo è sicuro e costoso, perché ogni peso richiede due calcoli completi. La rete delle strisce simmetriche ha diciassette pesi, contando i termini costanti, e ne richiederebbe trentaquattro per ogni striscia.</p>
-          <p>A ritroso bastano un calcolo in avanti e uno all’indietro, di fatica paragonabile, qualunque sia il numero dei pesi. Il vantaggio dipende dall’avere molti ingressi e una perdita sola. Se le uscite da seguire fossero molte e l’ingresso uno, converrebbe portare le derivate in avanti (<a href="{{fonte:murphy1}}">Murphy, § 13.3.1</a>).</p>
-        </details>
       </section>
       <section id="laboratorio">
         <h2>La correzione di una mattina</h2>
         <p>Trovate le due pendenze, si corregge ogni peso nel verso opposto alla propria, in proporzione a un tasso comune. L’officina scelse 0,8.</p>
         <div class="eq">v′ ≈ −1 + 0,8 · 0,6629 ≈ −0,470<br>w′ ≈ 1 − 0,8 · 0,1644 ≈ 0,868</div>
+        {{trattazione:laboratorio}}
         <p class="prompt">Avanza fino alla misura della sorpresa e prevedi il verso delle due correzioni. Segui poi il ritorno del segnale. Ripeti con luce zero e stabilisci quale dei due pesi resta fermo.</p>
         <figure class="panel lab" data-lesson="rete">
           <div class="strip">Dentro i due stadi <span class="position"></span></div>
@@ -115,11 +108,7 @@
           </tbody></table></div>
         <p>L’apparecchio funzionava, e l’officina si chiese che cosa facesse lo stadio di mezzo. Il primo peso era diventato negativo. Il valore intermedio era 0,03 al mattino e 0,39 nella notte di luna. Lo stadio aveva imparato a rispondere al buio. Quello finale partiva da un annuncio di giorno, dovuto al termine costante, e lo ritirava quando il primo segnalava oscurità. Nessuno aveva chiesto un rivelatore del buio, e nel registro del guardiano non ve n’era traccia.</p>
         {{figura:buio}}
-        <details id="due-apparecchi-indistinguibili" data-depth="3"><summary>Due apparecchi indistinguibili</summary>
-          <p>La sigmoide soddisfa l’uguaglianza σ(−a) = 1 − σ(a). Sostituendola nello stadio finale si ottiene</p>
-          <div class="eq">v σ(w x) + c = −v σ(−w x) + (c + v)</div>
-          <p>Un apparecchio con pesi 4,40 e 13,74 e termine costante −10,95 dà dunque gli stessi annunci per ogni luce, e il suo stadio di mezzo risponde al chiaro. I dati non permettono di preferire l’uno all’altro. Il significato attribuito a un’unità nascosta dipende anche dal punto di partenza, e va letto insieme ai pesi che la seguono.</p>
-        </details>
+        {{trattazione:buio}}
       </section>
       <section id="gemelli">
         <h2>Due stadi uguali</h2>
@@ -127,6 +116,7 @@
         <p>L’esperimento delle strisce simmetriche permette di misurare la differenza. Lo abbiamo ripetuto duecento volte con le regole del 1986, da pesi casuali compresi fra −0,3 e 0,3. In 193 casi la rete ha collocato tutte le 64 strisce dalla parte giusta del 50% entro ventimila passaggi. La metà delle prove riuscite ne ha richiesti meno di 2.330. Assegnando alle due unità i medesimi pesi iniziali, nessuna delle duecento prove è riuscita.</p>
         {{figura:pesi}}
         <p>Il caso serve qui a rompere una parità. Nelle strisce composte poco dopo per le vedette avrebbe avuto un compito diverso.</p>
+        {{trattazione:gemelli}}
       </section>
       <section id="ritmo">
         <h2>Strisce di esercizio</h2>
@@ -139,6 +129,7 @@
           </tbody></table></div>
         <p>Scrivendo sempre la cifra più probabile si otterrebbe di nuovo l’alternanza. Il contabile affidò la scelta a una ruota graduata da zero a uno. Dopo uno zero, se la ruota si ferma prima di 1/8 si scrive zero, altrimenti si scrive uno. La cifra scritta indica quale taccuino consultare per la seguente. Il procedimento si chiama <strong>campionamento</strong>, e una macchina che si serve delle proprie uscite come ingressi si dice <strong>autoregressiva</strong>, come la serie della <a href="../serie/#cisterna">cisterna</a> confrontata con il proprio passato.</p>
         {{figura:ruota}}
+        {{trattazione:ritmo}}
         <p class="prompt">Leggi il numero estratto e prevedi la cifra prima di avanzare. Cambia poi la striscia di partenza lasciando ferme le estrazioni.</p>
         <figure class="panel lab" data-lesson="generazione">
           <div class="strip">Una cifra alla volta <span class="position"></span></div>
@@ -148,29 +139,16 @@
         {{nota:generazione}}
         <p>Le vedette si accorsero che le strisce di esercizio di Nereide-7 erano meno regolari delle vere. La prima, 001010011010, ripete tre volte una cifra. Il difetto veniva dai taccuini. Dopo undici passaggi la tacca iniziale vale ancora un ottavo in una riga e un settimo nell’altra. Una striscia di dodici cifre contiene almeno una ripetizione con probabilità del 79,2%. Dopo 720 letture regolari la probabilità sarebbe scesa al 3,0%. Una macchina istruita su pochi esempi compone anche i propri dubbi.</p>
         {{figura:esercizi}}
-        <details id="compressore-letto-contrario" data-depth="3"><summary>Il compressore letto al contrario</summary>
-          <p>Il codice dell’<a href="../compressione/#intervallo">intervallo</a> trasforma una striscia probabile in poche cifre. Lo stesso decodificatore, alimentato con lanci di moneta, restituisce strisce con le probabilità previste dai taccuini, e impiega quasi il minor numero possibile di lanci (<a href="{{fonte:mackay}}">MacKay, § 6.3</a>).</p>
-          <p>A lungo andare i taccuini di Nereide-7 scrivono uno zero nel 49,5% dei casi. Le entropie delle due righe sono 0,544 e 0,592 bit, e la media pesata è 0,568. Per mille cifre di esercizio occorrono dunque in media circa 568 lanci, più un piccolo supplemento. Alla ruota ne servirebbero molti di più, perché ogni numero estratto porta più cifre di quante la scelta ne adoperi.</p>
-        </details>
       </section>
       <section id="contesto">
         <h2>Una cifra di memoria</h2>
         <p>La probabilità di un’intera striscia si ottiene moltiplicando le previsioni incontrate lungo il cammino. Dopo uno zero iniziale, la continuazione 01 ha probabilità 1/8 · 7/8 = 7/64 e costa 3,193 bit. La continuazione 10 ha probabilità 7/8 · 6/7 = 3/4 e costa 0,415 bit. Le cifre sono le stesse. È cambiato il taccuino consultato al secondo passo.</p>
         {{figura:bivio}}
-        <details id="regola-catena-probabilita" data-depth="2" open><summary>La regola della catena per le probabilità</summary>
-          <p>Per tre cifre qualsiasi vale l’uguaglianza</p>
-          <div class="eq">P(a,b,c) = P(a) P(b ∣ a) P(c ∣ a,b)</div>
-          <p>L’ultimo fattore può dipendere da tutto ciò che precede. Limitarsi alla cifra immediatamente anteriore è un’ipotesi, quella dei modelli di <a href="../compressione/#lettura">Markov</a> del primo ordine (<a href="{{fonte:murphy2}}">Murphy, § 2.6</a>). La regola della catena rimane valida anche quando l’ipotesi è falsa.</p>
-        </details>
-        <p>Il direttore volle un solo paio di taccuini per tutte le stazioni. Il contabile vi riunì la striscia di Nereide-7 e quella di Helion-9, 000000111111. Dopo un uno la prima prosegue cinque volte con zero, la seconda cinque volte con uno. Il taccuino, che conserva soltanto l’ultima cifra, non poteva che dichiarare un mezzo. Con due cifre di memoria l’ambiguità quasi scompare. Dopo 11 si trova sempre uno, dopo 01 si trova zero cinque volte su sei. Sulle due strisce riunite l’incertezza media della cifra seguente scende da 0,989 a 0,376 bit.</p>
+        <p>Il direttore volle un solo paio di taccuini per tutte le stazioni. Il contabile vi riunì la striscia di Nereide-7 e quella di Helion-9, 000000111111. Dopo un uno la prima prosegue cinque volte con zero, la seconda cinque volte con uno. Il taccuino, che conserva soltanto l’ultima cifra, non poteva che dichiarare un mezzo. Con due cifre di memoria l’ambiguità quasi scompare. Dopo 11 si trova sempre uno, dopo 01 si trova zero cinque volte su sei. Sulle due strisce riunite l’incertezza media della cifra seguente scende da 0,989 a 0,375 bit.</p>
         <p>Ogni cifra di memoria raddoppia i taccuini. Con dieci ne occorrono 1.024, e in un archivio di poche strisce quasi tutti resterebbero bianchi. Una rete offre un’altra via. Riceve le ultime dieci cifre, le combina in due stadi nascosti e annuncia una probabilità. Le manopole sono 25, termini costanti compresi. Contesti mai incontrati ricevono così una previsione, ricavata da quelli che attivano gli stessi stadi. Il prezzo è che molte tabelle non si possono più rappresentare, e quali distinzioni conservare viene deciso dall’errore finale.</p>
         {{figura:contesti}}
-        <details id="piu-due-simboli" data-depth="3"><summary>Più di due simboli</summary>
-          <p>Quando i simboli possibili sono molti la rete produce un punteggio per ciascuno, e la funzione softmax trasforma i punteggi in probabilità.</p>
-          <div class="eq">qᵢ = exp(zᵢ) / ∑ⱼ exp(zⱼ)</div>
-          <p>Con due simboli si ritrova la sigmoide della differenza fra i punteggi. Il segnale d’errore conserva la sua forma. Per ogni simbolo è la probabilità annunciata, meno uno se il simbolo è quello osservato, il tutto diviso per ln 2.</p>
-        </details>
         <p>Il direttore mostrò allora al contabile il registro dei dispacci serali. Conteneva parole al posto delle cifre, e la metà vi compariva una volta sola. Il dispaccio dell’indomani ne avrebbe certamente portate alcune mai lette prima. Prima ancora di scegliere fra taccuini e reti occorreva decidere quanta probabilità tenere in serbo per loro.</p>
+        {{trattazione:contesto}}
       </section>
       {{teoria}}
       <section id="verifica">

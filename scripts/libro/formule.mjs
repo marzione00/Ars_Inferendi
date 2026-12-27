@@ -156,6 +156,8 @@ function parse(tex) {
       if (Object.hasOwn(LETTERS, name)) return `<mi>${LETTERS[name]}</mi>`;
       // Un punto che occupa il posto dell'argomento è una lettera, senza gli spazi di un prodotto.
       if (name === 'cdot' && /(?:[(,]|\\\|)\s*\\cdot$/.test(tex.slice(0, i))) return '<mi>·</mi>';
+      if (name === 'pm' && /(?:^|[=(,])\s*$/.test(tex.slice(0, i - 3)))
+        return '<mo form="prefix" lspace="0" rspace="0">±</mo>';
       if (Object.hasOwn(SIGNS, name))
         return FENCES.includes(SIGNS[name]) ? fence(SIGNS[name]) : `<mo>${SIGNS[name]}</mo>`;
       if (Object.hasOwn(LARGE, name)) return `<mo largeop="true">${LARGE[name]}</mo>`;

@@ -646,6 +646,9 @@ math {
 .treatise p {
   max-width: 70ch;
 }
+.treatise .joined {
+  white-space: nowrap;
+}
 .equation {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;

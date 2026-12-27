@@ -45,6 +45,7 @@
         <p>In the 1986 experiment nobody had written those numbers. The machine had started from random weights and, after 1,425 passes over the 64 possible strips, had found some that were opposite on the two sides of the centre, with sizes in the ratio of one to two to four. It had been guided only by the error of the output, carried backwards from stage to stage.</p>
         <p>The method was called <strong>backpropagation</strong>. Others had described it earlier, in different forms. Seppo Linnainmaa had set it out in 1970 for any calculation whatever, and Paul Werbos had formulated it in general terms in 1974 (<a href="{{fonte:baydin2018}}">Baydin and colleagues, 2018</a>). The 1986 article made it known to those who worked on machines that learn (<a href="{{fonte:murphy1}}">Murphy, § 13.3</a>).</p>
         <p>The director of the archive had asked whether a machine could form by itself the <a href="../rotta/#stato">distinctions</a> that nobody pointed out to it. The first opportunity to try was the lighthouse lamp.</p>
+        {{trattazione:lettura}}
       </section>
       <section id="avanti">
         <h2>The lighthouse lamp</h2>
@@ -62,34 +63,26 @@
           <tr><th scope="row">Announcement</th><td>σ(−0.6900)</td><td>0.3340</td></tr>
           </tbody></table></div>
         <p>For the device the probability that it was day was 33.4%, and the lamp stayed lit. The keeper noted in the register that the sun had been up for two hours.</p>
+        {{trattazione:avanti}}
       </section>
       <section id="errore">
         <h2>One error and two knobs</h2>
         <p>The device is charged with the <a href="../informazione/#sorpresa">surprise</a> of the outcome, −log₂ q, which here is 1.582 bits. An announcement of 50% would have cost one bit. The error shows itself at the output, and both knobs have contributed to it.</p>
         <p>For the second, the reasoning already used for the <a href="../apprendimento/#pendenza">force of the wind</a> is enough. The final stage receives a positive number and multiplies it by −1. If the weight becomes less negative the probability of day increases. The first knob acts from a distance. Turning it up raises the intermediate value, which is then multiplied by a negative number, and the probability falls. The first knob should therefore be turned down while the second is turned up.</p>
+        {{trattazione:errore}}
         <p class="prompt">Move one weight at a time by a little, leaving the other where it is, and compare the two losses on either side of the starting point. The two slopes have opposite signs.</p>
         <figure class="panel compare" data-demo="generazione">
           <div class="strip">One knob at a time</div>
           <div class="interactive js"></div>
           <figcaption>Horizontally the displacement of the chosen weight, vertically the loss in bits. The slope is found from two measurements and compared with the one calculated backwards.</figcaption>
         </figure>
-        <details id="conto-ritroso" data-depth="2" open><summary>The calculation backwards</summary>
-          <p>We begin from the output. The derivative of the loss with respect to the second product is the difference between announcement and outcome, divided by ln 2. We call it the error signal and denote it by δ.</p>
-          <div class="eq">δ = (q − 1) / ln 2 ≈ −0.961</div>
-          <p>To reach the second weight, it is multiplied by what that weight had received, namely h. To reach the first we must pass through the second weight, the intermediate sigmoid, whose derivative is h(1 − h), and finally the reading x.</p>
-          <div class="eq">∂L/∂v = δ h ≈ −0.6629<br>∂L/∂w = δ v h(1 − h) x ≈ 0.1644</div>
-          <p>The signal δ serves both weights and is calculated only once. In a larger network, when a unit feeds several others, the signals that return from each of them are added together.</p>
-        </details>
         {{figura:ritorno}}
-        <details id="due-letture-peso" data-depth="3"><summary>Two readings for every weight</summary>
-          <p>The derivative can also be measured, as in the lab. With v equal to −0.99 and to −1.01 the loss is 1.5753 and 1.5885 bits. The difference, divided by 0.02, gives −0.6629. The method is safe and expensive, since every weight calls for two complete calculations. The network for symmetric strips has seventeen weights, counting the constant terms, and would need thirty-four of them for every strip.</p>
-          <p>Working backwards, one forward calculation and one backward calculation are enough, of comparable effort, whatever the number of weights. The advantage depends on having many inputs and a single loss. If there were many outputs to follow and one input, it would be better to carry the derivatives forwards (<a href="{{fonte:murphy1}}">Murphy, § 13.3.1</a>).</p>
-        </details>
       </section>
       <section id="laboratorio">
         <h2>One morning’s correction</h2>
         <p>Once the two slopes have been found, each weight is corrected in the direction opposite to its own, in proportion to a common rate. The workshop chose 0.8.</p>
         <div class="eq">v′ ≈ −1 + 0.8 · 0.6629 ≈ −0.470<br>w′ ≈ 1 − 0.8 · 0.1644 ≈ 0.868</div>
+        {{trattazione:laboratorio}}
         <p class="prompt">Go forward to the measurement of the surprise and predict the direction of the two corrections. Then follow the signal on its way back. Repeat with zero light and establish which of the two weights stays where it is.</p>
         <figure class="panel lab" data-lesson="rete">
           <div class="strip">Inside the two stages <span class="position"></span></div>
@@ -115,11 +108,7 @@
           </tbody></table></div>
         <p>The device worked, and the workshop wondered what the middle stage was doing. The first weight had become negative. The intermediate value was 0.03 in the morning and 0.39 on the moonlit night. The stage had learnt to respond to darkness. The final one started from an announcement of day, due to the constant term, and withdrew it when the first reported darkness. Nobody had asked for a darkness detector, and there was no trace of one in the keeper’s register.</p>
         {{figura:buio}}
-        <details id="due-apparecchi-indistinguibili" data-depth="3"><summary>Two indistinguishable devices</summary>
-          <p>The sigmoid satisfies the equality σ(−a) = 1 − σ(a). Substituting it into the final stage gives</p>
-          <div class="eq">v σ(w x) + c = −v σ(−w x) + (c + v)</div>
-          <p>A device with weights 4.40 and 13.74 and constant term −10.95 therefore gives the same announcements for every light, and its middle stage responds to brightness. The data give no grounds for preferring one to the other. The meaning attributed to a hidden unit depends on the starting point as well, and must be read together with the weights that follow it.</p>
-        </details>
+        {{trattazione:buio}}
       </section>
       <section id="gemelli">
         <h2>Two identical stages</h2>
@@ -127,6 +116,7 @@
         <p>The experiment on symmetric strips lets us measure the difference. We have repeated it two hundred times with the rules of 1986, from random weights between −0.3 and 0.3. In 193 cases the network placed all 64 strips on the right side of 50% within twenty thousand passes. Half of the successful trials needed fewer than 2,330. With the same initial weights given to the two units, none of the two hundred trials succeeded.</p>
         {{figura:pesi}}
         <p>Chance serves here to break a tie. In the strips composed soon afterwards for the lookouts it was to have a different task.</p>
+        {{trattazione:gemelli}}
       </section>
       <section id="ritmo">
         <h2>Practice strips</h2>
@@ -139,6 +129,7 @@
           </tbody></table></div>
         <p>Always writing the most probable digit would give the alternation again. The clerk entrusted the choice to a wheel graduated from zero to one. After a zero, if the wheel stops before 1/8 a zero is written, otherwise a one. The digit written shows which notebook to consult for the next. The procedure is called <strong>sampling</strong>, and a machine that uses its own outputs as inputs is called <strong>autoregressive</strong>, like the series of the <a href="../serie/#cisterna">cistern</a> compared with its own past.</p>
         {{figura:ruota}}
+        {{trattazione:ritmo}}
         <p class="prompt">Read the number drawn and predict the digit before going forward. Then change the starting strip and leave the draws as they are.</p>
         <figure class="panel lab" data-lesson="generazione">
           <div class="strip">One digit at a time <span class="position"></span></div>
@@ -148,29 +139,16 @@
         {{nota:generazione}}
         <p>The lookouts noticed that the practice strips of Nereide-7 were less regular than the real ones. The first, 001010011010, repeats a digit three times. The defect came from the notebooks. After eleven transitions the initial tally is still worth one eighth in one row and one seventh in the other. A strip of twelve digits contains at least one repetition with a probability of 79.2%. After 720 regular readings the probability would have fallen to 3.0%. A machine taught on few examples composes its own doubts too.</p>
         {{figura:esercizi}}
-        <details id="compressore-letto-contrario" data-depth="3"><summary>The compressor read backwards</summary>
-          <p>The <a href="../compressione/#intervallo">interval code</a> turns a probable strip into a few digits. The same decoder, fed with tosses of a coin, returns strips with the probabilities foreseen by the notebooks, and uses almost the smallest possible number of tosses (<a href="{{fonte:mackay}}">MacKay, § 6.3</a>).</p>
-          <p>In the long run the notebooks of Nereide-7 write a zero in 49.5% of cases. The entropies of the two rows are 0.544 and 0.592 bits, and the weighted mean is 0.568. A thousand practice digits therefore need about 568 tosses on average, plus a small supplement. The wheel would need many more, since every number drawn carries more digits than the choice makes use of.</p>
-        </details>
       </section>
       <section id="contesto">
         <h2>One digit of memory</h2>
         <p>The probability of a whole strip is found by multiplying the predictions met along the way. After an initial zero, the continuation 01 has probability 1/8 · 7/8 = 7/64 and costs 3.193 bits. The continuation 10 has probability 7/8 · 6/7 = 3/4 and costs 0.415 bits. The digits are the same. What has changed is the notebook consulted at the second step.</p>
         {{figura:bivio}}
-        <details id="regola-catena-probabilita" data-depth="2" open><summary>The chain rule for probabilities</summary>
-          <p>For any three digits the following equality holds</p>
-          <div class="eq">P(a,b,c) = P(a) P(b ∣ a) P(c ∣ a,b)</div>
-          <p>The last factor may depend on everything that comes before. Keeping only the digit immediately preceding is a hypothesis, that of first-order <a href="../compressione/#lettura">Markov</a> models (<a href="{{fonte:murphy2}}">Murphy, § 2.6</a>). The chain rule remains valid even when the hypothesis is false.</p>
-        </details>
-        <p>The director wanted a single pair of notebooks for all the stations. The clerk brought together in it the strip of Nereide-7 and that of Helion-9, 000000111111. After a one the first goes on five times with zero, the second five times with one. The notebook, which keeps only the last digit, could do no more than declare one half. With two digits of memory the ambiguity almost disappears. After 11 there is always a one, after 01 there is a zero five times in six. On the two strips together the mean uncertainty about the next digit falls from 0.989 to 0.376 bits.</p>
+        <p>The director wanted a single pair of notebooks for all the stations. The clerk brought together in it the strip of Nereide-7 and that of Helion-9, 000000111111. After a one the first goes on five times with zero, the second five times with one. The notebook, which keeps only the last digit, could do no more than declare one half. With two digits of memory the ambiguity almost disappears. After 11 there is always a one, after 01 there is a zero five times in six. On the two strips together the mean uncertainty about the next digit falls from 0.989 to 0.375 bits.</p>
         <p>Every digit of memory doubles the notebooks. With ten of them 1,024 are needed, and in an archive of a few strips almost all would stay blank. A network offers another way. It receives the last ten digits, combines them in two hidden stages and announces a probability. There are 25 knobs, constant terms included. Contexts never met before thus receive a prediction, drawn from those that activate the same stages. The price is that many tables can no longer be represented, and which distinctions to keep is decided by the final error.</p>
         {{figura:contesti}}
-        <details id="piu-due-simboli" data-depth="3"><summary>More than two symbols</summary>
-          <p>When there are many possible symbols the network produces a score for each, and the softmax function turns the scores into probabilities.</p>
-          <div class="eq">qᵢ = exp(zᵢ) / ∑ⱼ exp(zⱼ)</div>
-          <p>With two symbols this is the sigmoid of the difference between the scores. The error signal keeps its form. For each symbol it is the probability announced, minus one if the symbol is the one observed, all divided by ln 2.</p>
-        </details>
         <p>The director then showed the clerk the register of evening dispatches. It held words in place of digits, and half of them appeared there only once. The next day’s dispatch was sure to bring some never read before. Even before choosing between notebooks and networks, it had to be decided how much probability to hold in reserve for them.</p>
+        {{trattazione:contesto}}
       </section>
       {{teoria}}
       <section id="verifica">

@@ -473,6 +473,65 @@ const near = (a, b, tolerance = 1e-9) => assert.ok(Math.abs(a - b) <= tolerance,
   q(weight[1] / (1 - weight[0]), 3);
   q(weight[2] / (1 - weight[0]), 3);
 }
+// Capitolo «Neuroni e sequenze».
+{
+  const q = (...args) => quote('generazione', ...args);
+  const sigmoid = (x) => 1 / (1 + Math.exp(-x));
+  const entropy = (p) => (p % 1 ? -p * Math.log2(p) - (1 - p) * Math.log2(1 - p) : 0);
+  // Le due unità riconoscono la simmetria di ogni striscia fino a dieci cifre.
+  for (const m of [1, 2, 3, 4, 5])
+    for (const code of range(4 ** m)) {
+      const x = range(2 * m).map((k) => (code >> k) & 1),
+        s = sum(range(m).map((k) => 2 ** (m - 1 - k) * (x[k] - x[2 * m - 1 - k])));
+      assert.equal(
+        Math.abs(s) < 0.5,
+        x.every((v, k) => v === x[2 * m - 1 - k]),
+      );
+    }
+  // La mattina velata.
+  const loss = (w, v) => -Math.log2(sigmoid(v * sigmoid(w * 0.8)));
+  const h = sigmoid(0.8),
+    delta = (sigmoid(-h) - 1) / Math.LN2,
+    [dw, dv] = [-delta * h * (1 - h) * 0.8, delta * h];
+  q(delta, 3);
+  q(dv, 4);
+  q(dw, 4);
+  near((loss(1, -0.99) - loss(1, -1.01)) / 0.02, dv, 1e-4);
+  q(loss(1, -0.99), 4);
+  q(loss(1, -1.01), 4);
+  q(loss(1, -1), 3);
+  q(loss(1, -1) - 0.8 * (dw ** 2 + dv ** 2), 3);
+  q(loss(1 - 0.8 * dw, -1 - 0.8 * dv), 3);
+  q(2.79 - 13.74, 2);
+  // Le frequenze a lungo andare e i lanci.
+  const [a, b] = [7 / 8, 6 / 7],
+    rest = b / (a + b);
+  let pi = 1;
+  for (const t of range(9)) {
+    near(pi - rest, (1 - a - b) ** t * (1 - rest));
+    pi = (1 - a) * pi + b * (1 - pi);
+  }
+  q(rest, 3);
+  q(1 - a - b, 3);
+  q(entropy(a), 3);
+  q(entropy(b), 3);
+  const rate = rest * entropy(a) + (1 - rest) * entropy(b);
+  q(rate, 3);
+  q(1000 * rate, 0);
+  q(1000 * entropy(0.01), 0);
+  // Una e due cifre di memoria sulle strisce riunite.
+  const cost = [1, 2].map((size) => {
+    const table = {};
+    for (const strip of ['010101010101', '000000111111'])
+      for (let i = size; i < 12; i++) (table[strip.slice(i - size, i)] ??= []).push(+strip[i]);
+    const rows = Object.values(table);
+    return (
+      sum(rows.map((row) => row.length * entropy(sum(row) / row.length))) /
+      sum(rows.map((row) => row.length))
+    );
+  });
+  for (const x of [...cost, cost[0] - cost[1]]) q(x, 3);
+}
 function factorial(n) {
   return n ? n * factorial(n - 1) : 1;
 }
