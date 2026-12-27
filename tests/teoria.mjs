@@ -394,6 +394,85 @@ const near = (a, b, tolerance = 1e-9) => assert.ok(Math.abs(a - b) <= tolerance,
     (eta * noise) / (h * (2 - eta * h)),
   );
 }
+// Capitolo «La memoria di una sequenza».
+{
+  const q = (...args) => quote('memoria', ...args);
+  const sigmoid = (x) => 1 / (1 + Math.exp(-x));
+  const entropy = (p) => -p * Math.log2(p) - (1 - p) * Math.log2(1 - p);
+  // Coda della gaussiana, per somma dei trapezi.
+  const tail = (z) =>
+    sum(range(20000).map((i) => Math.exp(-((z + (i + 0.5) / 2000) ** 2) / 2))) /
+    2000 /
+    Math.sqrt(2 * Math.PI);
+  assert.ok(tail(Math.sqrt(10)) < 1e-3);
+  q(100 * tail(Math.sqrt(5)), 1);
+  q(Math.floor(1000 / (4 * Math.log(1000) + 2 * Math.log(100))), 0);
+  q(2 * 0.138 * (1 - entropy(0.016)), 2);
+  // L'energia del quadro diminuisce a ogni cambiamento, su un quadro di dodici lampade.
+  const memories = [0b101101001011, 0b011100110101, 0b110010101110].map((code) =>
+    range(12).map((i) => ((code >> i) & 1 ? 1 : -1)),
+  );
+  const wire = range(12).map((i) =>
+    range(12).map((j) => (i === j ? 0 : sum(memories.map((x) => x[i] * x[j])))),
+  );
+  const energy = (x) => -sum(x.map((a, i) => a * sum(x.map((b, j) => wire[i][j] * b)))) / 2;
+  for (const code of range(4096)) {
+    const x = range(12).map((i) => ((code >> i) & 1 ? 1 : -1));
+    for (const i of range(12)) {
+      const signal = sum(x.map((b, j) => wire[i][j] * b)),
+        before = energy(x);
+      if (signal * x[i] < 0) {
+        x[i] = -x[i];
+        near(energy(x) - before, -2 * Math.abs(signal));
+      }
+    }
+  }
+  // Lo stato a un'unità, con il costo del plurale e i fattori del ritorno.
+  let h = 1,
+    factor = 1;
+  for (const t of range(13)) {
+    if (t) {
+      h = Math.tanh(0.8 * h);
+      factor *= 0.8 * (1 - h * h);
+    }
+    if ([1, 2, 4, 12].includes(t)) q(h, 3);
+    if ([0, 1, 2, 4, 12].includes(t)) {
+      q(sigmoid(3 * h), 3);
+      q(-Math.log2(sigmoid(3 * h)), 3);
+    }
+    if (t === 4 || t === 12) q(factor, 3);
+  }
+  q(0.8 ** 4, 3);
+  const rest = range(200).reduce((x) => Math.tanh(1.5 * x), 1),
+    slope = 1.5 * (1 - rest ** 2);
+  q(rest, 3);
+  q(slope, 3);
+  q(slope ** 4, 3);
+  for (const t of [4, 8]) {
+    const kept = 0.8 ** (2 * t);
+    q(Math.log2(1 + (kept * (1 - 0.64)) / (0.04 * (1 - kept))) / 2, 3);
+  }
+  q(0.6 ** 6, 3);
+  q(1.6 ** 6, 3);
+  // Le porte.
+  const kept = 0.95 ** 4,
+    shown = 0.9 * Math.tanh(kept);
+  for (const x of [kept, shown, sigmoid(3 * shown), -Math.log2(sigmoid(3 * shown))]) q(x, 3);
+  for (const t of [16, 32]) q(-Math.log(2 ** (1 / t) - 1), 2);
+  q(2 ** 16, 0, true);
+  q(4 * (2 + 4 + 1), 0);
+  q(4 * 4 * (2 + 4 + 1), 0);
+  // L'attenzione con tre stati.
+  const raised = [1, 0, -1].map((x) => Math.exp(Math.tanh(x))),
+    weight = raised.map((x) => x / sum(raised));
+  q(raised[0], 3);
+  q(raised[2], 3);
+  for (const x of weight) q(x, 3);
+  q(weight[0] - weight[2], 3);
+  q(sigmoid(3 * (weight[0] - weight[2])), 3);
+  q(weight[1] / (1 - weight[0]), 3);
+  q(weight[2] / (1 - weight[0]), 3);
+}
 function factorial(n) {
   return n ? n * factorial(n - 1) : 1;
 }
