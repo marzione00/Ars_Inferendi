@@ -356,6 +356,44 @@ const near = (a, b, tolerance = 1e-9) => assert.ok(Math.abs(a - b) <= tolerance,
   }
   near(fresh, singles / 4);
 }
+// Capitolo «Dal neurone agli strati».
+{
+  const q = (...args) => quote('strati', ...args);
+  // Limite del percettrone per «almeno una misura alta»: margine 1/3, lunghezza al quadrato 3.
+  const cards = [
+    [0, 0, 1],
+    [1, 0, 1],
+    [0, 1, 1],
+    [1, 1, 1],
+  ];
+  const u = [2 / 3, 2 / 3, -1 / 3],
+    margin = Math.min(...cards.map((x, i) => (i ? 1 : -1) * sum(x.map((v, k) => v * u[k]))));
+  near(margin, 1 / 3);
+  q(3 / margin ** 2, 0);
+  // Le tabelle realizzabili seguono la ricorrenza di Cover.
+  const T = (n, k) => (n === 1 || k === 1 ? 2 : T(n - 1, k) + T(n - 1, k - 1));
+  const choose = (n, k) => (k > n ? 0 : factorial(n) / factorial(k) / factorial(n - k));
+  for (const n of range(8).map((x) => x + 1))
+    for (const k of range(5).map((x) => x + 1)) {
+      assert.equal(T(n, k), 2 * sum(range(k).map((j) => choose(n - 1, j))));
+      if (n <= k) assert.equal(T(n, k), 2 ** n);
+      if (n === 2 * k) assert.equal(T(n, k), 2 ** n / 2);
+    }
+  for (const n of [4, 5, 6]) q(T(n, 3) / 2 ** n, [, , , , 3, 4, 1][n]);
+  // I tratti della rete profonda raddoppiano a ogni strato.
+  const fold = (x) => 2 * Math.max(0, x) - 4 * Math.max(0, x - 0.5);
+  const values = range(1025).map((i) => range(6).reduce((x) => fold(x), i / 1024));
+  const slopes = range(1024).map((i) => Math.sign(values[i + 1] - values[i]));
+  assert.equal(1 + slopes.filter((s, i) => i && s !== slopes[i - 1]).length, 2 ** 6);
+  q(Math.E / 2 / (1 + Math.E / 2), 3);
+  q(-Math.log2(Math.E / 2 / (1 + Math.E / 2)), 3);
+  // Oscillazione residua della discesa con rumore, per iterazione della sua legge.
+  const [eta, h, noise] = [0.3, 1.7, 0.4];
+  near(
+    range(400).reduce((m) => (1 - eta * h) ** 2 * m + eta ** 2 * noise, 5),
+    (eta * noise) / (h * (2 - eta * h)),
+  );
+}
 function factorial(n) {
   return n ? n * factorial(n - 1) : 1;
 }

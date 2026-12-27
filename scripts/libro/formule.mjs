@@ -62,6 +62,7 @@ const SIGNS = {
   succ: '≻',
   to: '→',
   mapsto: '↦',
+  leftarrow: '←',
   Rightarrow: '⇒',
   iff: '⇔',
   in: '∈',
@@ -169,6 +170,8 @@ function parse(tex) {
         return `<mtext>${escape(label)}</mtext>`;
       }
       if (name === 'frac') return `<mfrac>${group()}${group()}</mfrac>`;
+      if (name === 'binom')
+        return `<mrow><mo>(</mo><mfrac linethickness="0">${group()}${group()}</mfrac><mo>)</mo></mrow>`;
       if (name === 'sqrt') return `<msqrt>${group()}</msqrt>`;
       if (name === 'mathbf') return letters(bold);
       if (name === 'mathbb') return letters((x) => DOUBLE[x]);
@@ -260,8 +263,18 @@ function parse(tex) {
   }
   return sequence();
 }
-/** Una formula nel testo. */
-export const inline = (tex) => `<math>${parse(tex)}</math>`;
+/** Una formula nel testo. Quando è lunga può andare a capo prima di un segno di relazione. */
+export function inline(tex) {
+  const cuts = [0];
+  let level = 0;
+  for (let i = 0; tex.length > 26 && i < tex.length; i++) {
+    if ('({['.includes(tex[i])) level++;
+    if (')}]'.includes(tex[i])) level--;
+    if (!level && i > 6 && /^(?:=|<|>|\\(?:le|ge|ne|approx|to)(?![a-z]))/.test(tex.slice(i)))
+      cuts.push(i);
+  }
+  return cuts.map((from, k) => `<math>${parse(tex.slice(from, cuts[k + 1]))}</math>`).join('<wbr>');
+}
 /** Una formula a sé. Più righe si allineano al segno &. */
 export function display(tex) {
   const rows = [],
