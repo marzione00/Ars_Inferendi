@@ -644,6 +644,71 @@ const near = (a, b, tolerance = 1e-9) => assert.ok(Math.abs(a - b) <= tolerance,
   q(-Math.log2(jumps[0][1]), 1);
   q(spread, 0);
 }
+// Capitolo «La rotta e il rumore».
+{
+  const q = (...args) => quote('rotta', ...args);
+  const half = (x) => Math.log2(x) / 2;
+  q(half(5), 3);
+  const golden = (1 + Math.sqrt(5)) / 2;
+  q(golden, 3);
+  q(golden / (golden + 1), 3);
+  near(1 / (1 / 4 + 1 / 1), 0.8);
+  // Le due vie verso la media mobile danno la stessa correlazione.
+  const theta = golden / (golden + 1) - 1;
+  near(theta / (1 + theta ** 2), -1 / 3);
+  // La navetta: otto letture, quattro minuti di silenzio, una lettura.
+  let [p, c, v] = [1, 0, 4];
+  const ahead = () => ([p, c, v] = [p + 2 * c + v + 0.09 / 4, c + v + 0.09 / 2, v + 0.09]);
+  const listen = () => {
+    const total = p + 16,
+      gains = [p / total, c / total];
+    [p, c, v] = [p * (1 - gains[0]), c * (1 - gains[0]), v - gains[1] * c];
+    return gains;
+  };
+  let gains;
+  for (const _ of range(8)) {
+    ahead();
+    gains = listen();
+  }
+  for (const x of [...gains, p, c, v]) q(x, 3);
+  const quiet = p + 8 * c + 16 * v + (0.09 * 4 * 63) / 12;
+  for (const _ of range(4)) ahead();
+  near(p, quiet);
+  q(quiet, 2);
+  q(Math.sqrt(quiet), 1);
+  ahead();
+  gains = listen();
+  for (const x of gains) q(x, 3);
+  q(7.3 * gains[0], 1);
+  // Il Nilo a regime e nei vuoti.
+  const [drift, error] = [1469, 15099],
+    prior = (drift + Math.sqrt(drift ** 2 + 4 * drift * error)) / 2,
+    gain = prior / (prior + error),
+    calm = (1 - gain) * prior;
+  q(gain, 3);
+  q(1 / gain, 1);
+  q(Math.sqrt(drift), 1);
+  q(Math.sqrt(calm), 1);
+  q(Math.sqrt(calm + 20 * drift), 0);
+  q(Math.sqrt(((calm + 10 * drift) * (calm + 11 * drift)) / (2 * calm + 21 * drift)), 1);
+  const mean = (list) => sum(list) / list.length;
+  q(0.28 * (mean(nile.slice(0, 28)) - mean(nile.slice(28))), 0);
+  q(2 ** 11, 0);
+  // Il battello e la campana che gli somiglia di più.
+  const at = range(20001).map((i) => (i - 10000) / 1000),
+    weight = at.map((x) => Math.exp(-((3.4 - Math.abs(x)) ** 2) / 4.5)),
+    wide = Math.sqrt(sum(at.map((x, i) => x * x * weight[i])) / sum(weight));
+  q(wide, 2);
+  q((100 * sum(weight.filter((_, i) => Math.abs(at[i]) < 1))) / sum(weight), 0);
+  q(
+    (100 * sum(range(2000).map((i) => Math.exp(-(((i - 999.5) / 1000 / wide) ** 2) / 2)))) /
+      1000 /
+      wide /
+      Math.sqrt(2 * Math.PI),
+    0,
+  );
+  q(3 ** 10, 0, true);
+}
 function factorial(n) {
   return n ? n * factorial(n - 1) : 1;
 }
