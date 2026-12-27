@@ -48,7 +48,7 @@ function anatomy(path, lang) {
   const rest = source.replace(/\$\$[^$]+\$\$/g, '');
   const inline = [...rest.matchAll(/\$([^$]+)\$/g)].map((m) => neutral(m[1]));
   const prose = rest.replace(
-    /(?:§§?|esercizio|exercise|teorema|theorem) [\d.]+(?:(?:,| e| and) [\d.]+\d)*|\$[^$]+\$|\]\([^)]*\)|\{#[^}]*\}|\(@[^)]*\)|\[@[^\]]*\]/g,
+    /(?:§§?|esercizio|exercise|teorema|theorem) [\d.]+(?:(?:, | e | and |–)[\d.]*\d)*|\$[^$]+\$|\]\([^)]*\)|\{#[^}]*\}|\(@[^)]*\)|\[@[^\]]*\]/g,
     ' ',
   );
   const numbers = [...prose.matchAll(/\d+(?:[.,]\d+)*/g)].map(([n]) =>
@@ -884,6 +884,84 @@ const near = (a, b, tolerance = 1e-9) => assert.ok(Math.abs(a - b) <= tolerance,
   q(100 * sigmoid(a + 5 * b + width), 0);
   q(Math.log2(squares(solve(x, y, 1, 1)) / 3.2) / 2, 3);
   q(2 * Math.log2(squares(solve(x, y, 1, 1)) / 3.2), 3);
+}
+// Capitolo «Comunicare nel rumore».
+{
+  const q = (...args) => quote('comunicazione', ...args);
+  const H = (p) => -p * Math.log2(p) - (1 - p) * Math.log2(1 - p);
+  const choose = (n, k) => range(k).reduce((x, i) => (x * (n - i)) / (i + 1), 1);
+  const wrong = (n, p, k) => choose(n, k) * p ** k * (1 - p) ** (n - k);
+  const odd = (n, p) => (1 - (1 - 2 * p) ** n) / 2;
+  for (const n of [1, 5, 8, 13])
+    near(odd(n, 0.07), sum(range(n + 1).map((k) => (k % 2 ? wrong(n, 0.07, k) : 0))));
+  q(0.99 ** 7, 3);
+  q(100 * odd(8, 0.01), 2);
+  q(100 * (1 - odd(8, 0.01) - 0.99 ** 8), 2);
+  const vote = (n, p) => sum(range(n + 1).map((k) => (2 * k > n ? wrong(n, p, k) : 0)));
+  q(vote(3, 0.1), 3);
+  q(vote(5, 0.1), 4);
+  q(vote(7, 0.1), 4);
+  assert.ok(vote(61, 0.1) < 1.2e-15 && vote(59, 0.1) > 1.2e-15);
+  for (const n of [3, 5, 7, 9]) assert.ok(vote(n, 0.1) <= (4 * 0.1 * 0.9) ** (n / 2) / 2);
+  // Il codice di Hamming con undici cifre, con la sindrome letta come numero.
+  const useful = [3, 5, 6, 7, 9, 10, 11];
+  const words = range(128).map((code) => {
+    const word = Array(12).fill(0);
+    useful.forEach((place, i) => (word[place] = (code >> i) & 1));
+    for (const check of [1, 2, 4, 8])
+      word[check] = sum(range(12).map((i) => (i & check ? word[i] : 0))) % 2;
+    return word;
+  });
+  const syndrome = (word) => word.reduce((s, bit, i) => (bit ? s ^ i : s), 0);
+  assert.ok(words.every((word) => syndrome(word) === 0));
+  const card = words.find((word) => useful.map((i) => word[i]).join('') === '0101001');
+  assert.equal(card.slice(1).join(''), '10001011001');
+  assert.equal(syndrome(card.map((bit, i) => (i === 5 ? 1 - bit : bit))), 5);
+  const lost = 1 - wrong(11, 0.01, 0) - wrong(11, 0.01, 1);
+  q(lost, 4);
+  q(vote(3, 0.01), 6);
+  q(1 - (1 - vote(3, 0.01)) ** 7, 4);
+  q(100 * (1 - lost) ** 9, 1);
+  q(H(0.1), 3);
+  q(1 - H(0.1), 3);
+  q(7 / 11, 3);
+  q(100 * (1 - (1 - H(0.1)) / (7 / 11)), 1);
+  // Codici estratti a caso di cento cifre, con il raggio migliore.
+  const chance = Math.min(
+    ...range(12).map((radius) => {
+      const inside = range(radius + 1);
+      return (
+        1 -
+        sum(inside.map((k) => wrong(100, 0.01, k))) +
+        2 ** (700 / 11 - 100) * sum(inside.map((k) => choose(100, k)))
+      );
+    }),
+  );
+  q(100 * chance, 2);
+  q(1 - 0.2 - H(0.2) / 100, 3);
+  // Dieci tratte con due livelli: coda della gaussiana per trapezi.
+  const tail =
+    sum(range(40000).map((i) => Math.exp(-((Math.sqrt(15) + (i + 0.5) / 5000) ** 2) / 2))) /
+    5000 /
+    Math.sqrt(2 * Math.PI);
+  assert.ok(Math.abs(1 / tail - 18600) < 10);
+  const ten = odd(10, tail);
+  q(Math.round(1 / ten), 0, true);
+  q(Math.round(2000 * (1 - H(ten))), 0, true);
+  q(Math.round(1000 * Math.log2(2.5)), 0, true);
+  q(1.380649e-2 * 300 * Math.LN2, 2);
+  q(10 * Math.log10(Math.LN2), 2);
+  const start = -Math.log2(99),
+    copy = Math.log2(9),
+    back = (w) => 100 / (1 + 2 ** -w);
+  q(start, 2);
+  q(copy, 2);
+  q(start + 3 * copy, 3);
+  q(start + copy, 3);
+  q(back(start + 3 * copy), 1);
+  q(back(start + copy), 1);
+  q(-start / copy, 2);
+  q(100 / 21, 1);
 }
 function factorial(n) {
   return n ? n * factorial(n - 1) : 1;
