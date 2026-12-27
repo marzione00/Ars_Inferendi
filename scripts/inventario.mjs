@@ -24,6 +24,7 @@ const sections = [
   ['Rumore e comunicazione', ['comunicazione']],
   ['Inferenza e fisica statistica', ['inferenza']],
   ['Apprendimento dai dati', ['apprendimento', 'strutture', 'confini', 'proiezioni', 'selezione']],
+  ['Misure nel tempo', ['serie', 'catena', 'rotta']],
   ['Reti e modelli generativi', ['generazione', 'strati', 'visione', 'sintesi']],
   ['Linguaggio e memoria', ['testo', 'memoria', 'transformer', 'gpt']],
   ['Scala, decisioni e assistenti', ['scala', 'azioni', 'assistente', 'curiosita']],
@@ -38,7 +39,7 @@ let quizzes = 0,
 const table = [];
 for (const [i, [name, ids]] of sections.entries()) {
   table.push(
-    '### ' + (i < 8 ? i + 1 + ' · ' : '') + name,
+    '### ' + (i < 9 ? i + 1 + ' · ' : '') + name,
     '',
     '| Pagina | Laboratori nel registro | Figure interne | Approfondimenti in bit |',
     '| --- | --- | --- | --- |',

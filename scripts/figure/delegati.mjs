@@ -1,4 +1,4 @@
-// Figure del quattordicesimo capitolo. I giudizi sulle risposte sono quelli del laboratorio.
+// Figure del diciassettesimo capitolo. I giudizi sulle risposte sono quelli del laboratorio.
 import { answers } from '../../assets/percorso/assistente.js';
 import {
   ice,

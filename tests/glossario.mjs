@@ -11,7 +11,7 @@ const revision = resourceRevision();
 const read = (path) => readFileSync('dist/' + path, 'utf8');
 const ids = new Set(entries.map((e) => e.id));
 assert.equal(ids.size, entries.length);
-assert.ok(entries.length >= 130);
+assert.ok(entries.length >= 147);
 assert.deepEqual(unused, []);
 
 // Le trentadue voci della prima edizione conservano il proprio indirizzo.

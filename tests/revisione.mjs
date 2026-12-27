@@ -9,6 +9,9 @@ import { remainingCards } from '../assets/common/clues.js';
 // Riconosci le coppie della funzione s PRIMA di normalizzare i decimali italiani.
 const labels = new Map([
   ['pioggia a Helion-9', 'rain at Helion-9'],
+  ['varianza', 'variance'],
+  ['stima', 'estimate'],
+  ['tutto il nastro', 'whole tape'],
   ['A e B', 'A and B'],
   ['Media su n giorni', 'Mean over n days'],
   ['sì ∣ pioggia', 'yes ∣ rain'],

@@ -1,7 +1,7 @@
 <meta name="description" content="How much probability to reserve for a word never read. From the rule of Turing and Good to n-grams, word fragments, perplexity and bits per byte.">
 <header class="cover">
     <div>
-      <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; Chapter 08</p>
+      <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; Chapter 11</p>
       <h1>From text<br><em>to prediction</em></h1>
       <p class="ask">The Annals of Mneme · The register of dispatches</p>
       <p class="lead">Every evening the lighthouse sent a dispatch. The director wanted a machine to anticipate its words, so that fewer digits need be sent. Half of the entries in the register appeared there only once, and the next dispatch would bring new ones.</p>
@@ -87,7 +87,7 @@
         <div class="formula-box"><div class="eq"><button type="button" data-term="Total probability that the next word has never been seen.">P₀</button> ≈ <button type="button" data-term="Number of entries that have appeared only once.">n₁</button> / <button type="button" data-term="Number of words in the register, repetitions included.">N</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
         <p>In the four dispatches the entries found once are the four verbs. The reserve is 4 words in 20, one fifth. For Good’s newspapers it was 2,976 in 43,989, about 6.8%.</p>
         {{figura:riserva}}
-        <p>We have tried the rule on a real register, the words of the first seven chapters of this book in the Italian edition. There are 33,900 of them, with 4,435 entries, of which 2,132 appear once. When the words are shuffled and half of them taken, the rule announces 9.7% of new words on average. In the other half 9.7% are indeed found. These are means over two hundred shuffles, and in a single case the two figures differ by about 0.3 points.</p>
+        <p>We have tried the rule on a real register, the words of the first six chapters of this book and of the previous one, in the Italian edition. There are 33,900 of them, with 4,435 entries, of which 2,132 appear once. When the words are shuffled and half of them taken, the rule announces 9.7% of new words on average. In the other half 9.7% are indeed found. These are means over two hundred shuffles, and in a single case the two figures differ by about 0.3 points.</p>
         {{figura:crescita}}
         <p>When the order of the chapters is respected the result is worse. The first six announce 6.8% of new words, the seventh contains 8.5%. The rule supposes that the register and what follows it are drawn from the same urn, and a chapter on the lighthouse lamp opens another. The first dispatch of the storm season, too, would have caught the machine unprepared.</p>
         <details data-depth="3"><summary>The entries seen a few times</summary>
@@ -246,7 +246,7 @@
           <li><a href="{{fonte:murphy2}}">K. P. Murphy · <i>Probabilistic Machine Learning, Advanced Topics</i></a>. § 3.7.3 on mixing contexts.</li>
         </ul>
         <p><a href="#inizio">Back to the top</a> · <a href="../#libro">Book contents</a></p>
-        <nav class="step-nav" aria-label="Chapters"><a href="../generazione/">07 · From neurons to sequences</a><a class="button primary" href="../strati/">09 · Layers and representations</a></nav>
+        <nav class="step-nav" aria-label="Chapters"><a href="../generazione/">10 · From neurons to sequences</a><a class="button primary" href="../strati/">12 · Layers and representations</a></nav>
       </section>
     </article>
   </div>

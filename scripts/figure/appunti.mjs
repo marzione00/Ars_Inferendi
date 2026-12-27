@@ -1,4 +1,4 @@
-// Figure del decimo capitolo. Le due sigle si richiamano qui, le medie sono riportate come dati.
+// Figure del tredicesimo capitolo. Le due sigle si richiamano qui, le medie sono riportate come dati.
 import {
   ice,
   amber,

@@ -1,4 +1,4 @@
-// Figure del tredicesimo capitolo. Le occupazioni si calcolano qui, i costi delle versioni arrotondate sono riportati come dati.
+// Figure del sedicesimo capitolo. Le occupazioni si calcolano qui, i costi delle versioni arrotondate sono riportati come dati.
 import {
   ice,
   amber,

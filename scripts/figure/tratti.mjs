@@ -1,4 +1,4 @@
-// Tratti comuni alle figure dei capitoli dal decimo al quattordicesimo.
+// Tratti comuni alle figure dei capitoli dal settimo in poi.
 import {
   ice,
   amber,

@@ -429,8 +429,8 @@ export const dispatches = {
       'Frequency of the entries in decreasing order, on logarithmic scales. From rank 2,304 onwards every entry appears once.',
     ),
     t(
-      'Le parole dei primi sette capitoli di questo libro, nell’edizione italiana, dalla più alla meno frequente. In ordinata il numero delle volte. La discesa quasi rettilinea è la regolarità descritta da Zipf.',
-      'The words of the first seven chapters of this book, in the Italian edition, from the most to the least frequent. Vertically, the number of times. The almost straight descent is the regularity described by Zipf.',
+      'Le parole di sette capitoli di questo libro, nell’edizione italiana, dalla più alla meno frequente. In ordinata il numero delle volte. La discesa quasi rettilinea è la regolarità descritta da Zipf.',
+      'The words of seven chapters of this book, in the Italian edition, from the most to the least frequent. Vertically, the number of times. The almost straight descent is the regularity described by Zipf.',
     ),
     rank,
   ),

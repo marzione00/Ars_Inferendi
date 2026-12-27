@@ -4,7 +4,7 @@ Generato da `npm run inventory`. Le parti seguono il [progetto del libro](CURRIC
 
 ## Consistenza di una edizione
 
-Le due lingue hanno ciascuna una pagina iniziale, 15 capitoli e 8 percorsi complementari. I testi includono 92 esercizi di capitolo, 23 copertine e 240 figure interne. Ogni edizione offre 62 laboratori del libro e 24 complementari, per un totale di 86 con altrettante schede In bit. I 7 approfondimenti propongono 21 casi riproducibili. Il glossario conta 130 voci e 184 disegni.
+Le due lingue hanno ciascuna una pagina iniziale, 18 capitoli e 8 percorsi complementari. I testi includono 104 esercizi di capitolo, 26 copertine e 276 figure interne. Ogni edizione offre 74 laboratori del libro e 24 complementari, per un totale di 98 con altrettante schede In bit. I 7 approfondimenti propongono 21 casi riproducibili. Il glossario conta 147 voci e 210 disegni.
 
 La macchina ripropone bayes, regressione, alberi, gruppi, cnn, attenzione, completa. Il conteggio li include una volta sola. L’identificatore `vettori` indica due lezioni autonome, sugli embedding in `strati` e sulle matrici in `mathematica`. Per i rimandi si usa la coppia pagina e identificatore.
 
@@ -44,7 +44,15 @@ I confronti statici derivati dalle simulazioni riguardano bayes, mutua, teste, a
 | [Proiezioni e miscele](https://marzione00.github.io/Ars_Inferendi/proiezioni/) · [EN](https://marzione00.github.io/Ars_Inferendi/en/proiezioni/) | pca, oja, miscela | aste, ombre, angolo, rette, cambio, freno, deriva, stazioni, granchi, valle | — |
 | [Popolazioni che imparano](https://marzione00.github.io/Ars_Inferendi/selezione/) · [EN](https://marzione00.github.io/Ars_Inferendi/en/selezione/) | popolazione, incrocio | nastri, copiature, andatura, pareggio, figliolanza, tretracce, radici, contabilita, sorteggi, inganno | — |
 
-### 6 · Reti e modelli generativi
+### 6 · Misure nel tempo
+
+| Pagina | Laboratori nel registro | Figure interne | Approfondimenti in bit |
+| --- | --- | --- | --- |
+| [Il passato di una misura](https://marzione00.github.io/Ars_Inferendi/serie/) · [EN](https://marzione00.github.io/Ars_Inferendi/en/serie/) | ieri, estranee, frazione, orizzonte | piselli, galleggiante, correlogrammi, sorelle, macchie, ordini, serbatoio, decimi, lontano, ventaglio, ammanchi, portate | — |
+| [Una catena nascosta](https://marzione00.github.io/Ars_Inferendi/catena/) · [EN](https://marzione00.github.io/Ars_Inferendi/en/catena/) | avanti, indietro, cammino, regimi | genio, nascosti, traliccio, credenze, ripensamento, storie, conteggio, riprese, secolo, attesa, durate, seguito | — |
+| [Seguire una rotta](https://marzione00.github.io/Ars_Inferendi/rotta/) · [EN](https://marzione00.github.io/Ars_Inferendi/en/rotta/) | fusione, guadagno, navetta, particelle | lune, bilancia, cicli, assestamento, volo, legame, livello, vuoti, bilancio, sordo, rive, folla | — |
+
+### 7 · Reti e modelli generativi
 
 | Pagina | Laboratori nel registro | Figure interne | Approfondimenti in bit |
 | --- | --- | --- | --- |
@@ -53,7 +61,7 @@ I confronti statici derivati dalle simulazioni riguardano bayes, mutua, teste, a
 | [Come vede una rete](https://marzione00.github.io/Ars_Inferendi/visione/) · [EN](https://marzione00.github.io/Ars_Inferendi/en/visione/) | cnn, resnet, autoencoder | fessura, cnn, carena, apprendista, posti, vista, torre, scorciatoia, strozzatura, attracco | pooling |
 | [Imparare a generare](https://marzione00.github.io/Ars_Inferendi/sintesi/) · [EN](https://marzione00.github.io/Ars_Inferendi/en/sintesi/) | gan, vae, diffusione | comparatori, esame, perito, avvallamenti, inseguimento, nuvole, larghezza, nebbia, congettura, risalita | elbo, discriminatore, inversa |
 
-### 7 · Linguaggio e memoria
+### 8 · Linguaggio e memoria
 
 | Pagina | Laboratori nel registro | Figure interne | Approfondimenti in bit |
 | --- | --- | --- | --- |
@@ -62,7 +70,7 @@ I confronti statici derivati dalle simulazioni riguardano bayes, mutua, teste, a
 | [Dentro il Transformer](https://marzione00.github.io/Ars_Inferendi/transformer/) · [EN](https://marzione00.github.io/Ars_Inferendi/en/transformer/) | qkv, attenzione, causalita, teste, blocco, famiglie | staffetta, banchi, leggio, radice, sbirciata, maschera, scambio, testine, residuo, permessi | ablazione |
 | [Un piccolo GPT in italiano](https://marzione00.github.io/Ars_Inferendi/gpt/) · [EN](https://marzione00.github.io/Ars_Inferendi/en/gpt/) | lessico, bersagli, forward, addestramento, campionamento, completa | sosia, corpo, bersagli, tabelle, discesa, classifica, intervallo, bolletta, righello, posto | contesto |
 
-### 8 · Scala, decisioni e assistenti
+### 9 · Scala, decisioni e assistenti
 
 | Pagina | Laboratori nel registro | Figure interne | Approfondimenti in bit |
 | --- | --- | --- | --- |

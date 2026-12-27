@@ -17,6 +17,9 @@ import { shades } from './ombre.mjs';
 import { fences } from './margini.mjs';
 import { gazes } from './pupille.mjs';
 import { forgers } from './falsari.mjs';
+import { cisterns } from './cisterna.mjs';
+import { curtains } from './tenda.mjs';
+import { flights } from './navetta.mjs';
 import { landings } from './approdi.mjs';
 import { reels } from './nastri.mjs';
 import { physics } from './fisica.mjs';
@@ -34,6 +37,9 @@ export const plates = {
   ...beacons,
   ...winds,
   ...centres,
+  ...cisterns,
+  ...curtains,
+  ...flights,
   ...backward,
   ...dispatches,
   ...knobs,

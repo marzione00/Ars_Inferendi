@@ -637,6 +637,138 @@ const notes = {
       'Two predictions with 1% error risk have identical binary entropy. If one mistake costs a hundred times more the decision to ask can change. Specify the consequences too.',
     ],
   ),
+  ieri: note(
+    ['11', '3', '29'],
+    [
+      'Quanto si risparmia in un anno?',
+      'Con il 60% di scarto residuo la lettura precedente vale 0,322 bit, e in un anno se ne risparmiano 117,5. Con il 90% se ne risparmiano 437. Con la valvola bloccata il conto non ha limite, perché senza la lettura di ieri il livello potrebbe trovarsi ovunque.',
+    ],
+    [
+      'How much is saved in a year?',
+      'With 60% of the deviation left the previous reading is worth 0.322 bits, and in a year 117.5 are saved. With 90% the saving is 437. With the valve stuck the count has no limit, because without yesterday’s reading the level could be anywhere.',
+    ],
+  ),
+  estranee: note(
+    ['8', '3'],
+    [
+      'Quanti bit porta una somiglianza?',
+      'Se i giorni fossero indipendenti, una correlazione di 0,708 varrebbe 0,503 bit al giorno, 50 in cento giorni. Le variazioni, che indipendenti sono, ne mostrano 0,34 in tutto. Il primo numero conta molte volte lo stesso andamento.',
+    ],
+    [
+      'How many bits does a likeness carry?',
+      'If the days were independent, a correlation of 0.708 would be worth 0.503 bits a day, 50 in a hundred days. The changes, which are independent, show 0.34 in all. The first number counts the same trend many times over.',
+    ],
+  ),
+  frazione: note(
+    ['11', '3', '29'],
+    [
+      'Quanto aggiunge il passato lontano?',
+      'Con d = 0,4 il giorno precedente vale da solo 0,424 bit. L’intero passato ne vale 0,525. Tutti gli altri giorni insieme aggiungono dunque 0,101 bit, un poco ciascuno.',
+    ],
+    [
+      'How much does the distant past add?',
+      'With d = 0.4 the day before is worth 0.424 bits by itself. The whole past is worth 0.525. All the other days together therefore add 0.101 bits, a little each.',
+    ],
+  ),
+  orizzonte: note(
+    ['8', '3', '29'],
+    [
+      'Quanto lontano arriva una lettura?',
+      'La valvola lascia 0,100 bit a due giorni e 0,034 a tre. Una serie con d = 0,4 ne conserva 0,143 a dieci passi e 0,053 a cento. A cento passi la memoria lunga prevede ancora quanto la valvola fra il secondo e il terzo giorno.',
+    ],
+    [
+      'How far does a reading reach?',
+      'The valve leaves 0.100 bits at two days and 0.034 at three. A series with d = 0.4 keeps 0.143 at ten steps and 0.053 at a hundred. At a hundred steps long memory still predicts as well as the valve does between the second and the third day.',
+    ],
+  ),
+  avanti: note(
+    ['25', '3', '9'],
+    [
+      'Perché il terzo segnale sorprende meno?',
+      'A giorni indipendenti ogni segnale costa 2,737 bit. Nel nastro 0010111000 il quinto, il sesto e il settimo giorno ne costano 2,669, 2,431 e 2,301. Ogni segnale prepara il successivo, perché rende più probabile che piova ancora.',
+    ],
+    [
+      'Why does the third signal surprise less?',
+      'With independent days every signal costs 2.737 bits. In the tape 0010111000 the fifth, sixth and seventh days cost 2.669, 2.431 and 2.301. Every signal prepares the next, because it makes it more probable that it is still raining.',
+    ],
+  ),
+  indietro: note(
+    ['25', '3', '9'],
+    [
+      'Quanto pesa ciò che venne dopo?',
+      'La sera del quarto giorno i segni ricevuti davano 1,155 bit a favore dell’asciutto. I sei giorni seguenti ne danno 1,811 a favore della pioggia. La differenza, 0,656 bit, corrisponde al 61,2%. I bit del passato e quelli del futuro si sommano.',
+    ],
+    [
+      'How much does what came later weigh?',
+      'On the evening of the fourth day the marks received gave 1.155 bits in favour of dry weather. The six following days give 1.811 in favour of rain. The difference, 0.656 bits, corresponds to 61.2%. The bits of the past and those of the future add up.',
+    ],
+  ),
+  cammino: note(
+    ['25', '3', '9'],
+    [
+      'Perché vince la storia asciutta?',
+      'Quattro segnali e sei silenzi danno 4,164 bit a favore di dieci giorni di pioggia. Prima di leggere il nastro, però, una pioggia di dieci giorni era sfavorita di 4,848. La storia asciutta vince per 0,683 bit. Le storie intermedie pagano in più i passaggi.',
+    ],
+    [
+      'Why does the dry story win?',
+      'Four signals and six silences give 4.164 bits in favour of ten days of rain. Before the tape was read, however, ten days of rain were at a disadvantage of 4.848. The dry story wins by 0.683 bits. The stories in between pay for the passages as well.',
+    ],
+  ),
+  regimi: note(
+    ['22', '8', '29'],
+    [
+      'Quanto costa un solo cambiamento?',
+      'A regolazione compiuta la catena paga 4,798 bit per passare al livello basso e 1,426 per i ventisette anni in cui poteva farlo e non l’ha fatto, 6,224 in tutto. Indicare l’anno fra i 99 possibili ne costerebbe 6,629. La data è già contenuta nella descrizione.',
+    ],
+    [
+      'What does a single change cost?',
+      'When the tuning is complete the chain pays 4.798 bits to pass to the low level and 1.426 for the twenty-seven years in which it could have done so and did not, 6.224 in all. To name the year among the 99 possible ones would cost 6.629. The date is already contained in the description.',
+    ],
+  ),
+  fusione: note(
+    ['11', '3', '8'],
+    [
+      'Quanto vale la centesima antenna?',
+      'Una lettura con errore di 1 km porta 1,161 bit, due letture 1,585, quattro 2,044 e cento 4,324. Raddoppiare le letture tende ad aggiungere sempre mezzo bit, e ogni nuova antenna insegna meno della precedente.',
+    ],
+    [
+      'What is the hundredth antenna worth?',
+      'A reading with an error of 1 km brings 1.161 bits, two readings 1.585, four 2.044 and a hundred 4.324. To double the readings tends always to add half a bit, and every new antenna teaches less than the one before.',
+    ],
+  ),
+  guadagno: note(
+    ['11', '3', '8'],
+    [
+      'Quanto si impara a ogni passo?',
+      'A regime ogni lettura porta −½ log₂ (1 − K) bit. Sono 0,076 con K = 0,1, 0,694 con K = 0,618 e uno esatto con K = 0,75. Fra una lettura e l’altra lo spostamento ne cancella altrettanti, e l’incertezza resta la stessa.',
+    ],
+    [
+      'How much is learned at every step?',
+      'In the steady state every reading brings −½ log₂ (1 − K) bits. They are 0.076 with K = 0.1, 0.694 with K = 0.618 and exactly one with K = 0.75. Between one reading and the next the drift cancels as many, and the uncertainty stays the same.',
+    ],
+  ),
+  navetta: note(
+    ['11', '3', '8'],
+    [
+      'Quanto costano quattro minuti di silenzio?',
+      'L’incertezza della distanza passa da 2,37 a 4,70 km, cioè 0,991 bit perduti. La prima lettura che ritorna ne restituisce 0,545 in rapporto a quel massimo. Le successive recuperano il resto in pochi minuti.',
+    ],
+    [
+      'What do four minutes of silence cost?',
+      'The uncertainty of the distance goes from 2.37 to 4.70 km, that is, 0.991 bits lost. The first reading to return gives back 0.545 of them in relation to that maximum. The later ones recover the rest in a few minutes.',
+    ],
+  ),
+  particelle: note(
+    ['29', '11', '13'],
+    [
+      'Quale eco decide il lato?',
+      'Il lato è un bit intero dopo la prima eco. La seconda lo riduce a 0,998, la terza a 0,645, la quarta a 0,198. La seconda eco insegna quasi nulla perché 3,6 km sta fra i 2,4 attesi da ponente e i 4,4 attesi da levante.',
+    ],
+    [
+      'Which echo decides the side?',
+      'The side is a whole bit after the first echo. The second reduces it to 0.998, the third to 0.645, the fourth to 0.198. The second echo teaches almost nothing because 3.6 km lies between the 2.4 expected from the west and the 4.4 expected from the east.',
+    ],
+  ),
   credenza: note(
     ['33', '5'],
     [

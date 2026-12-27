@@ -1,4 +1,4 @@
-// Il capitolo 15 viene ricalcolato da un modello esplicito, senza usare le formule del laboratorio.
+// Il capitolo 18 viene ricalcolato da un modello esplicito, senza usare le formule del laboratorio.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { diary } from '../scripts/figure/messaggera.mjs';
@@ -245,5 +245,5 @@ for (const [dir, comma] of [
     assert.ok(html.includes(n.replace('.', comma)), n);
 }
 console.log(
-  'Capitolo 15 · 21 credenze, 11 coperte, tre regimi della stanza, 210 giornate ricalcolate stato per stato, soglia, conteggi e piani del 2016 verificati.',
+  'Capitolo 18 · 21 credenze, 11 coperte, tre regimi della stanza, 210 giornate ricalcolate stato per stato, soglia, conteggi e piani del 2016 verificati.',
 );

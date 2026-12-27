@@ -4,7 +4,7 @@
 
 Laboratori in italiano e inglese per imparare teoria dell’informazione, inferenza e apprendimento automatico. Ogni esperimento parte da un problema quotidiano. Cambia i dati, ferma il diagramma, esplora la formula e metti alla prova la tua intuizione.
 
-[Standard di sviluppo e revisione](CONTRIBUTING.md) · [Revisione didattica dei 15 capitoli](docs/revisione-didattica.md) · [Sicurezza e segnalazioni](SECURITY.md)
+[Standard di sviluppo e revisione](CONTRIBUTING.md) · [Revisione didattica dei 18 capitoli](docs/revisione-didattica.md) · [Sicurezza e segnalazioni](SECURITY.md)
 
 **English** · Read [the book](https://marzione00.github.io/Ars_Inferendi/en/#libro), follow [the LLM track](https://marzione00.github.io/Ars_Inferendi/en/#percorso) or [try the tiny GPT](https://marzione00.github.io/Ars_Inferendi/en/gpt/#banco). Explanations and controls are available in both languages. The training sentences stay in Italian so that the two editions use the same model. See the [contributor checklist](CONTRIBUTING.md#english-contributor-checklist).
 
@@ -12,19 +12,19 @@ Laboratori in italiano e inglese per imparare teoria dell’informazione, infere
 
 Il racconto segue gli annali di Mneme, l’archivio orbitale di una piccola luna. Ogni capitolo raccoglie la difficoltà lasciata aperta dal precedente, dalla [data perduta di una pioggia](https://marzione00.github.io/Ars_Inferendi/informazione/#mneme) al [viaggio di chi va a cercarla](https://marzione00.github.io/Ars_Inferendi/curiosita/). La tabella più avanti indica una prova per ciascuno.
 
-Le tavole interne accompagnano i passaggi del conto. Sono ventidue nel primo capitolo, diciannove nel secondo, undici nel terzo e nel quarto, quindici nell’ultimo, dieci in ciascuno degli altri e in ogni quaderno. La macchina dell’inferenza e Mathematica ne hanno una. Ogni tavola si apre a grandezza naturale e ha una didascalia nelle due edizioni.
+Le tavole interne accompagnano i passaggi del conto. Sono ventidue nel primo capitolo, diciannove nel secondo, undici nel terzo e nel quarto, dodici in quelli sulle misure nel tempo, quindici nell’ultimo, dieci in ciascuno degli altri e in ogni quaderno. La macchina dell’inferenza e Mathematica ne hanno una. Ogni tavola si apre a grandezza naturale e ha una didascalia nelle due edizioni.
 
-[Inventario](INVENTORY.md) · [Piano in otto parti](CURRICULUM.md) · [Architettura](ARCHITECTURE.md) · [Redazione](EDITORIAL.md) · [Storia delle idee](HISTORY.md) · [Matematica](MATHEMATICS.md) · [Disegno](VISUAL.md)
+[Inventario](INVENTORY.md) · [Piano in nove parti](CURRICULUM.md) · [Architettura](ARCHITECTURE.md) · [Redazione](EDITORIAL.md) · [Storia delle idee](HISTORY.md) · [Matematica](MATHEMATICS.md) · [Disegno](VISUAL.md)
 
-**English** · The story follows the annals of Mneme, the archive in orbit around a small moon. Each of the fifteen chapters takes up the difficulty left open by the one before, from the [lost date of a rainfall](https://marzione00.github.io/Ars_Inferendi/en/informazione/#mneme) to the [journey made to look for it](https://marzione00.github.io/Ars_Inferendi/en/curiosita/). Every plate opens at full size. Run `npm run build` with Node.js 24 and serve `dist/` to preview both editions locally.
+**English** · The story follows the annals of Mneme, the archive in orbit around a small moon. Each of the eighteen chapters takes up the difficulty left open by the one before, from the [lost date of a rainfall](https://marzione00.github.io/Ars_Inferendi/en/informazione/#mneme) to the [journey made to look for it](https://marzione00.github.io/Ars_Inferendi/en/curiosita/). Every plate opens at full size. Run `npm run build` with Node.js 24 and serve `dist/` to preview both editions locally.
 
 ## Strumenti e quaderni
 
 La [macchina dell’inferenza](https://marzione00.github.io/Ars_Inferendi/macchina/#neuroni) confronta otto modelli con comandi comuni. Per la rete neurale scegli l’esito di una giornata e i due segnali meteorologici. Avanza fino al registro, verifica il gradiente di ogni peso e confronta i costi in bit prima e dopo un singolo passo. La rete ha pesi iniziali didattici. La scheda dedicata al piccolo GPT usa il decoder del libro.
 
-[Mathematica](https://marzione00.github.io/Ars_Inferendi/mathematica/) raccoglie sei lezioni, dalle probabilità all’inferenza. Il [glossario](https://marzione00.github.io/Ars_Inferendi/glossario/) spiega 130 termini in italiano e in inglese. Ogni voce ha un disegno isometrico, i rimandi alle sezioni del libro e, quando descrive un procedimento, i passi da scorrere. La stessa pagina contiene l’indice analitico e l’indice dei nomi. Nei 15 capitoli trovi anche un problema aperto con soluzione e un rimando al glossario prima delle letture.
+[Mathematica](https://marzione00.github.io/Ars_Inferendi/mathematica/) raccoglie sei lezioni, dalle probabilità all’inferenza. Il [glossario](https://marzione00.github.io/Ars_Inferendi/glossario/) spiega 147 termini in italiano e in inglese. Ogni voce ha un disegno isometrico, i rimandi alle sezioni del libro e, quando descrive un procedimento, i passi da scorrere. La stessa pagina contiene l’indice analitico e l’indice dei nomi. Nei 18 capitoli trovi anche un problema aperto con soluzione e un rimando al glossario prima delle letture.
 
-I [sei quaderni](https://marzione00.github.io/Ars_Inferendi/#quaderni) sono percorsi tematici autonomi. Si può passare da una simulazione alla teoria e alle fonti. I loro diciassette esperimenti, i sei di Mathematica e la rete neurale della macchina sono integrati nelle pagine e non rientrano nel conteggio dei 62 laboratori della pagina iniziale.
+I [sei quaderni](https://marzione00.github.io/Ars_Inferendi/#quaderni) sono percorsi tematici autonomi. Si può passare da una simulazione alla teoria e alle fonti. I loro diciassette esperimenti, i sei di Mathematica e la rete neurale della macchina sono integrati nelle pagine e non rientrano nel conteggio dei 74 laboratori della pagina iniziale.
 
 | Quaderno | Esperimenti | Legame con il libro |
 | --- | --- | --- |
@@ -57,7 +57,7 @@ Il modello linguistico usa un vocabolario italiano di 26 token e quattro frasi d
 
 ## Il libro interattivo
 
-L’[indice](https://marzione00.github.io/Ars_Inferendi/#libro) riunisce quindici capitoli illustrati. Ogni capitolo parte da una domanda, introduce la teoria con esempi numerici e si conclude con quattro esercizi e le relative soluzioni ragionate.
+L’[indice](https://marzione00.github.io/Ars_Inferendi/#libro) riunisce diciotto capitoli illustrati. Ogni capitolo parte da una domanda, introduce la teoria con esempi numerici e si conclude con quattro esercizi e le relative soluzioni ragionate.
 
 | Capitolo | Una prova da fare |
 | --- | --- |
@@ -67,25 +67,28 @@ L’[indice](https://marzione00.github.io/Ars_Inferendi/#libro) riunisce quindic
 | [04 · Il segnale e il rumore](https://marzione00.github.io/Ars_Inferendi/comunicazione/) | Confronta i guasti indipendenti con un guasto comune alle tre copie. |
 | [05 · Imparare dagli errori](https://marzione00.github.io/Ars_Inferendi/apprendimento/) | Muovi un peso e controlla la pendenza della curva di perdita. |
 | [06 · Dividere e raggruppare](https://marzione00.github.io/Ars_Inferendi/strutture/) | Sposta una soglia e conta gli errori su due fasci di schede. |
-| [07 · Dai neuroni alle sequenze](https://marzione00.github.io/Ars_Inferendi/generazione/) | Verifica i gradienti di due pesi e componi una striscia nuova, una cifra alla volta. |
-| [08 · Dal testo alla previsione](https://marzione00.github.io/Ars_Inferendi/testo/) | Conta i seguiti di quattro dispacci, riserva una quota alle parole nuove e misura i bit per byte. |
-| [09 · Strati e rappresentazioni](https://marzione00.github.io/Ars_Inferendi/strati/) | Cerca una retta per sedici tabelle, aggiungi uno strato e segui le righe delle parole mentre si correggono. |
-| [10 · La memoria di una sequenza](https://marzione00.github.io/Ars_Inferendi/memoria/) | Segui l’appunto sul soggetto attraverso RNN, LSTM e GRU, poi togli il primo dei tre appunti consultati. |
-| [11 · Dentro il Transformer](https://marzione00.github.io/Ars_Inferendi/transformer/) | Ricostruisci la media di una riga e scopri quale di due prove riveli che il futuro è leggibile. |
-| [12 · Un piccolo GPT in italiano](https://marzione00.github.io/Ars_Inferendi/gpt/#banco) | Completa una frase, ricostruisci un punteggio dai suoi 32 addendi e provane una con due complementi. |
-| [13 · Alla scala degli LLM](https://marzione00.github.io/Ars_Inferendi/scala/) | Confronta la cache con una lettura rifatta da capo e arrotonda i pesi finché la previsione si guasta. |
-| [14 · Dal testo all’assistente](https://marzione00.github.io/Ars_Inferendi/assistente/) | Sposta il peso del premio, cambia l’avviso consultato e giudica sette risposte. |
-| [15 · Agire per sapere](https://marzione00.github.io/Ars_Inferendi/curiosita/) | Cerca la credenza meno costosa, tieni asciutta una stanza, scegli la prima tappa e conta i viaggi a vuoto. |
+| [07 · Il passato di una misura](https://marzione00.github.io/Ars_Inferendi/serie/) | Misura quanto pesa ieri, confronta due cisterne estranee e prova una differenza a metà. |
+| [08 · Una catena nascosta](https://marzione00.github.io/Ars_Inferendi/catena/) | Ricostruisci dieci giorni di tempo dal nastro di un relè e trova da te i due livelli del Nilo. |
+| [09 · Seguire una rotta](https://marzione00.github.io/Ars_Inferendi/rotta/) | Unisci una previsione e una lettura, segui una navetta senza misure e un battello nella nebbia. |
+| [10 · Dai neuroni alle sequenze](https://marzione00.github.io/Ars_Inferendi/generazione/) | Verifica i gradienti di due pesi e componi una striscia nuova, una cifra alla volta. |
+| [11 · Dal testo alla previsione](https://marzione00.github.io/Ars_Inferendi/testo/) | Conta i seguiti di quattro dispacci, riserva una quota alle parole nuove e misura i bit per byte. |
+| [12 · Strati e rappresentazioni](https://marzione00.github.io/Ars_Inferendi/strati/) | Cerca una retta per sedici tabelle, aggiungi uno strato e segui le righe delle parole mentre si correggono. |
+| [13 · La memoria di una sequenza](https://marzione00.github.io/Ars_Inferendi/memoria/) | Segui l’appunto sul soggetto attraverso RNN, LSTM e GRU, poi togli il primo dei tre appunti consultati. |
+| [14 · Dentro il Transformer](https://marzione00.github.io/Ars_Inferendi/transformer/) | Ricostruisci la media di una riga e scopri quale di due prove riveli che il futuro è leggibile. |
+| [15 · Un piccolo GPT in italiano](https://marzione00.github.io/Ars_Inferendi/gpt/#banco) | Completa una frase, ricostruisci un punteggio dai suoi 32 addendi e provane una con due complementi. |
+| [16 · Alla scala degli LLM](https://marzione00.github.io/Ars_Inferendi/scala/) | Confronta la cache con una lettura rifatta da capo e arrotonda i pesi finché la previsione si guasta. |
+| [17 · Dal testo all’assistente](https://marzione00.github.io/Ars_Inferendi/assistente/) | Sposta il peso del premio, cambia l’avviso consultato e giudica sette risposte. |
+| [18 · Agire per sapere](https://marzione00.github.io/Ars_Inferendi/curiosita/) | Cerca la credenza meno costosa, tieni asciutta una stanza, scegli la prima tappa e conta i viaggi a vuoto. |
 
-Il selettore del livello di lettura regola l’apertura dei calcoli e delle dimostrazioni. Il testo, le formule e le soluzioni sono disponibili anche senza JavaScript. Le risposte ai 60 esercizi del libro restano nella pagina fino a quando la si chiude o ricarica. I 62 esercizi dei laboratori autonomi hanno un conteggio separato.
+Il selettore del livello di lettura regola l’apertura dei calcoli e delle dimostrazioni. Il testo, le formule e le soluzioni sono disponibili anche senza JavaScript. Le risposte ai 72 esercizi del libro restano nella pagina fino a quando la si chiude o ricarica. I 74 esercizi dei laboratori autonomi hanno un conteggio separato.
 
-Nei capitoli 2, 4, 11, 12, 13 e 14 il pulsante **Verifica** accanto a un risultato apre il laboratorio al passo corrispondente. Nel capitolo 9 puoi [rivelare le leve di XOR](https://marzione00.github.io/Ars_Inferendi/strati/#indizi) e misurare quanta incertezza rimane.
+Nei capitoli 2, 4, 14, 15, 16 e 17 il pulsante **Verifica** accanto a un risultato apre il laboratorio al passo corrispondente. Nel capitolo 12 puoi [rivelare le leve di XOR](https://marzione00.github.io/Ars_Inferendi/strati/#indizi) e misurare quanta incertezza rimane.
 
 ## La macchina dell’inferenza
 
 Nel [primo capitolo](https://marzione00.github.io/Ars_Inferendi/informazione/#macchina) sei strumenti mostrano come si corregge una previsione. Puoi scegliere un diario oppure trasferire un campione dal [laboratorio del meteo](https://marzione00.github.io/Ars_Inferendi/informazione/#diary). La macchina usa la frequenza osservata per aggiornare un peso. La probabilità del clima serve soltanto a valutare il costo atteso.
 
-Per provare un caso in cui la perdita sul campione scende e il costo atteso sale, usa **Imposta questa prova** sotto la macchina. Nell’[esperimento sul verbo](https://marzione00.github.io/Ars_Inferendi/informazione/#parole) lo stesso calcolo in bit si applica alle probabilità del decoder del capitolo 12.
+Per provare un caso in cui la perdita sul campione scende e il costo atteso sale, usa **Imposta questa prova** sotto la macchina. Nell’[esperimento sul verbo](https://marzione00.github.io/Ars_Inferendi/informazione/#parole) lo stesso calcolo in bit si applica alle probabilità del decoder del capitolo 15.
 
 ## I primi 14 laboratori
 
@@ -98,17 +101,21 @@ Per provare un caso in cui la perdita sul campione scende e il costo atteso sale
 | Gruppi, grafi e complessità | K-means, messaggi probabilistici, lunghezza di descrizione |
 | Reti neurali e generazione | Propagazione all’indietro, campionamento autoregressivo |
 
+## Le misure nel tempo
+
+I laboratori 15–26 appartengono ai capitoli 7, 8 e 9, quattro ciascuno. Trattano i modelli ARIMA e FARIMA, i modelli di Markov nascosti e il filtro di Kalman. Le cento portate del Nilo ad Assuan, dal 1871 al 1970, attraversano i tre capitoli e nell’ultimo si confrontano cinque descrizioni dello stesso secolo. I due registri storici sono in [assets/common/annali.js](assets/common/annali.js). `tests/tempo.mjs` rifà i conti per altra via, elencando tutte le storie di una catena e condizionando direttamente una campana in molte dimensioni.
+
 ## Il percorso LLM
 
-La [mappa](https://marzione00.github.io/Ars_Inferendi/#percorso) collega i laboratori 15–56, sei per ciascuno dei capitoli dall’8 al 14. I laboratori 57–62 appartengono al capitolo 15. Il [piccolo GPT](https://marzione00.github.io/Ars_Inferendi/gpt/#banco) è un decoder causale con 18.560 pesi, due blocchi da due teste, 32 coordinate, 16 posizioni e 26 token. Le sequenze sono create dal progetto e sono visibili per intero nel banco. Le 28 frasi di addestramento, le 4 di validazione e le 4 di test condividono una grammatica molto limitata. I risultati riguardano soltanto questo compito. Il testo inserito resta nella pagina.
+La [mappa](https://marzione00.github.io/Ars_Inferendi/#percorso) collega i laboratori 27–68, sei per ciascuno dei capitoli dall’11 al 17. I laboratori 69–74 appartengono al capitolo 18. Il [piccolo GPT](https://marzione00.github.io/Ars_Inferendi/gpt/#banco) è un decoder causale con 18.560 pesi, due blocchi da due teste, 32 coordinate, 16 posizioni e 26 token. Le sequenze sono create dal progetto e sono visibili per intero nel banco. Le 28 frasi di addestramento, le 4 di validazione e le 4 di test condividono una grammatica molto limitata. I risultati riguardano soltanto questo compito. Il testo inserito resta nella pagina.
 
-La cartella [assets/percorso](assets/percorso) contiene il decoder con la retropropagazione, i dati, il vocabolario, i pesi e le tracce interattive. Il comando `npm run addestra` rigenera `assets/percorso/pesi.js` con 120 passi di Adam da otto frasi, passo 0,006 e semi fissati. La lezione 42 esegue invece cinque aggiornamenti SGD su copie temporanee. Ricaricando la pagina si ritrova il modello salvato.
+La cartella [assets/percorso](assets/percorso) contiene il decoder con la retropropagazione, i dati, il vocabolario, i pesi e le tracce interattive. Il comando `npm run addestra` rigenera `assets/percorso/pesi.js` con 120 passi di Adam da otto frasi, passo 0,006 e semi fissati. La lezione 54 esegue invece cinque aggiornamenti SGD su copie temporanee. Ricaricando la pagina si ritrova il modello salvato.
 
 I capitoli distinguono misure sul decoder, esempi semplificati e stime di memoria e calcolo. Le prove su SFT, LoRA, RLHF, DPO e RAG isolano singoli meccanismi con modelli ridotti e fonti locali. Non richiedono un’API.
 
 ## Tavole e simulazioni
 
-Le 23 copertine e le 240 figure interne per edizione sono disegni SVG. Le scene dei capitoli si trovano in [scripts/tavole.mjs](scripts/tavole.mjs), le copertine dei percorsi complementari in [scripts/atlante](scripts/atlante) e le figure interne in [scripts/figure](scripts/figure). Il comando `npm run build` ricostruisce tutte le pagine di lettura e i disegni. Le tavole e i simboli condividono la proiezione isometrica di [assets/solidi.js](assets/solidi.js). Curve e matrici restano sul piano per facilitare il confronto dei valori.
+Le 26 copertine e le 276 figure interne per edizione sono disegni SVG. Le scene dei capitoli si trovano in [scripts/tavole.mjs](scripts/tavole.mjs), le copertine dei percorsi complementari in [scripts/atlante](scripts/atlante) e le figure interne in [scripts/figure](scripts/figure). Il comando `npm run build` ricostruisce tutte le pagine di lettura e i disegni. Le tavole e i simboli condividono la proiezione isometrica di [assets/solidi.js](assets/solidi.js). Curve e matrici restano sul piano per facilitare il confronto dei valori.
 
 Nei laboratori seleziona un simbolo per passare alla fase corrispondente. La cornice ambra segue il calcolo. [assets/fasi.js](assets/fasi.js) associa ogni simbolo a un passo della simulazione. `npm test` controlla queste associazioni e verifica che le tavole pubblicate corrispondano alle sorgenti.
 
@@ -126,7 +133,7 @@ Le simulazioni usano JavaScript nel browser. In tre lezioni il codice Python equ
 
 Per riprodurre le verifiche di sviluppo usa Node.js 24, esegui `npm ci --ignore-scripts` e poi `npm run check`. Il formatter è l’unica dipendenza di sviluppo. Le verifiche eseguite prima della pubblicazione con `npm test` comprendono la parità fra le edizioni, i collegamenti, le risposte corrette, le geometrie di ogni fotogramma, le risorse distribuite e la politica di sicurezza.
 
-Il test percorre le impostazioni delle 62 lezioni e verifica la codifica e la ricostruzione di ogni sequenza binaria di lunghezza fra 1 e 12. Controlla inoltre il diario, i codici, la curva di entropia e il gradiente del predittore del capitolo 01. Il test della macchina confronta le stime su 2.020 configurazioni e verifica le probabilità di sei esempi linguistici contro il decoder. Le verifiche del libro coprono i collegamenti interni, gli esercizi e tutte le impostazioni delle sei animazioni supplementari, incluse le derivate numeriche dei due pesi.
+Il test percorre le impostazioni delle 74 lezioni e verifica la codifica e la ricostruzione di ogni sequenza binaria di lunghezza fra 1 e 12. Controlla inoltre il diario, i codici, la curva di entropia e il gradiente del predittore del capitolo 01. Il test della macchina confronta le stime su 2.020 configurazioni e verifica le probabilità di sei esempi linguistici contro il decoder. Le verifiche del libro coprono i collegamenti interni, gli esercizi e tutte le impostazioni delle sei animazioni supplementari, incluse le derivate numeriche dei due pesi.
 
 La suite controlla inoltre la separazione dei documenti, le proiezioni sul vocabolario, una derivata per ciascuna delle 15 matrici, la maschera causale, l’equivalenza con la cache, i filtri di campionamento e gli errori di quantizzazione.
 

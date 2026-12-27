@@ -1,0 +1,210 @@
+<meta name="description" content="Quanto credere a una misura e quanto a ciò che si era previsto. Il filtro di Kalman, il guadagno, le misure mancanti e i filtri a particelle, da Ames alla navetta di Mneme.">
+<header class="cover">
+    <div>
+      <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; Capitolo 09</p>
+      <h1>Seguire<br><em>una rotta</em></h1>
+      <p class="ask">Gli annali di Mneme · La navetta senza misure</p>
+      <p class="lead">La tabella di volo dava una posizione, l’antenna un’altra. Il contabile aveva imparato a pesare le testimonianze sulla pioggia. Ora doveva pesare due distanze, e rifare il conto ogni minuto.</p>
+      <div class="tools"><a class="button primary" href="#lettura">Inizia a leggere</a><a class="button" href="#fusione">Vai al laboratorio</a></div>
+    </div>
+    <figure class="clima">
+      <img src="tavola.svg" width="640" height="286" alt="Una navetta fra Mneme e il faro, con le posizioni misurate lungo la rotta e un ovale che ne indica l’incertezza.">
+      <figcaption><div><strong>Previsione</strong><span>Dove dovrebbe essere</span></div><div><strong>Misura</strong><span>Dove sembra che sia</span></div></figcaption>
+    </figure>
+  </header>
+  <div class="reading-grid">
+    <aside class="rail" aria-label="Navigazione del capitolo">
+      <details class="index" open>
+        <summary><span class="long-title">In questo capitolo</span><span class="short-title">Indice</span></summary>
+        <nav aria-label="Indice">
+          <a href="#lettura">Una visita ad Ames</a>
+          <a href="#fusione">Due valori discordi</a>
+          <a href="#guadagno">Prevedere e correggere</a>
+          <a href="#navetta">La navetta senza misure</a>
+          <a href="#fiume">Il livello del Nilo</a>
+          <a href="#sordo">Un filtro che non ascolta</a>
+          <a href="#particelle">Le due rive del faro</a>
+          <a href="#stato">Chi sceglie lo stato</a>
+          <a href="#verifica">Esercizi</a>
+          <a href="../mathematica/">Mathematica</a>
+          <a href="../glossario/">Glossario</a>
+          <a href="#letture">Per approfondire</a>
+        </nav>
+      </details>
+      {{preferenze}}
+    </aside>
+    <article>
+      <noscript><p>Puoi leggere il testo, le formule e le soluzioni anche senza JavaScript. Per muovere i diagrammi e avviare gli esperimenti, attivalo nel browser.</p></noscript>
+
+      <section id="lettura">
+        <h2>Una visita ad Ames</h2>
+        <p>Nell’autunno del 1960 Rudolf Kalman si recò in California, al centro di ricerca Ames della NASA. Il gruppo di Stanley Schmidt studiava un volo con equipaggio attorno alla Luna e non sapeva come guidarlo. A bordo si potevano misurare le direzioni della Terra e della Luna e la loro grandezza apparente. Da quelle misure imprecise, prese una alla volta, bisognava ricavare posizione e velocità (<a href="{{fonte:mcgeeSchmidt}}">McGee e Schmidt, 1985</a>).</p>
+        {{figura:lune}}
+        <p>Kalman aveva appena pubblicato un metodo nuovo (<a href="{{fonte:kalman1960}}">Kalman, 1960</a>). Per aggiornare la stima gli bastavano l’ultima stima, la sua incertezza e la misura appena giunta. Le misure precedenti si potevano dimenticare. Per un calcolatore dell’epoca questo decideva della possibilità stessa dell’impresa.</p>
+        <p>L’articolo riuscì difficile a chi doveva servirsene. La prima prova sul calcolatore fallì per un errore di programma, e la seconda riuscì. Versioni di quel procedimento avrebbero poi volato con l’Apollo. Il <strong>filtro di Kalman</strong> si spiega però con due numeri che non vanno d’accordo.</p>
+      </section>
+      <section id="fusione">
+        <h2>Due valori discordi</h2>
+        <p>Una navetta lasciava ogni settimana Mneme per portare al faro i nastri dell’archivio. La tabella di volo la collocava, a un certo minuto, a 100 km di distanza, e chi l’aveva compilata le attribuiva un’incertezza di 2 km. L’antenna ne misurava 103, con un errore tipico di 1.</p>
+        <p>Il contabile avrebbe potuto scegliere la fonte più precisa. Avrebbe gettato via quello che sapeva l’altra. La <a href="../inferenza/#regola">regola di Bayes</a>, applicata a due campane di Gauss, dà una terza campana, che cade fra le due e più vicina alla meno incerta.</p>
+        <div class="formula-box"><div class="eq">stima = x + <button type="button" data-term="Il guadagno. Parte dello scarto fra lettura e previsione che si decide di accogliere.">K</button> (<button type="button" data-term="Innovazione. Quanto la lettura y si allontana dalla previsione x.">y − x</button>) &nbsp; &nbsp; K = <button type="button" data-term="Varianza della previsione, il quadrato della sua incertezza. Qui 4.">P</button> / (P + <button type="button" data-term="Varianza della lettura. Qui 1.">R</button>)</div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
+        <p>Qui K vale 4/5. La stima è 100 + 0,8 · 3 = 102,4 km, e la sua varianza 0,8, con un’incertezza di 0,894 km. Due testimoni imprecisi ne formano uno migliore di entrambi. La lettura ha portato ½ log₂ 5 ≈ 1,161 bit.</p>
+        {{figura:bilancia}}
+        <p class="prompt">Rendi la lettura sempre meno precisa. Prevedi dove finisce la stima quando l’errore è di 4 km.</p>
+        <figure class="panel lab" data-lesson="fusione">
+          <div class="strip">Una tabella e un’antenna <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>La previsione resta 100 km, con 2 di incertezza. Cambia l’errore dell’antenna. <a href="../#fusione">Apri il laboratorio separato</a></figcaption>
+        </figure>
+        {{nota:fusione}}
+        <details data-depth="2" open><summary>Perché proprio quel peso</summary>
+          <p>Con un peso K qualunque la varianza della stima è la somma di due parti.</p>
+          <div class="eq">(1 − K)² P + K² R</div>
+          <p>Con P = 4 e R = 1 si ottiene 4 con K = 0, 1 con K = 1 e 1,25 con K = ½. Il minimo si trova in K = P/(P + R) = 0,8, dove la somma vale 0,8. Fra le combinazioni dei due valori è la meno incerta.</p>
+        </details>
+        <p>Lo scarto fra la lettura e la previsione si chiama <strong>innovazione</strong>, perché contiene la sola notizia che la lettura aggiunga a ciò che si sapeva. Se la previsione era certa K è zero, e la lettura non serve. Se la previsione non esisteva K è uno, e la stima è la lettura.</p>
+      </section>
+      <section id="guadagno">
+        <h2>Prevedere e correggere</h2>
+        <p>La correzione rende la stima più sicura, e il tempo la rende meno sicura. Fra una lettura e l’altra ciò che si osserva può spostarsi. Il contabile ritrovò le due mosse del capitolo precedente. La previsione allarga l’incertezza, la lettura la restringe.</p>
+        {{figura:cicli}}
+        <p>Si prenda una grandezza che a ogni passo si sposta a caso, con varianza q, e che viene letta con un errore di varianza r. Se i due numeri sono uguali, l’incertezza oscilla fra due valori sempre più vicini a 1,618 e 0,618, e il guadagno si ferma a 0,618. È il rapporto aureo, e vi giunge partendo da qualunque ignoranza iniziale.</p>
+        {{figura:assestamento}}
+        <p>Il guadagno non dipende dai valori letti. Lo si può calcolare in anticipo e scrivere in una tabella. Dipende dal rapporto fra lo spostamento e il rumore. Se la grandezza si muove poco il guadagno è piccolo, e la stima quieta e lenta. Se si muove molto il guadagno si avvicina a uno, e la stima insegue ogni lettura.</p>
+        <p class="prompt">Riduci lo spostamento rispetto al rumore. Conta quante letture del passato pesano ancora.</p>
+        <figure class="panel lab" data-lesson="guadagno">
+          <div class="strip">Un livello che si sposta <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>Il rapporto q / r è l’unico numero che conta. <a href="../serie/#bloccata">La cisterna bloccata</a> sarebbe letta senza errore, con guadagno uguale a uno. <a href="../#guadagno">Apri il laboratorio separato</a></figcaption>
+        </figure>
+        {{nota:guadagno}}
+        <p>A regime ogni nuova stima è la precedente più una parte fissa dell’innovazione. Chi teneva i magazzini faceva già questo conto, con il nome di <strong>lisciamento esponenziale</strong>, scegliendo la parte a occhio. Nel 1960, lo stesso anno di Kalman, John Muth mostrò per quale tipo di grandezza quella regola fosse la migliore, un livello che si sposta a caso e viene letto con un errore (<a href="{{fonte:muth1960}}">Muth</a>). È anche il modello ARIMA (0, 1, 1) del <a href="../serie/#bloccata">settimo capitolo</a>, scritto in un’altra lingua.</p>
+        <details data-depth="3"><summary>Il guadagno a regime</summary>
+          <p>Sia P la varianza prima della lettura. Dopo la lettura vale P r/(P + r), e lo spostamento la riporta a P.</p>
+          <div class="eq">P = P r / (P + r) + q<br>P² − q P − q r = 0<br>P = (q + √(q² + 4qr)) / 2</div>
+          <p>Con q = r = 1 si ha P = (1 + √5)/2 ≈ 1,618 e K = P/(P + 1) ≈ 0,618. Nel modello ARIMA corrispondente la serie delle differenze è una media mobile con θ = K − 1 ≈ −0,382.</p>
+        </details>
+      </section>
+      <section id="navetta">
+        <h2>La navetta senza misure</h2>
+        <p>La navetta avanzava, e a ogni minuto la previsione doveva spostarsi con lei. Lo stato divenne perciò una coppia, distanza e velocità. La partenza era a 10 km al minuto, con 2 di incertezza. L’antenna misurava la distanza con 4 km di errore. La velocità non la misurava nessuno.</p>
+        {{figura:volo}}
+        <p>Il filtro la ricavò da sé. Se la distanza supera la previsione, la navetta potrebbe trovarsi più avanti per caso, oppure perché va più in fretta del creduto. I due errori sono legati, e ogni innovazione corregge entrambi i numeri. Dopo otto letture la distanza era nota con 2,4 km di incertezza, meno di una singola lettura, e la velocità con 0,63.</p>
+        {{figura:legame}}
+        <p>Dal nono minuto le letture mancarono. L’antenna serviva anche al bollettino delle maree, e per quattro minuti gli fu ceduta. Il contabile continuò a calcolare la sola previsione, a 9,5 km al minuto. L’incertezza salì a 4,7 km. Quando la lettura tornò, si trovò 7,3 km più indietro del previsto, e il guadagno, che era sceso a un terzo, fu di 0,65. La stima arretrò di 4,7 km, e la velocità scese di 0,66.</p>
+        <p class="prompt">Prolunga il silenzio dell’antenna. Prevedi quanto peso avrà la prima lettura successiva.</p>
+        <figure class="panel lab" data-lesson="navetta">
+          <div class="strip">Venti minuti di volo <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>La navetta e le sue letture sono sempre le stesse. Cambia soltanto quante ne arrivano. <a href="../#navetta">Apri il laboratorio separato</a></figcaption>
+        </figure>
+        {{nota:navetta}}
+        <p>Una lettura assente non richiede alcun rimedio. Si salta la correzione, e la previsione prosegue con la propria incertezza dichiarata. Chi avesse riempito i minuti vuoti copiando l’ultima lettura avrebbe fermato la navetta a metà strada.</p>
+        <details data-depth="3"><summary>Distanza e velocità insieme</summary>
+          <p>Lo stato è la coppia (x, v), e la previsione la trasforma con una tabella F. La varianza diventa una tabella P di quattro numeri, con le due varianze e il legame fra gli errori.</p>
+          <div class="eq">x′ = F x &nbsp; &nbsp; P′ = F P Fᵀ + Q<br>K = P′Hᵀ (H P′Hᵀ + R)⁻¹<br>x = x′ + K (y − H x′) &nbsp; &nbsp; P = (I − K H) P′</div>
+          <p>Qui F aggiunge v alla distanza, H estrae la distanza dallo stato, Q raccoglie le piccole accelerazioni. Il guadagno ha due componenti, una per la distanza e una per la velocità. La seconda sarebbe zero se i due errori fossero indipendenti (<a href="{{fonte:murphy2}}">Murphy, § 8.2.2</a>).</p>
+        </details>
+      </section>
+      <section id="fiume">
+        <h2>Il livello del Nilo</h2>
+        <p>Per la terza volta il contabile prese le cento portate di Assuan. Suppose che il Nilo avesse un livello, che questo si spostasse un poco ogni anno e che ogni portata lo mostrasse con un errore. I due scarti tipici che rendono il registro più probabile sono 38 per lo spostamento e 123 per l’errore. Il guadagno a regime è 0,267, e la stima ricorda circa quattro anni.</p>
+        {{figura:livello}}
+        <p>Il filtro scende dopo il 1898, e gli occorre qualche anno. Alla fine del 1899 è ancora a 1.037, alla fine del 1902 a 885. Percorrendo il registro anche a ritroso si ottiene una linea più morbida, che comincia a scendere prima del cambiamento, a 1.000 già nel 1898. Il procedimento per il ritorno fu pubblicato nel 1965 da Herbert Rauch, Frank Tung e Charlotte Striebel (<a href="{{fonte:rauch1965}}">Rauch, Tung e Striebel</a>).</p>
+        <p>James Durbin e Siem Jan Koopman hanno usato questo secolo come esempio, cancellandone quaranta anni in due blocchi. Il filtro attraversa i vuoti tenendo fermo l’ultimo livello mentre l’incertezza passa da 63 a 183. A ritroso il vuoto si riempie da entrambe le parti, e al centro l’incertezza è di circa 100.</p>
+        {{figura:vuoti}}
+        <p>Il secolo del Nilo ha ormai avuto molte letture. Una costante, una valvola, una memoria lunga, due livelli nascosti, un livello che si sposta. Il contabile ne fece il conto a parità di condizioni, partendo per tutte dalla portata del 1871 e aggiungendo per ogni numero del modello il costo di scriverlo.</p>
+        {{figura:bilancio}}
+        <p>I due livelli costano 917,0 bit, il livello che si sposta 919,2, la memoria lunga 919,3. Sono tre racconti assai diversi di uno stesso fiume, e in un secolo li separano poco più di due bit. Chi volesse scegliere con sicurezza dovrebbe cercare altrove, nelle piogge dell’Etiopia o nei lavori sul fiume. Al registro da solo non si può chiedere tanto.</p>
+      </section>
+      <section id="sordo">
+        <h2>Un filtro che non ascolta</h2>
+        <p>Il gruppo di Ames conobbe presto un difetto del metodo. Dopo molte misure l’incertezza calcolata diventava piccolissima, il guadagno scendeva quasi a zero, e il filtro ignorava le letture nuove anche quando la rotta vera se ne andava altrove. Fu chiamato divergenza.</p>
+        {{figura:sordo}}
+        <p>Il Nilo ne offre un caso semplice. Se si dichiara che il livello non cambia mai, il filtro calcola la media di tutte le portate precedenti. Nel 1920 il guadagno è già di un cinquantesimo, e la stima 984, mentre il fiume scorre attorno a 850. Nel 1970 il filtro dichiara un’incertezza di 12, e da settantadue anni le portate cadono in media 119 sotto le sue previsioni.</p>
+        <p>Il sintomo si trova nelle innovazioni. In un filtro ben regolato ciascuna è imprevedibile, perché se le precedenti la annunciassero resterebbe qualcosa da imparare. Una lunga serie di scarti dello stesso segno rivela che il modello è troppo sicuro di sé. Il rimedio adottato ad Ames fu di aggiungere a ogni passo un poco di rumore inventato, quanto bastava perché il guadagno non si spegnesse.</p>
+        <details data-depth="2"><summary>Quando i decimali finiscono</summary>
+          <p>Vi era una seconda causa, dovuta alla macchina. Con poche cifre a disposizione la sottrazione (1 − K) P poteva dare una varianza negativa, che non significa nulla. James Potter, al MIT, propose di conservare la radice della varianza, che elevata al quadrato non può scendere sotto lo zero. Il calcolatore di bordo dell’Apollo adottò la sua forma. Per la rotta le misure principali vennero infine dai radar a terra, e quelle di bordo rimasero di riserva (<a href="{{fonte:mcgeeSchmidt}}">McGee e Schmidt</a>).</p>
+        </details>
+      </section>
+      <section id="particelle">
+        <h2>Le due rive del faro</h2>
+        <p>Una notte di nebbia il battello di Nereide-7 si trovò vicino al faro senza sapere da quale parte. Suonava il corno e misurava il ritardo dell’eco. La distanza era di 3,4 km, con 1,5 di errore. Poteva essere a levante o a ponente.</p>
+        {{figura:rive}}
+        <p>Il filtro di Kalman descrive ciò che sa con una campana sola. La campana che ha la media giusta e la varianza giusta ha il centro sul faro, dove il battello quasi certamente non è. A meno di un chilometro dagli scogli lo si trova con probabilità del 4%.</p>
+        <p>Il battello avanzava verso levante di un chilometro fra un’eco e la successiva. Le distanze misurate furono 3,4, 3,6, 5,3 e 5,6 km. Chi fosse partito da ponente avrebbe dovuto avvicinarsi. La probabilità del levante passò da 50% a 52%, a 84% e a 97%.</p>
+        <p>Per seguire una forma che nessuna formula descrive, Neil Gordon, David Salmond e Adrian Smith proposero nel 1993 di rappresentarla con una folla di posizioni possibili (<a href="{{fonte:gordon1993}}">Gordon, Salmond e Smith</a>). Ogni posizione avanza secondo la previsione. All’arrivo della lettura riceve un peso, tanto maggiore quanto più la rende probabile. Poi si estrae una nuova folla secondo i pesi. Il procedimento si chiama <strong>filtro a particelle</strong>.</p>
+        {{figura:folla}}
+        <p class="prompt">Segui le quattro eco con cinquanta particelle, poi con cinquemila. Confronta la folla con il conto esatto.</p>
+        <figure class="panel lab" data-lesson="particelle">
+          <div class="strip">Quattro eco nella nebbia <span class="position"></span></div>
+          <div class="playground js"></div>
+          <figcaption>La seconda linea è il conto esatto, eseguito su una griglia di posizioni distanti cento metri. <a href="../#particelle">Apri il laboratorio separato</a></figcaption>
+        </figure>
+        {{nota:particelle}}
+        <details data-depth="2"><summary>Fra la campana e la folla</summary>
+          <p>Le misure dell’Ames non erano proporzionali alla posizione, e il gruppo di Schmidt sostituì a ogni passo la legge curva con la retta che la tocca nella stima corrente. È il filtro di Kalman <strong>esteso</strong>, che ebbe origine lì. Un’altra via fa passare per la legge curva pochi punti scelti e rifà la campana sul risultato, e si chiama unscented. Entrambe costano poco, e richiedono che una campana basti. La folla non lo richiede, ma con uno stato di molte componenti ne occorre un numero che cresce assai in fretta (<a href="{{fonte:murphy2}}">Murphy, §§ 8.3, 8.4 e 13.2</a>).</p>
+        </details>
+      </section>
+      <section id="stato">
+        <h2>Chi sceglie lo stato</h2>
+        <p>Il contabile ripose i tre registri. La cisterna, il nastro e la navetta avevano avuto lo stesso trattamento. Una sintesi del passato, una previsione, una correzione proporzionata alla sorpresa. Cambiava la forma della sintesi, un numero per la valvola, una probabilità per la pioggia, una campana per la navetta.</p>
+        <p>In ogni caso qualcuno aveva deciso prima che cosa la sintesi dovesse contenere. La velocità era entrata nel calcolo perché il contabile sapeva che una navetta ne ha una. Se avesse dimenticato di scriverla, nessuna lettura gliel’avrebbe suggerita.</p>
+        <p>Al faro si presentava ormai un caso diverso. A fine giornata si sapeva se un annuncio era stato giusto. Nessuno indicava quali grandezze convenisse calcolare lungo il cammino, né quali distinzioni fare fra una lettura e l’altra. Il direttore volle sapere se una macchina potesse formarle da sé, correggendole a partire dall’errore finale. Se ne occupa il <a href="../generazione/">prossimo capitolo</a>.</p>
+      </section>
+      <section id="verifica">
+        <h2>Esercizi sulla navetta</h2>
+        <div class="quiz" data-hint="Calcola il guadagno con le varianze, 9 e 9.">
+          <h3>I. Due fonti alla pari</h3>
+          <p>La tabella dice 50 km con 3 di incertezza, l’antenna 56 con 3 di errore. Qual è la stima?</p>
+          <div class="tools js"><button>50 km</button><button data-ok>53 km</button><button>56 km</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Soluzione ragionata</summary><p>Il <a href="#fusione">guadagno</a> è 9/18 = ½, e la stima 50 + ½ · 6 = 53, con incertezza 3/√2 ≈ 2,12.</p></details>
+        </div>
+        <div class="quiz" data-hint="Che cosa accade a P quando manca la correzione?">
+          <h3>II. Un’antenna muta</h3>
+          <p>Mancano tre letture. Quale guadagno avrà la prima che torna, rispetto all’ultima ricevuta?</p>
+          <div class="tools js"><button>Uguale</button><button>Minore</button><button data-ok>Maggiore</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Soluzione ragionata</summary><p>Senza correzioni l’<a href="#navetta">incertezza</a> della previsione cresce, e con essa il peso della lettura successiva.</p></details>
+        </div>
+        <div class="quiz" data-hint="Osserva il segno degli scarti.">
+          <h3>III. Dodici scarti positivi</h3>
+          <p>Le ultime dodici innovazioni di un filtro sono tutte positive. Che cosa conviene pensare?</p>
+          <div class="tools js"><button data-ok>Il modello è troppo sicuro</button><button>L’antenna è precisa</button><button>Il guadagno è troppo alto</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Soluzione ragionata</summary><p>Innovazioni imprevedibili avrebbero segni alterni a caso, e dodici dello stesso segno capitano una volta su duemila circa. Il <a href="#sordo">filtro</a> non segue abbastanza le letture.</p></details>
+        </div>
+        <div class="quiz" data-hint="Le due campane sono separate dal faro.">
+          <h3>IV. Una distanza senza lato</h3>
+          <p>Il battello dista 5 km dal faro, da una parte o dall’altra. Quale descrizione conviene?</p>
+          <div class="tools js"><button>Una campana centrata sul faro</button><button data-ok>Due gruppi di particelle</button><button>La posizione media</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Soluzione ragionata</summary><p>La <a href="#particelle">media</a> cade dove il battello non può essere. Due gruppi conservano entrambe le possibilità fino all’eco che decide.</p></details>
+        </div>
+        <div class="row js"><output id="score">0 di 4 risolti</output><button id="retry">Ripeti gli esercizi</button></div>
+      </section>
+      <section id="letture">
+        <h2>Un problema e le fonti</h2>
+        <div class="bridge">
+          <h3>Due antenne oppure una migliore</h3>
+          <p>Il direttore può acquistare una seconda antenna uguale alla prima, oppure sostituire la prima con una che abbia metà dell’errore. La previsione ha varianza P, le letture varianza R. Quale spesa informa di più?</p>
+          <details><summary>Confronta il ragionamento</summary><p>Due letture indipendenti valgono quanto una di varianza R/2. Con metà dell’errore la varianza è R/4, dunque l’antenna migliore vale quanto quattro delle vecchie. L’informazione è ½ log₂ (1 + P/R) con una sola antenna, ½ log₂ (1 + 2P/R) con due e ½ log₂ (1 + 4P/R) con quella nuova. Per P = 4 e R = 1 si hanno 1,161, 1,585 e 2,044 bit. L’espressione è quella della <a href="../comunicazione/#fruscio">capacità di una linea</a> con un segnale di potenza P e un rumore di potenza R.</p></details>
+          <p><a href="../glossario/#kalman">Termine nel glossario</a> · <a href="../curiosita/#indizio">Quando conviene misurare</a> · <a href="../memoria/#laboratorio">Uno stato che si impara</a></p>
+        </div>
+        <h3>Note storiche e letture</h3>
+        <p>Del volo studiato ad Ames si riprendono le misure ottiche, le prime prove e i rimedi alla divergenza, secondo il racconto di due protagonisti. La navetta, le sue venti letture e le quattro eco del battello sono simulazioni con numeri fissati. I due scarti del Nilo sono ricalcolati sui dati e coincidono con quelli pubblicati per lo stesso esempio. Il confronto fra i cinque modelli è nostro. Attribuisce a ogni numero ½ log₂ 100 ≈ 3,32 bit e lascia fuori il primo anno, uguale per tutti.</p>
+        <ul class="sources">
+          <li><a href="{{fonte:kalman1960}}">R. E. Kalman · <i>A New Approach to Linear Filtering and Prediction Problems</i> (1960)</a>.</li>
+          <li><a href="{{fonte:mcgeeSchmidt}}">L. A. McGee, S. F. Schmidt · <i>Discovery of the Kalman Filter as a Practical Tool for Aerospace and Industry</i> (1985)</a>. La visita del 1960, il filtro esteso, la divergenza e la radice di Potter.</li>
+          <li><a href="{{fonte:muth1960}}">J. F. Muth · <i>Optimal Properties of Exponentially Weighted Forecasts</i> (1960)</a>.</li>
+          <li><a href="{{fonte:rauch1965}}">H. E. Rauch, F. Tung, C. T. Striebel · <i>Maximum Likelihood Estimates of Linear Dynamic Systems</i> (1965)</a>. Il percorso a ritroso.</li>
+          <li><a href="{{fonte:gordon1993}}">N. J. Gordon, D. J. Salmond, A. F. M. Smith · <i>Novel Approach to Nonlinear/Non-Gaussian Bayesian State Estimation</i> (1993)</a>. La folla di posizioni.</li>
+          <li><a href="{{fonte:nilo}}">Le portate del Nilo ad Assuan</a>. La pagina cita l’esempio di Durbin e Koopman con i due blocchi mancanti.</li>
+          <li><a href="{{fonte:murphy2}}">K. P. Murphy · <i>Probabilistic Machine Learning, Advanced Topics</i></a>. § 8.2 per il filtro e il percorso a ritroso, §§ 8.3 e 8.4 per le misure curve, § 13.2 per le particelle, §§ 29.6 e 29.7 per i sistemi lineari.</li>
+        </ul>
+        <p><a href="#inizio">Torna all’inizio</a> · <a href="../#libro">Indice del libro</a></p>
+        <nav class="step-nav" aria-label="Capitoli"><a href="../catena/">08 · Una catena nascosta</a><a class="button primary" href="../generazione/">10 · Dai neuroni alle sequenze</a></nav>
+      </section>
+    </article>
+  </div>

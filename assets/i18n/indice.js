@@ -1,6 +1,21 @@
 import { localize } from './locale.js';
 
 export const copy = {
+  thePastOfAMeasurement: localize('Il passato di una misura', 'The past of a measurement'),
+  howLongDoesYesterdayLast: localize(
+    'Per quanti giorni una lettura dice ancora qualcosa della successiva?',
+    'For how many days does a reading still say something about the next?',
+  ),
+  aHiddenChain: localize('Una catena nascosta', 'A hidden chain'),
+  whatWasTheWeather: localize(
+    'Che tempo faceva, se resta soltanto il nastro del relè?',
+    'What was the weather, if only the tape of the relay is left?',
+  ),
+  followingACourse: localize('Seguire una rotta', 'Following a course'),
+  howMuchTrustTheNewReading: localize(
+    'Quanto credere all’ultima misura, e quanto a ciò che si era previsto?',
+    'How far should the last measurement be believed, and how far the prediction?',
+  ),
   whenIsItWorthLooking: localize(
     'Quando conviene andare a vedere prima di decidere?',
     'When is it worth going to look before deciding?',

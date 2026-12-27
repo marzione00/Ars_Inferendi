@@ -1,4 +1,4 @@
-// Figure del nono capitolo. I conteggi sono rifatti qui, le prove ripetute sono riportate come dati.
+// Figure del dodicesimo capitolo. I conteggi sono rifatti qui, le prove ripetute sono riportate come dati.
 import {
   ice,
   amber,

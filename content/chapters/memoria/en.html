@@ -1,7 +1,7 @@
 <meta name="description" content="How many memories a Hopfield network retains, how much information about the subject survives after many words, and what gates and rereading change.">
 <header class="cover">
     <div>
-      <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; Chapter 10</p>
+      <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; Chapter 13</p>
       <h1>Memory<br><em>in a sequence</em></h1>
       <p class="ask">The Annals of Mneme · The interrupted dispatch</p>
       <p class="lead">The telegraph fell silent before the verb. The machine still had the last two words before its eyes, and no trace remained of the subject. It had to learn to keep a note.</p>
@@ -59,7 +59,7 @@
       </section>
       <section id="laboratorio">
         <h2>A note that is rewritten</h2>
-        <p>The panel recalled what it had been taught. The dispatch called for a memory that would form during the reading. The workshop took the machine with the knobs and brought its output back to the input. At every word the middle stage received the new word and the value it had itself produced at the word before. A network made in this way is called recurrent, or <strong>RNN</strong>, and the note it carries is called the <strong>hidden state</strong>.</p>
+        <p>The panel recalled what it had been taught. The dispatch called for a memory that would form during the reading. The workshop took the machine with the knobs and brought its output back to the input. At every word the middle stage received the new word and the value it had itself produced at the word before. A network made in this way is called recurrent, or <strong>RNN</strong>, and the note it carries is called the <strong>hidden state</strong>. A summary of this kind had already been kept by the keeper of <a href="../catena/#avanti">Vesper-3</a> and by whoever followed the <a href="../rotta/#navetta">shuttle</a>. There the meaning of every number had been decided beforehand, here it is settled by the training.</p>
         {{figura:appunto}}
         <p>In the simplest case the note is a single number, <i>h</i>. It is +1 after “cani”, dogs, and −1 after “cane”, dog. Let the words that follow be indifferent for the moment, that is, let them bring a zero input. The machine multiplies the note by 0.8 and passes it through the hyperbolic tangent, an S-shaped curve that keeps the result between −1 and 1.</p>
         <div class="formula-box"><div class="eq"><button type="button" data-term="The note after word t.">hₜ</button> = tanh ( <button type="button" data-term="How much arrives from the previous note.">0.8 hₜ₋₁</button> + <button type="button" data-term="Signal of the new word. It is zero for indifferent words.">xₜ</button> )</div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
@@ -229,7 +229,7 @@
           <li><a href="{{fonte:murphy1}}">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. §§ 15.2.5–15.2.7 on the gradient through time and the gates, § 15.4 on attention.</li>
         </ul>
         <p><a href="#inizio">Back to the top</a> · <a href="../#libro">Book contents</a></p>
-        <nav class="step-nav" aria-label="Chapters"><a href="../strati/">09 · Layers and representations</a><a class="button primary" href="../transformer/">11 · Inside the Transformer</a></nav>
+        <nav class="step-nav" aria-label="Chapters"><a href="../strati/">12 · Layers and representations</a><a class="button primary" href="../transformer/">14 · Inside the Transformer</a></nav>
       </section>
     </article>
   </div>

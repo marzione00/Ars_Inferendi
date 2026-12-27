@@ -1,4 +1,4 @@
-// Figure del quindicesimo capitolo. Le curve usano le funzioni del laboratorio.
+// Figure del diciottesimo capitolo. Le curve usano le funzioni del laboratorio.
 import {
   belief,
   confidence,
@@ -844,8 +844,8 @@ export const journeys = {
   ),
   impieghi: figure(
     t(
-      'La stessa formula, meno logaritmo di p, passa dalla pioggia del primo capitolo al viaggio del quindicesimo e ritorna.',
-      'The same formula, minus the logarithm of p, passes from the rain of the first chapter to the journey of the fifteenth and returns.',
+      'La stessa formula, meno logaritmo di p, passa dalla pioggia del primo capitolo al viaggio del diciottesimo e ritorna.',
+      'The same formula, minus the logarithm of p, passes from the rain of the first chapter to the journey of the eighteenth and returns.',
     ),
     t(
       'Alcuni impieghi della sorpresa nel libro, con il numero del capitolo.',

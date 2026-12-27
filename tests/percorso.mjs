@@ -32,7 +32,7 @@ const equal = (a, b) => {
   assert.equal(a.length, b.length);
   a.forEach((v, i) => near(v, b[i]));
 };
-assert.equal(Object.keys(settings).length, 48);
+assert.equal(Object.keys(settings).length, 60);
 for (const [id, l] of Object.entries(lessons)) {
   assert.ok(l.try && l.formula && l.question && l.intro && l.math && l.quiz[2] >= 0, id);
 }
@@ -165,5 +165,5 @@ assert.match(traces.dpo(75).at(-1).calc, /0,415/);
 assert.equal(retrieve('Quando apre martedì?'), 1);
 assert.equal(retrieve('Aperto domenica?'), -1);
 console.log(
-  'Laboratori dei capitoli 8–15 · 48 lezioni, 15 matrici con gradiente verificato, causalità, cache KV, campionamento, quantizzazione e fonti.',
+  'Laboratori dei capitoli 7–9 e 11–18 · 60 lezioni, 15 matrici con gradiente verificato, causalità, cache KV, campionamento, quantizzazione e fonti.',
 );

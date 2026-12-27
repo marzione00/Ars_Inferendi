@@ -93,7 +93,7 @@ Esegui `npm run build`. Il comando produce in `dist/` le due edizioni complete. 
 
 ## Macchina, Mathematica e quaderni
 
-I 15 capitoli numerati e i 62 laboratori conservano i propri identificatori. I percorsi complementari si trovano in `assets/atlante/indice.js`. Per inserire un modello nel selettore della macchina, associa un ID presente nei calcoli, il nome nelle due lingue e il rimando al capitolo. La versione per la stampa riporta tutte le schede e il risultato dell’esempio iniziale.
+I 18 capitoli numerati e i 74 laboratori conservano i propri identificatori. I percorsi complementari si trovano in `assets/atlante/indice.js`. Per inserire un modello nel selettore della macchina, associa un ID presente nei calcoli, il nome nelle due lingue e il rimando al capitolo. La versione per la stampa riporta tutte le schede e il risultato dell’esempio iniziale.
 
 | Modulo | Responsabilità |
 | --- | --- |

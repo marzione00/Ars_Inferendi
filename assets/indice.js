@@ -31,6 +31,24 @@ export const chapters = [
     labs: ['alberi', 'gruppi'],
   },
   {
+    path: 'serie',
+    title: copy.thePastOfAMeasurement,
+    labs: ['ieri', 'estranee', 'frazione', 'orizzonte'],
+    question: copy.howLongDoesYesterdayLast,
+  },
+  {
+    path: 'catena',
+    title: copy.aHiddenChain,
+    labs: ['avanti', 'indietro', 'cammino', 'regimi'],
+    question: copy.whatWasTheWeather,
+  },
+  {
+    path: 'rotta',
+    title: copy.followingACourse,
+    labs: ['fusione', 'guadagno', 'navetta', 'particelle'],
+    question: copy.howMuchTrustTheNewReading,
+  },
+  {
     path: 'generazione',
     title: copy.fromNeuronsToSequences,
     labs: ['rete', 'generazione'],

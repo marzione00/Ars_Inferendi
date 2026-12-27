@@ -1,4 +1,4 @@
-// Figure del settimo capitolo. I pesi, le correzioni e le estrazioni sono ricalcolati qui.
+// Figure del decimo capitolo. I pesi, le correzioni e le estrazioni sono ricalcolati qui.
 import {
   ice,
   amber,

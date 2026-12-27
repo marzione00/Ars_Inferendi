@@ -1,7 +1,7 @@
 <meta name="description" content="Quanti ricordi trattiene una rete di Hopfield, quanta informazione sul soggetto sopravvive dopo molte parole, e che cosa cambiano le porte e la rilettura.">
 <header class="cover">
     <div>
-      <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; Capitolo 10</p>
+      <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; Capitolo 13</p>
       <h1>La memoria<br><em>di una sequenza</em></h1>
       <p class="ask">Gli annali di Mneme · Il dispaccio interrotto</p>
       <p class="lead">Il telegrafo tacque prima del verbo. La macchina aveva ancora sotto gli occhi le ultime due parole, e del soggetto non restava traccia. Occorreva che imparasse a tenere un appunto.</p>
@@ -59,7 +59,7 @@
       </section>
       <section id="laboratorio">
         <h2>Un appunto che si riscrive</h2>
-        <p>Il quadro richiamava ciò che gli era stato insegnato. Per il dispaccio serviva una memoria che si formasse durante la lettura. L’officina prese la macchina delle manopole e ne riportò l’uscita all’ingresso. A ogni parola lo stadio di mezzo riceveva la parola nuova e il valore che esso stesso aveva prodotto alla parola precedente. Una rete così fatta si dice ricorrente, in sigla <strong>RNN</strong>, e l’appunto che trasporta si chiama <strong>stato nascosto</strong>.</p>
+        <p>Il quadro richiamava ciò che gli era stato insegnato. Per il dispaccio serviva una memoria che si formasse durante la lettura. L’officina prese la macchina delle manopole e ne riportò l’uscita all’ingresso. A ogni parola lo stadio di mezzo riceveva la parola nuova e il valore che esso stesso aveva prodotto alla parola precedente. Una rete così fatta si dice ricorrente, in sigla <strong>RNN</strong>, e l’appunto che trasporta si chiama <strong>stato nascosto</strong>. Un riassunto del genere avevano già tenuto la guardiana di <a href="../catena/#avanti">Vesper-3</a> e chi seguiva la <a href="../rotta/#navetta">navetta</a>. Là il significato di ogni numero era stato deciso prima, qui lo stabilisce l’addestramento.</p>
         {{figura:appunto}}
         <p>Nel caso più semplice l’appunto è un numero solo, <i>h</i>. Vale +1 dopo «cani» e −1 dopo «cane». Le parole che seguono siano per ora indifferenti, cioè portino un ingresso nullo. La macchina moltiplica l’appunto per 0,8 e lo fa passare per la tangente iperbolica, una curva a esse che tiene il risultato fra −1 e 1.</p>
         <div class="formula-box"><div class="eq"><button type="button" data-term="L’appunto dopo la parola t.">hₜ</button> = tanh ( <button type="button" data-term="Quanto arriva dall’appunto precedente.">0,8 hₜ₋₁</button> + <button type="button" data-term="Segnale della parola nuova. Vale zero per le parole indifferenti.">xₜ</button> )</div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
@@ -229,7 +229,7 @@
           <li><a href="{{fonte:murphy1}}">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. §§ 15.2.5–15.2.7 per il gradiente nel tempo e le porte, § 15.4 per l’attenzione.</li>
         </ul>
         <p><a href="#inizio">Torna all’inizio</a> · <a href="../#libro">Indice del libro</a></p>
-        <nav class="step-nav" aria-label="Capitoli"><a href="../strati/">09 · Strati e rappresentazioni</a><a class="button primary" href="../transformer/">11 · Dentro il Transformer</a></nav>
+        <nav class="step-nav" aria-label="Capitoli"><a href="../strati/">12 · Strati e rappresentazioni</a><a class="button primary" href="../transformer/">14 · Dentro il Transformer</a></nav>
       </section>
     </article>
   </div>

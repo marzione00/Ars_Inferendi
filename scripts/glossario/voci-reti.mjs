@@ -1,4 +1,4 @@
-// Voci dei capitoli 6–10, nello stesso formato di voci-informazione.mjs.
+// Voci dei capitoli 6 e 10–13, nello stesso formato di voci-informazione.mjs.
 export const structures = [
   [
     'supervisionato',

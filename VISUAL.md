@@ -14,11 +14,14 @@ I moduli si trovano in `scripts/figure/`. Assi, curve, frecce e celle comuni sta
 | 04 · Comunicazione | 11 | `faro`, `capitoli` per le tre copie | Rosso per le cifre alterate |
 | 05 · Apprendimento | 10 | `vento` | Ambra per le osservazioni, azzurro per la previsione, tratteggio per ciò che nessun dato conferma |
 | 06 · Strutture | 10 | `centri` | Helion-9 e Nereide-7, oppure i due gruppi di temperature |
-| 07 · Generazione | 10 | `ritroso` | Rosso per il segnale d’errore, dischi pieni per le lampade accese |
-| 08 · Testo | 10 | `dispacci` | Ambra per le parole nuove e il loro prezzo |
-| 09 · Strati | 10 | `manopole` | Azzurro per la spia accesa, ambra per le manopole corrette |
-| 10–14 | 10 ciascuno | `appunti`, `banchi`, `sosia`, `depositi`, `delegati`, con quattro tavole in `capitoli` | Ambra per ciò che chiede o si corregge, azzurro per ciò che viene letto o resta fermo |
-| 15 · Agire per sapere | 15 | `messaggera` | Azzurro per l’informazione e l’umido, ambra per la preferenza e la stufa |
+| 07 · Serie | 12 | `cisterna` | Azzurro per la valvola e i valori previsti, ambra per ciò che non torna al segno |
+| 08 · Catena | 12 | `tenda` | Azzurro per l’asciutto e il filtro, ambra per la pioggia e il nastro intero, ruggine per gli stati nascosti |
+| 09 · Rotta | 12 | `navetta` | Ambra per le previsioni e le letture, azzurro per le stime |
+| 10 · Generazione | 10 | `ritroso` | Rosso per il segnale d’errore, dischi pieni per le lampade accese |
+| 11 · Testo | 10 | `dispacci` | Ambra per le parole nuove e il loro prezzo |
+| 12 · Strati | 10 | `manopole` | Azzurro per la spia accesa, ambra per le manopole corrette |
+| 13–17 | 10 ciascuno | `appunti`, `banchi`, `sosia`, `depositi`, `delegati`, con quattro tavole in `capitoli` | Ambra per ciò che chiede o si corregge, azzurro per ciò che viene letto o resta fermo |
+| 18 · Agire per sapere | 15 | `messaggera` | Azzurro per l’informazione e l’umido, ambra per la preferenza e la stufa |
 | Quaderni | 10 ciascuno | `margini`, `ombre`, `pupille` con una tavola in `quaderni`, `falsari`, `approdi`, `nastri` | In «Proiezioni» azzurro per le letture, ambra per l’asse e le ombre |
 | Macchina, Mathematica | 1 ciascuna | `quaderni` | Tinte comuni |
 
