@@ -205,7 +205,7 @@ The second statement is immediate, because the divisor is common. For the first 
 Perplexity, which is $2^{C/T}$, is useful for comparing models with the same vocabulary ([Murphy I, § 6.1.5]({{fonte:murphy1}})). When the vocabularies differ one returns to the cost of the whole text, the only quantity that a receiver would pay.
 
 :::esempio{#token-byte} Tokens and bytes
-<div class="sheet"><table><thead><tr><th scope="col">Model</th><th scope="col">Total bits</th><th scope="col">Bits per token</th><th scope="col">Perplexity</th><th scope="col">Bits per byte</th></tr></thead><tbody><tr><th scope="row">Unigram</th><td>15.721</td><td>3.144</td><td>8.84</td><td>0.629</td></tr><tr><th scope="row">Trigram</th><td>12.129</td><td>2.426</td><td>5.37</td><td>0.485</td></tr></tbody></table></div>
+<div class="sheet"><table><thead><tr><th scope="col">Measure</th><th scope="col">Unigram</th><th scope="col">Trigram</th></tr></thead><tbody><tr><th scope="row">Total bits</th><td>15.721</td><td>12.129</td></tr><tr><th scope="row">Bits per token</th><td>3.144</td><td>2.426</td></tr><tr><th scope="row">Perplexity</th><td>8.84</td><td>5.37</td></tr><tr><th scope="row">Bits per byte</th><td>0.629</td><td>0.485</td></tr></tbody></table></div>
 
 The line takes up 25 bytes, spaces included. The number of words is taken as known and the vocabulary as already shared. Whoever receives a compressed file must be able to reconstruct these as well.
 :::

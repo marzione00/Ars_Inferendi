@@ -205,7 +205,7 @@ La seconda affermazione è immediata, perché il divisore è comune. Per la prim
 La perplessità, che è $2^{C/T}$, è utile per confrontare modelli con lo stesso lessico ([Murphy I, § 6.1.5]({{fonte:murphy1}})). Quando i lessici differiscono si torna al costo dell’intero testo, l’unica quantità che un ricevitore pagherebbe.
 
 :::esempio{#token-byte} Token e byte
-<div class="sheet"><table><thead><tr><th scope="col">Modello</th><th scope="col">Bit totali</th><th scope="col">Bit per token</th><th scope="col">Perplessità</th><th scope="col">Bit per byte</th></tr></thead><tbody><tr><th scope="row">Unigramma</th><td>15,721</td><td>3,144</td><td>8,84</td><td>0,629</td></tr><tr><th scope="row">Trigramma</th><td>12,129</td><td>2,426</td><td>5,37</td><td>0,485</td></tr></tbody></table></div>
+<div class="sheet"><table><thead><tr><th scope="col">Misura</th><th scope="col">Unigramma</th><th scope="col">Trigramma</th></tr></thead><tbody><tr><th scope="row">Bit totali</th><td>15,721</td><td>12,129</td></tr><tr><th scope="row">Bit per token</th><td>3,144</td><td>2,426</td></tr><tr><th scope="row">Perplessità</th><td>8,84</td><td>5,37</td></tr><tr><th scope="row">Bit per byte</th><td>0,629</td><td>0,485</td></tr></tbody></table></div>
 
 La riga occupa 25 byte, spazi compresi. Il numero delle parole è supposto noto e il vocabolario già condiviso. Chi riceve un file compresso deve poter ricostruire anche questi.
 :::

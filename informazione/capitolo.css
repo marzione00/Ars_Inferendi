@@ -655,6 +655,9 @@ math {
 .treatise :is(th, td) {
   overflow-wrap: normal;
 }
+.treatise .sheet th[scope='row'] {
+  max-width: none;
+}
 .equation {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
