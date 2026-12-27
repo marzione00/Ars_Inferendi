@@ -47,12 +47,8 @@
         <p>Nel laboratorio di un fisico dell’Ottocento due recipienti d’acqua, l’uno caldo e l’altro freddo, avrebbero fornito materia sufficiente per una delle questioni più difficili della teoria del calore. Messi i recipienti a contatto attraverso una parete conduttrice e isolato il tutto dall’esterno, si poteva tener conto del calore ceduto dall’uno e acquistato dall’altro fino a che i due termometri avessero segnato la stessa temperatura. Il bilancio dell’energia tornava con altrettanta esattezza leggendo il registro delle misure dall’ultima riga alla prima. L’esperienza, invece, si svolgeva in un solo verso.</p>
         {{figura:calore}}
         <p>Nel 1865 Rudolf Clausius diede il nome di <strong>entropia</strong> a una grandezza che permetteva di esprimere questa asimmetria. Nel corso di una trasformazione spontanea come quella descritta, l’entropia complessiva del sistema isolato aumenta. La sua definizione termodinamica si serviva di quantità accessibili alla misura, il calore e la temperatura assoluta. La si poteva dunque adoperare anche lasciando in sospeso la questione della costituzione intima della materia.</p>
-        <details id="bilancio-piccolo-scambio" data-depth="2" open><summary>Il bilancio di un piccolo scambio di calore</summary>
-          <p>Per calcolare una variazione di entropia si considera un cammino reversibile fra gli stessi stati di equilibrio e si sommano i contributi di calore scambiato divisi per la temperatura assoluta. Per due corpi molto grandi, che durante lo scambio di una piccola quantità di calore <i>Q</i> mantengano praticamente costanti le temperature di 300 e 400 kelvin, il conto è particolarmente semplice.</p>
-          <div class="eq">ΔS ≈ Q / (300 K) − Q / (400 K)</div>
-          <p>Se passano 12 joule dal corpo caldo al freddo, il primo perde 0,03 joule per kelvin e il secondo ne acquista 0,04. La differenza, 0,01 joule per kelvin, misura l’aumento complessivo. Il passaggio reale attraverso la parete è irreversibile. La reversibilità riguarda il cammino ausiliario usato per il calcolo.</p>
-        </details>
         <p>Adottata l’ipotesi molecolare, si presentava una difficoltà nuova. Un termometro dà una sola indicazione per un corpo nel quale un numero immenso di molecole si scambia continuamente energia. Nel 1877 Ludwig Boltzmann studiò quanti modi vi fossero di ripartire l’energia fra le molecole ottenendo una medesima distribuzione. Diveniva così possibile contare le disposizioni compatibili con una descrizione d’insieme. Nel 1902 Josiah Willard Gibbs diede alla meccanica statistica una formulazione sistematica in termini di insiemi di sistemi possibili, ai cui stati sono assegnate probabilità.</p>
+        {{trattazione:lettura}}
         <h3>Il repertorio di una linea</h3>
         <p>Negli uffici telegrafici il problema di contare le possibilità si presentava sotto un’altra forma. Fissata la durata di una trasmissione, il repertorio dei segnali che il ricevitore era in grado di distinguere limitava la scelta del mittente. Per isolare questo aspetto della questione, supporremo che il tasto abbia due posizioni e che un orologio scandisca cinque intervalli uguali. Anche due intervalli consecutivi nei quali il tasto rimane abbassato si possono così distinguere.</p>
         {{figura:telegramma}}
@@ -79,12 +75,14 @@
           <figcaption id="atlas-text" aria-live="polite">In azzurro i casi di pioggia, in ambra quelli di sole. A Helion-9 la pioggia occupa un solo posto su cento. I quadrati rappresentano probabilità, non un calendario.</figcaption>
         </figure>
         <p>Un pescatore di Nereide-7 che avesse steso ad asciugare le reti avrebbe avuto ottime ragioni per curarsi della pioggia al porto e per disinteressarsi di quella caduta a Helion-9. Il contabile di Mneme, che doveva trovare posto per tutti i bollettini, aveva invece interesse a sapere quanto spesso si ripetesse ciascuna notizia. A lui si presentava il problema che Shannon aveva isolato nello studio della comunicazione.</p>
+        {{trattazione:mneme}}
       </section>
       <section id="bit">
         <h2>La misura di una scelta</h2>
         <p>Supponiamo che il ricevitore debba distinguere otto segnali equiprobabili. Un modo di rappresentarsi il suo lavoro consiste nel numerare da uno a otto i cassetti di uno schedario e nel nascondere la chiave di una stanza in uno di essi. Chi conosce il nascondiglio risponde alle domande con un sì o con un no. La prima risposta, se distingue i quattro cassetti di sinistra dai quattro di destra, lascia aperte quattro possibilità. Una seconda divisione ne lascia due, una terza individua il cassetto.</p>
         {{figura:scelta}}
         <p>Ciascuna risposta discrimina fra due alternative di uguale probabilità. L’informazione che si acquista in una scelta di questo genere è l’unità che chiameremo <strong>bit</strong>. Alla medesima parola si ricorre anche per designare una cifra binaria, uno zero o un uno. La distinzione diverrà importante appena il telegrafista comincerà a trasmettere cifre che il destinatario può prevedere.</p>
+        {{trattazione:bit}}
         <figure class="panel" id="drawer">
           <div class="strip">La ricerca della chiave <span id="drawer-count" class="position">Tre domande</span></div>
           <div class="pad js"><label for="secret">Nascondi la chiave nel cassetto</label> <select id="secret" aria-label="Cassetto con la chiave"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option selected>6</option><option>7</option><option>8</option></select></div>
@@ -94,11 +92,6 @@
           <div class="bar tools js"></div>
           <figcaption>Otto possibilità diventano quattro, poi due, poi una. Ogni risposta dimezza le alternative equiprobabili e fornisce un bit. Il percorso fino al cassetto 6 è «sì, no, sì», scritto 101.</figcaption>
         </figure>
-        <details id="numero-cassetti-sia" data-depth="2" open><summary>Un numero di cassetti che non sia una potenza di due</summary>
-          <p>Una successione di <i>n</i> risposte binarie distingue al più 2<sup>n</sup> eventualità. Il logaritmo in base due esegue il calcolo inverso, dando l’esponente al quale occorre elevare 2 per ottenere il numero di casi.</p>
-          <div class="eq">2³ = 8 &nbsp; ⇔ &nbsp; log₂ 8 = 3</div>
-          <p>Per sei cassetti equiprobabili la misura è log₂ 6 ≈ 2,585 bit. Si possono dividere i cassetti in due terne e, per ciascuna terna, distinguere un cassetto dagli altri due. In due casi bastano due risposte, negli altri quattro ne occorrono tre. La media è 16/6 ≈ 2,667 risposte. La piccola differenza fra i due numeri anticipa una difficoltà che incontreremo nel costruire i codici.</p>
-        </details>
         {{nota:bit}}
       </section>
       <section id="sorpresa">
@@ -115,6 +108,7 @@
         <p>Per la pioggia di Nereide-7 il conto dà un bit. Per quella di Helion-9 bisogna trovare l’esponente al quale elevare 2 per ottenere 100. Poiché 2⁶ = 64 e 2⁷ = 128, il risultato cadrà fra sei e sette.</p>
         <div class="eq">I(pioggia a Helion-9) = log₂ 100 ≈ 6,644 bit</div>
         <p>Il sole di Helion-9, con probabilità 99/100, porta appena log₂(100/99) ≈ 0,0145 bit. La linea può annunciare entrambi gli esiti con una cifra binaria. Il numero di battute dell’apparato e la sorpresa del destinatario si sono dunque separati.</p>
+        {{trattazione:sorpresa}}
         <figure class="panel" id="dimezza">
           <div class="strip">La scala dei dimezzamenti <span class="position" id="halves">3 bit</span></div>
           <div class="pad">
@@ -126,15 +120,6 @@
           </div>
           <figcaption>Il rettangolo intero rappresenta la certezza. Ogni casella vale 1/128. Prova il pulsante di Helion-9 per vedere dove cade l’1% tra il sesto e il settimo dimezzamento.</figcaption>
         </figure>
-        <details id="addizione-sorprese" data-depth="2" open><summary>L’addizione delle sorprese</summary>
-          <p>Se due stazioni sono indipendenti, la probabilità di ricevere insieme due particolari bollettini è il prodotto delle singole probabilità. Il logaritmo trasforma questa moltiplicazione nell’addizione richiesta per tenere un conto comune.</p>
-          <div class="eq">P(A e B) = P(A) · P(B)<br>−log₂ [P(A) · P(B)] = I(A) + I(B)</div>
-          <p>Con questa ulteriore ipotesi, la notizia che piove sia a Nereide-7 sia a Helion-9 ha probabilità 1/200 e sorpresa pari a circa 7,644 bit. Una perturbazione comune alle due città imporrebbe di rivedere il prodotto.</p>
-        </details>
-        <details id="unicita-misura-puntuale" data-depth="3"><summary>Unicità della misura puntuale</summary>
-          <p>Sia <i>f(p)</i> continua per 0 &lt; p ≤ 1 e tale che <i>f(pq) = f(p) + f(q)</i>, con <i>f(½) = 1</i>. Posto <i>g(t) = f(2<sup>−t</sup>)</i> per <i>t ≥ 0</i>, si ha <i>g(s + t) = g(s) + g(t)</i> e <i>g(1) = 1</i>. Di qui, per addizione ripetuta, <i>g(m) = m</i> e <i>n g(m/n) = m</i> per interi <i>m ≥ 0</i> e <i>n &gt; 0</i>.</p>
-          <p>La continuità estende l’uguaglianza dai razionali a tutti i reali non negativi. Sostituendo <i>t = −log₂ p</i> si ritrova la formula della sorpresa. Shannon seguì un’altra via nel suo teorema 2, caratterizzando direttamente la misura media mediante il raggruppamento delle alternative.</p>
-        </details>
       </section>
       <section id="entropia">
         <h2>L’entropia di una sorgente</h2>
@@ -148,6 +133,7 @@
           </div>
           <p class="gloss" aria-live="polite">Seleziona un termine per esplorare la media.</p>
         </div>
+        {{trattazione:entropia}}
         <figure class="panel" id="weights">
           <div class="strip">Dentro il calcolo <span class="position" id="weight-count">Helion-9</span></div>
           <div class="pad js"><label for="where">Probabilità di pioggia</label> <select id="where"><option value="1">Helion-9 · 1%</option><option value="50">Nereide-7 · 50%</option><option value="25">Vesper-3 · 25%</option></select></div>
@@ -161,16 +147,6 @@
           <div class="bar tools js"></div>
           <figcaption>La barra divide la media fra il contributo della pioggia, in azzurro, e quello del sole, in ambra. A Helion-9 la pioggia rappresenta l’1% dei casi e circa l’82% dell’entropia. I calcoli usano i valori prima dell’arrotondamento.</figcaption>
         </figure>
-        <details id="sorgente-binaria-eventi" data-depth="2" open><summary>La sorgente binaria e gli eventi impossibili</summary>
-          <p>Per una sorgente discreta si somma sui valori possibili. Quando gli esiti sono due, basta assegnare al primo probabilità <i>p</i> perché al secondo spetti <i>1 − p</i>. Indicheremo con <i>H₂</i> la funzione così ottenuta.</p>
-          <div class="eq">H(X) = −∑<sub>x</sub> P(x) log₂ P(x)<br>H₂(p) = −p log₂ p − (1 − p) log₂(1 − p)</div>
-          <p>Al tendere di <i>p</i> a zero la sorpresa della pioggia cresce senza limite. Il suo contributo alla media, <i>−p log₂ p</i>, tende invece a zero. Per continuità si pone quindi 0 log₂ 0 = 0 nelle somme di entropia. Se un modello assegnasse probabilità nulla a una pioggia poi realmente osservata, il costo di quella previsione sarebbe infinito.</p>
-        </details>
-        <details id="massimo-entropia-binaria" data-depth="3"><summary>Il massimo dell’entropia binaria</summary>
-          <p>Nell’intervallo aperto fra zero e uno, scrivendo log₂ p = ln p / ln 2 e derivando i due addendi si ottiene</p>
-          <div class="eq">H₂′(p) = log₂ [(1 − p) / p]<br>H₂″(p) = −1 / [p(1 − p) ln 2]</div>
-          <p>La derivata prima si annulla per <i>p = ½</i> e la seconda è ovunque negativa. Il massimo, pari a un bit, è dunque unico. Agli estremi la sorgente ripete sempre lo stesso simbolo e l’entropia è nulla.</p>
-        </details>
         {{nota:entropia}}
       </section>
       <section id="microstati">
@@ -203,11 +179,7 @@
         <p>Il telegrafista di turno ha ricevuto l’incarico di comunicare la fotografia completa. Se il collega lontano conosce già il valore <i>K = 2</i>, è sufficiente precisare quale delle sei fotografie si trovi sul banco. Delle sedici possibilità originarie ne rimangono sei. La notizia ricevuta vale quindi log₂(16/6) ≈ 1,415 bit e l’incertezza residua log₂ 6 ≈ 2,585 bit. Sommandole si ritrovano i quattro bit della fotografia intera.</p>
         {{figura:registro}}
         <p>Nel caso estremo in cui la lancetta segni quattro, la prima parte del dispaccio esaurisce il compito del telegrafista. È una lettura rara e perciò assai informativa. Proprio a questa lettura corrisponde la più piccola molteplicità possibile. Si vede qui la ragione per cui sarebbe fuorviante identificare la sorpresa di un macrostato con la sua entropia fisica.</p>
-        <details id="singoli-dispacci-regola" data-depth="2" open><summary>Dai singoli dispacci alla regola di raggruppamento</summary>
-          <p>La lettura <i>K</i> ha probabilità 1/16, 4/16, 6/16, 4/16 e 1/16. Applicando la formula di Shannon si trova <i>H(K) ≈ 2,031</i> bit. Per calcolare l’incertezza media che rimane sulla fotografia <i>M</i>, si dà a ciascun log₂ Ω il peso della lettura corrispondente.</p>
-          <div class="eq">H(M ∣ K) = (8/16) log₂ 4 + (6/16) log₂ 6<br>H(M) = H(K) + H(M ∣ K) = 4 bit</div>
-          <p>Il simbolo <i>H(M ∣ K)</i> si legge «entropia di M dato K» e vale circa 1,969 bit. Nella seconda riga abbiamo usato il fatto che dalla fotografia si deduce con certezza la lettura. La ripartizione dei quattro bit fra i due addendi dipende da ciò che lo strumento distingue. La stessa scomposizione vale per una scelta compiuta in un numero qualsiasi di passaggi (<a href="{{fonte:mackay}}">MacKay, § 2.5</a>).</p>
-        </details>
+        {{trattazione:microstati}}
       </section>
       <section id="equilibrio">
         <h2>La misura fisica dell’entropia</h2>
@@ -221,27 +193,17 @@
         <p>Un banco di quattro magneti è troppo piccolo per assomigliare a un termometro. La lancetta indica due soltanto sei volte su sedici, e basta voltare una freccia per alterare di un quarto la frazione dei magneti rivolti in alto. Costruiamo banchi via via più grandi e segniamo sul quadrante la stessa fascia, dal 40 al 60 per cento di frecce in alto. Con quattro magneti vi cade il 37,5% delle fotografie, con cento più del 96%.</p>
         {{figura:fluttuazioni}}
         <p>Si comprende così come una misura d’insieme possa apparire quasi costante mentre i particolari microscopici continuano a variare. Per i due recipienti dell’esempio iniziale si dovrebbe contare, a energia totale fissata, in quanti modi l’energia può distribuirsi fra i corpi. In condizioni ordinarie una frazione preponderante degli stati accessibili corrisponde a temperature quasi uguali. Per spiegare come vi si arrivi a partire da due temperature diverse occorrono anche una descrizione degli scambi e un’ipotesi sullo stato iniziale. Il conteggio da solo non dà una legge del moto.</p>
-        <details id="conteggio-banco-n" data-depth="2"><summary>Il conteggio per un banco di N magneti</summary>
-          <p>Una fotografia con <i>k</i> frecce rivolte in alto è determinata dalla scelta di <i>k</i> posti fra <i>N</i>. Si hanno <i>N</i> scelte per il primo posto, <i>N − 1</i> per il secondo e così via. Dividiamo il prodotto per i <i>k!</i> ordini in cui avremmo potuto scegliere gli stessi posti. Poiché le fotografie sono equiprobabili, la probabilità della lettura si ottiene dividendo il conteggio per il numero totale di fotografie.</p>
-          <div class="eq">Ω(k) = N! / [k! (N − k)!]<br>P(K = k) = Ω(k) / 2<sup>N</sup></div>
-          <p>Il segno fattoriale indica il prodotto degli interi da 1 al numero dato, con 0! = 1. Per venti magneti si sommano le probabilità delle letture da otto a dodici incluse. La banda ha la stessa larghezza relativa per tutti e tre i banchi.</p>
-        </details>
         <h3>Un campo esterno e due livelli di energia</h3>
         <p>Possiamo rendere diseguali le probabilità in maniera assai precisa. Applichiamo un campo che renda energeticamente più costoso l’orientamento verso l’alto e teniamo il sistema a contatto con un grande corpo alla temperatura assoluta <i>T</i>. Chiamiamo <i>ε</i> la differenza di energia fra i due orientamenti. All’equilibrio termico il rapporto fra la probabilità del livello superiore e quella del livello inferiore vale <i>e<sup>−ε/(k<sub>B</sub>T)</sup></i>.</p>
         {{figura:livelli}}
         <p>Scegliendo il campo in modo che questo rapporto valga un terzo, a un orientamento verso l’alto ne corrispondono in media tre verso il basso. La probabilità del primo vale così un quarto. Un telegrafista che riferisca l’orientamento di un solo magnete riceve ora dalla fisica proprio il dato che per le stazioni meteorologiche avevamo dovuto supporre, la probabilità dei due simboli.</p>
-        <details id="distribuzione-canonica-principio" data-depth="3"><summary>La distribuzione canonica e il principio di Jaynes</summary>
-          <p>Nel 1957 Edwin T. Jaynes rilesse questo problema come un’inferenza a partire da informazioni parziali. Per un insieme finito di microstati con uguale peso a priori, supponiamo note le energie <i>Eᵢ</i> e il loro valore medio <i>U</i>. Fra le distribuzioni che rispettano quel vincolo e la normalizzazione cerchiamo quella di massima entropia. In unità naturali la funzione da rendere stazionaria è</p>
-          <div class="eq">−∑ᵢ pᵢ ln pᵢ − α(∑ᵢ pᵢ − 1) − β(∑ᵢ pᵢ Eᵢ − U)</div>
-          <p>Ponendo a zero la derivata rispetto a ciascun <i>pᵢ</i> si trova <i>ln pᵢ = −1 − α − βEᵢ</i>. La normalizzazione fissa il fattore comune e la concavità dell’entropia garantisce il massimo per una soluzione interna.</p>
-          <div class="eq">pᵢ = e<sup>−βEᵢ</sup> / Z &nbsp;·&nbsp; Z = ∑ⱼ e<sup>−βEⱼ</sup></div>
-          <p>La somma <i>Z</i> prende il nome di funzione di partizione. Nel caso canonico la termodinamica identifica <i>β</i> con 1/(<i>k<sub>B</sub>T</i>). Per i livelli 0 ed ε con <i>βε = ln 3</i> si ha <i>Z = 1 + ⅓</i>. La stessa normalizzazione compare nella <a href="../strati/#softmax">softmax</a> di una rete quando ai valori <i>−βEᵢ</i> si sostituiscono i punteggi prodotti dalla rete. L’interpretazione fisica dei due livelli richiede le ipotesi di equilibrio appena enunciate.</p>
-        </details>
+        {{trattazione:equilibrio}}
       </section>
       <section id="laboratorio">
         <h2>Dalla legge di probabilità al diario</h2>
         <p>Sull’altopiano di Vesper-3 piove in media un giorno su quattro. Il bollettino di questa stazione ha la stessa distribuzione della freccia sottoposta al campo dell’esempio precedente. A ogni pioggia spettano due bit, a ogni giornata serena log₂(4/3) ≈ 0,415 bit. Moltiplicando per le rispettive probabilità si ottengono circa 0,811 bit per osservazione. Il valore è comune ai due esperimenti pur essendo assai diverse le ragioni che determinano le probabilità.</p>
         <p>Nei piani di popolamento dei Mondi Interni, la Direzione delle Acque aveva assegnato a Vesper-3, per ogni diecimila giorni, duemilacinquecento giornate di pioggia. La cifra passò di piano in piano, e se ne fecero forti i coloni che reclamavano una riduzione dei canoni nelle annate asciutte. Nel calcolo della Direzione si era moltiplicata la probabilità di un quarto per il numero dei giorni. La cifra così ottenuta esprimeva una media su molte storie possibili della colonia. Di quelle storie, gli abitanti di Vesper-3 ne vivevano una sola.</p>
+        {{trattazione:laboratorio}}
         <figure class="panel" id="weather">
           <div class="strip">L’incertezza prima del messaggio</div>
           <div class="pad js">
@@ -286,11 +248,6 @@
         </figure>
         <p class="js transfer"><button id="take-diary">Porta il diario nella macchina</button> <span id="copy-label">Copia le osservazioni già raccolte.</span></p>
         <p>Con la regolazione di Nereide-7 si può prevedere l’intero andamento del tracciato senza conoscere una sola delle estrazioni, dato che ogni giornata costa un bit. A Helion-9, finché dura il bel tempo, la linea rimane vicina allo zero. La prima pioggia produce un salto tanto più vistoso quanto più breve è il diario che la precede. Dopo trenta giorni la probabilità di avere ancora il registro interamente asciutto è quasi tre su quattro. Questo fatto suggerisce un modo economico di spedirlo.</p>
-        <details id="fluttuazioni-media-osservata" data-depth="2" open><summary>Le fluttuazioni della media osservata</summary>
-          <p>Con due giorni di sole e uno di pioggia a Vesper-3 si ottiene una media di (0,415 + 0,415 + 2)/3 ≈ 0,943 bit. Se <i>r</i> è la frazione di giorni piovosi e <i>p</i> la probabilità di pioggia, la media osservata si può scrivere</p>
-          <div class="eq">−r log₂ p − (1 − r) log₂(1 − p)</div>
-          <p>Per 0 &lt; p &lt; 1, con prove indipendenti e la stessa legge ogni giorno, la legge dei grandi numeri assicura che <i>r</i> converge a <i>p</i> quasi certamente. La media converge quindi a <i>H₂(p)</i>. Durante questo avvicinamento uno scarto può anche aumentare per un tratto.</p>
-        </details>
       </section>
       <section id="compressione">
         <h2>La spedizione del registro</h2>
@@ -316,16 +273,7 @@
         <div class="eq">L = 1 + 30 (1 − 0,99<sup>30</sup>) ≈ 8,809 bit</div>
         {{figura:archivio}}
         <p>In media spendiamo circa 0,294 bit al giorno. L’entropia giornaliera di Helion-9 era appena 0,0808 bit. Il margine rimasto dipende in parte dall’aver trattato allo stesso modo un mese con una sola pioggia e un mese con trenta temporali, eventi le cui probabilità differiscono enormemente. Nel <a href="../compressione/">capitolo sulla compressione</a> si vedrà come assegnare lunghezze diverse anche a questi registri.</p>
-        <details id="limite-lunghezza-media" data-depth="3"><summary>Un limite per la lunghezza media</summary>
-          <p>Per una sorgente discreta finita con simboli indipendenti e identicamente distribuiti, la sorpresa di un blocco di <i>n</i> simboli è la somma delle singole sorprese. La sua media è dunque <i>nH(X)</i>. Se <i>Lₙ</i> è la minima lunghezza media di un codice binario a prefisso per il blocco, vale</p>
-          <div class="eq">H(X) ≤ Lₙ / n &lt; H(X) + 1/n</div>
-          <p>Per il limite superiore basta arrotondare per eccesso le sorprese dei blocchi di probabilità positiva. La somma dei termini 2<sup>−lunghezza</sup> è allora al più uno, condizione che per il teorema di Kraft permette di costruire il codice. Si è aggiunto meno di un bit per blocco. Per il limite inferiore, normalizzando quegli stessi termini di un qualsiasi codice a prefisso si ottiene una distribuzione sulla quale applicare la <a href="#modelli">disuguaglianza di Gibbs</a>.</p>
-        </details>
-        <details id="diari-tipici" data-depth="3"><summary>I diari tipici</summary>
-          <p>Si considerino mille giorni di Helion-9. Il più probabile dei diari è quello interamente sereno. La sua probabilità, 0,99<sup>1000</sup>, è di circa una su ventitremila, e in un archivio di diari millenari lo si incontrerebbe assai di rado. Un particolare diario con dieci piogge è molto meno probabile, ma di diari siffatti ve ne sono circa 2<sup>77,8</sup>.</p>
-          <div class="eq">−1000 log₂ 0,99 ≈ 14,5 bit<br>−10 log₂ 0,01 − 990 log₂ 0,99 ≈ 80,8 bit</div>
-          <p>La seconda sorpresa coincide con l’entropia dei mille giorni. I diari che contengono da quattro a sedici piogge raccolgono, tutti insieme, il 96,4% della probabilità. Una successione si dice <strong>tipica</strong> quando la sua sorpresa per simbolo è vicina all’entropia. Al crescere della lunghezza le successioni tipiche finiscono per raccogliere quasi tutta la probabilità (<a href="{{fonte:mackay}}">MacKay, § 4.4</a>). Un archivista può dunque numerare queste soltanto e trascrivere per esteso le altre. Se i blocchi sono abbastanza lunghi, la spesa media per giorno si avvicina all’entropia.</p>
-        </details>
+        {{trattazione:compressione}}
         <h3>Una sorgente che ricorda il giorno precedente</h3>
         <p>Una stazione che alternasse rigorosamente sole e pioggia dopo aver scelto a sorte il primo giorno avrebbe, per ciascuna data considerata isolatamente, le probabilità di Nereide-7. Tuttavia basterebbe comunicare il primo esito a chi conoscesse la regola per consentirgli di compilare il registro di tutto l’anno.</p>
         <figure class="panel" id="ordine">
@@ -347,6 +295,7 @@
         <p>Su cento trasmissioni, per un errore medio del dieci per cento, ci attendiamo che dei cinquanta uni inviati ne arrivino quarantacinque e che cinque zeri si trasformino in uni. Fra i cinquanta uni ricevuti, quarantacinque provengono quindi da un uno e cinque da uno zero. Chi legge un uno ha ancora un’incertezza di <i>H₂(0,1)</i> bit sull’originale. La scrittura <i>P(X = 1 ∣ Y = 1)</i> esprime la probabilità che sia stato inviato un uno, sapendo che si è ricevuto un uno. Fra i bollettini appena contati essa vale 45/50, cioè il 90%. Per lo zero il ragionamento è simmetrico.</p>
         <p>Come nel calcolo delle fotografie compatibili con una lettura, sottraendo dall’incertezza iniziale quella che rimane in media dopo la ricezione, si ottiene l’<strong>informazione mutua</strong> fra il segnale inviato e quello ricevuto. Nel caso particolare di Nereide-7 la sorgente è equiprobabile e il canale è simmetrico, perciò</p>
         <div class="eq">I(X; Y) = H(X) − H(X ∣ Y) = 1 − H₂(δ)</div>
+        {{trattazione:canale}}
         <figure class="panel" id="ricevitore">
           <div class="strip">Il ricevitore di Nereide-7</div>
           <div class="pad">
@@ -360,10 +309,6 @@
           <figcaption>La barra rappresenta il bit di incertezza iniziale. La parte azzurra misura la riduzione media dovuta alla lettura, quella ocra ciò che resta da stabilire sull’originale.</figcaption>
         </figure>
         <p>All’estremo destro della scala il ricevitore inverte tutte le cifre. Chi conosce il guasto ripristina il testo con una seconda inversione e recupera un bit intero per simbolo. La perdita completa si ha a metà corsa, quando ogni cifra ricevuta ha uguale probabilità di provenire da uno zero o da un uno. In tutte e tre le situazioni, linea integra, inversione casuale a metà e inversione certa, il registro di arrivo contiene in media altrettanti zeri che uni. A distinguerle è la relazione fra i due registri.</p>
-        <details id="informazione-mutua-capacita" data-depth="3"><summary>Dall’informazione mutua alla capacità</summary>
-          <p>Per un canale senza memoria la capacità <i>C</i> è il massimo di <i>I(X; Y)</i> al variare della distribuzione d’ingresso. Invertendo i ruoli di <i>X</i> e <i>Y</i> nella formula si ottiene <i>H(Y) − H(Y ∣ X)</i>. A ingresso noto l’incertezza riguarda soltanto l’inversione, quindi <i>H(Y ∣ X) = H₂(δ)</i>. Il primo termine non può superare un bit e lo raggiunge per ingressi equiprobabili. In questo caso il valore misurato a Nereide-7 è dunque anche la capacità, in bit per uso del canale.</p>
-          <p>Per Helion-9 l’ingresso grezzo è sbilanciato. L’uscita vale uno con probabilità <i>0,01(1 − δ) + 0,99δ</i>. Con <i>δ = 0,1</i> la differenza <i>H₂(0,108) − H₂(0,1)</i> è circa 0,025 bit per uso. Il <a href="../comunicazione/">capitolo sulla comunicazione</a> riprenderà la distinzione fra comprimere alla sorgente e aggiungere ridondanza per proteggere il segnale.</p>
-        </details>
       </section>
       <section id="modelli">
         <h2>Il prezzo di una previsione</h2>
@@ -399,22 +344,14 @@
           <p class="gloss" aria-live="polite">Seleziona un termine per scoprire che ruolo hanno il clima e il modello.</p>
         </div>
         <p>Con la legge corretta Kade spende in media <i>H(P)</i>. L’eccedenza del costo atteso di Nyx su questa cifra, circa 0,919 bit al giorno, misura la conseguenza di aver usato il modello di Nereide-7 per descrivere Helion-9. Per due distribuzioni qualsiasi, questa eccedenza si chiama <strong>divergenza di Kullback e Leibler</strong> e si indica con <i>KL(P ∥ Q)</i>. L’ordine delle distribuzioni importa, poiché cambiare il clima sul quale si giudica una previsione cambia i pesi della media.</p>
-        <details id="costo-risparmiare" data-depth="2" open><summary>Il costo che si può risparmiare</summary>
-          <p>Sottraendo le due medie termine a termine, il costo in eccesso per l’esito <i>x</i> è log₂ P(x) − log₂ Q(x). La media di questa differenza dà</p>
-          <div class="eq">KL(P ∥ Q) = ∑<sub>x</sub> P(x) log₂ [P(x) / Q(x)]<br>H(P,Q) = H(P) + KL(P ∥ Q)</div>
-          <p>Una singola differenza può avere segno negativo, come accadde il primo giorno a Nyx. La media presa rispetto a <i>P</i> è sempre maggiore o uguale a zero. La conclusione riguarda il costo atteso, anche quando il diario a disposizione è troppo breve per metterlo in evidenza.</p>
-        </details>
-        <details id="disuguaglianza-gibbs-limite" data-depth="3"><summary>La disuguaglianza di Gibbs e il limite dei codici</summary>
-          <p>Sugli esiti con <i>P(x) &gt; 0</i> supponiamo anche <i>Q(x) &gt; 0</i>, altrimenti la divergenza è infinita. La curva del logaritmo naturale giace al di sotto della sua tangente in 1. Sostituendo <i>u = Q(x)/P(x)</i> nella disuguaglianza <i>ln u ≤ u − 1</i> e moltiplicando per <i>P(x)</i>, si trova per somma</p>
-          <div class="eq">−ln(2) KL(P ∥ Q) ≤ ∑<sub>x:P(x)&gt;0</sub> Q(x) − 1 ≤ 0</div>
-          <p>Dividendo per la quantità negativa −ln 2 si ottiene la tesi, con uguaglianza soltanto per <i>P = Q</i>. Per completare la dimostrazione lasciata in sospeso, indichiamo con <i>ℓ(x)</i> le lunghezze di un codice a prefisso, con <i>A = ∑ₓ 2<sup>−ℓ(x)</sup> ≤ 1</i> la somma di Kraft e con <i>Q(x) = 2<sup>−ℓ(x)</sup>/A</i> i pesi normalizzati. Allora la lunghezza media è <i>H(P,Q) − log₂ A ≥ H(P)</i>. Basta prendere come esiti i blocchi di <i>n</i> simboli per ritrovare il limite inferiore.</p>
-        </details>
+        {{trattazione:modelli}}
       </section>
       <section id="macchina">
         <h2>Imparare da un registro incompleto</h2>
         <p>Kade godeva di un vantaggio che di rado si concede a un programma di apprendimento. Conosceva la legge che avrebbe prodotto anche i bollettini futuri. Alla nostra macchina diamo soltanto <i>n</i> pagine del registro, sulle quali compaiono <i>k</i> piogge. La frazione <i>r = k/n</i> è il dato disponibile e <i>q</i> la probabilità che la macchina si propone di assegnare alla pioggia. Il valore vero <i>p</i> resta a disposizione del lettore per giudicare l’esperimento.</p>
         <p>Per una prima prova si può scegliere il diario di Vesper-3, con una pioggia su quattro giorni, e una stima iniziale del 50%. Nel corso di un giro la macchina legge i dati, valuta il costo, calcola in quale direzione convenga muovere il suo unico peso e propone una correzione. Il comando <strong>Applica</strong> permette di distinguere la proposta dalla modifica effettiva del peso.</p>
         {{figura:correzione}}
+        {{trattazione:macchina}}
         <figure class="panel" id="predictor">
           <div class="strip">Macchina dell’inferenza <span class="position" id="phase">Fase 1 di 6</span></div>
           <div class="machine-top js">
@@ -457,16 +394,6 @@
         <p>Nel breve diario di Helion-9 che contiene una pioggia su dieci giorni, la frequenza della pioggia è dieci volte maggiore della probabilità che l’ha prodotta. Facciamo partire il modello proprio dall’1%, ossia dalla previsione esatta. Al primo aggiornamento la stima cresce. Il costo sul diario diminuisce, mentre aumenta il costo che ci attendiamo su nuove giornate dello stesso clima.</p>
         <p class="js transfer"><button id="anomaly">Imposta questa prova</button> <span>Helion-9 · Un temporale in 10 giorni · Stima iniziale 1%</span></p>
         <p>Il vantaggio di disporre di un clima artificiale è che possiamo calcolare direttamente entrambe le medie. Di fronte a registri veri si riservano osservazioni indipendenti per valutare la capacità di <strong>generalizzare</strong> e si tiene separata la prova finale dai dati sui quali si sono scelte le regolazioni del modello.</p>
-        <details id="criterio-apprendimento" data-depth="2" open><summary>Il criterio di apprendimento</summary>
-          <p>Raggruppando le <i>k</i> pagine di pioggia e le <i>n − k</i> di sole e dividendo il costo per <i>n</i> si ottiene la perdita media sul campione.</p>
-          <div class="eq">L(q) = −r log₂ q − (1 − r) log₂(1 − q)</div>
-          <p>Il modello indipendente assegna alla particolare sequenza osservata probabilità <i>q<sup>k</sup>(1 − q)<sup>n−k</sup></i>. Il suo logaritmo in base due è <i>−nL(q)</i>. Di conseguenza minimizzare il costo del registro equivale a massimizzare la verosimiglianza dei dati. Per 0 &lt; r &lt; 1 il minimo si ha in <i>q = r</i>.</p>
-        </details>
-        <details id="peso-derivata-distribuzione" data-depth="3"><summary>Un peso, una derivata e una distribuzione a due livelli</summary>
-          <p>Usiamo come peso il logaritmo naturale del rapporto fra le probabilità dei due esiti, <i>w = ln[q/(1 − q)]</i>. Risolvendo rispetto a <i>q</i> si ottiene la sigmoide <i>q = 1/(1 + e<sup>−w</sup>)</i>. Nel sistema a due livelli il medesimo rapporto dava <i>w = −βε</i>. Qui il peso viene stimato dalle osservazioni.</p>
-          <div class="eq">dL/dq = (q − r) / [q(1 − q) ln 2]<br>dq/dw = q(1 − q)<br>dL/dw = (q − r) / ln 2</div>
-          <p>Il prodotto delle prime due derivate dà la terza. Il fattore 1/ln 2 compare perché la perdita è in bit. Con passo unitario sottraiamo la derivata al peso. Per <i>r = ¼</i> e <i>w = 0</i> la derivata vale circa 0,361, il nuovo peso circa −0,361 e la previsione passa da 50% a 41,08%. Se il campione contiene soltanto sole, la sigmoide può avvicinarsi a zero quanto si vuole senza raggiungerlo con un peso finito.</p>
-        </details>
       </section>
       <section id="parole">
         <h2>Il costo di una parola</h2>
@@ -474,6 +401,7 @@
         {{figura:caratteri}}
         <p>Il <a href="../gpt/#banco">piccolo modello linguistico</a> del libro dispone di ventisei unità, dette <i>token</i>. Il verbo «abbaia» ne occupa una. Tenendo fermo il verbo osservato e cambiando «il cane» in «i cani» si può misurare quanto la previsione dipenda dal soggetto. Il modello assegna ad «abbaia» rispettivamente circa il 97,08% e lo 0,20%. Per calcolare i costi della tavola si usano le probabilità prima dell’arrotondamento.</p>
         {{figura:accordo}}
+        {{trattazione:parole}}
         <figure class="panel" id="verbo">
           <div class="strip">Lo stesso misuratore di sorpresa <span class="position">26 token</span></div>
           <div class="pad">
@@ -492,11 +420,6 @@
           <figcaption>Le barre mostrano le probabilità del piccolo GPT prima del campionamento. Il modello è stato addestrato su 28 frasi costruite per il corso. Puoi ispezionare i pesi e i testi nel <a href="../gpt/#banco">banco del piccolo GPT</a>.</figcaption>
         </figure>
         <p>Prolungando l’inciso fino a «il cane dei vicini del vicino», il soggetto resta singolare. Il modello, tuttavia, assegna la probabilità maggiore al punto fermo. L’apparente sicurezza della prima previsione andava dunque riferita a una particolare famiglia di frasi, simili a quelle del piccolo corpus di addestramento.</p>
-        <details id="regola-catena" data-depth="2" open><summary>La regola della catena</summary>
-          <p>Il segno verticale si legge «dato». La probabilità di due simboli consecutivi è quella del primo moltiplicata per quella del secondo dato il primo. La relazione rimane valida in presenza di dipendenza.</p>
-          <div class="eq">Q(a,b) = Q(a) Q(b ∣ a)<br>−log₂ Q(a,b) = −log₂ Q(a) − log₂ Q(b ∣ a)</div>
-          <p>Applicando la regola a ogni nuova parola si ottiene il costo dell’intera sequenza. Dividendo per il numero dei token valutati si ricava la perdita media <i>b</i> in bit per token. La perplessità <i>2<sup>b</sup></i> è il numero di alternative equiprobabili che darebbero lo stesso costo medio. Per confrontare due modelli occorrono lo stesso testo di prova e unità di conteggio confrontabili.</p>
-        </details>
         <p>Il linguaggio dei bollettini di Eidra era assai più povero di quello di queste frasi. Eppure anche nel suo piccolo repertorio vi era una distinzione di cui i progettisti di Mneme si erano accorti troppo tardi. Si poteva prevedere con grande precisione la spesa media di un secolo d’osservazioni e aver perduto la possibilità di dire che cosa fosse accaduto in un certo giorno di quel secolo.</p>
       </section>
       <section id="nastro">
@@ -522,6 +445,7 @@
         <p>Il nastro recava 01011. All’inizio della giornata erano dunque trascorsi 8 + 2 + 1 = 11 giorni interi. A Helion-9 era piovuto il dodicesimo giorno, e il custode aveva sollevato la paratoia la mattina seguente. La vecchia apertura era dunque conforme al patto. Per ottenere l’acqua a una data fissa, i delegati delle serre avrebbero dovuto negoziare una clausola nuova.</p>
         <p>Nei verbali di quell’anno è trascritto il dispaccio per intero. Il segretario, cui sarebbero bastate le prime tre cifre, volle che vi figurassero anche le ultime due. Alla copia destinata alle scuole delle serre è unita la pianta del canale con l’indicazione del punto dal quale si usava mettere in acqua le barche di carta.</p>
         <p>La conclusione del Consiglio presuppone che il datario funzionasse a dovere. Se il contatto scattava talvolta per la condensa, anche una lettura impeccabile del nastro lasciava un dubbio sulla pioggia. Risalire dall’indicazione dello strumento al fenomeno che può averla prodotta è il problema dell’<a href="../inferenza/">inferenza</a> che incontreremo nel prossimo capitolo.</p>
+        {{trattazione:nastro}}
       </section>
       {{teoria}}
       <section id="verifica">

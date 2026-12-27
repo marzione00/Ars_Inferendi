@@ -1164,6 +1164,107 @@ if (written.includes('inferenza')) {
     q(50 * (first.wrong + second.wrong), 1);
   }
 }
+// Informazione: calore, domande, magneti, diari, nastro.
+if (written.includes('informazione')) {
+  const q = (...args) => quote('informazione', ...args);
+  const H = (p) => (p % 1 ? -p * Math.log2(p) - (1 - p) * Math.log2(1 - p) : 0);
+  const D = (p, r) => p * Math.log2(p / r) + (1 - p) * Math.log2((1 - p) / (1 - r));
+  const choose = (n, k) => range(k).reduce((x, i) => (x * (n - i)) / (i + 1), 1);
+  const sum = (values) => values.reduce((a, b) => a + b, 0);
+  q(12 / 400, 2);
+  q(12 / 300, 2);
+  q(12 / 300 - 12 / 400, 2);
+  near(300 * (12 / 300 - 12 / 400), 12 * (1 - 300 / 400), 1e-12);
+  // Media minima delle domande: formula e ricerca esaustiva del costo ottimo.
+  const best = [0, 0];
+  for (let m = 2; m <= 64; m++)
+    best[m] = m + Math.min(...range(m - 1).map((i) => best[i + 1] + best[m - i - 1]));
+  for (let m = 1; m <= 64; m++) {
+    const k = Math.floor(Math.log2(m));
+    near(best[m] / m, k + (2 * (m - 2 ** k)) / m, 1e-12);
+  }
+  q(best[6] / 6, 3);
+  q(Math.log2(6), 3);
+  q(Math.log2(100), 3);
+  q(Math.log2(200), 3);
+  q(H(0.25), 3);
+  q(H(0.01), 4);
+  // Letture dei quattro magneti.
+  const readings = [1, 4, 6, 4, 1].map((x) => x / 16);
+  q(-sum(readings.map((p) => p * Math.log2(p))), 3);
+  q((8 / 16) * 2 + (6 / 16) * Math.log2(6), 3);
+  q(1.380649 * Math.LN2 * 10, 2);
+  const inside = sum(range(101).map((k) => (k > 40 && k < 60 ? choose(100, k) : 0)));
+  q(100 * (1 - inside / 2 ** 100), 1);
+  near(1 / (1 + 1 / 3), 3 / 4, 1e-12);
+  // Entropia canonica: derivata uguale a beta, massimo a temperature uguali.
+  const levels = [0, 1, 2.5];
+  const state = (beta) => {
+    const w = levels.map((e) => Math.exp(-beta * e)),
+      z = sum(w),
+      u = sum(w.map((x, i) => (x * levels[i]) / z));
+    return { u, s: beta * u + Math.log(z) };
+  };
+  for (const beta of [0.2, 0.7, 1.4]) {
+    const a = state(beta - 1e-4),
+      b = state(beta + 1e-4);
+    near((b.s - a.s) / (b.u - a.u), beta, 1e-6);
+    assert.ok(b.u < a.u);
+  }
+  // Varianza della sorpresa e diari tipici.
+  const v = 0.01 * 0.99 * Math.log2(99) ** 2;
+  q(v, 3);
+  q(Math.sqrt(v / 100), 3);
+  q(Math.sqrt(v / 36525), 4);
+  const bits = (k) => -(k * Math.log2(0.01) + (1000 - k) * Math.log2(0.99));
+  const typical = range(1001).filter((k) => Math.abs(bits(k) / 1000 - H(0.01)) < 0.04);
+  assert.deepEqual([typical[0], typical.at(-1)], [4, 16]);
+  q(100 * sum(typical.map((k) => choose(1000, k) * 2 ** -bits(k))), 1);
+  q(Math.log2(sum(typical.map((k) => choose(1000, k)))), 0);
+  near(1 / 0.99 ** 1000, 23000, 500);
+  q(bits(0), 1);
+  q(bits(10), 1);
+  q(Math.log2(choose(1000, 10)), 1);
+  q(30 * H(0.01), 3);
+  q(1 + 30 * (1 - 0.99 ** 30), 3);
+  // Linea rumorosa, previsioni e macchina.
+  q(1 - H(0.1), 3);
+  q(0.01 * 0.9 + 0.99 * 0.1, 3);
+  q(H(0.108) - H(0.1), 3);
+  q(D(0.01, 0.5), 3);
+  q(D(0.5, 0.01), 3);
+  const cost = (r, p) => -r * Math.log2(p) - (1 - r) * Math.log2(1 - p);
+  const step = (p, r) => {
+    const w = Math.log(p / (1 - p)) - (p - r) / Math.LN2;
+    return [w, 1 / (1 + Math.exp(-w))];
+  };
+  q(-step(0.5, 0.25)[0], 3);
+  q(100 * step(0.5, 0.25)[1], 2);
+  const moved = step(0.01, 0.1)[1];
+  q(100 * moved, 2);
+  q(cost(0.1, 0.01), 3);
+  q(cost(0.1, moved), 3);
+  q(cost(0.01, 0.01), 5);
+  q(cost(0.01, moved), 5);
+  q(cost(0.01, 0.1), 3);
+  q(-Math.log2(0.9708), 2);
+  // Nastro: cifre lette prima che la risposta sia decisa.
+  const reading = range(30).map((day) => {
+    const digits = (x) => x.toString(2).padStart(5, '0');
+    return range(5).find((i) => {
+      const left = range(30).filter((x) => digits(x).startsWith(digits(day).slice(0, i + 1)));
+      return new Set(left.map((x) => x < 12)).size === 1;
+    });
+  });
+  assert.deepEqual(
+    [0, 1, 2].map((i) => reading.filter((x) => x === i).length),
+    [14, 8, 8],
+  );
+  q(sum(reading.map((i) => i + 1)) / 30, 1);
+  q(Math.log2(30), 3);
+  q(Math.log2(30 / 4), 3);
+  q(H(0.4), 3);
+}
 function factorial(n) {
   return n ? n * factorial(n - 1) : 1;
 }
