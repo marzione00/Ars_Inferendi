@@ -130,6 +130,14 @@ The odds are $e^{z_i}$ divided by the sum of the other exponentials, which does 
 
 Starting from three equiprobable entries the odds of “abbaia” are one half. If the score increases by $\ln 2$ they become one and the probability one half, with a cost of one bit; if it increases by one the odds become $e/2$, the probability 0.576 and the cost 0.796 bits. The second part of the proposition also points to a limit. If a synonym of “abbaia” is added to the vocabulary, it takes probability away from all the entries in the same proportion, while it would be reasonable for it to take it above all from “abbaia”; it is for the preceding layers to modify the scores so that this happens.
 
+:::esempio{#manopole-dispacci} How many knobs for the dispatches
+A trigram model with ten entries has a hundred contexts, and nine free probabilities for each. This makes 900 numbers, and only a small part of them is observed in the four dispatches. A network that reads two words with rows of two coordinates, combines them in three hidden units and gives a score to every entry has far fewer.
+
+<div class="sheet"><table><thead><tr><th scope="col">Part</th><th scope="col">Calculation</th><th scope="col">Numbers</th></tr></thead><tbody><tr><th scope="row">Table of rows</th><td>$10 \cdot 2$</td><td>20</td></tr><tr><th scope="row">Hidden layer</th><td>$4 \cdot 3 + 3$</td><td>15</td></tr><tr><th scope="row">Scores</th><td>$3 \cdot 10 + 10$</td><td>40</td></tr><tr><th scope="row">Total</th><td>$20 + 15 + 40$</td><td>75</td></tr></tbody></table></div>
+
+The saving has a price. Seventy-five numbers cannot describe an arbitrary choice of nine hundred.
+:::
+
 # ottimizzatore
 
 ### The noise of a sample
@@ -160,6 +168,14 @@ starting from zero, and move the weight by $-\eta\, \hat{m}_t / (\sqrt{\hat{s}_t
 
 The divisors correct the start from zero. If the slopes were all equal to $g$, the first of (@medie-adam) would give $m_t = (1 - \beta_1^t) g$, and the correction returns $g$ ([Murphy I, § 8.4.6.3]({{fonte:murphy1}})). Neglecting $\epsilon$, the displacement does not change if all the slopes of a weight are multiplied by a positive constant, because numerator and denominator are multiplied in the same way. At the first step it is exactly $\eta$, with the sign opposite to that of the slope. The method therefore adapts the length of the step to each weight, and the choice of $\eta$ is left to the programmer.
 
+:::esempio{#numeri-tre-correzioni} The numbers of the three corrections
+For an answer $y$, zero or one, the slope of the cost in bits is $(q - y)/\ln 2$. For the batch $y$ is replaced by the mean of the answers. The rate is 0.2.
+
+<div class="sheet"><table><thead><tr><th scope="col">Correction</th><th scope="col">Slope</th><th scope="col">New weight</th><th scope="col">Mean cost</th></tr></thead><tbody><tr><th scope="row">First yes</th><td>−0.7213</td><td>0.1443</td><td>0.952</td></tr><tr><th scope="row">First no</th><td>0.7213</td><td>−0.1443</td><td>1.056</td></tr><tr><th scope="row">Batch</th><td>−0.3607</td><td>0.0721</td><td>0.975</td></tr><tr><th scope="row">Adam</th><td>−0.3607</td><td>0.2000</td><td>0.935</td></tr></tbody></table></div>
+
+The minimum is reached when the probability announced is 3/4, with $w = \ln 3 \approx 1.099$. The cost is then 0.811 bits, the entropy of the answers, and no correction can go below it.
+:::
+
 # vettori
 
 ### What the rows learn
@@ -187,3 +203,11 @@ If the coordinates were as many as the entries, the minimum of the cost would be
 $$\mathbf{v}_n \cdot \mathbf{u}_c = \ln P(c ∣ n) + a_n,$$ {#fattorizzazione}
 
 where $a_n$ is an arbitrary constant for every noun. The rows learnt therefore carry out a decomposition of the table of the logarithms of the probabilities into a product of two tables. With few coordinates (@fattorizzazione) can be satisfied only approximately, and the approximation is the source of the credit between words: the table of low rank cannot reproduce the irregularities of every row, and completes those that are poor in data with the shape of the others. The link with the singular value decomposition, and with the pointwise information between word and context, is discussed in [Murphy I (§ 20.5.5)]({{fonte:murphy1}}).
+
+### What a coordinate means
+
+:::definizione{#significa-coordinata} Local and distributed encoding
+An encoding is local when every entry has a box of its own, distributed when every entry occupies all the coordinates and every coordinate serves all the entries.
+:::
+
+The distinction is found in [Floreano and Mattiussi (§ 3.5)]({{fonte:floreano}}). In the rows that are learnt it would be imprudent to read “animal” in the first coordinate and “barks” in the second. If the rows of the nouns and those of the verbs are rotated together the products stay the same, and with them all the predictions. The meaning lies in the relative positions, and these depend on the data and on the starting point.

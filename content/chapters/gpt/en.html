@@ -80,11 +80,6 @@
           <figcaption>In the test sentence “del” costs 3.224 bits and “vicino” 4.186, since other complements were possible. The verb costs 0.043. <a href="../#bersagli">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:bersagli}}
-        <details id="costo-frase" data-depth="2" open><summary>The cost of a sentence</summary>
-          <p>The probability of the sentence is the product of the probabilities of its words, each given those that come before it. The logarithm turns it into a sum.</p>
-          <div class="formula-box"><div class="eq">L = −∑ₜ log₂ <button type="button" data-term="Probability given to word t after reading those before it.">Q(xₜ ∣ x₁,…,xₜ₋₁)</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
-          <p>The final full stop is counted, the beginning is not. To compare two machines the total is divided by the number of words, the lexicon being the same.</p>
-        </details>
       </section>
       <section id="calcolo">
         <h2>From place and word to a score</h2>
@@ -98,15 +93,6 @@
           <figcaption>After “il cane del vicino” the 32 contributions to “abbaia” add up to 7.028. With softmax they become a probability of 97.08%. <a href="../#forward">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:forward}}
-        <details id="ricostruire-punteggio-abbaia" data-depth="3"><summary>Reconstructing the score of “abbaia”</summary>
-          <p>The first final coordinate is 1.98028, and the weight that joins it to “abbaia” 0.43854. Their product, 0.86844, is the first of the 32 terms.</p>
-          <div class="eq">z = ∑ᵢ hᵢ Uᵢ,₄ ≈ 7.02793</div>
-          <p>The exponential is about 1,127.69, the sum of the exponentials of all the entries 1,161.65. The quotient is 0.97077, and the cost 0.043 bits. The numbers can be read in the <a href="#banco">panel</a>.</p>
-        </details>
-        <details id="contare-pesi" data-depth="3"><summary>Counting the weights</summary>
-          <p>The tables of the words, the places and the output have 26, 16 and 26 rows or columns of 32 numbers. Every block has four square tables for attention and two rectangular ones for the inner network.</p>
-          <div class="eq">32(26 + 16 + 26) = 2,176<br>4 · 32² + 2 · 32 · 64 = 8,192<br>2,176 + 2 · 8,192 = 18,560</div>
-        </details>
       </section>
       <section id="allenamento">
         <h2>A hundred and twenty corrections</h2>
@@ -137,9 +123,6 @@
         <p>The length of the last segment is the probability of the whole sentence. To indicate it one needs as many binary digits as the bits of its cost, rounded up, plus one. The first sentence costs 9.929 bits and is sent with 11 digits. The four together require 43. In characters of eight digits they took up 912, and 120 when five digits were written for each of the twenty-four words, full stops included.</p>
         {{figura:bolletta}}
         <p>The better the machine predicts the less is sent, and the calculation of prediction is the same as that of compression. Lowering the mean cost of a word by one bit removes one digit from the line for every word of the dispatch.</p>
-        <details id="prezzo-macchina" data-depth="2" open><summary>The price of the machine</summary>
-          <p>The twin has to be sent too. At 16 digits per weight the tables take up 296,960, while the twenty-eight sentences of the register, written with equal digits for all the entries, would take up 766. On the test sentences the machine saves on average 3.122 bits per word compared with that writing, and the cost of the tables is recovered after about 95,100 words. This is the criterion of the <a href="../compressione/#regola">shortest description</a>. For a register of a few sentences it is better to send the register.</p>
-        </details>
         {{trattazione:gemello}}
       </section>
       <section id="scelta">

@@ -9,33 +9,19 @@ import { entries } from '../glossario/voci.mjs';
 import { treatise } from './trattazione.mjs';
 
 const plain = (html) => html.replace(/<[^>]+>/g, '').trim();
-/** Sezioni e riquadri di calcolo di un manoscritto, nell'ordine di lettura. */
+/** Sezioni di un manoscritto ed enunciati della sua trattazione, nell'ordine di lettura. */
 function outline(path, lang) {
   const html = readFileSync(`content/chapters/${path}/${lang}.html`, 'utf8');
   const heads = [
     ...html.matchAll(/<section id="([a-z0-9-]+)"[^>]*>\s*<h2[^>]*>([^]*?)<\/h2>/g),
   ].map(({ 1: id, 2: title, index }) => ({ id, title: plain(title), index }));
   const inside = (index) => heads.findLast((head) => head.index < index);
-  const boxes = [
-    ...html.matchAll(
-      /<details id="([a-z0-9-]+)" data-depth="(\d)"[^>]*>\s*<summary>([^]*?)<\/summary>/g,
-    ),
-  ].map(({ 1: id, 2: depth, 3: title, index }) => ({
-    id,
-    depth: Number(depth),
-    title: plain(title),
-    section: inside(index),
-  }));
-  assert.equal(boxes.length, html.split('data-depth=').length - 1, path);
-  // Gli enunciati della trattazione appartengono alla sezione del capitolo che li accoglie, prima dei riquadri.
-  const statements = (treatise(path, lang)?.statements ?? []).map((statement) => ({
+  // Un enunciato appartiene alla sezione del capitolo che accoglie la sua trattazione.
+  const statements = treatise(path, lang).statements.map((statement) => ({
     ...statement,
     section: inside(html.indexOf(`{{trattazione:${statement.section}}}`)),
   }));
-  const rank = ({ section }) => heads.indexOf(section);
-  boxes.unshift(...statements);
-  boxes.sort((a, b) => rank(a) - rank(b));
-  return { html, heads, boxes, inside };
+  return { html, heads, statements, inside };
 }
 /** Le voci del glossario trattate nel capitolo, con la prima sezione che se ne occupa. */
 function concepts(path, heads) {
@@ -51,7 +37,7 @@ function concepts(path, heads) {
 }
 
 export function theorySection(path, lang) {
-  const { heads, boxes } = outline(path, lang);
+  const { heads, statements } = outline(path, lang);
   const index = t(0, 1);
   return `<section id="teoria">
         <h2>${t('La teoria in breve', 'The theory in brief')}</h2>
@@ -67,12 +53,12 @@ ${concepts(path, heads)
   )
   .join('\n')}
         </dl>
-        <h3>${t('Calcoli e dimostrazioni', 'Calculations and proofs')}</h3>
+        <h3>${t('Definizioni, teoremi ed esempi', 'Definitions, theorems and examples')}</h3>
         <ol class="proofs">
-${boxes
+${statements
   .map(
-    ({ id, depth, title, section }) =>
-      `          <li><a href="#${id}">${title}</a> <small>${section.title}${depth === 3 ? ' · ' + t('livello avanzato', 'advanced level') : ''}</small></li>`,
+    ({ id, title, section }) =>
+      `          <li><a href="#${id}">${title}</a> <small>${section.title}</small></li>`,
   )
   .join('\n')}
         </ol>
@@ -85,8 +71,8 @@ export function theoryModule() {
   for (const { path, labs } of chapters) {
     const [it, en] = ['it', 'en'].map((lang) => outline(path, lang));
     assert.deepEqual(
-      it.boxes.map(({ id, depth }) => [id, depth]),
-      en.boxes.map(({ id, depth }) => [id, depth]),
+      it.statements.map(({ id }) => id),
+      en.statements.map(({ id }) => id),
       path,
     );
     const twin = ({ id, title }) => [id, title, en.heads.find((head) => head.id === id).title];

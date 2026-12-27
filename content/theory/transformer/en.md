@@ -263,6 +263,10 @@ $$\Delta L &= \sum_w P(w) \log_2 \frac{Q(w)}{Q_h(w)} \\
 
 The difference of two non-negative quantities can have either sign. If the suppression brings the model closer to the distribution of the texts the cost decreases, as happens in the laboratory when only the first head is left on. That many heads can be removed from a trained model with little loss is a fact observed in large models too ([Murphy II, § 16.2.7]({{fonte:murphy2}})). The expression (@spegnimento) requires a mean over all texts, while the measurement uses four, and a variation of 0.041 bits is too small for an effect of the sample to be excluded. It must also be considered that the rest of the network was trained in the presence of the suppressed head, and that the test says nothing about a model that had lacked it from the beginning.
 
+:::esempio{#differenza-bit} The difference in bits
+If the word observed had probability 0.80 with the whole machine and 0.25 after the intervention, its cost rises from 0.322 to 2 bits. The difference, 1.678 bits, concerns that word and that model. The mean over many new sentences may be very different, and even of the opposite sign.
+:::
+
 # blocco
 
 ### The contraction produced by means

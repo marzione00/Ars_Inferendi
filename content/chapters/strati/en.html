@@ -139,17 +139,6 @@
         </figure>
         {{nota:softmax}}
         {{figura:verbi}}
-        <details id="manopole-dispacci" data-depth="3"><summary>How many knobs for the dispatches</summary>
-          <p>A trigram model with ten entries has a hundred contexts, and nine free probabilities for each. This makes 900 numbers, and only a small part of them is observed in the four dispatches. A network that reads two words with rows of two coordinates, combines them in three hidden units and gives a score to every entry has far fewer.</p>
-          <div class="sheet"><table>
-            <thead><tr><th scope="col">Part</th><th scope="col">Calculation</th><th scope="col">Numbers</th></tr></thead><tbody>
-            <tr><th scope="row">Table of rows</th><td>10 · 2</td><td>20</td></tr>
-            <tr><th scope="row">Hidden layer</th><td>4 · 3 + 3</td><td>15</td></tr>
-            <tr><th scope="row">Scores</th><td>3 · 10 + 10</td><td>40</td></tr>
-            <tr><th scope="row">Total</th><td>20 + 15 + 40</td><td>75</td></tr>
-            </tbody></table></div>
-          <p>The saving has the price already met with the two diagonal tables. Seventy-five numbers cannot describe an arbitrary choice of nine hundred.</p>
-        </details>
       </section>
       <section id="ottimizzatore">
         <h2>One dispatch or four</h2>
@@ -165,17 +154,6 @@
         {{nota:ottimizzatori}}
         {{figura:spinta}}
         <p>The first yes went further because it happened to agree with the majority. Had the first evening been that of the no, the same correction would have pushed the wrong way, and the mean cost would have risen to 1.056 bits. The correction on the batch is shorter and does not depend on the evening drawn. Correcting after a few examples chosen at random is called stochastic gradient descent, or <strong>SGD</strong>.</p>
-        <details id="numeri-tre-correzioni" data-depth="2" open><summary>The numbers of the three corrections</summary>
-          <p>For an answer <i>y</i>, zero or one, the slope of the cost in bits is (<i>q</i> − <i>y</i>)/ln 2. For the batch <i>y</i> is replaced by the mean of the answers. The rate is 0.2.</p>
-          <div class="sheet"><table>
-            <thead><tr><th scope="col">Correction</th><th scope="col">Slope</th><th scope="col">New w</th><th scope="col">Mean cost</th></tr></thead><tbody>
-            <tr><th scope="row">First yes</th><td>−0.7213</td><td>0.1443</td><td>0.952</td></tr>
-            <tr><th scope="row">First no</th><td>0.7213</td><td>−0.1443</td><td>1.056</td></tr>
-            <tr><th scope="row">Batch</th><td>−0.3607</td><td>0.0721</td><td>0.975</td></tr>
-            <tr><th scope="row">Adam</th><td>−0.3607</td><td>0.2000</td><td>0.935</td></tr>
-            </tbody></table></div>
-          <p>The minimum is reached when the probability announced is 3/4, with <i>w</i> = ln 3, about 1.099. The cost is then 0.811 bits, the entropy of the answers, and no correction can go below it.</p>
-        </details>
       </section>
       <section id="vettori">
         <h2>The puppy and the cat</h2>
@@ -194,9 +172,6 @@
         <p>The director asked what was gained by it. Suppose that the register contains “cane” four times with “abbaia” and four with “corre”, runs, “gatto” four times with “miagola” and four with “salta”, jumps, and “cucciolo” only twice, always with “abbaia”. If every noun has its own scores, separate from those of the others, the verbs never read after “cucciolo” remain equal. With rows of two coordinates, after twenty-five corrections “corre” receives 34.5% on average and “salta” 6.5%. The dog has given credit to the puppy.</p>
         {{figura:prestito}}
         <p>The credit has an expiry date. By continuing on the same eighteen pairs the machine learns that in the register the puppy barks and nothing else. After two hundred corrections “corre” is at 0.7%. As with the <a href="../apprendimento/#prova">curves that were too faithful</a>, it is the evenings kept aside that say when to stop.</p>
-        <details id="significa-coordinata" data-depth="3"><summary>What a coordinate means</summary>
-          <p>With one box for each entry every number has a single owner. In the rows that are learnt a word occupies all the coordinates and every coordinate serves all the words. The two manners are called local and distributed encoding (<a href="{{fonte:floreano}}">Floreano and Mattiussi, § 3.5</a>). It would be imprudent to read “animal” in the first coordinate and “barks” in the second. If the rows of the nouns and those of the verbs are rotated together the products stay the same, and with them all the predictions. The meaning lies in the relative positions, and these depend on the data and on the starting point.</p>
-        </details>
         <p>By now the machine read the last two words of every dispatch, with rows it had found by itself. One evening the keeper wrote “i cani del vicino in fondo alla strada”, the neighbour’s dogs at the end of the street, and the telegraph broke off. In the window there remained “alla” and “strada”. Of the subject, which would have decided the verb, no trace was left. Widening the window meant adding knobs for every further word. The director asked whether the machine could not keep a note instead while it read.</p>
       </section>
       {{teoria}}

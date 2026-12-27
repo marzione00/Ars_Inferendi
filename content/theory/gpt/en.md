@@ -86,6 +86,10 @@ The result has a consequence that deserves attention. By (@scomposizione-perdita
 
 It must be noted, finally, that in (@perdita-gpt) every context is made of words from the register, by the procedure called *teacher forcing*, in which the teacher imposes the correct past on the machine. When the machine writes, the context is made of the words that it has itself chosen, and an initial error can lead it into situations that no correction has ever concerned ([Murphy I, § 15.2.4]({{fonte:murphy1}})).
 
+:::esempio{#costo-frase} The cost of a sentence
+The probability of a sentence is the product of the probabilities of its words, each given those that come before it, and the cost is the sum of the costs. The final full stop is counted, the beginning is not. To compare two machines the total is divided by the number of words, the lexicon being the same.
+:::
+
 # calcolo
 
 ### From the final vector to the probabilities
@@ -112,6 +116,14 @@ For context $c$ one has $\ln q_w(c) = \mathbf{h}(c) \cdot \mathbf{u}_w - \ln Z(c
 
 In the model of this chapter the bound has no effect, because $D + 1 = 33$ exceeds the 26 entries of the vocabulary. Large models have tens of thousands of entries and vectors of a few thousand coordinates, and [@rango-uscita] then rules out that the distributions associated with different contexts be chosen freely. [Yang and others (2018)]({{fonte:arxiv1711_03953}}) called this constraint the softmax bottleneck, and showed that prediction improves when it is relaxed.
 
+:::esempio{#ricostruire-punteggio-abbaia} Reconstructing the score of “abbaia”
+The first final coordinate is 1.98028, and the weight that joins it to “abbaia” 0.43854. Their product, 0.86844, is the first of the 32 terms, whose sum is 7.02793. The exponential is about 1,127.69, the sum of the exponentials of all the entries 1,161.65. The quotient is 0.97077, and the cost 0.043 bits. The numbers can be read in the [panel](#banco) of the laboratory.
+:::
+
+:::esempio{#contare-pesi} Counting the weights
+The tables of the words, the places and the output have 26, 16 and 26 rows or columns of 32 numbers, $32\,(26 + 16 + 26) = 2176$ in all. Every block has four square tables for attention and two rectangular ones for the inner network, that is $4 \cdot 32^2 + 2 \cdot 32 \cdot 64 = 8192$ numbers. With two blocks the total is $2176 + 2 \cdot 8192 = 18560$.
+:::
+
 # allenamento
 
 ### The error on the scores
@@ -125,7 +137,7 @@ $$\frac{\partial \ell}{\partial z_v} = q_v - y_v, \quad \frac{\partial \ell}{\pa
 :::
 
 :::dimostrazione
-From (@uscita) it follows that $\ell = -z_w + \ln \sum_v e^{z_v}$. The derivative of the first term with respect to $z_v$ is $-y_v$, that of the second is $e^{z_v} / \sum_{v} e^{z_{v}} = q_v$. The second formula is obtained from the first by the chain rule, since $z_v = \mathbf{h} \cdot \mathbf{u}_v$.
+The first formula is that of the [error signal of a softmax](../generazione/#piu-due-simboli), in natural units. The second is obtained from the first by the rule for differentiating composite functions, since by (@uscita) $z_v = \mathbf{h} \cdot \mathbf{u}_v$.
 :::
 
 The error is the difference between the probability assigned and the one that the register requires. Its components sum to zero, and what is taken away from the scores of the absent entries is given to that of the entry present. The formula (@errore) also shows why the corrections diminish as the machine learns: when the observed word has probability 0.97, the component that concerns it is only $-0.03$. It is the same formula as that of logistic regression with several classes ([Murphy I, § 10.3.2]({{fonte:murphy1}})), of which the last layer of a language model is an example with as many classes as there are entries. The error is then propagated backwards through the blocks by the procedure described in the chapter on [neurons](../generazione/#errore).
@@ -193,6 +205,10 @@ $$H(P) + \KL(P \,\|\, Q) &\le \mathbb{E}[k(x)] \\
 It is the result that MacKay proposes as exercise 6.1. No unambiguous code goes on average below $H(P)$. The excess is made up of a price for the imperfection of the model and of less than two digits for the rounding, which are paid only once for the whole message. Huffman’s code, which assigns a whole number of digits to every symbol, can lose almost one per word.
 
 The converse also holds. A code whose sequences have lengths $k(x)$, none of them being the beginning of another, satisfies [Kraft’s inequality](../compressione/#spazio-occupato-parola), $\sum_x 2^{-k(x)} \le 1$, and therefore defines a model that assigns to the text $x$ a probability proportional to $2^{-k(x)}$. Compressing and predicting are in this sense the same problem, and by (@limite-codice) a decrease in the loss is translated, digit by digit, into a shorter message. If the model too must be transmitted, the length of the weights is added to that of the message, and the choice between two models becomes the comparison between two total lengths ([MacKay, § 28.3]({{fonte:mackay}})).
+
+:::esempio{#prezzo-macchina} The price of the machine
+The twin has to be sent too. At 16 digits per weight the tables take up 296,960, while the twenty-eight sentences of the register, written with equal digits for all the entries, would take up 766. On the test sentences the machine saves on average 3.122 bits per word compared with that writing, and the cost of the tables is recovered after about 95,100 words. This is the criterion of the [shortest description](../compressione/#def-mdl). For a register of a few sentences it is better to send the register.
+:::
 
 # scelta
 

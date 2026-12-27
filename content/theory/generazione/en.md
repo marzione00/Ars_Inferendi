@@ -208,17 +208,7 @@ The [interval code](../compressione/#intervallo) transforms a strip into almost 
 
 ### From the chain rule to the models
 
-:::proposizione{#regola-catena-probabilita} The chain rule for probabilities
-For every distribution on strips of length $T$
-
-$$P(x_1, \ldots, x_T) = \prod_{t=1}^{T} P(x_t ∣ x_1, \ldots, x_{t-1}).$$ {#catena-prodotto}
-:::
-
-:::dimostrazione
-By definition $P(x_t ∣ x_1, \ldots, x_{t-1})$ is the ratio between the probability of the first $t$ symbols and that of the first $t - 1$. In the product every numerator cancels with the following denominator, and the probability of the whole strip remains.
-:::
-
-The formula (@catena-prodotto) contains no hypothesis, and every distribution can be described by predicting one symbol at a time. The hypothesis enters when one establishes what the prediction may read. A Markov model of order $k$ confines itself to the last $k$ symbols ([Murphy II, § 2.6.1.3]({{fonte:murphy2}})). The cost of the renunciation is measured in bits.
+The [chain rule](../informazione/#regola-catena) allows every distribution to be described by predicting one symbol at a time, and contains no hypothesis. The hypothesis enters when one establishes what the prediction may read. A Markov model of order $k$ confines itself to the last $k$ symbols ([Murphy II, § 2.6.1.3]({{fonte:murphy2}})). The cost of the renunciation is measured in bits.
 
 :::teorema{#prezzo-memoria-corta} The price of a short memory
 Let $C$ be the set of the last $k$ symbols and $R$ that of the preceding ones. The smallest mean cost of a model that reads only $C$ exceeds that of a model that reads everything by

@@ -208,17 +208,7 @@ Il [codice dell’intervallo](../compressione/#intervallo) trasforma una strisci
 
 ### Dalla regola della catena ai modelli
 
-:::proposizione{#regola-catena-probabilita} La regola della catena per le probabilità
-Per ogni distribuzione su strisce di lunghezza $T$
-
-$$P(x_1, \ldots, x_T) = \prod_{t=1}^{T} P(x_t ∣ x_1, \ldots, x_{t-1}).$$ {#catena-prodotto}
-:::
-
-:::dimostrazione
-Per definizione $P(x_t ∣ x_1, \ldots, x_{t-1})$ è il rapporto fra la probabilità dei primi $t$ simboli e quella dei primi $t - 1$. Nel prodotto ogni numeratore si elide con il denominatore seguente, e resta la probabilità dell’intera striscia.
-:::
-
-La (@catena-prodotto) non contiene alcuna ipotesi, e ogni distribuzione si può descrivere prevedendo un simbolo alla volta. L’ipotesi entra quando si stabilisce che cosa la previsione possa leggere. Un modello di Markov di ordine $k$ si limita agli ultimi $k$ simboli ([Murphy II, § 2.6.1.3]({{fonte:murphy2}})). Il costo della rinuncia si misura in bit.
+La [regola della catena](../informazione/#regola-catena) permette di descrivere ogni distribuzione prevedendo un simbolo alla volta, e non contiene alcuna ipotesi. L’ipotesi entra quando si stabilisce che cosa la previsione possa leggere. Un modello di Markov di ordine $k$ si limita agli ultimi $k$ simboli ([Murphy II, § 2.6.1.3]({{fonte:murphy2}})). Il costo della rinuncia si misura in bit.
 
 :::teorema{#prezzo-memoria-corta} Il prezzo di una memoria corta
 Sia $C$ l’insieme degli ultimi $k$ simboli e $R$ quello dei precedenti. Il minimo costo medio di un modello che legga soltanto $C$ supera quello di un modello che legga tutto di

@@ -1,6 +1,6 @@
 // La trattazione teorica: accordo fra le due edizioni e verifica dei numeri citati.
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { chapters } from '../assets/indice.js';
 import { attention } from '../assets/percorso/attenzione.js';
 import {
@@ -60,7 +60,7 @@ function anatomy(path, lang) {
   assert.doesNotMatch(prose, lang === 'it' ? /[—–“”]/ : /[—«»]/, path + ' · ' + lang);
   return { source, marks, display, inline, numbers, links };
 }
-const written = chapters.map((entry) => entry.path).filter((path) => existsSync(file(path, 'it')));
+const written = chapters.map((entry) => entry.path);
 const text = {};
 let formulas = 0;
 for (const path of written) {
@@ -1023,10 +1023,6 @@ const near = (a, b, tolerance = 1e-9) => assert.ok(Math.abs(a - b) <= tolerance,
   q(cost('01'.repeat(360), 1), 3);
   q(cost('01'.repeat(360), 0.5), 3);
   q(cost('01'.repeat(360), 1) / 720, 3);
-  q(cost(tide, 1) / 12, 3);
-  q(7 / 12, 3);
-  q(-Math.log2(0.9), 3);
-  q(-Math.log2(0.1), 3);
   // Mezza tacca: eccedenza al più pari a metà logaritmo più uno, fino a duecento esiti.
   let table = [0];
   for (const n of range(200)) {
@@ -1042,7 +1038,7 @@ const near = (a, b, tolerance = 1e-9) => assert.ok(Math.abs(a - b) <= tolerance,
   near((13 * Math.LN2 + Math.log(20)) / 12, 1, 1e-3);
 }
 // Inferenza: il registro del banco, i silenzi, la passerella, le tarature.
-if (written.includes('inferenza')) {
+{
   const q = (...args) => quote('inferenza', ...args);
   const D = (p, r) => p * Math.log2(p / r) + (1 - p) * Math.log2((1 - p) / (1 - r));
   q((100 * 0.01 * 0.3) / (0.01 * 0.3 + 0.99 * 0.1), 2);
@@ -1165,7 +1161,7 @@ if (written.includes('inferenza')) {
   }
 }
 // Informazione: calore, domande, magneti, diari, nastro.
-if (written.includes('informazione')) {
+{
   const q = (...args) => quote('informazione', ...args);
   const H = (p) => (p % 1 ? -p * Math.log2(p) - (1 - p) * Math.log2(1 - p) : 0);
   const D = (p, r) => p * Math.log2(p / r) + (1 - p) * Math.log2((1 - p) / (1 - r));
@@ -1266,7 +1262,7 @@ if (written.includes('informazione')) {
   q(H(0.4), 3);
 }
 // Agire per sapere: la guardiana, la messaggera, i conteggi.
-if (written.includes('curiosita')) {
+{
   const q = (...args) => quote('curiosita', ...args);
   const H = (p) => (p % 1 ? -p * Math.log2(p) - (1 - p) * Math.log2(1 - p) : 0);
   const D = (p, r) =>
@@ -1343,6 +1339,57 @@ if (written.includes('curiosita')) {
   q(novelty(24, 8), 3);
   q(1 / (2 * 17 * Math.LN2), 3);
   q(1 / (2 * 33 * Math.LN2), 3);
+}
+// Esempi numerici dei capitoli dal 10 al 17.
+{
+  const log = Math.log2,
+    mean = (p) => -(3 / 4) * log(p) - (1 / 4) * log(1 - p),
+    sigma = (x) => 1 / (1 + Math.exp(-x));
+  quote('transformer', -log(0.8), 3);
+  quote('transformer', log(0.8 / 0.25), 3);
+  quote('assistente', -log(3 / 4), 3);
+  quote('assistente', (2 - log(3 / 4)) / 2, 3);
+  assert.equal(4 * (1024 + 1024), 8192);
+  quote('assistente', 1024 ** 2, 0, true);
+  // Otto blocchi di lato 256 con un lessico di 4.096 voci e rete interna quadrupla.
+  const parts = [4096 * 256, 8 * 4 * 256 ** 2, 8 * 8 * 256 ** 2],
+    whole = parts.reduce((a, b) => a + b);
+  for (const part of [...parts, whole]) quote('scala', part, 0, true);
+  assert.deepEqual(
+    [...parts, whole].map((x) => (2 * x) / 1024 ** 2),
+    [2, 4, 8, 14],
+  );
+  quote('scala', (2 * whole) / (2 * 256 * 8 * 2), 0, true);
+  assert.equal(Math.round(0.23 / 0.1), 2);
+  quote('gpt', 0.86844, 5);
+  near(1.98028 * 0.43854, 0.86844, 2e-5);
+  near(Math.exp(7.02793), 1127.69, 0.02);
+  quote('gpt', 1127.69 / 1161.65, 5);
+  quote('gpt', -log(1127.69 / 1161.65), 3);
+  assert.equal(32 * (26 + 16 + 26) + 2 * (4 * 32 ** 2 + 2 * 32 * 64), 18560);
+  quote('gpt', 16 * 18560, 0, true);
+  quote('testo', log(20), 3);
+  const seen = [2132, 703, 352, 226];
+  for (const r of [1, 2, 3]) quote('testo', ((r + 1) * seen[r]) / seen[r - 1], 2);
+  for (const bits of [15.721, 12.129]) {
+    quote('testo', bits / 5, 3);
+    quote('testo', 2 ** (bits / 5), 2);
+    quote('testo', bits / 25, 3);
+  }
+  for (const [goal, w] of [
+    [1, null],
+    [0, null],
+    [3 / 4, null],
+    [3 / 4, 0.2],
+  ]) {
+    const slope = (0.5 - goal) / Math.LN2,
+      next = w ?? -0.2 * slope;
+    quote('strati', slope, 4);
+    quote('strati', next, 4);
+    quote('strati', mean(sigma(next)), 3);
+  }
+  quote('strati', Math.log(3), 3);
+  quote('strati', mean(3 / 4), 3);
 }
 function factorial(n) {
   return n ? n * factorial(n - 1) : 1;

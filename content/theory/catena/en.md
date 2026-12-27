@@ -73,7 +73,7 @@ The number $Z_t$ is the probability of the sign $o_t$ given the preceding ones, 
 :::
 
 :::dimostrazione
-The first formula sums over the possible states of yesterday. The second is [Bayes’ rule](../inferenza/#regola) with initial probability $p_t$. The denominator sums the joint probabilities of the sign and of the state, given the past signs. The product of the $Z_t$ is $P(o)$ by the [chain rule](../generazione/#regola-catena-probabilita).
+The first formula sums over the possible states of yesterday. The second is [Bayes’ rule](../inferenza/#regola) with initial probability $p_t$. The denominator sums the joint probabilities of the sign and of the state, given the past signs. The product of the $Z_t$ is $P(o)$ by the [chain rule](../informazione/#regola-catena).
 :::
 
 Every day thus comprises a prediction, which spreads the probability according to the table of transitions, and a correction, which concentrates it according to the sign read ([Murphy II, § 9.2.2]({{fonte:murphy2}})). The same alternation will be found again in the following chapter with continuous states. The tape 0010111000 costs 11.832 bits. A model that knows only the frequency of the clicks requires 12.355, and the difference is the value of the information about the succession.

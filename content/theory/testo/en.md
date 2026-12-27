@@ -44,6 +44,12 @@ The maximum likelihood estimate therefore coincides with the frequency observed.
 
 If the context is lengthened the cost on the register cannot increase, because (@frequenze) with a longer context includes as a particular case the one with a shorter context. In the four dispatches, counting the beginning of the sentence too, the mean cost per word is 3.122 bits without context, 0.600 with one word, 0.600 with two and 0.400 with three. How much is owed to the subject alone is told by the mutual information between subject $S$ and verb $Y$. In the four lines, drawn with equal probability, $H(Y) = 2$ and $H(Y ∣ S) = 1$, and the mean saving is one bit. A single word of context can also make the one that follows more surprising; the mean, computed with the true probabilities, is never negative. The price of the gain is the number of contexts. With a vocabulary of $V$ entries they are $V^{n-1}$, and for each one $V - 1$ free probabilities must be estimated. Ten entries and two words of context already involve 900 numbers, to be obtained in this case from twenty words. Almost all the rows of the table remain empty, and (@frequenze) is not even defined when $N(c) = 0$.
 
+:::esempio{#parola-vale-bit} A word worth one bit
+<div class="sheet"><table><thead><tr><th scope="col">Visible words</th><th scope="col">Probability</th><th scope="col">Bits</th></tr></thead><tbody><tr><th scope="row">None</th><td>1/20</td><td>4.322</td></tr><tr><th scope="row">vicino</th><td>1/4</td><td>2</td></tr><tr><th scope="row">del vicino</th><td>1/4</td><td>2</td></tr><tr><th scope="row">cane del vicino</th><td>1/2</td><td>1</td></tr></tbody></table></div>
+
+The third word saves one bit. The second bit remains to be paid. Knowing that there is only one dog does not say whether it is asleep.
+:::
+
 # riserva
 
 ### Turing’s rule as a theorem
@@ -65,6 +71,14 @@ For $r = 0$ the expression (@massa-r) is Turing’s rule: the probability of a n
 The theorem requires that the order be irrelevant, a property called exchangeability, weaker than independence. It is the hypothesis that the chapters of the book violate when they are read in order: if the words are shuffled the prediction of 9.7% is confirmed, while the last chapter contains 8.5% of new words against the 6.8% announced, because it deals with a subject different from those of the first six.
 
 Dividing the mass (@massa-r) among the $n_r$ entries seen $r$ times one obtains the probability to be attributed to each, which amounts to replacing the count $r$ with a corrected count. The replacement of expected values with those observed is much less safe here, since for large $r$ the $n_r$ are small and irregular.
+
+:::esempio{#voci-viste-poche} The entries seen a few times
+The corrected count is $r^{*} = (r + 1)\, n_{r+1}/n_r$. In the seven chapters from which the trial is taken one has
+
+<div class="sheet"><table><thead><tr><th scope="col">Times</th><th scope="col">Entries</th><th scope="col">Corrected count</th></tr></thead><tbody><tr><th scope="row">1</th><td>2,132</td><td>0.66</td></tr><tr><th scope="row">2</th><td>703</td><td>1.50</td></tr><tr><th scope="row">3</th><td>352</td><td>2.57</td></tr><tr><th scope="row">4</th><td>226</td><td>3.65</td></tr></tbody></table></div>
+
+Every rare entry gives up part of its own count, and this is how the reserve is built up. In the four dispatches the formula fails. The entries seen once and those seen twice are four and four, and the corrected count of the former would rise to 2. Good recommended smoothing the succession of counts before making use of it ([§ 3]({{fonte:good1953}})).
+:::
 
 # ignoto
 
@@ -142,6 +156,14 @@ Two different entries switch on different boxes, and in the scalar product every
 
 “Cane” is therefore as far from “cani” as from “abbaia”, and nothing that is learnt about the one is transferred to the other ([Murphy I, § 1.5.4]({{fonte:murphy1}})). After the product with the table the distance between two entries becomes that between two rows of $E$, and can be small or large according to the numbers written there. With $d$ columns the table contains $Vd$ numbers. A bigram model, which assigns a score to every pair of entries, requires $V^2$ of them; if the score is computed as the product between the row of one table and the column of another $2Vd$ numbers are enough, and two contexts with similar rows receive similar predictions. It is the passage from counts to representations, which the [next chapter](../strati/#vettori) entrusts to training.
 
+:::esempio{#prodotto-esteso} The product in full
+Each row of $E$ is weighted by the number in the corresponding box, and the columns are added. If the rows are $(1, 0)$, $(1, 1)$ and $(0, 1)$,
+
+$$(0, 1, 0)\, E = 0 \cdot (1, 0) + 1 \cdot (1, 1) + 0 \cdot (0, 1) = (1, 1).$$
+
+A vector of three numbers, multiplied by a table of three rows and two columns, returns one of two.
+:::
+
 # prova
 
 ### What a copy is worth
@@ -181,3 +203,9 @@ The second statement is immediate, because the divisor is common. For the first 
 :::
 
 Perplexity, which is $2^{C/T}$, is useful for comparing models with the same vocabulary ([Murphy I, § 6.1.5]({{fonte:murphy1}})). When the vocabularies differ one returns to the cost of the whole text, the only quantity that a receiver would pay.
+
+:::esempio{#token-byte} Tokens and bytes
+<div class="sheet"><table><thead><tr><th scope="col">Model</th><th scope="col">Total bits</th><th scope="col">Bits per token</th><th scope="col">Perplexity</th><th scope="col">Bits per byte</th></tr></thead><tbody><tr><th scope="row">Unigram</th><td>15.721</td><td>3.144</td><td>8.84</td><td>0.629</td></tr><tr><th scope="row">Trigram</th><td>12.129</td><td>2.426</td><td>5.37</td><td>0.485</td></tr></tbody></table></div>
+
+The line takes up 25 bytes, spaces included. The number of words is taken as known and the vocabulary as already shared. Whoever receives a compressed file must be able to reconstruct these as well.
+:::

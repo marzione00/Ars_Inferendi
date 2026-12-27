@@ -73,7 +73,7 @@ Il numero $Z_t$ è la probabilità del segno $o_t$ dati i precedenti, e il costo
 :::
 
 :::dimostrazione
-La prima formula somma sui possibili stati di ieri. La seconda è la [regola di Bayes](../inferenza/#regola) con probabilità iniziale $p_t$. Il denominatore somma le probabilità congiunte del segno e dello stato, dati i segni passati. Il prodotto dei $Z_t$ è $P(o)$ per la [regola della catena](../generazione/#regola-catena-probabilita).
+La prima formula somma sui possibili stati di ieri. La seconda è la [regola di Bayes](../inferenza/#regola) con probabilità iniziale $p_t$. Il denominatore somma le probabilità congiunte del segno e dello stato, dati i segni passati. Il prodotto dei $Z_t$ è $P(o)$ per la [regola della catena](../informazione/#regola-catena).
 :::
 
 Ogni giorno comprende dunque una previsione, che sparge la probabilità secondo la tabella dei passaggi, e una correzione, che la concentra secondo il segno letto ([Murphy II, § 9.2.2]({{fonte:murphy2}})). La stessa alternanza si ritroverà nel capitolo seguente con stati continui. Il nastro 0010111000 costa 11,832 bit. Un modello che conosca soltanto la frequenza degli scatti ne richiede 12,355, e la differenza è il valore dell’informazione sulla successione.

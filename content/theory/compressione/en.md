@@ -124,8 +124,6 @@ The rounding is paid for once only for the whole strip, while codes with separat
 The initial zero keeps the left half. The one that follows is the first outcome of the notebook of zero and keeps the stretch between 1/4 and 1/2. The third digit is a zero, opens the notebook of one and leaves the stretch between 1/4 and 3/8. For the fourth one returns to the notebook of zero, in which a passage towards one is already recorded, and the probabilities are one third and two thirds. A one arrives, and the left end advances by a third of the stretch, to $1/4 + (3/8 - 1/4)/3 = 7/24$. The width is $3/8 - 7/24 = 1/12$, equal to the product of the four predictions, $\frac{1}{2} \cdot \frac{1}{2} \cdot \frac{1}{2} \cdot \frac{2}{3}$.
 :::
 
-A digit predicted with probability 90% costs 0.152 bits, and its contrary 3.322. To make up for a single wrong prediction with that confidence almost twenty-two exact ones are needed.
-
 # laboratorio
 
 ### No code shortens everything
@@ -144,7 +142,7 @@ For twelve digits the strips are 4,096 and the shorter words 4,095. Fewer than o
 For the alternating strip the stretch goes from about 0.317123 to 0.329028. The code 0101001 is 41 in base ten, and its boundaries, 41/128 and 42/128, that is 0.3203125 and 0.328125, both fall within the stretch. With six digits the interval would be 1/64 wide, more than the 1/84 available. The recipient takes the midpoint of the interval received and repeats the divisions of the sender. At every step the side on which the point falls reveals a digit, with which the notebooks are updated. For long successions the stretch must be enlarged periodically, otherwise the ends would come to coincide within the precision of the calculation.
 :::
 
-When the 6.392 bits of Nereide-7 are divided among the twelve readings one finds 0.533 bits per reading, and counting the digits sent 0.583. By [@codifica-aritmetica] the overall difference remains smaller than two digits at every length, and on a long succession the two values merge.
+For the strip of Nereide-7 seven digits are sent, against the 6.392 bits of surprise. By [@codifica-aritmetica] the overall difference remains smaller than two digits at every length, and on a long succession the two values merge.
 
 # conto
 

@@ -261,6 +261,10 @@ $$\Delta L &= \sum_w P(w) \log_2 \frac{Q(w)}{Q_h(w)} \\
 
 La differenza di due quantità non negative può avere qualunque segno. Se la soppressione avvicina il modello alla distribuzione dei testi il costo diminuisce, come accade nel laboratorio quando resta accesa la sola prima testa. Che molte teste si possano togliere da un modello addestrato con poca perdita è un fatto osservato anche nei modelli grandi ([Murphy II, § 16.2.7]({{fonte:murphy2}})). La (@spegnimento) richiede una media su tutti i testi, mentre la misura ne impiega quattro, e una variazione di 0,041 bit è troppo piccola perché si possa escludere un effetto del campione. Va inoltre considerato che il resto della rete è stato addestrato in presenza della testa soppressa, e che la prova nulla dice di un modello che ne fosse stato privo fin dall’inizio.
 
+:::esempio{#differenza-bit} La differenza in bit
+Se la parola osservata aveva probabilità 0,80 con la macchina intera e 0,25 dopo l’intervento, il suo costo sale da 0,322 a 2 bit. La differenza, 1,678 bit, riguarda quella parola e quel modello. La media su molte frasi nuove può essere molto diversa, e anche di segno opposto.
+:::
+
 # blocco
 
 ### La contrazione prodotta dalle medie

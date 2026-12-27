@@ -124,8 +124,6 @@ L’arrotondamento si paga una volta sola per tutta la striscia, mentre i codici
 Lo zero iniziale conserva la metà sinistra. L’uno che segue è il primo esito del taccuino dello zero e conserva il tratto fra 1/4 e 1/2. La terza cifra è uno zero, inaugura il taccuino dell’uno e lascia il tratto fra 1/4 e 3/8. Per la quarta si torna al taccuino dello zero, nel quale è già registrato un passaggio verso l’uno, e le probabilità sono un terzo e due terzi. Arriva un uno, e l’estremo sinistro avanza di un terzo del tratto, fino a $1/4 + (3/8 - 1/4)/3 = 7/24$. L’ampiezza è $3/8 - 7/24 = 1/12$, uguale al prodotto delle quattro previsioni, $\frac{1}{2} \cdot \frac{1}{2} \cdot \frac{1}{2} \cdot \frac{2}{3}$.
 :::
 
-Una cifra prevista con probabilità del 90% costa 0,152 bit, e la sua contraria 3,322. Per compensare una sola previsione sbagliata con quella sicurezza occorrono quasi ventidue previsioni esatte.
-
 # laboratorio
 
 ### Nessun codice accorcia tutto
@@ -144,7 +142,7 @@ Per dodici cifre le strisce sono 4.096 e le parole più corte 4.095. Meno di una
 Per la striscia alternata il tratto va da circa 0,317123 a 0,329028. Il codice 0101001 vale 41 in base dieci, e i suoi confini, 41/128 e 42/128, ossia 0,3203125 e 0,328125, cadono entrambi nel tratto. Con sei cifre l’intervallo sarebbe ampio 1/64, più dell’1/84 disponibile. Il destinatario prende il punto medio dell’intervallo ricevuto e ripete le divisioni del mittente. A ogni passo il lato in cui cade il punto rivela una cifra, con la quale aggiorna i taccuini. Per successioni lunghe occorre ingrandire periodicamente il tratto, altrimenti gli estremi finirebbero per coincidere entro la precisione del calcolo.
 :::
 
-Ripartendo i 6,392 bit di Nereide-7 fra le dodici letture si trovano 0,533 bit per lettura, e contando le cifre spedite 0,583. Per il [@codifica-aritmetica] la differenza complessiva resta minore di due cifre a ogni lunghezza, e su una successione lunga i due valori si confondono.
+Per la striscia di Nereide-7 le cifre spedite sono sette, contro i 6,392 bit di sorpresa. Per il [@codifica-aritmetica] la differenza complessiva resta minore di due cifre a ogni lunghezza, e su una successione lunga i due valori si confondono.
 
 # conto
 

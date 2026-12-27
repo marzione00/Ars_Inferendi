@@ -82,6 +82,12 @@ Set $u = \ln N$ and $v = \ln T$, with $u + v$ constant. The loss becomes $E + A 
 
 If the two exponents are equal, model and register must grow in the same proportion, and this is the conclusion reached by the authors of 2022 on the basis of more than four hundred training runs. The law (@legge-scala) is a description of measurements made over a certain range, without a proof, and the proposition inherits its limits.
 
+:::esempio{#preventivo-otto-blocchi} The estimate for eight blocks
+<div class="sheet"><table><thead><tr><th scope="col">Part</th><th scope="col">Weights</th><th scope="col">Space at 16 bits</th></tr></thead><tbody><tr><th scope="row">Table of the words</th><td>1,048,576</td><td>2 MiB</td></tr><tr><th scope="row">Attention</th><td>2,097,152</td><td>4 MiB</td></tr><tr><th scope="row">Inner networks</th><td>4,194,304</td><td>8 MiB</td></tr><tr><th scope="row">Total</th><td>7,340,032</td><td>14 MiB</td></tr></tbody></table></div>
+
+One MiB is $1024 \cdot 1024$ bytes. The calculation neglects the normalisations and the constant terms. During training the intermediate outputs, the slopes and the memory of the optimiser are needed as well.
+:::
+
 # posizione
 
 ### What is asked of the place
@@ -155,6 +161,10 @@ The possible texts are $V^n$ and the states at most $2^B$. If $2^B < V^n$ two di
 :::
 
 The store of keys and values, which grows in proportion to $n$, is therefore the condition for every word of the past to be recalled exactly. The bound of [@memoria-finita] is however much lower than what the machine occupies: in the model of the estimate a token is worth twelve binary digits, and its store contains 65,536. The gap measures how much space could be saved, and justifies the attempts described in the next section.
+
+:::esempio{#byte-posizione} The bytes of a position
+Every position leaves a key and a value in each head of each block. With 16 coordinates, two heads, two blocks and two bytes per number the result is $2 \cdot 16 \cdot 2 \cdot 2 \cdot 2 = 256$ bytes. For the model of the estimate they are $2 \cdot 256 \cdot 8 \cdot 2 = 8192$, that is 8 KiB per position. After 1,792 positions the conversation takes up as much as the weights.
+:::
 
 # gruppi
 
@@ -258,3 +268,7 @@ The derivative of $Nb + T\kappa\, 4^{-b}$ with respect to $b$ is $N - T \kappa \
 :::
 
 The hypothesis on the loss follows from the preceding propositions: near a minimum the loss grows with the square of the errors on the weights, and these have variance proportional to $4^{-b}$. According to (@cifre-ottime) every time the use of the model quadruples it is convenient to add one digit to all the weights. For the output table alone the comparison can be made directly. Passing from four to two digits one saves 208 bytes, that is 1,664 bits, and loses 0.418 bits per token: the coarser table is convenient for texts that do not exceed 3,984 tokens.
+
+:::esempio{#griglia-quattro-cifre} A grid with four digits
+With four binary digits the fifteen whole numbers from −7 to 7 are used. If the largest weight is 0.7, the marks are $0.7/7 = 0.1$ apart, and the weight 0.23 becomes the whole number 2. A hundred weights take up 400 bits, plus the 32 of the scale. A single very large weight widens the marks for all. For this reason many scales are preferred, one for each group of weights, and the space to write them is paid for.
+:::

@@ -80,11 +80,6 @@
           <figcaption>Nella frase di prova «del» costa 3,224 bit e «vicino» 4,186, perché altri complementi erano possibili. Il verbo ne costa 0,043. <a href="../#bersagli">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:bersagli}}
-        <details id="costo-frase" data-depth="2" open><summary>Il costo di una frase</summary>
-          <p>La probabilità della frase è il prodotto delle probabilità delle sue parole, ciascuna data quelle che la precedono. Il logaritmo ne fa una somma.</p>
-          <div class="formula-box"><div class="eq">L = −∑ₜ log₂ <button type="button" data-term="Probabilità data alla parola t dopo aver letto le precedenti.">Q(xₜ ∣ x₁,…,xₜ₋₁)</button></div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
-          <p>Il punto finale si conta, l’inizio no. Per confrontare due macchine si divide il totale per il numero delle parole, a parità di lessico.</p>
-        </details>
       </section>
       <section id="calcolo">
         <h2>Dal posto e dalla parola a un punteggio</h2>
@@ -98,15 +93,6 @@
           <figcaption>Dopo «il cane del vicino» i 32 contributi ad «abbaia» sommano a 7,028. Con la softmax diventano una probabilità del 97,08%. <a href="../#forward">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:forward}}
-        <details id="ricostruire-punteggio-abbaia" data-depth="3"><summary>Ricostruire il punteggio di «abbaia»</summary>
-          <p>La prima coordinata finale è 1,98028, e il peso che la unisce ad «abbaia» 0,43854. Il loro prodotto, 0,86844, è il primo dei 32 addendi.</p>
-          <div class="eq">z = ∑ᵢ hᵢ Uᵢ,₄ ≈ 7,02793</div>
-          <p>L’esponenziale è circa 1.127,69, la somma degli esponenziali di tutte le voci 1.161,65. Il quoziente è 0,97077, e il costo 0,043 bit. I numeri si leggono nel <a href="#banco">pannello</a>.</p>
-        </details>
-        <details id="contare-pesi" data-depth="3"><summary>Contare i pesi</summary>
-          <p>Le tabelle delle parole, dei posti e dell’uscita hanno 26, 16 e 26 righe o colonne di 32 numeri. Ogni blocco ha quattro tabelle quadrate per l’attenzione e due rettangolari per la rete interna.</p>
-          <div class="eq">32(26 + 16 + 26) = 2.176<br>4 · 32² + 2 · 32 · 64 = 8.192<br>2.176 + 2 · 8.192 = 18.560</div>
-        </details>
       </section>
       <section id="allenamento">
         <h2>Centoventi correzioni</h2>
@@ -137,9 +123,6 @@
         <p>La lunghezza dell’ultimo segmento è la probabilità dell’intera frase. Per indicarlo occorrono tante cifre binarie quanti sono i bit del suo costo, arrotondati, più una. La prima frase costa 9,929 bit e si spedisce con 11 cifre. Le quattro insieme ne richiedono 43. In caratteri da otto cifre ne occupavano 912, e 120 scrivendo cinque cifre per ognuna delle ventiquattro parole, punti compresi.</p>
         {{figura:bolletta}}
         <p>Quanto meglio la macchina prevede, tanto meno si spedisce, e il conto della previsione è lo stesso della compressione. Abbassare di un bit il costo medio di una parola toglie una cifra dalla linea per ogni parola del dispaccio.</p>
-        <details id="prezzo-macchina" data-depth="2" open><summary>Il prezzo della macchina</summary>
-          <p>Il gemello va spedito anch’esso. A 16 cifre per peso le tabelle ne occupano 296.960, mentre le ventotto frasi del registro, scritte con cifre uguali per tutte le voci, ne occuperebbero 766. Sulle frasi di prova la macchina risparmia in media 3,122 bit per parola rispetto a quella scrittura, e il costo delle tabelle si recupera dopo circa 95.100 parole. È il criterio della <a href="../compressione/#regola">descrizione più breve</a>. Per un registro di poche frasi conviene spedire il registro.</p>
-        </details>
         {{trattazione:gemello}}
       </section>
       <section id="scelta">

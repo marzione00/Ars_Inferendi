@@ -34,6 +34,7 @@ function manuscript(folder, chapter, draw, still) {
       return theory?.sections.get(id) ?? assert.fail(path + ' · trattazione assente ' + id);
     });
   assert.deepEqual(placed, [...(theory?.sections.keys() ?? [])], path);
+  const levels = text.includes('data-depth=');
   const body = text.replace(/\{\{([^{}]+)\}\}/g, (_, slot) => {
     const [kind, key] = slot.split(':');
     assert.ok(
@@ -41,7 +42,7 @@ function manuscript(folder, chapter, draw, still) {
       path + ' · direttiva ripetuta o non valida ' + slot,
     );
     seen.add(slot);
-    if (slot === 'preferenze') return prefs(text.includes('data-depth='));
+    if (slot === 'preferenze') return prefs(levels);
     if (slot === 'teoria' && folder === 'chapters') return theorySection(path, lang);
     if (kind === 'figura') return draw(key);
     if (kind === 'nota' && labs.includes(key)) {
@@ -54,7 +55,7 @@ function manuscript(folder, chapter, draw, still) {
       return comparison(key, lang);
     if (nav.length && slot === 'indice-misure')
       return nav.map(([id, title]) => `<a href="#${id}">${title}</a>`).join('\n          ');
-    if (nav.length && slot === 'misure') return sectionsFor(path);
+    if (nav.length && slot === 'misure') return sectionsFor(path, levels);
     throw Error(path + ' · direttiva sconosciuta ' + slot);
   });
   assert.doesNotMatch(body, /\{\{|\}\}/);

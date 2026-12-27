@@ -5,7 +5,7 @@
 //   :::proposizione{#nome} Titolo … :::        enunciato numerato, richiamato con [@nome]
 //   :::dimostrazione … :::
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { chapters } from '../../assets/indice.js';
 import { display, inline } from './formule.mjs';
 
@@ -19,11 +19,10 @@ const PROOF = ['Dimostrazione', 'Proof'];
 const cache = new Map();
 export const theoryFile = (path, lang) => `content/theory/${path}/${lang}.md`;
 
-/** Le sezioni della trattazione, con gli enunciati che contengono. Vuota se il capitolo non ne ha ancora una. */
+/** Le sezioni della trattazione, con gli enunciati che contengono. */
 export function treatise(path, lang) {
   const file = theoryFile(path, lang);
-  if (!cache.has(file))
-    cache.set(file, existsSync(file) ? compose(path, lang, readFileSync(file, 'utf8')) : null);
+  if (!cache.has(file)) cache.set(file, compose(path, lang, readFileSync(file, 'utf8')));
   return cache.get(file);
 }
 function compose(path, lang, source) {
@@ -110,7 +109,7 @@ function compose(path, lang, source) {
           return `<div class="proof">${blocks(body).replace('<p>', `<p><i>${title ? prose(title) : PROOF[index]}.</i> `)}</div>`;
         assert.ok(id && title && Object.hasOwn(KINDS, kind), `${path} · ${lang} · ${piece}`);
         const { label } = mark(id);
-        found.push({ id, title: `${label}. ${title}`, section, depth: 2 });
+        found.push({ id, title: `${label}. ${prose(title)}`, section });
         return `<div class="statement ${kind === 'esempio' ? 'example' : ''}" id="${id}"><h4>${label} <span>${prose(title)}</span></h4>${blocks(body)}</div>`;
       })
       .join('\n        ');

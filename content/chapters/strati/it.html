@@ -139,17 +139,6 @@
         </figure>
         {{nota:softmax}}
         {{figura:verbi}}
-        <details id="manopole-dispacci" data-depth="3"><summary>Quante manopole per i dispacci</summary>
-          <p>Un modello a trigrammi con dieci voci ha cento contesti, e per ognuno nove probabilità libere. Sono 900 numeri, e nei quattro dispacci se ne osserva una piccola parte. Una rete che legga due parole con righe di due coordinate, le combini in tre unità nascoste e dia un punteggio a ogni voce ne ha molti meno.</p>
-          <div class="sheet"><table>
-            <thead><tr><th scope="col">Parte</th><th scope="col">Conto</th><th scope="col">Numeri</th></tr></thead><tbody>
-            <tr><th scope="row">Tabella delle righe</th><td>10 · 2</td><td>20</td></tr>
-            <tr><th scope="row">Strato nascosto</th><td>4 · 3 + 3</td><td>15</td></tr>
-            <tr><th scope="row">Punteggi</th><td>3 · 10 + 10</td><td>40</td></tr>
-            <tr><th scope="row">Totale</th><td>20 + 15 + 40</td><td>75</td></tr>
-            </tbody></table></div>
-          <p>Il risparmio ha il prezzo già incontrato con le due tabelle diagonali. Settantacinque numeri non possono descrivere una qualunque scelta di novecento.</p>
-        </details>
       </section>
       <section id="ottimizzatore">
         <h2>Un dispaccio o quattro</h2>
@@ -165,17 +154,6 @@
         {{nota:ottimizzatori}}
         {{figura:spinta}}
         <p>Il primo sì ha portato più avanti perché si è trovato d’accordo con la maggioranza. Se la prima sera fosse stata quella del no, la medesima correzione avrebbe spinto dalla parte sbagliata, e il costo medio sarebbe salito a 1,056 bit. La correzione sul gruppo è più corta e non dipende dalla sera estratta. Correggere dopo pochi esempi scelti a caso si chiama discesa stocastica del gradiente, in sigla <strong>SGD</strong>.</p>
-        <details id="numeri-tre-correzioni" data-depth="2" open><summary>I numeri delle tre correzioni</summary>
-          <p>Per una risposta <i>y</i>, zero o uno, la pendenza del costo in bit è (<i>q</i> − <i>y</i>)/ln 2. Per il gruppo si sostituisce <i>y</i> con la media delle risposte. Il tasso è 0,2.</p>
-          <div class="sheet"><table>
-            <thead><tr><th scope="col">Correzione</th><th scope="col">Pendenza</th><th scope="col">Nuovo w</th><th scope="col">Costo medio</th></tr></thead><tbody>
-            <tr><th scope="row">Primo sì</th><td>−0,7213</td><td>0,1443</td><td>0,952</td></tr>
-            <tr><th scope="row">Primo no</th><td>0,7213</td><td>−0,1443</td><td>1,056</td></tr>
-            <tr><th scope="row">Gruppo</th><td>−0,3607</td><td>0,0721</td><td>0,975</td></tr>
-            <tr><th scope="row">Adam</th><td>−0,3607</td><td>0,2000</td><td>0,935</td></tr>
-            </tbody></table></div>
-          <p>Il minimo si raggiunge quando la probabilità annunciata è 3/4, con <i>w</i> = ln 3, circa 1,099. Il costo è allora 0,811 bit, l’entropia delle risposte, e nessuna correzione può scendere al di sotto.</p>
-        </details>
       </section>
       <section id="vettori">
         <h2>Il cucciolo e il gatto</h2>
@@ -194,9 +172,6 @@
         <p>Il direttore domandò che cosa se ne guadagnasse. Si supponga che il registro contenga «cane» quattro volte con «abbaia» e quattro con «corre», «gatto» quattro volte con «miagola» e quattro con «salta», e «cucciolo» soltanto due volte, sempre con «abbaia». Se ogni nome ha i propri punteggi, separati da quelli degli altri, i verbi mai letti dopo «cucciolo» restano pari. Con righe di due coordinate, dopo venticinque correzioni «corre» riceve in media il 34,5% e «salta» il 6,5%. Il cane ha fatto credito al cucciolo.</p>
         {{figura:prestito}}
         <p>Il credito ha una scadenza. Proseguendo sulle stesse diciotto coppie la macchina impara che il cucciolo, nel registro, abbaia e basta. Dopo duecento correzioni «corre» è allo 0,7%. Come per le <a href="../apprendimento/#prova">curve troppo fedeli</a>, sono le sere tenute da parte a dire quando fermarsi.</p>
-        <details id="significa-coordinata" data-depth="3"><summary>Che cosa significa una coordinata</summary>
-          <p>Con una casella per voce ogni numero ha un solo proprietario. Nelle righe apprese una parola occupa tutte le coordinate e ogni coordinata serve a tutte le parole. Le due maniere si dicono codifica locale e codifica distribuita (<a href="{{fonte:floreano}}">Floreano e Mattiussi, § 3.5</a>). Sarebbe imprudente leggere nella prima coordinata «animale» e nella seconda «abbaia». Ruotando insieme le righe dei nomi e quelle dei verbi i prodotti restano uguali, e con essi tutte le previsioni. Il significato sta nelle posizioni reciproche, e queste dipendono dai dati e dal punto di partenza.</p>
-        </details>
         <p>La macchina leggeva ormai le ultime due parole di ogni dispaccio, con righe trovate da sé. Una sera il guardiano scrisse «i cani del vicino in fondo alla strada» e il telegrafo si interruppe. Nella finestra erano rimaste «alla» e «strada». Del soggetto, che avrebbe deciso il verbo, non vi era più traccia. Allargare la finestra significava aggiungere manopole per ogni parola in più. Il direttore chiese se la macchina non potesse invece tenere un appunto mentre leggeva.</p>
       </section>
       {{teoria}}

@@ -86,6 +86,10 @@ Il risultato ha una conseguenza che merita attenzione. Per la (@scomposizione-pe
 
 Va notato infine che nella (@perdita-gpt) ogni contesto è formato da parole del registro, secondo il procedimento detto *teacher forcing*, nel quale il maestro impone alla macchina il passato corretto. Quando la macchina scrive, il contesto è formato dalle parole che essa stessa ha scelto, e un errore iniziale può condurla in situazioni che nessuna correzione ha mai riguardato ([Murphy I, § 15.2.4]({{fonte:murphy1}})).
 
+:::esempio{#costo-frase} Il costo di una frase
+La probabilità di una frase è il prodotto delle probabilità delle sue parole, ciascuna data quelle che la precedono, e il costo è la somma dei costi. Il punto finale si conta, l’inizio no. Per confrontare due macchine si divide il totale per il numero delle parole, a parità di lessico.
+:::
+
 # calcolo
 
 ### Dal vettore finale alle probabilità
@@ -112,6 +116,14 @@ Per il contesto $c$ si ha $\ln q_w(c) = \mathbf{h}(c) \cdot \mathbf{u}_w - \ln Z
 
 Nel modello di questo capitolo il limite è inoperante, perché $D + 1 = 33$ supera le 26 voci del lessico. I modelli grandi hanno decine di migliaia di voci e vettori di poche migliaia di coordinate, e la [@rango-uscita] esclude allora che le distribuzioni associate a contesti diversi siano scelte liberamente. [Yang e altri (2018)]({{fonte:arxiv1711_03953}}) hanno chiamato questo vincolo la strozzatura della softmax, e hanno mostrato che attenuandolo la previsione migliora.
 
+:::esempio{#ricostruire-punteggio-abbaia} Ricostruire il punteggio di «abbaia»
+La prima coordinata finale è 1,98028, e il peso che la unisce ad «abbaia» 0,43854. Il loro prodotto, 0,86844, è il primo dei 32 addendi, la cui somma è 7,02793. L’esponenziale è circa 1.127,69, la somma degli esponenziali di tutte le voci 1.161,65. Il quoziente è 0,97077, e il costo 0,043 bit. I numeri si leggono nel [pannello](#banco) del laboratorio.
+:::
+
+:::esempio{#contare-pesi} Contare i pesi
+Le tabelle delle parole, dei posti e dell’uscita hanno 26, 16 e 26 righe o colonne di 32 numeri, in tutto $32\,(26 + 16 + 26) = 2176$. Ogni blocco ha quattro tabelle quadrate per l’attenzione e due rettangolari per la rete interna, cioè $4 \cdot 32^2 + 2 \cdot 32 \cdot 64 = 8192$ numeri. Con due blocchi il totale è $2176 + 2 \cdot 8192 = 18560$.
+:::
+
 # allenamento
 
 ### L’errore sui punteggi
@@ -125,7 +137,7 @@ $$\frac{\partial \ell}{\partial z_v} = q_v - y_v, \quad \frac{\partial \ell}{\pa
 :::
 
 :::dimostrazione
-Dalla (@uscita) segue $\ell = -z_w + \ln \sum_v e^{z_v}$. La derivata del primo termine rispetto a $z_v$ è $-y_v$, quella del secondo è $e^{z_v} / \sum_{v} e^{z_{v}} = q_v$. La seconda formula si ottiene dalla prima con la regola della catena, giacché $z_v = \mathbf{h} \cdot \mathbf{u}_v$.
+La prima formula è quella del [segnale d’errore di una softmax](../generazione/#piu-due-simboli), in unità naturali. La seconda si ottiene dalla prima con la regola di derivazione delle funzioni composte, giacché per la (@uscita) $z_v = \mathbf{h} \cdot \mathbf{u}_v$.
 :::
 
 L’errore è la differenza fra la probabilità assegnata e quella che il registro richiede. Le sue componenti hanno somma nulla, e ciò che si sottrae ai punteggi delle voci assenti viene dato a quello della voce presente. La (@errore) mostra anche perché le correzioni diminuiscano man mano che la macchina impara: quando la parola osservata ha probabilità 0,97, la componente che la riguarda vale soltanto $-0{,}03$. È la stessa formula della regressione logistica con più classi ([Murphy I, § 10.3.2]({{fonte:murphy1}})), della quale l’ultimo strato di un modello linguistico è un esempio con tante classi quante sono le voci. L’errore si propaga poi all’indietro attraverso i blocchi con il procedimento descritto nel capitolo sui [neuroni](../generazione/#errore).
@@ -193,6 +205,10 @@ $$H(P) + \KL(P \,\|\, Q) &\le \mathbb{E}[k(x)] \\
 È il risultato che MacKay propone come esercizio 6.1. Nessun codice privo di ambiguità scende in media sotto $H(P)$. L’eccesso si compone di un prezzo per l’imperfezione del modello e di meno di due cifre per l’arrotondamento, che si pagano una sola volta per l’intero messaggio. Il codice di Huffman, che assegna un numero intero di cifre a ogni simbolo, può perderne quasi una per parola.
 
 Vale anche il viceversa. Un codice le cui sequenze abbiano lunghezze $k(x)$ e nessuna sia l’inizio di un’altra soddisfa la [disuguaglianza di Kraft](../compressione/#spazio-occupato-parola), $\sum_x 2^{-k(x)} \le 1$, e definisce perciò un modello che assegna al testo $x$ una probabilità proporzionale a $2^{-k(x)}$. Comprimere e prevedere sono in questo senso il medesimo problema, e per la (@limite-codice) una diminuzione della perdita si traduce, cifra per cifra, in un messaggio più breve. Se anche il modello deve essere trasmesso, alla lunghezza del messaggio si aggiunge quella dei pesi, e la scelta fra due modelli diventa il confronto fra due lunghezze complessive ([MacKay, § 28.3]({{fonte:mackay}})).
+
+:::esempio{#prezzo-macchina} Il prezzo della macchina
+Il gemello va spedito anch’esso. A 16 cifre per peso le tabelle ne occupano 296.960, mentre le ventotto frasi del registro, scritte con cifre uguali per tutte le voci, ne occuperebbero 766. Sulle frasi di prova la macchina risparmia in media 3,122 bit per parola rispetto a quella scrittura, e il costo delle tabelle si recupera dopo circa 95.100 parole. È il criterio della [descrizione più breve](../compressione/#def-mdl). Per un registro di poche frasi conviene spedire il registro.
+:::
 
 # scelta
 

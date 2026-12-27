@@ -36,6 +36,10 @@ Per la [disuguaglianza di Gibbs](../informazione/#disuguaglianza-gibbs-limite) i
 
 Nel laboratorio il modello è ridotto a un solo peso, comune ai due giorni. Le risposte sono equiprobabili e determinate dalla domanda, sicché $H(Y) = 1$, $H(Y ∣ X) = 0$ e l’informazione mutua vale un bit. Nessun valore del peso può portare il costo medio dei due giorni sotto un bit, e le cinque correzioni compiute sul solo martedì lo aumentano: da 1 bit a testa si passa a 0,351 e 2,212, con una media di 1,281. È la forma più elementare della dimenticanza, per la quale un addestramento parziale peggiora il modello nei casi che non comprende.
 
+:::esempio{#conto-due-giorni} Il conto dei due giorni
+La probabilità di «9» è la sigmoide del peso $b$. Con $b = \ln 3$ vale 3/4. Il martedì costa $-\log_2 \frac{3}{4} \approx 0{,}415$ bit e il mercoledì $-\log_2 \frac{1}{4} = 2$. La media, 1,208 bit, supera quella di partenza, che era un bit.
+:::
+
 # lora
 
 ### Correzioni di rango limitato
@@ -59,6 +63,10 @@ Sia $N$ una matrice di rango al più $r$. Lo spazio generato dalle sue righe ha 
 :::
 
 L’enunciato si trova in [Murphy I (§ 7.5.5)]({{fonte:murphy1}}), dove serve a comprimere un’immagine. Se la (@errore-rango) è piccola già per $r$ modesto, le due strisce rappresentano quasi per intero la correzione voluta; se i valori singolari diminuiscono lentamente, nessuna scelta di $A$ e $B$ può supplire. [Hu e altri (2021)]({{fonte:arxiv2106_09685}}) adottarono il metodo nell’ipotesi che l’adattamento a un compito sia una modifica di questo genere, e ne trovarono conferma nelle prove. Nell’esempio dell’avviso la correzione ideale ha un solo valore singolare diverso da zero, $\sqrt{2}$, e il rango uno la rappresenta senza errore.
+
+:::esempio{#numeri-addestrano} Quanti numeri si addestrano
+Con lato 1.024 e $r = 4$ le strisce contengono 8.192 numeri, contro 1.048.576 della tabella. Nell’esempio di lato due ne hanno quattro, quanti la tabella intera. Il risparmio comincia con le tabelle grandi.
+:::
 
 # preferenze
 
@@ -206,19 +214,13 @@ Il risultato è noto come regola di Chow ([Murphy I, § 5.1.2.3]({{fonte:murphy1
 
 Nel confronto si può inserire una terza possibilità, quella di cercare un documento prima di decidere.
 
-:::proposizione{#valore-informazione} Un’osservazione gratuita non peggiora la decisione
-Sia $C(\alpha, y)$ il costo della scelta $\alpha$ quando la risposta vera è $y$, e sia $D$ un’osservazione. Allora
+:::definizione{#valore-informazione} Valore dell’informazione
+Sia $C(\alpha, y)$ il costo della scelta $\alpha$ quando la risposta vera è $y$, e sia $D$ un’osservazione. Il valore di $D$ è la riduzione del minimo costo medio,
 
-$$\mathbb{E}_D\left[\min_{\alpha} \mathbb{E}[C(\alpha, y) ∣ D]\right] \le \min_{\alpha} \mathbb{E}[C(\alpha, y)].$$ {#valore-osservazione}
-
-La differenza fra i due membri si chiama valore dell’informazione.
+$$\min_{\alpha} \mathbb{E}[C(\alpha, y)] - \mathbb{E}_D\left[\min_{\alpha} \mathbb{E}[C(\alpha, y) ∣ D]\right].$$ {#valore-osservazione}
 :::
 
-:::dimostrazione
-Per ogni scelta $\alpha$ e ogni osservazione il minimo non supera $\mathbb{E}[C(\alpha, y) ∣ D]$. Prendendo la media su $D$ il primo membro non supera $\mathbb{E}[C(\alpha, y)]$, per qualunque $\alpha$, e quindi neppure il più piccolo di questi valori.
-:::
-
-La (@valore-osservazione) si applica al caso della sala di lettura. Senza avviso la probabilità è un mezzo, e il costo minimo è un’ora, quello dell’astensione. Con un avviso che porti la probabilità della risposta migliore a 7/8 il costo scende a mezz’ora. Se la ricerca procura sempre un avviso di questa qualità il suo valore è di mezz’ora, e conviene compierla finché costa meno ([MacKay, § 36.1]({{fonte:mackay}}); [Murphy II, § 34.2.3]({{fonte:murphy2}})). Il calcolo richiede che l’osservazione possa modificare la scelta: un documento che lasciasse la probabilità sotto la soglia avrebbe valore nullo, per quanto interessante.
+Che esso non sia mai negativo è stato dimostrato a proposito della [chiusa](../inferenza/#informazione-gratuita). La (@valore-osservazione) si calcola per il caso della sala di lettura. Senza avviso la probabilità è un mezzo, e il costo minimo è un’ora, quello dell’astensione. Con un avviso che porti la probabilità della risposta migliore a 7/8 il costo scende a mezz’ora. Se la ricerca procura sempre un avviso di questa qualità il suo valore è di mezz’ora, e conviene compierla finché costa meno ([MacKay, § 36.1]({{fonte:mackay}}); [Murphy II, § 34.2.3]({{fonte:murphy2}})). Il calcolo richiede che l’osservazione possa modificare la scelta: un documento che lasciasse la probabilità sotto la soglia avrebbe valore nullo, per quanto interessante.
 
 ### Una probabilità di cui fidarsi
 
@@ -236,14 +238,14 @@ La si verifica raccogliendo in classi le probabilità dichiarate e confrontando 
 
 L’ultimo episodio mostra una macchina che rifiuta di rispondere e indica dove cercare. Si può dimostrare che il rifiuto era giustificato, qualunque fosse la sua abilità.
 
-:::teorema{#fano} Disuguaglianza di Fano
+:::proposizione{#fano} Quanto si sbaglia con poca informazione
 Sia $X$ una variabile con $M$ valori equiprobabili, e sia $\hat{X}$ una stima ricavata da un’osservazione $Y$. La probabilità di errore $P_e = P(\hat{X} \ne X)$ soddisfa
 
 $$P_e \ge 1 - \frac{I(X; Y) + 1}{\log_2 M}.$$ {#limite-fano}
 :::
 
 :::dimostrazione
-Sia $E$ la variabile che vale uno se la stima è errata e zero altrimenti. Conoscendo $Y$ si conosce $\hat{X}$, e per la regola della catena $H(X ∣ Y) \le H(E) + H(X ∣ E, Y)$. Il primo termine non supera un bit. Nel secondo, se $E = 0$ il valore di $X$ è noto, e se $E = 1$ esso è uno degli altri $M - 1$, perciò il termine non supera $P_e \log_2 M$. Poiché $H(X ∣ Y) = \log_2 M - I(X; Y)$, si ha $\log_2 M - I(X; Y) \le 1 + P_e \log_2 M$, che è la tesi.
+Nella [disuguaglianza di Fano](../comunicazione/#disuguaglianza-fano) si maggiori $H_2(P_e)$ con uno e $M - 1$ con $M$. Poiché i valori sono equiprobabili $H(X ∣ Y) = \log_2 M - I(X; Y)$, e si ha $\log_2 M - I(X; Y) \le 1 + P_e \log_2 M$.
 :::
 
 Il sommario mensile riportava una sola giornata di pioggia, senza la data. L’informazione che esso contiene sul giorno è nulla, e con trenta date equiprobabili la (@limite-fano) assicura una probabilità di errore di almeno 0,796; il valore esatto è 29/30. Nessun addestramento può rimediare, perché la limitazione riguarda i dati ([Polyanskiy e Wu, § 6.3]({{fonte:polyanskiyWu}})). Per scendere a un errore nullo occorre un’osservazione che fornisca tutti i $\log_2 30 \approx 4{,}907$ bit, e le cinque cifre del nastro ne possono contenere fino a cinque. Quattro cifre distinguerebbero al più sedici date.

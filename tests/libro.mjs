@@ -16,6 +16,13 @@ const routes = new Set([
   ...Object.keys(pages),
 ]);
 const matches = (html, re) => Array.from(html.matchAll(re), (m) => m[1]);
+const known = new Map();
+function anchors({ pathname }) {
+  const file = pathname.endsWith('/') ? pathname + 'index.html' : pathname;
+  if (!known.has(file))
+    known.set(file, new Set(matches(readFileSync(file, 'utf8'), /\bid="([^"]+)"/g)));
+  return known.get(file);
+}
 const near = (a, b, tol = 1e-10) => assert.ok(Math.abs(a - b) < tol, a + ' ≠ ' + b);
 assert.equal(chapters.length, 18);
 assert.deepEqual(chapters.flatMap((c) => c.labs).sort(), Object.keys(lessons).sort());
@@ -38,13 +45,18 @@ for (const [i, { path, title, labs, question }] of chapters.entries()) {
   for (const link of matches(html, /(?:href|src)="([^"]+)"/g)) {
     if (link.startsWith('#')) assert.ok(ids.includes(link.slice(1)), path + link);
     else if (link.startsWith('../#')) assert.ok(routes.has(link.slice(4)), link);
-    else if (!link.startsWith('https:')) assert.ok(existsSync(new URL(link, page)), link);
+    else if (!link.startsWith('https:')) {
+      const target = new URL(link, page);
+      assert.ok(existsSync(target), link);
+      // Il rinvio a un enunciato o a una sezione di un'altra pagina deve trovare il proprio posto.
+      if (target.hash) assert.ok(anchors(target).has(target.hash.slice(1)), path + ' · ' + link);
+    }
   }
   for (const adjacent of [chapters[i - 1], chapters[i + 1]].filter(Boolean)) {
     assert.ok(html.includes('href="../' + adjacent.path + '/"'), adjacent.path);
   }
-  // Il livello di lettura si sceglie soltanto dove vi sono riquadri da aprire.
-  assert.equal(html.includes('data-depth='), html.includes('id="depth"'), path);
+  // La teoria dei capitoli è sempre in vista. I livelli di lettura riguardano soltanto i quaderni.
+  assert.doesNotMatch(html, /data-depth=|id="depth"/, path);
   assert.ok(html.includes('href="../#libro"'));
   assert.ok(html.includes('creativecommons.org/licenses/by-nc-sa/4.0/'));
   const exercises = html.split('<div class="quiz"').slice(1);

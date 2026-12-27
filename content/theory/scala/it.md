@@ -82,6 +82,12 @@ Si ponga $u = \ln N$ e $v = \ln T$, con $u + v$ costante. La perdita diventa $E 
 
 Se i due esponenti sono uguali, modello e registro devono crescere nella stessa proporzione, ed è la conclusione alla quale giunsero gli autori del 2022 sulla base di oltre quattrocento addestramenti. La (@legge-scala) è una descrizione di misure compiute in un certo intervallo, priva di una dimostrazione, e la proposizione ne eredita i limiti.
 
+:::esempio{#preventivo-otto-blocchi} Il preventivo per otto blocchi
+<div class="sheet"><table><thead><tr><th scope="col">Parte</th><th scope="col">Pesi</th><th scope="col">Spazio a 16 bit</th></tr></thead><tbody><tr><th scope="row">Tabella delle parole</th><td>1.048.576</td><td>2 MiB</td></tr><tr><th scope="row">Attenzione</th><td>2.097.152</td><td>4 MiB</td></tr><tr><th scope="row">Reti interne</th><td>4.194.304</td><td>8 MiB</td></tr><tr><th scope="row">Totale</th><td>7.340.032</td><td>14 MiB</td></tr></tbody></table></div>
+
+Un MiB vale $1024 \cdot 1024$ byte. Il conto trascura le normalizzazioni e i termini costanti. Durante l’addestramento servono inoltre le uscite intermedie, le pendenze e la memoria dell’ottimizzatore.
+:::
+
 # posizione
 
 ### Che cosa si chiede al posto
@@ -155,6 +161,10 @@ I testi possibili sono $V^n$ e gli stati al più $2^B$. Se $2^B < V^n$ due testi
 :::
 
 Il deposito delle chiavi e dei valori, che cresce in proporzione a $n$, è dunque la condizione perché ogni parola del passato possa essere richiamata con esattezza. Il limite della [@memoria-finita] è però molto più basso di quanto la macchina occupi: nel modello del preventivo un token vale dodici cifre binarie, e il suo deposito ne contiene 65.536. Il divario misura quanto spazio si potrebbe risparmiare, e giustifica i tentativi descritti nella prossima sezione.
+
+:::esempio{#byte-posizione} I byte di una posizione
+Ogni posizione lascia una chiave e un valore in ciascuna testa di ciascun blocco. Con 16 coordinate, due teste, due blocchi e due byte per numero si hanno $2 \cdot 16 \cdot 2 \cdot 2 \cdot 2 = 256$ byte. Per il modello del preventivo i byte sono $2 \cdot 256 \cdot 8 \cdot 2 = 8192$, cioè 8 KiB per posizione. Dopo 1.792 posizioni la conversazione occupa quanto i pesi.
+:::
 
 # gruppi
 
@@ -258,3 +268,7 @@ La derivata di $Nb + T\kappa\, 4^{-b}$ rispetto a $b$ è $N - T \kappa \ln 4 \cd
 :::
 
 L’ipotesi sulla perdita discende dalle proposizioni precedenti: vicino a un minimo la perdita cresce con il quadrato degli errori sui pesi, e questi hanno varianza proporzionale a $4^{-b}$. Secondo la (@cifre-ottime) ogni volta che l’uso del modello quadruplica conviene aggiungere una cifra a tutti i pesi. Per la sola tabella di uscita il confronto si può fare direttamente. Passando da quattro a due cifre si risparmiano 208 byte, cioè 1.664 bit, e si perdono 0,418 bit per token: la tabella più grossolana conviene per testi che non superino i 3.984 token.
+
+:::esempio{#griglia-quattro-cifre} Una griglia a quattro cifre
+Con quattro cifre binarie si usano i quindici interi da −7 a 7. Se il peso maggiore è 0,7, le tacche distano $0{,}7/7 = 0{,}1$, e il peso 0,23 diventa l’intero 2. Cento pesi occupano 400 bit, più i 32 della scala. Un solo peso molto grande allarga le tacche per tutti. Per questo si preferiscono molte scale, una per gruppo di pesi, e si paga lo spazio per scriverle.
+:::

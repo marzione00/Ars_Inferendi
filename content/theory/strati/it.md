@@ -130,6 +130,14 @@ La quota è $e^{z_i}$ divisa per la somma degli altri esponenziali, che non dipe
 
 Partendo da tre voci equiprobabili la quota di «abbaia» è un mezzo. Aumentando il punteggio di $\ln 2$ essa diventa uno e la probabilità un mezzo, con un costo di un bit; aumentandolo di uno la quota diventa $e/2$, la probabilità 0,576 e il costo 0,796 bit. La seconda parte della proposizione segnala anche un limite. Se si aggiunge al lessico un sinonimo di «abbaia», esso sottrae probabilità a tutte le voci nella stessa proporzione, mentre sarebbe ragionevole che la togliesse soprattutto ad «abbaia»; spetta agli strati precedenti modificare i punteggi in modo che ciò avvenga.
 
+:::esempio{#manopole-dispacci} Quante manopole per i dispacci
+Un modello a trigrammi con dieci voci ha cento contesti, e per ognuno nove probabilità libere. Sono 900 numeri, e nei quattro dispacci se ne osserva una piccola parte. Una rete che legga due parole con righe di due coordinate, le combini in tre unità nascoste e dia un punteggio a ogni voce ne ha molti meno.
+
+<div class="sheet"><table><thead><tr><th scope="col">Parte</th><th scope="col">Conto</th><th scope="col">Numeri</th></tr></thead><tbody><tr><th scope="row">Tabella delle righe</th><td>$10 \cdot 2$</td><td>20</td></tr><tr><th scope="row">Strato nascosto</th><td>$4 \cdot 3 + 3$</td><td>15</td></tr><tr><th scope="row">Punteggi</th><td>$3 \cdot 10 + 10$</td><td>40</td></tr><tr><th scope="row">Totale</th><td>$20 + 15 + 40$</td><td>75</td></tr></tbody></table></div>
+
+Il risparmio ha un prezzo. Settantacinque numeri non possono descrivere una qualunque scelta di novecento.
+:::
+
 # ottimizzatore
 
 ### Il rumore di un campione
@@ -160,6 +168,14 @@ partendo da zero, e si sposta il peso di $-\eta\, \hat{m}_t / (\sqrt{\hat{s}_t} 
 
 I divisori correggono l’avvio da zero. Se le pendenze fossero tutte uguali a $g$, la prima delle (@medie-adam) darebbe $m_t = (1 - \beta_1^t) g$, e la correzione restituisce $g$ ([Murphy I, § 8.4.6.3]({{fonte:murphy1}})). Trascurando $\epsilon$, lo spostamento non cambia se tutte le pendenze di un peso sono moltiplicate per una costante positiva, perché numeratore e denominatore ne risultano moltiplicati allo stesso modo. Al primo passo esso vale esattamente $\eta$, con il segno opposto a quello della pendenza. Il metodo adatta quindi la lunghezza del passo a ciascun peso, e rimane al programmatore la scelta di $\eta$.
 
+:::esempio{#numeri-tre-correzioni} I numeri delle tre correzioni
+Per una risposta $y$, zero o uno, la pendenza del costo in bit è $(q - y)/\ln 2$. Per il gruppo si sostituisce $y$ con la media delle risposte. Il tasso è 0,2.
+
+<div class="sheet"><table><thead><tr><th scope="col">Correzione</th><th scope="col">Pendenza</th><th scope="col">Nuovo peso</th><th scope="col">Costo medio</th></tr></thead><tbody><tr><th scope="row">Primo sì</th><td>−0,7213</td><td>0,1443</td><td>0,952</td></tr><tr><th scope="row">Primo no</th><td>0,7213</td><td>−0,1443</td><td>1,056</td></tr><tr><th scope="row">Gruppo</th><td>−0,3607</td><td>0,0721</td><td>0,975</td></tr><tr><th scope="row">Adam</th><td>−0,3607</td><td>0,2000</td><td>0,935</td></tr></tbody></table></div>
+
+Il minimo si raggiunge quando la probabilità annunciata è 3/4, con $w = \ln 3 \approx 1{,}099$. Il costo è allora 0,811 bit, l’entropia delle risposte, e nessuna correzione può scendere al di sotto.
+:::
+
 # vettori
 
 ### Che cosa imparano le righe
@@ -187,3 +203,11 @@ Se le coordinate fossero tante quante le voci, il minimo del costo si avrebbe co
 $$\mathbf{v}_n \cdot \mathbf{u}_c = \ln P(c ∣ n) + a_n,$$ {#fattorizzazione}
 
 dove $a_n$ è una costante arbitraria per ogni nome. Le righe apprese realizzano dunque una scomposizione della tabella dei logaritmi delle probabilità in un prodotto di due tabelle. Con poche coordinate la (@fattorizzazione) si può soddisfare soltanto in modo approssimato, e l’approssimazione è la fonte del credito fra parole: la tabella di rango basso non può riprodurre le irregolarità di ogni riga, e completa quelle povere di dati con la forma delle altre. Il legame con la scomposizione in valori singolari, e con l’informazione puntuale fra parola e contesto, è discusso in [Murphy I (§ 20.5.5)]({{fonte:murphy1}}).
+
+### Che cosa significa una coordinata
+
+:::definizione{#significa-coordinata} Codifica locale e distribuita
+Una codifica è locale quando a ogni voce spetta una casella propria, distribuita quando ogni voce occupa tutte le coordinate e ogni coordinata serve a tutte le voci.
+:::
+
+La distinzione si trova in [Floreano e Mattiussi (§ 3.5)]({{fonte:floreano}}). Nelle righe apprese sarebbe imprudente leggere nella prima coordinata «animale» e nella seconda «abbaia». Ruotando insieme le righe dei nomi e quelle dei verbi i prodotti restano uguali, e con essi tutte le previsioni. Il significato sta nelle posizioni reciproche, e queste dipendono dai dati e dal punto di partenza.

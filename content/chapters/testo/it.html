@@ -67,16 +67,6 @@
           <figcaption>Con nessuna, una, due e tre parole di contesto la probabilità di «abbaia» è 1/20, 1/4, 1/4 e 1/2. <a href="../#ngrammi">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:ngrammi}}
-        <details id="parola-vale-bit" data-depth="2" open><summary>Una parola che vale un bit</summary>
-          <div class="sheet"><table>
-            <thead><tr><th scope="col">Parole visibili</th><th scope="col">Probabilità</th><th scope="col">Bit</th></tr></thead><tbody>
-            <tr><th scope="row">Nessuna</th><td>1/20</td><td>4,322</td></tr>
-            <tr><th scope="row">vicino</th><td>1/4</td><td>2</td></tr>
-            <tr><th scope="row">del vicino</th><td>1/4</td><td>2</td></tr>
-            <tr><th scope="row">cane del vicino</th><td>1/2</td><td>1</td></tr>
-            </tbody></table></div>
-          <p>La terza parola fa risparmiare un bit. Il secondo bit resta da pagare. Sapere che si parla di un cane solo non dice se dorma.</p>
-        </details>
       </section>
       <section id="riserva">
         <h2>Quanto tenere in serbo</h2>
@@ -88,18 +78,6 @@
         <p>Abbiamo messo alla prova la regola su un registro vero, le parole di sette capitoli di questo libro, i primi sei e quello che precede il presente, nell’edizione italiana. Sono 33.900, con 4.435 voci, delle quali 2.132 compaiono una volta. Mescolate le parole e presane la metà, la regola annuncia in media il 9,7% di parole nuove. Nell’altra metà se ne trova proprio il 9,7%. Sono medie di duecento mescolamenti, e nel singolo caso le due cifre differiscono di circa 0,3 punti.</p>
         {{figura:crescita}}
         <p>Rispettando l’ordine dei capitoli il risultato peggiora. I primi sei annunciano il 6,8% di parole nuove, l’ultimo dei sette ne contiene l’8,5%. La regola suppone che il registro e il seguito siano estratti dalla medesima urna, e un capitolo sulla lampada del faro ne apre un’altra. Anche il primo dispaccio della stagione delle tempeste avrebbe colto la macchina impreparata.</p>
-        <details id="voci-viste-poche" data-depth="3"><summary>Le voci viste poche volte</summary>
-          <p>La stessa prova si può fare con le voci comparse due volte, tre volte e così via. Tolta una parola di queste, nel resto ne rimane una di meno. Alle voci viste <i>r</i> volte spetta nel complesso una probabilità proporzionale alle parole che appartengono a voci viste <i>r</i> + 1 volte, e a ciascuna un conteggio corretto.</p>
-          <div class="eq">r* = (r + 1) nᵣ₊₁ / nᵣ</div>
-          <div class="sheet"><table>
-            <thead><tr><th scope="col">Volte</th><th scope="col">Voci nei sette capitoli</th><th scope="col">Conteggio corretto</th></tr></thead><tbody>
-            <tr><th scope="row">1</th><td>2.132</td><td>0,66</td></tr>
-            <tr><th scope="row">2</th><td>703</td><td>1,50</td></tr>
-            <tr><th scope="row">3</th><td>352</td><td>2,57</td></tr>
-            <tr><th scope="row">4</th><td>226</td><td>3,65</td></tr>
-            </tbody></table></div>
-          <p>Ogni voce rara cede una parte del proprio conteggio, ed è così che si costituisce la riserva. Nei quattro dispacci la formula fallisce. Le voci viste una volta e quelle viste due volte sono quattro e quattro, e il conteggio corretto delle prime salirebbe a 2. Good raccomandava di regolarizzare la successione dei conteggi prima di servirsene (<a href="{{fonte:good1953}}">§ 3</a>).</p>
-        </details>
         {{trattazione:riserva}}
       </section>
       <section id="ignoto">
@@ -146,11 +124,6 @@
           <figcaption>Le tre voci hanno le righe (1, 0), (1, 1) e (0, 1), scelte da noi. Una rete può trovarle durante l’addestramento. <a href="../#matrici">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:matrici}}
-        <details id="prodotto-esteso" data-depth="2" open><summary>Il prodotto per esteso</summary>
-          <p>Si pesa ogni riga della tabella E con il numero della casella corrispondente e si somma per colonne.</p>
-          <div class="eq">(0, 1, 0) E = 0 · (1, 0) + 1 · (1, 1) + 0 · (0, 1) = (1, 1)</div>
-          <p>Un vettore di tre numeri, moltiplicato per una tabella di tre righe e due colonne, ne restituisce uno di due.</p>
-        </details>
         {{figura:prospetto}}
       </section>
       <section id="prova">
@@ -180,15 +153,6 @@
         </figure>
         {{nota:perplessita}}
         {{figura:spesa}}
-        <details id="token-byte" data-depth="2" open><summary>Token e byte</summary>
-          <div class="sheet"><table>
-            <thead><tr><th scope="col">Modello</th><th scope="col">Bit totali</th><th scope="col">Bit per token</th><th scope="col">Perplessità</th><th scope="col">Bit per byte</th></tr></thead><tbody>
-            <tr><th scope="row">Unigramma</th><td>15,721</td><td>3,144</td><td>8,84</td><td>0,629</td></tr>
-            <tr><th scope="row">Trigramma</th><td>12,129</td><td>2,426</td><td>5,37</td><td>0,485</td></tr>
-            </tbody></table></div>
-          <p>La riga occupa 25 byte, spazi compresi. Due modelli che dividono il testo in modo diverso hanno un numero diverso di token, e le loro perplessità non sono confrontabili. Lo sono i bit per byte dello stesso originale (<a href="{{fonte:murphy1}}">Murphy, § 6.1.5</a>).</p>
-          <p>Il numero delle parole è supposto noto e il vocabolario già condiviso. Chi riceve un file compresso deve poter ricostruire anche questi.</p>
-        </details>
         <p>Il dispaccio esaminato era nel registro, e il conto vale come descrizione di ciò che si era già letto. Per una previsione serve la separazione della sezione precedente.</p>
         <p>Un’altra sera il guardiano scrisse che il cucciolo del vicino dormiva. Per la macchina «cucciolo» era una voce nuova, senza alcun rapporto con «cane», e tutto ciò che aveva imparato sui cani restava inutile. Le righe della tabella erano state scritte a mano. Se le avesse trovate la macchina, due voci con gli stessi vicini avrebbero potuto ricevere righe simili. È l’argomento del <a href="../strati/">prossimo capitolo</a>.</p>
       </section>

@@ -52,16 +52,6 @@
         <p>The head of the workshop proposed a lexicon of 4,096 entries, vectors of 256 coordinates and eight blocks. The table of the words has one row for each entry and one column for each coordinate, that is 1,048,576 boxes. It serves both for the input and for the output, a saving over the tiny GPT, which had two. In every block there are four square tables for attention and two rectangular ones for the inner network, which here widens the vector four times.</p>
         <div class="formula-box"><div class="eq"><button type="button" data-term="Approximate number of weights.">N</button> ≈ <button type="button" data-term="A table with V entries and d coordinates, common to the input and the output.">V d</button> + <button type="button" data-term="Number of blocks.">L</button> · <button type="button" data-term="Four square tables for attention and two rectangular ones, equal to another eight, for the inner network.">12 d²</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
         {{figura:preventivo}}
-        <details id="preventivo-otto-blocchi" data-depth="2" open><summary>The estimate for eight blocks</summary>
-          <div class="sheet"><table>
-            <thead><tr><th scope="col">Part</th><th scope="col">Weights</th><th scope="col">Space at 16 bits</th></tr></thead><tbody>
-            <tr><th scope="row">Table of the words</th><td>1,048,576</td><td>2 MiB</td></tr>
-            <tr><th scope="row">Attention</th><td>2,097,152</td><td>4 MiB</td></tr>
-            <tr><th scope="row">Inner networks</th><td>4,194,304</td><td>8 MiB</td></tr>
-            <tr><th scope="row">Total</th><td>7,340,032</td><td>14 MiB</td></tr>
-            </tbody></table></div>
-          <p>One MiB is 1,024 · 1,024 bytes. The calculation neglects the normalisations and the constant terms. During training the intermediate outputs, the slopes and the memory of the optimiser are needed as well.</p>
-        </details>
         {{trattazione:laboratorio}}
         <p class="prompt">Before changing configuration predict which part of the account doubles and which quadruples when the width is doubled.</p>
         <figure class="panel lab" data-lesson="dimensioni">
@@ -98,11 +88,6 @@
           <figcaption>The two ways give the same 26 scores. The tiny GPT keeps 256 bytes for every position, if the numbers are written at 16 bits. <a href="../#cache">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:cache}}
-        <details id="byte-posizione" data-depth="2" open><summary>The bytes of a position</summary>
-          <p>Every position leaves a key and a value in each head of each block. With 16 coordinates, two heads, two blocks and two bytes per number the result is</p>
-          <div class="eq">2 · 16 · 2 · 2 · 2 = 256</div>
-          <p>bytes. For the model of the estimate they are 2 · 256 · 8 · 2 = 8,192, that is 8 KiB per position. After 1,792 positions the conversation takes up as much as the weights.</p>
-        </details>
         {{figura:sorpasso}}
         <p>The weights are bought once and serve everyone. Every open conversation brings its own store, which grows with every word. The clerk derived from this a tariff by the word. It was the first time, at Mneme, that people paid to be remembered.</p>
       </section>
@@ -139,10 +124,6 @@
         <h2>The nearest mark</h2>
         <p>There remained the digits of the weights. If a ruler has a mark every tenth, a length of 0.23 is recorded as 0.2. <strong>Quantisation</strong> does the same with a table. One looks for the largest weight in absolute value, makes it coincide with the last mark and writes for every other weight the whole number of the nearest mark.</p>
         {{figura:griglia}}
-        <details id="griglia-quattro-cifre" data-depth="2" open><summary>A grid with four digits</summary>
-          <p>With four binary digits the fifteen whole numbers from −7 to 7 are used. If the largest weight is 0.7, the marks are 0.7/7 = 0.1 apart. The weight 0.23 becomes the whole number 2. A hundred weights take up 400 bits, plus the 32 of the scale.</p>
-          <p>A single very large weight widens the marks for all. For this reason many scales are preferred, one for each group of weights, and the space to write them is paid for.</p>
-        </details>
         {{trattazione:precisione}}
         <p class="prompt">Reduce the digits and recalculate the cost of the test sentences. Predict at which precision the table becomes useless.</p>
         <figure class="panel lab" data-lesson="quantizzazione">

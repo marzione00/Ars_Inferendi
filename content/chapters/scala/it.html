@@ -52,16 +52,6 @@
         <p>Il capo officina propose un lessico di 4.096 voci, vettori di 256 coordinate e otto blocchi. La tabella delle parole ha una riga per voce e una colonna per coordinata, cioè 1.048.576 caselle. Serve tanto all’ingresso quanto all’uscita, con un risparmio rispetto al piccolo GPT, che ne aveva due. In ogni blocco vi sono quattro tabelle quadrate per l’attenzione e due rettangolari per la rete interna, che qui allarga il vettore di quattro volte.</p>
         <div class="formula-box"><div class="eq"><button type="button" data-term="Numero approssimativo dei pesi.">N</button> ≈ <button type="button" data-term="Una tabella con V voci e d coordinate, comune all’ingresso e all’uscita.">V d</button> + <button type="button" data-term="Numero dei blocchi.">L</button> · <button type="button" data-term="Quattro tabelle quadrate per l’attenzione e due rettangolari, pari ad altre otto, per la rete interna.">12 d²</button></div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
         {{figura:preventivo}}
-        <details id="preventivo-otto-blocchi" data-depth="2" open><summary>Il preventivo per otto blocchi</summary>
-          <div class="sheet"><table>
-            <thead><tr><th scope="col">Parte</th><th scope="col">Pesi</th><th scope="col">Spazio a 16 bit</th></tr></thead><tbody>
-            <tr><th scope="row">Tabella delle parole</th><td>1.048.576</td><td>2 MiB</td></tr>
-            <tr><th scope="row">Attenzione</th><td>2.097.152</td><td>4 MiB</td></tr>
-            <tr><th scope="row">Reti interne</th><td>4.194.304</td><td>8 MiB</td></tr>
-            <tr><th scope="row">Totale</th><td>7.340.032</td><td>14 MiB</td></tr>
-            </tbody></table></div>
-          <p>Un MiB vale 1.024 · 1.024 byte. Il conto trascura le normalizzazioni e i termini costanti. Durante l’addestramento servono inoltre le uscite intermedie, le pendenze e la memoria dell’ottimizzatore.</p>
-        </details>
         {{trattazione:laboratorio}}
         <p class="prompt">Prima di cambiare configurazione prevedi quale parte del conto raddoppi e quale quadruplichi con la larghezza doppia.</p>
         <figure class="panel lab" data-lesson="dimensioni">
@@ -98,11 +88,6 @@
           <figcaption>Le due vie danno gli stessi 26 punteggi. Il piccolo GPT conserva 256 byte per ogni posizione, se i numeri si scrivono a 16 bit. <a href="../#cache">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:cache}}
-        <details id="byte-posizione" data-depth="2" open><summary>I byte di una posizione</summary>
-          <p>Ogni posizione lascia una chiave e un valore in ciascuna testa di ciascun blocco. Con 16 coordinate, due teste, due blocchi e due byte per numero si ha</p>
-          <div class="eq">2 · 16 · 2 · 2 · 2 = 256</div>
-          <p>byte. Per il modello del preventivo i byte sono 2 · 256 · 8 · 2 = 8.192, cioè 8 KiB per posizione. Dopo 1.792 posizioni la conversazione occupa quanto i pesi.</p>
-        </details>
         {{figura:sorpasso}}
         <p>I pesi si comprano una volta e servono a tutti. Ogni conversazione aperta porta con sé il proprio deposito, che cresce a ogni parola. Il contabile ne ricavò una tariffa a parole. Era la prima volta, a Mneme, che si pagava per essere ricordati.</p>
       </section>
@@ -139,10 +124,6 @@
         <h2>La tacca più vicina</h2>
         <p>Restavano le cifre dei pesi. Se un righello ha una tacca ogni decimo, una lunghezza di 0,23 si registra come 0,2. La <strong>quantizzazione</strong> fa lo stesso con una tabella. Si cerca il peso più grande in valore assoluto, lo si fa coincidere con l’ultima tacca e si scrive per ogni altro peso il numero intero della tacca più vicina.</p>
         {{figura:griglia}}
-        <details id="griglia-quattro-cifre" data-depth="2" open><summary>Una griglia a quattro cifre</summary>
-          <p>Con quattro cifre binarie si usano i quindici interi da −7 a 7. Se il peso maggiore è 0,7, le tacche distano 0,7/7 = 0,1. Il peso 0,23 diventa l’intero 2. Cento pesi occupano 400 bit, più i 32 della scala.</p>
-          <p>Un solo peso molto grande allarga le tacche per tutti. Per questo si preferiscono molte scale, una per gruppo di pesi, e si paga lo spazio per scriverle.</p>
-        </details>
         {{trattazione:precisione}}
         <p class="prompt">Riduci le cifre e ricalcola il costo delle frasi di prova. Prevedi a quale precisione la tabella diventi inservibile.</p>
         <figure class="panel lab" data-lesson="quantizzazione">

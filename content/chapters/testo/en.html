@@ -67,16 +67,6 @@
           <figcaption>With no words of context, one, two and three, the probability of “abbaia” is 1/20, 1/4, 1/4 and 1/2. <a href="../#ngrammi">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:ngrammi}}
-        <details id="parola-vale-bit" data-depth="2" open><summary>A word worth one bit</summary>
-          <div class="sheet"><table>
-            <thead><tr><th scope="col">Visible words</th><th scope="col">Probability</th><th scope="col">Bits</th></tr></thead><tbody>
-            <tr><th scope="row">None</th><td>1/20</td><td>4.322</td></tr>
-            <tr><th scope="row">vicino</th><td>1/4</td><td>2</td></tr>
-            <tr><th scope="row">del vicino</th><td>1/4</td><td>2</td></tr>
-            <tr><th scope="row">cane del vicino</th><td>1/2</td><td>1</td></tr>
-            </tbody></table></div>
-          <p>The third word saves one bit. The second bit remains to be paid. Knowing that there is only one dog does not say whether it is asleep.</p>
-        </details>
       </section>
       <section id="riserva">
         <h2>How much to hold in reserve</h2>
@@ -88,18 +78,6 @@
         <p>We have tried the rule on a real register, the words of seven chapters of this book, the first six and the one before the present, in the Italian edition. There are 33,900 of them, with 4,435 entries, of which 2,132 appear once. When the words are shuffled and half of them taken, the rule announces 9.7% of new words on average. In the other half 9.7% are indeed found. These are means over two hundred shuffles, and in a single case the two figures differ by about 0.3 points.</p>
         {{figura:crescita}}
         <p>When the order of the chapters is respected the result is worse. The first six announce 6.8% of new words, the last of the seven contains 8.5%. The rule supposes that the register and what follows it are drawn from the same urn, and a chapter on the lighthouse lamp opens another. The first dispatch of the storm season, too, would have caught the machine unprepared.</p>
-        <details id="voci-viste-poche" data-depth="3"><summary>The entries seen a few times</summary>
-          <p>The same trial can be made with the entries that appeared twice, three times and so on. When one of their words is taken out, one fewer remains in the rest. The entries seen <i>r</i> times are together entitled to a probability proportional to the words belonging to entries seen <i>r</i> + 1 times, and each of them to a corrected count.</p>
-          <div class="eq">r* = (r + 1) nᵣ₊₁ / nᵣ</div>
-          <div class="sheet"><table>
-            <thead><tr><th scope="col">Times</th><th scope="col">Entries in the seven chapters</th><th scope="col">Corrected count</th></tr></thead><tbody>
-            <tr><th scope="row">1</th><td>2,132</td><td>0.66</td></tr>
-            <tr><th scope="row">2</th><td>703</td><td>1.50</td></tr>
-            <tr><th scope="row">3</th><td>352</td><td>2.57</td></tr>
-            <tr><th scope="row">4</th><td>226</td><td>3.65</td></tr>
-            </tbody></table></div>
-          <p>Every rare entry gives up part of its own count, and this is how the reserve is built up. In the four dispatches the formula fails. The entries seen once and those seen twice are four and four, and the corrected count of the former would rise to 2. Good recommended smoothing the succession of counts before making use of it (<a href="{{fonte:good1953}}">§ 3</a>).</p>
-        </details>
         {{trattazione:riserva}}
       </section>
       <section id="ignoto">
@@ -146,11 +124,6 @@
           <figcaption>The three entries have the rows (1, 0), (1, 1) and (0, 1), chosen by us. A network can find them during training. <a href="../#matrici">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:matrici}}
-        <details id="prodotto-esteso" data-depth="2" open><summary>The product in full</summary>
-          <p>Each row of the table E is weighted by the number in the corresponding box, and the columns are added.</p>
-          <div class="eq">(0, 1, 0) E = 0 · (1, 0) + 1 · (1, 1) + 0 · (0, 1) = (1, 1)</div>
-          <p>A vector of three numbers, multiplied by a table of three rows and two columns, returns one of two.</p>
-        </details>
         {{figura:prospetto}}
       </section>
       <section id="prova">
@@ -180,15 +153,6 @@
         </figure>
         {{nota:perplessita}}
         {{figura:spesa}}
-        <details id="token-byte" data-depth="2" open><summary>Tokens and bytes</summary>
-          <div class="sheet"><table>
-            <thead><tr><th scope="col">Model</th><th scope="col">Total bits</th><th scope="col">Bits per token</th><th scope="col">Perplexity</th><th scope="col">Bits per byte</th></tr></thead><tbody>
-            <tr><th scope="row">Unigram</th><td>15.721</td><td>3.144</td><td>8.84</td><td>0.629</td></tr>
-            <tr><th scope="row">Trigram</th><td>12.129</td><td>2.426</td><td>5.37</td><td>0.485</td></tr>
-            </tbody></table></div>
-          <p>The line takes up 25 bytes, spaces included. Two models that divide the text differently have different numbers of tokens, and their perplexities cannot be compared. The bits per byte of the same original can (<a href="{{fonte:murphy1}}">Murphy, § 6.1.5</a>).</p>
-          <p>The number of words is taken as known and the vocabulary as already shared. Whoever receives a compressed file must be able to reconstruct these as well.</p>
-        </details>
         <p>The dispatch examined was in the register, and the bill holds as a description of what had already been read. A prediction calls for the separation of the previous section.</p>
         <p>On another evening the keeper wrote that the neighbour’s puppy, “cucciolo”, was asleep. For the machine “cucciolo” was a new entry, with no relation to “cane”, and everything it had learnt about dogs was of no use. The rows of the table had been written by hand. Had the machine found them, two entries with the same neighbours might have received similar rows. This is the subject of the <a href="../strati/">next chapter</a>.</p>
       </section>

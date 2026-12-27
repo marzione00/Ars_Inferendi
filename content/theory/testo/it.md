@@ -44,6 +44,12 @@ La stima di massima verosimiglianza coincide dunque con la frequenza osservata.
 
 Allungando il contesto il costo sul registro non può aumentare, perché la (@frequenze) con un contesto più lungo comprende come caso particolare quella con uno più breve. Nei quattro dispacci, contando anche l’inizio della frase, il costo medio per parola è di 3,122 bit senza contesto, 0,600 con una parola, 0,600 con due e 0,400 con tre. Quanto si debba al solo soggetto lo dice l’informazione mutua fra soggetto $S$ e verbo $Y$. Nelle quattro righe, estratte con uguale probabilità, $H(Y) = 2$ e $H(Y ∣ S) = 1$, e il risparmio medio è di un bit. Una singola parola di contesto può anche rendere più sorprendente quella che segue; la media, calcolata con le probabilità vere, non è mai negativa. Il prezzo del guadagno è il numero dei contesti. Con un vocabolario di $V$ voci essi sono $V^{n-1}$, e per ognuno si devono stimare $V - 1$ probabilità libere. Dieci voci e due parole di contesto comportano già 900 numeri, da ricavare in questo caso da venti parole. Quasi tutte le righe della tabella restano vuote, e la (@frequenze) non è nemmeno definita quando $N(c) = 0$.
 
+:::esempio{#parola-vale-bit} Una parola che vale un bit
+<div class="sheet"><table><thead><tr><th scope="col">Parole visibili</th><th scope="col">Probabilità</th><th scope="col">Bit</th></tr></thead><tbody><tr><th scope="row">Nessuna</th><td>1/20</td><td>4,322</td></tr><tr><th scope="row">vicino</th><td>1/4</td><td>2</td></tr><tr><th scope="row">del vicino</th><td>1/4</td><td>2</td></tr><tr><th scope="row">cane del vicino</th><td>1/2</td><td>1</td></tr></tbody></table></div>
+
+La terza parola fa risparmiare un bit. Il secondo bit resta da pagare. Sapere che si parla di un cane solo non dice se dorma.
+:::
+
 # riserva
 
 ### La regola di Turing come teorema
@@ -65,6 +71,14 @@ Per $r = 0$ la (@massa-r) è la regola di Turing: la probabilità di una voce nu
 Il teorema richiede che l’ordine sia irrilevante, proprietà detta scambiabilità, più debole dell’indipendenza. È l’ipotesi che i capitoli del libro violano quando vengono letti nell’ordine: mescolando le parole la previsione del 9,7% è confermata, mentre l’ultimo capitolo contiene l’8,5% di parole nuove contro il 6,8% annunciato, perché tratta un argomento diverso da quelli dei primi sei.
 
 Dividendo la massa (@massa-r) fra le $n_r$ voci viste $r$ volte si ottiene la probabilità da attribuire a ciascuna, che equivale a sostituire il conteggio $r$ con un conteggio corretto. La sostituzione dei valori attesi con quelli osservati è qui assai meno sicura, poiché per $r$ grande gli $n_r$ sono piccoli e irregolari.
+
+:::esempio{#voci-viste-poche} Le voci viste poche volte
+Il conteggio corretto è $r^{*} = (r + 1)\, n_{r+1}/n_r$. Nei sette capitoli dai quali è tratta la prova si ha
+
+<div class="sheet"><table><thead><tr><th scope="col">Volte</th><th scope="col">Voci</th><th scope="col">Conteggio corretto</th></tr></thead><tbody><tr><th scope="row">1</th><td>2.132</td><td>0,66</td></tr><tr><th scope="row">2</th><td>703</td><td>1,50</td></tr><tr><th scope="row">3</th><td>352</td><td>2,57</td></tr><tr><th scope="row">4</th><td>226</td><td>3,65</td></tr></tbody></table></div>
+
+Ogni voce rara cede una parte del proprio conteggio, ed è così che si costituisce la riserva. Nei quattro dispacci la formula fallisce. Le voci viste una volta e quelle viste due volte sono quattro e quattro, e il conteggio corretto delle prime salirebbe a 2. Good raccomandava di regolarizzare la successione dei conteggi prima di servirsene ([§ 3]({{fonte:good1953}})).
+:::
 
 # ignoto
 
@@ -142,6 +156,14 @@ Due voci diverse accendono caselle diverse, e nel prodotto scalare ogni termine 
 
 «Cane» è quindi lontano da «cani» quanto da «abbaia», e nulla di ciò che si impara sull’uno si trasferisce all’altro ([Murphy I, § 1.5.4]({{fonte:murphy1}})). Dopo il prodotto con la tabella la distanza fra due voci diventa quella fra due righe di $E$, e può essere piccola o grande secondo i numeri che vi sono scritti. Con $d$ colonne la tabella contiene $Vd$ numeri. Un modello a bigrammi, che assegna un punteggio a ogni coppia di voci, ne richiede $V^2$; se il punteggio si calcola come prodotto fra la riga di una tabella e la colonna di un’altra bastano $2Vd$ numeri, e due contesti con righe simili ricevono previsioni simili. È il passaggio dai conteggi alle rappresentazioni, che il [prossimo capitolo](../strati/#vettori) affida all’addestramento.
 
+:::esempio{#prodotto-esteso} Il prodotto per esteso
+Si pesa ogni riga di $E$ con il numero della casella corrispondente e si somma per colonne. Se le righe sono $(1, 0)$, $(1, 1)$ e $(0, 1)$,
+
+$$(0, 1, 0)\, E = 0 \cdot (1, 0) + 1 \cdot (1, 1) + 0 \cdot (0, 1) = (1, 1).$$
+
+Un vettore di tre numeri, moltiplicato per una tabella di tre righe e due colonne, ne restituisce uno di due.
+:::
+
 # prova
 
 ### Quanto vale una copia
@@ -181,3 +203,9 @@ La seconda affermazione è immediata, perché il divisore è comune. Per la prim
 :::
 
 La perplessità, che è $2^{C/T}$, è utile per confrontare modelli con lo stesso lessico ([Murphy I, § 6.1.5]({{fonte:murphy1}})). Quando i lessici differiscono si torna al costo dell’intero testo, l’unica quantità che un ricevitore pagherebbe.
+
+:::esempio{#token-byte} Token e byte
+<div class="sheet"><table><thead><tr><th scope="col">Modello</th><th scope="col">Bit totali</th><th scope="col">Bit per token</th><th scope="col">Perplessità</th><th scope="col">Bit per byte</th></tr></thead><tbody><tr><th scope="row">Unigramma</th><td>15,721</td><td>3,144</td><td>8,84</td><td>0,629</td></tr><tr><th scope="row">Trigramma</th><td>12,129</td><td>2,426</td><td>5,37</td><td>0,485</td></tr></tbody></table></div>
+
+La riga occupa 25 byte, spazi compresi. Il numero delle parole è supposto noto e il vocabolario già condiviso. Chi riceve un file compresso deve poter ricostruire anche questi.
+:::
