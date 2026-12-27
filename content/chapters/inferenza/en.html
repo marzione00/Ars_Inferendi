@@ -50,6 +50,7 @@
         <p>In his memoir of 1774 on the probability of causes inferred from events, Pierre-Simon Laplace began with an urn containing black and white tickets. The proportion of the two colours, ordinarily given to the student, could itself be the object of inquiry. In the language of the memoir this proportion was the “cause” on which the chance of drawing a particular colour depended.</p>
         {{figura:tickets}}
         <p>Let us allow just two compositions. One urn contains one ivory tile out of four, the other three out of four. A fair coin selects the urn and a tile is drawn at random. On learning that it is ivory we can give odds of three to one in favour of the second urn. Much of the simplicity of this result is due to the coin. Had the first urn been chosen four times as often as the second, we would still do better to back the first. The ledger from Vesper-3 lets us follow this calculation with a fully specified sampling procedure.</p>
+        {{trattazione:lettura}}
       </section>
       <section id="condizione">
         <h2>The test ledger</h2>
@@ -68,6 +69,7 @@
         {{figura:mosaic}}
         <div class="formula-box"><div class="eq"><button type="button" data-term="The share of dry trials that produce a signal.">P(R ∣ A)</button> = 8/80 ≠ <button type="button" data-term="The share of signals that come from dry trials.">P(A ∣ R)</button> = 8/14</div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
         <p>The vertical bar, read as “given”, introduces the condition that restricts the possible cases. When the condition has positive probability, the <strong>conditional probability</strong> is the probability of the two events occurring together divided by the probability of the event already known. Given a signal the new proportion of rainy trials is 6/14. Before the record was opened it was 20/100. Rain has gained ground and yet remains less likely than dry weather.</p>
+        {{trattazione:condizione}}
         <figure class="panel compare" data-demo="inferenza">
           <div class="strip">The hundred records of Vesper-3</div>
           <div class="interactive js"></div>
@@ -85,15 +87,12 @@
         <div class="eq">P(R) = P(A) P(R ∣ A) + P(B) P(R ∣ B)<br>= 8/100 + 6/100 = 14/100</div>
         <p>Dividing the identity for the cell by <i>P(R)</i> gives <strong>Bayes’s rule</strong>. The resulting proportion is called the <strong>posterior probability</strong>.</p>
         <div class="formula-box"><div class="eq"><button type="button" data-term="The updated probability of a dry trial is 8/14.">P(A ∣ R)</button> = <button type="button" data-term="The likelihood of A for this observation is 1/10.">P(R ∣ A)</button> · <button type="button" data-term="Before the reading the dry fraction was 80/100.">P(A)</button> / <button type="button" data-term="Normalisation divides both weights by 14/100.">P(R)</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
-        <details id="molte-ipotesi-divisore" data-depth="2" open><summary>Many hypotheses and one divisor</summary>
-        <p>Let <i>h</i> run over a finite set of mutually exclusive and exhaustive alternatives. For a reading <i>y</i> form one weight <i>w(h)</i> for each hypothesis. Their sum <i>Z</i> is the common divisor.</p>
-        <div class="eq">w(h) = P(h) P(y ∣ h)<br>Z = ∑ₕ w(h) = P(y)<br>P(h ∣ y) = w(h) / Z</div>
-        <p>If the model gives the observed reading probability zero, the divisor vanishes. The model or the transcription of the measurement will need re-examination before probabilities can be assigned to causes.</p>
-        </details>
+        {{trattazione:regola}}
       </section>
       <section id="laboratorio">
         <h2>The climate on the bench and in the city</h2>
         <p>The clerk’s first possible mistake was to exchange the two conditional probabilities. A second, more insidious one was to carry the correct result from Vesper-3 straight over to Helion-9. A technician had chosen the proportion of eighty dry days in a hundred. An instruction to reduce them to seventy would reverse the conclusion without turning a single screw on the instrument.</p>
+        {{trattazione:laboratorio}}
         <figure class="panel lab" data-lesson="bayes">
           <div class="strip">Calibrating the relay <span class="position"></span></div>
           <div class="playground js"></div>
@@ -107,10 +106,6 @@
           <figcaption>The three series give 20, 16 and 14 expected signals per hundred trials. The dry fraction rises from 5/20 to 7/16 and finally to 8/14.</figcaption>
         </figure>
         {{figura:crossing}}
-        <details id="proporzione-pareggio" data-depth="2" open><summary>The break-even proportion</summary>
-        <p>Let <i>a</i> be the proportion of dry trials. Equal posterior weights require equal numerators in Bayes’s rule. In two hundred trials, a hundred and fifty dry and fifty rainy, each group would supply fifteen signals on average.</p>
-        <div class="eq">a / 10 = 3(1 − a) / 10<br>4a = 3 &nbsp; ⇒ &nbsp; a = 3/4</div>
-        </details>
         <p>At Helion-9 rain falls on one day in a hundred on average. If the relay were reset every morning and we selected a day at random, we would expect thirty signals in rain and nine hundred and ninety in dry weather over ten thousand days. The probability of rain given a signal would be only 30/1,020, about 2.94%. The question concerning a month for which we already know the number of rainy days is quite different. We shall keep these problems separate.</p>
       </section>
       <section id="bit">
@@ -121,21 +116,12 @@
         <div class="eq">log₂ (8/6) = 2 − log₂ 3 ≈ 0.415 bits</div>
         {{figura:odds}}
         <p>The figure 1.585 measures the <strong>weight of the signal in favour of rain</strong> in bits. It enters our calculation with a minus sign because dry weather was placed in the numerator. Reversing the hypotheses reverses the sign. The surprise of a signal in the test series, −log₂(14/100) ≈ 2.837 bits, stays the same. The first calculation compares two explanations of the news. The second concerns the frequency of that item among all the reports the instrument can supply.</p>
-        <details id="stessa-misura-bletchley" data-depth="2" open><summary>The same measure at Bletchley Park</summary>
-          <p>During the Second World War Alan Turing and his colleagues had to reconstruct the setting of the Enigma machines every day. They added the weights of their clues on a scale to base ten, whose unit was the <strong>deciban</strong>, abbreviated to db. The name came from Banbury, the town where the tally sheets were printed. One deciban was held to be the smallest weight that a person could perceive (<a href="{{fonte:mackay}}">MacKay, § 18.3</a>).</p>
-          <div class="eq">10 log₁₀ 3 ≈ 4.77 db<br>log₂ 3 ≈ 1.585 bits</div>
-          <p>A deciban is worth about 0.332 bits. Silence from the relay, which divides 9/10 by 7/10, carries 0.363 bits in favour of dry weather, a little over one deciban. Enigma had about eight million million possible settings. To single one out from equal probabilities took 129 decibans, or almost 43 bits.</p>
-        </details>
         <h3>A signal that increases uncertainty</h3>
         <p>Before the trial the two probabilities were 0.8 and 0.2. After the signal the figures 8/14 and 6/14 are much closer to a tie. The recipient has learnt something and yet finds it harder to guess the weather. To measure this effect let us return to entropy. Write <i>X</i> for the weather, <i>Y</i> for the relay response and <i>R̄</i> for silence. Silence has a probability of its own, 86/100, and leaves rain only fourteen chances in eighty-six.</p>
         {{figura:profile}}
         <div class="eq">H(X ∣ Y) = (14/100) H₂(6/14) + (86/100) H₂(14/86)<br>I(X; Y) = H(X) − H(X ∣ Y) ≈ 0.0328 bits</div>
         <p>The average gain is small. The relay produces a fair variety of messages, but much of this variety would persist even if we knew the weather. In communication theory the bench represents an <strong>asymmetric channel</strong>. A weather state is chosen at the input and the response is observed at the output. The false alarm probability is 1/10, the probability of missing a shower 7/10. Reading the same channel backwards is a problem of inference.</p>
-        <details id="guadagno-medio-risparmio" data-depth="3"><summary>Mean gain as a saving in description length</summary>
-        <p>After reading <i>y</i>, an archivist describing the true state <i>x</i> can go on paying −log₂ P(x) bits or use the revised cost −log₂ P(x ∣ y). Averaging the difference over cases that gave this particular <i>y</i> yields the Kullback–Leibler divergence from the posterior distribution to the prior.</p>
-        <div class="eq">G(y) = ∑ₓ P(x ∣ y) log₂ [P(x ∣ y) / P(x)]<br>I(X; Y) = ∑ᵧ P(y) G(y)</div>
-        <p>For a signal the conditional saving is 0.1938 bits and for silence 0.0066. With weights 0.14 and 0.86 we again obtain 0.0328 bits. In <i>G(y)</i> the two codes are judged on the same cases. Subtracting the entropy after a signal from the initial entropy compares two different populations, which explains how that difference can be negative.</p>
-        </details>
+        {{trattazione:bit}}
         <figure class="panel relay-study" id="ricezione">
           <div class="strip">The same relay in three cities</div>
           <div class="pad">
@@ -155,11 +141,7 @@
         {{figura:magnet}}
         <div class="eq">P(B) / P(A) = exp[−(E(B) − E(A)) / kT] = 1/4</div>
         <p>Suppose the reader signals with probability 1/10 when the magnet is in A and 3/10 when it is in B. A photograph drawn at random from those marked by a signal again gives probabilities 4/7 and 3/7. Statistical mechanics supplies the weights before measurement, communication theory describes the errors of the reading, and Bayes’s rule combines the two laws to reconstruct the state at the instant of the photograph. The calculation requires no assumption that the reading brings the magnet to a new temperature.</p>
-        <details id="forma-gibbs-pesi" data-depth="3"><summary>The Gibbs form of the updated weights</summary>
-        <p>Writing <i>β = 1/(kT)</i>, we can take a positive likelihood inside the exponent. The natural logarithm appears because the thermal weight is written in base <i>e</i>.</p>
-        <div class="eq">P(x ∣ y) ∝ exp[−βE(x) + ln P(y ∣ x)]</div>
-        <p>The sign ∝ leaves the common divisor implicit. The added term depends on the reading received. The exponent is thus a way of representing a distribution over hypotheses about a past state. Describing the physical action of the instrument on the magnet would require a further model of their interaction.</p>
-        </details>
+        {{trattazione:equilibrio}}
       </section>
       <section id="silenzi">
         <h2>Eleven silences</h2>
@@ -178,9 +160,7 @@
         <p>¹ To simplify the arithmetic we divided each likelihood by 0.9¹⁰ × 0.01. The prior probability 1/30 is also common to all dates. Each weight belongs to one date and must be repeated as many times as there are dates in its row.</p>
         <div class="eq">11 × 7 + 27 + 18 × 9 = 266<br>P(D = 12 ∣ F) = 27/266 ≈ 10.15%<br>P(D ≤ 12 ∣ F) = (77 + 27)/266 ≈ 39.10%</div>
         <p>It struck the clerk as curious that the twelfth had become the most probable date of all and yet the reservoir delegates’ case had grown slightly weaker. The explanation lies in the preceding eleven dates. Each has lost a little ground because, had it rained that day, silence would have been less likely. Together the eleven losses outweigh the gain on the twelfth. The Council was judging a sum while the clerk had been looking for a maximum.</p>
-        <details id="conto-trascura-silenzi" data-depth="2" open><summary>What happens if the silences are omitted</summary>
-        <p>An instrument reset each morning, for which only a positive reading on day 12 had survived, would give weight three to the twelfth and one to each of the other twenty-nine dates. The probability in favour of opening would rise to (11 + 3)/(29 + 3) = 43.75%. That calculation answers a question about a different experiment.</p>
-        </details>
+        {{trattazione:silenzi}}
       </section>
       <section id="grafo">
         <h2>An umbrella on the walkway</h2>
@@ -198,17 +178,13 @@
         {{figura:paths}}
         <div class="eq">P(S = 1 ∣ B) = 0.8 × 0.9 + 0.2 × 0.1 = 0.74<br>P(S = 1 ∣ A) = 0.1 × 0.9 + 0.9 × 0.1 = 0.18</div>
         <p>The camera test used three hundred crossings on rainy days and seven hundred on dry days. We expect 222 positive signals in the first group and 126 in the second. The fraction 222/348, about 63.8%, belongs to this test series. For the twelfth day at Helion-9 we shall need the two numbers 0.74 and 0.18 separately.</p>
+        {{trattazione:grafo}}
         <figure class="panel lab" data-lesson="grafi">
           <div class="strip">From weather to image and back <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>At 50% error both weather states give the same signal probability and we recover the initial 30%. At zero error the umbrella is known but the weather remains uncertain. <a href="../#grafi">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:grafi}}
-        <details id="messaggio-percorre-albero" data-depth="3"><summary>A message on a tree</summary>
-        <p>Given <i>s</i>, two numbers suffice, one for each weather state. The message <i>m(x)</i> summarises all that the umbrella branch has to say about <i>x</i>.</p>
-        <div class="eq">m(x) = ∑ₒ P(o ∣ x) P(s ∣ o)<br>P(x ∣ s) = P(x) m(x) / ∑ᵤ P(u) m(u)</div>
-        <p>On a tree the operation can be repeated from the leaves towards the node of interest. Multiply the local factors and the incoming messages from the branches already visited, then sum over the variables left behind. This is the sum-product algorithm. On a graph with cycles a message may return by another route and the iterative procedure loses its general guarantee of exactness.</p>
-        </details>
       </section>
       <section id="inchiesta">
         <h2>The Council meets</h2>
@@ -228,11 +204,7 @@
         </figure>
         <p>In the chamber at Mneme the director was asked whether she would have opened the gate. She replied that the testing office lacked two figures, the damage that opening too soon would do to the reservoir and the damage that needless delay would do to the glasshouses. One could disagree about these costs while agreeing entirely on the probabilities.</p>
         {{figura:council}}
-        <details id="costo-atteso-decisione" data-depth="2" open><summary>The expected cost of a decision</summary>
-        <p>Consider a decision based on the information in the file. Let <i>p</i> be the probability that it has already rained, <i>c</i> the cost of opening too soon and <i>d</i> the cost of waiting needlessly. Give both correct decisions zero cost. Opening has expected cost <i>c(1 − p)</i> and waiting has expected cost <i>dp</i>. Opening is preferable when</p>
-        <div class="eq">c(1 − p) &lt; dp &nbsp; ⇒ &nbsp; p &gt; c / (c + d)</div>
-        <p>Equal costs give a threshold of one half. When the loss to the reservoir is twice that to the glasshouses, the threshold rises to two thirds. Our 53.71% lies between them. The comparison concerns a future operating rule. We do not know what other information the keeper had at the time.</p>
-        </details>
+        {{trattazione:inchiesta}}
       </section>
       <section id="limiti">
         <h2>Calibration as a learning problem</h2>
@@ -244,12 +216,8 @@
         <p>For the three throws of the second ball the product is <i>p²(1 − p)</i>. The area under this curve is 1/12, so multiplying by twelve gives the density. Bayes’s original question is answered by finding the part of the unit area between the proposed limits. To predict the next throw, each value of <i>p</i> supplies its own prediction and contributes to the average according to the weight assigned by the data.</p>
         {{figura:density}}
         <div class="eq">P(R<sub>n+1</sub> ∣ k, n) = ∫₀¹ p f(p ∣ k, n) dp = (k + 1)/(n + 2)</div>
-        <details id="rapporto-due-aree" data-depth="3"><summary>The ratio of two areas</summary>
-        <p>With <i>r</i> successes and <i>s</i> failures let <i>J(r,s)</i> denote the integral of <i>pʳ(1 − p)ˢ</i> from zero to one. For <i>s ≥ 1</i> integration by parts reduces the second exponent by one. The last integral is <i>J(r,0) = 1/(r+1)</i>.</p>
-        <div class="eq">J(r, s) = s J(r + 1, s − 1)/(r + 1)<br>J(r, s) = r! s! / (r + s + 1)!</div>
-        <p>The normalising factor is the reciprocal of <i>J(k,n − k)</i>. Multiplying by <i>p</i> before integrating adds one to the first exponent. Dividing the two integrals gives the preceding expression. When only the count is observed, the number of possible orderings multiplies both integrals by the same constant and cancels.</p>
-        </details>
         <p>The three throws now allow us to answer two different questions. To find the probability that blue covers at least half the table we take the area under the curve from 1/2 to 1. This gives 11/16, or 68.75%. To predict the colour of the next throw we must also include every position of the line that leaves less than half the table blue. The probability of blue on that throw is 3/5, or 60%.</p>
+        {{trattazione:limiti}}
         <figure class="panel relay-study" id="officina">
           <div class="strip">The director’s notebook</div>
           <div class="pad">
@@ -276,16 +244,12 @@
         {{figura:overlap}}
         <p>The records suggest a reason for this allowance. When the first instrument was set at 1%, a hundred trials would quite often pass in silence. At 6% such a record was exceedingly rare. With the second instrument, on the other hand, even the most careful apprentice might bring back a tally of forty-seven signals at either setting.</p>
         <p>For each count the apprentice chose the setting under which that count was more likely, tossing a coin to break a tie. Over many runs of a hundred trials this rule would give the wrong answer in <strong>6.80%</strong> of runs with the first instrument and in <strong>30.78%</strong> with the second.</p>
-        <details id="conto-registro-senza" data-depth="2" open><summary>A record without a single signal</summary>
-          <p>At the first setting the probability of silence is 0.99. For a hundred successive silences we multiply a hundred factors of 0.99. Repeating the calculation at the other setting gives</p>
-          <div class="eq">0.99¹⁰⁰ ≈ 0.3660 &nbsp; &nbsp; 0.94¹⁰⁰ ≈ 0.0021</div>
-          <p>An empty record therefore favours the 1% setting. To calculate the overall error rate, repeat the comparison for each possible count. In each case the errors come from the shorter bar. Since the coin gives equal weight to the two settings, the mean error is half the sum of the common heights.</p>
-        </details>
         <h3>The dial at Vesper-3</h3>
         <p>For a given artificial rainfall each position of the screw specifies a pair of probabilities, one for silence and one for a signal. In <strong>information geometry</strong> these distributions are the points of the space we study. Here one coordinate suffices, the probability <i>p</i> of a signal, since the probability of silence is always <i>1 − p</i>.</p>
         <p>Across records of a hundred trials the count fluctuates about its mean. The usual measure of these fluctuations, the standard deviation, is five signals at the 50% setting and only about one at the 1% setting. Towards either end the fluctuations are smaller and a change of the same number of percentage points is easier to detect. <strong>Fisher information</strong> tells us how far apart to set the divisions of the scale at each point. Adding up the lengths of those tiny divisions along the way gives the <strong>Fisher–Rao distance</strong>.</p>
         {{figura:dial}}
         <p>For an instrument with only two possible outcomes the scale can be engraved on a quarter circle. The five percentage points from 1% to 6% occupy an arc of length about 0.295. From 45% to 50% the same difference takes up only 0.100. These lengths refer to the law of a single trial. The apprentice’s error rate also depends on the number of trials allowed.</p>
+        {{trattazione:fisher-rao}}
         <figure class="panel relay-study" id="quadrante">
           <div class="strip">The apprentices’ bench</div>
           <div class="pad">
@@ -312,27 +276,6 @@
           <figcaption>Compare the first two pairs with a hundred trials and then with just one. The dial keeps the same scale. The graph adjusts its axes to the most likely counts. The calculation of the error includes every count, even those outside the frame.</figcaption>
         </figure>
         <p>With a single trial the apprentice makes errors in 47.5% of cases in either comparison. A signal favours the higher setting and silence the lower one. Repeated trials bring out the difference that prompted the instructor to allow more time.</p>
-        <details id="smettere-provare" data-depth="3"><summary>When to stop testing</summary>
-          <p>The instructor fixed the number of trials beforehand. The apprentice might have decided on the way, adding up the weights of the outcomes in bits and stopping as soon as one setting had become nineteen times as credible as the other, that is at log₂ 19 ≈ 4.25 bits. This is the sequential method set out by Abraham Wald in 1945.</p>
-          <p>With the first relay a signal moves the account 2.585 bits towards 6%, and a silence 0.075 bits towards 1%. If the relay is always silent, the test closes at the fifty-seventh silence. When every possible succession and the instructor’s coin are taken into account, the first relay needs 69 trials on average and the second 539, with errors in 3.9% and 4.8% of cases. With a number of trials fixed beforehand, 144 and 1,106 respectively would be needed to be wrong no more often.</p>
-          <p>The disproportion between the two relays depends on the <a href="../informazione/#modelli">divergence</a>, which measures the mean gain from one trial. It is 0.0482 bits with the screw at 1% and 0.0072 with the screw at 45%. Let <i>N</i> be the number of trials carried out and <i>S</i> the final weight in favour of the true setting. The two products refer, in order, to the screw at 1% and at 45%.</p>
-          <div class="eq">E[S] = E[N] · KL(Pₚ ∥ P<sub>q</sub>)<br>83.2 · 0.0482 ≈ 4.01<br>539.6 · 0.00723 ≈ 3.90</div>
-          <p>The equality holds when the decision to stop rests only on outcomes already observed (<a href="{{fonte:polyanskiyWu}}">Polyanskiy and Wu, § 16.3</a>). The mean values stay below 4.25 because some records close in favour of the wrong setting.</p>
-        </details>
-        <details id="incidono-tacche" data-depth="2" open><summary>Marking out the scale</summary>
-          <p>Take two perpendicular segments of lengths 2√(1 − p) and 2√p. Used as coordinates, they locate a point on the dial, since the sum of their squares is four. A probability of 25% gives a height of one, half the radius. The pointer therefore makes an angle of 30° with the horizontal. At 50% the coordinates are equal and the angle is 45°.</p>
-          <div class="eq">x = 2√(1 − p) &nbsp; &nbsp; y = 2√p<br>x² + y² = 4</div>
-          <p>The length of an arc is its radius times the angle in radians. Between 25% and 50% the pointer sweeps through 15°, or π/12 radians. On a dial of radius two the distance is therefore π/6, about 0.524.</p>
-        </details>
-        <details id="informazione-fisher-costo" data-depth="3"><summary>From Fisher information to a cost in bits</summary>
-          <p>Take the derivative with respect to <i>p</i> of the natural logarithm of the probability of the observed outcome. It is 1/p for a signal and −1/(1 − p) for silence. Squaring these derivatives and averaging with the corresponding probabilities gives the Fisher information for one trial in the coordinate <i>p</i>.</p>
-          <div class="eq">J(p) = p / p² + (1 − p) / (1 − p)²<br>= 1 / [p(1 − p)] &nbsp; &nbsp; 0 &lt; p &lt; 1</div>
-          <p>To recover a length from its square we take the square root. A small element of arc therefore has length √J(p) |dp|. Integration gives the arc on the dial.</p>
-          <div class="eq">ds² = J(p) dp²<br>d(p, q) = 2 |arcsin √q − arcsin √p|</div>
-          <p>Let <i>Pₚ</i> denote the law of the relay. Consider two nearby settings, with <i>p</i> fixed in the interior of the interval. The Kullback–Leibler divergence measures the mean extra cost in bits of using the second law to describe outcomes drawn from the first.</p>
-          <div class="eq">KL(Pₚ ∥ Pₚ₊ₕ) = J(p) h² / (2 ln 2) + o(h²)</div>
-          <p>The last term becomes negligible compared with h² as h tends to zero. The distance d is symmetric and has no units of bits. Its square divided by 2 ln 2 gives a local approximation to the extra cost. For a series of n independent trials the Fisher information is multiplied by n and the distance between the laws of the two series by √n.</p>
-        </details>
         <details><summary>An exercise for the apprentice</summary>
           <p>A technician reverses the leads so that the counter registers silences. The settings of 1% and 6% become 99% and 94%. Has the task become harder?</p>
           <p><strong>Solution.</strong> In a hundred trials, k signals correspond to exactly 100 − k silences. The same bars appear in reverse order and the error rate is unchanged. On the dial, exchanging the coordinates reflects the two points in the diagonal and preserves the arc length.</p>

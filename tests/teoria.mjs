@@ -1041,6 +1041,129 @@ const near = (a, b, tolerance = 1e-9) => assert.ok(Math.abs(a - b) <= tolerance,
   q(100 * ((5 * Math.LN2 + Math.log(20)) / 100), 1);
   near((13 * Math.LN2 + Math.log(20)) / 12, 1, 1e-3);
 }
+// Inferenza: il registro del banco, i silenzi, la passerella, le tarature.
+if (written.includes('inferenza')) {
+  const q = (...args) => quote('inferenza', ...args);
+  const D = (p, r) => p * Math.log2(p / r) + (1 - p) * Math.log2((1 - p) / (1 - r));
+  q((100 * 0.01 * 0.3) / (0.01 * 0.3 + 0.99 * 0.1), 2);
+  q(10 * Math.log10(3), 2);
+  q(Math.log2(3), 3);
+  q(Math.log2(0.9 / 0.7), 3);
+  near(12.9 / Math.log10(2), 42.9, 0.05);
+  // Guadagno di ciascuna lettura e loro media.
+  const click = D(6 / 14, 0.2),
+    quiet = D(14 / 86, 0.2);
+  q(click, 4);
+  q(quiet, 4);
+  q(0.14 * click + 0.86 * quiet, 4);
+  // Undici silenzi e uno scatto: pesi 7, 27 e 9.
+  const e = 0.1,
+    s = 0.3,
+    weigh = (day) => (day < 12 ? 0.9 ** 10 * (1 - s) * e : 0.9 ** 11 * (day === 12 ? s : e));
+  const unit = 0.9 ** 10 * 0.01;
+  near(weigh(1) / unit, 7);
+  near(weigh(12) / unit, 27);
+  near(weigh(20) / unit, 9);
+  const days = range(30).map((d) => weigh(d + 1) / unit),
+    all = days.reduce((a, b) => a + b);
+  near(all, 266, 1e-9);
+  q((100 * days[11]) / all, 2);
+  q((100 * days.slice(0, 12).reduce((a, b) => a + b)) / all, 2);
+  q((100 * 14) / 32, 2);
+  q(0.8 * 0.9 + 0.2 * 0.1, 2);
+  q(0.1 * 0.9 + 0.9 * 0.1, 2);
+  const seen = days.map((w, d) => w * (d === 11 ? 74 : 18)),
+    both = seen.reduce((a, b) => a + b);
+  near(both, 6300, 1e-9);
+  near(
+    seen.slice(0, 12).reduce((a, b) => a + b),
+    3384,
+    1e-9,
+  );
+  q((100 * 3384) / 6300, 2);
+  // Conteggio uniforme sul tavolo e densità della taratura.
+  const choose = (n, k) => factorial(n) / factorial(k) / factorial(n - k);
+  const area = (k, n) => (factorial(k) * factorial(n - k)) / factorial(n + 1);
+  for (const n of [1, 3, 7])
+    for (const k of range(n + 1)) near(area(k, n) * choose(n, k), 1 / (n + 1), 1e-12);
+  near(area(3, 4) / area(2, 3), 3 / 5, 1e-12);
+  const spread = (k, n) => {
+    const m = (k + 1) / (n + 2);
+    near((m * (k + 2)) / (n + 3) - m * m, (m * (1 - m)) / (n + 3), 1e-12);
+    return [m, Math.sqrt((m * (1 - m)) / (n + 3))];
+  };
+  q(spread(6, 20)[0], 3);
+  q(spread(6, 20)[1], 3);
+  q(spread(6000, 20000)[0], 3);
+  q(spread(6000, 20000)[1], 4);
+  near(12 * (1 / 3 - 1 / 4 - (1 / 24 - 1 / 64)), 11 / 16, 1e-12);
+  // Due relè da riconoscere in cento prove.
+  const binomial = (p, k) =>
+    range(k).reduce((x, i) => (x * (100 - i)) / (i + 1), 1) * p ** k * (1 - p) ** (100 - k);
+  const mistake = (p, r) =>
+    50 * range(101).reduce((x, k) => x + Math.min(binomial(p, k), binomial(r, k)), 0);
+  const arc = (p, r) => 2 * (Math.asin(Math.sqrt(r)) - Math.asin(Math.sqrt(p)));
+  q(0.99 ** 100, 4);
+  q(0.94 ** 100, 4);
+  q(mistake(0.01, 0.06), 2);
+  q(mistake(0.45, 0.5), 2);
+  q(Math.PI / 6, 3);
+  near(arc(0.25, 0.5), Math.PI / 6, 1e-12);
+  for (const [p, r, digits] of [
+    [0.01, 0.06, 4],
+    [0.45, 0.5, 5],
+  ]) {
+    q(arc(p, r), 3);
+    q(D(p, r), digits);
+    q(arc(p, r) ** 2 / (2 * Math.LN2), digits);
+  }
+  // Prova sequenziale: errore sotto un diciannovesimo.
+  const goal = Math.log2(19);
+  q(goal, 2);
+  q(100 / 19, 1);
+  q(Math.log2(6), 3);
+  q(Math.log2(0.99 / 0.94), 3);
+  assert.equal(Math.ceil(goal / Math.log2(0.99 / 0.94)), 57);
+  const walk = (p, r, truth) => {
+    let live = new Map([[0, 1]]),
+      mean = 0,
+      drift = 0,
+      wrong = 0;
+    for (let n = 1; n <= 12000 && live.size; n++) {
+      const next = new Map();
+      for (const [k, m] of live) {
+        for (const [hits, chance] of [
+          [k, 1 - truth],
+          [k + 1, truth],
+        ]) {
+          const mass = m * chance,
+            w = hits * Math.log2(p / r) + (n - hits) * Math.log2((1 - p) / (1 - r));
+          if (Math.abs(w) >= goal) {
+            const right = truth === p ? w : -w;
+            mean += n * mass;
+            drift += right * mass;
+            if (right < 0) wrong += mass;
+          } else if (mass > 1e-16) next.set(hits, (next.get(hits) ?? 0) + mass);
+        }
+      }
+      live = next;
+    }
+    return { mean, drift, wrong };
+  };
+  for (const [p, r] of [
+    [0.01, 0.06],
+    [0.45, 0.5],
+  ]) {
+    const first = walk(p, r, p),
+      second = walk(p, r, r);
+    near(first.drift, first.mean * D(p, r), 1e-6);
+    assert.ok(first.wrong < 1 / 19 && second.wrong < 1 / 19);
+    q(first.mean, 1);
+    q(first.drift, 2);
+    q((first.mean + second.mean) / 2, 0);
+    q(50 * (first.wrong + second.wrong), 1);
+  }
+}
 function factorial(n) {
   return n ? n * factorial(n - 1) : 1;
 }

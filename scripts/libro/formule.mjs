@@ -92,7 +92,7 @@ const RELATIONS = new Set('cdot times le ge ne approx equiv to in'.split(' '));
 const LARGE = { sum: '∑', prod: '∏', int: '∫' };
 const FENCES = '()[]{}⌈⌉⌊⌋|‖';
 const NAMES = new Set(
-  'log ln exp sin cos tanh max min arg lim sup inf det tr rk sgn osc softmax Var Cov KL LN GELU ReLU'.split(
+  'log ln exp sin cos tanh arcsin max min arg lim sup inf det tr rk sgn osc softmax Var Cov KL LN GELU ReLU'.split(
     ' ',
   ),
 );
