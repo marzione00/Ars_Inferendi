@@ -49,6 +49,7 @@
         <p>In 1951 Claude Shannon entrusted the prediction to a person. The subject was asked to guess the first letter of a hidden passage of English prose. In one version of the experiment the guesses continued until the letter was found. The subject then went on to the next, with all the letters discovered so far in view. In place of the text, Shannon wrote down the number of attempts. A practised reader is often right at the first try, so the new succession consisted largely of ones.</p>
         {{figura:gemelli}}
         <p>Shannon pointed out that the row of numbers preserved the entire text. To recover it one would need an identical twin of the first reader, who could be relied upon to reason in the same way in every circumstance. Faced with the same opening words, the twin would propose the same letters in the same order, and the number received would tell him where to stop. No such twin is to be found among human beings. Two instruments with the same settings will do just as well, provided that each prediction is made before the symbol it concerns is known.</p>
+        {{trattazione:lettura}}
       </section>
       <section id="deposito">
         <h2>The clerk’s three strips</h2>
@@ -64,6 +65,7 @@
         <p>Under the old regulations the three strips would have produced three identical cards. The number six is consistent with 924 different successions. If only the total is known and they are all equally likely, log₂ 924 ≈ 9.852 bits are still needed to recover the right one. The entropy calculated from the frequency of single digits is one bit for each of the strips. What distinguishes the three successions is their order, which neither measure takes into account.</p>
         {{figura:faro}}
         <p>The clerk and the lookout could agree in advance on the length of the strips and on the procedure to be followed. Agreements of this kind, made once and for all, stayed off the bill. Any other digit needed to tell one strip from the rest had to be transmitted and would take up its place in the vaults.</p>
+        {{trattazione:deposito}}
       </section>
       <section id="mesi">
         <h2>A code for the months at Helion-9</h2>
@@ -77,54 +79,35 @@
           <tr><th scope="row">Two or more</th><td>0.036</td><td>32</td><td>1.157</td></tr>
         </tbody></table></div>
         <p>Added before rounding, the products come to about <strong>3.465 bits a month</strong>, less than two fifths of the earlier expense. The entropy of thirty independent days is 2.424 bits and sets the lower limit. The words of the new code differ greatly in length, and yet they can be written one after another without a gap. None of them is the beginning of another, so the reader recognises the end of each word on reaching it. A code with this property is called a <strong>prefix code</strong>.</p>
-        <details id="spazio-occupato-parola" data-depth="2" open><summary>The room taken up by a word</summary>
-          <p>Consider all the successions of digits that might follow. Half of them begin with zero, a quarter with 10 and a quarter with 11. A word of length <i>ℓ</i> therefore reserves a fraction 2<sup>−ℓ</sup> of them, which the other words must leave free. The fractions cannot add up to more than one. This is the inequality proved by Leon Kraft in 1949. If each of the 2<sup>30</sup> complete records is given a word as well, the clerk’s code takes up</p>
-          <div class="eq">2<sup>−1</sup> + 30 · 2<sup>−7</sup> + 2<sup>30</sup> · 2<sup>−32</sup> = 63/64</div>
-          <p>The remaining sixty-fourth corresponds to the two five-digit numbers to which no date belongs. To shorten one word we must find room elsewhere. It is best taken from the months that seldom occur. Huffman’s procedure, which joins the two least probable entries at every step, leads to the same lengths as the clerk’s when applied to the three openings, one digit and twice two (<a href="{{fonte:mackay}}">MacKay, § 5.5</a>).</p>
-        </details>
-        <details id="lunghezza-energia" data-depth="3"><summary>Length as energy</summary>
-          <p>Leave aside for a moment the requirement that lengths be whole numbers, and look for those that minimise the mean <i>∑ pᵢℓᵢ</i> when the Kraft sum is held equal to one. With a multiplier <i>λ</i>, the derivative with respect to <i>ℓᵢ</i> vanishes when</p>
-          <div class="eq">pᵢ = λ ln(2) 2<sup>−ℓᵢ</sup> &nbsp; ⇒ &nbsp; ℓᵢ = −log₂ pᵢ</div>
-          <p>The second relation follows on summing the first over all outcomes, which gives <i>λ ln 2 = 1</i>. The best length is the surprise. Conversely, whoever chooses the lengths tacitly adopts the distribution <i>qᵢ = 2<sup>−ℓᵢ</sup>/Z</i>, where <i>Z</i> is the Kraft sum. It is the Gibbs distribution for energy levels proportional to <i>ℓᵢ</i>, with <i>βε = ln 2</i> for each digit. The mean length is</p>
-          <div class="eq">L = H(P) + KL(P ∥ Q) − log₂ Z</div>
-          <p>In the code for the months the excess over the entropy is 1.042 bits. Only 0.023 of this is due to unused room. The rest arises from the difference between the probabilities of the climate and those implied by the lengths.</p>
-        </details>
         <p>Much of the excess comes from the dry months themselves. Their surprise is 0.435 bits, and it still takes a digit to announce them. As long as each month has a word to itself, the account can be settled only in whole numbers. The clerk tried taking the months in blocks of two and of three, and watched the entries in his table multiply. For the lamps, whose law was entirely unknown to him, a table could not even be begun.</p>
+        {{trattazione:mesi}}
       </section>
       <section id="memoria">
         <h2>The transition notebook</h2>
         <p>The keeper of the lighthouse at Nereide-7, when asked for his opinion, replied that his own strip could be dictated in four words. For the other two he had nothing to suggest. What was wanted was a procedure that would discover a regularity for itself, if there was one, and that the recipient could follow step by step.</p>
         <p>Read the digits of the first strip in overlapping pairs. Twelve readings give eleven transitions. A zero is always followed by a one, six times out of six. A one is always followed by a zero, five times out of five. The last digit has as yet no successor. As in Markov’s count, it is enough to keep two separate tallies, one for each preceding symbol.</p>
         <p>The lookout and the clerk therefore open two notebooks each, in identical copies. The first records what follows a zero, the second what follows a one. Before each digit they consult the notebook named by the digit just read and obtain a probability from it. Only then do they enter the new outcome. Were the lookout to update the tally before making his prediction, he would be using news that had yet to reach the clerk.</p>
-        <details id="previsione-taccuino-appena" data-depth="2" open><summary>The forecast of a newly opened notebook</summary>
-          <p>Observed frequencies will not do to begin with, since the notebooks are empty. Later on they would give probability zero to a successor never met before, at an infinite cost on the day it appeared. The <a href="../inferenza/#limiti">testers at Vesper-3</a> faced the same difficulty after twenty silences in a row. Bayesian prediction with a uniform prior amounts to entering one tally in advance for each of the two outcomes. After <i>n</i> observations, <i>k</i> of them equal to one,</p>
-          <div class="eq">Q(1 ∣ context) = (k + 1) / (n + 2)</div>
-          <p>A new notebook thus assigns one half to each outcome. The first digit of the strip, which has nothing before it, is also given probability one half.</p>
-        </details>
         {{figura:taccuini}}
         <figure class="panel compare" data-demo="compressione">
           <div class="strip">The transition notebook</div>
           <div class="interactive js"></div>
           <figcaption>The strip from Nereide-7, one digit at a time. The upper bar shows the forecast made before the digit arrives, the lower one the segment kept after it has been received. At the fourth digit the probability of the correct symbol rises to 2/3. The meaning of the segment is explained in the next section.</figcaption>
         </figure>
+        {{trattazione:memoria}}
       </section>
       <section id="intervallo">
         <h2>A strip in a single number</h2>
         <p>The probabilities in the notebooks give every digit a cost. We have still to find a code that actually pays that cost, even when it is a fraction of a bit. The idea is to give up separate words and to assign the whole strip a place on a segment of length one.</p>
         <p>At the outset the entire segment is available, from zero inclusive to one exclusive. It is divided in proportion to the probabilities of the first symbol, with the part for zero on the left and the part for one on the right. When the digit has been read we keep the corresponding part and divide it again according to the next forecast. Strips that the notebooks consider probable end up on a wide segment, which a few binary digits are enough to indicate. The procedure is called <strong>arithmetic coding</strong>. Peter Elias had conceived the successive division of the interval in the early 1960s. In 1976 Jorma Rissanen and Richard Pasco showed how to carry it out with numbers of limited length.</p>
         {{figura:intervalli}}
-        <details id="prime-quattro-cifre" data-depth="2" open><summary>The first four digits by hand</summary>
-          <p>The initial zero keeps the left half. The one that follows is the first entry in the zero notebook and keeps the right half of that half, between ¼ and ½. The third digit is a zero and opens the notebook for one. We are now between ¼ and ⅜.</p>
-          <p>For the fourth digit we return to the zero notebook, which already contains one transition to one. With the two initial tallies the probabilities are one third for zero and two thirds for one. A one arrives, and the left endpoint moves by a third of the segment.</p>
-          <div class="eq">New start = 1/4 + (3/8 − 1/4) / 3 = 7/24<br>New width = 3/8 − 7/24 = 1/12</div>
-          <p>The product of the four forecasts, ½ × ½ × ½ × ⅔, is also 1/12. The width of the segment is always equal to the probability the model assigns to the digits read so far.</p>
-        </details>
         <div class="formula-box"><div class="eq"><button type="button" data-term="Ideal cost of the strip in bits under the agreed model.">L</button> = <button type="button" data-term="Turns the product of the forecasts into the sum of their costs.">−log₂</button> <button type="button" data-term="Probability assigned to all the digits in the observed order. It is the width of the final segment.">Q(x₁,…,xₙ)</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
         <p>A digit forecast with probability 90% leaves nine tenths of the segment intact and costs 0.152 bits. If the other digit arrives instead, one tenth is left and the cost is 3.322 bits. Nearly twenty-two correct forecasts are needed to make up for a single mistake made with that degree of confidence.</p>
+        {{trattazione:intervallo}}
       </section>
       <section id="laboratorio">
         <h2>The trial of the three lamps</h2>
         <p>The clerk had the three strips encoded and asked the lookout to send him nothing but the digits of the code. Equipped with his own empty notebooks, he retraced all the divisions in the opposite direction. The three strips reappeared without an error.</p>
+        {{trattazione:laboratorio}}
         <p class="prompt">Before starting the trial, decide which strip will need the longest code and whether any will exceed the original twelve digits. Then follow the alternation to the end, press Decode and switch to the shuffled strip without moving the reading position.</p>
         <figure class="panel lab" data-lesson="compressione">
           <div class="strip">The lamp and the receiver <span class="position"></span></div>
@@ -140,14 +123,6 @@
         </tbody></table></div>
         <p>The strip from Vesper-3 had come out of the encoder longer than it went in. The notebooks had looked for a rule in the apprentices’ trials and at every step had seen it refuted. The clerk, who disliked surprises, ruled that each strip should be preceded by one digit. A zero would announce a strip copied out in full, a one a strip in code. The three lengths became 8, 11 and 13. The total was still thirty-two digits against the original thirty-six, and no strip could now exceed its own transcription by more than a digit.</p>
         {{figura:incastro}}
-        <details id="nereide-7-bastano" data-depth="3"><summary>Why seven digits are enough for Nereide-7</summary>
-          <p>A succession of <i>m</i> binary digits represents an integer <i>j</i> and identifies the interval from <i>j/2ᵐ</i> inclusive to <i>(j + 1)/2ᵐ</i> exclusive. The simulator chooses the shortest code whose interval lies entirely within the final segment of the strip.</p>
-          <p>For the alternating strip the segment runs from about 0.317123 to 0.329028. The code 0101001 is 41 in base ten. Its boundaries, 41/128 and 42/128, or 0.3203125 and 0.328125, both fall within the segment. With six digits the interval would be 1/64 wide, more than the 1/84 available.</p>
-          <p>The recipient takes the midpoint of the interval received and repeats the sender’s divisions. At each step the side on which the point falls reveals a digit, which allows him to update the notebooks and prepare the next division. For long successions the segment must be enlarged from time to time, since its endpoints would otherwise coincide within the precision of the calculation.</p>
-        </details>
-        <details id="qualche-striscia-allungarsi" data-depth="3"><summary>Some strip must grow longer</summary>
-          <p>There are 2¹² = 4,096 strips of twelve digits. The shorter ones, including the empty strip, number 1 + 2 + … + 2¹¹ = 4,095 in all. A code that shortened every strip would have to give two of them the same name, and the clerk could not tell which of the two to return. What is saved on some successions is paid for on others. The total depends on how often the former turn up.</p>
-        </details>
         <p>Dividing the 6.392 bits for Nereide-7 among the twelve readings gives about <strong>0.533 bits per reading</strong>. Counting the digits actually sent, we obtain 7/12, or about 0.583. The first figure judges the forecasts on this strip, and the second includes the rounding needed to close the code. On a long succession the two values draw together. The same mean surprise will serve to measure the <a href="../testo/#costo">cost of a sentence</a>, when the two notebooks give way to a model of language.</p>
       </section>
       <section id="conto">
@@ -162,12 +137,7 @@
         <p>The first is the cost of saying which of the <i>n + 1</i> possible values of <i>k</i> has occurred, when all are equally probable. The second locates the ones once their number is known, just as log₂ Ω identified the photograph of the magnets after the dial had been read. A regular strip reduces the second term to nothing and pays the first in full. The six missing digits were the price of the rule, which the notebooks had had to learn in the course of the transmission.</p>
         {{figura:conto}}
         <p>Almost all of that price is paid at the start. If the tide at Nereide-7 remains regular for 720 readings, which make 360 days, the total cost of the alternation rises only to log₂(2 · 361 · 360) ≈ 17.988 bits, or 0.025 bits per reading. At the twelfth reading the mean expense had been twenty-one times as great.</p>
-        <details id="mezza-tacca-ciascun" data-depth="3"><summary>Half a tally for each outcome</summary>
-          <p>The two tallies entered in advance can be halved. The resulting rule bears the names of Krichevsky and Trofimov, who in 1981 published a study of coding for sources whose law is unknown.</p>
-          <div class="eq">Q(1 ∣ context) = (k + ½) / (n + 1)</div>
-          <p>After a single transition the probability of the successor already seen rises to ¾, against ⅔ before. The strip from Nereide-7 costs 5.171 bits instead of 6.392, and for the 720 readings of a regular tide the expense falls from 17.988 to 11.142. The shuffled strip from Vesper-3, however, costs 15.093 bits, one more than in the earlier account. A bolder forecast is expensive when it proves wrong.</p>
-          <p>Compare each notebook with someone who had known the frequency of ones from the outset. With whole tallies the excess can reach log₂(n + 1) bits, and it does so on the regular strips. With half tallies it grows at most like half of log₂ n, up to a constant. In the worst case no rule can grow more slowly (<a href="{{fonte:polyanskiyWu}}">Polyanskiy and Wu, §§ 13.4 and 13.5</a>).</p>
-        </details>
+        {{trattazione:conto}}
       </section>
       <section id="regola">
         <h2>The instrument board</h2>
@@ -177,6 +147,7 @@
         <p>If only the first instrument is idle, the digit for the method is followed by 0001 and 0000. The expense is nine bits, against thirteen for the transcription. In this way of keeping accounts some of the digits describe a manner of predicting, and the others the observations that the prediction leaves open. In 1978 Rissanen proposed choosing between models by looking for the smallest sum. The criterion is known as <strong>minimum description length</strong>, or MDL.</p>
         <div class="formula-box"><div class="eq"><button type="button" data-term="How many bits it takes to specify the chosen model.">L(M)</button> + <button type="button" data-term="How many bits it takes to describe the data once the model is known.">L(data ∣ M)</button> = <button type="button" data-term="Sum of the two costs for an explicit, shared and decodable code.">L(total)</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
         <p>The first term closes a loophole. It is always possible to build a model that knows by heart the strip to be transmitted and predicts each digit with certainty. The cost of the data then falls to zero. To make use of it, however, the recipient must be given the model, and with it all the digits that seemed to have been saved.</p>
+        {{trattazione:regola}}
         <figure class="panel lab" data-lesson="complessita">
           <div class="strip">The rule and the exceptions <span class="position"></span></div>
           <div class="playground js"></div>
@@ -184,18 +155,13 @@
         </figure>
         {{nota:complessita}}
         {{figura:soglia}}
-        <details id="soglia-dipende-codice" data-depth="2" open><summary>The threshold depends on the code</summary>
-          <p>With <i>k</i> lamps out, the rule costs one digit for the method, four for each position and four to close the list. Memory always costs thirteen digits.</p>
-          <div class="eq">1 + 4k + 4 = 13 &nbsp; ⇒ &nbsp; k = 2</div>
-          <p>If the recipient already knew that exactly one instrument was idle, the closing group would be superfluous and the position would suffice. A change in what is known beforehand changes the costs, and sometimes the method to be preferred. The comparison therefore concerns one particular pair of codes.</p>
-          <p>A description <i>ℓ</i> digits long corresponds to a probability 2<sup>−ℓ</sup>. With a single instrument idle, the rule costs four digits less than memory. According to the probabilities implied by the two codes, it is therefore sixteen times as credible. Choosing the shortest description thus amounts to a Bayesian comparison of models (<a href="{{fonte:mackay}}">MacKay, § 28.3</a>).</p>
-        </details>
       </section>
       <section id="prova">
         <h2>The board a month later</h2>
         <p>At the end of the first month the three instruments on the left were found to be idle. Memory cost thirteen digits, the rule seventeen, and the clerk had the board copied out in full. Pleased with the accuracy of the document, he proposed to use it as a forecast for the month to come as well, so that afterwards only the differences need be recorded.</p>
         <p>In the meantime the three instruments were repaired. Three others failed, at the opposite end of the board. Used as a forecast for the second month, the transcription of the first was wrong about six lamps. The rule “always lit”, which had seemed the more expensive in the first month, was wrong about three. The shorter document for describing one board had proved a worse guide to the next.</p>
         <p>A single board is enough to compare two descriptions. To judge two forecasts we need boards that played no part in their construction. When the same rule serves for many months, its cost is paid only once and is shared among them all. In the machine of the <a href="../informazione/#macchina">first chapter</a> we saw the cost on the diary fall while the cost expected on new days increased. Here the same danger takes the form of an excessively faithful transcription.</p>
+        {{trattazione:prova}}
         <h3>A digit exchanged</h3>
         <p>By the close of the year all the readings had found a place in the smaller vaults, and the clerk reported the fact to the Council with a certain solemnity. A few days later he was brought a strip from Nereide-7 in which the tide appeared to have stopped. The code sent from the lighthouse was 0101001. The card read 0001001.</p>
         <p>The second digit had been altered on the line. Decoded according to the rules, the card gave 000000100010, with eight of the twelve readings wrong. In a strip sent in full the same disturbance would have spoilt a single reading, and anyone acquainted with the tide would have noticed it. The clerk had removed the repetitions so thoroughly that he had parted with those by which he might have recognised the error. How many of them to restore, and in what form, is the problem of the <a href="../comunicazione/">next chapter</a>.</p>

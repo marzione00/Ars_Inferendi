@@ -963,6 +963,84 @@ const near = (a, b, tolerance = 1e-9) => assert.ok(Math.abs(a - b) <= tolerance,
   q(-start / copy, 2);
   q(100 / 21, 1);
 }
+// Capitolo «Comprimere le strutture».
+{
+  const q = (...args) => quote('compressione', ...args);
+  const H = (p) => (p % 1 ? -p * Math.log2(p) - (1 - p) * Math.log2(1 - p) : 0);
+  const choose = (n, k) => range(k).reduce((x, i) => (x * (n - i)) / (i + 1), 1);
+  q(H(0.432), 3);
+  q(0.432 * H(0.128) + 0.568 * H(0.663), 3);
+  for (const n of range(40).map((x) => x + 1))
+    for (const k of range(n + 1)) {
+      const count = Math.log2(choose(n, k));
+      assert.ok(count <= n * H(k / n) + 1e-9 && count >= n * H(k / n) - Math.log2(n + 1) - 1e-9);
+    }
+  q(Math.log2(924), 3);
+  q(Math.log2(13), 2);
+  // I mesi di Helion-9, con il codice dei tre inizi e i blocchi di Huffman.
+  const dry = 0.99 ** 30,
+    one = 0.3 * 0.99 ** 29,
+    starts = [dry, one, 1 - dry - one],
+    length = dry + 7 * one + 32 * starts[2],
+    least = 30 * H(0.01);
+  for (const x of [length, least, length - least, -Math.log2(63 / 64), -Math.log2(dry)]) q(x, 3);
+  q(-sum(starts.map((p) => p * Math.log2(p))), 3);
+  const huffman = (list) => {
+    const heap = [...list];
+    let total = 0;
+    while (heap.length > 1) {
+      heap.sort((a, b) => b - a);
+      const pair = heap.pop() + heap.pop();
+      total += pair;
+      heap.push(pair);
+    }
+    return total;
+  };
+  let blocks = [1];
+  for (const n of [1, 2, 3, 4]) {
+    blocks = blocks.flatMap((p) => starts.map((s) => p * s));
+    q(huffman(blocks) / n, 3);
+  }
+  // Costi dei taccuini con una tacca e con mezza tacca.
+  const cost = (strip, mark) => {
+    const books = [
+      [mark, mark],
+      [mark, mark],
+    ];
+    return [...strip].reduce((bits, digit, i) => {
+      if (!i) return 1;
+      const book = books[strip[i - 1]],
+        p = book[digit] / (book[0] + book[1]);
+      book[digit]++;
+      return bits - Math.log2(p);
+    }, 0);
+  };
+  const tide = '01'.repeat(6);
+  q(cost(tide, 1), 3);
+  q(cost('001101100011', 1), 3);
+  q(cost(tide, 0.5), 3);
+  q(cost('001101100011', 0.5), 3);
+  q(cost('01'.repeat(360), 1), 3);
+  q(cost('01'.repeat(360), 0.5), 3);
+  q(cost('01'.repeat(360), 1) / 720, 3);
+  q(cost(tide, 1) / 12, 3);
+  q(7 / 12, 3);
+  q(-Math.log2(0.9), 3);
+  q(-Math.log2(0.1), 3);
+  // Mezza tacca: eccedenza al più pari a metà logaritmo più uno, fino a duecento esiti.
+  let table = [0];
+  for (const n of range(200)) {
+    table = range(n + 2).map((k) =>
+      k <= n
+        ? table[k] - Math.log2((n - k + 0.5) / (n + 1))
+        : table[n] - Math.log2((n + 0.5) / (n + 1)),
+    );
+    for (const [k, bits] of table.entries())
+      assert.ok(bits - (n + 1) * H(k / (n + 1)) <= Math.log2(n + 1) / 2 + 1 + 1e-9);
+  }
+  q(100 * ((5 * Math.LN2 + Math.log(20)) / 100), 1);
+  near((13 * Math.LN2 + Math.log(20)) / 12, 1, 1e-3);
+}
 function factorial(n) {
   return n ? n * factorial(n - 1) : 1;
 }
