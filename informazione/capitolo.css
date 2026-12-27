@@ -1097,6 +1097,13 @@ math {
   }
 }
 @media print {
+  .statement,
+  .equation {
+    break-inside: avoid;
+  }
+  .treatise h3 {
+    break-after: avoid;
+  }
   @page {
     margin: 17mm 16mm;
   }
