@@ -271,6 +271,37 @@ const near = (a, b, tolerance = 1e-9) => assert.ok(Math.abs(a - b) <= tolerance,
   const last = Array.from(final).flat().slice(-D);
   near(Math.sqrt(sum(last.map((x) => x * x))), Math.sqrt(D), 1e-3);
 }
+
+// Capitolo «Dal testo all'assistente».
+{
+  const q = (...args) => quote('assistente', ...args);
+  const sigma = (x) => 1 / (1 + Math.exp(-x)),
+    binary = (p) => -p * Math.log2(p) - (1 - p) * Math.log2(1 - p);
+  // Cinque correzioni sul solo martedì, con il passo del laboratorio.
+  let b = 0;
+  for (let i = 0; i < 5; i++) b += (0.5 * (1 - sigma(b))) / Math.LN2;
+  const days = [-Math.log2(sigma(b)), -Math.log2(1 - sigma(b))];
+  days.forEach((x) => q(x, 3));
+  q(sum(days) / 2, 3);
+  // Premio ln 3 e distanza dal riferimento uniforme.
+  for (const beta of [4, 1, 0.25]) {
+    const p = sigma(Math.log(3) / beta);
+    q(p, 3);
+    q(1 - binary(p), 3);
+  }
+  q(1 - sigma(Math.log(3) / 0.25), 3);
+  q(-Math.log2(3 / 4), 3);
+  // Avviso pertinente, avviso di un altro giorno e loro media.
+  q(Math.log2(7 / 8 / 0.5), 3);
+  q((Math.log2(7 / 8 / 0.5) + Math.log2(1 / 8 / 0.5)) / 2, 3);
+  q(1 - 1 / Math.log2(30), 3);
+  q(Math.log2(30), 3);
+  assert.ok(2 ** 4 < 30 && 2 ** 5 > 30);
+  // Il merito medio dei candidati con un dato punteggio, per somma su una griglia.
+  const weight = (u, r) => Math.exp((-u * u) / 2 - (r - u) ** 2 / 2),
+    grid = range(4001).map((i) => (i - 2000) / 200);
+  near(sum(grid.map((u) => u * weight(u, 1.4))) / sum(grid.map((u) => weight(u, 1.4))), 0.7, 1e-6);
+}
 function factorial(n) {
   return n ? n * factorial(n - 1) : 1;
 }

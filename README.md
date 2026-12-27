@@ -22,7 +22,7 @@ Le tavole interne accompagnano i passaggi del conto. Sono ventidue nel primo cap
 
 La pagina iniziale è l’indice del libro e riporta, sotto ogni capitolo, i concetti che esso spiega. Dal menu si raggiunge il primo capitolo di ciascuna parte, e i laboratori hanno una [pagina propria](https://marzione00.github.io/Ars_Inferendi/#laboratori). Ogni laboratorio si apre con il rinvio alla sezione che ne contiene la teoria.
 
-In fondo a ogni capitolo «La teoria in breve» elenca le definizioni, i calcoli e le dimostrazioni con il collegamento al punto in cui si trovano. La [trattazione sul Transformer](https://marzione00.github.io/Ars_Inferendi/transformer/#riga) è scritta per esteso, con formule numerate, enunciati, dimostrazioni e discussione delle ipotesi. Gli altri capitoli la riceveranno nella stessa forma.
+In fondo a ogni capitolo «La teoria in breve» elenca le definizioni, i calcoli e le dimostrazioni con il collegamento al punto in cui si trovano. Nei capitoli dal 14 al 17, a cominciare da quello sul [Transformer](https://marzione00.github.io/Ars_Inferendi/transformer/#riga), la trattazione è scritta per esteso, con formule numerate, enunciati, dimostrazioni e discussione delle ipotesi. Segue i libri di MacKay, di Murphy, di Polyanskiy e Wu e di Floreano e Mattiussi, citati con il paragrafo. Gli altri capitoli la riceveranno nella stessa forma.
 
 ## Strumenti e quaderni
 

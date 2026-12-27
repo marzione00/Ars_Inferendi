@@ -32,6 +32,7 @@ const LETTERS = {
   Delta: 'Δ',
   Theta: 'Θ',
   Lambda: 'Λ',
+  Pi: 'Π',
   Sigma: 'Σ',
   Phi: 'Φ',
   Psi: 'Ψ',
@@ -58,6 +59,7 @@ const SIGNS = {
   equiv: '≡',
   sim: '∼',
   propto: '∝',
+  succ: '≻',
   to: '→',
   mapsto: '↦',
   Rightarrow: '⇒',
@@ -152,7 +154,7 @@ function parse(tex) {
       i += name.length + 1;
       if (Object.hasOwn(LETTERS, name)) return `<mi>${LETTERS[name]}</mi>`;
       // Un punto che occupa il posto dell'argomento è una lettera, senza gli spazi di un prodotto.
-      if (name === 'cdot' && /[(,]\s*\\cdot$/.test(tex.slice(0, i))) return '<mi>·</mi>';
+      if (name === 'cdot' && /(?:[(,]|\\\|)\s*\\cdot$/.test(tex.slice(0, i))) return '<mi>·</mi>';
       if (Object.hasOwn(SIGNS, name))
         return FENCES.includes(SIGNS[name]) ? fence(SIGNS[name]) : `<mo>${SIGNS[name]}</mo>`;
       if (Object.hasOwn(LARGE, name)) return `<mo largeop="true">${LARGE[name]}</mo>`;
