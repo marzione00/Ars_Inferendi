@@ -1,6 +1,14 @@
 import { localize } from './locale.js';
 
 export const copy = {
+  foundations: localize('Fondamenti', 'Foundations'),
+  inference: localize('Inferenza', 'Inference'),
+  channels: localize('Canali', 'Channels'),
+  models: localize('Modelli', 'Models'),
+  structures: localize('Strutture', 'Structures'),
+  time: localize('Tempo', 'Time'),
+  networks: localize('Reti', 'Networks'),
+  labs: localize('Laboratori', 'Labs'),
   thePastOfAMeasurement: localize('Il passato di una misura', 'The past of a measurement'),
   howLongDoesYesterdayLast: localize(
     'Per quanti giorni una lettura dice ancora qualcosa della successiva?',

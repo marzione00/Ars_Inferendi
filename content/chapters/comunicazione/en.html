@@ -5,7 +5,7 @@
       <h1>Signal<br><em>and noise</em></h1>
       <p class="ask">The Annals of Mneme · The digits restored</p>
       <p class="lead">The spoilt card from Nereide-7 lay on the clerk’s desk for three days. Until then he had thought the reduction of twelve readings to seven digits the finest achievement of his administration. A single one of them, altered on the line, had been enough to stop the tide.</p>
-      <div class="tools"><a class="button primary" href="#lettura">Start reading</a><a class="button" href="#laboratorio">Go to the lab</a></div>
+      <div class="tools"><a class="button primary" href="#lettura">Start reading</a><a class="button" href="#teoria">The theory in brief</a><a class="button" href="#laboratorio">Go to the lab</a></div>
     </div>
     <figure class="clima">
       <img src="tavola.svg" width="640" height="286" alt="The first antenna transmits 111. A disturbance flips the central bit and the second antenna receives 101.">
@@ -27,6 +27,7 @@
           <a href="#capacita">The rate a line can sustain</a>
           <a href="#fruscio">The hiss of the line</a>
           <a href="#limiti">An alarm that seldom has cause to sound</a>
+          <a href="#teoria">The theory in brief</a>
           <a href="#verifica">Exercises</a>
           <a href="../mathematica/">Mathematica</a>
           <a href="../glossario/">Glossary</a>
@@ -59,7 +60,7 @@
           <tr><th scope="row">1 is sent</th><td>10%</td><td>90%</td></tr>
         </tbody></table></div>
         <p>The probability of a flip is the same in both directions, and the channel is called <strong>binary symmetric</strong>. The relay at Vesper-3, whose errors were more frequent in rain than in dry weather, was an example of an asymmetric channel. We shall also suppose that each digit runs its own risk independently of the others. In fair weather the probability of a flip on the lighthouse line fell to one per cent.</p>
-        <details data-depth="2" open><summary>The parity check in fair weather</summary>
+        <details id="controllo-parita-bel" data-depth="2" open><summary>The parity check in fair weather</summary>
           <p>A card of seven digits arrives intact with probability 0.99⁷ ≈ 0.932. The check digit brings the number to eight. The check reports an odd number of flips, which occurs in 7.46% of cases. An even number other than zero escapes it in 0.26% of cases.</p>
           <div class="eq">8 · 0.01 · 0.99⁷ ≈ 0.0746<br>28 · 0.01² · 0.99⁶ ≈ 0.0026</div>
           <p>The calculation leaves out the terms with three or more flips, which do not affect the figures quoted. One spoilt card in fifteen thus becomes one unrecognised spoilt card in nearly four hundred. In exchange, one transmission in every thirteen or fourteen has to be repeated.</p>
@@ -84,7 +85,7 @@
         {{nota:canale}}
         <p>To compare two words of the same length we count the positions in which they differ. The number is their <strong>Hamming distance</strong>. The eight words of three digits can be placed at the vertices of a cube so that each edge corresponds to a single flip. The two permitted signals occupy opposite vertices, at distance three.</p>
         {{figura:distanza}}
-        <details data-depth="2" open><summary>How many flips can be repaired</summary>
+        <details id="inversioni-possono-riparare" data-depth="2" open><summary>How many flips can be repaired</summary>
           <p>Around 000 lie 100, 010 and 001. Around 111 lie 011, 101 and 110. The two groups have no member in common and together exhaust the cube. In general, if permitted words are always at least a distance <i>d</i> apart, up to <i>t</i> flips can be corrected with certainty when</p>
           <div class="eq">2t &lt; d</div>
           <p>If the condition fails, some words lie within <i>t</i> of two different signals. From 111 we reach 011 with one flip, and from 000 with two. Anyone prepared to allow for two errors could not tell which of the signals to choose. Noticing an error without repairing it takes less. The parity digit raises the minimum distance to two and reveals every isolated flip.</p>
@@ -104,7 +105,7 @@
         <p>In the first magnetic storm the board was wrong four times in an hour. The three copies left one after another, and a discharge lasted long enough to strike them all. The calculation had assumed three separate risks. The discharge presented only one, and the vote merely repeated its outcome. The electrician at Mneme left the number of copies unchanged and altered their order. He sent the first copy of many different signals, then the second copy of each, and finally the third.</p>
         {{figura:tempesta}}
         <p>A discharge of the same duration now struck three different signals, each in one copy only, and the vote repaired them all. The device, known as <strong>interleaving</strong>, is paid for in waiting. No verdict can be given until the last copy has arrived as well.</p>
-        <details data-depth="3"><summary>The advantage of voting and its limits</summary>
+        <details id="vantaggio-voto-suoi" data-depth="3"><summary>The advantage of voting and its limits</summary>
           <p>Subtracting the risk of a single copy from that of the vote gives a product of three factors.</p>
           <div class="eq">3p² − 2p³ − p = p(1 − p)(2p − 1)</div>
           <p>For <i>p</i> between zero and one half the difference is negative and voting pays. Above one half the vote makes matters worse. A channel that reverses digits more often than it respects them should be read backwards, and the inverted reading brings us back to the first case. Under a shared fault the risk remains <i>p</i>, whatever the number of copies.</p>
@@ -117,7 +118,7 @@
         <p>The check in position 1 watches over every position whose number contains the value 1, namely the odd ones. The check in position 2 watches over 2, 3, 6, 7, 10 and 11. The third watches over positions 4 to 7, the fourth over positions 8 to 11. Each is chosen so that the ones in its care are even in number. For the card 0101001 the word sent is 10001011001.</p>
         {{figura:controlli}}
         <p>On the way the fifth position is altered, into which the second digit of the card had been copied. On arrival checks 1 and 4 fail while the other two succeed. The sum 1 + 4 is 5. The clerk reverses the fifth digit, removes the four checks and recovers 0101001. Had a check digit been altered, that check alone would have protested, and the sum would have indicated its position.</p>
-        <details data-depth="2" open><summary>The number of checks required</summary>
+        <details id="numero-necessario-controlli" data-depth="2" open><summary>The number of checks required</summary>
           <p>Each check has two outcomes. With <i>r</i> checks we can distinguish 2<sup>r</sup> situations, and we must be able to indicate either the absence of error or any one of the positions. If there are <i>m</i> digits to protect, the condition is</p>
           <div class="eq">2<sup>r</sup> ≥ m + r + 1</div>
           <p>For <i>m</i> = 7 four checks are needed, since 16 ≥ 12 while 8 is less than 11. The relative cost of protection falls for longer cards. Ten checks can watch over as many as 1,013 digits. In blocks of that length, however, two flips become more likely, and the method repairs only one.</p>
@@ -132,7 +133,7 @@
         </tbody></table></div>
         {{figura:prezzo}}
         <p>The clerk read the third line twice. The card, compressed and protected, took up one digit less than the original strip, which had been sent without any defence. The repetitions removed in the <a href="../compressione/#memoria">previous chapter</a> were those the tide produced on its own account. The four digits added had been chosen with the error to be recognised in view.</p>
-        <details data-depth="3"><summary>Counting the wrong cards</summary>
+        <details id="conto-schede-errate" data-depth="3"><summary>Counting the wrong cards</summary>
           <p>With the four checks a card is saved if there is at most one flip. The complementary probability is</p>
           <div class="eq">1 − 0.99¹¹ − 11 · 0.01 · 0.99¹⁰ ≈ 0.0052</div>
           <p>For the three copies the risk for one digit, from the formula for the vote, is 0.000298, and for seven digits 1 − (1 − 0.000298)⁷ ≈ 0.0021. A strip sent in full is counted as wrong if it contains at least one false reading.</p>
@@ -158,7 +159,7 @@
           {{confronto:mutua}}
           <figcaption>If the labels of the light are exchanged, 90% flips become 10%. At 50% the exchange leaves everything as it was, since the light comes on equally often whether the engine is running or stopped.</figcaption>
         </figure>
-        <details data-depth="2" open><summary>Uncertainty after the reading</summary>
+        <details id="incertezza-dopo-lettura" data-depth="2" open><summary>Uncertainty after the reading</summary>
           <p>With 10% flips and equally probable states, the engine is running with probability 90% when the light is on. When it is off the proportions are exchanged. The two residual uncertainties are equal, and so is their mean.</p>
           <div class="eq">H(X ∣ Y) = H₂(0.1) ≈ 0.469 bits<br>I(X; Y) = 1 − 0.469 ≈ 0.531 bits</div>
           <p>For an emergency pump, almost always at rest, the initial uncertainty would be much less than one bit. No indicator, however faithful, could reveal more than that uncertainty. The gain depends on the channel and also on how often the states occur.</p>
@@ -173,14 +174,14 @@
         <h3>The clouds around the messages</h3>
         <p>The reason for the limit can be understood by counting, as we did with the <a href="../informazione/#microstati">microstates</a> of the magnets. Of a hundred digits sent in the storm we expect ten to be reversed. There are about 2<sup>44</sup> ways of choosing ten positions among a hundred. Around each message sent there gathers a cloud of words that the receiver might plausibly record. If two clouds overlap, the words they share cannot be attributed with confidence.</p>
         {{figura:sfere}}
-        <details data-depth="3"><summary>Counting the clouds and the capacity</summary>
+        <details id="conteggio-nubi-capacita" data-depth="3"><summary>Counting the clouds and the capacity</summary>
           <p>For a block of length <i>n</i> the number of flips stays close to <i>np</i>, in the sense made precise by the law of large numbers. The logarithm of the number of typical configurations is about <i>nH₂(p)</i>. There are 2<sup>n</sup> possible words. If the clouds are to be kept apart, the number <i>M</i> of messages cannot greatly exceed the quotient.</p>
           <div class="eq">M ≲ 2<sup>n</sup> / 2<sup>nH₂(p)</sup> = 2<sup>n[1 − H₂(p)]</sup></div>
           <p>The rate log₂ <i>M</i>/<i>n</i> thus remains below <i>1 − H₂(p)</i>. Shannon showed that the limit can be approached as closely as desired. If the words of the code are chosen at random, the mean probability that two clouds interfere tends to zero as <i>n</i> grows, as long as the rate is below capacity. At least one of the codes drawn must do as well as the average. The proof guarantees that it exists and leaves open the problem of constructing it.</p>
           <p>The same quantity follows from the mutual information if we exchange the roles of input and output. Once the input is known, only the flip remains uncertain.</p>
           <div class="eq">I(X; Y) = H(Y) − H₂(p) ≤ 1 − H₂(p)</div>
         </details>
-        <details data-depth="3"><summary>The price of shuffling</summary>
+        <details id="prezzo-rimescolamento" data-depth="3"><summary>The price of shuffling</summary>
           <p><a href="#rischio">Interleaving</a> gives up a useful piece of news, since the flips caused by a discharge lie close together. To measure the loss, divide the transmission into blocks of a hundred digits and suppose that one in five is struck. In the blocks that are struck every digit arrives inverted with probability one half, and in the others it arrives intact. On average one digit in ten is flipped, as in the storm at the lighthouse.</p>
           <p>Whoever shuffles treats the flips as independent. Whoever keeps the order gives up the digits of the stricken blocks as lost, and must also establish which blocks they are. This last uncertainty is H₂(0.2) bits per block, shared among a hundred digits.</p>
           <div class="eq">1 − H₂(0.1) ≈ 0.531<br>1 − 0.2 − H₂(0.2)/100 ≈ 0.793</div>
@@ -195,13 +196,13 @@
         <div class="eq">C = W log₂(1 + P/N)</div>
         <p>Take a band of a thousand cycles per second and a signal fifteen times as powerful as the noise. The sum in brackets is sixteen, its logarithm four, and the line can carry four thousand bits a second. If the power is reduced to seven times the noise, a little less than half, one thousand are lost. To gain as many again above the four thousand, the ratio must be raised to thirty-one. Each bit added to every cycle calls for twice the increase in power required by the one before.</p>
         {{figura:potenza}}
-        <details data-depth="2" open><summary>Only two levels on the wire</summary>
+        <details id="due-livelli-filo" data-depth="2" open><summary>Only two levels on the wire</summary>
           <p>Suppose the route is divided into ten sections, each with the same ratio of fifteen between signal and noise, and that the signal is amplified at the start of every section. The noise collected up to that point is amplified along with the signal. On arrival the ratio has fallen to 1.5, and the capacity from four thousand to about 1,322 bits a second.</p>
           <p>If only two levels are allowed on the wire, each intermediate station can decide which of the two was sent and transmit it afresh. With a thousand cycles per second up to two thousand digits can be sent. With Gaussian noise each section inverts about one in eighteen thousand six hundred. After ten sections one in 1,861 is found altered.</p>
           <div class="eq">1,000 · log₂(1 + 15/10) ≈ 1,322 bits/s<br>2,000 · [1 − H₂(1/1,861)] ≈ 1,987 bits/s</div>
           <p>Over a single section, giving up the intermediate levels halves the rate. Over ten, the two-level signal carries one and a half times as many digits as the other. The same exchange between distinguishable levels and tolerance of noise governs digital electronic circuits (<a href="{{fonte:floreano}}">Floreano and Mattiussi, § 1.16</a>).</p>
         </details>
-        <details data-depth="3"><summary>The energy needed for a bit</summary>
+        <details id="energia-necessaria-bit" data-depth="3"><summary>The energy needed for a bit</summary>
           <p>With a fixed power we may widen the band. The noise collected increases and the ratio <i>P/N</i> becomes small. Since the natural logarithm of <i>1 + u</i> is almost equal to <i>u</i> when <i>u</i> is near zero, the capacity tends to a finite value.</p>
           <div class="eq">W log₂[1 + P/(kTW)] → P / (kT ln 2)</div>
           <p>Dividing the power by the greatest number of bits per second gives the least energy received per bit, <i>kT ln 2</i>. At 300 kelvin this is about 2.87 · 10<sup>−21</sup> joules. It is the factor that converted Shannon’s entropy into Gibbs’ in the <a href="../informazione/#equilibrio">first chapter</a>, multiplied by the temperature. The result applies to a line with thermal noise, no limit on bandwidth and codes of unlimited length. In telecommunications it is expressed by the ratio of the energy per bit to the density of the noise, which cannot fall below ln 2, about −1.59 decibels (<a href="{{fonte:polyanskiyWu}}">Polyanskiy and Wu, § 21.1</a>).</p>
@@ -219,6 +220,7 @@
         <p>In all these calculations the probability of a flip appeared as a given. Nobody had ever fixed a plate bearing that number to the lighthouse line. The clerk realised that he already had it, or very nearly. Whenever a card was repaired he had noted the position corrected, out of a mere scruple to account for the digits he had changed. By adding up a year’s corrections and dividing by the digits received, one obtained an estimate.</p>
         <p>Beside each date the lookout had always entered the strength of the wind. On comparing the two columns the clerk had the impression that the errors increased regularly with the wind. A rule for predicting them would have contained at least one number still to be determined, and there was nothing to determine it by except the errors already made. This is the situation from which the <a href="../apprendimento/">next chapter</a> sets out.</p>
       </section>
+      {{teoria}}
       <section id="verifica">
         <h2>Exercises for the lighthouse line</h2>
         <div class="quiz" data-hint="Count the ones in each word.">

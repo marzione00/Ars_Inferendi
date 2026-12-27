@@ -3,20 +3,21 @@ export const englishPages = {
   guida: [
     'How to study',
     `
-  <p>No formulas or programming experience required. Begin with <a href="informazione/">Information, surprise and entropy</a>. For a quick experiment, open <a href="#bit">The first bit</a> and try finding a hidden key in three questions.</p><h2>Tools and notebooks</h2><p>Explore eight models in <a href="macchina/">the inference machine</a>. Review <a href="mathematica/">Mathematica</a> or open the <a href="glossario/">glossary</a>. The <a href="#quaderni">six notebooks</a> extend the book with seventeen more experiments.</p>
+  <p>No formulas or programming experience required. Begin with <a href="informazione/">Information, surprise and entropy</a>, and use the labs to repeat the calculations with other data. The first is <a href="#bit">the key in a drawer</a>.</p><h2>Tools and notebooks</h2><p>Explore eight models in <a href="macchina/">the inference machine</a>. Review <a href="mathematica/">Mathematica</a> or open the <a href="glossario/">glossary</a>. The <a href="#quaderni">six notebooks</a> extend the book with seventeen more experiments.</p>
   <h2>The interactive book</h2>
-  <p>Browse <a href="#libro">all eighteen chapters</a>. Choose <strong>Intuitive</strong> for the story, <strong>Mathematical</strong> to include calculations or <strong>Advanced</strong> for proofs as well. Select a symbol in a formula to see what it means. You can also expand individual sections and print the chapter.</p>
+  <p>Browse <a href="#libro">all eighteen chapters</a>. Choose <strong>Intuitive</strong> for the story, <strong>Mathematical</strong> to include calculations or <strong>Advanced</strong> for proofs as well. Select a symbol in a formula to see what it means. You can also expand individual boxes and print the chapter.</p>
+  <p>Before the exercises each chapter gathers <a href="informazione/#teoria">the theory in brief</a>, that is the definitions, the formulas and the list of calculations and proofs, each with a link to its place in the text.</p>
   <p>Each chapter has four exercises with hints and worked solutions. Your answers stay on the page while you read. The separate labs save your progress in this browser.</p>
   <h2>From text to deep networks</h2>
   <p>Each stage of the <a href="#percorso">LLM track</a> has six experiments. Try <a href="gpt/#banco">writing a sentence</a>. The tiny model was trained on Italian text. Compare “il cane del vicino” (the neighbour’s dog) with “i cani del vicino” (the neighbour’s dogs). See what happens to the probabilities of “abbaia” (barks) and “abbaiano” (bark).</p>
-  <h2>Three ways to explore</h2>
-  <p>The amber outline follows the current stage. Select a symbol to jump to it. In the <a href="#rete">neural network</a>, select <strong>Backward</strong> to trace an error back to the first neuron.</p>
+  <h2>The labs</h2>
+  <p>The <a href="#laboratori">labs page</a> arranges them by chapter. Each one opens with the section of the book that explains its theory. The amber outline follows the current stage. Select a symbol to jump to it. In the <a href="#rete">neural network</a>, select <strong>Backward</strong> to trace an error back to the first neuron.</p>
   <ul><li><strong>Step</strong> shows one operation. <strong>Back</strong> restores the preceding state.</li>
   <li><strong>Play</strong> runs the sequence. Adjust the speed, pause or move the slider.</li>
   <li>Change an input and compare the results. <strong>Restart</strong> takes you back to the first step.</li></ul>
   <h2>A suggested route</h2>
-  <p>To understand bits, follow <a href="#bit">the key</a>, <a href="#entropia">the coin</a> and <a href="#compressione">the lamp</a>. For models, start with <a href="#regressione">a line</a>, compare <a href="#classificazione">two predictions</a> and look inside <a href="#rete">a neural network</a>. <a href="#ieri">Measurements in time</a> begin from a cistern.</p>
-  <p>Read the formulas after experimenting. Each exercise explains how to reach the answer. A tick marks a correct answer saved in this browser.</p>`,
+  <p>The first three chapters explain what <a href="informazione/">bits</a> measure, how much a <a href="inferenza/">clue</a> is worth and how a <a href="compressione/">prediction</a> shortens a message. Models begin with <a href="apprendimento/">a line that learns from its errors</a>, then with <a href="generazione/">a neural network</a>. <a href="serie/">Measurements in time</a> begin from a cistern.</p>
+  <p>Each exercise explains how to reach the answer. A tick marks a correct answer saved in this browser.</p>`,
   ],
   fonti: [
     'References',

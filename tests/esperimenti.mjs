@@ -3,7 +3,7 @@ import { traces, settings, encode, decode, binary, entropy } from '../assets/exp
 import { units, lessons } from '../assets/lessons.js';
 import { python } from '../assets/python.js';
 
-const keys = units.flatMap((u) => u[4]);
+const keys = units.flatMap(([, labs]) => labs);
 assert.equal(new Set(keys).size, 74);
 assert.deepEqual(keys, Object.keys(lessons));
 let checked = 0;

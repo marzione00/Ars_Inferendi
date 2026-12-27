@@ -6,9 +6,17 @@ import { join } from 'node:path';
 // dipendenze indirette. L'ordine di lettura non deve dipendere dal filesystem.
 export function resourceRevision() {
   const hash = createHash('sha256');
-  for (const dir of ['assets', 'informazione', 'scripts/figure', 'scripts/glossario']) {
+  for (const dir of [
+    'assets',
+    'informazione',
+    'content/chapters',
+    'content/theory',
+    'scripts/figure',
+    'scripts/glossario',
+    'scripts/libro',
+  ]) {
     const files = readdirSync(dir, { recursive: true }).filter((name) =>
-      /\.(?:m?js|css)$/.test(name),
+      /\.(?:m?js|css|html|md)$/.test(name),
     );
     for (const name of files.sort()) {
       hash.update(dir + '/' + name.replaceAll('\\', '/') + '\0');

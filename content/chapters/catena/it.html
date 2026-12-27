@@ -5,7 +5,7 @@
       <h1>Una catena<br><em>nascosta</em></h1>
       <p class="ask">Gli annali di Mneme · Dieci giorni senza diario</p>
       <p class="lead">Di dieci giorni a Vesper-3 restava il nastro del relè, e mancava il diario del tempo. Il nastro diceva quando l’apparecchio era scattato. Quando avesse piovuto bisognava ricostruirlo.</p>
-      <div class="tools"><a class="button primary" href="#lettura">Inizia a leggere</a><a class="button" href="#avanti">Vai al laboratorio</a></div>
+      <div class="tools"><a class="button primary" href="#lettura">Inizia a leggere</a><a class="button" href="#teoria">La teoria in breve</a><a class="button" href="#avanti">Vai al laboratorio</a></div>
     </div>
     <figure class="clima">
       <img src="tavola.svg" width="640" height="286" alt="Una tenda nasconde due urne, e davanti alla tenda scorre un nastro con le sfere già estratte.">
@@ -25,6 +25,7 @@
           <a href="#taratura">Regolare senza vedere</a>
           <a href="#fiume">I due livelli del Nilo</a>
           <a href="#limiti">Quanto dura una pioggia</a>
+          <a href="#teoria">La teoria in breve</a>
           <a href="#verifica">Esercizi</a>
           <a href="../mathematica/">Mathematica</a>
           <a href="../glossario/">Glossario</a>
@@ -49,7 +50,7 @@
         {{figura:nascosti}}
         <p>Del periodo in questione restava il nastro 0010111000. Il relè era scattato il terzo giorno, il quinto, il sesto e il settimo. La direttrice dei collaudi pose tre domande. Quanto era credibile quel nastro? Che tempo faceva in ciascun giorno? E se le probabilità fossero state ignote, si sarebbero potute ricavare dal nastro?</p>
         <p>Sono, nello stesso ordine, i tre problemi che Rabiner riprende da Ferguson. Alla prima domanda si potrebbe rispondere elencando tutte le successioni di pioggia e di asciutto. In dieci giorni sono 1.024. In cento il loro numero avrebbe trentuno cifre.</p>
-        <details data-depth="2" open><summary>Un giorno su quattro</summary>
+        <details id="giorno-quattro" data-depth="2" open><summary>Un giorno su quattro</summary>
           <p>Sia u la frequenza dei giorni di pioggia. A regime ne cominciano quanti ne finiscono.</p>
           <div class="eq">(1 − u) · 0,1 = u · 0,3<br>u = 1/4</div>
           <p>Uno scatto capita dunque in ¼ · 0,3 + ¾ · 0,1 = 0,15 dei giorni.</p>
@@ -87,7 +88,7 @@
           <figcaption>Il nastro è sempre 0010111000. Cambia il giorno da ricostruire. <a href="../#indietro">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:indietro}}
-        <details data-depth="3"><summary>Da dove viene il ritroso</summary>
+        <details id="conto-ritroso" data-depth="3"><summary>Da dove viene il ritroso</summary>
           <p>La tabella soddisfa una regola simile alla prima, percorsa in senso inverso.</p>
           <div class="eq">bₜ(i) = Σⱼ P(j ∣ i) P(oₜ₊₁ ∣ j) bₜ₊₁(j)</div>
           <p>Per una catena il giorno t separa il passato dal futuro. Noto lo stato di quel giorno, i segni precedenti e quelli successivi non hanno più nulla da dirsi, e le due probabilità si moltiplicano. La stessa separazione si incontra nella propagazione dei messaggi su un <a href="../inferenza/#grafo">grafo</a>, della quale questo è il caso più semplice (<a href="{{fonte:mackay}}">MacKay, cap. 25</a>).</p>
@@ -109,7 +110,7 @@
         </figure>
         {{nota:cammino}}
         <p>Con scatti distanti tre giorni l’uno dall’altro il diario giorno per giorno riporta quattro piogge isolate. Costa 25,5 bit, contro i 16,0 della storia asciutta, ed è settecento volte meno probabile. Ogni riga è la migliore possibile e il diario intero è inverosimile. Per sapere se piovesse un certo giorno si usa il lisciamento, per una vicenda completa si usa Viterbi.</p>
-        <details data-depth="2"><summary>Un costo per ogni casella</summary>
+        <details id="costo-casella" data-depth="2"><summary>Un costo per ogni casella</summary>
           <p>Il primo giorno, con un silenzio, l’asciutto costa −log₂(0,75 · 0,9) ≈ 0,567 bit e la pioggia −log₂(0,25 · 0,7) ≈ 2,515. Il secondo giorno la casella «pioggia» si raggiunge in due modi.</p>
           <div class="eq">0,567 − log₂ 0,1 ≈ 3,889<br>2,515 − log₂ 0,7 ≈ 3,029</div>
           <p>Si conserva il secondo, si aggiunge il costo del silenzio, 0,515, e si annota la provenienza. Alla fine si risale di casella in casella.</p>
@@ -148,11 +149,12 @@
         <p>Lo stato nascosto dà al modello qualcosa che un <a href="../testo/#lettura">conto delle ultime lettere</a> non possiede. La probabilità di un nuovo scatto dipende da tutti i segni precedenti. Vale 0,15 all’inizio, 0,18 dopo uno scatto, 0,20 dopo due, 0,21 dopo tre. Nessuna finestra di lunghezza fissa la riproduce esattamente, e tuttavia l’intero passato è riassunto in un solo numero, la probabilità di pioggia di quella sera.</p>
         {{figura:seguito}}
         <p>Una sintesi del passato che si aggiorna a ogni segno e basta a prevedere il successivo si incontrerà di nuovo nelle <a href="../memoria/#laboratorio">reti ricorrenti</a>. Lì il riassunto sarà composto di molti numeri, e nessuno avrà detto che cosa significhino.</p>
-        <details data-depth="3"><summary>Quanti stati</summary>
+        <details id="conto-stati" data-depth="3"><summary>Quanti stati</summary>
           <p>Con due livelli e una sola ampiezza il Nilo richiede cinque numeri. Con N stati i passaggi liberi sono N(N − 1), e i dati devono pagarli tutti. Un terzo livello può soltanto abbassare il costo delle portate, e la lunghezza della descrizione dice se ne valga la pena. In un secolo con un solo cambiamento la risposta è quasi sempre negativa. È lo stesso equilibrio trovato per il <a href="../strutture/#quanti">numero dei centri</a>.</p>
         </details>
         <p>Il tempo di Vesper-3 era asciutto oppure piovoso, e il Nilo stava su un livello o sull’altro. In quel periodo una navetta partiva da Mneme verso il faro. Anche la sua posizione era nascosta, ma fra due posizioni ve n’è sempre una terza, e una tabella con una casella per ciascuna non sarebbe bastata. Se ne occupa il <a href="../rotta/">prossimo capitolo</a>.</p>
       </section>
+      {{teoria}}
       <section id="verifica">
         <h2>Esercizi sul nastro</h2>
         <div class="quiz" data-hint="Conta le storie e poi le caselle.">

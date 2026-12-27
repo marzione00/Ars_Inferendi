@@ -516,70 +516,16 @@ export const copy = {
     'Which drawer holds the key?',
   ),
   theFirstBit: localize('Il primo bit', 'The first bit'),
-  followTheSignalAndTheGradient: localize(
-    'Segui il segnale e il gradiente in una rete. Genera una sequenza a partire dalle probabilità apprese.',
-    'Follow the signal and the gradient through a network. Generate a sequence from the probabilities learnt.',
-  ),
-  whereDoesTheNextPredictionCome: localize(
-    'Come nasce la previsione successiva?',
-    'Where does the next prediction come from?',
-  ),
   neuralNetworksAndGeneration: localize(
     'Reti neurali e generazione',
     'Neural networks and generation',
-  ),
-  networks: localize('Reti', 'Networks'),
-  formGroupsCombineCluesAlongA: localize(
-    'Forma gruppi, combina indizi lungo un grafo e scopri quando un modello impara a memoria.',
-    'Form groups, combine clues along a graph, and find out when a model learns by heart.',
-  ),
-  whatStructureLiesHiddenInThe: localize(
-    'Quale struttura si nasconde nei dati?',
-    'What structure lies hidden in the data?',
   ),
   clustersGraphsAndComplexity: localize(
     'Gruppi, grafi e complessità',
     'Clusters, graphs and complexity',
   ),
-  structures: localize('Strutture', 'Structures'),
-  moveALineComparePredictionsAnd: localize(
-    'Muovi una retta, confronta due previsioni e scegli come dividere i dati in un albero.',
-    'Move a line, compare two predictions and choose how to split the data in a tree.',
-  ),
-  howDoesAMachineLearnFrom: localize(
-    'Come impara una macchina dai suoi errori?',
-    'How does a machine learn from its mistakes?',
-  ),
   modelsAndPredictions: localize('Modelli e previsioni', 'Models and predictions'),
-  models: localize('Modelli', 'Models'),
-  flipBitsInTransitMeasureHow: localize(
-    'Altera i bit durante il viaggio. Misura quanto il segnale ricevuto rivela di quello originale.',
-    'Flip bits in transit. Measure how much the receiver can still learn.',
-  ),
-  canYouTrustANoisyMessage: localize(
-    'Puoi fidarti di un messaggio disturbato?',
-    'Can you trust a noisy message?',
-  ),
   communicationAndNoise: localize('Comunicazione e rumore', 'Communication and noise'),
-  channels: localize('Canali', 'Channels'),
-  updateAPredictionUsingBayesRule: localize(
-    'Aggiorna una previsione con Bayes. Usa ciò che hai imparato per inviare un messaggio più corto.',
-    'Update a prediction using Bayes’s rule. Use what you learn to send a shorter message.',
-  ),
-  whatCanYouLearnFromA: localize(
-    'Quanto puoi imparare da un indizio?',
-    'What can you learn from a clue?',
-  ),
   inferenceAndCompression: localize('Inferenza e compressione', 'Inference and compression'),
-  inference: localize('Inferenza', 'Inference'),
-  countTheChoicesThenTryA: localize(
-    'Conta le scelte, poi prova una moneta sbilanciata. Scoprirai che cosa misura un bit.',
-    'Count the choices, then try a biased coin. See how the probability of an outcome determines its surprise.',
-  ),
-  howManyQuestionsDoYouNeed: localize(
-    'Quante domande servono per trovare una chiave?',
-    'How many questions do you need to find a key?',
-  ),
   informationAndProbability: localize('Informazione e probabilità', 'Information and probability'),
-  foundations: localize('Fondamenti', 'Foundations'),
 };

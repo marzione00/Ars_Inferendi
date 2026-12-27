@@ -5,7 +5,7 @@
       <h1>Prevedere<br><em>per comprimere</em></h1>
       <p class="ask">Gli annali di Mneme · Il deposito ridotto</p>
       <p class="lead">La disposizione del Consiglio raggiunse il contabile di Mneme mentre gli operai portavano via le ultime scaffalature dall’ala che egli stesso aveva fatto dismettere. D’ora innanzi l’archivio avrebbe dovuto conservare, per ogni strumento di Eidra, tutte le letture.</p>
-      <div class="tools"><a class="button primary" href="#lettura">Inizia a leggere</a><a class="button" href="#laboratorio">Vai al laboratorio</a></div>
+      <div class="tools"><a class="button primary" href="#lettura">Inizia a leggere</a><a class="button" href="#teoria">La teoria in breve</a><a class="button" href="#laboratorio">Vai al laboratorio</a></div>
     </div>
     <figure class="clima">
       <img src="tavola.svg" width="640" height="286" alt="Una sequenza di dodici simboli alternati entra nel codificatore. Ne escono i sette bit 0101001.">
@@ -26,6 +26,7 @@
           <a href="#conto">Il prezzo di un taccuino vuoto</a>
           <a href="#regola">Il quadro degli strumenti</a>
           <a href="#prova">Il quadro del mese successivo</a>
+          <a href="#teoria">La teoria in breve</a>
           <a href="#verifica">Esercizi</a>
           <a href="../mathematica/">Mathematica</a>
           <a href="../glossario/">Glossario</a>
@@ -76,12 +77,12 @@
           <tr><th scope="row">Due o più</th><td>0,036</td><td>32</td><td>1,157</td></tr>
         </tbody></table></div>
         <p>La somma dei prodotti, eseguita prima degli arrotondamenti, è di circa <strong>3,465 bit al mese</strong>, meno di due quinti della spesa precedente. L’entropia di trenta giorni indipendenti vale 2,424 bit e segna il limite inferiore. Le parole del nuovo codice hanno lunghezze assai diverse e si possono tuttavia scrivere di seguito, senza lasciare spazi. Nessuna di esse è infatti l’inizio di un’altra, sicché chi legge riconosce la fine di ogni parola appena la raggiunge. Un codice con questa proprietà si dice <strong>a prefisso</strong>.</p>
-        <details data-depth="2" open><summary>Lo spazio occupato da una parola</summary>
+        <details id="spazio-occupato-parola" data-depth="2" open><summary>Lo spazio occupato da una parola</summary>
           <p>Si pensi a tutte le successioni di cifre che possono seguire. Metà di esse comincia con zero, un quarto con 10, un quarto con 11. Una parola di lunghezza <i>ℓ</i> se ne riserva dunque una frazione pari a 2<sup>−ℓ</sup>, che le altre parole devono lasciare libera. La somma delle frazioni non può superare uno. È la disuguaglianza dimostrata da Leon Kraft nel 1949. Assegnando una parola anche a ciascuno dei 2<sup>30</sup> registri completi, il codice del contabile occupa</p>
           <div class="eq">2<sup>−1</sup> + 30 · 2<sup>−7</sup> + 2<sup>30</sup> · 2<sup>−32</sup> = 63/64</div>
           <p>Il sessantaquattresimo rimasto corrisponde ai due numeri di cinque cifre ai quali non spetta alcuna data. Per accorciare una parola occorre prendere spazio altrove. Conviene farlo a spese dei mesi che si presentano di rado. Il procedimento di Huffman, che riunisce ogni volta le due voci meno probabili, applicato ai tre inizi conduce alle stesse lunghezze scelte dal contabile, una cifra e due volte due (<a href="{{fonte:mackay}}">MacKay, § 5.5</a>).</p>
         </details>
-        <details data-depth="3"><summary>La lunghezza come energia</summary>
+        <details id="lunghezza-energia" data-depth="3"><summary>La lunghezza come energia</summary>
           <p>Trascuriamo per un momento l’obbligo di usare lunghezze intere e cerchiamo quelle che rendono minima la media <i>∑ pᵢℓᵢ</i> con il vincolo che la somma di Kraft sia uguale a uno. Con un moltiplicatore <i>λ</i>, la derivata rispetto a <i>ℓᵢ</i> si annulla quando</p>
           <div class="eq">pᵢ = λ ln(2) 2<sup>−ℓᵢ</sup> &nbsp; ⇒ &nbsp; ℓᵢ = −log₂ pᵢ</div>
           <p>La seconda relazione si ottiene sommando la prima su tutti gli esiti, da cui <i>λ ln 2 = 1</i>. La lunghezza migliore è la sorpresa. Viceversa, chi sceglie le lunghezze adotta implicitamente la distribuzione <i>qᵢ = 2<sup>−ℓᵢ</sup>/Z</i>, dove <i>Z</i> è la somma di Kraft. È la distribuzione di Gibbs per livelli di energia proporzionali a <i>ℓᵢ</i>, con <i>βε = ln 2</i> per ogni cifra. La media delle lunghezze vale</p>
@@ -95,7 +96,7 @@
         <p>Il guardiano del faro di Nereide-7, richiesto di un parere, rispose che la sua striscia si poteva dettare in quattro parole. Per le altre due non aveva suggerimenti. Occorreva un procedimento che scoprisse da sé la regolarità, quando ve ne fosse una, e che il destinatario potesse seguire passo per passo.</p>
         <p>Si leggano le cifre della prima striscia a coppie sovrapposte. A dodici letture corrispondono undici passaggi. Dopo uno zero si trova sempre un uno, sei volte su sei. Dopo un uno si trova sempre uno zero, cinque volte su cinque. L’ultima cifra non ha ancora un seguito. Come nello spoglio di Markov, basta tenere due conti separati, uno per ciascun simbolo precedente.</p>
         <p>La vedetta e il contabile aprono dunque due taccuini ciascuno, in copie identiche. Sul primo si annota che cosa segue lo zero, sul secondo che cosa segue l’uno. Prima di ogni cifra si consulta il taccuino indicato da quella appena letta, se ne ricava una probabilità e soltanto dopo si registra il nuovo esito. Se la vedetta aggiornasse il conto prima di prevedere, si servirebbe di una notizia che al contabile non è ancora giunta.</p>
-        <details data-depth="2" open><summary>La previsione di un taccuino appena aperto</summary>
+        <details id="previsione-taccuino-appena" data-depth="2" open><summary>La previsione di un taccuino appena aperto</summary>
           <p>Le frequenze osservate non bastano per cominciare, perché i taccuini sono vuoti. Più avanti darebbero probabilità nulla a un seguito mai incontrato, con un costo infinito il giorno in cui comparisse. Lo stesso inconveniente si presentava ai <a href="../inferenza/#limiti">collaudatori di Vesper-3</a> dopo venti silenzi consecutivi. La previsione bayesiana con distribuzione iniziale uniforme equivale a scrivere in anticipo una tacca per ciascuno dei due esiti. Dopo <i>n</i> osservazioni, delle quali <i>k</i> uguali a uno, si ha</p>
           <div class="eq">Q(1 ∣ contesto) = (k + 1) / (n + 2)</div>
           <p>Un taccuino nuovo assegna quindi un mezzo a entrambi gli esiti. Alla prima cifra della striscia, che non ha precedenti, si attribuisce ancora la probabilità di un mezzo.</p>
@@ -112,7 +113,7 @@
         <p>Con le probabilità dei taccuini si può assegnare un costo a ogni cifra. Rimane da trovare un codice che quel costo lo paghi davvero, anche quando è una frazione di bit. L’idea è di rinunciare alle parole separate e di dare all’intera striscia un posto su un segmento lungo uno.</p>
         <p>All’inizio il segmento è tutto disponibile, da zero incluso a uno escluso. Lo si divide in due parti proporzionali alle probabilità del primo simbolo, a sinistra quella dello zero e a destra quella dell’uno. Letta la cifra, si conserva la parte che le corrisponde e la si divide di nuovo secondo la previsione successiva. Le strisce che i taccuini giudicano probabili terminano su un tratto ampio, per indicare il quale bastano poche cifre binarie. Il procedimento si chiama <strong>codifica aritmetica</strong>. La divisione successiva dell’intervallo era stata concepita da Peter Elias all’inizio degli anni Sessanta. Nel 1976 Jorma Rissanen e Richard Pasco indicarono il modo di eseguirla con numeri di lunghezza limitata.</p>
         {{figura:intervalli}}
-        <details data-depth="2" open><summary>Le prime quattro cifre a mano</summary>
+        <details id="prime-quattro-cifre" data-depth="2" open><summary>Le prime quattro cifre a mano</summary>
           <p>Lo zero iniziale conserva la metà sinistra. L’uno che segue è il primo esito del taccuino dello zero e conserva la metà destra di quella metà, fra ¼ e ½. La terza cifra è uno zero e inaugura il taccuino dell’uno. Ci troviamo fra ¼ e ⅜.</p>
           <p>Per la quarta cifra si torna al taccuino dello zero, nel quale è già registrato un passaggio verso l’uno. Con le due tacche iniziali le probabilità sono un terzo per lo zero e due terzi per l’uno. Arriva un uno, perciò l’estremo sinistro avanza di un terzo del tratto.</p>
           <div class="eq">Nuovo inizio = 1/4 + (3/8 − 1/4) / 3 = 7/24<br>Nuova ampiezza = 3/8 − 7/24 = 1/12</div>
@@ -139,12 +140,12 @@
         </tbody></table></div>
         <p>La striscia di Vesper-3 era uscita dal codificatore più lunga di come vi era entrata. I taccuini avevano cercato una regola nelle prove degli apprendisti e a ogni passo l’avevano vista smentita. Il contabile, che non amava le sorprese, stabilì di premettere a ogni striscia una cifra. Lo zero avrebbe annunciato una striscia trascritta in chiaro, l’uno una striscia codificata. Le tre lunghezze divennero 8, 11 e 13. Il totale rimase di trentadue cifre, contro le trentasei originarie, e nessuna striscia poteva ormai superare di più di una cifra la propria trascrizione.</p>
         {{figura:incastro}}
-        <details data-depth="3"><summary>Perché per Nereide-7 bastano sette cifre</summary>
+        <details id="nereide-7-bastano" data-depth="3"><summary>Perché per Nereide-7 bastano sette cifre</summary>
           <p>Una successione di <i>m</i> cifre binarie rappresenta un intero <i>j</i> e individua l’intervallo da <i>j/2ᵐ</i> incluso a <i>(j + 1)/2ᵐ</i> escluso. Il simulatore sceglie il più breve fra i codici il cui intervallo sia interamente contenuto nel tratto finale della striscia.</p>
           <p>Per la striscia alternata il tratto va da circa 0,317123 a 0,329028. Il codice 0101001 vale 41 in base dieci. I suoi confini, 41/128 e 42/128, ossia 0,3203125 e 0,328125, cadono entrambi nel tratto. Con sei cifre l’intervallo sarebbe ampio 1/64, più dell’1/84 disponibile.</p>
           <p>Il destinatario prende il punto medio dell’intervallo ricevuto e ripete le divisioni del mittente. A ogni passo il lato in cui cade il punto rivela una cifra, che gli permette di aggiornare i taccuini e di preparare la divisione successiva. Per successioni lunghe occorre ingrandire periodicamente il tratto, altrimenti gli estremi finirebbero per coincidere entro la precisione del calcolo.</p>
         </details>
-        <details data-depth="3"><summary>Qualche striscia deve allungarsi</summary>
+        <details id="qualche-striscia-allungarsi" data-depth="3"><summary>Qualche striscia deve allungarsi</summary>
           <p>Le strisce di dodici cifre sono 2¹² = 4.096. Quelle più corte, compresa la striscia vuota, sono in tutto 1 + 2 + … + 2¹¹ = 4.095. Un codice che accorciasse ogni striscia dovrebbe assegnare lo stesso nome a due di esse, e il contabile non saprebbe più quale delle due restituire. Il risparmio su alcune successioni si paga su altre. A decidere del totale è la frequenza con cui si presentano le prime.</p>
         </details>
         <p>Ripartendo i 6,392 bit di Nereide-7 fra le dodici letture si trovano circa <strong>0,533 bit per lettura</strong>. Contando le cifre effettivamente spedite si ottengono 7/12, circa 0,583. Il primo numero giudica le previsioni su questa striscia, il secondo comprende l’arrotondamento necessario per chiudere il codice. Su una successione lunga i due valori si avvicinano. La medesima media delle sorprese servirà a misurare il <a href="../testo/#costo">costo di una frase</a>, quando al posto dei due taccuini vi sarà un modello del linguaggio.</p>
@@ -161,7 +162,7 @@
         <p>Il primo è il costo di comunicare quale fra gli <i>n + 1</i> valori possibili di <i>k</i> si sia verificato, quando siano tutti ugualmente probabili. Il secondo individua la posizione degli uni una volta che se ne conosca il numero, come log₂ Ω individuava la fotografia dei magneti dopo la lettura del quadrante. Una striscia regolare annulla il secondo termine e paga per intero il primo. Le sei cifre mancanti erano il prezzo della regola, che i taccuini avevano dovuto imparare durante la trasmissione.</p>
         {{figura:conto}}
         <p>Quel prezzo si versa quasi per intero all’inizio. Se la marea di Nereide-7 si mantiene regolare per 720 letture, corrispondenti a 360 giorni, il costo complessivo dell’alternanza sale appena a log₂(2 · 361 · 360) ≈ 17,988 bit, ossia 0,025 bit per lettura. Alla dodicesima lettura la spesa media era ventuno volte maggiore.</p>
-        <details data-depth="3"><summary>Mezza tacca per ciascun esito</summary>
+        <details id="mezza-tacca-ciascun" data-depth="3"><summary>Mezza tacca per ciascun esito</summary>
           <p>Le due tacche scritte in anticipo si possono dimezzare. La regola che ne risulta porta i nomi di Krichevsky e Trofimov, che nel 1981 pubblicarono uno studio sulla codifica di sorgenti dalla legge ignota.</p>
           <div class="eq">Q(1 ∣ contesto) = (k + ½) / (n + 1)</div>
           <p>Dopo un solo passaggio la probabilità del seguito già visto sale a ¾, contro i ⅔ di prima. La striscia di Nereide-7 costa 5,171 bit in luogo di 6,392, e per le 720 letture di marea regolare la spesa scende da 17,988 a 11,142. La striscia mescolata di Vesper-3 costa invece 15,093 bit, uno in più del conto precedente. Una previsione più decisa si paga cara quando viene smentita.</p>
@@ -183,7 +184,7 @@
         </figure>
         {{nota:complessita}}
         {{figura:soglia}}
-        <details data-depth="2" open><summary>La soglia dipende dal codice</summary>
+        <details id="soglia-dipende-codice" data-depth="2" open><summary>La soglia dipende dal codice</summary>
           <p>Con <i>k</i> lampade spente la regola costa una cifra per il metodo, quattro per ogni posizione e quattro per la chiusura. La memoria costa sempre tredici cifre.</p>
           <div class="eq">1 + 4k + 4 = 13 &nbsp; ⇒ &nbsp; k = 2</div>
           <p>Se il destinatario sapesse già che gli strumenti fermi sono esattamente uno, la chiusura diverrebbe superflua e basterebbe la posizione. Mutando ciò che è noto in anticipo mutano i costi e talvolta anche il metodo da preferire. Il confronto riguarda perciò una coppia di codici ben precisa.</p>
@@ -199,6 +200,7 @@
         <p>Prima della chiusura dell’anno tutte le letture avevano trovato posto nei locali ridotti, e il contabile ne diede notizia al Consiglio con una certa solennità. Pochi giorni dopo gli fu riportata una striscia di Nereide-7 nella quale la marea sembrava essersi fermata. Il codice spedito dal faro era 0101001. Sulla scheda si leggeva 0001001.</p>
         <p>Lungo la linea si era alterata la seconda cifra. Decodificata secondo le regole, la scheda dava 000000100010, con otto letture errate su dodici. In una striscia trasmessa in chiaro lo stesso disturbo avrebbe guastato una sola lettura, e chiunque conoscesse la marea se ne sarebbe accorto. Il contabile aveva eliminato con tanta cura le ripetizioni da privarsi anche di quelle che gli avrebbero permesso di riconoscere l’errore. Quante convenga restituirne, e in quale forma, è il problema del <a href="../comunicazione/">prossimo capitolo</a>.</p>
       </section>
+      {{teoria}}
       <section id="verifica">
         <h2>Esercizi per l’archivio ridotto</h2>
         <div class="quiz" data-hint="Aggiungi una tacca iniziale a ciascuno dei due esiti.">

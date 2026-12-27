@@ -5,7 +5,7 @@
       <h1>Dividere<br><em>e raggruppare</em></h1>
       <p class="ask">Gli annali di Mneme · Le schede senza nome</p>
       <p class="lead">Dietro uno scaffale dell’archivio si trovarono due fasci di schede con le misure e senza la stazione. Di uno i guardiani più anziani riconobbero la scrittura. Dell’altro nessuno seppe dire nulla, e il direttore chiese che fosse spedito ugualmente.</p>
-      <div class="tools"><a class="button primary" href="#lettura">Inizia a leggere</a><a class="button" href="#laboratorio">Vai al laboratorio</a></div>
+      <div class="tools"><a class="button primary" href="#lettura">Inizia a leggere</a><a class="button" href="#teoria">La teoria in breve</a><a class="button" href="#laboratorio">Vai al laboratorio</a></div>
     </div>
     <figure class="clima">
       <img src="tavola.svg" width="640" height="286" alt="Otto schede in fila, tre color ambra prima di un cancelletto e una dopo, con quattro azzurre. Accanto, sei schede su una scala graduata con due segnali.">
@@ -27,6 +27,7 @@
           <a href="#arresto">Un altro punto d’arresto</a>
           <a href="#quanti">Quanti valori tenere</a>
           <a href="#confronto">Il nome dei gruppi</a>
+          <a href="#teoria">La teoria in breve</a>
           <a href="#verifica">Esercizi</a>
           <a href="../mathematica/">Mathematica</a>
           <a href="../glossario/">Glossario</a>
@@ -66,7 +67,7 @@
         <p>Prima che si legga l’umidità le due stazioni sono alla pari, e il nome vale un bit. Dopo la risposta la scheda appartiene a uno dei due gruppi, e l’incertezza rimasta è l’entropia dei nomi in quel gruppo. Se ne fa la media, contando ogni gruppo in proporzione alle schede che vi finiscono. La differenza si chiama <strong>guadagno di informazione</strong>.</p>
         <div class="formula-box"><div class="eq"><button type="button" data-term="Riduzione media dell’incertezza sulla stazione, in bit per scheda.">G</button> = <button type="button" data-term="Entropia dei nomi prima della domanda. Con quattro schede per stazione vale un bit.">H(Y)</button> − <button type="button" data-term="Incertezza media sul nome dopo aver ricevuto la risposta R.">H(Y ∣ R)</button></div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
         <p>È l’<a href="../informazione/#canale">informazione mutua</a> fra la risposta e il nome, calcolata sulle frequenze del fascio. John Ross Quinlan la mise a fondamento del programma ID3, nato da un problema di scacchi. Si trattava di riconoscere, in un finale di torre contro cavallo, le posizioni in cui il cavallo perde in un numero stabilito di semimosse (<a href="{{fonte:quinlan1986}}">Quinlan, 1986</a>).</p>
-        <details data-depth="2" open><summary>Il confronto fra sei e sette tacche</summary>
+        <details id="confronto-sei-sette" data-depth="2" open><summary>Il confronto fra sei e sette tacche</summary>
           <p>Con la soglia a sei il gruppo basso ha entropia nulla. Nell’altro le schede di Helion-9 sono una su cinque e l’entropia è 0,722 bit. Vi cadono cinque schede su otto.</p>
           <div class="eq">G(6) = 1 − (3/8) · 0 − (5/8) · 0,722 ≈ 0,549<br>G(7) = 1 − 0,811 ≈ 0,189</div>
           <p>Con la soglia a sette i due gruppi hanno proporzioni speculari, tre a uno e uno a tre, e la medesima entropia di 0,811 bit. La divisione più equilibrata rende circa un terzo dell’altra.</p>
@@ -84,7 +85,7 @@
         </figure>
         {{nota:alberi}}
         <p>Il disegno di una domanda con le sue conseguenze somiglia a un albero rovesciato. La prima domanda ne è la <strong>radice</strong>, le risposte sono i rami. Dove si smette di domandare si trova una <strong>foglia</strong>, e lì si scrive la previsione. Oltre al nome più frequente conviene annotarvi le proporzioni. Una foglia con quattro schede su cinque di Nereide-7 dichiara una fiducia dell’80%, come facevano gli impiegati con le <a href="../apprendimento/#colore">schede salve</a>.</p>
-        <details data-depth="3"><summary>Il guadagno come risparmio in bit</summary>
+        <details id="guadagno-risparmio-bit" data-depth="3"><summary>Il guadagno come risparmio in bit</summary>
           <p>Si faccia dichiarare a ogni foglia, come probabilità, la frequenza dei nomi che contiene. La sorpresa media delle schede di quella foglia coincide allora con la sua entropia, e la media su tutto il fascio con l’incertezza che resta dopo la domanda. Il guadagno è quindi il risparmio, in bit per scheda, rispetto a chi conosca soltanto la frequenza complessiva delle due stazioni.</p>
           <p>Il conto vale per le schede usate nella scelta. Una foglia che contenga soltanto Helion-9 darebbe probabilità nulla a Nereide-7, e una nuova scheda di quella stazione avrebbe costo infinito. Vi si rimedia come nei <a href="../compressione/#prova">taccuini</a>, aggiungendo a ogni nome una frazione di conteggio.</p>
         </details>
@@ -101,12 +102,12 @@
           <figcaption>Scegli una soglia sul primo fascio e leggi gli errori sul secondo. Le due schede centrali si scambiano la stazione. Le altre sei restano dove erano.</figcaption>
         </figure>
         <p>Era lo stesso inconveniente della <a href="../apprendimento/#prova">curva di terzo grado</a>. Le ultime due domande descrivevano due schede particolari. Vi si rimedia smettendo di domandare quando un gruppo è troppo piccolo, oppure lasciando crescere l’albero e potandone poi i rami che non reggono alla prova di schede tenute da parte (<a href="{{fonte:murphy1}}">Murphy, § 18.1.3</a>). Anche il secondo fascio, del resto, contava otto schede, e il giudizio che se ne trae è altrettanto provvisorio.</p>
-        <details data-depth="3"><summary>Un guadagno dovuto al caso</summary>
+        <details id="guadagno-dovuto-caso" data-depth="3"><summary>Un guadagno dovuto al caso</summary>
           <p>Si rimescolino i nomi delle otto schede lasciando ferme le umidità. Con quattro nomi per parte le disposizioni sono settanta. Se per ognuna si sceglie la soglia migliore fra le sette possibili, il guadagno medio è di 0,325 bit, sebbene l’umidità non dica più nulla della stazione. In sedici casi su settanta si raggiunge o si supera il guadagno di 0,549 bit trovato dal contabile. Una soglia fissata in anticipo a sette tacche ne darebbe in media 0,115.</p>
         {{figura:caso}}
           <p>Anche la ricerca ha dunque un prezzo, che cresce con il numero delle domande provate. Quinlan accettava una domanda soltanto se una prova statistica escludeva, con un livello di confidenza molto alto, che la misura fosse estranea al nome (<a href="{{fonte:quinlan1986}}">§ 5</a>).</p>
         </details>
-        <details data-depth="3"><summary>Due domande che da sole tacciono</summary>
+        <details id="due-domande-sole" data-depth="3"><summary>Due domande che da sole tacciono</summary>
           <p>Si considerino quattro schede con due misure, l’umidità e la temperatura, ciascuna bassa oppure alta. Provengono da Helion-9 quelle in cui le due misure concordano, da Nereide-7 quelle in cui discordano. Domandando la sola umidità restano in ogni gruppo una scheda per stazione, e il guadagno è nullo. Lo stesso accade con la sola temperatura. Le due risposte insieme valgono un bit intero.</p>
         {{figura:coppie}}
           <p>Chi scelga ogni domanda per il vantaggio immediato si ferma prima di cominciare. Questa disposizione tornerà nel capitolo sugli <a href="../strati/">strati</a>.</p>
@@ -117,7 +118,7 @@
         <p>Rimaneva il fascio senza nomi, del quale nessuno aveva riconosciuto la scrittura. Vi erano segnate le temperature dell’alba. Il direttore voleva che una copia fosse conservata al faro, ma la linea era occupata per quasi tutta la notte dalle schede protette. Concesse una sola cifra per temperatura.</p>
         <p>Con una cifra si può scegliere fra due valori concordati in anticipo. Chi riceve zero scrive il primo, chi riceve uno il secondo. Ogni copia sarà sbagliata di qualche grado, ed è il problema di Lloyd. Il contabile cominciò da sei schede, con 1, 2, 3, 6, 9 e 10 gradi. Cercava i due valori per i quali la somma dei quadrati degli scarti fosse la più piccola.</p>
         <p>I valori di riferimento si chiamano <strong>centri</strong>, e le schede che adoperano il medesimo centro formano un gruppo. Nessun nome guida la divisione. In questo caso si parla di <strong>apprendimento non supervisionato</strong>, e tutto dipende dalla misura con cui si confrontano due temperature. Il quadrato dello scarto è una scelta. Con i valori assoluti il centro migliore sarebbe la mediana. Se contasse soltanto l’errore più grande, converrebbe il punto medio fra gli estremi.</p>
-        <details data-depth="2" open><summary>Un centro per tre schede</summary>
+        <details id="centro-tre-schede" data-depth="2" open><summary>Un centro per tre schede</summary>
           <p>Le schede con 1, 2 e 3 gradi usino lo stesso centro <i>c</i>. Collocandolo a 1 la somma dei quadrati è 0 + 1 + 4 = 5, collocandolo a 2 scende a 1 + 0 + 1 = 2. Per una posizione qualunque si ha</p>
           <div class="eq">(1 − c)² + (2 − c)² + (3 − c)² = 2 + 3(c − 2)²</div>
           <p>Il minimo si trova nella media, come Legendre aveva osservato per le <a href="../apprendimento/#calma">misure ripetute</a>. Il primo addendo è la dispersione delle schede attorno alla media, il secondo la penalità per essersene allontanati, moltiplicata per il numero delle schede. In meccanica la stessa uguaglianza lega i momenti d’inerzia rispetto a due assi paralleli.</p>
@@ -142,10 +143,10 @@
         {{nota:gruppi}}
         <p>Alla terza prova nessuna scheda cambia gruppo e il procedimento si arresta. Al faro si sarebbe scritto 2 oppure 8,33 gradi. La media dei quadrati degli scarti è 1,78, che corrisponde a uno scarto tipico di 1,33 gradi. Sei cifre bastavano per l’intero fascio, dopo aver comunicato una volta per tutte i due valori.</p>
         {{figura:alternanza}}
-        <details data-depth="3"><summary>Perché il procedimento si arresta</summary>
+        <details id="procedimento-arresta" data-depth="3"><summary>Perché il procedimento si arresta</summary>
           <p>Assegnando ogni scheda al centro più vicino nessun addendo della somma può crescere. Portando ogni centro nella media, la somma di ciascun gruppo raggiunge il proprio minimo. Nessuna delle due operazioni aumenta il totale, e quando qualcosa cambia davvero il totale diminuisce, salvo i casi di parità, per i quali si fissa una regola. I modi di dividere sei schede in due gruppi sono in numero finito, e uno già abbandonato non può ripresentarsi. Prima o poi le assegnazioni restano ferme (<a href="{{fonte:mackay}}">MacKay, § 20.1</a>).</p>
         </details>
-        <details data-depth="3"><summary>Una scheda alla volta</summary>
+        <details id="scheda-volta" data-depth="3"><summary>Una scheda alla volta</summary>
           <p>Se le schede arrivano una per sera, il centro più vicino si può correggere subito, nella direzione della nuova temperatura.</p>
           <div class="eq">c′ = c + η (x − c)</div>
           <p>È la <a href="../apprendimento/#laboratorio">correzione serale</a> applicata alla perdita (x − c)²/2, il cui gradiente rispetto a <i>c</i> è c − x. Prendendo η uguale all’inverso del numero di schede raccolte dal gruppo, compresa l’ultima, il centro coincide sempre con la media. Al gruppo di media 8,33 si aggiunga una scheda da 11 gradi. Con η = 1/4 il centro passa a 9, che è la media di 6, 9, 10 e 11.</p>
@@ -157,7 +158,7 @@
         <p>Per controllo il contabile ricominciò da 6 e 10 gradi. Il confine è a 8, e quattro schede cadono nel primo gruppo. Le medie sono 3 e 9,5, il confine diventa 6,25 e la scheda da 6 gradi rimane dov’era. Il procedimento si arresta subito, con una somma di 14,5. Ogni scheda usa il centro più vicino e ogni centro è la media delle proprie schede. Eppure la divisione precedente era migliore.</p>
         {{figura:stabili}}
         <p>Lloyd aveva costruito esempi dello stesso genere in un’appendice del manoscritto. Le due condizioni sono necessarie perché una disposizione sia la migliore, e non bastano a garantirlo. Per migliorare quella del contabile occorrerebbe spostare insieme un centro e una scheda, e nessuna delle due operazioni, presa da sola, lo consente. In pratica si ripete il calcolo da più punti di partenza e si conserva la somma più bassa. Anche così, con molte schede e più misure, la certezza di aver trovato la migliore è di solito fuori portata (<a href="{{fonte:polyanskiyWu}}">Polyanskiy e Wu, § 24.1.3</a>).</p>
-        <details data-depth="2"><summary>Le cinque divisioni possibili</summary>
+        <details id="cinque-divisioni-possibili" data-depth="2"><summary>Le cinque divisioni possibili</summary>
           <p>Con una sola misura i gruppi migliori sono formati da schede consecutive, perché il confine è un punto della scala. Per sei schede e due gruppi non vuoti le divisioni di questo tipo sono cinque.</p>
           <div class="sheet"><table>
             <thead><tr><th scope="col">Schede nel gruppo freddo</th><th scope="col">Somma dei quadrati</th></tr></thead><tbody>
@@ -185,7 +186,7 @@
         <p>Le cifre dell’ultima colonna sono l’entropia dei gruppi. Un codice adatto alle loro frequenze vi si avvicina quanto si vuole, purché le schede siano spedite <a href="../compressione/#mesi">a blocchi</a>. La somma dei quadrati diminuisce a ogni centro aggiunto e si annulla quando ciascuna temperatura possiede il proprio.</p>
         {{figura:scala}}
         <p>Tenere da parte alcune schede, rimedio efficace contro l’albero troppo cresciuto, qui aiuta poco. Più i centri sono fitti, più è facile che una temperatura nuova ne trovi uno vicino, e di solito l’errore scende anche sulle schede mai viste (<a href="{{fonte:murphy1}}">Murphy, § 21.3.7.1</a>). Il numero dei centri va stabilito con un’altra considerazione. Per la copia del faro la forniva la linea. Passando da due a tre valori si spendono 0,459 cifre in più per scheda, e la somma scende a meno di un quarto. Il direttore accettò il terzo valore e rifiutò il quarto.</p>
-        <details data-depth="3"><summary>I livelli per una campana</summary>
+        <details id="livelli-campana" data-depth="3"><summary>I livelli per una campana</summary>
           <p>Lloyd calcolò i livelli per un segnale distribuito secondo la <a href="../apprendimento/#unita">campana di Gauss</a>, con potenza uguale a uno. Applicando a turno le due condizioni si ritrovano i suoi numeri.</p>
           <div class="sheet"><table>
             <thead><tr><th scope="col">Livelli</th><th scope="col">Cifre</th><th scope="col">Livelli positivi</th><th scope="col">Rumore</th></tr></thead><tbody>
@@ -201,13 +202,14 @@
         <p>Per spedire le temperature era bastato chiamare i gruppi primo e secondo. Il contabile fu tentato di andare oltre. Le notti di Helion-9 sono fredde e quelle di Nereide-7 temperate dal mare, e i due centri sembravano aspettare i nomi delle due stazioni. Nel calcolo però nulla lo autorizzava. I centri erano stati scelti per ridurre uno scarto, e se ne sarebbero trovati due anche in sei temperature della stessa stazione.</p>
         <p>Qualche giorno più tardi un guardiano di Vesper-3, di passaggio in archivio, riconobbe nella scheda da 6 gradi la propria mano. Con tre centri quella scheda formava in effetti un gruppo a sé. Ma la divisione in quattro aveva una somma ancora minore, e separava due schede scritte con ogni probabilità dalla stessa persona. La somma dei quadrati non avrebbe saputo indicare quale delle due corrispondesse alla storia delle schede.</p>
         <p>Un gruppo può servire a prevedere, a spedire oppure a scoprire una provenienza, e la stessa divisione è di rado buona per tutti e tre gli scopi. Per la spedizione il giudizio è netto. Chi riceve la cifra del primo centro scrive 2 anche per la scheda da 3 gradi. Per restituirle il valore esatto occorre inviare lo scarto, +1. I centri sono una tabella condivisa fra chi scrive e chi legge, e chi spedisce soltanto l’indice accetta di perdere il resto.</p>
-        <details data-depth="3"><summary>Un’appartenenza misurata in bit</summary>
+        <details id="appartenenza-misurata-bit" data-depth="3"><summary>Un’appartenenza misurata in bit</summary>
           <p>La scheda da 6 gradi e quella da 10 sono entrambe attribuite al centro 8,33, con la medesima sicurezza. Si può essere più cauti. Attorno a ciascun centro si ponga una campana, della stessa larghezza per entrambi e con σ² = 1,78, e si considerino i due gruppi ugualmente frequenti. Il peso della testimonianza a favore del gruppo tiepido è</p>
           <div class="eq">[(6 − 2)² − (6 − 8,33)²] / (2σ² ln 2) ≈ 4,28</div>
           <p>Sono 4,28 bit, pari a una probabilità del 95,1%. Per la scheda da 3 gradi il peso è di 11,14 bit nella direzione opposta. Se ogni scheda contribuisce alle medie in proporzione a queste probabilità si ottiene una versione graduale di K-means (<a href="{{fonte:mackay}}">MacKay, § 20.2</a>). Con campane sempre più strette le probabilità tendono a zero e a uno, e si ritorna alle assegnazioni nette.</p>
         </details>
         <p>L’albero aveva avuto un nome per ogni scheda, i centri nessuno. Gli uni e l’altro avrebbero dato lo stesso risultato se il mazzo fosse stato mescolato. Riponendo le schede il contabile si accorse che una parte di ciò che dicevano stava nel loro ordine. La temperatura di un giorno somiglia a quella del giorno prima, e chi le raccoglie in gruppi non lo saprà mai. Di misure che si succedono si occupa il <a href="../serie/">prossimo capitolo</a>.</p>
       </section>
+      {{teoria}}
       <section id="verifica">
         <h2>Esercizi sulle schede</h2>
         <div class="quiz" data-hint="Pesa ogni gruppo per il numero delle sue schede.">

@@ -5,7 +5,7 @@
       <h1>Imparare<br><em>dagli errori</em></h1>
       <p class="ask">Gli annali di Mneme · La forza del vento</p>
       <p class="lead">Per un anno la vedetta di Nereide-7 aveva annotato la forza del vento e il contabile le cifre corrette nelle schede del faro. Accostate sul medesimo tavolo, le due colonne sembravano salire insieme. Nessuna regola semplice le metteva però d’accordo in tutte le sere.</p>
-      <div class="tools"><a class="button primary" href="#lettura">Inizia a leggere</a><a class="button" href="#laboratorio">Vai al laboratorio</a></div>
+      <div class="tools"><a class="button primary" href="#lettura">Inizia a leggere</a><a class="button" href="#teoria">La teoria in breve</a><a class="button" href="#laboratorio">Vai al laboratorio</a></div>
     </div>
     <figure class="clima">
       <img src="tavola.svg" width="640" height="286" alt="Un anemometro a coppe misura il vento accanto alla linea. Su un ripiano si trovano otto schede azzurre e due color ambra.">
@@ -28,6 +28,7 @@
           <a href="#fiducia">Il peso di una fiducia</a>
           <a href="#vento">Un grado di vento in bit</a>
           <a href="#unita">La campana di Gauss</a>
+          <a href="#teoria">La teoria in breve</a>
           <a href="#verifica">Esercizi</a>
           <a href="../mathematica/">Mathematica</a>
           <a href="../glossario/">Glossario</a>
@@ -78,7 +79,7 @@
         </tbody></table></div>
         <p>Dimezzando lo scarto la perdita si riduce a un quarto. Con questa misura il contabile avrebbe accettato volentieri quattro piccoli errori pur di evitarne uno grande, come i geodeti del meridiano. Una sirena che suona a vuoto e una che tace possono avere conseguenze assai diverse. In quel caso si adotterebbe una perdita che distingua i due versi.</p>
         {{figura:quadrati}}
-        <details data-depth="3"><summary>Gli scarti presi senza segno</summary>
+        <details id="scarti-presi-senza" data-depth="3"><summary>Gli scarti presi senza segno</summary>
           <p>Un altro modo di impedire le compensazioni è di sommare i valori assoluti degli scarti. Per le quattro sere la somma vale</p>
           <div class="eq">|2w − 6| + |4w − 8| + |3w − 5| + |w − 3|</div>
           <p>È una linea spezzata, con il minimo in uno dei punti in cui un addendo si annulla. Il minimo si trova in <i>w</i> = 2, dove la somma è 4 e la seconda sera è prevista esattamente. Si supponga ora che nella quarta sera un impiegato trascriva 30 in luogo di 3. Con i valori assoluti il peso migliore rimane 2. Con i quadrati passa da 2,067 a 2,967, perché uno scarto dieci volte maggiore pesa cento volte tanto. Legendre conosceva il pericolo e consigliava, a conto finito, di togliere le equazioni il cui errore apparisse troppo grande.</p>
@@ -93,7 +94,7 @@
           <div class="interactive js"></div>
           <figcaption>In orizzontale il peso, in verticale la perdita della prima sera. La tangente indica quanto rapidamente cambia la perdita nei dintorni del valore scelto. In tre la curva tocca lo zero e la tangente è orizzontale.</figcaption>
         </figure>
-        <details data-depth="2" open><summary>Dalla tangente al gradiente</summary>
+        <details id="tangente-gradiente" data-depth="2" open><summary>Dalla tangente al gradiente</summary>
           <p>La pendenza è la derivata della perdita rispetto al peso e prende il nome di <strong>gradiente</strong>, soprattutto quando i pesi sono più d’uno. Una piccola variazione del peso modifica la previsione di <i>x</i> volte tanto. Una piccola variazione della previsione modifica la perdita in proporzione allo scarto. I due effetti si moltiplicano.</p>
           <div class="eq">L(w) = (wx − y)² / 2<br>g = dL/dw = (wx − y) x</div>
           <p>Per <i>w</i> = 1 si ha <i>g</i> = −4 · 2 = −8. Lo si può controllare senza derivate. Con pesi di 1,01 e 0,99 la perdita vale 7,9202 e 8,0802. La differenza, divisa per 0,02, dà di nuovo −8.</p>
@@ -113,12 +114,12 @@
         {{nota:regressione}}
         <p>Ogni sera tira la retta verso il proprio punto. La prima vorrebbe un peso di tre, la seconda di due, la terza di cinque terzi, la quarta ancora di tre. Con una correzione per volta il peso oscilla fra queste richieste, e il valore finale dipende anche dall’ordine delle sere. La stessa regola di correzione fu applicata da Bernard Widrow e Marcian Hoff nel 1960 ai pesi di un neurone artificiale (<a href="{{fonte:floreano}}">Floreano e Mattiussi, § 3.8</a>).</p>
         {{figura:passi}}
-        <details data-depth="2" open><summary>Le quattro sere in una sola equazione</summary>
+        <details id="quattro-sere-equazione" data-depth="2" open><summary>Le quattro sere in una sola equazione</summary>
           <p>Se le misure sono già tutte disponibili si può seguire Legendre e rendere minima la somma delle perdite. Si moltiplica ogni scarto per la rispettiva forza del vento, si sommano i prodotti e si pone la somma uguale a zero.</p>
           <div class="eq">2(2w − 6) + 4(4w − 8)<br> + 3(3w − 5) + 1(w − 3) = 0<br>30w = 62 &nbsp; ⇒ &nbsp; w ≈ 2,067</div>
           <p>La somma dei gradienti si annulla in un solo punto, che è il fondo della valle comune. La somma dei quadrati degli scarti vale 5,867. Con il peso di 2,2, che bilanciava i segni, era di 6,4. Dopo le quattro correzioni serali, con il peso a 1,8408, è ancora di 7,397.</p>
         </details>
-        <details data-depth="3"><summary>La lunghezza del passo</summary>
+        <details id="lunghezza-passo" data-depth="3"><summary>La lunghezza del passo</summary>
           <p>Si sostituisca il nuovo peso nella previsione della medesima sera. Lo scarto si trova moltiplicato per un fattore che dipende dal vento.</p>
           <div class="eq">w′x − y = (1 − ηx²)(wx − y)</div>
           <p>Per ridurre la grandezza dello scarto il fattore deve essere compreso fra −1 e 1, ossia 0 &lt; η &lt; 2/<i>x</i>². Con vento di forza 4 il limite è 0,125. Un tasso di 0,2, innocuo nelle sere di forza 1, moltiplicherebbe per −2,2 lo scarto di una sera di forza 4. Quando la perdita è una somma di quadrati il limite dipende dalla curvatura della valle (<a href="{{fonte:murphy1}}">Murphy, § 8.2.2</a>).</p>
@@ -130,7 +131,7 @@
         <p>Il contabile aggiunse un secondo parametro, il numero <i>a</i> delle cifre alterate in assenza di vento. La retta poteva ora essere sollevata oltre che inclinata. Ripetendo il conto con due incognite, trovò due cifre fisse e 1,4 per ogni grado.</p>
         <div class="eq">ŷ = 2 + 1,4 x</div>
         {{figura:calma}}
-        <details data-depth="2" open><summary>Due incognite e due equazioni</summary>
+        <details id="due-incognite-due" data-depth="2" open><summary>Due incognite e due equazioni</summary>
           <p>Il secondo parametro moltiplica sempre uno, e la regola di Legendre fornisce una seconda equazione. La prima chiede che la somma degli scarti sia nulla, la seconda che lo sia la somma degli scarti moltiplicati per il vento. Con le quattro sere si ha</p>
           <div class="eq">4a + 10b = 22<br>10a + 30b = 62 &nbsp; ⇒ &nbsp; a = 2, b = 1,4</div>
           <p>Gli scarti sono −1,2, −0,4, +1,2 e +0,4. La somma dei quadrati scende da 5,867 a 3,2. In assenza di qualunque informazione sul vento rimarrebbe soltanto <i>a</i>, e la prima equazione darebbe la media dei quattro conteggi, 5,5 cifre. È il caso particolare ricordato da Legendre.</p>
@@ -150,7 +151,7 @@
         <p>La curva senza errori prometteva dodici cifre alterate in meno di nessuna. Aveva trattato come legge anche ciò che in quelle quattro sere era dovuto al caso. È lo stesso inconveniente del <a href="../compressione/#prova">quadro trascritto per intero</a>, buono a descrivere il mese passato e cattivo consigliere per il seguente. Si parla di <strong>sovradattamento</strong>.</p>
         {{figura:cubica}}
         <p>Da allora il contabile tenne da parte alcune sere. Con le une determinava i parametri, con le altre confrontava le regole. Queste ultime si chiamano dati di validazione. Se le stesse sere servono a scegliere fra molte regole, finiscono a loro volta per influenzare la scelta, e per il giudizio definitivo occorre un terzo gruppo mai consultato. Due sere soltanto, in ogni caso, sono un esame assai breve.</p>
-        <details data-depth="3"><summary>Quanto oscilla una sera</summary>
+        <details id="oscilla-sera" data-depth="3"><summary>Quanto oscilla una sera</summary>
           <p>Anche con una probabilità d’inversione costante il numero delle cifre alterate cambia da una prova all’altra. Per cento cifre indipendenti con probabilità <i>p</i> la deviazione standard è √[100 <i>p</i>(1 − <i>p</i>)]. Con <i>p</i> = 5,5% vale circa 2,28 cifre.</p>
           <div class="eq">√(100 · 0,055 · 0,945) ≈ 2,28</div>
           <p>Gli scarti trovati dal contabile sono più piccoli di così. Quattro sere fortunate possono dare l’impressione di una regola più precisa di quanto la linea consenta. Per dimezzare l’oscillazione relativa occorre spedire quattrocento zeri in luogo di cento.</p>
@@ -169,7 +170,7 @@
           <tr><th scope="row">99%</th><td>0,014</td><td>6,644</td><td>1,340</td></tr>
         </tbody></table></div>
         <p>La previsione più sicura è anche la più costosa. Il minimo si ha dichiarando proprio l’80%, e non è nullo. Anche a chi conosca la frequenza esatta resta ignota la sorte della singola scheda.</p>
-        <details data-depth="2" open><summary>La parte del costo che si può evitare</summary>
+        <details id="parte-costo-evitare" data-depth="2" open><summary>La parte del costo che si può evitare</summary>
           <p>Se <i>q</i> è la fiducia dichiarata, il costo medio è l’entropia incrociata fra la frequenza osservata e la previsione.</p>
           <div class="eq">L(q) = −0,8 log₂ q − 0,2 log₂(1 − q)</div>
           <p>Sottraendo il minimo, 0,722 bit, si ottiene la divergenza di Kullback e Leibler. Per il secondo impiegato è di 0,618 bit per scheda, per il primo di 0,132. È questa eccedenza che la correzione dei parametri può ridurre.</p>
@@ -187,7 +188,7 @@
           <figcaption>La parte ambra della barra è l’entropia delle dieci schede e rimane fissa. La parte azzurra è il costo dovuto alla previsione. Diminuisce a ogni passo e si annulla all’80%. <a href="../#classificazione">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:classificazione}}
-        <details data-depth="3"><summary>Perché rimane soltanto lo scarto</summary>
+        <details id="rimane-soltanto-scarto" data-depth="3"><summary>Perché rimane soltanto lo scarto</summary>
           <p>La derivata della sigmoide è <i>q</i>(1 − <i>q</i>). Derivando il costo rispetto a <i>q</i> si trova una frazione con lo stesso prodotto al denominatore. Nella regola della catena i due fattori si semplificano.</p>
           <div class="eq">dL/dz = (q − 0,8) / ln 2</div>
           <p>Partendo da <i>z</i> = 0 il gradiente è circa −0,433. Con il passo di 1,7 usato nel laboratorio si arriva a <i>z</i> ≈ 0,736, cioè a una fiducia del 67,6%. Il fattore ln 2 proviene dalla scelta del bit come unità del costo.</p>
@@ -206,7 +207,7 @@
         </tbody></table></div>
         <p>I parametri che rendono minimo il costo totale sono <i>a</i> ≈ 4,353 e <i>b</i> ≈ −0,754. Diviso per ln 2, il secondo diventa −1,088 bit. Ogni grado di vento toglie dunque alla speranza di salvare la scheda poco più di un bit di peso, ossia riduce il rapporto fra salve e perdute a meno della metà. La regola si chiama <strong>regressione logistica</strong>.</p>
         {{figura:sigmoide}}
-        <details data-depth="2" open><summary>La stessa correzione per i due problemi</summary>
+        <details id="stessa-correzione-due" data-depth="2" open><summary>La stessa correzione per i due problemi</summary>
           <p>Per una singola scheda si ponga <i>t</i> = 1 se è salva e <i>t</i> = 0 se è perduta. Misurando il costo con logaritmi naturali, la derivata rispetto al parametro che moltiplica il vento ha la forma già trovata per la retta.</p>
           <div class="eq">(ŷ − y) x &nbsp; &nbsp; (q − t) x</div>
           <p>A sinistra lo scarto riguarda un numero di cifre, a destra una probabilità. In entrambi i casi il parametro si corregge in proporzione all’errore commesso e all’ingresso che lo ha accompagnato (<a href="{{fonte:mackay}}">MacKay, § 39.3</a>, <a href="{{fonte:murphy1}}">Murphy, § 10.2</a>). Per <i>a</i> l’ingresso vale sempre uno.</p>
@@ -219,7 +220,7 @@
         <p>Gauss affrontò la questione dal lato delle probabilità. Ammise come assioma che, fra più osservazioni eseguite con la stessa cura, la media aritmetica desse il valore più probabile, e cercò quale legge degli errori lo rendesse vero. Trovò una curva a campana. Il numero σ ne misura la larghezza.</p>
         {{figura:campana}}
         <p>Assegnata una campana di larghezza fissa attorno alla previsione, la probabilità diminuisce con l’esponenziale del quadrato dello scarto. La sorpresa cresce quindi in proporzione al quadrato. Uno scarto pari a σ costa 0,721 bit in più di una previsione esatta, uno doppio ne costa 2,885. Rendere minima la somma dei quadrati equivale allora a scegliere la regola che rende più probabili i conteggi osservati.</p>
-        <details data-depth="3"><summary>La densità e il costo di una lettura</summary>
+        <details id="densita-costo-lettura" data-depth="3"><summary>La densità e il costo di una lettura</summary>
           <p>Con rumore gaussiano di larghezza σ costante, il logaritmo della densità cambiato di segno è</p>
           <div class="eq">−log₂ f(y ∣ x) = (y − ŷ)² / (2σ² ln 2)<br> + log₂[σ √(2π)]</div>
           <p>Un conteggio ammette soltanto numeri interi. La sua probabilità si ottiene integrando la densità su un intervallo largo Δ, qui uguale a uno. Se Δ è piccolo rispetto a σ, il risultato è circa <i>f</i> · Δ e nel costo compare anche −log₂ Δ. Con scarti dell’ordine di una cifra l’approssimazione è grossolana, e serve a confrontare le regole più che a fissare il costo di una lettura.</p>
@@ -232,6 +233,7 @@
         <h3>Le schede senza nome</h3>
         <p>Alla fine dell’anno la previsione del vento venne affissa accanto al quadro delle lampade. Riordinando gli scaffali per farle posto, il contabile trovò un fascio di vecchie schede delle quali nessuno aveva registrato la provenienza. Vi si leggevano le misure e mancava il nome della stazione. Per le une si poteva ancora domandare ai guardiani più anziani, e trarne qualche esempio sicuro. Per le altre non rimaneva che cercare quali si somigliassero. Sono i due problemi del <a href="../strutture/">prossimo capitolo</a>.</p>
       </section>
+      {{teoria}}
       <section id="verifica">
         <h2>Esercizi sul vento e sulla linea</h2>
         <div class="quiz" data-hint="Lo scarto è la previsione meno il conteggio.">

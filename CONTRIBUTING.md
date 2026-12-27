@@ -24,6 +24,7 @@ Il sito usa soltanto risorse locali. Prettier è uno strumento di sviluppo con v
 | --- | --- |
 | Struttura del libro | `assets/indice.js` contiene percorsi e associazioni capitolo–laboratori. Ogni ID è stabile e compare in un solo capitolo. |
 | Lettura senza JavaScript | `index.html` e `en/index.html` sono le home. I testi sono in `content/chapters/<percorso>/` e `content/notebooks/<percorso>/`, uno per lingua. Il modello di pagina comune si trova in `scripts/libro/pagina.mjs`. |
+| Teoria | `content/theory/<percorso>/` contiene la trattazione, con le regole di scrittura in `ARCHITECTURE.md` e quelle di stile in `EDITORIAL.md`. |
 | Lingua | `assets/i18n/locale.js` legge `html[lang]`. I cataloghi in `assets/i18n/` hanno lo stesso nome del modulo che li usa. La guida e le pagine di servizio sono in `assets/pages.js` e `assets/i18n/pages.en.js`. |
 | Motore e teoria | `assets/experiments.js`, `assets/lessons.js` e `assets/prove.js` contengono i fondamenti. `informazione/calcoli.js` espone i calcoli specifici del primo capitolo. Le quantità in bit condivise sono in `assets/common/informazione.js`, le operazioni elementari in `assets/common/numeri.js`. |
 | Laboratori avanzati | `assets/percorso/registro.js` valida e registra le schede. `assets/percorso/indice.js` importa i moduli. Le fasi selezionabili sono in `assets/fasi.js`. |
@@ -140,6 +141,6 @@ Il flusso `Pubblica` esegue `npm test` su `main` prima di distribuire il sito. L
 
 ## English contributor checklist
 
-Use Node.js 24. Run `npm ci --ignore-scripts` and `npm run check`. The build writes both editions to `dist/`. Serve that directory over HTTP. Edit the two manuscripts in `content/chapters/<path>/` or `content/notebooks/<path>/` together. Shared templates live in `scripts/libro/`, the sources of the machine and Mathematica in `scripts/atlante/`, the diagrams in `scripts/figure/`. Run `npm run inventory` after changing the catalogue. Keep paths and anchors stable. Use one numerical model and preserve the Italian training data.
+Use Node.js 24. Run `npm ci --ignore-scripts` and `npm run check`. The build writes both editions to `dist/`. Serve that directory over HTTP. Edit the two manuscripts in `content/chapters/<path>/`, `content/theory/<path>/` or `content/notebooks/<path>/` together. Shared templates live in `scripts/libro/`, the sources of the machine and Mathematica in `scripts/atlante/`, the diagrams in `scripts/figure/`. Run `npm run inventory` after changing the catalogue. Keep paths and anchors stable. Use one numerical model and preserve the Italian training data.
 
 Read the lesson at all three levels. Check the worked example, quiz, references, keyboard controls, motion settings and narrow layout. Rebuild with `npm run build`. Inspect the printed page and the static examples with JavaScript off. Test each **Inspect** button against its lab and review any numerical claims in the surrounding text. Preserve the licence and attribution. Follow [SECURITY.md](SECURITY.md) and review all changes before publication. Verify both live editions after deployment.

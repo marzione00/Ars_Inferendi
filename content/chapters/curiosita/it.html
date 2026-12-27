@@ -5,7 +5,7 @@
       <h1>Agire<br><em>per sapere</em></h1>
       <p class="ask">Gli annali di Mneme · Il nastro da cercare</p>
       <p class="lead">La spesa della ricerca era stata approvata. Restava da capire perché si parta, e quando convenga smettere di cercare.</p>
-      <div class="tools"><a class="button primary" href="#lettura">Inizia a leggere</a><a class="button" href="#umido">Vai al laboratorio</a></div>
+      <div class="tools"><a class="button primary" href="#lettura">Inizia a leggere</a><a class="button" href="#teoria">La teoria in breve</a><a class="button" href="#umido">Vai al laboratorio</a></div>
     </div>
     <figure class="clima">
       <img src="tavola.svg" width="640" height="286" alt="Un molo a forma di T con due depositi alle estremità e un registro in fondo al braccio più corto.">
@@ -27,6 +27,7 @@
           <a href="#abitudine">La diciottesima mattina</a>
           <a href="#limiti">Il copista che non usciva</a>
           <a href="#ritorno">Una voce in bianco</a>
+          <a href="#teoria">La teoria in breve</a>
           <a href="#verifica">Esercizi</a>
           <a href="../mathematica/">Mathematica</a>
           <a href="../glossario/">Glossario</a>
@@ -60,7 +61,7 @@
           <figcaption>Il cursore è la probabilità che la guardiana dà all’umido. L’ultimo passo mostra l’effetto della stufa, uguale per ogni credenza. <a href="../#credenza">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:credenza}}
-        <details data-depth="2" open><summary>I due costi della guardiana</summary>
+        <details id="due-costi-guardiana" data-depth="2" open><summary>I due costi della guardiana</summary>
           <p>La probabilità della lampada accesa è ½ · ¾ + ½ · ¼ = ½. Con <i>q</i> = ½ la distanza dalla credenza di Bayes vale</p>
           <div class="eq">½ log₂(½ / ¾) + ½ log₂(½ / ¼) ≈ 0,208</div>
           <p>e la somma 1,208. Con <i>q</i> = 1 la distanza è log₂(4/3) ≈ 0,415.</p>
@@ -68,7 +69,7 @@
         <p>Cambiare credenza porta il costo fino alla sorpresa. Per scendere oltre bisogna cambiare ciò che si osserva. La guardiana accese la stufa.</p>
         {{figura:stufa}}
         <p>Il suo compito era tenere la stanza asciutta, e asciutta si aspettava di trovarla sette volte su otto. Leggere «umido» sull’igrometro le costava 3 bit, leggere «asciutto» 0,193. La stufa gliene faceva risparmiare 2,807. Nell’inferenza attiva una preferenza è una previsione alla quale si tiene fermo. Percepire corregge la credenza, agire corregge il mondo, e i due movimenti riducono la stessa somma (§ 2.5).</p>
-        <details data-depth="3"><summary>Perché si chiama energia</summary>
+        <details id="chiama-energia" data-depth="3"><summary>Perché si chiama energia</summary>
           <p>La somma F si può scrivere anche così</p>
           <div class="eq">F = −E[log₂ P(o, s)] − H(Q) = KL(Q ∥ P(s)) + E[−log₂ P(o ∣ s)]</div>
           <p>Nella prima forma il termine iniziale ha il posto dell’energia media di un corpo e il secondo quello della sua entropia, secondo l’analogia incontrata nel <a href="../informazione/#microstati">primo capitolo</a>. Nella seconda si legge un prezzo per la credenza che si è dovuta cambiare e uno per l’osservazione spiegata male. Le equazioni sono quelle della fisica statistica. Qui descrivono le credenze di chi osserva, e gli autori avvertono di non cercarvi l’energia delle particelle (riquadro 3.2).</p>
@@ -89,7 +90,7 @@
           <figcaption>Il cursore è l’errore dell’igrometro. L’errore della trascrizione resta del 10%. <a href="../#parete">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:parete}}
-        <details data-depth="2" open><summary>Due errori del dieci per cento</summary>
+        <details id="due-errori-dieci" data-depth="2" open><summary>Due errori del dieci per cento</summary>
           <p>Il quaderno è in disaccordo con l’aria quando uno solo dei due passaggi ha sbagliato, con probabilità 2 · 0,1 · 0,9 = 0,18. L’aria vale un bit, e ne arrivano</p>
           <div class="eq">1 − H₂(0,1) ≈ 0,531<br>1 − H₂(0,18) ≈ 0,320</div>
         </details>
@@ -112,12 +113,12 @@
           <figcaption>L’umidità entra sempre una notte su sette. Cambia la prontezza con la quale viene scacciata. <a href="../#omeostasi">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:omeostasi}}
-        <details data-depth="2"><summary>Da una notte su sette a una mattina su otto</summary>
+        <details id="notte-sette-mattina" data-depth="2"><summary>Da una notte su sette a una mattina su otto</summary>
           <p>Sia <i>r</i> la probabilità che una stanza umida sia asciutta la mattina seguente. A regime entrate e uscite si pareggiano, e la frequenza <i>u</i> delle mattine umide soddisfa</p>
           <div class="eq">(1 − u) · 1/7 = u · r<br>u = 1 / (1 + 7r)</div>
           <p>Con <i>r</i> = 1/7 le mattine umide sono 1/2, con <i>r</i> = 4/7 sono 1/5, con <i>r</i> = 1 sono 1/8.</p>
         </details>
-        <details data-depth="3"><summary>Una quiete che si paga</summary>
+        <details id="quiete-paga" data-depth="3"><summary>Una quiete che si paga</summary>
           <p>L’ordine della stanza non contraddice il secondo principio. La legna bruciata cede calore all’esterno, e l’<a href="../informazione/#microstati">entropia</a> che manca alle letture della guardiana è più che compensata da quella prodotta fuori. Un sistema del genere vive di uno scambio continuo, lontano dall’equilibrio, e il giorno in cui la legna finisce torna a metà mattine umide.</p>
           <p>Ridurre la sorpresa media e ridurre l’entropia sono due fini distinti, come avvertono anche gli autori (nota 2 al cap. 3). La prima dipende da ciò che ci si aspetta, la seconda soltanto da ciò che accade.</p>
         </details>
@@ -148,12 +149,12 @@
         {{nota:indizio}}
         {{figura:trequarti}}
         <p>Il cambiamento avviene a tre quarti. Al di sotto conviene informarsi, al di sopra andare. Il numero è lo stesso della <a href="../assistente/#soglia">soglia per tacere</a>, e la coincidenza dipende dai costi scelti nei due casi.</p>
-        <details data-depth="2" open><summary>Il conto della soglia</summary>
+        <details id="conto-soglia" data-depth="2" open><summary>Il conto della soglia</summary>
           <p>Con probabilità <i>b</i> il levante rende 3 + 3 bit, altrimenti −3 − 3. Il registro ne rende 0 + 3. Le due strade insegnano entrambe H₂(<i>b</i>), che si toglie dai due lati.</p>
           <div class="eq">6 (2b − 1) = 3 ⇔ b = 3/4</div>
         </details>
         <p>Il contabile notò che cosa era sparito. Il deposito e il registro insegnano la stessa quantità, l’informazione si semplifica e decide la preferenza. Una messaggera priva di curiosità, purché pensasse alla seconda tappa, avrebbe fatto ogni mattina la stessa scelta. Il labirinto prova che conviene informarsi. Se i bit valgano qualcosa per sé, non lo dice.</p>
-        <details data-depth="3"><summary>I piani decisi alla partenza</summary>
+        <details id="piani-decisi-partenza" data-depth="3"><summary>I piani decisi alla partenza</summary>
           <p>La nostra messaggera sceglie la seconda tappa dopo aver letto il registro. Nell’articolo del 2016 si valutano sequenze intere, fissate prima di muoversi, e la preferenza media di «registro e poi levante» è zero quanto quella di «levante e poi levante». Rifacendo il conto con i loro numeri, cibo al 98% e preferenze di 3 e −3 nat, il registro prevale per 0,141 bit. Tanto manca all’informazione del deposito, a causa dei due casi su cento in cui il cibo non è dove dovrebbe.</p>
           <p>Fissando i piani alla partenza la curiosità è dunque necessaria. Con un piano che attende le notizie non lo è più.</p>
         </details>
@@ -174,7 +175,7 @@
         {{figura:distrazione}}
         <p>Con una pagina che vale 3 bit la messaggera curiosa apre l’almanacco, 5,907 contro 4, e poi sceglie un deposito alla cieca. L’altra apre il registro. Per richiamare la prima al suo incarico bisogna che una pagina superi i 4,907 bit, cioè che ella se l’aspetti più di trenta volte tanto rispetto a una tappa neutra.</p>
         <p>Quale delle due ha ragione dipende da che cosa si conosce della domanda. Se è già stata posta, un documento vale quanto la decisione che permette di cambiare, e l’almanacco non vale nulla (<a href="{{fonte:mackay}}">MacKay, cap. 36</a>). Un archivio raccoglie però documenti per domande che nessuno ha ancora fatto. In quel caso una riserva a favore dei bit, quali che siano, può essere prudente. Quanto debba pesare lo decide chi costruisce il modello, quando fissa l’unità delle preferenze.</p>
-        <details data-depth="3"><summary>Notizia o rumore</summary>
+        <details id="notizia-o-rumore" data-depth="3"><summary>Notizia o rumore</summary>
           <p>L’informazione attesa si calcola rispetto agli stati contenuti nel modello.</p>
           <div class="eq">I(S; O) = H(O) − H(O ∣ S)</div>
           <p>Se fra gli stati si mette la data della pioggia, l’almanacco porta 4,907 bit e la sua ambiguità è nulla. Se la si lascia fuori, la stessa pagina è imprevedibile quanto prima e la sua entropia diventa tutta ambiguità. Agli occhi di quella messaggera l’almanacco è un dado. La curiosità segue i confini di ciò che si è deciso di voler sapere.</p>
@@ -195,7 +196,7 @@
         {{nota:abitudine}}
         {{figura:ritardo}}
         <p>Ogni tre mattine oltre la sedicesima costano un viaggio a vuoto. Nell’articolo, dove la scelta segue regole più ricche, dopo trentadue prove uguali gli errori sono quattro. La messaggera applicava con esattezza un conto nel quale il passato pesa quanto il presente.</p>
-        <details data-depth="2"><summary>Tre mattine per un viaggio</summary>
+        <details id="tre-mattine-viaggio" data-depth="2"><summary>Tre mattine per un viaggio</summary>
           <p>Dopo <i>n</i> mattine a levante e <i>k</i> a ponente il registro torna a convenire quando la fiducia non supera tre quarti.</p>
           <div class="eq">(8 + n) / (16 + n + k) ≤ 3/4 ⇔ k ≥ (n − 16) / 3</div>
           <p>Con <i>n</i> = 32 si ha <i>k</i> ≥ 5,33, e i viaggi sono sei.</p>
@@ -217,6 +218,7 @@
         <p>Il contabile riaprì il conto dei delegati. Con il solo sommario la data costava 4,907 bit, con il nastro più nulla. L’ora di ricerca era stata ben spesa, perché una domanda attendeva risposta. Il nastro però era stato inciso e conservato molto tempo prima, da qualcuno che non poteva sapere se la domanda sarebbe mai venuta.</p>
         <p>Accanto alla spesa scrisse due voci. La prima diceva «per rispondere», e portava la cifra di un’ora. La seconda diceva «per sapere». Il contabile vi pensò a lungo, e lasciò la cifra in bianco.</p>
       </section>
+      {{teoria}}
       <section id="verifica">
         <h2>Esercizi sulla messaggera</h2>
         <div class="quiz" data-hint="Quale dei due costi dipende dalla credenza?">

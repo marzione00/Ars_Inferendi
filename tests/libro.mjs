@@ -10,6 +10,7 @@ import { demos, error3, loss, cost } from '../assets/prove.js';
 const routes = new Set([
   'inizio',
   'libro',
+  'laboratori',
   'percorso',
   ...Object.keys(lessons),
   ...Object.keys(pages),

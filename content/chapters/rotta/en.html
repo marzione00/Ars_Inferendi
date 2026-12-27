@@ -5,7 +5,7 @@
       <h1>Following<br><em>a course</em></h1>
       <p class="ask">The annals of Mneme · The shuttle without readings</p>
       <p class="lead">The flight table gave one position, the antenna another. The clerk had learned to weigh testimonies about rain. Now he had to weigh two distances, and do the sum again every minute.</p>
-      <div class="tools"><a class="button primary" href="#lettura">Start reading</a><a class="button" href="#fusione">Go to the lab</a></div>
+      <div class="tools"><a class="button primary" href="#lettura">Start reading</a><a class="button" href="#teoria">The theory in brief</a><a class="button" href="#fusione">Go to the lab</a></div>
     </div>
     <figure class="clima">
       <img src="tavola.svg" width="640" height="286" alt="A shuttle between Mneme and the lighthouse, with the positions measured along the course and an oval marking its uncertainty.">
@@ -25,6 +25,7 @@
           <a href="#sordo">A filter that does not listen</a>
           <a href="#particelle">The two sides of the lighthouse</a>
           <a href="#stato">Who chooses the state</a>
+          <a href="#teoria">The theory in brief</a>
           <a href="#verifica">Exercises</a>
           <a href="../mathematica/">Mathematica</a>
           <a href="../glossario/">Glossary</a>
@@ -57,7 +58,7 @@
           <figcaption>The prediction stays at 100 km, with an uncertainty of 2. The error of the antenna changes. <a href="../#fusione">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:fusione}}
-        <details data-depth="2" open><summary>Why that very weight</summary>
+        <details id="conto-peso" data-depth="2" open><summary>Why that very weight</summary>
           <p>With any weight K the variance of the estimate is the sum of two parts.</p>
           <div class="eq">(1 − K)² P + K² R</div>
           <p>With P = 4 and R = 1 one obtains 4 for K = 0, 1 for K = 1 and 1.25 for K = ½. The minimum is at K = P/(P + R) = 0.8, where the sum is 0.8. Among the combinations of the two values it is the least uncertain.</p>
@@ -79,7 +80,7 @@
         </figure>
         {{nota:guadagno}}
         <p>In the steady state every new estimate is the previous one plus a fixed part of the innovation. Those who kept warehouses already did this sum, under the name of <strong>exponential smoothing</strong>, choosing the part by eye. In 1960, the same year as Kalman, John Muth showed for what kind of quantity that rule was the best, a level that drifts at random and is read with an error (<a href="{{fonte:muth1960}}">Muth</a>). It is also the ARIMA (0, 1, 1) model of the <a href="../serie/#bloccata">seventh chapter</a>, written in another language. In the terms of the <a href="../catena/#indietro">previous chapter</a> it is, despite its name, a filter, because it uses only the readings that have already arrived.</p>
-        <details data-depth="3"><summary>The steady gain</summary>
+        <details id="guadagno-regime" data-depth="3"><summary>The steady gain</summary>
           <p>Let P be the variance before the reading. After the reading it is P r/(P + r), and the drift brings it back to P.</p>
           <div class="eq">P = P r / (P + r) + q<br>P² − q P − q r = 0<br>P = (q + √(q² + 4qr)) / 2</div>
           <p>With q = r = 1 one has P = (1 + √5)/2 ≈ 1.618 and K = P/(P + 1) ≈ 0.618. In the corresponding ARIMA model the series of differences is a moving average with θ = K − 1 ≈ −0.382.</p>
@@ -100,7 +101,7 @@
         </figure>
         {{nota:navetta}}
         <p>A missing reading calls for no remedy. The correction is skipped, and the prediction goes on with its own declared uncertainty. Whoever had filled the empty minutes by copying the last reading would have declared a shuttle in flight to be motionless for four minutes.</p>
-        <details data-depth="3"><summary>Distance and speed together</summary>
+        <details id="distanza-velocita-insieme" data-depth="3"><summary>Distance and speed together</summary>
           <p>The state is the pair (x, v), and the prediction transforms it with a table F. The variance becomes a table P of four numbers, with the two variances and the bond between the errors.</p>
           <div class="eq">x′ = F x &nbsp; &nbsp; P′ = F P Fᵀ + Q<br>K = P′Hᵀ (H P′Hᵀ + R)⁻¹<br>x = x′ + K (y − H x′) &nbsp; &nbsp; P = (I − K H) P′</div>
           <p>Here F adds v to the distance, H extracts the distance from the state, Q gathers the small accelerations. The gain has two components, one for the distance and one for the speed. The second would be zero if the two errors were independent (<a href="{{fonte:murphy2}}">Murphy, § 8.2.2</a>).</p>
@@ -123,7 +124,7 @@
         {{figura:sordo}}
         <p>The Nile offers a simple case. If it is declared that the level never changes, the filter calculates the mean of all the previous flows. In 1920 the gain is already one fiftieth, and the estimate 984, while the river runs at about 850. In 1970 the filter declares an uncertainty of 12, and for seventy-two years the flows have fallen on average 119 below its predictions.</p>
         <p>The symptom is found in the innovations. In a well-tuned filter each is unpredictable, because if the earlier ones announced it something would be left to learn. A long run of deviations of the same sign reveals that the model is too sure of itself. The remedy adopted at Ames was to add at every step a little invented noise, just enough to keep the gain from dying out.</p>
-        <details data-depth="2"><summary>When the decimals run out</summary>
+        <details id="decimali-finiscono" data-depth="2"><summary>When the decimals run out</summary>
           <p>There was a second cause, due to the machine. With few digits available the subtraction (1 − K) P could give a negative variance, which means nothing. James Potter, at MIT, proposed to keep the square root of the variance, which when squared cannot fall below zero. The onboard computer of Apollo adopted his form. For the course the main measurements came in the end from radars on the ground, and those on board were kept in reserve (<a href="{{fonte:mcgeeSchmidt}}">McGee and Schmidt</a>).</p>
         </details>
       </section>
@@ -142,7 +143,7 @@
           <figcaption>The second line is the exact calculation, carried out on a grid of positions a hundred metres apart. <a href="../#particelle">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:particelle}}
-        <details data-depth="2"><summary>Between the bell and the crowd</summary>
+        <details id="campana-folla" data-depth="2"><summary>Between the bell and the crowd</summary>
           <p>The measurements at Ames were not proportional to the position, and Schmidt’s group replaced at every step the curved law with the straight line that touches it at the current estimate. It is the <strong>extended</strong> Kalman filter, which had its origin there. Another way sends a few chosen points through the curved law and rebuilds the bell on the result, and is called unscented. Both cost little, and require that a bell be enough. The crowd does not require it, but with a state of many components it takes a number of particles that grows very fast (<a href="{{fonte:murphy2}}">Murphy, §§ 8.3, 8.4 and 13.2</a>).</p>
         </details>
       </section>
@@ -152,6 +153,7 @@
         <p>In every case someone had decided beforehand what the summary should contain. Speed had entered the calculation because the clerk knew that a shuttle has one. Had he forgotten to write it down, no reading would have suggested it to him.</p>
         <p>At the lighthouse a different case was now arising. At the end of the day it was known whether an announcement had been right. No one indicated which quantities it was best to calculate along the way, nor which distinctions to make between one reading and the next. The director wished to know whether a machine could form them by itself, correcting them from the final error. This is the subject of the <a href="../generazione/">next chapter</a>.</p>
       </section>
+      {{teoria}}
       <section id="verifica">
         <h2>Exercises on the shuttle</h2>
         <div class="quiz" data-hint="Calculate the gain with the variances, 9 and 9.">

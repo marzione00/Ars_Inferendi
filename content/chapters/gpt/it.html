@@ -5,7 +5,7 @@
       <h1>Un piccolo GPT<br><em>in italiano</em></h1>
       <p class="ask">Gli annali di Mneme · Il lettore gemello</p>
       <p class="lead">Il contabile pagava le linee a cifra. Se al faro e a Mneme vi fossero state due macchine identiche, capaci delle medesime previsioni, della frase si sarebbe dovuto spedire soltanto ciò che nessuna delle due sapeva indovinare.</p>
-      <div class="tools"><a class="button primary" href="#lettura">Inizia a leggere</a><a class="button" href="#laboratorio">Vai al laboratorio</a></div>
+      <div class="tools"><a class="button primary" href="#lettura">Inizia a leggere</a><a class="button" href="#teoria">La teoria in breve</a><a class="button" href="#laboratorio">Vai al laboratorio</a></div>
     </div>
     <figure class="clima">
       <img src="tavola.svg" width="640" height="286" alt="Il prefisso «il cane del vicino» attraversa due blocchi con due teste ciascuno. La parola con la probabilità più alta è «abbaia».">
@@ -27,6 +27,7 @@
           <a href="#scelta">La parola estratta</a>
           <a href="#limiti">Una frase troppo lunga</a>
           {{indice-misure}}
+          <a href="#teoria">La teoria in breve</a>
           <a href="#verifica">Esercizi</a>
           <a href="../mathematica/">Mathematica</a>
           <a href="../glossario/">Glossario</a>
@@ -76,7 +77,7 @@
           <figcaption>Nella frase di prova «del» costa 3,224 bit e «vicino» 4,186, perché altri complementi erano possibili. Il verbo ne costa 0,043. <a href="../#bersagli">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:bersagli}}
-        <details data-depth="2" open><summary>Il costo di una frase</summary>
+        <details id="costo-frase" data-depth="2" open><summary>Il costo di una frase</summary>
           <p>La probabilità della frase è il prodotto delle probabilità delle sue parole, ciascuna data quelle che la precedono. Il logaritmo ne fa una somma.</p>
           <div class="formula-box"><div class="eq">L = −∑ₜ log₂ <button type="button" data-term="Probabilità data alla parola t dopo aver letto le precedenti.">Q(xₜ ∣ x₁,…,xₜ₋₁)</button></div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
           <p>Il punto finale si conta, l’inizio no. Per confrontare due macchine si divide il totale per il numero delle parole, a parità di lessico.</p>
@@ -93,12 +94,12 @@
           <figcaption>Dopo «il cane del vicino» i 32 contributi ad «abbaia» sommano a 7,028. Con la softmax diventano una probabilità del 97,08%. <a href="../#forward">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:forward}}
-        <details data-depth="3"><summary>Ricostruire il punteggio di «abbaia»</summary>
+        <details id="ricostruire-punteggio-abbaia" data-depth="3"><summary>Ricostruire il punteggio di «abbaia»</summary>
           <p>La prima coordinata finale è 1,98028, e il peso che la unisce ad «abbaia» 0,43854. Il loro prodotto, 0,86844, è il primo dei 32 addendi.</p>
           <div class="eq">z = ∑ᵢ hᵢ Uᵢ,₄ ≈ 7,02793</div>
           <p>L’esponenziale è circa 1.127,69, la somma degli esponenziali di tutte le voci 1.161,65. Il quoziente è 0,97077, e il costo 0,043 bit. I numeri si leggono nel <a href="#banco">pannello</a>.</p>
         </details>
-        <details data-depth="3"><summary>Contare i pesi</summary>
+        <details id="contare-pesi" data-depth="3"><summary>Contare i pesi</summary>
           <p>Le tabelle delle parole, dei posti e dell’uscita hanno 26, 16 e 26 righe o colonne di 32 numeri. Ogni blocco ha quattro tabelle quadrate per l’attenzione e due rettangolari per la rete interna.</p>
           <div class="eq">32(26 + 16 + 26) = 2.176<br>4 · 32² + 2 · 32 · 64 = 8.192<br>2.176 + 2 · 8.192 = 18.560</div>
         </details>
@@ -131,7 +132,7 @@
         <p>La lunghezza dell’ultimo segmento è la probabilità dell’intera frase. Per indicarlo occorrono tante cifre binarie quanti sono i bit del suo costo, arrotondati, più una. La prima frase costa 9,929 bit e si spedisce con 11 cifre. Le quattro insieme ne richiedono 43. In caratteri da otto cifre ne occupavano 912, e 120 scrivendo cinque cifre per ognuna delle ventiquattro parole, punti compresi.</p>
         {{figura:bolletta}}
         <p>Quanto meglio la macchina prevede, tanto meno si spedisce, e il conto della previsione è lo stesso della compressione. Abbassare di un bit il costo medio di una parola toglie una cifra dalla linea per ogni parola del dispaccio.</p>
-        <details data-depth="2" open><summary>Il prezzo della macchina</summary>
+        <details id="prezzo-macchina" data-depth="2" open><summary>Il prezzo della macchina</summary>
           <p>Il gemello va spedito anch’esso. A 16 cifre per peso le tabelle ne occupano 296.960, mentre le ventotto frasi del registro, scritte con cifre uguali per tutte le voci, ne occuperebbero 766. Sulle frasi di prova la macchina risparmia in media 3,122 bit per parola rispetto a quella scrittura, e il costo delle tabelle si recupera dopo circa 95.100 parole. È il criterio della <a href="../compressione/#regola">descrizione più breve</a>. Per un registro di poche frasi conviene spedire il registro.</p>
         </details>
       </section>
@@ -146,7 +147,7 @@
           <figcaption>Dopo «il cane» la regola del massimo sceglie sempre «dei». Con 0,42 altre regole giungono a voci meno probabili. <a href="../#campionamento">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:campionamento}}
-        <details data-depth="2" open><summary>Temperatura e filtri</summary>
+        <details id="temperatura-filtri" data-depth="2" open><summary>Temperatura e filtri</summary>
           <p>La temperatura divide i punteggi prima della softmax. Sotto uno accentua le differenze, sopra uno le attenua. Il filtro top-k conserva le <i>k</i> voci più probabili, il filtro top-p le più probabili fino a raggiungere una parte <i>p</i> del totale. Dopo il taglio le parti rimaste si ridividono in modo da sommare a uno.</p>
           <p>Chi comprime deve usare le probabilità della macchina, senza ritocchi. Un filtro darebbe costo infinito a una parola esclusa che si presentasse davvero.</p>
         </details>
@@ -167,6 +168,7 @@
         <p>Il rimedio era un registro più vasto, con frasi di ogni lunghezza, e una macchina capace di impararlo. Il Consiglio chiese quanto spazio avrebbe occupato nei depositi dell’anello.</p>
       </section>
       {{misure}}
+      {{teoria}}
       <section id="verifica">
         <h2>Esercizi sul gemello</h2>
         <div class="quiz" data-hint="Ogni posizione prevede quella che segue.">

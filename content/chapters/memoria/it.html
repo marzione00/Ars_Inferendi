@@ -5,7 +5,7 @@
       <h1>La memoria<br><em>di una sequenza</em></h1>
       <p class="ask">Gli annali di Mneme · Il dispaccio interrotto</p>
       <p class="lead">Il telegrafo tacque prima del verbo. La macchina aveva ancora sotto gli occhi le ultime due parole, e del soggetto non restava traccia. Occorreva che imparasse a tenere un appunto.</p>
-      <div class="tools"><a class="button primary" href="#lettura">Inizia a leggere</a><a class="button" href="#laboratorio">Vai al laboratorio</a></div>
+      <div class="tools"><a class="button primary" href="#lettura">Inizia a leggere</a><a class="button" href="#teoria">La teoria in breve</a><a class="button" href="#laboratorio">Vai al laboratorio</a></div>
     </div>
     <figure class="clima">
       <img src="tavola.svg" width="640" height="286" alt="Quattro stazioni uguali ricevono, in ordine, «Il», «cane», «del» e «vicino». Lo stato di memoria passa da una stazione alla successiva.">
@@ -25,6 +25,7 @@
           <a href="#gru">Due porte e un solo stato</a>
           <a href="#riassunto">Il cane nero e il cane bianco</a>
           <a href="#attenzione">Rileggere gli appunti</a>
+          <a href="#teoria">La teoria in breve</a>
           <a href="#verifica">Esercizi</a>
           <a href="../mathematica/">Mathematica</a>
           <a href="../glossario/">Glossario</a>
@@ -51,7 +52,7 @@
         <p>Conservate le sigle di Helion-9 e di Nereide-7, il quadro le ritrovava in 97 casi su cento da copie con tre lampade sbagliate. Il direttore volle aggiungere Vesper-3. Con tre sigle quella di Nereide-7 non era più stabile. Posto nella forma esatta, il quadro spegneva o accendeva una lampada e vi rimaneva. La H e la N differiscono in quattro lampade soltanto, e i ricordi troppo simili si guastano a vicenda.</p>
         <p>Per ricordi estratti a caso la capienza cresce con il numero delle lampade. Hopfield osservò che oltre 0,15 ricordi per unità gli errori diventano gravi. Il calcolo per reti molto grandi dà 0,138 (<a href="{{fonte:mackay}}">MacKay, § 42.7</a>). Abbiamo ripetuto la prova partendo da copie con un decimo di lampade sbagliate. Un quadro di cento lampade ritrova il 98% dei ricordi quando ne conserva dieci, la metà quando ne conserva venti.</p>
         {{figura:capienza}}
-        <details data-depth="3"><summary>Quanti bit per filo</summary>
+        <details id="bit-filo" data-depth="3"><summary>Quanti bit per filo</summary>
           <p>Un ricordo casuale di <i>I</i> lampade contiene <i>I</i> bit. Alla soglia se ne conservano 0,138 <i>I</i>, su circa <i>I</i>²/2 fili. Ogni ricordo ritorna però con l’1,6% di lampade sbagliate, e di quella parte occorre detrarre l’incertezza.</p>
           <div class="eq">0,138 I² (1 − H₂(0,016)) / (I²/2) ≈ 0,24</div>
           <p>Il quadro conserva circa un quarto di bit per filo. Il <a href="../strati/#xor">neurone che classifica</a> arrivava a due bit per peso. La regola che rafforza i fili si limita a sommare coppie, e non corregge gli errori che ne derivano (<a href="{{fonte:mackay}}">§§ 42.7–42.8</a>).</p>
@@ -70,7 +71,7 @@
           <figcaption>Dopo quattro parole l’appunto è 0,288 e il plurale costa 0,507 bit. Dopo dodici è 0,046 e il costo è 0,904. <a href="../#rnn">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:rnn}}
-        <details data-depth="2" open><summary>Dall’appunto ai bit</summary>
+        <details id="appunto-bit" data-depth="2" open><summary>Dall’appunto ai bit</summary>
           <p>La probabilità del plurale è la <a href="../generazione/#avanti">sigmoide</a> di 3<i>h</i>. Con «cani» il verbo giusto è «abbaiano», e il suo costo è −log₂ σ(3<i>h</i>).</p>
           <div class="sheet"><table>
             <thead><tr><th scope="col">Parole lette</th><th scope="col">Appunto</th><th scope="col">Probabilità</th><th scope="col">Bit</th></tr></thead><tbody>
@@ -85,7 +86,7 @@
         <p>L’aritmetica esatta è un lusso che gli strumenti non hanno. Il contabile suppose che a ogni copiatura si aggiungesse un disturbo casuale di ampiezza 0,2, e domandò quanti bit sul soggetto rimanessero nell’appunto. Dopo quattro parole ne resta mezzo, dopo otto un ventesimo. Ogni parola è un <a href="../comunicazione/#capacita">canale disturbato</a>, e l’appunto li attraversa tutti in fila.</p>
         {{figura:eco}}
         <p>Con un peso di 1,5 le cose vanno diversamente. La curva possiede allora due posizioni di riposo, 0,86 e −0,86, e l’appunto disturbato vi ritorna da solo. Dopo quaranta parole conserva 0,993 bit. È la stabilità del quadro delle lampade, ridotta a due ricordi. Lo stesso appunto, però, si lascerebbe difficilmente correggere quando comincia un’altra frase. Conservare e aggiornare chiedono pesi diversi.</p>
-        <details data-depth="3"><summary>Una cancellatura vera</summary>
+        <details id="cancellatura-vera" data-depth="3"><summary>Una cancellatura vera</summary>
           <p>Si arrotondi l’appunto all’intero più vicino dopo quattro parole. I valori 0,288 e −0,288 diventano entrambi zero. Con soggetti equiprobabili l’incertezza sul verbo passa da zero a un bit, e nessuna regola che legga soltanto l’appunto può porvi rimedio. Il pericolo si ripresenterà quando si vorrà <a href="../scala/#precisione">conservare i pesi con poche cifre</a>.</p>
         </details>
       </section>
@@ -101,11 +102,11 @@
           <figcaption>Il fattore 0,6 lascia 0,047 del segnale, il fattore 1,6 lo porta a 16,78. Il limite riporta a uno il secondo e non aiuta il primo. <a href="../#bptt">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:bptt}}
-        <details data-depth="2" open><summary>Attenuazione, esplosione e limite</summary>
+        <details id="attenuazione-esplosione-limite" data-depth="2" open><summary>Attenuazione, esplosione e limite</summary>
           <div class="eq">0,6⁶ ≈ 0,0467<br>1,6⁶ ≈ 16,7772</div>
           <p>Il primo caso si dice attenuazione del gradiente, il secondo esplosione. All’esplosione si rimedia limitando la grandezza della correzione e conservandone la direzione, con l’operazione detta <i>clipping</i>. Un segnale attenuato resta attenuato, e la macchina impara dalle parole vicine molto prima che da quelle lontane (<a href="{{fonte:murphy1}}">Murphy, § 15.2.6</a>).</p>
         </details>
-        <details data-depth="3"><summary>Un peso usato molte volte</summary>
+        <details id="peso-usato-molte" data-depth="3"><summary>Un peso usato molte volte</summary>
           <p>Nella rete del laboratorio il fattore di ogni passaggio contiene anche la pendenza della curva.</p>
           <div class="eq">∂hₜ/∂hₜ₋₁ = w(1 − hₜ²)</div>
           <p>Dopo quattro parole il prodotto è 0,138, dopo dodici 0,020. Il medesimo peso è stato usato a ogni parola, e la sua correzione somma i contributi di tutti gli impieghi.</p>
@@ -124,7 +125,7 @@
           <figcaption>Conservando il 95% a ogni parola, dopo quattro parole il plurale costa 0,218 bit, contro 0,507 della rete semplice. Con l’uscita chiusa costa un bit, benché la memoria sia intatta. <a href="../#lstm">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:lstm}}
-        <details data-depth="2" open><summary>Quattro parole con le porte ferme</summary>
+        <details id="quattro-parole-porte" data-depth="2" open><summary>Quattro parole con le porte ferme</summary>
           <p>Se nulla viene scritto, dopo quattro parole resta 0,95⁴ ≈ 0,815 della memoria. Con la porta di uscita a 0,9 l’appunto è 0,9 · tanh(0,815) ≈ 0,605, la probabilità del plurale 0,860 e il costo 0,218 bit. All’indietro il fattore di ogni passaggio è la porta <i>f</i>, e basta che sia vicina a uno perché il segnale non si attenui.</p>
         </details>
         <p>Nel laboratorio le porte sono ferme. In una rete addestrata le decide la rete stessa, parola per parola. Elman aveva mostrato che una rete ricorrente semplice, con un lessico di 23 voci, poteva imparare a far concordare il verbo con il primo nome attraverso una proposizione interposta (<a href="{{fonte:elman1991}}">Elman, Machine Learning</a>). Abbiamo proposto a piccole reti di quattro unità un compito affine. Leggono un soggetto, poi altri nomi di numero casuale, e devono dire se il primo era plurale.</p>
@@ -142,7 +143,7 @@
         </figure>
         {{nota:gru}}
         {{figura:miscela}}
-        <details data-depth="3"><summary>Il prezzo delle porte</summary>
+        <details id="prezzo-porte" data-depth="3"><summary>Il prezzo delle porte</summary>
           <p>Con <i>d</i> coordinate in ingresso e <i>m</i> nello stato, ogni porta e ogni proposta richiedono una tabella per l’ingresso, una per lo stato e un termine costante per unità, cioè <i>m</i>(<i>d</i> + <i>m</i> + 1) pesi. La rete semplice ne ha una serie, la GRU tre, la LSTM quattro. Le reti di quattro unità della prova, con due ingressi, avevano 28 e 112 pesi, più cinque per la risposta. I tre calcoli del laboratorio usano porte scelte a mano e servono a distinguere le vie.</p>
         </details>
       </section>
@@ -170,13 +171,14 @@
         </figure>
         {{nota:additiva}}
         {{figura:rilettura}}
-        <details data-depth="2" open><summary>Tre appunti e una richiesta</summary>
+        <details id="tre-appunti-richiesta" data-depth="2" open><summary>Tre appunti e una richiesta</summary>
           <p>Per tenere breve il conto la richiesta è zero, e gli appunti sono +1, 0 e −1. I punteggi sono le loro tangenti iperboliche, gli esponenziali 2,142, 1 e 0,467. Dividendo per la somma si hanno i pesi 0,593, 0,277 e 0,129.</p>
           <div class="eq">0,593 · 1 + 0,277 · 0 + 0,129 · (−1) ≈ 0,464</div>
           <p>Il peso 0,593 dice quanto conti il primo appunto nella media. La probabilità del plurale si calcola dopo, ed è σ(3 · 0,464) ≈ 0,801.</p>
         </details>
         <p>Con gli appunti sul tavolo la distanza fra il soggetto e il verbo aveva smesso di contare. La macchina leggeva però ancora una parola alla volta, passando l’appunto dall’una all’altra come prima. Il direttore osservò che quel passaggio di mano in mano non serviva più a molto. Se ogni parola poteva essere consultata direttamente, che cosa impediva di leggerle tutte insieme?</p>
       </section>
+      {{teoria}}
       <section id="verifica">
         <h2>Esercizi sulla memoria</h2>
         <div class="quiz" data-hint="Moltiplica il numero delle lampade per la soglia.">

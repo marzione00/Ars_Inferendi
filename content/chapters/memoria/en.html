@@ -5,7 +5,7 @@
       <h1>Memory<br><em>in a sequence</em></h1>
       <p class="ask">The Annals of Mneme · The interrupted dispatch</p>
       <p class="lead">The telegraph fell silent before the verb. The machine still had the last two words before its eyes, and no trace remained of the subject. It had to learn to keep a note.</p>
-      <div class="tools"><a class="button primary" href="#lettura">Start reading</a><a class="button" href="#laboratorio">Open the lab</a></div>
+      <div class="tools"><a class="button primary" href="#lettura">Start reading</a><a class="button" href="#teoria">The theory in brief</a><a class="button" href="#laboratorio">Open the lab</a></div>
     </div>
     <figure class="clima">
       <img src="tavola.svg" width="640" height="286" alt="Four identical stations receive “Il”, “cane”, “del” and “vicino” in that order. The memory state passes from one station to the next.">
@@ -25,6 +25,7 @@
           <a href="#gru">Two gates and one state</a>
           <a href="#riassunto">The black dog and the white dog</a>
           <a href="#attenzione">Rereading the notes</a>
+          <a href="#teoria">The theory in brief</a>
           <a href="#verifica">Exercises</a>
           <a href="../mathematica/">Mathematica</a>
           <a href="../glossario/">Glossary</a>
@@ -51,7 +52,7 @@
         <p>With the letters of Helion-9 and Nereide-7 stored, the panel found them again in 97 cases out of a hundred from copies with three wrong lamps. The director wished to add Vesper-3. With three letters that of Nereide-7 was no longer stable. Placed in the exact form, the panel changed one lamp and stayed there. The H and the N differ in only four lamps, and memories that are too similar spoil one another.</p>
         <p>For memories drawn at random the capacity grows with the number of lamps. Hopfield observed that beyond 0.15 memories per unit the errors become severe. The calculation for very large networks gives 0.138 (<a href="{{fonte:mackay}}">MacKay, § 42.7</a>). We have repeated the trial starting from copies with a tenth of the lamps wrong. A panel of a hundred lamps finds 98% of the memories when it stores ten, half of them when it stores twenty.</p>
         {{figura:capienza}}
-        <details data-depth="3"><summary>How many bits per wire</summary>
+        <details id="bit-filo" data-depth="3"><summary>How many bits per wire</summary>
           <p>A random memory of <i>I</i> lamps contains <i>I</i> bits. At the threshold 0.138 <i>I</i> of them are stored, on about <i>I</i>²/2 wires. Every memory, however, returns with 1.6% of its lamps wrong, and the uncertainty of that part has to be deducted.</p>
           <div class="eq">0.138 I² (1 − H₂(0.016)) / (I²/2) ≈ 0.24</div>
           <p>The panel stores about a quarter of a bit per wire. The <a href="../strati/#xor">neuron that classifies</a> reached two bits per weight. The rule that strengthens the wires merely adds up pairs, and does not correct the errors that follow from it (<a href="{{fonte:mackay}}">§§ 42.7–42.8</a>).</p>
@@ -70,7 +71,7 @@
           <figcaption>After four words the note is 0.288 and the plural costs 0.507 bits. After twelve it is 0.046 and the cost is 0.904. <a href="../#rnn">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:rnn}}
-        <details data-depth="2" open><summary>From the note to bits</summary>
+        <details id="appunto-bit" data-depth="2" open><summary>From the note to bits</summary>
           <p>The probability of the plural is the <a href="../generazione/#avanti">sigmoid</a> of 3<i>h</i>. With “cani” the right verb is “abbaiano”, and its cost is −log₂ σ(3<i>h</i>).</p>
           <div class="sheet"><table>
             <thead><tr><th scope="col">Words read</th><th scope="col">Note</th><th scope="col">Probability</th><th scope="col">Bits</th></tr></thead><tbody>
@@ -85,7 +86,7 @@
         <p>Exact arithmetic is a luxury that instruments do not have. The clerk supposed that at every copying a random disturbance of size 0.2 was added, and asked how many bits about the subject remained in the note. After four words half a bit is left, after eight a twentieth. Every word is a <a href="../comunicazione/#capacita">noisy channel</a>, and the note passes through them all in a row.</p>
         {{figura:eco}}
         <p>With a weight of 1.5 things go differently. The curve then has two positions of rest, 0.86 and −0.86, and the disturbed note returns to them by itself. After forty words it keeps 0.993 bits. This is the stability of the panel of lamps, reduced to two memories. The same note, however, would not easily let itself be corrected when another sentence begins. Keeping and updating call for different weights.</p>
-        <details data-depth="3"><summary>A true erasure</summary>
+        <details id="cancellatura-vera" data-depth="3"><summary>A true erasure</summary>
           <p>Round the note to the nearest integer after four words. The values 0.288 and −0.288 both become zero. With equally likely subjects the uncertainty about the verb passes from zero to one bit, and no rule that reads only the note can remedy it. The danger will return when one wishes to <a href="../scala/#precisione">keep the weights with few digits</a>.</p>
         </details>
       </section>
@@ -101,11 +102,11 @@
           <figcaption>The factor 0.6 leaves 0.047 of the signal, the factor 1.6 takes it to 16.78. The limit brings the second back to one and does not help the first. <a href="../#bptt">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:bptt}}
-        <details data-depth="2" open><summary>Vanishing, explosion and clipping</summary>
+        <details id="attenuazione-esplosione-limite" data-depth="2" open><summary>Vanishing, explosion and clipping</summary>
           <div class="eq">0.6⁶ ≈ 0.0467<br>1.6⁶ ≈ 16.7772</div>
           <p>The first case is called a vanishing gradient, the second an exploding one. Explosion is remedied by limiting the size of the correction while keeping its direction, an operation called clipping. A vanished signal remains so, and the machine learns from nearby words long before it learns from distant ones (<a href="{{fonte:murphy1}}">Murphy, § 15.2.6</a>).</p>
         </details>
-        <details data-depth="3"><summary>A weight used many times</summary>
+        <details id="peso-usato-molte" data-depth="3"><summary>A weight used many times</summary>
           <p>In the network of the lab the factor of every step also contains the slope of the curve.</p>
           <div class="eq">∂hₜ/∂hₜ₋₁ = w(1 − hₜ²)</div>
           <p>After four words the product is 0.138, after twelve 0.020. The same weight has been used at every word, and its correction adds up the contributions of all the uses.</p>
@@ -124,7 +125,7 @@
           <figcaption>When 95% is kept at every word, after four words the plural costs 0.218 bits, against 0.507 for the simple network. With the output closed it costs one bit, although the memory is intact. <a href="../#lstm">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:lstm}}
-        <details data-depth="2" open><summary>Four words with the gates held still</summary>
+        <details id="quattro-parole-porte" data-depth="2" open><summary>Four words with the gates held still</summary>
           <p>If nothing is written, after four words 0.95⁴ ≈ 0.815 of the memory is left. With the output gate at 0.9 the note is 0.9 · tanh(0.815) ≈ 0.605, the probability of the plural 0.860 and the cost 0.218 bits. Backwards, the factor of every step is the gate <i>f</i>, and it need only be close to one for the signal not to vanish.</p>
         </details>
         <p>In the lab the gates are held still. In a trained network the network itself decides them, word by word. Elman had shown that a simple recurrent network, with a lexicon of 23 entries, could learn to make the verb agree with the first noun across an intervening clause (<a href="{{fonte:elman1991}}">Elman, Machine Learning</a>). We have set small networks of four units a related task. They read a subject, then other nouns of random number, and must say whether the first was plural.</p>
@@ -142,7 +143,7 @@
         </figure>
         {{nota:gru}}
         {{figura:miscela}}
-        <details data-depth="3"><summary>The price of the gates</summary>
+        <details id="prezzo-porte" data-depth="3"><summary>The price of the gates</summary>
           <p>With <i>d</i> coordinates at the input and <i>m</i> in the state, every gate and every proposal require a table for the input, one for the state and a constant term per unit, that is <i>m</i>(<i>d</i> + <i>m</i> + 1) weights. The simple network has one set of them, the GRU three, the LSTM four. The networks of four units in the trial, with two inputs, had 28 and 112 weights, plus five for the answer. The three calculations of the lab use gates chosen by hand and serve to tell the routes apart.</p>
         </details>
       </section>
@@ -170,13 +171,14 @@
         </figure>
         {{nota:additiva}}
         {{figura:rilettura}}
-        <details data-depth="2" open><summary>Three notes and a request</summary>
+        <details id="tre-appunti-richiesta" data-depth="2" open><summary>Three notes and a request</summary>
           <p>To keep the calculation short the request is zero, and the notes are +1, 0 and −1. The scores are their hyperbolic tangents, the exponentials 2.142, 1 and 0.467. Dividing by the sum gives the weights 0.593, 0.277 and 0.129.</p>
           <div class="eq">0.593 · 1 + 0.277 · 0 + 0.129 · (−1) ≈ 0.464</div>
           <p>The weight 0.593 says how much the first note counts in the mean. The probability of the plural is calculated afterwards, and is σ(3 · 0.464) ≈ 0.801.</p>
         </details>
         <p>With the notes on the table the distance between the subject and the verb had ceased to matter. The machine, however, still read one word at a time, passing the note from one to the next as before. The director remarked that this passing from hand to hand was no longer of much use. If every word could be consulted directly, what prevented them from being read all together?</p>
       </section>
+      {{teoria}}
       <section id="verifica">
         <h2>Exercises on memory</h2>
         <div class="quiz" data-hint="Multiply the number of lamps by the threshold.">

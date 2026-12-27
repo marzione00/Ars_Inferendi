@@ -1,7 +1,23 @@
 import { localize } from './locale.js';
 
 export const copy = {
-  chooseALab: localize('Scegli il laboratorio', 'Choose a lab'),
+  bookContents: localize('Indice del libro', 'Book contents'),
+  eachChapterStartsFromAProblem: localize(
+    'Diciotto capitoli, dalla prima domanda sì o no alla scelta di una parola. Ciascuno parte da un problema, introduce le definizioni che servono a risolverlo e ne sviluppa i calcoli e le dimostrazioni. Tutto nel browser, senza installare nulla.',
+    'Eighteen chapters, from the first yes-or-no question to the choice of a word. Each starts from a problem, introduces the definitions needed to solve it and develops the calculations and proofs. Everything runs in your browser.',
+  ),
+  theoryOfChapter: localize('Teoria del capitolo', 'Theory of chapter'),
+  experiments: localize('esperimenti', 'experiments'),
+  inTheLabsYouRepeatTheCalculations: localize(
+    'Le stesse formule, con i dati da cambiare. Ogni laboratorio rifà un calcolo del libro passo per passo e rinvia alla sezione che lo spiega.',
+    'The same formulas, with data you can change. Each lab repeats a calculation from the book step by step and refers to the section that explains it.',
+  ),
+  openTheLabs: localize('Apri i laboratori', 'Open the labs'),
+  experimentsArrangedByChapter: localize(
+    'esperimenti, raccolti secondo il capitolo che ne spiega la teoria. In ciascuno puoi cambiare i dati, seguire il calcolo passo per passo e verificare ciò che hai capito.',
+    'experiments, arranged by the chapter that explains their theory. In each you can change the data, follow the calculation step by step and check what you have understood.',
+  ),
+  readTheTheory: localize('Leggi la teoria', 'Read the theory'),
   theInteractiveBook: localize('Il libro interattivo', 'The interactive book'),
   fromWordsToLlms: localize('Dalle parole agli LLM', 'From words to LLMs'),
   tryAgain: localize('Riprova. ', 'Try again. '),
@@ -39,7 +55,6 @@ export const copy = {
   tryIt: localize('Prova', 'Try it'),
   chooseAStage: localize('Scegli una fase', 'Choose a stage'),
   lesson: localize('Lezione', 'Lesson'),
-  theory: localize('· Teoria', '· Theory'),
   chapter: localize('Capitolo', 'Chapter'),
   llmMap: localize('Mappa LLM', 'LLM map'),
   of2: localize('di', 'of'),
@@ -48,15 +63,6 @@ export const copy = {
   labsForChapter: localize('Laboratori del capitolo', 'Labs for chapter'),
   tryTheTinyGpt: localize('Prova il piccolo GPT', 'Try the tiny GPT'),
   exploreTheLlmTrack: localize('Vai al percorso LLM', 'Explore the LLM track'),
-  backToAllChapters: localize('Torna ai 18 capitoli', 'Back to all 18 chapters'),
-  followTheStoryExploreTheCalculations: localize(
-    'Puoi seguire il racconto, aprire i calcoli e le dimostrazioni, oppure passare direttamente ai laboratori di ogni capitolo.',
-    'Follow the story, explore the calculations and proofs, or jump straight into a chapter’s labs.',
-  ),
-  eighteenIllustratedChapters: localize(
-    'Diciotto capitoli illustrati.',
-    'Eighteen illustrated chapters.',
-  ),
   sevenStagesFromLab27To: localize(
     'Sette tappe, dal laboratorio 27 al 68.',
     'Seven stages, from lab 27 to lab 68.',
@@ -98,35 +104,10 @@ export const copy = {
     'I progressi restano nel browser.',
     'Your progress stays in this browser.',
   ),
-  fourteenExperimentsEachWithADiagram: localize(
-    'I primi quattordici esperimenti, ciascuno con un diagramma, una spiegazione matematica e un esercizio. Puoi iniziare dalla chiave o aprire una singola lezione.',
-    'Fourteen experiments, each with a diagram, a mathematical explanation and a challenge. Start with the key or pick any lesson below.',
-  ),
-  theFoundations: localize('I fondamenti', 'The foundations'),
-  exploreTheSevenStages: localize('Esplora le sette tappe', 'Explore the seven stages'),
-  followTheSubjectOfASentence: localize(
-    'Segui il soggetto di una frase fra reti ricorrenti, attenzione e Transformer. Addestra una copia del piccolo GPT e controlla le fonti di un assistente.',
-    'Follow the subject of a sentence through recurrent networks, attention and Transformers. Train a copy of the tiny GPT and check an assistant’s sources.',
-  ),
-  labs2768: localize('Laboratori 27–68', 'Labs 27–68'),
-  labs1526: localize('Laboratori 15–26', 'Labs 15–26'),
-  time: localize('Tempo', 'Time'),
-  measurementsInTime: localize('Misure nel tempo', 'Measurements in time'),
-  followACisternATapeAndAShuttle: localize(
-    'Prevedi il livello di una cisterna, ricostruisci il tempo dal nastro di un relè e segui una navetta quando le misure mancano. Il secolo del Nilo ritorna in tutti e tre i capitoli.',
-    'Predict the level of a cistern, reconstruct the weather from the tape of a relay and follow a shuttle when the readings are missing. The century of the Nile returns in all three chapters.',
-  ),
-  openTheThreeChapters: localize('Apri i tre capitoli', 'Open the three chapters'),
   exercisesSolved: localize('esercizi risolti', 'exercises solved'),
   resume: localize('Riprendi · ', 'Resume · '),
-  allChapters: localize('Tutti i 18 capitoli', 'All 18 chapters'),
-  tryTheGpt: localize('Prova il GPT', 'Try the GPT'),
   theInferenceMachine: localize('Macchina dell’inferenza', 'The inference machine'),
-  startWithChapter1: localize('Inizia dal primo', 'Start with chapter 1'),
-  fromAYesOrNoQuestion: localize(
-    'Dalla prima domanda sì o no alla scelta di una parola. Scopri come la teoria dell’informazione aiuta a capire il machine learning. Puoi cambiare i dati, osservare ogni calcolo al rallentatore e mettere alla prova quello che hai capito. Tutto nel browser, senza installare nulla.',
-    'From a yes-or-no question to choosing the next word, explore how information theory helps explain machine learning. Change the data, slow down each calculation and test your understanding. Everything runs in your browser.',
-  ),
+  startWithChapter1: localize('Inizia dal primo capitolo', 'Start with chapter 1'),
   howDoWeLearnFromData: localize('Come si impara dai dati?', 'How do we learn from data?'),
   value05: localize('0,5×', '0.5×'),
 };

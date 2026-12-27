@@ -2,7 +2,7 @@
 
 [Italiano](https://marzione00.github.io/Ars_Inferendi/) · [English](https://marzione00.github.io/Ars_Inferendi/en/) · [Indice dei capitoli](https://marzione00.github.io/Ars_Inferendi/#libro) · [Percorso LLM](https://marzione00.github.io/Ars_Inferendi/#percorso)
 
-Laboratori in italiano e inglese per imparare teoria dell’informazione, inferenza e apprendimento automatico. Ogni esperimento parte da un problema quotidiano. Cambia i dati, ferma il diagramma, esplora la formula e metti alla prova la tua intuizione.
+Un libro interattivo in italiano e inglese sulla teoria dell’informazione, l’inferenza e l’apprendimento automatico. Diciotto capitoli introducono le definizioni, ricavano le formule e dimostrano i risultati. I 74 laboratori permettono di rifare gli stessi conti con altri dati.
 
 [Standard di sviluppo e revisione](CONTRIBUTING.md) · [Revisione didattica dei 18 capitoli](docs/revisione-didattica.md) · [Sicurezza e segnalazioni](SECURITY.md)
 
@@ -17,6 +17,12 @@ Le tavole interne accompagnano i passaggi del conto. Sono ventidue nel primo cap
 [Inventario](INVENTORY.md) · [Piano in nove parti](CURRICULUM.md) · [Architettura](ARCHITECTURE.md) · [Redazione](EDITORIAL.md) · [Storia delle idee](HISTORY.md) · [Matematica](MATHEMATICS.md) · [Disegno](VISUAL.md)
 
 **English** · The story follows the annals of Mneme, the archive in orbit around a small moon. Each of the eighteen chapters takes up the difficulty left open by the one before, from the [lost date of a rainfall](https://marzione00.github.io/Ars_Inferendi/en/informazione/#mneme) to the [journey made to look for it](https://marzione00.github.io/Ars_Inferendi/en/curiosita/). Every plate opens at full size. Run `npm run build` with Node.js 24 and serve `dist/` to preview both editions locally.
+
+## La teoria
+
+La pagina iniziale è l’indice del libro e riporta, sotto ogni capitolo, i concetti che esso spiega. Dal menu si raggiunge il primo capitolo di ciascuna parte, e i laboratori hanno una [pagina propria](https://marzione00.github.io/Ars_Inferendi/#laboratori). Ogni laboratorio si apre con il rinvio alla sezione che ne contiene la teoria.
+
+In fondo a ogni capitolo «La teoria in breve» elenca le definizioni, i calcoli e le dimostrazioni con il collegamento al punto in cui si trovano. La [trattazione sul Transformer](https://marzione00.github.io/Ars_Inferendi/transformer/#riga) è scritta per esteso, con formule numerate, enunciati, dimostrazioni e discussione delle ipotesi. Gli altri capitoli la riceveranno nella stessa forma.
 
 ## Strumenti e quaderni
 

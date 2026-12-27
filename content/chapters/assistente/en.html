@@ -5,7 +5,7 @@
       <h1>From text<br><em>to assistant</em></h1>
       <p class="ask">The Annals of Mneme · The delegates’ question</p>
       <p class="lead">The machine could continue any sentence. It was taught to answer, then to please, and at last to keep silent. The last lesson was the longest.</p>
-      <div class="tools"><a class="button primary" href="#lettura">Start reading</a><a class="button" href="#laboratorio">Open the lab</a></div>
+      <div class="tools"><a class="button primary" href="#lettura">Start reading</a><a class="button" href="#teoria">The theory in brief</a><a class="button" href="#laboratorio">Open the lab</a></div>
     </div>
     <figure class="clima">
       <img src="tavola.svg" width="640" height="286" alt="From the shelves of the archive to a page. The lens isolates the passage to be compared with the answer.">
@@ -26,6 +26,7 @@
           <a href="#controllo">Seven answers</a>
           <a href="#soglia">Four hours on the road</a>
           <a href="#delegati">The twelfth day</a>
+          <a href="#teoria">The theory in brief</a>
           <a href="#verifica">Exercises</a>
           <a href="../mathematica/">Mathematica</a>
           <a href="../glossario/">Glossary</a>
@@ -60,7 +61,7 @@
         {{nota:sft}}
         {{figura:tiro}}
         <p>Five corrections on Tuesday bring the cost of that answer from 1 to 0.351 bits. At the same time the right answer for Wednesday rises to 2.212. With a single weight, what is granted to one day is taken from the other. To learn both opening times the correction must depend on the question.</p>
-        <details data-depth="2" open><summary>The account of the two days</summary>
+        <details id="conto-due-giorni" data-depth="2" open><summary>The account of the two days</summary>
           <p>The probability of “9” is σ(<i>b</i>). With <i>b</i> = ln 3 it is 3/4. Tuesday costs −log₂(3/4) ≈ 0.415 bits and Wednesday −log₂(1/4) = 2 bits. The mean, 1.208 bits, exceeds that of the start, which was one bit.</p>
         </details>
       </section>
@@ -77,7 +78,7 @@
           <figcaption>The strips are already written. Changing the strength shows their effect without training anything. <a href="../#lora">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:lora}}
-        <details data-depth="3"><summary>How many numbers are trained</summary>
+        <details id="numeri-addestrano" data-depth="3"><summary>How many numbers are trained</summary>
           <p>If W has <i>m</i> rows and <i>n</i> columns, and the intermediate step has <i>r</i> numbers, the strips contain <i>r</i>(<i>m</i> + <i>n</i>) of them. With side 1,024 and <i>r</i> = 4 they are 8,192, against 1,048,576. The product BA has rank at most <i>r</i>, and all the possible corrections are combinations of the <i>r</i> columns of B.</p>
           <p>In the 2 × 2 example the strips have four numbers, as many as the table. The saving begins with large tables.</p>
         </details>
@@ -96,7 +97,7 @@
         <p>The visitors were then questioned about Sunday. One answer said “It opens at 10”, the other “The notice does not say”. Three out of four chose the first, since it seemed more helpful. None of them had checked the notice. The judge learnt to reward confidence, and the machine obliged. The more the reward weighed, the better it answered on Tuesday and the more readily it invented on Sunday.</p>
         {{figura:lusinga}}
         <p>The honest sentence started from a probability of one half. With β = 1 it falls to 0.25, with β = 0.25 to 0.012. Thompson’s circuit had learnt the temperature of the room. The machine of Mneme had learnt the visitors.</p>
-        <details data-depth="3"><summary>The best distribution</summary>
+        <details id="distribuzione-migliore" data-depth="3"><summary>The best distribution</summary>
           <p>Let ρ be the reference probabilities, <i>r</i> the rewards and π the new probabilities. The distance is measured with the Kullback–Leibler divergence, here in nats, that is with natural logarithms.</p>
           <div class="eq">KL(π ∥ ρ) = ∑ᵢ πᵢ ln(πᵢ / ρᵢ)</div>
           <p>The mean reward minus β times the distance is to be made large. The solution is</p>
@@ -108,7 +109,7 @@
         <h2>From pairs, with no judge</h2>
         <p>The judge was another machine, to be trained and looked after. In 2023 it was shown that one can do without it. <strong>DPO</strong>, from <i>direct preference optimization</i>, corrects the generator on the pairs themselves. One looks at how much the ratio of the probabilities of the two answers has grown with respect to the reference, and turns it into the probability that the first will be preferred (<a href="{{fonte:arxiv2305_18290}}">Rafailov and others</a>).</p>
         {{figura:rapporto}}
-        <details data-depth="2" open><summary>From the ratio to the preference</summary>
+        <details id="rapporto-preferenza" data-depth="2" open><summary>From the ratio to the preference</summary>
           <div class="eq">u = ln(π₉ / π₁₀) − ln(ρ₉ / ρ₁₀)<br>L = −log₂ σ(βu)</div>
           <p>If the reference gave one half to each and the machine now gives 0.75 to “9”, the ratio has passed from one to three. With β = 1 the result is σ(ln 3) = 3/4 and a cost of 0.415 bits. For answers of many words the logarithms are added up along the sentence.</p>
         </details>
@@ -159,7 +160,7 @@
         <div class="formula-box"><div class="eq"><button type="button" data-term="Mean cost of answering, in hours, if the answer is right with probability p.">4 (1 − p)</button> &lt; <button type="button" data-term="Cost of abstaining, in hours.">1</button> ⇔ p &gt; 3/4</div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
         {{figura:rifiuto}}
         <p>With the notice for Tuesday <i>p</i> is 7/8 and answering costs half an hour on average. Without a notice <i>p</i> is one half and it costs two. It is better to answer in the first case and to keep silent in the second. The threshold depends on the two costs, and changes with whoever asks (<a href="{{fonte:murphy1}}">Murphy, § 5.1</a>).</p>
-        <details data-depth="3"><summary>What has to be known about p</summary>
+        <details id="bisogna-sapere-p" data-depth="3"><summary>What has to be known about p</summary>
           <p>In general, if the error costs <i>e</i> and abstaining <i>a</i>, it is better to answer when <i>p</i> &gt; 1 − <i>a</i>/<i>e</i>. The rule assumes an honest probability. Of the answers given with <i>p</i> = 7/8 about seven out of eight must turn out right. This is checked as <a href="../apprendimento/#prova">the curves were</a>, on questions kept aside. A judge that rewards confidence alters <i>p</i>, and with it the threshold.</p>
         </details>
       </section>
@@ -171,6 +172,7 @@
         <p>On the tape was read 01011. Eleven whole days had gone by, and it had rained on the twelfth. The assistant reported the date, the number of the tape and the rule for reading it, so that anyone could do the calculation again.</p>
         <p>The secretary of the Council noted that the answer was the same as that obtained so many years before from a note in the margin of an account. The clerk added the cost of the search beside it, and the expense was approved.</p>
       </section>
+      {{teoria}}
       <section id="verifica">
         <h2>Exercises on the assistant</h2>
         <div class="quiz" data-hint="One mask concerns the errors, the other the reading.">

@@ -66,6 +66,19 @@ export function reader(stop, terms = [], hints = []) {
   }
   depth.onchange = adjust;
   adjust();
+  // Un rinvio a un riquadro di calcolo lo apre, qualunque sia il livello di lettura.
+  function reveal() {
+    const box = document.getElementById(location.hash.slice(1));
+    if (!box?.matches('[data-depth]')) return;
+    box.open = true;
+    box.scrollIntoView();
+  }
+  window.addEventListener('hashchange', reveal);
+  for (const link of all('.proofs a'))
+    link.addEventListener('click', () => {
+      if (link.hash === location.hash) reveal();
+    });
+  reveal();
   $('#print').onclick = () => window.print();
   let closed = [];
   window.addEventListener('beforeprint', () => {

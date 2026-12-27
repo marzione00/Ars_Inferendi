@@ -5,7 +5,7 @@
       <h1>A hidden<br><em>chain</em></h1>
       <p class="ask">The annals of Mneme · Ten days without a diary</p>
       <p class="lead">Of ten days at Vesper-3 the tape of the relay was left, and the weather diary was missing. The tape said when the instrument had tripped. When it had rained had to be reconstructed.</p>
-      <div class="tools"><a class="button primary" href="#lettura">Start reading</a><a class="button" href="#avanti">Go to the lab</a></div>
+      <div class="tools"><a class="button primary" href="#lettura">Start reading</a><a class="button" href="#teoria">The theory in brief</a><a class="button" href="#avanti">Go to the lab</a></div>
     </div>
     <figure class="clima">
       <img src="tavola.svg" width="640" height="286" alt="A curtain hides two urns, and in front of the curtain runs a tape with the balls already drawn.">
@@ -25,6 +25,7 @@
           <a href="#taratura">Tuning without seeing</a>
           <a href="#fiume">The two levels of the Nile</a>
           <a href="#limiti">How long a rain lasts</a>
+          <a href="#teoria">The theory in brief</a>
           <a href="#verifica">Exercises</a>
           <a href="../mathematica/">Mathematica</a>
           <a href="../glossario/">Glossary</a>
@@ -49,7 +50,7 @@
         {{figura:nascosti}}
         <p>Of the period in question the tape 0010111000 was left. The relay had tripped on the third day, the fifth, the sixth and the seventh. The director of the testing office asked three questions. How credible was that tape? What was the weather on each day? And had the probabilities been unknown, could they have been drawn from the tape?</p>
         <p>They are, in the same order, the three problems that Rabiner takes up from Ferguson. The first question could be answered by listing all the successions of rain and dry weather. In ten days there are 1,024. In a hundred their number would have thirty-one digits.</p>
-        <details data-depth="2" open><summary>One day in four</summary>
+        <details id="giorno-quattro" data-depth="2" open><summary>One day in four</summary>
           <p>Let u be the frequency of days of rain. In the long run as many begin as end.</p>
           <div class="eq">(1 − u) · 0.1 = u · 0.3<br>u = 1/4</div>
           <p>A signal therefore occurs on ¼ · 0.3 + ¾ · 0.1 = 0.15 of the days.</p>
@@ -87,7 +88,7 @@
           <figcaption>The tape is always 0010111000. The day to be reconstructed changes. <a href="../#indietro">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:indietro}}
-        <details data-depth="3"><summary>Where the backward table comes from</summary>
+        <details id="conto-ritroso" data-depth="3"><summary>Where the backward table comes from</summary>
           <p>The table satisfies a rule similar to the first, travelled in the opposite direction.</p>
           <div class="eq">bₜ(i) = Σⱼ P(j ∣ i) P(oₜ₊₁ ∣ j) bₜ₊₁(j)</div>
           <p>For a chain, day t separates the past from the future. Once the state of that day is known, the earlier marks and the later ones have nothing more to say to each other, and the two probabilities are multiplied. The same separation is met in the passing of messages on a <a href="../inferenza/#grafo">graph</a>, of which this is the simplest case (<a href="{{fonte:mackay}}">MacKay, ch. 25</a>).</p>
@@ -109,7 +110,7 @@
         </figure>
         {{nota:cammino}}
         <p>With signals three days apart the day-by-day diary records four isolated rains. It costs 25.5 bits, against the 16.0 of the dry story, and is seven hundred times less probable. Every line is the best possible and the whole diary is implausible. To know whether it was raining on a given day one uses smoothing, for a complete history one uses Viterbi.</p>
-        <details data-depth="2"><summary>A cost for every box</summary>
+        <details id="costo-casella" data-depth="2"><summary>A cost for every box</summary>
           <p>On the first day, with a silence, dry weather costs −log₂(0.75 · 0.9) ≈ 0.567 bits and rain −log₂(0.25 · 0.7) ≈ 2.515. On the second day the box “rain” can be reached in two ways.</p>
           <div class="eq">0.567 − log₂ 0.1 ≈ 3.889<br>2.515 − log₂ 0.7 ≈ 3.029</div>
           <p>The second is kept, the cost of the silence, 0.515, is added, and the origin is noted. At the end one goes back from box to box.</p>
@@ -148,11 +149,12 @@
         <p>The hidden state gives the model something that a <a href="../testo/#lettura">count of the latest letters</a> does not possess. The probability of a new signal depends on all the earlier marks. It is 0.15 at the start, 0.18 after one signal, 0.20 after two, 0.21 after three. No window of fixed length reproduces it exactly, and yet the whole past is summed up in a single number, the probability of rain that evening.</p>
         {{figura:seguito}}
         <p>A summary of the past that is updated at every mark and is enough to predict the next will be met again in <a href="../memoria/#laboratorio">recurrent networks</a>. There the summary will be made of many numbers, and no one will have said what they mean.</p>
-        <details data-depth="3"><summary>How many states</summary>
+        <details id="conto-stati" data-depth="3"><summary>How many states</summary>
           <p>With two levels and a single spread the Nile requires five numbers. With N states the free passages are N(N − 1), and the data must pay for them all. A third level can only lower the cost of the flows, and the description length says whether it is worth while. In a century with a single change the answer is almost always no. It is the same balance found for the <a href="../strutture/#quanti">number of centres</a>.</p>
         </details>
         <p>The weather of Vesper-3 was dry or rainy, and the Nile stood on one level or the other. In that period a shuttle was leaving Mneme for the lighthouse. Its position too was hidden, but between two positions there is always a third, and a table with a box for each would not have been enough. This is the subject of the <a href="../rotta/">next chapter</a>.</p>
       </section>
+      {{teoria}}
       <section id="verifica">
         <h2>Exercises on the tape</h2>
         <div class="quiz" data-hint="Count the stories and then the boxes.">

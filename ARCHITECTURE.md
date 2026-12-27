@@ -7,8 +7,10 @@ Il libro ha due edizioni statiche. Un capitolo ha un indirizzo stabile, due mano
 | Responsabilità | Sorgente | Prodotto |
 | --- | --- | --- |
 | Ordine pubblico, titoli e laboratori | `assets/indice.js`, `assets/atlante/indice.js` | Percorsi e indirizzi delle due edizioni |
-| Home e selettore dei laboratori | `index.html`, `en/index.html`, `assets/app.js` | Due ingressi autonomi |
+| Indice del libro e pagina dei laboratori | `index.html`, `en/index.html`, `assets/app.js` | Due ingressi autonomi |
 | Corpo dei capitoli | `content/chapters/<percorso>/it.html` e `en.html` | Prosa, formule, esercizi e rimandi in posizione |
+| Trattazione teorica | `content/theory/<percorso>/it.md` e `en.md` | Testo continuo, formule numerate in MathML, enunciati e dimostrazioni |
+| Teoria in breve e rinvii | `scripts/libro/teoria.mjs` | Sezione `#teoria` dei capitoli e modulo `dist/assets/teoria.js`, generato |
 | Corpo dei quaderni | `content/notebooks/<percorso>/it.html` e `en.html` | Le stesse direttive, con `{{fotogramma:…}}` per ogni laboratorio |
 | Macchina e Mathematica | `scripts/atlante/` | Pagine costruite da sezioni, guide ed esercizi |
 | Glossario e indici | `scripts/glossario/` | Una pagina per lingua, con un disegno o più passi per ogni voce |
@@ -37,12 +39,28 @@ La prima riga contiene la descrizione in un elemento `meta`. Seguono la copertin
 | Richiamo | Effetto |
 | --- | --- |
 | `{{preferenze}}` | Comandi di lettura della lingua corrente |
+| `{{trattazione:riga}}` | Trattazione della sezione omonima, da `content/theory/` |
+| `{{teoria}}` | «La teoria in breve», obbligatoria nei capitoli |
 | `{{figura:gradini}}` | Disegno, testo alternativo, numero e didascalia |
 | `{{nota:entropia}}` | Scheda In bit, nell’ordine dei laboratori del capitolo |
 | `{{fotogramma:svm}}` | Risultato fisso di un laboratorio, richiesto nei quaderni per la lettura senza JavaScript |
 | `{{confronto:bayes}}` | Righe calcolate dalla simulazione, nella figura del confronto |
 | `{{indice-misure}}` e `{{misure}}` | Coppia richiesta nelle pagine con approfondimenti |
 | `{{fonte:shannon1948}}` | URL del riferimento bibliografico, riutilizzabile |
+
+## Trattazione teorica
+
+Il file di un capitolo è diviso in sezioni. Una riga `# riga` apre quella che il manoscritto accoglie con `{{trattazione:riga}}`. `scripts/libro/trattazione.mjs` compone il testo e assegna i numeri, `scripts/libro/formule.mjs` traduce le formule in MathML. Un comando sconosciuto, un richiamo senza destinazione o una formula con un nome che nessuno richiama interrompono la compilazione.
+
+| Scrittura | Effetto |
+| --- | --- |
+| `$x_i$` | Formula nel testo |
+| `$$ … $$ {#nome}` | Formula numerata, richiamata con `(@nome)`. Più righe si separano con `\\` e si allineano con `&` |
+| `:::proposizione{#nome} Titolo` … `:::` | Enunciato numerato, richiamato con `[@nome]`. Sono ammessi anche `definizione`, `teorema` ed `esempio` |
+| `:::dimostrazione` … `:::` | Dimostrazione, chiusa dal segno ∎ |
+| `0{,}841` | Decimale italiano. L’edizione inglese scrive `0.841` |
+
+`tests/teoria.mjs` richiede che le due lingue abbiano le stesse sezioni, le stesse formule, gli stessi numeri e gli stessi rinvii, e ricalcola i valori citati nel testo.
 
 ## Glossario e indici
 

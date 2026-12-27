@@ -5,7 +5,7 @@
       <h1>Seguire<br><em>una rotta</em></h1>
       <p class="ask">Gli annali di Mneme · La navetta senza misure</p>
       <p class="lead">La tabella di volo dava una posizione, l’antenna un’altra. Il contabile aveva imparato a pesare le testimonianze sulla pioggia. Ora doveva pesare due distanze, e rifare il conto ogni minuto.</p>
-      <div class="tools"><a class="button primary" href="#lettura">Inizia a leggere</a><a class="button" href="#fusione">Vai al laboratorio</a></div>
+      <div class="tools"><a class="button primary" href="#lettura">Inizia a leggere</a><a class="button" href="#teoria">La teoria in breve</a><a class="button" href="#fusione">Vai al laboratorio</a></div>
     </div>
     <figure class="clima">
       <img src="tavola.svg" width="640" height="286" alt="Una navetta fra Mneme e il faro, con le posizioni misurate lungo la rotta e un ovale che ne indica l’incertezza.">
@@ -25,6 +25,7 @@
           <a href="#sordo">Un filtro che non ascolta</a>
           <a href="#particelle">Le due rive del faro</a>
           <a href="#stato">Chi sceglie lo stato</a>
+          <a href="#teoria">La teoria in breve</a>
           <a href="#verifica">Esercizi</a>
           <a href="../mathematica/">Mathematica</a>
           <a href="../glossario/">Glossario</a>
@@ -57,7 +58,7 @@
           <figcaption>La previsione resta 100 km, con 2 di incertezza. Cambia l’errore dell’antenna. <a href="../#fusione">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:fusione}}
-        <details data-depth="2" open><summary>Perché proprio quel peso</summary>
+        <details id="conto-peso" data-depth="2" open><summary>Perché proprio quel peso</summary>
           <p>Con un peso K qualunque la varianza della stima è la somma di due parti.</p>
           <div class="eq">(1 − K)² P + K² R</div>
           <p>Con P = 4 e R = 1 si ottiene 4 con K = 0, 1 con K = 1 e 1,25 con K = ½. Il minimo si trova in K = P/(P + R) = 0,8, dove la somma vale 0,8. Fra le combinazioni dei due valori è la meno incerta.</p>
@@ -79,7 +80,7 @@
         </figure>
         {{nota:guadagno}}
         <p>A regime ogni nuova stima è la precedente più una parte fissa dell’innovazione. Chi teneva i magazzini faceva già questo conto, con il nome di <strong>lisciamento esponenziale</strong>, scegliendo la parte a occhio. Nel 1960, lo stesso anno di Kalman, John Muth mostrò per quale tipo di grandezza quella regola fosse la migliore, un livello che si sposta a caso e viene letto con un errore (<a href="{{fonte:muth1960}}">Muth</a>). È anche il modello ARIMA (0, 1, 1) del <a href="../serie/#bloccata">settimo capitolo</a>, scritto in un’altra lingua. Nei termini del <a href="../catena/#indietro">capitolo precedente</a> si tratta, malgrado il nome, di un filtro, perché usa soltanto le letture già arrivate.</p>
-        <details data-depth="3"><summary>Il guadagno a regime</summary>
+        <details id="guadagno-regime" data-depth="3"><summary>Il guadagno a regime</summary>
           <p>Sia P la varianza prima della lettura. Dopo la lettura vale P r/(P + r), e lo spostamento la riporta a P.</p>
           <div class="eq">P = P r / (P + r) + q<br>P² − q P − q r = 0<br>P = (q + √(q² + 4qr)) / 2</div>
           <p>Con q = r = 1 si ha P = (1 + √5)/2 ≈ 1,618 e K = P/(P + 1) ≈ 0,618. Nel modello ARIMA corrispondente la serie delle differenze è una media mobile con θ = K − 1 ≈ −0,382.</p>
@@ -100,7 +101,7 @@
         </figure>
         {{nota:navetta}}
         <p>Una lettura assente non richiede alcun rimedio. Si salta la correzione, e la previsione prosegue con la propria incertezza dichiarata. Chi avesse riempito i minuti vuoti copiando l’ultima lettura avrebbe dichiarato ferma per quattro minuti una navetta in volo.</p>
-        <details data-depth="3"><summary>Distanza e velocità insieme</summary>
+        <details id="distanza-velocita-insieme" data-depth="3"><summary>Distanza e velocità insieme</summary>
           <p>Lo stato è la coppia (x, v), e la previsione la trasforma con una tabella F. La varianza diventa una tabella P di quattro numeri, con le due varianze e il legame fra gli errori.</p>
           <div class="eq">x′ = F x &nbsp; &nbsp; P′ = F P Fᵀ + Q<br>K = P′Hᵀ (H P′Hᵀ + R)⁻¹<br>x = x′ + K (y − H x′) &nbsp; &nbsp; P = (I − K H) P′</div>
           <p>Qui F aggiunge v alla distanza, H estrae la distanza dallo stato, Q raccoglie le piccole accelerazioni. Il guadagno ha due componenti, una per la distanza e una per la velocità. La seconda sarebbe zero se i due errori fossero indipendenti (<a href="{{fonte:murphy2}}">Murphy, § 8.2.2</a>).</p>
@@ -123,7 +124,7 @@
         {{figura:sordo}}
         <p>Il Nilo ne offre un caso semplice. Se si dichiara che il livello non cambia mai, il filtro calcola la media di tutte le portate precedenti. Nel 1920 il guadagno è già di un cinquantesimo, e la stima 984, mentre il fiume scorre attorno a 850. Nel 1970 il filtro dichiara un’incertezza di 12, e da settantadue anni le portate cadono in media 119 sotto le sue previsioni.</p>
         <p>Il sintomo si trova nelle innovazioni. In un filtro ben regolato ciascuna è imprevedibile, perché se le precedenti la annunciassero resterebbe qualcosa da imparare. Una lunga serie di scarti dello stesso segno rivela che il modello è troppo sicuro di sé. Il rimedio adottato ad Ames fu di aggiungere a ogni passo un poco di rumore inventato, quanto bastava perché il guadagno non si spegnesse.</p>
-        <details data-depth="2"><summary>Quando i decimali finiscono</summary>
+        <details id="decimali-finiscono" data-depth="2"><summary>Quando i decimali finiscono</summary>
           <p>Vi era una seconda causa, dovuta alla macchina. Con poche cifre a disposizione la sottrazione (1 − K) P poteva dare una varianza negativa, che non significa nulla. James Potter, al MIT, propose di conservare la radice della varianza, che elevata al quadrato non può scendere sotto lo zero. Il calcolatore di bordo dell’Apollo adottò la sua forma. Per la rotta le misure principali vennero infine dai radar a terra, e quelle di bordo rimasero di riserva (<a href="{{fonte:mcgeeSchmidt}}">McGee e Schmidt</a>).</p>
         </details>
       </section>
@@ -142,7 +143,7 @@
           <figcaption>La seconda linea è il conto esatto, eseguito su una griglia di posizioni distanti cento metri. <a href="../#particelle">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:particelle}}
-        <details data-depth="2"><summary>Fra la campana e la folla</summary>
+        <details id="campana-folla" data-depth="2"><summary>Fra la campana e la folla</summary>
           <p>Le misure dell’Ames non erano proporzionali alla posizione, e il gruppo di Schmidt sostituì a ogni passo la legge curva con la retta che la tocca nella stima corrente. È il filtro di Kalman <strong>esteso</strong>, che ebbe origine lì. Un’altra via fa passare per la legge curva pochi punti scelti e rifà la campana sul risultato, e si chiama unscented. Entrambe costano poco, e richiedono che una campana basti. La folla non lo richiede, ma con uno stato di molte componenti ne occorre un numero che cresce assai in fretta (<a href="{{fonte:murphy2}}">Murphy, §§ 8.3, 8.4 e 13.2</a>).</p>
         </details>
       </section>
@@ -152,6 +153,7 @@
         <p>In ogni caso qualcuno aveva deciso prima che cosa la sintesi dovesse contenere. La velocità era entrata nel calcolo perché il contabile sapeva che una navetta ne ha una. Se avesse dimenticato di scriverla, nessuna lettura gliel’avrebbe suggerita.</p>
         <p>Al faro si presentava ormai un caso diverso. A fine giornata si sapeva se un annuncio era stato giusto. Nessuno indicava quali grandezze convenisse calcolare lungo il cammino, né quali distinzioni fare fra una lettura e l’altra. Il direttore volle sapere se una macchina potesse formarle da sé, correggendole a partire dall’errore finale. Se ne occupa il <a href="../generazione/">prossimo capitolo</a>.</p>
       </section>
+      {{teoria}}
       <section id="verifica">
         <h2>Esercizi sulla navetta</h2>
         <div class="quiz" data-hint="Calcola il guadagno con le varianze, 9 e 9.">

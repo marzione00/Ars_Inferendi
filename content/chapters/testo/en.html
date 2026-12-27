@@ -5,7 +5,7 @@
       <h1>From text<br><em>to prediction</em></h1>
       <p class="ask">The Annals of Mneme · The register of dispatches</p>
       <p class="lead">Every evening the lighthouse sent a dispatch. The director wanted a machine to anticipate its words, so that fewer digits need be sent. Half of the entries in the register appeared there only once, and the next dispatch would bring new ones.</p>
-      <div class="tools"><a class="button primary" href="#lettura">Start reading</a><a class="button" href="#laboratorio">Open the lab</a></div>
+      <div class="tools"><a class="button primary" href="#lettura">Start reading</a><a class="button" href="#teoria">The theory in brief</a><a class="button" href="#laboratorio">Open the lab</a></div>
     </div>
     <figure class="clima">
       <img src="tavola.svg" width="640" height="286" alt="Beside the press, the forms “abbaia” and “abbaiano” compete for the space after “Il cane del vicino”.">
@@ -25,6 +25,7 @@
           <a href="#tabella">An address for every word</a>
           <a href="#prova">The dispatch copied twice</a>
           <a href="#costo">The bill for a dispatch</a>
+          <a href="#teoria">The theory in brief</a>
           <a href="#verifica">Exercises</a>
           <a href="../mathematica/">Mathematica</a>
           <a href="../glossario/">Glossary</a>
@@ -64,7 +65,7 @@
           <figcaption>With no words of context, one, two and three, the probability of “abbaia” is 1/20, 1/4, 1/4 and 1/2. <a href="../#ngrammi">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:ngrammi}}
-        <details data-depth="2" open><summary>A word worth one bit</summary>
+        <details id="parola-vale-bit" data-depth="2" open><summary>A word worth one bit</summary>
           <div class="sheet"><table>
             <thead><tr><th scope="col">Visible words</th><th scope="col">Probability</th><th scope="col">Bits</th></tr></thead><tbody>
             <tr><th scope="row">None</th><td>1/20</td><td>4.322</td></tr>
@@ -74,7 +75,7 @@
             </tbody></table></div>
           <p>The third word saves one bit. The second bit remains to be paid. Knowing that there is only one dog does not say whether it is asleep.</p>
         </details>
-        <details data-depth="3"><summary>The information carried by the subject</summary>
+        <details id="informazione-portata-soggetto" data-depth="3"><summary>The information carried by the subject</summary>
           <p>Draw one of the four lines at random and write <i>S</i> for the subject and <i>V</i> for the verb. Before the subject is read there are four equally likely verbs, afterwards there are two.</p>
           <div class="eq">I(V; S) = H(V) − H(V ∣ S) = 2 − 1 = 1</div>
           <p>The symmetry of the corpus makes the saving on every line coincide with the mean, one bit. In general a single word of context may even make the one that follows more surprising. It is the mean, calculated with the true probabilities, that is never negative.</p>
@@ -90,7 +91,7 @@
         <p>We have tried the rule on a real register, the words of seven chapters of this book, the first six and the one before the present, in the Italian edition. There are 33,900 of them, with 4,435 entries, of which 2,132 appear once. When the words are shuffled and half of them taken, the rule announces 9.7% of new words on average. In the other half 9.7% are indeed found. These are means over two hundred shuffles, and in a single case the two figures differ by about 0.3 points.</p>
         {{figura:crescita}}
         <p>When the order of the chapters is respected the result is worse. The first six announce 6.8% of new words, the last of the seven contains 8.5%. The rule supposes that the register and what follows it are drawn from the same urn, and a chapter on the lighthouse lamp opens another. The first dispatch of the storm season, too, would have caught the machine unprepared.</p>
-        <details data-depth="3"><summary>The entries seen a few times</summary>
+        <details id="voci-viste-poche" data-depth="3"><summary>The entries seen a few times</summary>
           <p>The same trial can be made with the entries that appeared twice, three times and so on. When one of their words is taken out, one fewer remains in the rest. The entries seen <i>r</i> times are together entitled to a probability proportional to the words belonging to entries seen <i>r</i> + 1 times, and each of them to a corrected count.</p>
           <div class="eq">r* = (r + 1) nᵣ₊₁ / nᵣ</div>
           <div class="sheet"><table>
@@ -116,7 +117,7 @@
         {{nota:smoothing}}
         {{figura:quote}}
         <p>The method treats every context alike, and this is its defect. After “del” the word “vicino” has been read four times, and nothing else. After “del vicino” four different words have been read on four evenings, and every evening brought a novelty. A reasonable reserve ought to be small in the first case and large in the second. With one tally for each of the ten entries of the vocabulary the opposite happens. The entries never seen at that point receive 9/14 after “del” and 6/14 after “del vicino”.</p>
-        <details data-depth="3"><summary>Mixing context and register</summary>
+        <details id="mescolare-contesto-registro" data-depth="3"><summary>Mixing context and register</summary>
           <p>The frequency observed in the context can also be combined with that of the whole register, giving the second a weight λ.</p>
           <div class="eq">Q(w ∣ c) = (1 − λ) f(w ∣ c) + λ f(w)</div>
           <p>With λ = 1/5, after “del vicino” the word “abbaia” receives 0.8 · 1/4 + 0.2 · 1/20 = 0.21, and costs 2.252 bits. After “del” the word “vicino” receives 0.8 · 1 + 0.2 · 1/5 = 0.84, and costs 0.252 bits. The known entries thus support one another from context to context. Those absent from the register still need the reserve.</p>
@@ -150,7 +151,7 @@
           <figcaption>The three entries have the rows (1, 0), (1, 1) and (0, 1), chosen by us. A network can find them during training. <a href="../#matrici">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:matrici}}
-        <details data-depth="2" open><summary>The product in full</summary>
+        <details id="prodotto-esteso" data-depth="2" open><summary>The product in full</summary>
           <p>Each row of the table E is weighted by the number in the corresponding box, and the columns are added.</p>
           <div class="eq">(0, 1, 0) E = 0 · (1, 0) + 1 · (1, 1) + 0 · (0, 1) = (1, 1)</div>
           <p>A vector of three numbers, multiplied by a table of three rows and two columns, returns one of two.</p>
@@ -182,7 +183,7 @@
         </figure>
         {{nota:perplessita}}
         {{figura:spesa}}
-        <details data-depth="2" open><summary>Tokens and bytes</summary>
+        <details id="token-byte" data-depth="2" open><summary>Tokens and bytes</summary>
           <div class="sheet"><table>
             <thead><tr><th scope="col">Model</th><th scope="col">Total bits</th><th scope="col">Bits per token</th><th scope="col">Perplexity</th><th scope="col">Bits per byte</th></tr></thead><tbody>
             <tr><th scope="row">Unigram</th><td>15.721</td><td>3.144</td><td>8.84</td><td>0.629</td></tr>
@@ -194,6 +195,7 @@
         <p>The dispatch examined was in the register, and the bill holds as a description of what had already been read. A prediction calls for the separation of the previous section.</p>
         <p>On another evening the keeper wrote that the neighbour’s puppy, “cucciolo”, was asleep. For the machine “cucciolo” was a new entry, with no relation to “cane”, and everything it had learnt about dogs was of no use. The rows of the table had been written by hand. Had the machine found them, two entries with the same neighbours might have received similar rows. This is the subject of the <a href="../strati/">next chapter</a>.</p>
       </section>
+      {{teoria}}
       <section id="verifica">
         <h2>Exercises on the register</h2>
         <div class="quiz" data-hint="Count the words from the subject to the verb, then add the one to be predicted.">

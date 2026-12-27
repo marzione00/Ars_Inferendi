@@ -5,7 +5,7 @@
       <h1>Information,<br><em>surprise and entropy</em></h1>
       <p class="ask">The Annals of Mneme</p>
       <p class="lead">For a hundred and seventeen years the cities of Eidra had sent their evening weather reports to a government that had ceased to exist. When the Water Council asked the orbital archive for the Helion-9 diary covering the first month of home rule, a single number came back.</p>
-      <div class="tools"><a class="button primary" href="#lettura">Start reading</a><a class="button" href="#macchina">Try the machine</a></div>
+      <div class="tools"><a class="button primary" href="#lettura">Start reading</a><a class="button" href="#teoria">The theory in brief</a><a class="button" href="#macchina">Try the machine</a></div>
     </div>
     <figure class="clima">
       <img src="paesaggio.svg" width="640" height="286" alt="Beneath the ringed planet, the lighthouse at Nereide-7 stands over the sea and the citadel of Helion-9 rises from the dry terraces of Eidra.">
@@ -31,6 +31,7 @@
           <a href="#macchina">Learning from an incomplete record</a>
           <a href="#parole">The cost of a word</a>
           <a href="#nastro">The sluice register</a>
+          <a href="#teoria">The theory in brief</a>
           <a href="#verifica">Exercises</a>
           <a href="../mathematica/">Mathematica</a>
           <a href="../glossario/">Glossary</a>
@@ -46,7 +47,7 @@
         <p>Two vessels of water, one hot and one cold, would have sufficed to illustrate one of the most difficult problems in nineteenth-century physics. Suppose the vessels share a conducting wall and are insulated from their surroundings. An observer can keep an account of the heat lost by one and gained by the other until the thermometers agree. The energy account balances just as well if we read the observations backwards. The experiment itself proceeds in only one direction.</p>
         {{figura:calore}}
         <p>In 1865 Rudolf Clausius gave the name <strong>entropy</strong> to a quantity that made it possible to express this asymmetry. During a spontaneous process such as the one described here the total entropy of the isolated system increases. Its thermodynamic definition involved measurable quantities, heat and absolute temperature. One could use it without committing oneself to a particular account of the microscopic constitution of matter.</p>
-        <details data-depth="2" open><summary>The account for a small transfer of heat</summary>
+        <details id="bilancio-piccolo-scambio" data-depth="2" open><summary>The account for a small transfer of heat</summary>
           <p>To evaluate an entropy change we take a reversible path between the same equilibrium states and sum the increments of heat divided by absolute temperature. The account is particularly simple for two large bodies whose temperatures remain very close to 300 and 400 kelvin while a small amount of heat <i>Q</i> passes between them.</p>
           <div class="eq">ΔS ≈ Q / (300 K) − Q / (400 K)</div>
           <p>If 12 joules pass from the hot body to the cold one, the former loses 0.03 joules per kelvin in entropy and the latter gains 0.04. The net increase is 0.01 joules per kelvin. The actual flow through the wall is irreversible. Reversibility is a property of the auxiliary path used in the calculation.</p>
@@ -93,7 +94,7 @@
           <div class="bar tools js"></div>
           <figcaption>Eight possibilities become four, then two, then one. Each answer halves the number of equally likely options and gives you one bit. The route to drawer 6 is “yes, no, yes”, written 101.</figcaption>
         </figure>
-        <details data-depth="2" open><summary>A cabinet whose size is not a power of two</summary>
+        <details id="numero-cassetti-sia" data-depth="2" open><summary>A cabinet whose size is not a power of two</summary>
           <p>A sequence of <i>n</i> binary answers distinguishes at most 2<sup>n</sup> possibilities. The base-two logarithm reverses this calculation, giving the exponent to which 2 must be raised to obtain the number of cases.</p>
           <div class="eq">2³ = 8 &nbsp; ⇔ &nbsp; log₂ 8 = 3</div>
           <p>For six equally likely drawers the measure is log₂ 6 ≈ 2.585 bits. Divide the drawers into two groups of three, then single out one drawer in each group. In two cases two answers suffice, while the other four require three. The mean is 16/6 ≈ 2.667 answers. The small gap between the two numbers anticipates a difficulty we shall encounter when designing codes.</p>
@@ -125,12 +126,12 @@
           </div>
           <figcaption>The whole rectangle represents certainty. Each box is worth 1/128. Try the Helion-9 button to see where 1% falls between the sixth and seventh halvings.</figcaption>
         </figure>
-        <details data-depth="2" open><summary>Adding surprises</summary>
+        <details id="addizione-sorprese" data-depth="2" open><summary>Adding surprises</summary>
           <p>If two stations are independent, the probability of a particular pair of reports is the product of their individual probabilities. The logarithm turns the product into the sum required for a joint account.</p>
           <div class="eq">P(A and B) = P(A) · P(B)<br>−log₂ [P(A) · P(B)] = I(A) + I(B)</div>
           <p>With this additional assumption, rain at both Nereide-7 and Helion-9 has probability 1/200 and carries about 7.644 bits. A weather front common to both towns would give us reason to reconsider the product.</p>
         </details>
-        <details data-depth="3"><summary>Uniqueness of the pointwise measure</summary>
+        <details id="unicita-misura-puntuale" data-depth="3"><summary>Uniqueness of the pointwise measure</summary>
           <p>Let <i>f(p)</i> be continuous for 0 &lt; p ≤ 1, with <i>f(pq) = f(p) + f(q)</i> and <i>f(½) = 1</i>. Set <i>g(t) = f(2<sup>−t</sup>)</i> for <i>t ≥ 0</i>. Then <i>g(s + t) = g(s) + g(t)</i> and <i>g(1) = 1</i>. Repeated addition gives <i>g(m) = m</i> and <i>n g(m/n) = m</i> for integers <i>m ≥ 0</i> and <i>n &gt; 0</i>.</p>
           <p>Continuity extends the equality from the rationals to all non-negative real numbers. Substitution of <i>t = −log₂ p</i> recovers the formula for surprise. Shannon’s Theorem 2 proceeds by characterising the average measure directly through the grouping of alternatives.</p>
         </details>
@@ -160,12 +161,12 @@
           <div class="bar tools js"></div>
           <figcaption>The bar splits the mean into the contribution from rain in blue and sunshine in amber. At Helion-9, rain accounts for 1% of days and about 82% of the entropy. Calculations use unrounded values.</figcaption>
         </figure>
-        <details data-depth="2" open><summary>Binary sources and impossible events</summary>
+        <details id="sorgente-binaria-eventi" data-depth="2" open><summary>Binary sources and impossible events</summary>
           <p>For a discrete source the sum runs over the possible values. With just two outcomes, giving the first probability <i>p</i> fixes the probability of the second at <i>1 − p</i>. We denote the resulting function by <i>H₂</i>.</p>
           <div class="eq">H(X) = −∑<sub>x</sub> P(x) log₂ P(x)<br>H₂(p) = −p log₂ p − (1 − p) log₂(1 − p)</div>
           <p>As <i>p</i> tends to zero the surprise of rain grows without bound, while its contribution <i>−p log₂ p</i> to the mean tends to zero. By continuity we take 0 log₂ 0 = 0 in entropy sums. If a model were to assign zero probability to rain and rain actually fell, the cost of that prediction would be infinite.</p>
         </details>
-        <details data-depth="3"><summary>The maximum of binary entropy</summary>
+        <details id="massimo-entropia-binaria" data-depth="3"><summary>The maximum of binary entropy</summary>
           <p>On the open interval between zero and one we write log₂ p = ln p / ln 2 and differentiate the two terms to obtain</p>
           <div class="eq">H₂′(p) = log₂ [(1 − p) / p]<br>H₂″(p) = −1 / [p(1 − p) ln 2]</div>
           <p>The first derivative vanishes at <i>p = ½</i> and the second is negative throughout. The maximum of one bit is therefore unique. At either endpoint the source repeats the same symbol indefinitely and its entropy is zero.</p>
@@ -202,7 +203,7 @@
         <p>The operator on duty has been asked to describe the complete photograph. If the distant colleague already knows that <i>K = 2</i>, the operator need only specify which of the six photographs lies on the bench. Six of the original sixteen possibilities remain. The news received carries log₂(16/6) ≈ 1.415 bits and the remaining uncertainty is log₂ 6 ≈ 2.585 bits. Their sum recovers the four bits of the original photograph.</p>
         {{figura:registro}}
         <p>At the extreme reading of four, the first part of the dispatch completes the operator’s task. It is a rare and therefore highly informative reading. Yet its multiplicity is as small as it can be. This example shows why identifying the surprise of a macrostate with its physical entropy would be misleading.</p>
-        <details data-depth="2" open><summary>From individual dispatches to the grouping rule</summary>
+        <details id="singoli-dispacci-regola" data-depth="2" open><summary>From individual dispatches to the grouping rule</summary>
           <p>The probabilities of the five readings of <i>K</i> are 1/16, 4/16, 6/16, 4/16 and 1/16. Shannon’s formula gives <i>H(K) ≈ 2.031</i> bits. To find the mean uncertainty left about the photograph <i>M</i>, weight each log₂ Ω by the probability of the corresponding reading.</p>
           <div class="eq">H(M ∣ K) = (8/16) log₂ 4 + (6/16) log₂ 6<br>H(M) = H(K) + H(M ∣ K) = 4 bits</div>
           <p>The symbol <i>H(M ∣ K)</i> is read as “the entropy of M given K” and amounts to about 1.969 bits. The second line uses the fact that the photograph determines the reading with certainty. How the four bits divide between the two terms depends on what the instrument distinguishes. The same decomposition holds for a choice made in any number of steps (<a href="{{fonte:mackay}}">MacKay, § 2.5</a>).</p>
@@ -220,7 +221,7 @@
         <p>Four magnets make a poor likeness of a thermometer. The pointer reads two just six times in sixteen, and turning one arrow changes the fraction pointing up by a quarter. Build successively larger benches and mark the same band on each dial, from 40 to 60 per cent of arrows pointing up. With four magnets 37.5% of the photographs lie inside this band. With a hundred the proportion exceeds 96%.</p>
         {{figura:fluttuazioni}}
         <p>This gives us some idea of how a collective measurement can remain nearly constant while the microscopic details keep changing. For the two vessels at the beginning of the chapter we would have to count the ways in which the bodies can share a fixed total energy. Under ordinary conditions an overwhelming fraction of the accessible states corresponds to nearly equal temperatures. To explain the approach to this condition from two different temperatures we also need an account of the exchanges and an assumption about the initial state. Counting alone gives us no law of motion.</p>
-        <details data-depth="2"><summary>Counting arrangements of N magnets</summary>
+        <details id="conteggio-banco-n" data-depth="2"><summary>Counting arrangements of N magnets</summary>
           <p>A photograph with <i>k</i> arrows pointing up is specified by choosing <i>k</i> sites out of <i>N</i>. There are <i>N</i> choices for the first site, <i>N − 1</i> for the second and so on. Divide the product by the <i>k!</i> orders in which we could have selected those same sites. Since the photographs are equally probable, dividing the count by the total number of photographs gives the probability of the reading.</p>
           <div class="eq">Ω(k) = N! / [k! (N − k)!]<br>P(K = k) = Ω(k) / 2<sup>N</sup></div>
           <p>The factorial is the product of the integers from 1 to the given number, with 0! = 1. For twenty magnets we sum the probabilities of readings from eight through twelve inclusive. The relative width of the band is the same on all three benches.</p>
@@ -229,7 +230,7 @@
         <p>We can make the probabilities unequal in a precise way. Apply a field that makes the upward orientation more costly in energy and keep the system in contact with a large body at absolute temperature <i>T</i>. Let <i>ε</i> be the difference in energy between the two orientations. At thermal equilibrium the ratio of the probability of the upper level to that of the lower one is <i>e<sup>−ε/(k<sub>B</sub>T)</sup></i>.</p>
         {{figura:livelli}}
         <p>Choose the field so that this ratio is one third. On average there are then three downward orientations for every upward one. The probability of the upper state is thus one quarter. For an operator reporting the orientation of a single magnet, physics now supplies precisely the datum we had to assume for our weather stations, the probability of each symbol.</p>
-        <details data-depth="3"><summary>The canonical distribution and Jaynes’s principle</summary>
+        <details id="distribuzione-canonica-principio" data-depth="3"><summary>The canonical distribution and Jaynes’s principle</summary>
           <p>In 1957 Edwin T. Jaynes recast this problem as one of inference from partial information. For a finite set of microstates with equal prior weight, suppose we know the energies <i>Eᵢ</i> and their mean <i>U</i>. Among the normalised distributions consistent with the mean, we seek the one of greatest entropy. In natural units the function to make stationary is</p>
           <div class="eq">−∑ᵢ pᵢ ln pᵢ − α(∑ᵢ pᵢ − 1) − β(∑ᵢ pᵢ Eᵢ − U)</div>
           <p>Setting each derivative with respect to <i>pᵢ</i> to zero gives <i>ln pᵢ = −1 − α − βEᵢ</i>. Normalisation fixes the common factor, and concavity of the entropy ensures that an interior solution is a maximum.</p>
@@ -285,7 +286,7 @@
         </figure>
         <p class="js transfer"><button id="take-diary">Use this diary in the machine</button> <span id="copy-label">Copy the observations already collected.</span></p>
         <p>At the Nereide-7 setting we can predict the entire trace without knowing a single draw, since every day costs one bit. At Helion-9 the line stays close to zero as long as the weather is fine. The first rainfall produces a jump whose size depends on how short the record was before it arrived. After thirty days the chance of a wholly dry record is still nearly three in four. This suggests an economical way of sending it.</p>
-        <details data-depth="2" open><summary>Fluctuations of the observed mean</summary>
+        <details id="fluttuazioni-media-osservata" data-depth="2" open><summary>Fluctuations of the observed mean</summary>
           <p>Two sunny days and one rainy day at Vesper-3 yield a mean of (0.415 + 0.415 + 2)/3 ≈ 0.943 bits. Writing <i>r</i> for the fraction of rainy days and <i>p</i> for the probability of rain, we can express the observed mean as</p>
           <div class="eq">−r log₂ p − (1 − r) log₂(1 − p)</div>
           <p>For 0 &lt; p &lt; 1 and independent trials with the same law each day, the law of large numbers ensures that <i>r</i> converges almost surely to <i>p</i>. The average therefore converges to <i>H₂(p)</i>. During this approach the discrepancy may grow for a while.</p>
@@ -315,12 +316,12 @@
         <div class="eq">L = 1 + 30 (1 − 0.99<sup>30</sup>) ≈ 8.809 bits</div>
         {{figura:archivio}}
         <p>This scheme uses about 0.294 bits per day on average. Helion-9’s daily entropy was only 0.0808 bits. Part of the gap comes from treating a month with a single shower just like one with thirty storms, although their probabilities differ enormously. The <a href="../compressione/">chapter on compression</a> develops ways to give different lengths to these records as well.</p>
-        <details data-depth="3"><summary>A bound on the mean length</summary>
+        <details id="limite-lunghezza-media" data-depth="3"><summary>A bound on the mean length</summary>
           <p>For a finite discrete source of independent, identically distributed symbols, the surprise of a block of <i>n</i> symbols is the sum of the individual surprises. Its mean is therefore <i>nH(X)</i>. If <i>Lₙ</i> is the minimum expected length of a binary prefix code for the block, then</p>
           <div class="eq">H(X) ≤ Lₙ / n &lt; H(X) + 1/n</div>
           <p>For the upper bound, round the surprises of the positive-probability blocks up to the next integer whenever necessary. The sum of 2<sup>−length</sup> over the blocks is at most one, so Kraft’s theorem guarantees a prefix code with these lengths. The rounding adds less than one bit per block. For the lower bound, normalise these terms for any prefix code to obtain a distribution to which <a href="#modelli">Gibbs’ inequality</a> applies.</p>
         </details>
-        <details data-depth="3"><summary>Typical diaries</summary>
+        <details id="diari-tipici" data-depth="3"><summary>Typical diaries</summary>
           <p>Consider a thousand days at Helion-9. The most probable diary is the one that is dry throughout. Its probability, 0.99<sup>1000</sup>, is about one in twenty-three thousand, and an archive of thousand-day diaries would very seldom yield one. Any particular diary with ten rainy days is much less probable, but there are about 2<sup>77.8</sup> diaries of that kind.</p>
           <div class="eq">−1000 log₂ 0.99 ≈ 14.5 bits<br>−10 log₂ 0.01 − 990 log₂ 0.99 ≈ 80.8 bits</div>
           <p>The second surprise is equal to the entropy of the thousand days. Diaries with four to sixteen rainy days together hold 96.4% of the probability. A sequence is called <strong>typical</strong> when its surprise per symbol is close to the entropy. As the length grows, the typical sequences come to hold almost all the probability (<a href="{{fonte:mackay}}">MacKay, § 4.4</a>). An archivist can therefore number these alone and copy out the others in full. With long enough blocks, the mean expense per day approaches the entropy.</p>
@@ -359,7 +360,7 @@
           <figcaption>The bar represents the initial bit of uncertainty. Blue measures the average reduction due to the reading and ochre what remains to be determined about the original.</figcaption>
         </figure>
         <p>At the right-hand end of the scale the receiver reverses every digit. A recipient who knows the fault reverses the digits again and recovers a full bit per symbol. Complete loss occurs halfway along the scale, when either received digit is equally likely to have come from a zero or a one. A perfect line, a line that flips with probability one half, and a line that always flips all deliver equal proportions of zeros and ones on average. What distinguishes them is the relation between the two records.</p>
-        <details data-depth="3"><summary>From mutual information to capacity</summary>
+        <details id="informazione-mutua-capacita" data-depth="3"><summary>From mutual information to capacity</summary>
           <p>The capacity <i>C</i> of a memoryless channel is the maximum of <i>I(X; Y)</i> over input distributions. Interchanging <i>X</i> and <i>Y</i> in the formula gives <i>H(Y) − H(Y ∣ X)</i>. Given the input, the only uncertainty concerns the flip, so <i>H(Y ∣ X) = H₂(δ)</i>. The first term cannot exceed one bit and reaches it with equally probable inputs. For this channel the value measured at Nereide-7 is therefore also its capacity, in bits per channel use.</p>
           <p>Helion-9’s raw input is biased. A one arrives with probability <i>0.01(1 − δ) + 0.99δ</i>. At <i>δ = 0.1</i> the difference <i>H₂(0.108) − H₂(0.1)</i> is about 0.025 bits per use. The <a href="../comunicazione/">chapter on communication</a> returns to the distinction between compressing at the source and adding redundancy to protect the signal.</p>
         </details>
@@ -398,12 +399,12 @@
           <p class="gloss" aria-live="polite">Select a term to find out what role the climate and model have.</p>
         </div>
         <p>With the correct law Kade pays <i>H(P)</i> on average. Nyx’s expected excess of about 0.919 bits a day measures the consequence of using Nereide-7’s model to describe Helion-9. For any two distributions this excess is called the <strong>Kullback–Leibler divergence</strong>, written <i>KL(P ∥ Q)</i>. The order of the distributions matters because changing the climate on which a forecast is judged changes the weights in the average.</p>
-        <details data-depth="2" open><summary>The cost that can be saved</summary>
+        <details id="costo-risparmiare" data-depth="2" open><summary>The cost that can be saved</summary>
           <p>Subtracting the two expectations term by term gives an excess charge of log₂ P(x) − log₂ Q(x) for outcome <i>x</i>. Averaging the difference yields</p>
           <div class="eq">KL(P ∥ Q) = ∑<sub>x</sub> P(x) log₂ [P(x) / Q(x)]<br>H(P,Q) = H(P) + KL(P ∥ Q)</div>
           <p>An individual difference may be negative, as Nyx found on the first day. Its average under <i>P</i> is always non-negative. This is a statement about expected cost even when the available diary is too short to show it.</p>
         </details>
-        <details data-depth="3"><summary>Gibbs’ inequality and the coding bound</summary>
+        <details id="disuguaglianza-gibbs-limite" data-depth="3"><summary>Gibbs’ inequality and the coding bound</summary>
           <p>On outcomes with <i>P(x) &gt; 0</i> assume also <i>Q(x) &gt; 0</i>, since otherwise the divergence is infinite. The natural logarithm lies below its tangent at 1. Substitute <i>u = Q(x)/P(x)</i> in <i>ln u ≤ u − 1</i>, multiply by <i>P(x)</i> and sum to obtain</p>
           <div class="eq">−ln(2) KL(P ∥ Q) ≤ ∑<sub>x:P(x)&gt;0</sub> Q(x) − 1 ≤ 0</div>
           <p>Dividing by the negative number −ln 2 proves the claim, with equality only if <i>P = Q</i>. To complete the earlier proof, let <i>ℓ(x)</i> be prefix code lengths, <i>A = ∑ₓ 2<sup>−ℓ(x)</sup> ≤ 1</i> their Kraft sum and <i>Q(x) = 2<sup>−ℓ(x)</sup>/A</i> the normalised weights. The mean length is then <i>H(P,Q) − log₂ A ≥ H(P)</i>. Taking blocks of <i>n</i> symbols as outcomes gives the lower bound.</p>
@@ -456,12 +457,12 @@
         <p>In the short Helion-9 diary with one rainy day in ten, rain is ten times as frequent as its underlying probability. Start the model at precisely 1%, the correct forecast. Its first update raises the estimate. The cost on the diary falls while the expected cost on new days from the same climate rises.</p>
         <p class="js transfer"><button id="anomaly">Set up this test</button> <span>Helion-9 · One storm in 10 days · Initial estimate 1%</span></p>
         <p>The advantage of an artificial climate is that we can calculate both averages directly. With real records we reserve independent observations to assess <strong>generalisation</strong> and keep the final test separate from the data used to choose the model settings.</p>
-        <details data-depth="2" open><summary>The learning criterion</summary>
+        <details id="criterio-apprendimento" data-depth="2" open><summary>The learning criterion</summary>
           <p>Group the <i>k</i> rainy pages and the <i>n − k</i> sunny pages and divide their cost by <i>n</i> to obtain the sample mean loss.</p>
           <div class="eq">L(q) = −r log₂ q − (1 − r) log₂(1 − q)</div>
           <p>The independent model assigns the particular sequence observed probability <i>q<sup>k</sup>(1 − q)<sup>n−k</sup></i>. Its base-two logarithm is <i>−nL(q)</i>. Minimising the cost of the record is therefore equivalent to maximising the likelihood of the data. For 0 &lt; r &lt; 1 the minimum occurs at <i>q = r</i>.</p>
         </details>
-        <details data-depth="3"><summary>One weight, one derivative and a two-level distribution</summary>
+        <details id="peso-derivata-distribuzione" data-depth="3"><summary>One weight, one derivative and a two-level distribution</summary>
           <p>As our weight take the natural logarithm of the odds, <i>w = ln[q/(1 − q)]</i>. Solving for <i>q</i> gives the sigmoid <i>q = 1/(1 + e<sup>−w</sup>)</i>. In the two-level system the same odds gave <i>w = −βε</i>. Here the weight is estimated from observations.</p>
           <div class="eq">dL/dq = (q − r) / [q(1 − q) ln 2]<br>dq/dw = q(1 − q)<br>dL/dw = (q − r) / ln 2</div>
           <p>Multiplying the first two derivatives gives the third. The factor 1/ln 2 comes from measuring loss in bits. With unit step size we subtract the derivative from the weight. For <i>r = ¼</i> and <i>w = 0</i> the derivative is about 0.361, the new weight about −0.361, and the forecast changes from 50% to 41.08%. For an entirely sunny sample the sigmoid can approach zero arbitrarily closely without reaching it at any finite weight.</p>
@@ -491,7 +492,7 @@
           <figcaption>The bars show the tiny GPT’s probabilities before sampling. The model was trained on 28 sentences written for this course. Inspect its weights and sentences in the <a href="../gpt/#banco">bench of the tiny GPT</a>.</figcaption>
         </figure>
         <p>When the intervening phrase is extended to “il cane dei vicini del vicino”, the subject remains singular. Yet the model now gives the highest probability to a full stop. The apparent confidence of its first forecast must be understood in relation to a particular family of sentences resembling those in its small training corpus.</p>
-        <details data-depth="2" open><summary>The chain rule</summary>
+        <details id="regola-catena" data-depth="2" open><summary>The chain rule</summary>
           <p>The vertical bar is read as “given”. The probability of two successive symbols is the probability of the first multiplied by the probability of the second given the first. The relation holds even when the symbols are dependent.</p>
           <div class="eq">Q(a,b) = Q(a) Q(b ∣ a)<br>−log₂ Q(a,b) = −log₂ Q(a) − log₂ Q(b ∣ a)</div>
           <p>Applying the rule to each new word gives the cost of the entire sequence. Division by the number of tokens scored gives the mean loss <i>b</i> in bits per token. Perplexity <i>2<sup>b</sup></i> is the number of equally probable alternatives that would yield the same mean cost. Comparing models requires the same test text and comparable counting units.</p>
@@ -522,6 +523,7 @@
         <p>The minutes for that year give the dispatch in full. The clerk, who could have managed with the first three digits, took care to enter the last two as well. A plan of the canal accompanies the copy sent to the schools of the glasshouse district. It marks the spot where the children used to launch their paper boats.</p>
         <p>The Council’s conclusion rests on the assumption that the recorder worked properly. Had condensation occasionally closed the contact, even a faultless reading of the tape would leave some doubt about the rain. Reasoning from an instrument reading back to the event that might have produced it is the problem of <a href="../inferenza/">inference</a> that we shall take up in the next chapter.</p>
       </section>
+      {{teoria}}
       <section id="verifica">
         <h2>Exercises on records and signals</h2>
         <div class="quiz" data-hint="The reading must leave just one possible photograph.">

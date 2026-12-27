@@ -5,7 +5,7 @@
       <h1>Layers and<br><em>representations</em></h1>
       <p class="ask">The Annals of Mneme · The machine with the knobs</p>
       <p class="lead">The workshop had built a machine that corrected its own knobs. It was given four cards and a simple rule. The next morning the motors were still turning.</p>
-      <div class="tools"><a class="button primary" href="#lettura">Start reading</a><a class="button" href="#laboratorio">Open the lab</a></div>
+      <div class="tools"><a class="button primary" href="#lettura">Start reading</a><a class="button" href="#teoria">The theory in brief</a><a class="button" href="#laboratorio">Open the lab</a></div>
     </div>
     <figure class="clima">
       <img src="tavola.svg" width="640" height="286" alt="Two switches feed ReLU units that calculate the positive parts of x minus y and y minus x. Their sum turns on the XOR indicator.">
@@ -24,6 +24,7 @@
           <a href="#softmax">Three verbs for one place</a>
           <a href="#ottimizzatore">One dispatch or four</a>
           <a href="#vettori">The puppy and the cat</a>
+          <a href="#teoria">The theory in brief</a>
           <a href="#verifica">Exercises</a>
           <a href="../mathematica/">Mathematica</a>
           <a href="../glossario/">Glossary</a>
@@ -67,7 +68,7 @@
         {{nota:derivata}}
         <p>The slope is −2, and the knob must be raised. When it is corrected each time by half the slope it passes from 1 to 2, then to 2.5 and 2.75, and the difference is halved at every step. The motor worked. When there are many knobs the slope of each is measured while the others are held still, and the ordered list of the results is called the <strong>gradient</strong>. The <a href="../generazione/#errore">backward calculation</a> supplies it without repeating the measurements.</p>
         <p>A light, which is either on or off, offers no slope. A small turn of the knob almost always leaves everything as it was. For this reason Rosenblatt corrected by a fixed quantity, and for the same reason the final stage of the lighthouse lamp announces a probability (<a href="{{fonte:murphy1}}">Murphy, §§ 10.2.5 and 13.2.2</a>).</p>
-        <details data-depth="3"><summary>Why the distance between the measurements does not matter here</summary>
+        <details id="distanza-misure-qui" data-depth="3"><summary>Why the distance between the measurements does not matter here</summary>
           <p>When the squares are expanded the terms in ε² cancel.</p>
           <div class="eq">L(w + ε) − L(w − ε) = 2ε(w − 3)<br>D = w − 3</div>
           <p>This happens for every parabola. In other cases a large distance describes too wide a region, while one that is too small subtracts two numbers that the machine has rounded to almost the same value. Comparing the slope measured with the one calculated backwards remains a good check, since the two routes can go wrong in different ways.</p>
@@ -104,14 +105,14 @@
           <figcaption>The two rules with one line get one card wrong each. The two comparisons of the next section get none wrong. <a href="../#xor">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:xor}}
-        <details data-depth="3"><summary>A proof for every line</summary>
+        <details id="dimostrazione-tutte-rette" data-depth="3"><summary>A proof for every line</summary>
           <p>Call the score <i>s</i>. The sums over the two diagonals are equal for any choice of the knobs.</p>
           <div class="eq">s(1,0) + s(0,1) = a + b + 2c<br>s(0,0) + s(1,1) = a + b + 2c</div>
           <p>The two lit cards would require a first sum greater than or equal to zero, the two unlit ones a second sum that is negative. The requirements are incompatible. No motor, however precise, would have found what does not exist.</p>
         </details>
         <p>Fourteen tables out of sixteen seem a good result. With three levers the cards become eight, the tables 256, and a weighted sum produces 104 of them. With four levers it produces 1,882 out of 65,536, less than 3%. Anyone reading only the answers of the machine could tell apart fourteen settings of the knobs, which are worth log₂ 14, about 3.807 bits. An arbitrary table of four cards needs four (<a href="{{fonte:mackay}}">MacKay, §§ 40.2–40.3</a>).</p>
         {{figura:quota}}
-        <details data-depth="3"><summary>How many cards a line can remember</summary>
+        <details id="schede-ricordare-retta" data-depth="3"><summary>How many cards a line can remember</summary>
           <p>Place <i>N</i> points in the plane with no three on a line. The tables that a line can produce are</p>
           <div class="eq">T(N) = 2 [1 + (N − 1) + (N − 1)(N − 2)/2]</div>
           <div class="sheet"><table>
@@ -137,7 +138,7 @@
           <figcaption>With ReLU the final sum is 1 for the cards with different levers and 0 for the others. Without it, the sum is always 0. <a href="../#mlp">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:mlp}}
-        <details data-depth="2" open><summary>Adding stages without ReLU</summary>
+        <details id="aggiungere-stadi-senza" data-depth="2" open><summary>Adding stages without ReLU</summary>
           <p>A transformation that multiplies a vector by a table and adds constants is called affine. If the first stage calculates <i>h = Ax + b</i> and the second <i>z = Bh + d</i>, substitution gives</p>
           <div class="eq">z = B(Ax + b) + d<br>= (BA)x + (Bb + d)</div>
           <p>The two stages are equivalent to one, with other knobs, and the boundary is still a line. What changes matters is the operation in between, provided it is not itself affine.</p>
@@ -160,12 +161,12 @@
         </figure>
         {{nota:softmax}}
         {{figura:verbi}}
-        <details data-depth="2" open><summary>Doubling the weight and doubling the probability</summary>
+        <details id="raddoppiare-peso-raddoppiare" data-depth="2" open><summary>Doubling the weight and doubling the probability</summary>
           <p>If the score of “abbaia” rises from zero to ln 2, about 0.693, its exponential passes from 1 to 2 and the other two stay at 1.</p>
           <div class="eq">q(abbaia) = 2/(2 + 1 + 1) = 1/2</div>
           <p>The ratio to each rival has doubled. The probability has grown only by a half, from 1/3 to 1/2, since the total grows with the numerator. The surprise falls to one bit.</p>
         </details>
-        <details data-depth="3"><summary>How many knobs for the dispatches</summary>
+        <details id="manopole-dispacci" data-depth="3"><summary>How many knobs for the dispatches</summary>
           <p>A trigram model with ten entries has a hundred contexts, and nine free probabilities for each. This makes 900 numbers, and only a small part of them is observed in the four dispatches. A network that reads two words with rows of two coordinates, combines them in three hidden units and gives a score to every entry has far fewer.</p>
           <div class="sheet"><table>
             <thead><tr><th scope="col">Part</th><th scope="col">Calculation</th><th scope="col">Numbers</th></tr></thead><tbody>
@@ -190,7 +191,7 @@
         {{nota:ottimizzatori}}
         {{figura:spinta}}
         <p>The first yes went further because it happened to agree with the majority. Had the first evening been that of the no, the same correction would have pushed the wrong way, and the mean cost would have risen to 1.056 bits. The correction on the batch is shorter and does not depend on the evening drawn. Correcting after a few examples chosen at random is called stochastic gradient descent, or <strong>SGD</strong>.</p>
-        <details data-depth="2" open><summary>The numbers of the three corrections</summary>
+        <details id="numeri-tre-correzioni" data-depth="2" open><summary>The numbers of the three corrections</summary>
           <p>For an answer <i>y</i>, zero or one, the slope of the cost in bits is (<i>q</i> − <i>y</i>)/ln 2. For the batch <i>y</i> is replaced by the mean of the answers. The rate is 0.2.</p>
           <div class="sheet"><table>
             <thead><tr><th scope="col">Correction</th><th scope="col">Slope</th><th scope="col">New w</th><th scope="col">Mean cost</th></tr></thead><tbody>
@@ -201,7 +202,7 @@
             </tbody></table></div>
           <p>The minimum is reached when the probability announced is 3/4, with <i>w</i> = ln 3, about 1.099. The cost is then 0.811 bits, the entropy of the answers, and no correction can go below it.</p>
         </details>
-        <details data-depth="3"><summary>The correction of Adam</summary>
+        <details id="correzione-adam" data-depth="3"><summary>The correction of Adam</summary>
           <p>For every weight Adam keeps two <a href="../rotta/#guadagno">exponential smoothings</a>, one of the slopes and one of their squares, corrects them for the start from zero and divides the first by the square root of the second (<a href="{{fonte:arxiv1412_6980}}">Kingma and Ba</a>). At the first step the two values are <i>g</i> and <i>g</i>², and the ratio is 1 or −1. The displacement equals the rate, whatever the size of the slope. The advantage observed here depends on a rate that is small compared with the distance from the minimum, and a single step does not allow one method to be preferred to another.</p>
         </details>
       </section>
@@ -221,11 +222,12 @@
         <p>The director asked what was gained by it. Suppose that the register contains “cane” four times with “abbaia” and four with “corre”, runs, “gatto” four times with “miagola” and four with “salta”, jumps, and “cucciolo” only twice, always with “abbaia”. If every noun has its own scores, separate from those of the others, the verbs never read after “cucciolo” remain equal. With rows of two coordinates, after twenty-five corrections “corre” receives 34.5% on average and “salta” 6.5%. The dog has given credit to the puppy.</p>
         {{figura:prestito}}
         <p>The credit has an expiry date. By continuing on the same eighteen pairs the machine learns that in the register the puppy barks and nothing else. After two hundred corrections “corre” is at 0.7%. As with the <a href="../apprendimento/#prova">curves that were too faithful</a>, it is the evenings kept aside that say when to stop.</p>
-        <details data-depth="3"><summary>What a coordinate means</summary>
+        <details id="significa-coordinata" data-depth="3"><summary>What a coordinate means</summary>
           <p>With one box for each entry every number has a single owner. In the rows that are learnt a word occupies all the coordinates and every coordinate serves all the words. The two manners are called local and distributed encoding (<a href="{{fonte:floreano}}">Floreano and Mattiussi, § 3.5</a>). It would be imprudent to read “animal” in the first coordinate and “barks” in the second. If the rows of the nouns and those of the verbs are rotated together the products stay the same, and with them all the predictions. The meaning lies in the relative positions, and these depend on the data and on the starting point.</p>
         </details>
         <p>By now the machine read the last two words of every dispatch, with rows it had found by itself. One evening the keeper wrote “i cani del vicino in fondo alla strada”, the neighbour’s dogs at the end of the street, and the telegraph broke off. In the window there remained “alla” and “strada”. Of the subject, which would have decided the verb, no trace was left. Widening the window meant adding knobs for every further word. The director asked whether the machine could not keep a note instead while it read.</p>
       </section>
+      {{teoria}}
       <section id="verifica">
         <h2>Exercises on the machine</h2>
         <div class="quiz" data-hint="Draw the four corners and mark those that are lit.">

@@ -20,7 +20,7 @@ assert.equal(
 );
 const { volumes } = await import('../assets/atlante/indice.js');
 const result = { volumes, chapters, choices, corpus, pages: Object.keys(pages), labs: {} };
-for (const id of units.flatMap((unit) => unit[4])) {
+for (const id of units.flatMap(([, labs]) => labs)) {
   const { name, question, intro, try: task, quiz } = lessons[id];
   const [prompt, answers, correct, reason] = quiz;
   for (const text of [name, question, intro, task, prompt, reason, ...answers]) {

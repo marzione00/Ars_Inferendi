@@ -5,7 +5,7 @@
       <h1>Dal testo<br><em>alla previsione</em></h1>
       <p class="ask">Gli annali di Mneme · Il registro dei dispacci</p>
       <p class="lead">Ogni sera il faro inviava un dispaccio. Il direttore voleva che una macchina ne anticipasse le parole, così da spedire meno cifre. Metà delle voci del registro vi compariva una volta sola, e il dispaccio seguente ne avrebbe portate di nuove.</p>
-      <div class="tools"><a class="button primary" href="#lettura">Inizia a leggere</a><a class="button" href="#laboratorio">Vai al laboratorio</a></div>
+      <div class="tools"><a class="button primary" href="#lettura">Inizia a leggere</a><a class="button" href="#teoria">La teoria in breve</a><a class="button" href="#laboratorio">Vai al laboratorio</a></div>
     </div>
     <figure class="clima">
       <img src="tavola.svg" width="640" height="286" alt="Accanto al torchio, le forme «abbaia» e «abbaiano» competono per lo spazio dopo «Il cane del vicino».">
@@ -25,6 +25,7 @@
           <a href="#tabella">Un indirizzo per ogni parola</a>
           <a href="#prova">Il dispaccio ricopiato</a>
           <a href="#costo">Il conto di un dispaccio</a>
+          <a href="#teoria">La teoria in breve</a>
           <a href="#verifica">Esercizi</a>
           <a href="../mathematica/">Mathematica</a>
           <a href="../glossario/">Glossario</a>
@@ -64,7 +65,7 @@
           <figcaption>Con nessuna, una, due e tre parole di contesto la probabilità di «abbaia» è 1/20, 1/4, 1/4 e 1/2. <a href="../#ngrammi">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:ngrammi}}
-        <details data-depth="2" open><summary>Una parola che vale un bit</summary>
+        <details id="parola-vale-bit" data-depth="2" open><summary>Una parola che vale un bit</summary>
           <div class="sheet"><table>
             <thead><tr><th scope="col">Parole visibili</th><th scope="col">Probabilità</th><th scope="col">Bit</th></tr></thead><tbody>
             <tr><th scope="row">Nessuna</th><td>1/20</td><td>4,322</td></tr>
@@ -74,7 +75,7 @@
             </tbody></table></div>
           <p>La terza parola fa risparmiare un bit. Il secondo bit resta da pagare. Sapere che si parla di un cane solo non dice se dorma.</p>
         </details>
-        <details data-depth="3"><summary>L’informazione portata dal soggetto</summary>
+        <details id="informazione-portata-soggetto" data-depth="3"><summary>L’informazione portata dal soggetto</summary>
           <p>Si estragga a caso una delle quattro righe e si indichi con <i>S</i> il soggetto e con <i>V</i> il verbo. Prima di leggere il soggetto i verbi equiprobabili sono quattro, dopo sono due.</p>
           <div class="eq">I(V; S) = H(V) − H(V ∣ S) = 2 − 1 = 1</div>
           <p>La simmetria del corpus fa coincidere il risparmio di ogni riga con quello medio, un bit. In generale una singola parola di contesto può anche rendere più sorprendente quella che segue. È la media, calcolata con le probabilità vere, a non essere mai negativa.</p>
@@ -90,7 +91,7 @@
         <p>Abbiamo messo alla prova la regola su un registro vero, le parole di sette capitoli di questo libro, i primi sei e quello che precede il presente, nell’edizione italiana. Sono 33.900, con 4.435 voci, delle quali 2.132 compaiono una volta. Mescolate le parole e presane la metà, la regola annuncia in media il 9,7% di parole nuove. Nell’altra metà se ne trova proprio il 9,7%. Sono medie di duecento mescolamenti, e nel singolo caso le due cifre differiscono di circa 0,3 punti.</p>
         {{figura:crescita}}
         <p>Rispettando l’ordine dei capitoli il risultato peggiora. I primi sei annunciano il 6,8% di parole nuove, l’ultimo dei sette ne contiene l’8,5%. La regola suppone che il registro e il seguito siano estratti dalla medesima urna, e un capitolo sulla lampada del faro ne apre un’altra. Anche il primo dispaccio della stagione delle tempeste avrebbe colto la macchina impreparata.</p>
-        <details data-depth="3"><summary>Le voci viste poche volte</summary>
+        <details id="voci-viste-poche" data-depth="3"><summary>Le voci viste poche volte</summary>
           <p>La stessa prova si può fare con le voci comparse due volte, tre volte e così via. Tolta una parola di queste, nel resto ne rimane una di meno. Alle voci viste <i>r</i> volte spetta nel complesso una probabilità proporzionale alle parole che appartengono a voci viste <i>r</i> + 1 volte, e a ciascuna un conteggio corretto.</p>
           <div class="eq">r* = (r + 1) nᵣ₊₁ / nᵣ</div>
           <div class="sheet"><table>
@@ -116,7 +117,7 @@
         {{nota:smoothing}}
         {{figura:quote}}
         <p>Il metodo tratta allo stesso modo tutti i contesti, e questo è il suo difetto. Dopo «del» si è letto quattro volte «vicino», e null’altro. Dopo «del vicino» si sono lette quattro parole diverse in quattro sere, e ogni sera ha portato una novità. Una riserva ragionevole dovrebbe essere piccola nel primo caso e grande nel secondo. Con una tacca per ognuna delle dieci voci del vocabolario accade il contrario. Alle voci mai viste in quel punto toccano 9/14 dopo «del» e 6/14 dopo «del vicino».</p>
-        <details data-depth="3"><summary>Mescolare contesto e registro</summary>
+        <details id="mescolare-contesto-registro" data-depth="3"><summary>Mescolare contesto e registro</summary>
           <p>Si può anche combinare la frequenza osservata nel contesto con quella dell’intero registro, dando alla seconda un peso λ.</p>
           <div class="eq">Q(w ∣ c) = (1 − λ) f(w ∣ c) + λ f(w)</div>
           <p>Con λ = 1/5, dopo «del vicino» la parola «abbaia» riceve 0,8 · 1/4 + 0,2 · 1/20 = 0,21, e costa 2,252 bit. Dopo «del» la parola «vicino» riceve 0,8 · 1 + 0,2 · 1/5 = 0,84, e costa 0,252 bit. Le voci note si sostengono così a vicenda, da un contesto all’altro. A quelle assenti dal registro serve ancora la riserva.</p>
@@ -150,7 +151,7 @@
           <figcaption>Le tre voci hanno le righe (1, 0), (1, 1) e (0, 1), scelte da noi. Una rete può trovarle durante l’addestramento. <a href="../#matrici">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:matrici}}
-        <details data-depth="2" open><summary>Il prodotto per esteso</summary>
+        <details id="prodotto-esteso" data-depth="2" open><summary>Il prodotto per esteso</summary>
           <p>Si pesa ogni riga della tabella E con il numero della casella corrispondente e si somma per colonne.</p>
           <div class="eq">(0, 1, 0) E = 0 · (1, 0) + 1 · (1, 1) + 0 · (0, 1) = (1, 1)</div>
           <p>Un vettore di tre numeri, moltiplicato per una tabella di tre righe e due colonne, ne restituisce uno di due.</p>
@@ -182,7 +183,7 @@
         </figure>
         {{nota:perplessita}}
         {{figura:spesa}}
-        <details data-depth="2" open><summary>Token e byte</summary>
+        <details id="token-byte" data-depth="2" open><summary>Token e byte</summary>
           <div class="sheet"><table>
             <thead><tr><th scope="col">Modello</th><th scope="col">Bit totali</th><th scope="col">Bit per token</th><th scope="col">Perplessità</th><th scope="col">Bit per byte</th></tr></thead><tbody>
             <tr><th scope="row">Unigramma</th><td>15,721</td><td>3,144</td><td>8,84</td><td>0,629</td></tr>
@@ -194,6 +195,7 @@
         <p>Il dispaccio esaminato era nel registro, e il conto vale come descrizione di ciò che si era già letto. Per una previsione serve la separazione della sezione precedente.</p>
         <p>Un’altra sera il guardiano scrisse che il cucciolo del vicino dormiva. Per la macchina «cucciolo» era una voce nuova, senza alcun rapporto con «cane», e tutto ciò che aveva imparato sui cani restava inutile. Le righe della tabella erano state scritte a mano. Se le avesse trovate la macchina, due voci con gli stessi vicini avrebbero potuto ricevere righe simili. È l’argomento del <a href="../strati/">prossimo capitolo</a>.</p>
       </section>
+      {{teoria}}
       <section id="verifica">
         <h2>Esercizi sul registro</h2>
         <div class="quiz" data-hint="Conta le parole fra il soggetto e il verbo, poi aggiungi quella da prevedere.">

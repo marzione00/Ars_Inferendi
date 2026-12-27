@@ -5,7 +5,7 @@
       <h1>Acting<br><em>to know</em></h1>
       <p class="ask">The Annals of Mneme · The tape to be found</p>
       <p class="lead">The expense of the search had been approved. It remained to understand why one sets out, and when it is better to stop searching.</p>
-      <div class="tools"><a class="button primary" href="#lettura">Start reading</a><a class="button" href="#umido">Open the lab</a></div>
+      <div class="tools"><a class="button primary" href="#lettura">Start reading</a><a class="button" href="#teoria">The theory in brief</a><a class="button" href="#umido">Open the lab</a></div>
     </div>
     <figure class="clima">
       <img src="tavola.svg" width="640" height="286" alt="A quay in the shape of a T with two depots at the ends and a register at the foot of the shorter arm.">
@@ -27,6 +27,7 @@
           <a href="#abitudine">The eighteenth morning</a>
           <a href="#limiti">The copyist who did not go out</a>
           <a href="#ritorno">An entry left blank</a>
+          <a href="#teoria">The theory in brief</a>
           <a href="#verifica">Exercises</a>
           <a href="../mathematica/">Mathematica</a>
           <a href="../glossario/">Glossary</a>
@@ -60,7 +61,7 @@
           <figcaption>The slider is the probability the keeper gives to damp. The last step shows the effect of the stove, the same for every belief. <a href="../#credenza">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:credenza}}
-        <details data-depth="2" open><summary>The two costs of the keeper</summary>
+        <details id="due-costi-guardiana" data-depth="2" open><summary>The two costs of the keeper</summary>
           <p>The probability of the lamp being lit is ½ · ¾ + ½ · ¼ = ½. With <i>q</i> = ½ the distance from the belief of Bayes is</p>
           <div class="eq">½ log₂(½ / ¾) + ½ log₂(½ / ¼) ≈ 0.208</div>
           <p>and the sum 1.208. With <i>q</i> = 1 the distance is log₂(4/3) ≈ 0.415.</p>
@@ -68,7 +69,7 @@
         <p>A change of belief brings the cost down to the surprise. To go lower one must change what is observed. The keeper lit the stove.</p>
         {{figura:stufa}}
         <p>Her task was to keep the room dry, and dry she expected to find it seven times out of eight. To read “damp” on the hygrometer cost her 3 bits, to read “dry” 0.193. The stove saved her 2.807. In active inference a preference is a prediction that one holds to. Perceiving corrects the belief, acting corrects the world, and the two movements reduce the same sum (§ 2.5).</p>
-        <details data-depth="3"><summary>Why it is called energy</summary>
+        <details id="chiama-energia" data-depth="3"><summary>Why it is called energy</summary>
           <p>The sum F can also be written in this way</p>
           <div class="eq">F = −E[log₂ P(o, s)] − H(Q) = KL(Q ∥ P(s)) + E[−log₂ P(o ∣ s)]</div>
           <p>In the first form the opening term takes the place of the mean energy of a body and the second that of its entropy, by the analogy met in the <a href="../informazione/#microstati">first chapter</a>. In the second one reads a price for the belief that had to be changed and one for the observation poorly explained. The equations are those of statistical physics. Here they describe the beliefs of an observer, and the authors warn against looking in them for the energy of the particles (box 3.2).</p>
@@ -89,7 +90,7 @@
           <figcaption>The slider is the error of the hygrometer. The error of the transcription stays at 10%. <a href="../#parete">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:parete}}
-        <details data-depth="2" open><summary>Two errors of ten per cent</summary>
+        <details id="due-errori-dieci" data-depth="2" open><summary>Two errors of ten per cent</summary>
           <p>The notebook disagrees with the air when only one of the two steps has gone wrong, with probability 2 · 0.1 · 0.9 = 0.18. The air is worth one bit, and of it there arrive</p>
           <div class="eq">1 − H₂(0.1) ≈ 0.531<br>1 − H₂(0.18) ≈ 0.320</div>
         </details>
@@ -112,12 +113,12 @@
           <figcaption>The damp always comes in one night in seven. What changes is how promptly it is driven out. <a href="../#omeostasi">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:omeostasi}}
-        <details data-depth="2"><summary>From one night in seven to one morning in eight</summary>
+        <details id="notte-sette-mattina" data-depth="2"><summary>From one night in seven to one morning in eight</summary>
           <p>Let <i>r</i> be the probability that a damp room is dry the next morning. In the long run arrivals and departures balance, and the frequency <i>u</i> of the damp mornings satisfies</p>
           <div class="eq">(1 − u) · 1/7 = u · r<br>u = 1 / (1 + 7r)</div>
           <p>With <i>r</i> = 1/7 the damp mornings are 1/2, with <i>r</i> = 4/7 they are 1/5, with <i>r</i> = 1 they are 1/8.</p>
         </details>
-        <details data-depth="3"><summary>A calm that has to be paid for</summary>
+        <details id="quiete-paga" data-depth="3"><summary>A calm that has to be paid for</summary>
           <p>The order of the room does not contradict the second law. The wood that is burnt gives up heat to the outside, and the <a href="../informazione/#microstati">entropy</a> missing from the keeper’s readings is more than made up for by that produced outside. A system of this kind lives by a continual exchange, far from equilibrium, and on the day the wood runs out it goes back to one half damp mornings.</p>
           <p>To reduce mean surprise and to reduce entropy are two distinct ends, as the authors also warn (note 2 to ch. 3). The first depends on what one expects, the second only on what happens.</p>
         </details>
@@ -148,12 +149,12 @@
         {{nota:indizio}}
         {{figura:trequarti}}
         <p>The change comes at three quarters. Below it is better to inquire, above to go. The number is the same as the <a href="../assistente/#soglia">threshold for keeping silent</a>, and the coincidence depends on the costs chosen in the two cases.</p>
-        <details data-depth="2" open><summary>The calculation of the threshold</summary>
+        <details id="conto-soglia" data-depth="2" open><summary>The calculation of the threshold</summary>
           <p>With probability <i>b</i> the east yields 3 + 3 bits, otherwise −3 − 3. The register yields 0 + 3. Both ways teach H₂(<i>b</i>), which is taken from the two sides.</p>
           <div class="eq">6 (2b − 1) = 3 ⇔ b = 3/4</div>
         </details>
         <p>The clerk noticed what had vanished. The depot and the register teach the same amount, the information cancels out and the preference decides. A messenger without curiosity, provided she thought of the second stage, would have made the same choice every morning. The maze proves that it is useful to inquire. Whether bits are worth anything in themselves it does not say.</p>
-        <details data-depth="3"><summary>Plans decided at the start</summary>
+        <details id="piani-decisi-partenza" data-depth="3"><summary>Plans decided at the start</summary>
           <p>Our messenger chooses the second stage after reading the register. In the 2016 article whole sequences are assessed, fixed before moving, and the mean preference of “register and then east” is zero, as is that of “east and then east”. When the calculation is done again with their numbers, food at 98% and preferences of 3 and −3 nats, the register prevails by 0.141 bits. That is what the information of the depot lacks, because of the two cases in a hundred in which the food is not where it should be.</p>
           <p>When the plans are fixed at the start curiosity is therefore necessary. With a plan that waits for the news it is so no longer.</p>
         </details>
@@ -174,7 +175,7 @@
         {{figura:distrazione}}
         <p>With a page worth 3 bits the curious messenger opens the almanac, 5.907 against 4, and then chooses a depot blindly. The other opens the register. To recall the first to her errand a page must exceed 4.907 bits, that is, she must expect it more than thirty times as much as a neutral stage.</p>
         <p>Which of the two is right depends on what is known of the question. If it has already been asked, a document is worth as much as the decision it allows one to change, and the almanac is worth nothing (<a href="{{fonte:mackay}}">MacKay, ch. 36</a>). An archive, however, gathers documents for questions that nobody has yet asked. In that case a reserve in favour of bits, whatever they are, may be prudent. How much it should weigh is decided by whoever builds the model, when the unit of the preferences is fixed.</p>
-        <details data-depth="3"><summary>News or noise</summary>
+        <details id="notizia-o-rumore" data-depth="3"><summary>News or noise</summary>
           <p>The expected information is calculated with respect to the states contained in the model.</p>
           <div class="eq">I(S; O) = H(O) − H(O ∣ S)</div>
           <p>If the date of the rain is placed among the states, the almanac carries 4.907 bits and its ambiguity is zero. If it is left out, the same page is as unpredictable as before and all its entropy becomes ambiguity. In the eyes of that messenger the almanac is a die. Curiosity follows the boundaries of what one has decided to want to know.</p>
@@ -195,7 +196,7 @@
         {{nota:abitudine}}
         {{figura:ritardo}}
         <p>Every three mornings beyond the sixteenth cost a wasted journey. In the article, where the choice follows richer rules, after thirty-two equal trials the errors are four. The messenger was applying with exactness a count in which the past weighs as much as the present.</p>
-        <details data-depth="2"><summary>Three mornings for a journey</summary>
+        <details id="tre-mattine-viaggio" data-depth="2"><summary>Three mornings for a journey</summary>
           <p>After <i>n</i> mornings to the east and <i>k</i> to the west the register becomes the better choice again when the confidence does not exceed three quarters.</p>
           <div class="eq">(8 + n) / (16 + n + k) ≤ 3/4 ⇔ k ≥ (n − 16) / 3</div>
           <p>With <i>n</i> = 32 one has <i>k</i> ≥ 5.33, and the journeys are six.</p>
@@ -217,6 +218,7 @@
         <p>The clerk reopened the account of the delegates. With the summary alone the date cost 4.907 bits, with the tape nothing more. The hour of searching had been well spent, because a question was waiting for an answer. The tape, however, had been engraved and kept a long time before, by someone who could not know whether the question would ever come.</p>
         <p>Beside the expense he wrote two entries. The first said “for answering”, and bore the figure of one hour. The second said “for knowing”. The clerk thought about it for a long time, and left the figure blank.</p>
       </section>
+      {{teoria}}
       <section id="verifica">
         <h2>Exercises on the messenger</h2>
         <div class="quiz" data-hint="Which of the two costs depends on the belief?">

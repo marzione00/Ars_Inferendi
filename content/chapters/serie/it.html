@@ -5,7 +5,7 @@
       <h1>Il passato<br><em>di una misura</em></h1>
       <p class="ask">Gli annali di Mneme · La cisterna di Helion-9</p>
       <p class="lead">Le schede erano state divise e raggruppate senza guardarne la data. Il livello di una cisterna, letto ogni mattina, non sopporta lo stesso trattamento.</p>
-      <div class="tools"><a class="button primary" href="#lettura">Inizia a leggere</a><a class="button" href="#cisterna">Vai al laboratorio</a></div>
+      <div class="tools"><a class="button primary" href="#lettura">Inizia a leggere</a><a class="button" href="#teoria">La teoria in breve</a><a class="button" href="#cisterna">Vai al laboratorio</a></div>
     </div>
     <figure class="clima">
       <img src="tavola.svg" width="640" height="286" alt="Una cisterna in sezione con il galleggiante collegato alla valvola, e accanto un registro con le letture dei giorni.">
@@ -26,6 +26,7 @@
           <a href="#frazione">Una differenza a metà</a>
           <a href="#orizzonte">Fin dove si vede</a>
           <a href="#salto">La fine del 1898</a>
+          <a href="#teoria">La teoria in breve</a>
           <a href="#verifica">Esercizi</a>
           <a href="../mathematica/">Mathematica</a>
           <a href="../glossario/">Glossario</a>
@@ -59,7 +60,7 @@
           <figcaption>I prelievi sono sempre gli stessi. Cambia soltanto la parte dello scarto che la valvola lascia passare. <a href="../#ieri">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:ieri}}
-        <details data-depth="2" open><summary>Da dove viene 1,5625</summary>
+        <details id="divisore-1-5625" data-depth="2" open><summary>Da dove viene 1,5625</summary>
           <p>Lo scarto di ieri e i prelievi di oggi sono indipendenti, e le varianze si sommano. Se la serie dura da tempo la varianza v non cambia più.</p>
           <div class="eq">v = 0,36 v + 1<br>v = 1 / 0,64 = 1,5625</div>
           <p>Il risparmio è ½ log₂ 1,5625 = log₂ 1,25.</p>
@@ -71,7 +72,7 @@
         <p>Il registro dei prelievi mostrava un legame di altra natura. Chi attingeva dopo il tramonto veniva segnato la mattina seguente, e ogni riga conteneva i prelievi del giorno più la metà di quelli del giorno prima. Il contabile calcolò le correlazioni. A un giorno di distanza trovò 0,4, a due giorni zero.</p>
         {{figura:correlogrammi}}
         <p>Una serie composta con gli scarti di oggi e degli ultimi giorni si chiama <strong>media mobile</strong>. La sua memoria finisce di colpo quando finisce il ritardo. Il grafico delle correlazioni secondo la distanza, detto correlogramma, distingue i due casi. Se si attenua a poco a poco suggerisce una valvola, se si interrompe suggerisce un ritardo.</p>
-        <details data-depth="3"><summary>Ritrovare i prelievi</summary>
+        <details id="ritrovare-prelievi" data-depth="3"><summary>Ritrovare i prelievi</summary>
           <p>Con θ = 0,5 la correlazione a un giorno è θ/(1 + θ²) = 0,4. Con θ = 2 si ottiene lo stesso numero, e il correlogramma non può scegliere. La scelta viene dall’uso. Per ricavare il prelievo di oggi si sottrae metà di quello di ieri, che a sua volta va ricavato allo stesso modo.</p>
           <div class="eq">eₜ = xₜ − 0,5 xₜ₋₁ + 0,25 xₜ₋₂ − 0,125 xₜ₋₃ + …</div>
           <p>I pesi si riducono, e un registro cominciato tardi basta. Con θ = 2 sarebbero −2, 4, −8, e ogni ignoranza iniziale crescerebbe senza limite. Si preferisce perciò la forma <strong>invertibile</strong>. Lo stesso calcolo mostra che una media mobile equivale a un modello autoregressivo con infiniti termini, sempre più deboli.</p>
@@ -94,7 +95,7 @@
         <p>Sottrarre a ogni misura la precedente è una <strong>differenza</strong>. La serie dei livelli si ottiene poi sommando le variazioni, e per questo si dice integrata. George Box e Gwilym Jenkins raccolsero nel 1970 i tre ingredienti in un solo modello, che ha preso il nome di <strong>ARIMA</strong> (<a href="{{fonte:boxJenkins}}">Box e Jenkins</a>). Il simbolo B sta per «la misura precedente».</p>
         <div class="formula-box"><div class="eq">(<button type="button" data-term="Parte autoregressiva di ordine p. Quanto resta delle misure precedenti.">1 − φB</button>) (<button type="button" data-term="Differenza, ripetuta d volte. Per una valvola bloccata d = 1.">1 − B</button>)ᵈ xₜ = (<button type="button" data-term="Parte di media mobile di ordine q. Quanto resta degli scarti precedenti.">1 + θB</button>) eₜ</div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
         <p>I tre numeri p, d e q dicono quante misure, quante differenze e quanti scarti si usano. La cisterna funzionante è un modello (1, 0, 0), il registro un (0, 0, 1), la cisterna bloccata un (0, 1, 0). Box e Jenkins proponevano di sceglierli guardando i correlogrammi, stimare i pesi e controllare infine che nei residui non fosse rimasto alcun legame.</p>
-        <details data-depth="2" open><summary>Quanto costa una differenza di troppo</summary>
+        <details id="costa-differenza-troppo" data-depth="2" open><summary>Quanto costa una differenza di troppo</summary>
           <p>Si misuri la spesa in più, in bit per lettura, rispetto a chi conosca il modello esatto.</p>
           <div class="sheet"><table>
             <thead><tr><th scope="col">Cisterna</th><th scope="col">Con la media</th><th scope="col">Con la differenza</th></tr></thead><tbody>
@@ -113,12 +114,12 @@
         {{figura:ordini}}
         <p>Il conto più basso è di 1.037 bit, con due anni. Yule era giunto alla stessa conclusione per un’altra strada. Aggiungendo altri termini l’errore quasi non si muoveva, e considerò quel calcolo tempo perduto (pp. 286–288).</p>
         <p>Gli ottantaquattro anni dal 1925 al 2008 permettono una prova che Yule non poteva fare. Con i pesi fissati sul passato l’errore tipico è di 20,8 macchie se si usano due anni, di 29,8 se se ne usa uno. È più alto dei 15,3 di partenza, perché i massimi del Novecento sono stati i più alti della serie. Il terzo anno e il quarto lo portano a 20,6 e a 20,5.</p>
-        <details data-depth="2"><summary>Il pendolo nascosto nei due pesi</summary>
+        <details id="pendolo-nascosto-nei" data-depth="2"><summary>Il pendolo nascosto nei due pesi</summary>
           <p>Senza nuovi colpi la serie xₜ = a xₜ₋₁ + b xₜ₋₂ con b negativo oscilla. Ogni anno l’ampiezza si riduce del fattore √−b, e il periodo T soddisfa</p>
           <div class="eq">cos(2π / T) = a / (2√−b)</div>
           <p>Con a = 1,336 e b = −0,650 il fattore è 0,806 e T = 10,57. Lasciato a sé il ciclo si spegnerebbe in pochi periodi. Sono gli scarti nuovi, i piselli, a tenerlo vivo.</p>
         </details>
-        <details data-depth="2"><summary>Le stagioni</summary>
+        <details id="conto-stagioni" data-depth="2"><summary>Le stagioni</summary>
           <p>Quando il legame più forte è con lo stesso mese dell’anno prima, si sottrae quello invece del mese precedente. L’operazione si scrive 1 − B¹², e può accompagnare la differenza ordinaria. Il modello ARIMA stagionale tiene insieme i due legami, quello con il mese precedente e quello con lo stesso mese dell’anno prima, e per ciascuno può bastare un peso.</p>
         </details>
       </section>
@@ -146,7 +147,7 @@
         </figure>
         {{nota:frazione}}
         <p>L’ultimo passo del laboratorio ha una conseguenza pratica. Con d = 0,4 la media di cento misure è incerta quanto quella di 2,7 misure indipendenti. Chi dichiarasse l’errore consueto, diviso per la radice di cento, si attribuirebbe una precisione sei volte superiore a quella reale.</p>
-        <details data-depth="3"><summary>I pesi della differenza frazionaria</summary>
+        <details id="pesi-differenza-frazionaria" data-depth="3"><summary>I pesi della differenza frazionaria</summary>
           <p>Ogni peso si ricava dal precedente, e le correlazioni seguono una regola simile.</p>
           <div class="eq">w₀ = 1 &nbsp; &nbsp; wₖ = wₖ₋₁ (k − 1 − d) / k<br>ρₖ = ρₖ₋₁ (k − 1 + d) / (k − d)</div>
           <p>Con d = 1 il secondo peso è zero, e così tutti i seguenti. Con d = 0,4 la prima correlazione è 0,4/0,6. Per d fra zero e un mezzo la varianza della serie resta finita. Oltre un mezzo si ritorna a un livello che non ha più un segno.</p>
@@ -167,7 +168,7 @@
         <p>Per giudicare il modello il contabile volle nascondere alcuni giorni del registro e provare a ritrovarli. Ne coprì dieci a caso, come si fa con le <a href="../apprendimento/#prova">schede tenute da parte</a>, e l’errore gli parve molto piccolo.</p>
         {{figura:ammanchi}}
         <p>Un giorno coperto fra due scoperti è più facile da indovinare, perché anche il giorno dopo ne porta la traccia. L’errore tipico scende da 1 a 0,857, e chi userà il modello quel domani non lo avrà. Una serie si prova soltanto in avanti, tenendo per ultimi gli anni più recenti.</p>
-        <details data-depth="3"><summary>Il giorno fra due giorni</summary>
+        <details id="giorno-due-giorni" data-depth="3"><summary>Il giorno fra due giorni</summary>
           <p>Noti ieri e domani, il valore più probabile di oggi è una frazione della loro somma, e la varianza che resta è minore di quella dei prelievi.</p>
           <div class="eq">xₜ ≈ φ (xₜ₋₁ + xₜ₊₁) / (1 + φ²)<br>varianza = 1 / (1 + φ²) = 1 / 1,36 ≈ 0,735</div>
           <p>Il vantaggio illusorio è di ½ log₂ 1,36 ≈ 0,222 bit per ogni giorno coperto.</p>
@@ -179,11 +180,12 @@
         {{figura:portate}}
         <p>Fino al 1898 la portata media era stata di 1.098, in seguito fu di 850. Il cambiamento è noto da tempo, e George Cobb ne studiò la data in un articolo del 1978 (<a href="{{fonte:cobb1978}}">Cobb</a>). Se a ciascun periodo si sottrae la propria media, le correlazioni a uno, due e tre anni passano da 0,50, 0,38 e 0,33 a 0,16, −0,01 e −0,07. La capienza richiesta scende da 4.995 a 1.217, l’esponente da 0,87 a 0,58.</p>
         <p>Un solo gradino basta dunque a imitare una memoria di cento anni. L’avvertimento accompagna la scoperta di Hurst fin dagli anni Settanta, e per molte serie la questione rimane aperta. Una dipendenza che si estende per secoli e un livello che cambia di rado lasciano nei correlogrammi tracce quasi uguali.</p>
-        <details data-depth="2"><summary>Il gradino in bit</summary>
+        <details id="gradino-bit" data-depth="2"><summary>Il gradino in bit</summary>
           <p>Le cento portate costano 918,9 bit al modello FARIMA e 902,9 a chi conosca il gradino. Occorre aggiungere la descrizione. L’uno e l’altro hanno tre numeri, che insieme costano circa 10 bit, e il gradino richiede in più la data, log₂ 99 ≈ 6,6. I totali sono 928,9 e 919,5. Il gradino resta la spiegazione più breve, purché lo si sia visto.</p>
         </details>
         <p>Nel registro di Assuan nessuno aveva annotato che qualcosa era cambiato. Una mano che copia ogni anno una portata non sa in quale regime si trovi il fiume. Il contabile dovette supporre uno stato che nessuno aveva osservato, e che si potesse riconoscere soltanto dalle sue conseguenze. Se ne occupa il <a href="../catena/">prossimo capitolo</a>.</p>
       </section>
+      {{teoria}}
       <section id="verifica">
         <h2>Esercizi sulla cisterna</h2>
         <div class="quiz" data-hint="Moltiplica due volte per la parte che resta.">

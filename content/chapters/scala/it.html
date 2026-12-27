@@ -5,7 +5,7 @@
       <h1>Alla scala<br><em>degli LLM</em></h1>
       <p class="ask">Gli annali di Mneme · Il conto dei depositi</p>
       <p class="lead">Prima di concedere una macchina quattrocento volte più grande, il Consiglio volle un preventivo. L’officina scoprì che una parte dello spazio dipendeva dalla macchina e l’altra da quanto a lungo le si parlava.</p>
-      <div class="tools"><a class="button primary" href="#lettura">Inizia a leggere</a><a class="button" href="#laboratorio">Vai al laboratorio</a></div>
+      <div class="tools"><a class="button primary" href="#lettura">Inizia a leggere</a><a class="button" href="#teoria">La teoria in breve</a><a class="button" href="#laboratorio">Vai al laboratorio</a></div>
     </div>
     <figure class="clima">
       <img src="tavola.svg" width="640" height="286" alt="Un processore è collegato a due banchi di memoria, K per le chiavi e V per i valori. I due banchi conservano chiavi e valori per ogni posizione già elaborata.">
@@ -25,6 +25,7 @@
           <a href="#esperti">Gli scrivani di turno</a>
           <a href="#precisione">La tacca più vicina</a>
           {{indice-misure}}
+          <a href="#teoria">La teoria in breve</a>
           <a href="#verifica">Esercizi</a>
           <a href="../mathematica/">Mathematica</a>
           <a href="../glossario/">Glossario</a>
@@ -50,7 +51,7 @@
         <p>Il capo officina propose un lessico di 4.096 voci, vettori di 256 coordinate e otto blocchi. La tabella delle parole ha una riga per voce e una colonna per coordinata, cioè 1.048.576 caselle. Serve tanto all’ingresso quanto all’uscita, con un risparmio rispetto al piccolo GPT, che ne aveva due. In ogni blocco vi sono quattro tabelle quadrate per l’attenzione e due rettangolari per la rete interna, che qui allarga il vettore di quattro volte.</p>
         <div class="formula-box"><div class="eq"><button type="button" data-term="Numero approssimativo dei pesi.">N</button> ≈ <button type="button" data-term="Una tabella con V voci e d coordinate, comune all’ingresso e all’uscita.">V d</button> + <button type="button" data-term="Numero dei blocchi.">L</button> · <button type="button" data-term="Quattro tabelle quadrate per l’attenzione e due rettangolari, pari ad altre otto, per la rete interna.">12 d²</button></div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
         {{figura:preventivo}}
-        <details data-depth="2" open><summary>Il preventivo per otto blocchi</summary>
+        <details id="preventivo-otto-blocchi" data-depth="2" open><summary>Il preventivo per otto blocchi</summary>
           <div class="sheet"><table>
             <thead><tr><th scope="col">Parte</th><th scope="col">Pesi</th><th scope="col">Spazio a 16 bit</th></tr></thead><tbody>
             <tr><th scope="row">Tabella delle parole</th><td>1.048.576</td><td>2 MiB</td></tr>
@@ -67,7 +68,7 @@
           <figcaption>Il termine dei blocchi cresce con il quadrato della larghezza, quello delle parole in proporzione. <a href="../#dimensioni">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:dimensioni}}
-        <details data-depth="3"><summary>Il fattore sei</summary>
+        <details id="fattore-sei" data-depth="3"><summary>Il fattore sei</summary>
           <p>Per ogni peso di una grande tabella la lettura di un token richiede una moltiplicazione e un’addizione. Nel ritorno se ne fanno altrettante per la pendenza dei pesi e altrettante per quella da consegnare allo strato precedente. Con P token letti in tutto, comprese le ripetizioni, si ha circa</p>
           <div class="eq">C ≈ 6 N P</div>
           <p>operazioni (<a href="{{fonte:arxiv2001_08361}}">Kaplan e altri, 2020</a>). Per il preventivo e cento milioni di token sono 4,4 milioni di miliardi. Sono esclusi i confronti fra posizioni, che con testi lunghi pesano molto.</p>
@@ -85,7 +86,7 @@
           <figcaption>A tre posti di distanza il prodotto è zero, a sei vale −1. Lo spostamento comune non lo cambia. <a href="../#rope">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:rope}}
-        <details data-depth="3"><summary>La sola distanza</summary>
+        <details id="conto-distanza" data-depth="3"><summary>La sola distanza</summary>
           <p>Sia R(a) la rotazione di un angolo <i>a</i>. La sua trasposta è la rotazione inversa, e due rotazioni successive sommano gli angoli.</p>
           <div class="eq">(R(iθ) q)ᵀ R(jθ) k = qᵀ R((j − i)θ) k</div>
           <p>Nel prodotto compare soltanto <i>j</i> − <i>i</i>. L’identità non promette buone previsioni a distanze che l’addestramento non ha mai mostrato.</p>
@@ -103,7 +104,7 @@
           <figcaption>Le due vie danno gli stessi 26 punteggi. Il piccolo GPT conserva 256 byte per ogni posizione, se i numeri si scrivono a 16 bit. <a href="../#cache">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:cache}}
-        <details data-depth="2" open><summary>I byte di una posizione</summary>
+        <details id="byte-posizione" data-depth="2" open><summary>I byte di una posizione</summary>
           <p>Ogni posizione lascia una chiave e un valore in ciascuna testa di ciascun blocco. Con 16 coordinate, due teste, due blocchi e due byte per numero si ha</p>
           <div class="eq">2 · 16 · 2 · 2 · 2 = 256</div>
           <p>byte. Per il modello del preventivo i byte sono 2 · 256 · 8 · 2 = 8.192, cioè 8 KiB per posizione. Dopo 1.792 posizioni la conversazione occupa quanto i pesi.</p>
@@ -142,7 +143,7 @@
         <h2>La tacca più vicina</h2>
         <p>Restavano le cifre dei pesi. Se un righello ha una tacca ogni decimo, una lunghezza di 0,23 si registra come 0,2. La <strong>quantizzazione</strong> fa lo stesso con una tabella. Si cerca il peso più grande in valore assoluto, lo si fa coincidere con l’ultima tacca e si scrive per ogni altro peso il numero intero della tacca più vicina.</p>
         {{figura:griglia}}
-        <details data-depth="2" open><summary>Una griglia a quattro cifre</summary>
+        <details id="griglia-quattro-cifre" data-depth="2" open><summary>Una griglia a quattro cifre</summary>
           <p>Con quattro cifre binarie si usano i quindici interi da −7 a 7. Se il peso maggiore è 0,7, le tacche distano 0,7/7 = 0,1. Il peso 0,23 diventa l’intero 2. Cento pesi occupano 400 bit, più i 32 della scala.</p>
           <p>Un solo peso molto grande allarga le tacche per tutti. Per questo si preferiscono molte scale, una per gruppo di pesi, e si paga lo spazio per scriverle.</p>
         </details>
@@ -165,6 +166,7 @@
         <p>La grande macchina fu costruita e lesse tutti i registri dell’anello. Sapeva continuare qualunque frase. Il primo giorno in cui la si mise a disposizione del pubblico, un visitatore le chiese a che ora aprisse la sala di lettura. Essa continuò la domanda con altre due domande, nello stile dei verbali del Consiglio.</p>
       </section>
       {{misure}}
+      {{teoria}}
       <section id="verifica">
         <h2>Esercizi sul preventivo</h2>
         <div class="quiz" data-hint="Raddoppiano le righe e raddoppiano le colonne.">
