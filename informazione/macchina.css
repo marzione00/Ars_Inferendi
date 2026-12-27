@@ -333,7 +333,7 @@
 #penalty {
   color: var(--soft);
 }
-/* Confronto col modello del capitolo 12. */
+/* Confronto con il piccolo GPT. */
 .choice-text {
   display: flex;
   flex-wrap: wrap;

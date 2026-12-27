@@ -1,4 +1,4 @@
-// Disegni dei capitoli 6–10.
+// Disegni dei capitoli su alberi, reti, testo e memoria.
 import { entropy } from '../../assets/common/informazione.js';
 import { wheel } from '../figure/incisione.mjs';
 import {
@@ -11,8 +11,8 @@ import {
   dim,
   rust,
   t,
-  series,
-  list,
+  repeat,
+  range,
   num,
   say,
   dashed,
@@ -27,19 +27,10 @@ import {
   network,
   tag,
   legend,
+  edge,
+  comma,
 } from './forme.mjs';
 const lg = Math.log2;
-const comma = (s) => s.replaceAll(',', t(',', '.'));
-const edge = (p, a, b, c = copper, w = 2, extra = '') =>
-  p.wire(
-    [
-      [...a, 6],
-      [...b, 6],
-    ],
-    c,
-    w,
-    extra,
-  );
 const softmax = (z, T = 1) => {
   const e = z.map((v) => Math.exp(v / T)),
     s = e.reduce((a, b) => a + b);
@@ -280,7 +271,7 @@ export const nets = {
         q = plane(286, 138);
       const last = q.at((k - 1.5) * 38, 0, 20);
       return (
-        board([list(4, (j) => (j <= k ? s[j] : ''))], {
+        board([range(4, (j) => (j <= k ? s[j] : ''))], {
           p: q,
           cell: 38,
           tone: (i, j, v) => (j > k ? 'dark' : v ? 'cyan' : 'wood'),
@@ -455,8 +446,8 @@ export const language = {
   perplessita: {
     art: () =>
       columns(
-        list(4, () => 0.25),
-        { values: list(4, () => '¼'), gap: 60, w: 36, h: 64, y: 168 },
+        range(4, () => 0.25),
+        { values: range(4, () => '¼'), gap: 60, w: 36, h: 64, y: 168 },
       ) + tag(352, 54, 'L = 2 → PPL = 4', amber),
   },
   'good-turing': {
@@ -468,7 +459,7 @@ export const language = {
         once = c.map((w) => c.filter((v) => v === w).length === 1);
       return (
         board(
-          list(4, (i) => list(5, (j) => Number(once[i * 5 + j]))),
+          range(4, (i) => range(5, (j) => Number(once[i * 5 + j]))),
           {
             cell: 42,
             y: 138,
@@ -535,7 +526,7 @@ export const layers = {
         }) +
         arrow([176, 128], [216, 148], copper, 3) +
         slab(B, 96, 96, 'board', 0) +
-        series(4, (i) => {
+        repeat(4, (i) => {
           const x = (i % 2) * 42 - 21,
             y = Math.floor(i / 2) * 42 - 21,
             a = [0.4, 2.1, 3.6, 5.2][i];
@@ -751,7 +742,7 @@ export const recalled = (() => {
 })();
 const grid = (s, base) =>
   board(
-    list(5, (i) => s.slice(5 * i, 5 * i + 5)),
+    range(5, (i) => s.slice(5 * i, 5 * i + 5)),
     {
       cell: 36,
       y: 140,
@@ -834,7 +825,7 @@ export const memories = {
       ],
     ],
     art: (k) => {
-      const g = list(7, (i) => (k ? 1.6 : 0.6) ** i);
+      const g = range(7, (i) => (k ? 1.6 : 0.6) ** i);
       return (
         columns(g, {
           values: g.map((v) => num(v, v < 1 ? 2 : 1)),

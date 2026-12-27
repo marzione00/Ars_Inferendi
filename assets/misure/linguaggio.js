@@ -1,21 +1,9 @@
 import { closingQuote, localize as t, openingQuote } from '../i18n/locale.js';
-import {
-  D,
-  K,
-  H,
-  V,
-  run,
-  tokens,
-  vocab,
-  series,
-  sum,
-  bits,
-  softmax,
-  test,
-} from '../percorso/decoder.js';
+import { D, K, H, V, run, tokens, vocab, bits, softmax, test } from '../percorso/decoder.js';
 import { w, choices, best, rank } from '../percorso/modello.js';
 import { text, rect, line, dot, row, bars, grid, flow, fmt, G, C, M } from '../percorso/grafica.js';
 import { step, param, entropy, bit, kl } from './strumenti.js';
+import { range, sum } from '../common/numeri.js';
 
 const prefixes = choices.slice(0, test.length);
 const names = (ids) => ids.map((i) => vocab[i]);
@@ -46,7 +34,7 @@ function examine(i, { unit = 0, gain = 0 } = {}) {
     alpha = att[last];
   const scores = ids.map(
     (_, j) =>
-      sum(series(K, (u) => block.q[last * D + col + u] * block.k[j * D + col + u])) / Math.sqrt(K),
+      sum(range(K, (u) => block.q[last * D + col + u] * block.k[j * D + col + u])) / Math.sqrt(K),
   );
   const contributions = alpha.map((p, j) => p * block.v[j * D + col]);
   const attH = entropy(alpha),
@@ -69,7 +57,7 @@ function examine(i, { unit = 0, gain = 0 } = {}) {
         'Each row asks a question. Columns are positions that could answer. The first symbol starts the sentence. Crosses block future positions. Follow the last row.',
       ),
       grid(
-        att.map((r) => series(ids.length, (k) => r[k] ?? null)),
+        att.map((r) => range(ids.length, (k) => r[k] ?? null)),
         labels,
         last,
         'B' + (layer + 1) + ' · H' + (head + 1),
@@ -163,7 +151,7 @@ export const ablation = {
   params: [
     {
       ...param('unit', t('Circuito', 'Circuit'), 3, 0),
-      labels: series(
+      labels: range(
         4,
         (i) =>
           t('Blocco ', 'Block ') +

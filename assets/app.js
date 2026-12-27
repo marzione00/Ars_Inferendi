@@ -41,7 +41,8 @@ function home() {
        `<li>${icon(i)}<div><h2><a href="#${u[4][0]}">${u[1]}</a></h2><p class="use">${u[2]}</p><p>${u[3]}</p></div>${preview(i)}</li>`,
    )
    .join('')}</ol>
- <section class="pathway"><a href="#percorso"><img loading="lazy" src="gpt/tavola.svg" alt="" width="640" height="286"><div><span class="eyebrow">${copy.labs1556}</span><h2>${copy.fromWordsToLlms}</h2><p>${copy.followTheSubjectOfASentence}</p><strong>${copy.exploreTheSevenStages}</strong></div></a></section>
+ <section class="pathway"><a href="serie/"><img loading="lazy" src="rotta/tavola.svg" alt="" width="640" height="286"><div><span class="eyebrow">${copy.labs1526}</span><h2>${copy.measurementsInTime}</h2><p>${copy.followACisternATapeAndAShuttle}</p><strong>${copy.openTheThreeChapters}</strong></div></a></section>
+ <section class="pathway"><a href="#percorso"><img loading="lazy" src="gpt/tavola.svg" alt="" width="640" height="286"><div><span class="eyebrow">${copy.labs2768}</span><h2>${copy.fromWordsToLlms}</h2><p>${copy.followTheSubjectOfASentence}</p><strong>${copy.exploreTheSevenStages}</strong></div></a></section>
  <section class="machine-path">${icon(6)}<div><h2><a href="#guida">${copy.theFoundations}</a></h2><p>${copy.fourteenExperimentsEachWithADiagram}</p>
  <ul class="open-in">${ids
    .slice(0, 14)
@@ -57,22 +58,24 @@ function home() {
    .join('')}</ul></div></section>
  <p class="note">${copy.yourProgressStaysInThisBrowser} <a href="#fonti">${copy.referencesAndFurtherReading}</a></p>`;
 }
-// Il percorso LLM va dal capitolo 08 al 14. L’ultimo capitolo chiude il libro.
-const track = (i) => i > 6 && i < 14;
+// Le misure nel tempo occupano i capitoli 07–09, il percorso LLM va dall’11 al 17. L’ultimo
+// capitolo chiude il libro.
+const timed = (i) => i > 5 && i < 9,
+  track = (i) => i > 9 && i < 17;
 function book(advanced = false) {
-  const questions = [
-    copy.howManyBitsIsARainy,
-    copy.relayInquiry,
-    copy.doTwelveSignalsAlwaysTakeTwelve,
-    copy.canYouTrustAWarningLight,
-    copy.howDoesANumberLearnFrom,
-    copy.doTwoDistinctClustersMakeGood,
-    copy.howDoesAnErrorReachThe,
-  ];
+  const questions = {
+    informazione: copy.howManyBitsIsARainy,
+    inferenza: copy.relayInquiry,
+    compressione: copy.doTwelveSignalsAlwaysTakeTwelve,
+    comunicazione: copy.canYouTrustAWarningLight,
+    apprendimento: copy.howDoesANumberLearnFrom,
+    strutture: copy.doTwoDistinctClustersMakeGood,
+    generazione: copy.howDoesAnErrorReachThe,
+  };
   main.className = 'page book';
   main.innerHTML = `<div class="crumb"><a href="#inizio">${copy.allLabs}</a><span>/</span>${copy.theInteractiveBook}</div>
  <h1>${advanced ? copy.fromWordsToLlms : copy.fromShannonToLlms}</h1>
- <p class="lead">${advanced ? copy.sevenStagesFromLab15To : copy.fifteenIllustratedChapters} ${copy.followTheStoryExploreTheCalculations}</p>
+ <p class="lead">${advanced ? copy.sevenStagesFromLab27To : copy.eighteenIllustratedChapters} ${copy.followTheStoryExploreTheCalculations}</p>
  <div class="tools map-links">${toolsLink}<a class="button" href="macchina/">${copy.theInferenceMachine}</a><a class="button" href="${advanced ? '#libro' : '#percorso'}">${advanced ? copy.backToAllChapters : copy.exploreTheLlmTrack}</a><a class="button primary" href="gpt/#banco">${copy.tryTheTinyGpt}</a></div>
  <ol class="shelf">${chapters
    .map(({ path, title, labs, question }, i) =>
@@ -81,7 +84,7 @@ function book(advanced = false) {
        : `<li>
  <a href="${path}/" class="chapter-link">
  <img loading="lazy" src="${path}/${i ? 'tavola' : 'paesaggio'}.svg" alt="" width="640" height="286">
- <div><span class="eyebrow">${copy.chapter} ${String(i + 1).padStart(2, '0')}</span><h2>${title}</h2><p>${question || questions[i]}</p></div></a>
+ <div><span class="eyebrow">${copy.chapter} ${String(i + 1).padStart(2, '0')}</span><h2>${title}</h2><p>${question || questions[path]}</p></div></a>
  <nav aria-label="${copy.labsForChapter} ${i + 1}">${labs.map((id) => `<a href="#${id}"><span>${String(ids.indexOf(id) + 1).padStart(2, '0')}</span> ${lessons[id].name}${progress.has(id) ? ' ✓' : ''}</a>`).join('')}</nav>
  </li>`,
    )
@@ -278,15 +281,14 @@ function route() {
   clearTimeout(timer);
   timer = 0;
   const id = /^#[a-z0-9-]{1,64}$/.test(location.hash) ? location.hash.slice(1) : 'inizio';
+  const group = (u) =>
+    `<a href="#${u[4][0]}" ${u[4].includes(id) ? 'aria-current="page"' : ''}>${u[0]}</a>`;
+  const position = chapters.findIndex((c) => c.labs.includes(id));
   $('.languages').innerHTML =
-    units
-      .slice(0, 6)
-      .map(
-        (u) =>
-          `<a href="#${u[4][0]}" ${u[4].includes(id) ? 'aria-current="page"' : ''}>${u[0]}</a>`,
-      )
-      .join('') +
-    `<a href="#percorso" ${id === 'percorso' || track(chapters.findIndex((c) => c.labs.includes(id))) ? 'aria-current="page"' : ''}>LLM</a>`;
+    units.slice(0, 5).map(group).join('') +
+    `<a href="#ieri" ${timed(position) ? 'aria-current="page"' : ''}>${copy.time}</a>` +
+    group(units[5]) +
+    `<a href="#percorso" ${id === 'percorso' || track(position) ? 'aria-current="page"' : ''}>LLM</a>`;
   const isLesson = ids.includes(id),
     isPage = Object.hasOwn(pages, id);
   document.title =

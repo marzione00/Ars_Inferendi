@@ -1,4 +1,4 @@
-// Figure del decimo capitolo. Le due sigle si richiamano qui, le medie sono riportate come dati.
+// Figure di «memoria». Le due sigle si richiamano qui, le medie sono riportate come dati.
 import {
   ice,
   amber,
@@ -23,6 +23,7 @@ import {
   cell,
   arrow,
 } from './tratti.mjs';
+import { range } from '../../assets/common/numeri.js';
 
 const plate = (s) => [...s].map((c) => (c === '1' ? 1 : -1));
 const H = plate('1000110001111111000110001'),
@@ -206,7 +207,7 @@ function factors() {
       .map(
         ([a, c]) =>
           curve(
-            repeatList(7, (n) => [X(n), Y(a ** n)]),
+            range(7, (n) => [X(n), Y(a ** n)]),
             c,
           ) + repeat(7, (n) => node(X(n), Y(a ** n), c === ice, 5)),
       )
@@ -217,7 +218,6 @@ function factors() {
     label(646, Y(0.6 ** 6) + 6, decimal(0.047), amber, 18)
   );
 }
-const repeatList = (n, f) => Array.from({ length: n }, (_, i) => f(i));
 
 function gates() {
   const gate = (x, y, s, name) =>

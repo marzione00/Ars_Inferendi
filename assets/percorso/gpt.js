@@ -2,9 +2,7 @@ import { closingQuote } from '../i18n/locale.js';
 import { copy } from '../i18n/gpt.js';
 import { lab } from './registro.js';
 import {
-  series,
   bits,
-  sum,
   tokens,
   run,
   evaluate,
@@ -34,6 +32,7 @@ import {
   tile,
 } from './grafica.js';
 import { count } from './testo.js';
+import { range, sum } from '../common/numeri.js';
 
 export function top(p, n = 4, title = copy.topCandidates, chosen = best(p)) {
   const a = rank(p).slice(0, n);
@@ -112,7 +111,7 @@ lab({
         copy.upTheEntrancesBlueTokenAre,
         row(
           a.slice(0, -1).map((k) => vocab[k]),
-          series(i + 1, (t) => t),
+          range(i + 1, (t) => t),
           65,
         ) +
           text(260, 121, copy.predictTheWordBelow, T, 18) +
@@ -192,7 +191,7 @@ lab({
 function trainTrace(mode) {
   const model = mode === 2 ? init() : structuredClone(w),
     batch = mode === 1 ? [train[0]] : train.filter((_, i) => i % 7 === 1);
-  const records = series(6, (i) => {
+  const records = range(6, (i) => {
     if (i) update(model, batch, 0.035);
     return [evaluate(model, batch), evaluate(model, valid), model.U[4]];
   });

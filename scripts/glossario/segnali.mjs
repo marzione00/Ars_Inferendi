@@ -1,4 +1,4 @@
-// Disegni dei capitoli 3, 4 e 5.
+// Disegni dei capitoli sui codici, sui canali e sulla correzione degli errori.
 import { binaryEntropy } from '../../assets/common/informazione.js';
 import {
   plane,
@@ -11,8 +11,8 @@ import {
   dim,
   rust,
   t,
-  series,
-  list,
+  repeat,
+  range,
   num,
   say,
   dashed,
@@ -28,19 +28,10 @@ import {
   tower,
   tag,
   legend,
+  edge,
+  comma,
 } from './forme.mjs';
 const lg = Math.log2;
-const comma = (s) => s.replaceAll(',', t(',', '.'));
-const edge = (p, a, b, c = copper, w = 2, extra = '') =>
-  p.wire(
-    [
-      [...a, 6],
-      [...b, 6],
-    ],
-    c,
-    w,
-    extra,
-  );
 /** Un albero binario di codice: i nodi con la parola che li raggiunge. */
 const codeTree = (words, sizes) => {
   const p = plane(236, 142),
@@ -48,7 +39,7 @@ const codeTree = (words, sizes) => {
       -96 + 62 * w.length,
       [...w].reduce((y, b, i) => y + (b === '1' ? 1 : -1) * (52 / 1.75 ** i), 0),
     ];
-  const inner = [...new Set(words.flatMap((w) => list(w.length, (i) => w.slice(0, i))))];
+  const inner = [...new Set(words.flatMap((w) => range(w.length, (i) => w.slice(0, i))))];
   const all = [...inner, ...words].sort((a, b) => at(a)[0] + at(a)[1] - at(b)[0] - at(b)[1]);
   return (
     slab(p, 260, 190) +
@@ -120,7 +111,7 @@ export const compression = {
       let left = 1;
       return (
         slab(p, 300, 164, 'board', 0) +
-        series(k + 1, (i) => {
+        repeat(k + 1, (i) => {
           const keep = left * cuts[i],
             s = rod(
               [
@@ -244,9 +235,9 @@ export const transmission = {
   'distanza-hamming': {
     art: () => {
       const p = plane(240, 160);
-      const E = list(8, (v) => [4, 2, 1].filter((b) => !(v & b)).map((b) => [v, v | b])).flat();
+      const E = range(8, (v) => [4, 2, 1].filter((b) => !(v & b)).map((b) => [v, v | b])).flat();
       const path = ['0,4', '4,6', '6,7'];
-      const order = list(8, (v) => v).sort(
+      const order = range(8, (v) => v).sort(
         (a, b) =>
           cube(a)[0] + cube(a)[1] + cube(a)[2] * 0.01 - cube(b)[0] - cube(b)[1] - cube(b)[2] * 0.01,
       );
@@ -311,7 +302,7 @@ export const transmission = {
           color: (i, j) => (fails.includes(j + 1) && k === 2 ? ink : paper),
           size: 20,
         }) +
-        series(11, (j) => p.mark((j - 5) * 33, 40, -6, String(j + 1), amber, 14, 'top')) +
+        repeat(11, (j) => p.mark((j - 5) * 33, 40, -6, String(j + 1), amber, 14, 'top')) +
         (k === 2
           ? tag(376, 60, fails.join(' + ') + ' = ' + fails.reduce((a, b) => a + b), amber)
           : '')
@@ -471,7 +462,7 @@ export const learning = {
         r = relief((v) => loss(0.6 + 4.8 * v) / 11.6, { h: 104, y: 194 });
       return (
         r.s +
-        series(k + 1, (i) =>
+        repeat(k + 1, (i) =>
           ball(r.at(u(W[i]), 0, 8), i === k ? 10 : 6, i === k ? amber : '#56401e'),
         ) +
         tag(330, 52, 'w = ' + num(W[k]) + ' · L = ' + num(loss(W[k])), ice)
@@ -558,7 +549,7 @@ export const learning = {
         w.s +
         w.curve((u) => logistic(0.5 + 4 * u), ice, 4) +
         [1, 0.9, 0.9, 0.8].map((q, i) => ball(w.point(U(i + 1), q), 7)).join('') +
-        series(4, (i) => w.mark(U(i + 1), String(i + 1))) +
+        repeat(4, (i) => w.mark(U(i + 1), String(i + 1))) +
         tag(364, 60, 'z = a + b x', amber)
       );
     },
@@ -567,7 +558,7 @@ export const learning = {
     art: () => {
       const f = (u) => Math.exp(-((6 * u - 3) ** 2) / 2),
         r = relief(f, { h: 112, y: 192 });
-      const pts = list(25, (i) => 1 / 3 + i / 72);
+      const pts = range(25, (i) => 1 / 3 + i / 72);
       return (
         r.s +
         r.p.flat(

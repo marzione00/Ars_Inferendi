@@ -1,6 +1,6 @@
 import { copy } from '../i18n/strati.js';
 import { lab } from './registro.js';
-import { series, bits, softmax, logistic as sig, sum } from './decoder.js';
+import { bits, softmax } from './decoder.js';
 import {
   G,
   C,
@@ -17,6 +17,7 @@ import {
   line,
   dot,
 } from './grafica.js';
+import { range, logistic, sum } from '../common/numeri.js';
 
 lab({
   id: 'derivata',
@@ -41,7 +42,7 @@ lab({
       b = 1 + e;
     const chart =
       line(47, 189, 495, 189) +
-      series(80, (j) => line(x(j / 20), y(j / 20), x((j + 1) / 20), y((j + 1) / 20), C, 3)).join(
+      range(80, (j) => line(x(j / 20), y(j / 20), x((j + 1) / 20), y((j + 1) / 20), C, 3)).join(
         '',
       ) +
       text(320, 35, 'L(w) = (w − 3)² / 2') +
@@ -229,7 +230,7 @@ lab({
     const target = i ? 0.75 : 1,
       g = (0.5 - target) / Math.LN2,
       w = (-0.2 * g) / (i === 2 ? Math.abs(g) + 1e-8 : 1),
-      q = sig(w);
+      q = logistic(w);
     return [
       f(
         copy.readTheTargets,
@@ -279,7 +280,7 @@ lab({
         [-0.3, -0.1],
       ];
     const names = ['cane', 'cucciolo', 'gatto'];
-    return series(11, (step) => {
+    return range(11, (step) => {
       const red = words.map((x) => softmax(out.map((w) => w[0] * x[0] + w[1] * x[1])));
       const z = words[idx],
         dist = words.map((a, i) => (i === idx ? Infinity : Math.hypot(a[0] - z[0], a[1] - z[1])));

@@ -21,9 +21,7 @@ import {
   cell,
   arrow,
 } from './tratti.mjs';
-
-const series = (n, f) => Array.from({ length: n }, (_, i) => f(i));
-const logistic = (x) => 1 / (1 + Math.exp(-x));
+import { range, logistic } from '../../assets/common/numeri.js';
 
 function boxes() {
   const bead = (x, y, k) =>
@@ -32,7 +30,7 @@ function boxes() {
       ? `<circle cx="${x}" cy="${y}" r="7" fill="#3a2a22" stroke="${rust}" stroke-width="1.8"/>`
       : '');
   const box = (x, y, counts, first) => {
-    const all = counts.flatMap((n, k) => series(n, () => k)),
+    const all = counts.flatMap((n, k) => range(n, () => k)),
       n = all.length;
     return (
       rect(x, y, 236, 76, '#161511', dim) +
@@ -74,7 +72,7 @@ const turns = (() => {
   const turn = [6, 3, 0, 7, 4, 1, 8, 5, 2],
     flip = [2, 1, 0, 5, 4, 3, 8, 7, 6],
     all = [];
-  for (let k = 0, f = series(9, (i) => i); k < 4; k++, f = f.map((i) => turn[i]))
+  for (let k = 0, f = range(9, (i) => i); k < 4; k++, f = f.map((i) => turn[i]))
     all.push(
       f,
       f.map((i) => flip[i]),
@@ -172,7 +170,7 @@ export function matches(games, seed) {
   return { log, empty: store.get('000000000').every((v) => !v) };
 }
 let season;
-export const seasons = () => (season ??= series(150, (s) => matches(400, s + 1)));
+export const seasons = () => (season ??= range(150, (s) => matches(400, s + 1)));
 export const tally = (from, to) => {
   const all = seasons().flatMap(({ log }) => log.slice(from, to));
   return [1, 0, -1].map((r) => all.filter((v) => v === r).length / all.length);
@@ -180,7 +178,7 @@ export const tally = (from, to) => {
 function tournament() {
   const X = (g) => 110 + (460 * g) / 400,
     Y = (p) => 200 - 172 * p;
-  const blocks = series(20, (i) => tally(20 * i, 20 * i + 20));
+  const blocks = range(20, (i) => tally(20 * i, 20 * i + 20));
   const area = (low, high, c) =>
     '<path d="M' +
     [...low, ...high.toReversed()].map(([x, y]) => x.toFixed(1) + ' ' + y.toFixed(1)).join('L') +
@@ -237,7 +235,7 @@ function patience() {
     ]
       .map(([g, c]) =>
         curve(
-          series(31, (k) => [X(k), Y(now(g, k))]),
+          range(31, (k) => [X(k), Y(now(g, k))]),
           c,
         ),
       )
@@ -255,7 +253,7 @@ function wake() {
     Y = (v) => 196 - 160 * v;
   const shown = [1, 3, 5, 10, 40];
   return (
-    series(
+    range(
       5,
       (s) =>
         shown
@@ -313,7 +311,7 @@ function attempts() {
   const X = (k) => 110 + 2.3 * k,
     Y = (v) => 200 - 300 * (v - 0.45);
   const smooth = (a) =>
-    series(20, (i) => a.slice(Math.max(2, 10 * i), 10 * i + 10)).map(
+    range(20, (i) => a.slice(Math.max(2, 10 * i), 10 * i + 10)).map(
       (s) => s.reduce((x, y) => x + y) / s.length,
     );
   return (
@@ -341,7 +339,7 @@ function attempts() {
 // Due premi vicini, 11 e 10. Il riferimento toglie ciò che hanno in comune.
 export function climbs(reference, count, { steps = 150, eta = 0.05, seed = 1992 } = {}) {
   const rand = random(seed);
-  return series(count, () => {
+  return range(count, () => {
     let theta = 0;
     const path = [0.5];
     for (let k = 0; k < steps; k++) {
@@ -403,7 +401,7 @@ function optimism() {
     Y = (v) => 200 - 84 * v;
   return (
     axes(90, 200, 520, 184) +
-    series(20, (i) =>
+    range(20, (i) =>
       rect(
         X(i + 1) - 8,
         Y(Math.max(0, largest(i + 1))),

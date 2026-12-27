@@ -1,6 +1,7 @@
 import { archiveDay } from './archivio.js';
 import { copy } from '../assets/i18n/calcoli.js';
 import { binaryEntropy as entropy, bits as surprise } from '../assets/common/informazione.js';
+import { logistic } from '../assets/common/numeri.js';
 
 export { surprise };
 export function parts(p) {
@@ -56,11 +57,10 @@ export function month(wet) {
 // Non sostituire p a r nel gradiente: all'algoritmo è noto solo il campione.
 export const rate = 0.25;
 export const logit = (q) => Math.log(q / (1 - q));
-const sigmoid = (w) => 1 / (1 + Math.exp(-w));
 export const cross = (p, q) =>
   (p === 0 ? 0 : p * surprise(q)) + (p === 1 ? 0 : (1 - p) * surprise(1 - q));
 export function model(w, r = rate) {
-  const q = sigmoid(w);
+  const q = logistic(w);
   const loss = cross(r, q);
   const grad = (q - r) / Math.LN2;
   return { q, loss, extra: Math.max(0, loss - entropy(r)), grad, next: w - grad };
@@ -81,7 +81,7 @@ export function machine(sample, w) {
   const r = rain / n;
   const current = model(w, r);
   const { q, next } = current;
-  const proposed = sigmoid(next);
+  const proposed = logistic(next);
   const h = entropy(p),
     expected = cross(p, q);
   return {

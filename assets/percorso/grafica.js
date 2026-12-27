@@ -2,8 +2,8 @@ import { escapeText } from '../common/diagram.js';
 import { copy } from '../i18n/grafica.js';
 import { agree, minus } from '../i18n/locale.js';
 import { tile3 } from '../solidi.js';
+import { range } from '../common/numeri.js';
 // Diagrammi calcolati a partire dallo stato della simulazione.
-import { series } from './decoder.js';
 export const G = 'var(--gold)',
   C = 'var(--cyan)',
   T = 'var(--ink)',
@@ -169,6 +169,60 @@ export function graph(points, names, idx, title) {
       .join('')
   );
 }
+// Serie lunghe, tracciate senza un punto per valore. Un dato assente interrompe la linea e la
+// fascia riunisce due serie.
+export function plot(points, names, title, { range, ends = [], band, marks } = {}) {
+  const known = [...points, ...(band ?? []), marks ?? []].flat().filter(Number.isFinite);
+  const [lo, hi] = range ?? [Math.min(...known), Math.max(...known)];
+  const n = Math.max(...points.map((p) => p.length));
+  const x = (i) => (58 + (i * 414) / (n - 1)).toFixed(1),
+    y = (v) => (180 - (125 * (v - lo)) / (hi - lo)).toFixed(1);
+  const path = (a) =>
+    a
+      .map((v, i) =>
+        Number.isFinite(v) ? (i && Number.isFinite(a[i - 1]) ? 'L' : 'M') + x(i) + ' ' + y(v) : '',
+      )
+      .join('');
+  const legend = names.map((s, j) => [s, marks && j === names.length - 1 ? T : [G, C, R][j]]);
+  return (
+    text(260, 27, title) +
+    (band
+      ? '<path d="' +
+        band[1].map((v, i) => (i ? 'L' : 'M') + x(i) + ' ' + y(v)).join('') +
+        band[0].map((_, i, a) => 'L' + x(a.length - 1 - i) + ' ' + y(a.at(-1 - i))).join('') +
+        'Z" fill="' +
+        C +
+        '" fill-opacity=".18"/>'
+      : '') +
+    line(58, 51, 58, 180) +
+    line(58, 180, 472, 180) +
+    text(50, 59, fmt(hi, 2), M, 15, 'end', 46) +
+    text(50, 185, fmt(lo, 2), M, 15, 'end', 46) +
+    ends.map((s, i) => text(i ? 472 : 58, 200, s, M, 15, i ? 'end' : 'start')).join('') +
+    (marks ?? [])
+      .map((v, i) =>
+        Number.isFinite(v)
+          ? '<circle cx="' + x(i) + '" cy="' + y(v) + '" r="3" fill="' + T + '" opacity=".75"/>'
+          : '',
+      )
+      .join('') +
+    points
+      .map(
+        (a, j) =>
+          '<path d="' +
+          path(a) +
+          '" stroke="' +
+          [G, C, R][j] +
+          '" stroke-width="2.4" fill="none"/>',
+      )
+      .join('') +
+    legend
+      .map(([s, c], j) =>
+        text(260 + (j - (names.length - 1) / 2) * 159, 222, s, c, 18, 'middle', 156),
+      )
+      .join('')
+  );
+}
 export function grid(matrix, labels, sel, title, format = (v) => fmt(v, 2)) {
   const w = 366 / matrix[0].length,
     h = 155 / matrix.length;
@@ -212,7 +266,7 @@ export const tile = (a, n = 8, x = 26, y = 64, w = 468, h = 122) => {
   const dw = w / n,
     dh = h / Math.ceil(a.length / n),
     m = Math.max(...a.map(Math.abs), 0.001);
-  return series(a.length, (i) =>
+  return range(a.length, (i) =>
     rect(
       x + (i % n) * dw,
       y + Math.floor(i / n) * dh,

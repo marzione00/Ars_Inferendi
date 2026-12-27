@@ -1,8 +1,9 @@
 import { copy } from '../i18n/attenzione.js';
 import { lab } from './registro.js';
-import { series, bits, softmax, sum, tokens, run, evaluate, test, vocab } from './decoder.js';
+import { bits, softmax, tokens, run, evaluate, test, vocab } from './decoder.js';
 import { w, prompt, at } from './modello.js';
 import { C, frame as f, row, bars, grid, flow, fmt, vec, text, tile } from './grafica.js';
+import { range, sum } from '../common/numeri.js';
 
 const labels = prompt.split(' '),
   X = [
@@ -292,10 +293,10 @@ lab({
   },
   run: (v) => {
     const names = v === 1 ? ['A', 'B', 'C', 'D'] : labels;
-    const mask = series(4, (i) =>
-      series(4, (j) => (v === 0 || (v === 1 && i < 2 ? j < 2 : j <= i) ? 1 : null)),
+    const mask = range(4, (i) =>
+      range(4, (j) => (v === 0 || (v === 1 && i < 2 ? j < 2 : j <= i) ? 1 : null)),
     );
-    return series(4, (i) =>
+    return range(4, (i) =>
       f(
         copy.position + (i + 1),
         [

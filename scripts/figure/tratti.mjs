@@ -1,4 +1,4 @@
-// Tratti comuni alle figure dei capitoli dal decimo al quattordicesimo.
+// Tratti, scale e numeri comuni alle figure.
 import {
   ice,
   amber,
@@ -53,4 +53,28 @@ export const arrow = (x, y, X, Y, c = dim, w = 1.8) => {
     ) + line([p(0.5), [X, Y], p(-0.5)], c, w)
   );
 };
+/** Un numero con al più k decimali, nella scrittura della lingua. */
+export const round = (v, k = 3) => decimal(Number(v.toFixed(k)));
+export const span = (a, b, y, c, w = 1.4, extra) =>
+  line(
+    [
+      [a, y],
+      [b, y],
+    ],
+    c,
+    w,
+    extra,
+  );
+/** Ascissa dell'anno i nei disegni con le cento portate del Nilo. */
+export const nileX = (i) => 70 + (596 * i) / 99;
+export const upright = (x, a, b, c, w = 1.4, extra) =>
+  line(
+    [
+      [x, a],
+      [x, b],
+    ],
+    c,
+    w,
+    extra,
+  );
 export { link };

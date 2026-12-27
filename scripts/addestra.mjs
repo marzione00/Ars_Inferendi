@@ -12,8 +12,8 @@ import {
   vocab,
   evaluate,
   random,
-  series,
 } from '../assets/percorso/decoder.js';
+import { range } from '../assets/common/numeri.js';
 const w = init(),
   adam = { step: 0, m: blank(w), v: blank(w) },
   rand = random(129);
@@ -26,7 +26,7 @@ for (let i = 0; i <= 120; i++) {
   if (i < 120)
     update(
       w,
-      series(8, () => train[Math.floor(rand() * train.length)]),
+      range(8, () => train[Math.floor(rand() * train.length)]),
       0.006,
       adam,
     );

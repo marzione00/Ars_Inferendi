@@ -1,7 +1,7 @@
 import { closingQuote, locale } from '../i18n/locale.js';
 import { copy } from '../i18n/scala.js';
 import { lab } from './registro.js';
-import { series, softmax, sum, tokens, run, evaluate, test, vocab, V } from './decoder.js';
+import { softmax, tokens, run, evaluate, test, vocab, V } from './decoder.js';
 import { w, at, best } from './modello.js';
 import {
   G,
@@ -18,6 +18,7 @@ import {
   line,
   dot,
 } from './grafica.js';
+import { range, sum } from '../common/numeri.js';
 
 const sizes = [
   [8, 256, 4096, 1e8],
@@ -156,7 +157,7 @@ lab({
   },
   run: (n) => {
     const { ids, next, err } = cachedCheck(n);
-    return series(3, (j) =>
+    return range(3, (j) =>
       f(
         [copy.readThePrefix, copy.append + vocab[ids.at(-1)] + closingQuote, copy.numericalCheck][
           j
@@ -175,7 +176,7 @@ lab({
             .map(
               (l, k) =>
                 text(37, 103 + k * 66, l, C) +
-                series(n + Number(j > 0), (p) =>
+                range(n + Number(j > 0), (p) =>
                   rect(64 + 33 * p, 73 + 66 * k, 26, 44, p === n ? G : C, p === n ? G : C, 0.5),
                 ).join(''),
             )
@@ -207,12 +208,12 @@ lab({
     const h = [8, 2, 1][i],
       m = 2 * 12 * 1024 * h * 64 * 2;
     const x = (j, n) => 30 + (460 * (j + 0.5)) / n;
-    return series(8, (t) =>
+    return range(8, (t) =>
       f(
         'Query ' + (t + 1),
         copy.eachQueryIsAssignedToA,
         text(260, 27, copy.value8QueryHeads) +
-          series(
+          range(
             8,
             (j) =>
               line(
@@ -224,7 +225,7 @@ lab({
                 j === t ? 4 : 1.6,
               ) + dot(x(j, 8), 65, j <= t ? G : M, 11),
           ).join('') +
-          series(
+          range(
             h,
             (j) => rect(x(j, h) - 18, 151, 36, 26, C) + text(x(j, h), 170, 'KV', C, 16),
           ).join('') +

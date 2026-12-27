@@ -1,9 +1,10 @@
-import { agree, locale, minus } from './i18n/locale.js';
+import { agree, number } from './i18n/locale.js';
 import { copy } from './i18n/prove.js';
 import { encode } from './experiments.js';
+import { logistic } from './common/numeri.js';
+import { repeat } from './solidi.js';
 
-const fmt = (x, n = 3) =>
-  minus(Number(x.toFixed(n)).toLocaleString(locale, { maximumFractionDigits: n }));
+const fmt = (x, k = 3) => number(x, k);
 const pct = (x) => fmt(100 * x, 2) + '%';
 const A = 'var(--gold)',
   B = 'var(--cyan)',
@@ -17,17 +18,15 @@ const dot = (x, y, r, c) =>
   `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${F}" stroke-width="1"/>`;
 const txt = (x, y, str, c = T, anchor = 'middle', size = 18) =>
   `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="${size}" fill="${c}" font-family="var(--sans)" font-weight="600">${str}</text>`;
-const list = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
 const plot = (n, x, y, f, c) =>
   svg(
-    list(n + 1, (i) => (i ? 'L' : 'M') + x(i) + ' ' + y(f(i))),
+    repeat(n + 1, (i) => (i ? 'L' : 'M') + x(i) + ' ' + y(f(i))),
     c,
     3,
   );
-const sigmoid = (x) => 1 / (1 + Math.exp(-x));
 export const error3 = (p) => p * p * (3 - 2 * p);
 export const loss = (w) => (2 * w - 6) ** 2 / 2;
-export const cost = (w, v) => -Math.log2(sigmoid(v * sigmoid(0.8 * w)));
+export const cost = (w, v) => -Math.log2(logistic(v * logistic(0.8 * w)));
 
 const trials = Array.from({ length: 100 }, (_, i) => ({
   a: i < 80,
@@ -227,7 +226,7 @@ export const demos = {
           })
           .join('') +
         svg('M' + x(t - 3.5) + ' 42V178', T, 2, '5 4') +
-        list(8, (i) => txt(x(i), 204, i + 4));
+        repeat(8, (i) => txt(x(i), 204, i + 4));
       return {
         diagram,
         body: copy.theNumbersIndicateTheHumidity,
@@ -249,8 +248,8 @@ export const demos = {
         r = f(e),
         middle = f(0),
         d = (r - l) / (2 * e);
-      const h = sigmoid(0.8),
-        delta = (sigmoid(-h) - 1) / Math.LN2;
+      const h = logistic(0.8),
+        delta = (logistic(-h) - 1) / Math.LN2;
       const exact = m ? delta * h : -delta * h * (1 - h) * 0.8;
       const x = (t) => 260 + t * 179,
         y = (v) => 113 - (v - middle) * 300;

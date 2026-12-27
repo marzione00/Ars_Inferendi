@@ -11,15 +11,16 @@ L’[inventario](INVENTORY.md) assegna ogni pagina a una parte e ne conserva gli
 | III · Rumore e comunicazione | La ricostruzione di un segnale alterato | Dalla legge del canale all’informazione mutua, quindi alla capacità | Calcolare l’incertezza residua dopo la ricezione e il prezzo della ridondanza |
 | IV · Inferenza e fisica statistica | Il rapporto fra i dati macroscopici e le configurazioni compatibili | Condizionamento, molteplicità, vincoli e distribuzione di Gibbs | Ricostruire un posteriore e specificare in quale problema si impone l’energia media |
 | V · Apprendimento dai dati | La stima di una legge da misure imperfette | Verosimiglianza, entropia incrociata, divergenza e generalizzazione | Confrontare il costo di due previsioni sugli stessi dati indipendenti |
-| VI · Reti e modelli generativi | La ricerca di rappresentazioni di segnali e immagini | Derivate, convoluzione, variabili latenti e processi di rumore | Separare ricostruzione, regolarizzazione e perdita di dettagli rilevanti |
-| VII · Linguaggio e memoria | Il calcolo della probabilità di una continuazione | Regola della catena, stato ricorrente, attenzione e decoder causale | Ricavare i bit per token e misurare cosa cambia togliendo il soggetto |
-| VIII · Scala, decisioni e assistenti | Il costo di conservare un modello e di servirsene per scegliere | Memoria, quantizzazione, utilità, preferenze, prove documentarie e valore di un’osservazione | Distinguere la previsione più probabile, l’azione preferibile e la risposta verificata, e dire quando convenga cercare ancora |
+| VI · Misure nel tempo | La previsione di una grandezza letta a intervalli regolari | Autocorrelazione, differenze, stati nascosti, guadagno | Dire quanto vale l’ultima lettura, che cosa resta quando manca e quanto costa ciascuna spiegazione |
+| VII · Reti e modelli generativi | La ricerca di rappresentazioni di segnali e immagini | Derivate, convoluzione, variabili latenti e processi di rumore | Separare ricostruzione, regolarizzazione e perdita di dettagli rilevanti |
+| VIII · Linguaggio e memoria | Il calcolo della probabilità di una continuazione | Regola della catena, stato ricorrente, attenzione e decoder causale | Ricavare i bit per token e misurare cosa cambia togliendo il soggetto |
+| IX · Scala, decisioni e assistenti | Il costo di conservare un modello e di servirsene per scegliere | Memoria, quantizzazione, utilità, preferenze, prove documentarie e valore di un’osservazione | Distinguere la previsione più probabile, l’azione preferibile e la risposta verificata, e dire quando convenga cercare ancora |
 
 ## Dove introdurre un’idea
 
 Il primo capitolo possiede la definizione operativa di bit, sorpresa ed entropia. Il capitolo sulla compressione riprende la media quando il messaggio ha memoria. La comunicazione introduce l’informazione mutua con una tabella congiunta. Nei quaderni di visione la stessa quantità misura l’informazione conservata rispetto a una variabile esplicitamente scelta. Si rinvia alla definizione e si svolge il nuovo conto sul posto.
 
-Il primo capitolo introduce microstati e molteplicità e anticipa il ruolo dei vincoli. Alla parte IV spetta la trattazione organica della meccanica statistica e dell’inferenza. Nella parte VI la si potrà richiamare per leggere le normalizzazioni esponenziali e il problema variazionale. La parte VIII richiede di distinguere costo di memorizzazione, perdita sul testo e adeguatezza della decisione. La macchina offre un confronto trasversale. Mathematica raccoglie i prerequisiti necessari nel punto in cui servono.
+Il primo capitolo introduce microstati e molteplicità e anticipa il ruolo dei vincoli. Alla parte IV spetta la trattazione organica della meccanica statistica e dell’inferenza. Nella parte VII la si potrà richiamare per leggere le normalizzazioni esponenziali e il problema variazionale. La parte IX richiede di distinguere costo di memorizzazione, perdita sul testo e adeguatezza della decisione. La macchina offre un confronto trasversale. Mathematica raccoglie i prerequisiti necessari nel punto in cui servono.
 
 ## Il primo capitolo come modello
 
@@ -29,7 +30,7 @@ Ogni revisione segue la stessa regola di lavoro. Si sostituiscono i paragrafi in
 
 ## Capitoli, quaderni e letture
 
-I quindici capitoli rinviano ai libri nel punto in cui se ne adopera un risultato. Ciascuno raccoglie la difficoltà lasciata aperta dal precedente, e il quattordicesimo ritorna alla data chiesta dai delegati nel primo. Il quindicesimo chiede perché sia convenuto andare a cercarla, e chiude il libro sulla sorpresa con la quale si era aperto. I sei quaderni riprendono un argomento e si leggono da soli. Una modifica riguarda insieme l’edizione italiana, quella inglese e le figure, e conserva gli identificatori dei laboratori.
+I diciotto capitoli rinviano ai libri nel punto in cui se ne adopera un risultato. Ciascuno raccoglie la difficoltà lasciata aperta dal precedente, e il diciassettesimo ritorna alla data chiesta dai delegati nel primo. Il diciottesimo chiede perché sia convenuto andare a cercarla, e chiude il libro sulla sorpresa con la quale si era aperto. I sei quaderni riprendono un argomento e si leggono da soli. Una modifica riguarda insieme l’edizione italiana, quella inglese e le figure, e conserva gli identificatori dei laboratori.
 
 ### L’uso dei libri
 
@@ -45,17 +46,20 @@ Un rinvio ai libri accompagna il passaggio che sostiene e indica una sezione, po
 | 04 | Il prezzo del rimescolamento, i due livelli sul filo, l’energia minima per bit | MacKay, § 11.4 · FM, § 1.16 · PW, § 21.1 |
 | 05 | La correzione serale, la lunghezza del passo, la regressione logistica sul vento, le sere di validazione | MacKay, §§ 39.3 e 41.1 · M1, §§ 4.5.5, 8.2.2, 10.2 e 11.2 · FM, §§ 3.8 e 3.8.2 |
 | 06 | Il guadagno dovuto al caso, due domande che da sole tacciono, il numero dei centri, i livelli di Lloyd per una campana | MacKay, §§ 20.1 e 20.2 · M1, §§ 18.1, 21.3 e 21.3.7 · PW, § 24.1 · FM, § 3.7.3 |
-| 07 | Il costo del calcolo a ritroso, due apparecchi indistinguibili, l’esperimento della simmetria ripetuto, il compressore letto al contrario | MacKay, §§ 6.3 e 44.1 · M1, § 13.3 · M2, § 2.6 · FM, § 3.8.1 |
-| 08 | La riserva di Turing provata sui sette capitoli, il costo di una parola nuova, la riserva che dipende dal contesto | MacKay, § 18.2 · M1, §§ 1.5.4 e 6.1.5 · M2, § 3.7.3 · PW, § 10.2 |
-| 09 | Le tabelle fuori della portata di un neurone, la capacità di due bit per peso, la differenza fra esprimere e trovare, il credito fra parole simili | MacKay, §§ 39, 40.2 e 40.3 · M1, §§ 10.2.5, 13.2 e 20.5.2 · FM, §§ 3.5, 3.8 e 3.11 |
-| 10 | La capienza del quadro ripetuta su cento e quattrocento lampade, i bit che restano in un appunto disturbato, la concordanza fra soggetto e verbo a otto, sedici e trentadue nomi di distanza | MacKay, §§ 42.7 e 42.8 · M1, §§ 15.2.5–15.2.7 e 15.4 · FM, §§ 3.4 e 3.7.5 |
-| 11 | L’addestramento senza maschera e il suo costo la sera, il divisore provato a cinque dimensioni, i pesi letti nella prima testa | M1, §§ 15.4, 15.5 e 15.7 · M2, §§ 16.2.7 e 16.3.5 |
-| 12 | Le quattro frasi di prova spedite con 43 cifre, il prezzo del modello, l’esperimento sul posto dell’ultima parola | MacKay, §§ 6.1 e 6.2 · M1, § 15.7.2 · M2, § 22.4.1 · PW, § 13.1 |
-| 13 | Il piccolo GPT misurato sulla memoria del 1946, la lunghezza alla quale la cache raggiunge i pesi, tutte le tabelle arrotondate da otto a due cifre | MacKay, § 28.3 · M1, §§ 13.6.2 e 15.6 · PW, § 24.1 |
-| 14 | L’effetto dello stesso giudice su una domanda nota e su una ignota, la soglia per astenersi, il valore del nastro | MacKay, cap. 36 · M1, §§ 5.1 e 15.7.2 · M2, § 35.3.4 · FM, §§ 1.19.3 e 6.6.3 |
-| 15 | Quanto dell’aria arriva al quaderno attraverso la coperta di Markov, la sorpresa media di una stanza tenuta asciutta, il labirinto con l’indizio ricalcolato in bit, la soglia che la curiosità non sposta, l’almanacco che distrae, i viaggi a vuoto dovuti all’abitudine | PPF, §§ 2.5–2.8, 3.2, 3.3, 7.3, 10.7 e 10.10 · MacKay, § 33.1 e cap. 36 |
+| 07 | L’ordine dei modelli scelto con la lunghezza della descrizione. ARIMA e FARIMA mancano quasi del tutto dai libri di riferimento, e il capitolo rinvia agli articoli | M2, § 29.12 · MacKay, § 28.3 |
+| 08 | Il conto esatto sul reticolo, il percorso migliore, i conteggi frazionari, le durate | MacKay, cap. 25 · M2, §§ 9.2 e 29.2–29.5 |
+| 09 | La previsione e la correzione, il percorso a ritroso, le misure non proporzionali allo stato, le particelle | M2, §§ 8.2–8.4, 13.2, 29.6 e 29.7 · MacKay, §§ 11.1 e 29.2 |
+| 10 | Il costo del calcolo a ritroso, due apparecchi indistinguibili, l’esperimento della simmetria ripetuto, il compressore letto al contrario | MacKay, §§ 6.3 e 44.1 · M1, § 13.3 · M2, § 2.6 · FM, § 3.8.1 |
+| 11 | La riserva di Turing provata sui sette capitoli, il costo di una parola nuova, la riserva che dipende dal contesto | MacKay, § 18.2 · M1, §§ 1.5.4 e 6.1.5 · M2, § 3.7.3 · PW, § 10.2 |
+| 12 | Le tabelle fuori della portata di un neurone, la capacità di due bit per peso, la differenza fra esprimere e trovare, il credito fra parole simili | MacKay, §§ 39, 40.2 e 40.3 · M1, §§ 10.2.5, 13.2 e 20.5.2 · FM, §§ 3.5, 3.8 e 3.11 |
+| 13 | La capienza del quadro ripetuta su cento e quattrocento lampade, i bit che restano in un appunto disturbato, la concordanza fra soggetto e verbo a otto, sedici e trentadue nomi di distanza | MacKay, §§ 42.7 e 42.8 · M1, §§ 15.2.5–15.2.7 e 15.4 · FM, §§ 3.4 e 3.7.5 |
+| 14 | L’addestramento senza maschera e il suo costo la sera, il divisore provato a cinque dimensioni, i pesi letti nella prima testa | M1, §§ 15.4, 15.5 e 15.7 · M2, §§ 16.2.7 e 16.3.5 |
+| 15 | Le quattro frasi di prova spedite con 43 cifre, il prezzo del modello, l’esperimento sul posto dell’ultima parola | MacKay, §§ 6.1 e 6.2 · M1, § 15.7.2 · M2, § 22.4.1 · PW, § 13.1 |
+| 16 | Il piccolo GPT misurato sulla memoria del 1946, la lunghezza alla quale la cache raggiunge i pesi, tutte le tabelle arrotondate da otto a due cifre | MacKay, § 28.3 · M1, §§ 13.6.2 e 15.6 · PW, § 24.1 |
+| 17 | L’effetto dello stesso giudice su una domanda nota e su una ignota, la soglia per astenersi, il valore del nastro | MacKay, cap. 36 · M1, §§ 5.1 e 15.7.2 · M2, § 35.3.4 · FM, §§ 1.19.3 e 6.6.3 |
+| 18 | Quanto dell’aria arriva al quaderno attraverso la coperta di Markov, la sorpresa media di una stanza tenuta asciutta, il labirinto con l’indizio ricalcolato in bit, la soglia che la curiosità non sposta, l’almanacco che distrae, i viaggi a vuoto dovuti all’abitudine | PPF, §§ 2.5–2.8, 3.2, 3.3, 7.3, 10.7 e 10.10 · MacKay, § 33.1 e cap. 36 |
 
-Per le posizioni rotanti, le query raggruppate, la cache, LoRA, DPO, il recupero dei documenti e il campionamento nucleus i libri di riferimento non offrono una trattazione. I capitoli 12, 13 e 14 rinviano agli articoli originali.
+Per le posizioni rotanti, le query raggruppate, la cache, LoRA, DPO, il recupero dei documenti e il campionamento nucleus i libri di riferimento non offrono una trattazione. I capitoli 15, 16 e 17 rinviano agli articoli originali.
 
 ### I quaderni
 
@@ -79,6 +83,6 @@ I testi si trovano in `content/notebooks`, una pagina per lingua, e adoperano le
 1. Le pagine originali del manuale del Mark I e dell’articolo di Boser, Guyon e Vapnik, finora riscontrati su trascrizioni.
 2. L’articolo di Bruineberg, Dołęga, Dewhurst e Baltieri, del quale si è letto il sommario.
 
-I quindici capitoli, i sei quaderni e i testi dei laboratori sono stati letti di seguito in italiano e in inglese. La lettura comprende i suggerimenti degli esercizi, le spiegazioni dei termini nelle formule, le didascalie e le descrizioni delle figure. Le etichette composte dal programma sono controllate in ogni fotogramma da `tests/edition.mjs`, che in inglese verifica il plurale delle unità e le virgolette.
+I diciotto capitoli, i sei quaderni e i testi dei laboratori sono stati letti di seguito in italiano e in inglese. La lettura comprende i suggerimenti degli esercizi, le spiegazioni dei termini nelle formule, le didascalie e le descrizioni delle figure. Le etichette composte dal programma sono controllate in ogni fotogramma da `tests/edition.mjs`, che in inglese verifica il plurale delle unità e le virgolette.
 
 Lo stato del riscontro di ogni fonte è indicato nella [guida storica](HISTORY.md).

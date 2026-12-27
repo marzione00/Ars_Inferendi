@@ -964,6 +964,198 @@ function wharf() {
     tag(556, 218, 'Registro', amber, [[494, 228]])
   );
 }
+// La cisterna in sezione, con il galleggiante legato alla valvola, e il registro delle letture.
+function cistern() {
+  const p = plane(232, 186, 0.78),
+    q = plane(490, 176, 0.92);
+  const water = ['#2c5a60', '#17373b', '#1f474c', ice];
+  let s =
+    p.box(-84, -84, -8, 168, 168, 8, 'board') +
+    p.box(-84, -84, 0, 168, 9, 96, 'wood') +
+    p.box(-84, -84, 0, 9, 168, 96, 'wood') +
+    p.box(-75, -75, 0, 150, 150, 50, water) +
+    p.wire(
+      [
+        [-75, 75, 66],
+        [-75, -75, 66],
+        [75, -75, 66],
+      ],
+      amber,
+      1.6,
+      'stroke-dasharray="5 4"',
+    );
+  for (let i = 0; i < 4; i++)
+    s += p.wire(
+      [
+        [-58 + 34 * i, 58, 50],
+        [-44 + 34 * i, 44, 50],
+      ],
+      '#4f8d93',
+      1.2,
+    );
+  s +=
+    p.disc(4, 4, 48, 20, 10, 'brass') +
+    p.wire(
+      [
+        [4, 4, 58],
+        [4, -46, 122],
+        [4, -92, 122],
+      ],
+      paper,
+      3,
+    ) +
+    p.box(-14, -128, 106, 36, 36, 30, 'brass') +
+    p.box(-120, -119, 112, 106, 18, 16, 'teal') +
+    p.disc(4, -110, 136, 11, 5, 'cyan');
+  s +=
+    q.box(-62, -56, -8, 124, 112, 8, 'wood') +
+    q.box(-54, -48, 0, 108, 96, 6, 'pale') +
+    q.wire(
+      [
+        [0, -48, 6],
+        [0, 48, 6],
+      ],
+      '#8d7449',
+      2,
+    );
+  [22, -8, 14, -26, 6, 18, -12, 9].forEach((v, i) => {
+    const y = -40 + 11 * i;
+    s +=
+      q.wire(
+        [
+          [-46, y, 7],
+          [-10, y, 7],
+        ],
+        '#6b5836',
+        1.5,
+      ) +
+      q.wire(
+        [
+          [28, y, 7],
+          [28 + v * 0.8, y, 7],
+        ],
+        v > 0 ? '#087583' : '#8a4f1c',
+        4,
+      );
+  });
+  return (
+    s +
+    tag(432, 46, 'Valvola', amber, [[326, 54]]) +
+    tag(84, 222, 'Segno', amber, [[131, 135]]) +
+    tag(500, 256, 'Registro', ice, [[492, 214]])
+  );
+}
+// La tenda del genio. Dietro restano le urne, davanti scorre il nastro dei segni.
+function curtain() {
+  const p = plane(330, 168, 0.8);
+  const cloth = ['#5a3a24', '#6d4a2b'];
+  let s =
+    p.box(-178, -96, -8, 356, 178, 8, 'board') +
+    p.disc(-104, -62, 0, 27, 52, 'teal') +
+    p.ring(-104, -62, 52, 22, ink, rim) +
+    p.disc(-12, -62, 0, 27, 52, 'wood') +
+    p.ring(-12, -62, 52, 22, ink, copper) +
+    p.disc(80, -62, 0, 27, 52, 'teal') +
+    p.ring(80, -62, 52, 22, ink, rim);
+  for (const [x, on] of [
+    [-110, 0],
+    [-98, 1],
+    [-18, 1],
+    [-4, 1],
+    [74, 0],
+    [88, 0],
+  ])
+    s += oval(...p.at(x, -62, 56), 6.5, 6.5, on ? '#805f29' : '#39666b', on ? amber : ice, 1.3);
+  for (let i = 0; i < 14; i++) {
+    const x = -160 + 22 * i,
+      y = i % 2 ? 6 : 0;
+    s += p.flat(
+      [
+        [x, y, 92],
+        [x + 22, 6 - y, 92],
+        [x + 22, 6 - y, 24 + 10 * (i % 3)],
+        [x, y, 24 + 10 * ((i + 2) % 3)],
+      ],
+      cloth[i % 2],
+      '#a37a33',
+      1,
+    );
+  }
+  s += p.wire(
+    [
+      [-168, 3, 95],
+      [156, 3, 95],
+    ],
+    amber,
+    4,
+  );
+  s += p.box(-160, 44, 0, 320, 26, 8, 'pale');
+  [...'0010111000'].forEach((mark, i) => {
+    s += p.disc(-142 + 31 * i, 57, 8, 8, 8, mark === '1' ? 'brass' : 'cyan');
+  });
+  return s + tag(512, 58, 'Stati', amber, [[437, 122]]) + tag(534, 214, 'Segni', ice, [[396, 230]]);
+}
+// La navetta fra Mneme e il faro. Dove mancano le letture l'ovale dell'incertezza si allarga.
+function course() {
+  const p = plane(330, 162, 0.95);
+  const at = (u) => [118 + 372 * u, 78 + 118 * u - 60 * u * (1 - u)];
+  let s =
+    p.box(58, -96, -8, 128, 128, 8, 'board') +
+    p.disc(122, -32, 0, 44, 10, 'teal') +
+    p.disc(122, -32, 10, 17, 58, 'pale') +
+    p.disc(122, -32, 68, 21, 5, 'wood') +
+    p.disc(122, -32, 73, 11, 15, 'sun') +
+    p.disc(122, -32, 88, 15, 4, 'brass');
+  s +=
+    oval(92, 66, 46, 46, '#1d3a40', rim, 1.6) +
+    oval(92, 66, 66, 17, 'none', amber, 2.2) +
+    oval(78, 54, 7, 7, '#142a2f', rim, 1) +
+    oval(104, 82, 5, 5, '#142a2f', rim, 1);
+  s += line(
+    Array.from({ length: 31 }, (_, i) => at(0.12 + 0.024 * i)),
+    copper,
+    1.6,
+    'stroke-dasharray="6 5"',
+  );
+  [0.18, 0.28, 0.38, 0.48].forEach((u, i) => {
+    const [x, y] = at(u);
+    s +=
+      oval(x, y, 9, 6, '#142a2f', ice, 1.4) + dot(x + [6, -8, 5, -4][i], y + [-9, 8, 7, -8][i], 4);
+  });
+  [
+    [0.59, 17, 11],
+    [0.72, 30, 18],
+  ].forEach(([u, a, b]) => {
+    const [x, y] = at(u);
+    s += '<g fill-opacity=".45">' + oval(x, y, a, b, '#39666b', ice, 1.6) + '</g>';
+  });
+  const [x, y] = at(0.72);
+  s +=
+    face(
+      [
+        [x - 15, y - 9],
+        [x + 15, y + 5],
+        [x - 6, y + 11],
+        [x - 5, y + 2],
+      ],
+      '#c6b995',
+      paper,
+    ) +
+    line(
+      [
+        [x - 5, y + 2],
+        [x + 15, y + 5],
+      ],
+      '#796444',
+      1.4,
+    );
+  return (
+    s +
+    tag(92, 150, 'Mneme', ice, [[92, 113]]) +
+    tag(250, 218, 'Letture', amber, [[218, 111]]) +
+    tag(544, 44, 'Approdo', amber, [[465, 106]])
+  );
+}
 const plates = {
   informazione: eidraCover,
   inferenza: relayCover,
@@ -971,6 +1163,9 @@ const plates = {
   comunicazione: radio,
   apprendimento: windGauge,
   strutture: twoBundles,
+  serie: cistern,
+  catena: curtain,
+  rotta: course,
   generazione: lighthouse,
   testo: press,
   strati: switches,
@@ -997,6 +1192,12 @@ const captions = new Map(
     Maschera: 'Mask',
     Massimo: 'Maximum',
     Ritiro: 'Pickup',
+    Valvola: 'Valve',
+    Segno: 'Mark',
+    Stati: 'States',
+    Segni: 'Marks',
+    Letture: 'Readings',
+    Approdo: 'Landing',
     '97,08%': '97.08%',
   }),
 );

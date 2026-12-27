@@ -11,15 +11,13 @@ import {
   amber,
   paper,
   ink,
+  repeat,
 } from '../../assets/solidi.js';
 import { localize as t } from '../../assets/i18n/locale.js';
-export { plane, line, oval, face, copper, ice, amber, paper, ink, t };
-export const dim = '#907447',
-  rust = '#d19573',
-  sea = '#214047',
-  bronze = '#563f21';
-export const series = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
-export const list = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+import { dim } from '../figure/incisione.mjs';
+import { rust } from '../figure/tratti.mjs';
+import { range } from '../../assets/common/numeri.js';
+export { plane, line, oval, face, copper, ice, amber, paper, ink, t, range, repeat, dim, rust };
 export const num = (v, digits = 3) =>
   v
     .toLocaleString(t('it-IT', 'en-GB'), { maximumFractionDigits: digits, useGrouping: false })
@@ -165,12 +163,12 @@ export function relief(f, o = {}) {
   const bare = plane(o.x ?? 240, 0),
     low = bare.at(L / 2 + 7, l / 2 + 25, -8)[1];
   let h = o.h ?? 90;
-  const peak = () => Math.min(...list(n + 1, (i) => bare.at(X(i / n), -l / 2, h * f(i / n))[1]));
+  const peak = () => Math.min(...range(n + 1, (i) => bare.at(X(i / n), -l / 2, h * f(i / n))[1]));
   while (low - peak() > 272 && h > 40) h -= 2;
   const p = plane(o.x ?? 240, Math.max(16 - peak(), Math.min(288 - low, o.y ?? 178))),
     [top, left, edge] = o.colors ?? ['#39666b', '#152c2e', '#76c5cc'];
   let s = slab(p, L + 14, l + 50, 'board', 0);
-  const pts = list(n + 1, (i) => [i / n, h * f(i / n)]);
+  const pts = range(n + 1, (i) => [i / n, h * f(i / n)]);
   for (let i = 0; i < n; i++) {
     const [u, a] = pts[i],
       [v, b] = pts[i + 1];
@@ -225,14 +223,14 @@ export function wall(o = {}) {
     face([c[3], back(c[3]), back(c[2]), c[2]], '#453820', '#96733b', 1.2) +
     face([c[1], back(c[1]), back(c[2]), c[2]], '#332913', '#96733b', 1.2) +
     face(c, '#15130d', '#96733b', 1.4) +
-    series(5, (i) => grid(at(0, (i + 1) / 6), at(1, (i + 1) / 6))) +
-    series(7, (i) => grid(at((i + 1) / 8, 0), at((i + 1) / 8, 1)));
+    repeat(5, (i) => grid(at(0, (i + 1) / 6), at(1, (i + 1) / 6))) +
+    repeat(7, (i) => grid(at((i + 1) / 8, 0), at((i + 1) / 8, 1)));
   const clamp = ([x, y]) => [x, Math.min(y0, Math.max(y0 - h, y))];
   return {
     s,
     point: at,
     curve: (f, col = ice, w = 3, a = 0, b = 1, extra = '') => {
-      const q = list(73, (i) => a + ((b - a) * i) / 72).map((u) => clamp(at(u, f(u))));
+      const q = range(73, (i) => a + ((b - a) * i) / 72).map((u) => clamp(at(u, f(u))));
       const shade = q.map(([x, y]) => [x + 7, y + 5]);
       return line(shade, '#070604', w + 1.5, 'opacity=".8"') + line(q, col, w, extra);
     },
@@ -354,3 +352,16 @@ ${corner.map(([x, y, a, b]) => `<path d="M0 15V0H15" transform="translate(${x} $
 ${body}
 </svg>\n`;
 }
+/** Un filo fra due nodi, poco sopra il piano. */
+export const edge = (p, a, b, c = copper, w = 2, extra = '') =>
+  p.wire(
+    [
+      [...a, 6],
+      [...b, 6],
+    ],
+    c,
+    w,
+    extra,
+  );
+/** La virgola decimale di un'etichetta scritta a mano. */
+export const comma = (s) => s.replaceAll(',', t(',', '.'));

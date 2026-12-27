@@ -10,7 +10,7 @@ import {
   dim,
   rust,
   t,
-  list,
+  range,
   num,
   say,
   dashed,
@@ -23,19 +23,11 @@ import {
   wall,
   drum,
   tag,
+  edge,
+  comma,
 } from './forme.mjs';
-const comma = (s) => s.replaceAll(',', t(',', '.'));
-const edge = (p, a, b, c = copper, w = 2, extra = '') =>
-  p.wire(
-    [
-      [...a, 6],
-      [...b, 6],
-    ],
-    c,
-    w,
-    extra,
-  );
-const bell = (x, m, s) => Math.exp(-((x - m) ** 2) / (2 * s * s)) / (s * Math.sqrt(2 * Math.PI));
+import { bell } from '../../assets/common/numeri.js';
+import { chance } from '../../assets/percorso/serie.js';
 const cards = [4, 5, 6, 7, 8, 9, 10, 11];
 const field = (p) => slab(p, 214, 214, 'board', 26.75);
 const tides = [
@@ -366,13 +358,13 @@ export const sight = {
     },
   },
   convoluzione: {
-    steps: list(5, (j) => [
+    steps: range(5, (j) => [
       `Coppia ${j + 1}. La differenza fra le due letture vale ${j === 3 ? 'uno, perché vi cade il bordo' : 'zero'}.`,
       `Pair ${j + 1}. The difference between the two readings is ${j === 3 ? 'one, because the edge falls there' : 'zero'}.`,
     ]),
     art: (k) => {
       const x = [0, 0, 0, 0, 1, 1],
-        u = list(5, (j) => x[j + 1] - x[j]),
+        u = range(5, (j) => x[j + 1] - x[j]),
         p = plane(250, 100),
         q = plane(214, 192),
         c = 42;
@@ -419,15 +411,15 @@ export const sight = {
         slab(p, 290, 190) +
         L.slice(1)
           .map((n, l) =>
-            list(L[l], (i) =>
-              list(n, (j) =>
+            range(L[l], (i) =>
+              range(n, (j) =>
                 edge(p, [X(l), Y(l, i)], [X(l + 1), Y(l + 1, j)], '#8a6a34', 1.2),
               ).join(''),
             ).join(''),
           )
           .join('') +
         L.map((n, l) =>
-          list(n, (i) =>
+          range(n, (i) =>
             p.disc(
               X(l),
               Y(l, i),
@@ -444,12 +436,8 @@ export const sight = {
   },
 };
 const alpha = [1, 0.8, 0.4, 0.05];
-const rnd = (() => {
-  let s = 7;
-  const u = () => (s = (s * 48271) % 2147483647) / 2147483647;
-  return list(48, () => Math.sqrt(-2 * Math.log(u())) * Math.cos(2 * Math.PI * u()));
-})();
-const ringed = list(48, (i) => {
+const rnd = range(48, chance(7).normal);
+const ringed = range(48, (i) => {
   const a = (i / 48) * 2 * Math.PI;
   return [2.3 * Math.cos(a), 2.3 * Math.sin(a)];
 });
@@ -572,7 +560,7 @@ export const actions = {
   },
   ritorno: {
     art: () => {
-      const g = list(6, (k) => 0.8 ** k);
+      const g = range(6, (k) => 0.8 ** k);
       return (
         columns(g, {
           values: g.map((v) => num(v, 2)),

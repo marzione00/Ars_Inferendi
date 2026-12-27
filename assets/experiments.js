@@ -3,7 +3,7 @@ import { binaryEntropy as entropy } from './common/informazione.js';
 import { escapeText } from './common/diagram.js';
 import { agree, locale, minus } from './i18n/locale.js';
 import { copy } from './i18n/experiments.js';
-import { drawers, tile3 } from './solidi.js';
+import { drawers, tile3, repeat } from './solidi.js';
 // Funzioni pure. La traccia si può ricalcolare, riavvolgere e confrontare.
 const gold = 'var(--gold)',
   cyan = 'var(--cyan)',
@@ -12,7 +12,6 @@ const gold = 'var(--gold)',
   red = 'var(--red)',
   edge = 'var(--line-2)',
   base = 'var(--surface)';
-const list = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
 const fmt = (x, k = 2) =>
   minus(Number(x.toFixed(k)).toLocaleString(locale, { maximumFractionDigits: k }));
 const pct = (x) => fmt(x * 100, 1) + '%';
@@ -25,7 +24,6 @@ const f = (name, body, diagram, calc, measures) => ({
 });
 const log = Math.log2;
 export { entropy };
-const sigmoid = (x) => 1 / (1 + Math.exp(-x));
 const line = (x, y, a, b, c = edge, w = 2, d = '') =>
   `<line x1="${x}" y1="${y}" x2="${a}" y2="${b}" stroke="${c}" stroke-width="${w}" stroke-dasharray="${d || 'none'}" stroke-linecap="round"/>`;
 const dot = (x, y, r, c = gold, stroke = 'none') =>
@@ -57,7 +55,7 @@ function node(x, y, title, value, c = gold, w = 132) {
 }
 function row(values, active = -1, y = 55) {
   const step = 474 / values.length;
-  return list(
+  return repeat(
     values.length,
     (i) =>
       tile3(
@@ -90,7 +88,7 @@ function arcChart(p, fn, name) {
     txt(57, 208, '0%', soft) +
     txt(270, 208, '50%', soft) +
     txt(472, 208, '100%', soft) +
-    curve(list(101, (i) => (i ? 'L' : 'M') + X(i / 100) + ' ' + Y(fn(i / 100)))) +
+    curve(repeat(101, (i) => (i ? 'L' : 'M') + X(i / 100) + ' ' + Y(fn(i / 100)))) +
     line(X(p), 182, X(p), Y(fn(p)), gold, 2, '4 5') +
     dot(X(p), Y(fn(p)), 7, gold, base) +
     txt(260, 24, name + ' = ' + fmt(fn(p), 3) + ' bit', gold, 20)
@@ -215,7 +213,7 @@ export const traces = {
       info = (r) => (r ? fmt(-log(r), 3) + ' bit' : copy.impossibleOutcome);
     const coins =
       txt(260, 26, copy.onAverageIn20Tosses, soft, 20) +
-      list(20, (i) => {
+      repeat(20, (i) => {
         const x = 49 + (i % 10) * 47,
           y = i < 10 ? 78 : 141,
           head = i < Math.round(20 * p);
@@ -320,7 +318,7 @@ export const traces = {
     function draw(step) {
       return (
         node(80, 110, copy.signal, 1, gold, 112) +
-        list(3, (i) => {
+        repeat(3, (i) => {
           const y = 38 + 72 * i,
             b = step > 0 ? bits[i] : 1,
             c = b ? cyan : red;
@@ -434,7 +432,7 @@ export const traces = {
           X = (t) => 54 + 104 * t,
           Y = (t) => 183 - 15 * t;
         const chart =
-          list(
+          repeat(
             6,
             (j) =>
               line(54, Y(2 * j), 475, Y(2 * j), edge, 1) + txt(34, Y(2 * j) + 5, 2 * j, soft, 16),
@@ -442,7 +440,7 @@ export const traces = {
           txt(55, 20, copy.alteredDigits, ink, 17, 'start') +
           txt(261, 20, copy.evening + (i + 1) + copy.of4, soft, 17) +
           txt(480, 20, 'w = ' + fmt(m, 4), gold, 18, 'end') +
-          list(4, (j) => txt(X(j + 1), 206, j + 1, soft, 16)) +
+          repeat(4, (j) => txt(X(j + 1), 206, j + 1, soft, 16)) +
           txt(59, 206, copy.windForce, ink, 16, 'start') +
           (k === 5 ? line(X(0), Y(0), X(4), Y(4 * w), soft, 2, '5 6') : '') +
           `<g class="slope" data-delta="${k === 5 ? (15 * (after - w)) / 104 : 0}">` +
@@ -466,13 +464,13 @@ export const traces = {
       h = entropy(p),
       frames = [];
     for (let i = 0; i < 10; i++) {
-      const q = sigmoid(z),
+      const q = logistic(z),
         cost = -p * log(q) - (1 - p) * log(1 - q),
         kl = cost - h,
         gradient = (q - p) / Math.LN2;
       const max = 5.5;
       const view =
-        list(
+        repeat(
           10,
           (j) =>
             dot(50 + j * 46, 30, 15, j < 8 ? cyan : gold) +
@@ -511,7 +509,7 @@ export const traces = {
     function plot(k) {
       return (
         txt(260, 26, copy.humidityInNotches, soft) +
-        list(8, (i) => {
+        repeat(8, (i) => {
           const x = 43 + i * 62;
           return (
             (cards[i] ? dot(x, 73, 14, gold) : curve('M' + x + ' 57l16 30h-32z', cyan, 4)) +
@@ -557,7 +555,7 @@ export const traces = {
       return (
         txt(260, 28, copy.temperaturesAtDawn, soft) +
         line(25, 92, 495, 92) +
-        list(11, (i) => txt(X(i), 75, i, soft, 16)) +
+        repeat(11, (i) => txt(X(i), 75, i, soft, 16)) +
         points
           .map((p, i) => {
             const g = groups[i],
@@ -691,15 +689,15 @@ export const traces = {
   rete(x) {
     const w = 1,
       v = -1,
-      h = sigmoid(w * x),
-      q = sigmoid(v * h),
+      h = logistic(w * x),
+      q = logistic(v * h),
       d = (q - 1) / Math.LN2,
       gv = d * h,
       gw = d * v * h * (1 - h) * x;
     const v2 = v - 0.8 * gv,
       w2 = w - 0.8 * gw,
-      h2 = sigmoid(w2 * x),
-      q2 = sigmoid(v2 * h2);
+      h2 = logistic(w2 * x),
+      q2 = logistic(v2 * h2);
     const items = [
       [copy.readTheLightSensor, copy.theTargetIs1ThatIs, 'w = 1 · v = −1'],
       [copy.activateTheMiddleStage, copy.multiplyXByWAndApply, 'h = ' + fmt(h, 4)],
@@ -778,5 +776,6 @@ export const traces = {
 };
 
 import { settings as controls, traces as simulations } from './percorso/indice.js';
+import { logistic } from './common/numeri.js';
 Object.assign(settings, controls);
 Object.assign(traces, simulations);

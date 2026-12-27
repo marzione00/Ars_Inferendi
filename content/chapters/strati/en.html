@@ -1,7 +1,7 @@
 <meta name="description" content="Which rules a single neuron can express, what a hidden layer adds, and how a network finds by itself the rows of the word table.">
 <header class="cover">
     <div>
-      <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; Chapter 09</p>
+      <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; Chapter 12</p>
       <h1>Layers and<br><em>representations</em></h1>
       <p class="ask">The Annals of Mneme · The machine with the knobs</p>
       <p class="lead">The workshop had built a machine that corrected its own knobs. It was given four cards and a simple rule. The next morning the motors were still turning.</p>
@@ -202,7 +202,7 @@
           <p>The minimum is reached when the probability announced is 3/4, with <i>w</i> = ln 3, about 1.099. The cost is then 0.811 bits, the entropy of the answers, and no correction can go below it.</p>
         </details>
         <details data-depth="3"><summary>The correction of Adam</summary>
-          <p>For every weight Adam keeps a moving average of the slopes and one of their squares, corrects them for the start from zero and divides the first by the square root of the second (<a href="{{fonte:arxiv1412_6980}}">Kingma and Ba</a>). At the first step the two averages are <i>g</i> and <i>g</i>², and the ratio is 1 or −1. The displacement equals the rate, whatever the size of the slope. The advantage observed here depends on a rate that is small compared with the distance from the minimum, and a single step does not allow one method to be preferred to another.</p>
+          <p>For every weight Adam keeps two <a href="../rotta/#guadagno">exponential smoothings</a>, one of the slopes and one of their squares, corrects them for the start from zero and divides the first by the square root of the second (<a href="{{fonte:arxiv1412_6980}}">Kingma and Ba</a>). At the first step the two values are <i>g</i> and <i>g</i>², and the ratio is 1 or −1. The displacement equals the rate, whatever the size of the slope. The advantage observed here depends on a rate that is small compared with the distance from the minimum, and a single step does not allow one method to be preferred to another.</p>
         </details>
       </section>
       <section id="vettori">
@@ -278,7 +278,7 @@
           <li><a href="{{fonte:arxiv1412_6980}}">D. P. Kingma, J. Ba · <i>Adam, A Method for Stochastic Optimization</i></a>. The method of correction used in the lab.</li>
         </ul>
         <p><a href="#inizio">Back to the top</a> · <a href="../#libro">Book contents</a></p>
-        <nav class="step-nav" aria-label="Chapters"><a href="../testo/">08 · From text to prediction</a><a class="button primary" href="../memoria/">10 · Memory in a sequence</a></nav>
+        <nav class="step-nav" aria-label="Chapters"><a href="../testo/">11 · From text to prediction</a><a class="button primary" href="../memoria/">13 · Memory in a sequence</a></nav>
       </section>
     </article>
   </div>

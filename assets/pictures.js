@@ -1,6 +1,5 @@
 // Le miniature sono disegni nello stesso sistema di coordinate delle tavole.
 import { plane, line, oval, repeat as rep, ice, amber, paper, copper, ink } from './solidi.js';
-import { chapters } from './indice.js';
 const p = plane(35, 45),
   { wire, box, disc, ring } = p;
 const pin = (x, y, r = 3, c = ice) => oval(x, y, r, r, c, ink, 0.65);
@@ -442,12 +441,19 @@ export function icon(i) {
   );
 }
 export function preview(i) {
-  const n = [0, 1, 3, 4, 5, 6][i];
+  const path = [
+    'informazione',
+    'inferenza',
+    'comunicazione',
+    'apprendimento',
+    'strutture',
+    'generazione',
+  ][i];
   return (
     '<figure class="preview"><img src="' +
-    chapters[n].path +
+    path +
     '/' +
-    (n ? 'tavola' : 'paesaggio') +
+    (i ? 'tavola' : 'paesaggio') +
     '.svg" width="640" height="286" alt="" ' +
     (i ? 'loading="lazy"' : 'fetchpriority="high"') +
     '></figure>'

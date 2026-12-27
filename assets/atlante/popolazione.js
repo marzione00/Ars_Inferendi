@@ -1,13 +1,12 @@
 // Popolazione di nastri binari, secondo il capitolo 19 di MacKay. Il merito è il numero degli uni.
 import { random } from '../percorso/decoder.js';
+import { binaryEntropy } from '../common/informazione.js';
 
 const ones = (v) => {
   v -= (v >>> 1) & 0x55555555;
   v = (v & 0x33333333) + ((v >>> 2) & 0x33333333);
   return (((v + (v >>> 4)) & 0x0f0f0f0f) * 0x01010101) >>> 24;
 };
-export const entropy = (p) =>
-  p <= 0 || p >= 1 ? 0 : -p * Math.log2(p) - (1 - p) * Math.log2(1 - p);
 // Bit acquisiti, G log₂(2F/G), quando tutte le posizioni hanno la stessa frequenza di uni.
 export const acquired = (F, G) => G * Math.log2((2 * F) / G);
 
@@ -48,7 +47,7 @@ export function evolve({
     for (let g = 0; g < length; g++) {
       let k = 0;
       for (let i = 0; i < size; i++) k += (parents[i * W + (g >> 5)] >>> (g & 31)) & 1;
-      doubt += entropy(k / size);
+      doubt += binaryEntropy(k / size);
     }
     const mean = total / size;
     log.push({ t, mean, bits: acquired(mean, length), entropy: doubt, tapes: parents.slice() });

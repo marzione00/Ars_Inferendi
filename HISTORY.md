@@ -61,6 +61,20 @@ La successione dei lavori di Steinhaus, Lloyd, Forgy e MacQueen segue [Bock](htt
 
 Le date, le sezioni e i livelli citati nel capitolo 06 sono stati riscontrati sulle pagine originali di Lloyd (129, 131–133, 136 e 137), Quinlan (84 e 93) e Bock (5–7). Quinlan conta in semimosse. Bock ricorda che la prima formulazione del problema a lui nota è di Dalenius, 1950. I tre lavori non sono stati letti per intero.
 
+## Yule, Hurst e il secolo del Nilo
+
+Il pendolo colpito dai piselli, i due pesi e il periodo delle macchie solari sono nell’[articolo di Yule del 1927](https://doi.org/10.1098/rsta.1927.0007), riscontrati alle pagine 268, 281 e 286–288. I pesi del testo sono ricalcolati sui valori annui della [raccolta di statsmodels](https://www.statsmodels.org/stable/datasets/generated/sunspots.html), nella scala precedente alla ricalibrazione del 2015, e differiscono dai suoi di pochi millesimi. La correlazione di 0,9512 fra matrimoni e mortalità è nella [memoria del 1926](https://doi.org/10.2307/2341482). La storia di Hurst, le 690 serie, l’esponente medio di 0,72 e l’avvertimento sui cambiamenti di livello seguono la [rassegna di Graves e colleghi](https://doi.org/10.3390/e19090437). L’[articolo di Hurst del 1951](https://doi.org/10.1061/TACEAT.0006518), quello di [Granger e Joyeux](https://doi.org/10.1111/j.1467-9892.1980.tb00297.x) e quello di [Hosking](https://doi.org/10.1093/biomet/68.1.165) sono stati riscontrati soltanto nei dati bibliografici. Lo stesso vale per il libro di Box e Jenkins e per l’[articolo di Cobb](https://doi.org/10.1093/biomet/65.2.243), del quale si riprende il tema e nessun numero.
+
+Le portate di Assuan provengono dalla raccolta distribuita con R e con statsmodels. La capienza del serbatoio, gli esponenti del nostro secolo e il confronto in bit sono calcoli del libro.
+
+## Ferguson, Baum e Viterbi
+
+Le urne, i tre problemi e il numero delle operazioni sono nell’[articolo di Rabiner](https://doi.org/10.1109/5.18626), pagine 257–263 e § IV.D, che attribuisce l’esempio a Ferguson. Del [lavoro di Baum, Petrie, Soules e Weiss](https://doi.org/10.1214/aoms/1177697196) e di quello di [Viterbi](https://doi.org/10.1109/TIT.1967.1054010) si sono verificati i dati bibliografici. L’origine didattica dell’algoritmo di Viterbi, il giudizio dell’autore e il reticolo vengono dal [ricordo di Forney](https://arxiv.org/abs/cs/0504020). Nastro, probabilità del tempo e storie sono costruzioni di Eidra.
+
+## Kalman ad Ames
+
+La visita dell’autunno 1960, le misure ottiche, le due prime prove, il filtro esteso, la divergenza, il rumore aggiunto e la radice di Potter seguono la [relazione di McGee e Schmidt](https://ntrs.nasa.gov/citations/19860003843) del 1985. L’[articolo di Kalman](https://doi.org/10.1115/1.3662552) è stato riscontrato nel testo. Di [Muth](https://doi.org/10.1080/01621459.1960.10482064), [Rauch, Tung e Striebel](https://doi.org/10.2514/3.3166) e [Gordon, Salmond e Smith](https://doi.org/10.1049/ip-f-2.1993.0015) si citano i risultati attraverso Murphy, volume II, e i dati bibliografici sono verificati. Le due varianze del Nilo, 15.099 e 1.469, sono quelle dell’esempio di Durbin e Koopman e rendono massima la verosimiglianza anche nel nostro calcolo. La navetta e il battello sono simulazioni con numeri fissati.
+
 ## La propagazione all’indietro e la lampada del faro
 
 L’esperimento sulle strisce simmetriche segue [l’articolo di Rumelhart, Hinton e Williams](https://www.cri.minesparis.psl.eu/people/silber/cours/2025/nlp/bib/RumelhartDE1986.pdf) del 1986. Se ne sono ripresi le sei cifre, le due unità nascoste, i 1.425 passaggi, il rapporto fra i pesi, il tasso 0,1 e l’inerzia 0,9. Questi dati sono stati riscontrati sulle pagine 533 e 534. I pesi della prima figura valgono 3,6, 7,2 e 14,2 in grandezza. Il capitolo adopera pesi scelti a mano, più comodi nei conti. Per i precedenti di Linnainmaa e di Werbos si è seguita la rassegna di [Baydin e colleghi](https://arxiv.org/pdf/1502.05767), letta soltanto nel passo sulle origini.
@@ -91,11 +105,11 @@ Le prove sul quadro usano ricordi casuali, mille quadri di cento lampade e sessa
 
 L’attenzione aggiunta a una rete ricorrente è di [Bahdanau, Cho e Bengio](https://arxiv.org/abs/1409.0473), depositata il 1° settembre 2014, che indica nel vettore di lunghezza fissa la strettoia da rimuovere. La data e la congettura sono state riscontrate sulla prima versione. L’architettura senza ricorrenza è di [Vaswani e altri](https://arxiv.org/abs/1706.03762), del giugno 2017.
 
-La macchina senza maschera del capitolo 11 ha la struttura del piccolo GPT, le stesse partenze casuali, gli stessi gruppi e 120 correzioni. Sulle quattro frasi di prova costa 0,032 bit per token se può leggere in avanti e 3,689 quando la maschera viene applicata soltanto alla fine. Con la maschera fin dall’inizio il costo è 1,578. La prova sul divisore confronta dieci chiavi casuali con una query casuale, 4.000 volte per dimensione.
+La macchina senza maschera del capitolo 14 ha la struttura del piccolo GPT, le stesse partenze casuali, gli stessi gruppi e 120 correzioni. Sulle quattro frasi di prova costa 0,032 bit per token se può leggere in avanti e 3,689 quando la maschera viene applicata soltanto alla fine. Con la maschera fin dall’inizio il costo è 1,578. La prova sul divisore confronta dieci chiavi casuali con una query casuale, 4.000 volte per dimensione.
 
 ## Il lettore gemello e il posto delle parole
 
-Il gioco delle lettere e il gemello risalgono all’[articolo di Shannon](https://doi.org/10.1002/j.1538-7305.1951.tb01366.x) del 1951, già usato nel capitolo 03. Le lunghezze del capitolo 12 sono ⌈L⌉ + 1 cifre per frase, dove L è il costo in bit secondo il modello incluso nel libro. Le quattro frasi costano 9,929, 10,866, 9,318 e 7,749 bit.
+Il gioco delle lettere e il gemello risalgono all’[articolo di Shannon](https://doi.org/10.1002/j.1538-7305.1951.tb01366.x) del 1951, già usato nel capitolo 03. Le lunghezze del capitolo 15 sono ⌈L⌉ + 1 cifre per frase, dove L è il costo in bit secondo il modello incluso nel libro. Le quattro frasi costano 9,929, 10,866, 9,318 e 7,749 bit.
 
 L’esperimento sul posto sostituisce soltanto le righe della tabella delle posizioni. Con la riga quattro all’ultima parola di «il cane dei vicini del vicino» la probabilità di «abbaia» passa da 0,004 a 0,966. Dando a «del vicino», nella frase breve, i posti cinque e sei il punto riceve 0,947. Nelle ventotto frasi di addestramento alla settima posizione si trova sempre un punto.
 
@@ -147,7 +161,7 @@ I 0,29 bit per generazione compaiono nella tavola 5, a pagina 30, del [lavoro de
 
 ## Letture di raccordo
 
-Nell’[indice di MacKay](https://www.inference.org.uk/mackay/itila/toc.html) i capitoli 2 e 4 permettono di preparare il passaggio dalle distribuzioni ai codici. I capitoli 8–10 riguardano dipendenza e canali. Per le parti IV e VI si leggano insieme i capitoli 31, 33 e 43, dedicati rispettivamente ai modelli di Ising, ai metodi variazionali e alle macchine di Boltzmann. Il capitolo 41 offre il collegamento con l’apprendimento come inferenza. Per gli sviluppi moderni affiancare i due volumi di Murphy e il lavoro originale del modello discusso.
+Nell’[indice di MacKay](https://www.inference.org.uk/mackay/itila/toc.html) i capitoli 2 e 4 permettono di preparare il passaggio dalle distribuzioni ai codici. I capitoli 8–10 riguardano dipendenza e canali. Per le parti IV e VII si leggano insieme i capitoli 31, 33 e 43, dedicati rispettivamente ai modelli di Ising, ai metodi variazionali e alle macchine di Boltzmann. Il capitolo 41 offre il collegamento con l’apprendimento come inferenza. Per gli sviluppi moderni affiancare i due volumi di Murphy e il lavoro originale del modello discusso.
 
 ## Conservazione delle fonti
 

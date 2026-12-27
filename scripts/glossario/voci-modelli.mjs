@@ -1,4 +1,4 @@
-// Voci dei capitoli 11–15 e dei quaderni, nello stesso formato di voci-informazione.mjs.
+// Voci dei capitoli dal Transformer all’ultimo e dei quaderni, nello stesso formato di voci-informazione.mjs.
 export const transformers = [
   [
     'attenzione',
@@ -497,7 +497,7 @@ export const notebooks = [
     ['Algoritmo EM', 'EM algorithm'],
     'E · M',
     'proiezioni#granchi',
-    'miscela kmeans massima',
+    'miscela kmeans massima baum-welch',
     [
       'Da expectation e maximization. Procedimento a turno per stimare una miscela. Prima si calcolano le responsabilità con le campane fissate, poi le campane con le responsabilità fissate. La verosimiglianza non diminuisce mai.',
       'From expectation and maximization. A procedure by turns for estimating a mixture. First the responsibilities are computed with the bells fixed, then the bells with the responsibilities fixed. The likelihood never decreases.',
@@ -525,8 +525,8 @@ export const notebooks = [
     'visione#cnn',
     'recettivo parametro residua',
     [
-      'Applicazione dello stesso piccolo gruppo di pesi a tutte le posizioni di un segnale o di un’immagine. Ciò che si impara in un punto vale per ogni altro. Le reti che la usano si chiamano convoluzionali, in sigla CNN.',
-      'The application of the same small group of weights to all the positions of a signal or an image. What is learnt at one point holds for every other. The networks that use it are called convolutional, CNN for short.',
+      'Applicazione dello stesso piccolo gruppo di pesi, detto filtro, a tutte le posizioni di un segnale o di un’immagine. Ciò che si impara in un punto vale per ogni altro. Le reti che la usano si chiamano convoluzionali, in sigla CNN.',
+      'The application of the same small group of weights, called a filter, to all the positions of a signal or an image. What is learnt at one point holds for every other. The networks that use it are called convolutional, CNN for short.',
     ],
   ],
   [

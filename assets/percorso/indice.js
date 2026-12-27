@@ -1,3 +1,6 @@
+import './serie.js';
+import './catena.js';
+import './rotta.js';
 import './testo.js';
 import './strati.js';
 import './memoria.js';

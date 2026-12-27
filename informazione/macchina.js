@@ -1,10 +1,9 @@
-import { agree, locale, minus } from '../assets/i18n/locale.js';
+import { agree, number } from '../assets/i18n/locale.js';
 import { copy } from '../assets/i18n/macchina.js';
 import { examples, machine, logit } from './calcoli.js';
 import { instruments, names } from './strumenti.js';
 
-const f = (v, d = 4) =>
-  minus(Number(v.toFixed(d)).toLocaleString(locale, { maximumFractionDigits: d }));
+const f = (x, k = 4) => number(x, k);
 const pct = (v) => f(v * 100, 3) + '%';
 const bits = (v) => agree(f(v) + ' bit');
 const bitsFine = (v) => agree(f(v, 5) + ' bit');

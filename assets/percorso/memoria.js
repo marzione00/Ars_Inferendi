@@ -1,9 +1,10 @@
 import { copy } from '../i18n/memoria.js';
 import { lab } from './registro.js';
-import { series, bits, softmax, logistic as sig, sum } from './decoder.js';
+import { bits, softmax } from './decoder.js';
 import { frame as f, bars, graph, flow, fmt, pct, vec } from './grafica.js';
+import { range, logistic, sum } from '../common/numeri.js';
 
-const read = (h) => sig(3 * h);
+const read = (h) => logistic(3 * h);
 const cost = (h) => fmt(bits(read(h))) + ' bit';
 lab({
   id: 'rnn',
@@ -63,8 +64,8 @@ lab({
   },
   run: (i) => {
     const a = i ? 1.6 : 0.6,
-      g = series(7, (t) => a ** t);
-    return series(i === 2 ? 8 : 7, (t) => {
+      g = range(7, (t) => a ** t);
+    return range(i === 2 ? 8 : 7, (t) => {
       const j = Math.min(t, 6),
         v = t === 7 ? 1 : g[j];
       return f(
@@ -98,7 +99,7 @@ lab({
   },
   run: (v) => {
     let c = 1;
-    return series(5, (t) => {
+    return range(5, (t) => {
       const forget = v === 1 ? 0 : 0.95,
         o = v === 2 ? 0 : 0.9,
         i = v === 3 && t === 2 ? 1 : 0,
@@ -137,7 +138,7 @@ lab({
   },
   run: (i) => {
     let h = 1;
-    return series(5, (t) => {
+    return range(5, (t) => {
       const z = i === 2 ? 0 : 0.8,
         r = i === 1 ? 0 : 0.5,
         u = Math.tanh(r * h),
@@ -181,7 +182,7 @@ lab({
       it = v % 2 ? 'bianco' : 'nero',
       has = v < 2;
     const mid = has ? vec([1, v % 2 ? 1 : -1]) : '[1]';
-    return series(4, (j) =>
+    return range(4, (j) =>
       f(
         [copy.readTheNoun, copy.encodeTheColour, copy.generateTheAdjective, copy.retrieveTheNoun][
           j

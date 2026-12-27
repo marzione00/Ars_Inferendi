@@ -11,6 +11,7 @@ const nav = [
   ['canale', 'Canali', 'Channels'],
   ['regressione', 'Modelli', 'Models'],
   ['gruppi', 'Strutture', 'Structures'],
+  ['ieri', 'Tempo', 'Time'],
   ['rete', 'Reti', 'Networks'],
   ['percorso', 'LLM', 'LLM'],
 ];
@@ -21,6 +22,9 @@ const location = {
   comunicazione: 'canale',
   apprendimento: 'regressione',
   strutture: 'gruppi',
+  serie: 'ieri',
+  catena: 'ieri',
+  rotta: 'ieri',
   generazione: 'rete',
   curiosita: '',
 };

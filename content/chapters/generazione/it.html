@@ -1,7 +1,7 @@
 <meta name="description" content="Come un errore finale raggiunge gli stadi interni di una rete. La propagazione all’indietro su due pesi, un termine costante, e una macchina che compone strisce nuove una cifra alla volta.">
 <header class="cover">
     <div>
-      <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; Capitolo 07</p>
+      <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; Capitolo 10</p>
       <h1>Dai neuroni<br><em>alle sequenze</em></h1>
       <p class="ask">Gli annali di Mneme · La lampada del faro</p>
       <p class="lead">La lampada del faro doveva spegnersi da sola al sorgere del giorno. L’officina costruì un apparecchio con due stadi, e una mattina velata la lampada rimase accesa. Si conosceva l’errore finale. Nessuno sapeva quale delle due manopole l’avesse prodotto.</p>
@@ -43,7 +43,7 @@
         {{figura:specchio}}
         <p>Nell’esperimento del 1986 nessuno aveva scritto quei numeri. La macchina era partita da pesi casuali e, dopo 1.425 passaggi sulle 64 strisce possibili, ne aveva trovati di opposti ai due lati del centro, con grandezze nel rapporto di uno a due a quattro. A guidarla era stato soltanto l’errore dell’uscita, riportato a ritroso di stadio in stadio.</p>
         <p>Il metodo prese il nome di <strong>propagazione all’indietro</strong>. Altri lo avevano descritto prima, in forme diverse. Seppo Linnainmaa l’aveva esposto nel 1970 per un calcolo qualunque, Paul Werbos nel 1974 l’aveva formulato in termini generali (<a href="{{fonte:baydin2018}}">Baydin e colleghi, 2018</a>). L’articolo del 1986 lo fece conoscere a chi si occupava di macchine che imparano (<a href="{{fonte:murphy1}}">Murphy, § 13.3</a>).</p>
-        <p>Il direttore dell’archivio aveva chiesto se una macchina potesse formare da sé le <a href="../strutture/#confronto">distinzioni</a> che nessuno le indicava. La prima occasione per provarlo fu la lampada del faro.</p>
+        <p>Il direttore dell’archivio aveva chiesto se una macchina potesse formare da sé le <a href="../rotta/#stato">distinzioni</a> che nessuno le indicava. La prima occasione per provarlo fu la lampada del faro.</p>
       </section>
       <section id="avanti">
         <h2>La lampada del faro</h2>
@@ -136,7 +136,7 @@
           <tr><th scope="row">0</th><td>1 e 7</td><td>1/8</td><td>7/8</td></tr>
           <tr><th scope="row">1</th><td>6 e 1</td><td>6/7</td><td>1/7</td></tr>
           </tbody></table></div>
-        <p>Scrivendo sempre la cifra più probabile si otterrebbe di nuovo l’alternanza. Il contabile affidò la scelta a una ruota graduata da zero a uno. Dopo uno zero, se la ruota si ferma prima di 1/8 si scrive zero, altrimenti si scrive uno. La cifra scritta indica quale taccuino consultare per la seguente. Il procedimento si chiama <strong>campionamento</strong>, e una macchina che si serve delle proprie uscite come ingressi si dice <strong>autoregressiva</strong>.</p>
+        <p>Scrivendo sempre la cifra più probabile si otterrebbe di nuovo l’alternanza. Il contabile affidò la scelta a una ruota graduata da zero a uno. Dopo uno zero, se la ruota si ferma prima di 1/8 si scrive zero, altrimenti si scrive uno. La cifra scritta indica quale taccuino consultare per la seguente. Il procedimento si chiama <strong>campionamento</strong>, e una macchina che si serve delle proprie uscite come ingressi si dice <strong>autoregressiva</strong>, come la serie della <a href="../serie/#cisterna">cisterna</a> confrontata con il proprio passato.</p>
         {{figura:ruota}}
         <p class="prompt">Leggi il numero estratto e prevedi la cifra prima di avanzare. Cambia poi la striscia di partenza lasciando ferme le estrazioni.</p>
         <figure class="panel lab" data-lesson="generazione">
@@ -222,7 +222,7 @@
           <li><a href="{{fonte:floreano}}">D. Floreano, C. Mattiussi · <i>Bio-Inspired Artificial Intelligence</i> (2008)</a>. § 3.8.1 per il metodo descritto passo per passo.</li>
         </ul>
         <p><a href="#inizio">Torna all’inizio</a> · <a href="../#libro">Indice del libro</a></p>
-        <nav class="step-nav" aria-label="Capitoli"><a href="../strutture/">06 · Dividere e raggruppare</a><a class="button primary" href="../testo/">08 · Dal testo alla previsione</a></nav>
+        <nav class="step-nav" aria-label="Capitoli"><a href="../rotta/">09 · Seguire una rotta</a><a class="button primary" href="../testo/">11 · Dal testo alla previsione</a></nav>
       </section>
     </article>
   </div>

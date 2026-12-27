@@ -260,7 +260,8 @@ export const lessons = {
   },
 };
 
-for (const ch of chapters.slice(7)) {
+// I primi sei capitoli e quello sui neuroni hanno le unità scritte sopra.
+for (const ch of chapters.filter((chapter) => chapter.question)) {
   units.push([ch.title, ch.title, ch.question, '', ch.labs]);
   for (const id of ch.labs) lessons[id] = advanced[id];
 }

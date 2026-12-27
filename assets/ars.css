@@ -378,25 +378,6 @@ select {
     }
   }
 }
-@media (max-width: 355px) {
-  .top {
-    padding: 3px 7px 0;
-    gap: 0 3px;
-  }
-  .brand {
-    gap: 4px;
-    font-size: 1.04rem;
-  }
-  .brand img {
-    width: 26px;
-    height: 26px;
-  }
-  .top .tongue,
-  .top .quiet {
-    font-size: 0.875rem;
-    padding: 0 3px;
-  }
-}
 @media (max-width: 425px) {
   .controls {
     display: grid;
@@ -867,18 +848,19 @@ select {
   }
 }
 @media (max-width: 355px) {
+  .top {
+    padding: 3px 5px 0;
+    gap: 0 3px;
+  }
   .top .brand {
     font-size: 0.84rem;
   }
-  .top .quiet {
-    padding-inline: 3px;
+  .top .quiet,
+  .top .tongue {
+    padding: 0 3px;
   }
   .top .locale {
     font-size: 0.78rem;
-  }
-  .top {
-    padding-inline: 5px;
-    column-gap: 3px;
   }
 }
 

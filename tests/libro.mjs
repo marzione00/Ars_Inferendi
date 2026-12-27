@@ -16,11 +16,11 @@ const routes = new Set([
 ]);
 const matches = (html, re) => Array.from(html.matchAll(re), (m) => m[1]);
 const near = (a, b, tol = 1e-10) => assert.ok(Math.abs(a - b) < tol, a + ' ≠ ' + b);
-assert.equal(chapters.length, 15);
+assert.equal(chapters.length, 18);
 assert.deepEqual(chapters.flatMap((c) => c.labs).sort(), Object.keys(lessons).sort());
 assert.deepEqual(
   chapters
-    .slice(1, 7)
+    .filter((c, i) => i && !c.question)
     .map((c) => c.path)
     .sort(),
   Object.keys(demos).sort(),
@@ -28,7 +28,7 @@ assert.deepEqual(
 let quizzes = 0,
   states = 0;
 
-for (const [i, { path, title, labs }] of chapters.entries()) {
+for (const [i, { path, title, labs, question }] of chapters.entries()) {
   const page = new URL('../dist/' + path + '/index.html', import.meta.url);
   const html = readFileSync(page, 'utf8');
   assert.ok(html.includes('<title>' + title + ' · Ars Inferendi</title>'), path);
@@ -55,10 +55,10 @@ for (const [i, { path, title, labs }] of chapters.entries()) {
   }
   if (i === 0) continue; // Il capitolo 01 ha una suite dedicata.
   assert.deepEqual(matches(html, /data-lesson="([^"]+)"/g), labs);
-  assert.deepEqual(matches(html, /data-demo="([^"]+)"/g), i < 7 ? [path] : []);
+  assert.deepEqual(matches(html, /data-demo="([^"]+)"/g), question ? [] : [path]);
   for (const lab of labs) assert.ok(html.includes('href="../#' + lab + '"'));
-  if (i >= 7) {
-    assert.equal(labs.length, 6);
+  if (question) {
+    assert.equal(labs.length, i < 9 ? 4 : 6);
     continue;
   }
   const d = demos[path];

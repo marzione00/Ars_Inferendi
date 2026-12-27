@@ -1,4 +1,4 @@
-// Figure del sesto capitolo. Guadagni, medie e costi si ricavano dagli stessi due fasci del testo.
+// Figure di «strutture». Guadagni, medie e costi si ricavano dagli stessi due fasci del testo.
 import {
   ice,
   amber,
@@ -16,16 +16,12 @@ import {
   node,
   figure,
 } from './incisione.mjs';
+import { decimal, dash, rust } from './tratti.mjs';
+import { binaryEntropy } from '../../assets/common/informazione.js';
 
-const dash = 'stroke-dasharray="5 5"';
-const rust = '#d19573';
-const decimal = (value) => t(String(value).replace('.', ','), String(value)).replace('-', '−');
 const names = 'HHHNHNNN';
 const dawns = [1, 2, 3, 6, 9, 10];
-const entropy = (s) => {
-  const p = [...s].filter((c) => c === 'H').length / s.length;
-  return [p, 1 - p].reduce((h, q) => (q ? h - q * Math.log2(q) : h), 0);
-};
+const entropy = (s) => binaryEntropy([...s].filter((c) => c === 'H').length / s.length);
 const gain = (s, n) =>
   entropy(s) - (n * entropy(s.slice(0, n)) + (s.length - n) * entropy(s.slice(n))) / s.length;
 const mean = (a) => a.reduce((s, x) => s + x, 0) / a.length;

@@ -1,7 +1,7 @@
 <meta name="description" content="Quali regole sa esprimere un solo neurone, che cosa aggiunge uno strato nascosto e come una rete trova da sé le righe della tabella delle parole.">
 <header class="cover">
     <div>
-      <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; Capitolo 09</p>
+      <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; Capitolo 12</p>
       <h1>Strati e<br><em>rappresentazioni</em></h1>
       <p class="ask">Gli annali di Mneme · La macchina delle manopole</p>
       <p class="lead">L’officina aveva costruito una macchina che correggeva da sé le proprie manopole. Le furono date quattro schede e una regola semplice. La mattina seguente i motori giravano ancora.</p>
@@ -202,7 +202,7 @@
           <p>Il minimo si raggiunge quando la probabilità annunciata è 3/4, con <i>w</i> = ln 3, circa 1,099. Il costo è allora 0,811 bit, l’entropia delle risposte, e nessuna correzione può scendere al di sotto.</p>
         </details>
         <details data-depth="3"><summary>La correzione di Adam</summary>
-          <p>Adam conserva per ogni peso una media mobile delle pendenze e una dei loro quadrati, le corregge per l’avvio da zero e divide la prima per la radice della seconda (<a href="{{fonte:arxiv1412_6980}}">Kingma e Ba</a>). Al primo passo le due medie valgono <i>g</i> e <i>g</i>², e il rapporto è 1 oppure −1. Lo spostamento è pari al tasso, quale che sia la grandezza della pendenza. Il vantaggio osservato qui dipende da un tasso piccolo rispetto alla distanza dal minimo, e un solo passo non permette di preferire un metodo a un altro.</p>
+          <p>Adam conserva per ogni peso due <a href="../rotta/#guadagno">lisciamenti esponenziali</a>, uno delle pendenze e uno dei loro quadrati, li corregge per l’avvio da zero e divide il primo per la radice del secondo (<a href="{{fonte:arxiv1412_6980}}">Kingma e Ba</a>). Al primo passo i due valori sono <i>g</i> e <i>g</i>², e il rapporto è 1 oppure −1. Lo spostamento è pari al tasso, quale che sia la grandezza della pendenza. Il vantaggio osservato qui dipende da un tasso piccolo rispetto alla distanza dal minimo, e un solo passo non permette di preferire un metodo a un altro.</p>
         </details>
       </section>
       <section id="vettori">
@@ -278,7 +278,7 @@
           <li><a href="{{fonte:arxiv1412_6980}}">D. P. Kingma, J. Ba · <i>Adam, A Method for Stochastic Optimization</i></a>. Il metodo di correzione usato nel laboratorio.</li>
         </ul>
         <p><a href="#inizio">Torna all’inizio</a> · <a href="../#libro">Indice del libro</a></p>
-        <nav class="step-nav" aria-label="Capitoli"><a href="../testo/">08 · Dal testo alla previsione</a><a class="button primary" href="../memoria/">10 · La memoria di una sequenza</a></nav>
+        <nav class="step-nav" aria-label="Capitoli"><a href="../testo/">11 · Dal testo alla previsione</a><a class="button primary" href="../memoria/">13 · La memoria di una sequenza</a></nav>
       </section>
     </article>
   </div>

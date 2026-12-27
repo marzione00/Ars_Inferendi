@@ -48,18 +48,18 @@ export const copy = {
   labsForChapter: localize('Laboratori del capitolo', 'Labs for chapter'),
   tryTheTinyGpt: localize('Prova il piccolo GPT', 'Try the tiny GPT'),
   exploreTheLlmTrack: localize('Vai al percorso LLM', 'Explore the LLM track'),
-  backToAllChapters: localize('Torna ai 15 capitoli', 'Back to all 15 chapters'),
+  backToAllChapters: localize('Torna ai 18 capitoli', 'Back to all 18 chapters'),
   followTheStoryExploreTheCalculations: localize(
     'Puoi seguire il racconto, aprire i calcoli e le dimostrazioni, oppure passare direttamente ai laboratori di ogni capitolo.',
     'Follow the story, explore the calculations and proofs, or jump straight into a chapter’s labs.',
   ),
-  fifteenIllustratedChapters: localize(
-    'Quindici capitoli illustrati.',
-    'Fifteen illustrated chapters.',
+  eighteenIllustratedChapters: localize(
+    'Diciotto capitoli illustrati.',
+    'Eighteen illustrated chapters.',
   ),
-  sevenStagesFromLab15To: localize(
-    'Sette tappe, dal laboratorio 15 al 56.',
-    'Seven stages, from lab 15 to lab 56.',
+  sevenStagesFromLab27To: localize(
+    'Sette tappe, dal laboratorio 27 al 68.',
+    'Seven stages, from lab 27 to lab 68.',
   ),
   fromShannonToLlms: localize('Da Shannon agli LLM', 'From Shannon to LLMs'),
   howDoesAnErrorReachThe: localize(
@@ -108,10 +108,18 @@ export const copy = {
     'Segui il soggetto di una frase fra reti ricorrenti, attenzione e Transformer. Addestra una copia del piccolo GPT e controlla le fonti di un assistente.',
     'Follow the subject of a sentence through recurrent networks, attention and Transformers. Train a copy of the tiny GPT and check an assistant’s sources.',
   ),
-  labs1556: localize('Laboratori 15–56', 'Labs 15–56'),
+  labs2768: localize('Laboratori 27–68', 'Labs 27–68'),
+  labs1526: localize('Laboratori 15–26', 'Labs 15–26'),
+  time: localize('Tempo', 'Time'),
+  measurementsInTime: localize('Misure nel tempo', 'Measurements in time'),
+  followACisternATapeAndAShuttle: localize(
+    'Prevedi il livello di una cisterna, ricostruisci il tempo dal nastro di un relè e segui una navetta quando le misure mancano. Il secolo del Nilo ritorna in tutti e tre i capitoli.',
+    'Predict the level of a cistern, reconstruct the weather from the tape of a relay and follow a shuttle when the readings are missing. The century of the Nile returns in all three chapters.',
+  ),
+  openTheThreeChapters: localize('Apri i tre capitoli', 'Open the three chapters'),
   exercisesSolved: localize('esercizi risolti', 'exercises solved'),
   resume: localize('Riprendi · ', 'Resume · '),
-  allChapters: localize('Tutti i 15 capitoli', 'All 15 chapters'),
+  allChapters: localize('Tutti i 18 capitoli', 'All 18 chapters'),
   tryTheGpt: localize('Prova il GPT', 'Try the GPT'),
   theInferenceMachine: localize('Macchina dell’inferenza', 'The inference machine'),
   startWithChapter1: localize('Inizia dal primo', 'Start with chapter 1'),

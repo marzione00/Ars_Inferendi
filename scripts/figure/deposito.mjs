@@ -1,4 +1,4 @@
-// Figure del terzo capitolo. Le strisce, i conteggi e gli estremi degli intervalli
+// Figure di «compressione». Le strisce, i conteggi e gli estremi degli intervalli
 // sono quelli del testo. Le scale sono dichiarate accanto a ogni disegno.
 import {
   plane,
@@ -21,8 +21,7 @@ import {
   tape,
   figure,
 } from './incisione.mjs';
-
-const dash = 'stroke-dasharray="5 5"';
+import { dash } from './tratti.mjs';
 
 // Spoglio di Markov. Percentuale di vocali secondo la lettera precedente.
 function vowels() {

@@ -6,20 +6,10 @@ import { chain, judge } from '../assets/misure/generativi.js';
 import { bill } from '../assets/misure/linguaggio.js';
 import { h } from '../assets/misure/strumenti.js';
 import { w, choices } from '../assets/percorso/modello.js';
-import {
-  tokens,
-  test,
-  run,
-  evaluate,
-  sum,
-  softmax,
-  logistic,
-  D,
-  K,
-  H,
-} from '../assets/percorso/decoder.js';
+import { tokens, test, run, evaluate, softmax, D, K, H } from '../assets/percorso/decoder.js';
 import { chapters } from '../assets/indice.js';
 import { volumes } from '../assets/atlante/indice.js';
+import { sum, logistic } from '../assets/common/numeri.js';
 
 const near = (x, y, tol = 1e-10) => assert.ok(Math.abs(x - y) < tol, x + ' ≠ ' + y);
 const { pooling, ablazione, elbo, discriminatore, inversa, contesto, bilancio } = experiments;
@@ -40,7 +30,7 @@ for (const edition of ['', 'en/']) {
       assert.ok(html.includes('data-deep="' + id + '"'));
     }
   }
-  assert.equal(n + 1, 86); // La rete a sei pesi si trova nella macchina.
+  assert.equal(n + 1, 98); // La rete a sei pesi si trova nella macchina.
 }
 assert.deepEqual(
   routes.map((r) => r[1]),
@@ -176,5 +166,5 @@ for (let b = 2; b <= 8; b++) {
   if (b === 3) assert.ok(delta < 0);
 }
 console.log(
-  'Misure · 86 schede, 7 esperimenti, 21 confronti, costi, gradienti e posteriori verificati.',
+  'Misure · 98 schede, 7 esperimenti, 21 confronti, costi, gradienti e posteriori verificati.',
 );

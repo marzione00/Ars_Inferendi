@@ -1,7 +1,7 @@
 <meta name="description" content="Quanta probabilità riservare a una parola mai letta. Dalla regola di Turing e Good agli n-grammi, ai frammenti di parola, alla perplessità e ai bit per byte.">
 <header class="cover">
     <div>
-      <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; Capitolo 08</p>
+      <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; Capitolo 11</p>
       <h1>Dal testo<br><em>alla previsione</em></h1>
       <p class="ask">Gli annali di Mneme · Il registro dei dispacci</p>
       <p class="lead">Ogni sera il faro inviava un dispaccio. Il direttore voleva che una macchina ne anticipasse le parole, così da spedire meno cifre. Metà delle voci del registro vi compariva una volta sola, e il dispaccio seguente ne avrebbe portate di nuove.</p>
@@ -87,9 +87,9 @@
         <div class="formula-box"><div class="eq"><button type="button" data-term="Probabilità complessiva che la prossima parola non sia mai stata vista.">P₀</button> ≈ <button type="button" data-term="Numero delle voci comparse una volta sola.">n₁</button> / <button type="button" data-term="Numero delle parole del registro, ripetizioni comprese.">N</button></div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
         <p>Nei quattro dispacci le voci uniche sono i quattro verbi. La riserva è di 4 parole su 20, un quinto. Per i giornali di Good era di 2.976 su 43.989, circa il 6,8%.</p>
         {{figura:riserva}}
-        <p>Abbiamo messo alla prova la regola su un registro vero, le parole dei primi sette capitoli di questo libro nell’edizione italiana. Sono 33.900, con 4.435 voci, delle quali 2.132 compaiono una volta. Mescolate le parole e presane la metà, la regola annuncia in media il 9,7% di parole nuove. Nell’altra metà se ne trova proprio il 9,7%. Sono medie di duecento mescolamenti, e nel singolo caso le due cifre differiscono di circa 0,3 punti.</p>
+        <p>Abbiamo messo alla prova la regola su un registro vero, le parole di sette capitoli di questo libro, i primi sei e quello che precede il presente, nell’edizione italiana. Sono 33.900, con 4.435 voci, delle quali 2.132 compaiono una volta. Mescolate le parole e presane la metà, la regola annuncia in media il 9,7% di parole nuove. Nell’altra metà se ne trova proprio il 9,7%. Sono medie di duecento mescolamenti, e nel singolo caso le due cifre differiscono di circa 0,3 punti.</p>
         {{figura:crescita}}
-        <p>Rispettando l’ordine dei capitoli il risultato peggiora. I primi sei annunciano il 6,8% di parole nuove, il settimo ne contiene l’8,5%. La regola suppone che il registro e il seguito siano estratti dalla medesima urna, e un capitolo sulla lampada del faro ne apre un’altra. Anche il primo dispaccio della stagione delle tempeste avrebbe colto la macchina impreparata.</p>
+        <p>Rispettando l’ordine dei capitoli il risultato peggiora. I primi sei annunciano il 6,8% di parole nuove, l’ultimo dei sette ne contiene l’8,5%. La regola suppone che il registro e il seguito siano estratti dalla medesima urna, e un capitolo sulla lampada del faro ne apre un’altra. Anche il primo dispaccio della stagione delle tempeste avrebbe colto la macchina impreparata.</p>
         <details data-depth="3"><summary>Le voci viste poche volte</summary>
           <p>La stessa prova si può fare con le voci comparse due volte, tre volte e così via. Tolta una parola di queste, nel resto ne rimane una di meno. Alle voci viste <i>r</i> volte spetta nel complesso una probabilità proporzionale alle parole che appartengono a voci viste <i>r</i> + 1 volte, e a ciascuna un conteggio corretto.</p>
           <div class="eq">r* = (r + 1) nᵣ₊₁ / nᵣ</div>
@@ -246,7 +246,7 @@
           <li><a href="{{fonte:murphy2}}">K. P. Murphy · <i>Probabilistic Machine Learning, Advanced Topics</i></a>. § 3.7.3 per la mescolanza dei contesti.</li>
         </ul>
         <p><a href="#inizio">Torna all’inizio</a> · <a href="../#libro">Indice del libro</a></p>
-        <nav class="step-nav" aria-label="Capitoli"><a href="../generazione/">07 · Dai neuroni alle sequenze</a><a class="button primary" href="../strati/">09 · Strati e rappresentazioni</a></nav>
+        <nav class="step-nav" aria-label="Capitoli"><a href="../generazione/">10 · Dai neuroni alle sequenze</a><a class="button primary" href="../strati/">12 · Strati e rappresentazioni</a></nav>
       </section>
     </article>
   </div>

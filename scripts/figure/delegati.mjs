@@ -1,4 +1,4 @@
-// Figure del quattordicesimo capitolo. I giudizi sulle risposte sono quelli del laboratorio.
+// Figure di «assistente». I giudizi sulle risposte sono quelli del laboratorio.
 import { answers } from '../../assets/percorso/assistente.js';
 import {
   ice,
@@ -25,8 +25,8 @@ import {
   cell,
   arrow,
 } from './tratti.mjs';
+import { logistic } from '../../assets/common/numeri.js';
 
-const logistic = (x) => 1 / (1 + Math.exp(-x));
 function cells() {
   const lit = new Set([
     11, 12, 13, 21, 23, 24, 25, 31, 32, 34, 35, 36, 42, 44, 45, 46, 52, 53, 54, 56, 57, 62, 64, 65,
