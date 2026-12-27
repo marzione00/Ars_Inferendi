@@ -20,9 +20,20 @@ Si evitano gli annunci di ciò che il testo sta per fare, le domande retoriche, 
 
 Il seguito deve chiarire il passaggio dal costo ideale al codice materialmente trasmesso. La tavola dei calendari mette in evidenza perché si raggruppino i giorni. La prova finale può cambiare il clima e chiedere al lettore di ricostruire il conto.
 
-## Tre profondità di lettura
+## La trattazione
 
-La pagina visibile al primo ingresso deve reggersi da sola. Il problema, l’argomento, le ipotesi indispensabili, il risultato e la sua portata restano nel testo principale. La prima apertura contiene il conto eseguibile a mano, con denominatore e unità. La seconda può ospitare una dimostrazione, un controesempio o una discussione delle approssimazioni. Una cautela che cambia il significato del risultato appartiene al testo principale.
+Il racconto introduce la difficoltà, la trattazione la risolve. In ogni sezione essa segue l’apertura e precede il laboratorio, in quest’ordine: il problema e la sua origine, le definizioni con la notazione, il risultato con la derivazione completa, un caso calcolato, il significato e i limiti.
+
+- La prosa è impersonale, con periodi articolati di circa trenta parole. Un termine tecnico si definisce prima dell’uso e conserva lo stesso nome in tutto il libro.
+- I testi di partenza sono i libri della [mappa](CURRICULUM.md), che si aprono prima di scrivere: MacKay, Murphy I e II, Polyanskiy e Wu, Floreano e Mattiussi, Parr, Pezzulo e Friston. Se ne riprendono le definizioni e l’ordine degli argomenti, si riscrivono le dimostrazioni con la notazione del capitolo e si cita il paragrafo. Gli articoli servono per ciò che i libri non trattano.
+- Ogni affermazione è dimostrata, calcolata in un caso esplicito oppure attribuita a una fonte che il lettore può aprire.
+- Dopo una dimostrazione si indica dove è servita ciascuna ipotesi e che cosa accade quando manca.
+- Una formula porta un numero se il testo la richiama. I conti lunghi si dividono in righe che entrino nello schermo di un telefono.
+- I personaggi del racconto restano negli esempi e nei dati. Definizioni ed enunciati ne fanno a meno.
+
+## Ciò che resta in vista
+
+Un capitolo si legge di seguito, senza riquadri da aprire. Il racconto, la trattazione e gli esempi svolti stanno nel testo principale. Un conto già compiuto nel racconto non si ripete nella trattazione, che lo richiama o lo generalizza. Un risultato si dimostra una volta sola nel libro, e gli altri capitoli vi rinviano. Nei quaderni il testo principale contiene il problema, le ipotesi indispensabili e il risultato, il primo riquadro il conto eseguibile a mano, il secondo una derivazione o un controesempio. Una cautela che cambia il significato del risultato appartiene sempre al testo principale.
 
 L’esperimento segue la formulazione di una previsione. La didascalia insegna a leggere la figura iniziale e il paragrafo successivo interpreta ciò che cambia variando un parametro. Una pagina stampata deve lasciare al lettore dati sufficienti per compiere almeno un controllo. I richiami storici, le immagini e le simulazioni prendono il posto delle ripetizioni che rendono superflue.
 

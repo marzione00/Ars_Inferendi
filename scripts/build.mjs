@@ -52,6 +52,8 @@ if (language) {
       copy(name);
     for (const name of readdirSync('informazione').filter((n) => /\.(css|js)$/.test(n)))
       copy(join('informazione', name));
+    const { theoryModule } = await import('./libro/teoria.mjs');
+    writeFileSync(join(stage, 'assets/teoria.js'), theoryModule(), { flag: 'wx' });
     for (const lang of ['it', 'en'])
       execFileSync(process.execPath, [fileURLToPath(import.meta.url), lang, stage, revision], {
         stdio: 'inherit',

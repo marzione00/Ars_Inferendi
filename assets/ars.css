@@ -4,7 +4,6 @@ main:focus {
 main {
   min-height: calc(100vh - 146px);
 }
-.preview,
 .board {
   background: var(--deep) linear-gradient(var(--grid) 1px, transparent 1px) 0 0/28px 28px;
   border: 1px solid var(--line);
@@ -16,12 +15,6 @@ main {
   max-width: 660px;
   margin: auto;
   overflow: visible;
-}
-.preview {
-  pointer-events: none;
-}
-.choices h2 {
-  margin-bottom: 4px;
 }
 .credits h1 {
   margin: 18px 0;
@@ -493,6 +486,15 @@ select {
 .shelf nav a:hover {
   color: var(--gold);
 }
+/* I concetti sono parole di lunghezza diversa e scorrono come in una riga di testo. */
+.shelf .concepts {
+  display: flex;
+  gap: 0 18px;
+  padding-block: 8px 10px;
+}
+.shelf .concepts a {
+  padding: 5px 0;
+}
 @media (max-width: 1020px) {
   .shelf {
     grid-template-columns: 1fr;
@@ -581,7 +583,7 @@ select {
 .board svg text {
   font-variant-numeric: tabular-nums;
 }
-@media (min-width: 901px) and (max-width: 1140px) {
+@media (min-width: 901px) and (max-width: 1365px) {
   .languages a {
     padding: 0 8px;
   }
@@ -603,10 +605,10 @@ select {
   }
 }
 @media (max-width: 450px) {
-  .shelf nav {
+  .shelf .labs {
     grid-template-columns: 1fr;
   }
-  .shelf nav a {
+  .shelf .labs a {
     min-height: 42px;
   }
 }
@@ -646,29 +648,6 @@ select {
 @media print {
   .measure {
     display: none;
-  }
-}
-
-/* Le miniature conservano la prospettiva del libro, anche sul telefono. */
-.choices .preview img {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-.choices .preview {
-  width: 100%;
-  max-width: 468px;
-  justify-self: end;
-}
-@media (max-width: 760px) {
-  .choices li figure.preview {
-    display: block;
-    grid-column: 1/-1;
-    justify-self: center;
-    margin-top: 8px;
-  }
-  .choices li {
-    row-gap: 7px;
   }
 }
 

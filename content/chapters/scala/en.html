@@ -5,7 +5,7 @@
       <h1>At the scale<br><em>of LLMs</em></h1>
       <p class="ask">The Annals of Mneme · The account of the vaults</p>
       <p class="lead">Before granting a machine four hundred times larger, the Council wanted an estimate. The workshop discovered that one part of the space depended on the machine and the other on how long one talked to it.</p>
-      <div class="tools"><a class="button primary" href="#lettura">Start reading</a><a class="button" href="#laboratorio">Open the lab</a></div>
+      <div class="tools"><a class="button primary" href="#lettura">Start reading</a><a class="button" href="#teoria">The theory in brief</a><a class="button" href="#laboratorio">Open the lab</a></div>
     </div>
     <figure class="clima">
       <img src="tavola.svg" width="640" height="286" alt="A processor is connected to two memory banks, K for keys and V for values. The two banks keep keys and values for every position already processed.">
@@ -25,6 +25,7 @@
           <a href="#esperti">The scribes on duty</a>
           <a href="#precisione">The nearest mark</a>
           {{indice-misure}}
+          <a href="#teoria">The theory in brief</a>
           <a href="#verifica">Exercises</a>
           <a href="../mathematica/">Mathematica</a>
           <a href="../glossario/">Glossary</a>
@@ -44,22 +45,14 @@
         <p>At Mneme the problem presented itself the other way round. The machine existed and the Council wanted one far larger, capable of reading all the registers of the ring. The clerk asked how many shelves were needed. The head of the workshop answered with two figures, one for the machine and one for every person who would question it.</p>
         {{figura:memoria}}
         <p>Large language models are denoted by the letters <strong>LLM</strong>. No threshold separates the large from the small. The operations are those of the <a href="../transformer/">two preceding chapters</a>, and for this reason they can be estimated.</p>
+        {{trattazione:lettura}}
       </section>
       <section id="laboratorio">
         <h2>An estimate</h2>
         <p>The head of the workshop proposed a lexicon of 4,096 entries, vectors of 256 coordinates and eight blocks. The table of the words has one row for each entry and one column for each coordinate, that is 1,048,576 boxes. It serves both for the input and for the output, a saving over the tiny GPT, which had two. In every block there are four square tables for attention and two rectangular ones for the inner network, which here widens the vector four times.</p>
         <div class="formula-box"><div class="eq"><button type="button" data-term="Approximate number of weights.">N</button> ≈ <button type="button" data-term="A table with V entries and d coordinates, common to the input and the output.">V d</button> + <button type="button" data-term="Number of blocks.">L</button> · <button type="button" data-term="Four square tables for attention and two rectangular ones, equal to another eight, for the inner network.">12 d²</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
         {{figura:preventivo}}
-        <details data-depth="2" open><summary>The estimate for eight blocks</summary>
-          <div class="sheet"><table>
-            <thead><tr><th scope="col">Part</th><th scope="col">Weights</th><th scope="col">Space at 16 bits</th></tr></thead><tbody>
-            <tr><th scope="row">Table of the words</th><td>1,048,576</td><td>2 MiB</td></tr>
-            <tr><th scope="row">Attention</th><td>2,097,152</td><td>4 MiB</td></tr>
-            <tr><th scope="row">Inner networks</th><td>4,194,304</td><td>8 MiB</td></tr>
-            <tr><th scope="row">Total</th><td>7,340,032</td><td>14 MiB</td></tr>
-            </tbody></table></div>
-          <p>One MiB is 1,024 · 1,024 bytes. The calculation neglects the normalisations and the constant terms. During training the intermediate outputs, the slopes and the memory of the optimiser are needed as well.</p>
-        </details>
+        {{trattazione:laboratorio}}
         <p class="prompt">Before changing configuration predict which part of the account doubles and which quadruples when the width is doubled.</p>
         <figure class="panel lab" data-lesson="dimensioni">
           <div class="strip">The estimate for a model <span class="position"></span></div>
@@ -67,17 +60,13 @@
           <figcaption>The term of the blocks grows with the square of the width, that of the words in proportion. <a href="../#dimensioni">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:dimensioni}}
-        <details data-depth="3"><summary>The factor of six</summary>
-          <p>For every weight of a large table the reading of a token requires one multiplication and one addition. On the way back as many are made for the slope of the weights and as many for that to be handed to the preceding layer. With P tokens read in all, repetitions included, there are about</p>
-          <div class="eq">C ≈ 6 N P</div>
-          <p>operations (<a href="{{fonte:arxiv2001_08361}}">Kaplan and others, 2020</a>). For the estimate and a hundred million tokens they come to 4.4 million billion. The comparisons between positions, which weigh heavily with long texts, are excluded.</p>
-        </details>
       </section>
       <section id="posizione">
         <h2>Two hands</h2>
         <p>There remained the defect discovered at the end of the <a href="../gpt/#limiti">preceding chapter</a>. The machine had learnt the numbers of the places by heart, and at the seventh it put a full stop. A clockmaker of the workshop proposed to write the place with a hand. The query and the key of every word turn through an angle proportional to their number in the line, and the product of two arrows depends only on the angle between them.</p>
         {{figura:lancette}}
         <p>The method is called <strong>RoPE</strong>, from <i>rotary position embedding</i>, and was published in 2021 (<a href="{{fonte:arxiv2104_09864}}">Su and others</a>). With a step of 30 degrees two equal arrows, three places apart, form a right angle, at places 0 and 3 as at places 40 and 43. Models use many pairs of coordinates, each with its own speed. A single one would return to its starting point after twelve places.</p>
+        {{trattazione:posizione}}
         <p class="prompt">Change the distance and then move the two arrows forward together. Look for a second distance that gives product zero.</p>
         <figure class="panel lab" data-lesson="rope">
           <div class="strip">The angle between two places <span class="position"></span></div>
@@ -85,17 +74,13 @@
           <figcaption>Three places apart the product is zero, six apart it is −1. The common shift does not change it. <a href="../#rope">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:rope}}
-        <details data-depth="3"><summary>The distance alone</summary>
-          <p>Let R(a) be the rotation through an angle <i>a</i>. Its transpose is the inverse rotation, and two successive rotations add their angles.</p>
-          <div class="eq">(R(iθ) q)ᵀ R(jθ) k = qᵀ R((j − i)θ) k</div>
-          <p>Only <i>j</i> − <i>i</i> appears in the product. The identity does not promise good predictions at distances that training has never shown.</p>
-        </details>
       </section>
       <section id="cache">
         <h2>The work already done</h2>
         <p>The second figure of the head of the workshop concerned the conversations. To write a word the machine has to compare the new query with the keys of all the preceding words. If it read the dispatch again from the beginning every time, eight words would require 1 + 2 + … + 8 = 36 readings.</p>
         <p>The <a href="../transformer/#ordine">causal mask</a> offers a remedy. A word added at the end cannot alter what has been calculated for those before it. Their keys and values are kept, and eight readings are enough. The store is called the <strong>KV cache</strong>. The old queries can be thrown away, since they have already received their answer.</p>
         {{figura:ricalcolo}}
+        {{trattazione:cache}}
         <p class="prompt">Compare the scores obtained by reading everything again with those obtained from the cache, then read the account in bytes.</p>
         <figure class="panel lab" data-lesson="cache">
           <div class="strip">One more word <span class="position"></span></div>
@@ -103,11 +88,6 @@
           <figcaption>The two ways give the same 26 scores. The tiny GPT keeps 256 bytes for every position, if the numbers are written at 16 bits. <a href="../#cache">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:cache}}
-        <details data-depth="2" open><summary>The bytes of a position</summary>
-          <p>Every position leaves a key and a value in each head of each block. With 16 coordinates, two heads, two blocks and two bytes per number the result is</p>
-          <div class="eq">2 · 16 · 2 · 2 · 2 = 256</div>
-          <p>bytes. For the model of the estimate they are 2 · 256 · 8 · 2 = 8,192, that is 8 KiB per position. After 1,792 positions the conversation takes up as much as the weights.</p>
-        </details>
         {{figura:sorpasso}}
         <p>The weights are bought once and serve everyone. Every open conversation brings its own store, which grows with every word. The clerk derived from this a tariff by the word. It was the first time, at Mneme, that people paid to be remembered.</p>
       </section>
@@ -116,6 +96,7 @@
         <p>To lower the tariff the workshop looked at what was being kept. Eight query heads held eight distinct registers of keys and values. If four heads consulted the same register, two would be enough. Each would go on asking its own question.</p>
         {{figura:rastrelliera}}
         <p>With eight registers the method is known as MHA, with only one as MQA. The intermediate solution is called <strong>GQA</strong>, from <i>grouped-query attention</i> (<a href="{{fonte:arxiv2305_13245}}">Ainslie and others, 2023</a>). In twelve blocks, with 1,024 positions and 64 coordinates per head, the cache passes from 24 to 6 and to 3 MiB. The account does not say how much the predictions worsen. To know that, the three machines have to be trained.</p>
+        {{trattazione:gruppi}}
         <p class="prompt">Pass from eight registers to two and then to one. Predict the MiB before reading them.</p>
         <figure class="panel lab" data-lesson="gqa">
           <div class="strip">Registers in common <span class="position"></span></div>
@@ -129,6 +110,7 @@
         <p>Work can be saved as well. In the machine of the estimate every word passes through all the inner networks. The workshop built three in place of one and set before them a small selector, the <strong>router</strong>, which at every word gives the three a score and wakes one or two of them. This is a <strong>mixture of experts</strong>.</p>
         <p>If each expert has a million weights and the common parts have another million, there are four on the shelves. At every word two are at work with a single expert, three with two. The space remains that of four, since it is not known in advance who will be called.</p>
         {{figura:turni}}
+        {{trattazione:esperti}}
         <p class="prompt">Follow the six tokens and count the calls of each expert. Repeat with two experts per token.</p>
         <figure class="panel lab" data-lesson="esperti">
           <div class="strip">Who is woken <span class="position"></span></div>
@@ -142,10 +124,7 @@
         <h2>The nearest mark</h2>
         <p>There remained the digits of the weights. If a ruler has a mark every tenth, a length of 0.23 is recorded as 0.2. <strong>Quantisation</strong> does the same with a table. One looks for the largest weight in absolute value, makes it coincide with the last mark and writes for every other weight the whole number of the nearest mark.</p>
         {{figura:griglia}}
-        <details data-depth="2" open><summary>A grid with four digits</summary>
-          <p>With four binary digits the fifteen whole numbers from −7 to 7 are used. If the largest weight is 0.7, the marks are 0.7/7 = 0.1 apart. The weight 0.23 becomes the whole number 2. A hundred weights take up 400 bits, plus the 32 of the scale.</p>
-          <p>A single very large weight widens the marks for all. For this reason many scales are preferred, one for each group of weights, and the space to write them is paid for.</p>
-        </details>
+        {{trattazione:precisione}}
         <p class="prompt">Reduce the digits and recalculate the cost of the test sentences. Predict at which precision the table becomes useless.</p>
         <figure class="panel lab" data-lesson="quantizzazione">
           <div class="strip">Rounding the last table <span class="position"></span></div>
@@ -165,6 +144,7 @@
         <p>The large machine was built and read all the registers of the ring. It could continue any sentence. On the first day it was put at the disposal of the public, a visitor asked it at what time the reading room opened. It continued the question with two more questions, in the style of the minutes of the Council.</p>
       </section>
       {{misure}}
+      {{teoria}}
       <section id="verifica">
         <h2>Exercises on the estimate</h2>
         <div class="quiz" data-hint="The rows double and the columns double.">
@@ -213,6 +193,7 @@
           <li><a href="{{fonte:murphy1}}">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. § 13.6.2 on mixtures of experts, § 15.6 on efficient Transformers.</li>
           <li><a href="{{fonte:polyanskiyWu}}">Y. Polyanskiy, Y. Wu · <i>Information Theory: From Coding to Learning</i></a>. § 24.1 on quantisation.</li>
           <li><a href="{{fonte:arxiv2104_09864}}">J. Su and others · <i>RoFormer</i> (2021)</a>. Position written with a rotation.</li>
+          <li><a href="{{fonte:arxiv2203_15556}}">J. Hoffmann and others · <i>Training Compute-Optimal Large Language Models</i> (2022)</a>. The division of the expense between weights and text.</li>
           <li><a href="{{fonte:arxiv2305_13245}}">J. Ainslie and others · <i>GQA</i> (2023)</a>. Shared keys and values.</li>
           <li><a href="{{fonte:arxiv2401_04088}}">A. Q. Jiang and others · <i>Mixtral of Experts</i> (2024)</a>. A model with eight experts per block.</li>
           <li><a href="{{fonte:arxiv2001_08361}}">J. Kaplan and others · <i>Scaling Laws for Neural Language Models</i> (2020)</a>. The count of the operations.</li>

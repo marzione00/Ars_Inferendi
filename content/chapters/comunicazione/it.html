@@ -5,7 +5,7 @@
       <h1>Il segnale<br><em>e il rumore</em></h1>
       <p class="ask">Gli annali di Mneme · Le cifre restituite</p>
       <p class="lead">La scheda guasta di Nereide-7 rimase per tre giorni sul tavolo del contabile. Avere ridotto dodici letture a sette cifre gli era parso fino ad allora il migliore risultato della sua amministrazione. Ne era bastata una, alterata lungo la linea, per fermare la marea.</p>
-      <div class="tools"><a class="button primary" href="#lettura">Inizia a leggere</a><a class="button" href="#laboratorio">Vai al laboratorio</a></div>
+      <div class="tools"><a class="button primary" href="#lettura">Inizia a leggere</a><a class="button" href="#teoria">La teoria in breve</a><a class="button" href="#laboratorio">Vai al laboratorio</a></div>
     </div>
     <figure class="clima">
       <img src="tavola.svg" width="640" height="286" alt="La prima antenna trasmette 111. Un disturbo inverte il bit centrale e la seconda antenna riceve 101.">
@@ -27,6 +27,7 @@
           <a href="#capacita">Il ritmo sostenibile di una linea</a>
           <a href="#fruscio">Il fruscio della linea</a>
           <a href="#limiti">Un allarme di rado fondato</a>
+          <a href="#teoria">La teoria in breve</a>
           <a href="#verifica">Esercizi</a>
           <a href="../mathematica/">Mathematica</a>
           <a href="../glossario/">Glossario</a>
@@ -44,6 +45,7 @@
         <p>Nell’alfabeto telegrafico la lettera <i>a</i> si componeva di un punto e una linea, la <i>u</i> di due punti e una linea. La differenza fra una notizia e un ordine si riduceva a un punto. Dove precisamente fosse nato l’errore non fu accertato. La compagnia ricordò che sul retro del modulo si consigliava di far <strong>ripetere</strong> i messaggi, vale a dire di farli ritrasmettere all’ufficio di partenza per il confronto, con un supplemento pari alla metà della tariffa. Primrose non se n’era avvalso. Nel 1894 la Corte suprema degli Stati Uniti gli riconobbe il rimborso di un dollaro e quindici centesimi, il prezzo del telegramma.</p>
         {{figura:morse}}
         <p>La pratica della ripetizione comportava due ammissioni. La linea poteva alterare un messaggio senza lasciarne traccia, e la fiducia si acquistava al prezzo di altre trasmissioni. Quante ne occorressero per ottenere una determinata sicurezza era lasciato all’esperienza degli uffici. Nel 1948 Claude Shannon trattò la questione come un problema di teoria delle probabilità e giunse a una conclusione inattesa. Al di sotto di un certo ritmo di trasmissione, che dipende dalla linea, si può rendere l’errore piccolo quanto si vuole senza rallentare ulteriormente.</p>
+        {{trattazione:lettura}}
       </section>
       <section id="controllo">
         <h2>La cifra di controllo</h2>
@@ -59,12 +61,8 @@
           <tr><th scope="row">Si invia 1</th><td>10%</td><td>90%</td></tr>
         </tbody></table></div>
         <p>La probabilità d’inversione è la stessa nei due versi e il canale si dice <strong>binario simmetrico</strong>. Il relè di Vesper-3, che sbagliava più spesso sotto la pioggia che all’asciutto, offriva un esempio di canale asimmetrico. Supporremo inoltre che ogni cifra corra il proprio rischio indipendentemente dalle altre. Con il bel tempo la probabilità d’inversione sulla linea del faro scendeva all’uno per cento.</p>
-        <details data-depth="2" open><summary>Il controllo di parità con il bel tempo</summary>
-          <p>Una scheda di sette cifre arriva intatta con probabilità 0,99⁷ ≈ 0,932. Con la cifra di controllo le cifre sono otto. Il controllo segnala un numero dispari di inversioni, che si presenta nel 7,46% dei casi. Un numero pari e diverso da zero sfugge alla verifica nello 0,26% dei casi.</p>
-          <div class="eq">8 · 0,01 · 0,99⁷ ≈ 0,0746<br>28 · 0,01² · 0,99⁶ ≈ 0,0026</div>
-          <p>Nel conto si sono trascurati i termini con tre o più inversioni, che non modificano le cifre riportate. Una scheda guasta su quindici diviene così una scheda guasta non riconosciuta su quasi quattrocento. In cambio occorre ripetere una trasmissione ogni tredici o quattordici.</p>
-        </details>
         <p>La grande ruota passava sopra il porto due volte al giorno. Una scheda respinta costava mezza giornata di attesa, e per le letture della marea il contabile poteva permettersela. Vi erano segnali per i quali la seconda occasione non si sarebbe presentata.</p>
+        {{trattazione:controllo}}
       </section>
       <section id="copie">
         <h2>La porta del pontile</h2>
@@ -72,9 +70,11 @@
         <p>Due copie dello stesso segnale permettono di accorgersi di una discordia. Quando si riceve 01 è chiaro che una delle due cifre è falsa, e nulla dice quale. Con tre copie la discordia si può comporre. I segnali ammessi sono 000 e 111. Se arriva 101, un solo cambiamento conduce a 111 e ne occorrono due per arrivare a 000. A parità di probabilità iniziali, e quando le inversioni sono indipendenti e più rare delle trasmissioni esatte, la prima spiegazione è da preferire.</p>
         {{figura:ripetizione}}
         <p>La regola equivale ad accettare la cifra che compare almeno due volte e prende il nome di <strong>voto a maggioranza</strong>. Finché delle tre copie se ne altera al più una, il verdetto è certamente esatto.</p>
+        {{trattazione:copie}}
       </section>
       <section id="laboratorio">
         <h2>Tre copie sul filo</h2>
+        {{trattazione:laboratorio}}
         <p class="prompt">La porta è aperta e il sensore invia 1. Scegli «Prima» e scrivi su un foglio ciò che leggerà il corpo di guardia. Disturba poi la prima e la terza copia. Prima di procedere, stabilisci a quale dei due segnali ammessi sia più vicina la parola ricevuta.</p>
         <figure class="panel lab" data-lesson="canale">
           <div class="strip">Il sensore e il corpo di guardia <span class="position"></span></div>
@@ -84,11 +84,6 @@
         {{nota:canale}}
         <p>Per confrontare due parole della stessa lunghezza si contano le posizioni nelle quali differiscono. Il loro numero è la <strong>distanza di Hamming</strong>. Le otto parole di tre cifre si possono disporre ai vertici di un cubo, in modo che ogni spigolo corrisponda a una sola inversione. I due segnali ammessi occupano vertici opposti, a distanza tre.</p>
         {{figura:distanza}}
-        <details data-depth="2" open><summary>Quante inversioni si possono riparare</summary>
-          <p>Attorno a 000 si trovano 100, 010 e 001. Attorno a 111 si trovano 011, 101 e 110. I due gruppi non hanno elementi in comune e insieme esauriscono il cubo. In generale, se fra due parole ammesse intercorre sempre una distanza di almeno <i>d</i>, si correggono con certezza fino a <i>t</i> inversioni quando</p>
-          <div class="eq">2t &lt; d</div>
-          <p>Se la condizione viene meno, esistono parole che distano non più di <i>t</i> da due segnali diversi. Da 111 si arriva a 011 con un’inversione, da 000 con due. Chi volesse ammettere fino a due errori non saprebbe a quale dei due attribuirlo. Per accorgersi dell’errore senza ripararlo basta meno. La cifra di parità porta la distanza minima a due e rivela ogni inversione isolata.</p>
-        </details>
       </section>
       <section id="rischio">
         <h2>Dal singolo errore al rischio medio</h2>
@@ -104,11 +99,7 @@
         <p>Alla prima burrasca magnetica il quadro sbagliò quattro volte in un’ora. Le tre copie partivano una di seguito all’altra, e una scarica durava abbastanza da investirle tutte. Il calcolo presupponeva tre rischi separati. La scarica ne presentava uno solo, e il voto non faceva che ripeterne l’esito. L’elettricista di Mneme lasciò invariato il numero delle copie e ne mutò l’ordine. Spedì la prima copia di molti segnali diversi, poi la seconda di ciascuno, infine la terza.</p>
         {{figura:tempesta}}
         <p>Una scarica della stessa durata colpiva ora tre segnali differenti, ciascuno in una copia soltanto, e il voto li riparava tutti. L’accorgimento, che si chiama <strong>interlacciamento</strong>, costa un’attesa. Prima di emettere il verdetto bisogna che sia arrivata anche l’ultima copia.</p>
-        <details data-depth="3"><summary>Il vantaggio del voto e i suoi limiti</summary>
-          <p>Sottraendo il rischio di una copia da quello del voto si ottiene un prodotto di tre fattori.</p>
-          <div class="eq">3p² − 2p³ − p = p(1 − p)(2p − 1)</div>
-          <p>Per <i>p</i> compreso fra zero e un mezzo la differenza è negativa e il voto conviene. Oltre un mezzo il voto aggrava l’errore. Un canale che inverte più spesso di quanto rispetti va letto al contrario, e la lettura rovesciata riconduce al primo caso. Nel guasto comune, qualunque sia il numero delle copie, il rischio rimane <i>p</i>.</p>
-        </details>
+        {{trattazione:rischio}}
       </section>
       <section id="posizione">
         <h2>Undici cifre per una scheda</h2>
@@ -117,11 +108,6 @@
         <p>Il controllo che occupa la posizione 1 sorveglia tutte quelle il cui numero contiene il valore 1, ossia le dispari. Quello in posizione 2 sorveglia 2, 3, 6, 7, 10 e 11. Il terzo sorveglia le posizioni da 4 a 7, il quarto quelle da 8 a 11. Ognuno si sceglie in modo che gli uni affidati alla sua sorveglianza siano in numero pari. Per la scheda 0101001 si spedisce 10001011001.</p>
         {{figura:controlli}}
         <p>Durante il viaggio si altera la quinta posizione, nella quale era stata ricopiata la seconda cifra della scheda. All’arrivo falliscono i controlli 1 e 4, mentre gli altri due tornano. La somma 1 + 4 dà 5. Il contabile inverte la quinta cifra, toglie i quattro controlli e ritrova 0101001. Se si fosse alterata una cifra di controllo, avrebbe protestato quel solo controllo e la somma ne avrebbe indicato la posizione.</p>
-        <details data-depth="2" open><summary>Il numero necessario di controlli</summary>
-          <p>Ciascun controllo ha due esiti. Con <i>r</i> controlli si distinguono 2<sup>r</sup> situazioni, e bisogna poter indicare l’assenza di errori oppure una qualunque delle posizioni. Se le cifre da proteggere sono <i>m</i>, la condizione è</p>
-          <div class="eq">2<sup>r</sup> ≥ m + r + 1</div>
-          <p>Per <i>m</i> = 7 occorrono quattro controlli, poiché 16 ≥ 12 mentre 8 è minore di 11. Il costo relativo della protezione diminuisce per le schede lunghe. Con dieci controlli si sorvegliano fino a 1.013 cifre. Su blocchi così estesi diviene però più probabile che le inversioni siano due, e il metodo ne ripara una sola.</p>
-        </details>
         <p>Con due inversioni la somma dei controlli indica una posizione estranea oppure un numero maggiore di undici. Nel primo caso il contabile correggerebbe una cifra sana. Per confrontare i metodi conviene perciò calcolare la probabilità che, dopo ogni riparazione, la scheda sia ancora sbagliata. Con il bel tempo, a un’inversione ogni cento cifre, si trovano i valori seguenti.</p>
         <div class="sheet"><table>
           <thead><tr><th scope="col">Spedizione</th><th scope="col">Cifre</th><th scope="col">Schede errate</th></tr></thead><tbody>
@@ -132,12 +118,7 @@
         </tbody></table></div>
         {{figura:prezzo}}
         <p>Il contabile lesse la terza riga due volte. La scheda compressa e protetta occupava una cifra in meno della striscia originaria, che partiva indifesa. Le ripetizioni tolte nel <a href="../compressione/#memoria">capitolo precedente</a> erano quelle che la marea produceva per proprio conto. Le quattro cifre aggiunte erano state scelte in vista dell’errore da riconoscere.</p>
-        <details data-depth="3"><summary>Il conto delle schede errate</summary>
-          <p>Con i quattro controlli la scheda si salva se le inversioni sono al più una. La probabilità complementare è</p>
-          <div class="eq">1 − 0,99¹¹ − 11 · 0,01 · 0,99¹⁰ ≈ 0,0052</div>
-          <p>Per le tre copie il rischio di una cifra, calcolato con la formula del voto, è 0,000298, e su sette cifre si ha 1 − (1 − 0,000298)⁷ ≈ 0,0021. Per la striscia in chiaro si conta come errata ogni striscia che contenga almeno una lettura falsa.</p>
-          <p>Fra le parole del codice la distanza minima è tre, la stessa che separa 000 da 111. Ciascuna delle 2⁷ = 128 parole ammesse governa le undici che ne distano un’inversione. Le regioni occupano 128 · 12 = 1.536 delle 2¹¹ = 2.048 parole possibili. Le 512 che rimangono si ricevono soltanto dopo almeno due inversioni.</p>
-        </details>
+        {{trattazione:posizione}}
       </section>
       <section id="spia">
         <h2>La spia delle pompe</h2>
@@ -158,11 +139,7 @@
           {{confronto:mutua}}
           <figcaption>Scambiando le etichette della spia, il 90% di inversioni diventa il 10%. Al 50% lo scambio lascia ogni cosa com’era, poiché la spia si accende con la stessa frequenza a motore acceso e a motore spento.</figcaption>
         </figure>
-        <details data-depth="2" open><summary>L’incertezza dopo la lettura</summary>
-          <p>Con il 10% di inversioni e stati equiprobabili, a spia accesa il motore è acceso con probabilità del 90%. A spia spenta le proporzioni si scambiano. Le due incertezze residue coincidono, e così la loro media.</p>
-          <div class="eq">H(X ∣ Y) = H₂(0,1) ≈ 0,469 bit<br>I(X; Y) = 1 − 0,469 ≈ 0,531 bit</div>
-          <p>Per una pompa di emergenza, quasi sempre ferma, l’incertezza iniziale sarebbe assai minore di un bit. Nessuna spia, per quanto fedele, potrebbe rivelare più di quell’incertezza. Il guadagno dipende dal canale e insieme dalla frequenza con cui si presentano gli stati.</p>
-        </details>
+        {{trattazione:spia}}
       </section>
       <section id="capacita">
         <h2>Il ritmo sostenibile di una linea</h2>
@@ -173,19 +150,7 @@
         <h3>Le nubi attorno ai messaggi</h3>
         <p>La ragione del limite si può intendere contando, come si era fatto con i <a href="../informazione/#microstati">microstati</a> dei magneti. Su cento cifre spedite nella tempesta ci si attende che se ne invertano dieci. I modi di scegliere dieci posizioni fra cento sono circa 2<sup>44</sup>. Attorno a ogni messaggio inviato si addensa quindi una nube di parole che il ricevitore potrebbe verosimilmente registrare. Se due nubi si sovrappongono, le parole comuni non si lasciano attribuire con sicurezza.</p>
         {{figura:sfere}}
-        <details data-depth="3"><summary>Il conteggio delle nubi e la capacità</summary>
-          <p>Per un blocco lungo <i>n</i> il numero delle inversioni si mantiene vicino a <i>np</i>, nel senso precisato dalla legge dei grandi numeri. Il logaritmo del numero delle configurazioni tipiche è circa <i>nH₂(p)</i>. Le parole possibili sono 2<sup>n</sup>. Per tenere le nubi separate, il numero <i>M</i> dei messaggi non può eccedere di molto il quoziente.</p>
-          <div class="eq">M ≲ 2<sup>n</sup> / 2<sup>nH₂(p)</sup> = 2<sup>n[1 − H₂(p)]</sup></div>
-          <p>Il ritmo log₂ <i>M</i>/<i>n</i> resta così al di sotto di <i>1 − H₂(p)</i>. Shannon mostrò che il limite si può avvicinare quanto si vuole. Scelte a caso le parole del codice, la probabilità media che due nubi interferiscano tende a zero al crescere di <i>n</i>, purché il ritmo sia inferiore alla capacità. Almeno uno dei codici sorteggiati deve fare altrettanto bene della media. La dimostrazione ne garantisce l’esistenza e lascia aperto il problema di costruirlo.</p>
-          <p>La stessa grandezza si ricava dall’informazione mutua scambiando i ruoli di ingresso e uscita. A ingresso noto rimane incerta soltanto l’inversione.</p>
-          <div class="eq">I(X; Y) = H(Y) − H₂(p) ≤ 1 − H₂(p)</div>
-        </details>
-        <details data-depth="3"><summary>Il prezzo del rimescolamento</summary>
-          <p>L’<a href="#rischio">interlacciamento</a> rinuncia a una notizia utile, perché le inversioni prodotte da una scarica stanno vicine. Per misurare la perdita si divida la trasmissione in blocchi di cento cifre e si supponga che ne sia colpito uno su cinque. Nei blocchi colpiti ogni cifra arriva invertita con probabilità un mezzo, negli altri arriva intatta. In media si inverte una cifra su dieci, come nella tempesta del faro.</p>
-          <p>Chi rimescola tratta le inversioni come indipendenti. Chi conserva l’ordine considera perdute le cifre dei blocchi colpiti e deve inoltre stabilire quali siano. Quest’ultima incertezza vale H₂(0,2) bit per blocco e si ripartisce fra cento cifre.</p>
-          <div class="eq">1 − H₂(0,1) ≈ 0,531<br>1 − 0,2 − H₂(0,2)/100 ≈ 0,793</div>
-          <p>Il secondo ritmo è una volta e mezzo il primo. Per avvicinarlo servono codici assai più elaborati del voto, capaci di trattare una scarica come un evento solo. L’esempio è proposto da <a href="{{fonte:mackay}}">MacKay, § 11.4, esercizio 11.4</a>.</p>
-        </details>
+        {{trattazione:capacita}}
       </section>
       <section id="fruscio">
         <h2>Il fruscio della linea</h2>
@@ -195,17 +160,7 @@
         <div class="eq">C = W log₂(1 + P/N)</div>
         <p>Si prenda una banda di mille cicli al secondo e un segnale quindici volte più potente del rumore. La somma fra parentesi vale sedici, il suo logaritmo quattro, e la linea può trasportare quattromila bit al secondo. Riducendo la potenza a sette volte il rumore, poco meno della metà, se ne perdono mille. Per riguadagnarne altrettanti oltre i quattromila occorre portare il rapporto a trentuno. Ogni bit aggiunto a ciascun ciclo richiede un aumento di potenza doppio del precedente.</p>
         {{figura:potenza}}
-        <details data-depth="2" open><summary>Due soli livelli sul filo</summary>
-          <p>Si supponga di dividere il percorso in dieci tratte, ciascuna con lo stesso rapporto di quindici fra segnale e rumore, e di amplificare il segnale all’inizio di ogni tratta. Insieme al segnale si amplifica il rumore raccolto fino a quel punto. All’arrivo il rapporto è sceso a 1,5 e la capacità da quattromila a circa 1.322 bit al secondo.</p>
-          <p>Se sul filo si ammettono due soli livelli, ogni stazione intermedia può decidere quale dei due sia stato inviato e ritrasmetterlo pulito. Con mille cicli al secondo si spediscono fino a duemila cifre. Con rumore gaussiano ciascuna tratta ne inverte circa una su diciottomila e seicento. Dopo dieci tratte ne risulta alterata una su 1.861.</p>
-          <div class="eq">1.000 · log₂(1 + 15/10) ≈ 1.322 bit/s<br>2.000 · [1 − H₂(1/1.861)] ≈ 1.987 bit/s</div>
-          <p>Su una tratta sola la rinuncia ai livelli intermedi dimezza il ritmo. Su dieci il segnale a due livelli trasporta una volta e mezzo le cifre dell’altro. Lo stesso scambio fra livelli distinguibili e tolleranza al rumore governa i circuiti elettronici digitali (<a href="{{fonte:floreano}}">Floreano e Mattiussi, § 1.16</a>).</p>
-        </details>
-        <details data-depth="3"><summary>L’energia necessaria per un bit</summary>
-          <p>Con una potenza fissata si può allargare la banda. Il rumore raccolto aumenta e il rapporto <i>P/N</i> diventa piccolo. Poiché per <i>u</i> vicino a zero il logaritmo naturale di <i>1 + u</i> è quasi uguale a <i>u</i>, la capacità tende a un valore finito.</p>
-          <div class="eq">W log₂[1 + P/(kTW)] → P / (kT ln 2)</div>
-          <p>Dividendo la potenza per il numero massimo di bit al secondo si ottiene la minima energia ricevuta per bit, <i>kT ln 2</i>. A 300 kelvin sono circa 2,87 · 10<sup>−21</sup> joule. È il fattore che nel <a href="../informazione/#equilibrio">primo capitolo</a> convertiva l’entropia di Shannon in quella di Gibbs, moltiplicato per la temperatura. Il risultato riguarda una linea con rumore termico, senza limiti di banda e con codici di lunghezza illimitata. Nelle telecomunicazioni lo si esprime col rapporto fra l’energia per bit e la densità del rumore, che non può scendere sotto ln 2, circa −1,59 decibel (<a href="{{fonte:polyanskiyWu}}">Polyanskiy e Wu, § 21.1</a>).</p>
-        </details>
+        {{trattazione:fruscio}}
       </section>
       <section id="limiti">
         <h2>Un allarme di rado fondato</h2>
@@ -215,10 +170,12 @@
         <div class="eq">log₂(1/99) + 3 log₂ 9 ≈ 2,880 bit<br>log₂(1/99) + 2 log₂ 9 − log₂ 9 ≈ −3,459 bit</div>
         {{figura:allarme}}
         <p>Con tre indicazioni concordi la probabilità che la porta sia aperta sale all’88,0%. Con due contro una si torna all’8,3%, come dopo un segnale solo. La maggioranza proclama la porta aperta, mentre undici volte su dodici essa è chiusa. Il voto sceglie la spiegazione che richiede meno inversioni e tratta i due stati come ugualmente probabili. Il corpo di guardia adottò la regola di suonare la sirena soltanto con tre segnali concordi e di mandare qualcuno a vedere negli altri casi dubbi. Quanto costasse una passeggiata inutile, e quanto una porta dimenticata aperta, era stabilito nel regolamento.</p>
+        {{trattazione:limiti}}
         <h3>La targa mancante</h3>
         <p>In tutti questi calcoli la probabilità d’inversione figurava come un dato. Sul filo del faro nessuno aveva mai apposto una targa con quel numero. Il contabile si accorse di possederlo già, o quasi. A ogni scheda riparata aveva preso nota della posizione corretta, per il solo scrupolo di giustificare le cifre cambiate. Sommando le correzioni di un anno e dividendole per le cifre ricevute si otteneva una stima.</p>
         <p>Accanto a ciascuna data la vedetta segnava da sempre la forza del vento. Confrontando le due colonne il contabile ebbe l’impressione che gli errori aumentassero con regolarità insieme al vento. Una regola che permettesse di prevederli avrebbe contenuto almeno un numero da stabilire, e per stabilirlo si disponeva soltanto degli errori commessi. È la situazione dalla quale muove il <a href="../apprendimento/">prossimo capitolo</a>.</p>
       </section>
+      {{teoria}}
       <section id="verifica">
         <h2>Esercizi per la linea del faro</h2>
         <div class="quiz" data-hint="Conta gli uni di ciascuna parola.">

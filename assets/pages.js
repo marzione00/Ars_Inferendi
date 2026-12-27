@@ -4,17 +4,18 @@ import { englishPages } from './i18n/pages.en.js';
 const italianPages = {
   guida: [
     'Come studiare',
-    `<p>Puoi cominciare senza conoscere formule o linguaggi di programmazione. Comincia dal capitolo <a href="informazione/">Informazione, sorpresa ed entropia</a>. Per una prova rapida, apri <a href="#bit">Il primo bit</a>. Scegli un cassetto e prova a prevedere la risposta prima di premere <strong>Passo</strong>.</p>
+    `<p>Puoi cominciare senza conoscere formule o linguaggi di programmazione. Comincia dal capitolo <a href="informazione/">Informazione, sorpresa ed entropia</a>, e usa i laboratori per rifare i conti con altri dati. Il primo è <a href="#bit">la chiave in un cassetto</a>.</p>
  <h2>Il libro interattivo</h2>
- <p>Apri <a href="#libro">l’indice dei diciotto capitoli</a>. Scegli <strong>Intuitivo</strong> per cominciare dal racconto, <strong>Matematico</strong> per includere i calcoli o <strong>Avanzato</strong> per leggere anche le dimostrazioni. Puoi sempre aprire una singola sezione. Seleziona un simbolo nelle formule sottolineate per scoprirne il significato.</p>
+ <p>Apri <a href="#libro">l’indice dei diciotto capitoli</a>. Scegli <strong>Intuitivo</strong> per cominciare dal racconto, <strong>Matematico</strong> per includere i calcoli o <strong>Avanzato</strong> per leggere anche le dimostrazioni. Puoi sempre aprire un singolo riquadro. Seleziona un simbolo nelle formule sottolineate per scoprirne il significato.</p>
+ <p>Prima degli esercizi ogni capitolo raccoglie <a href="informazione/#teoria">la teoria in breve</a>, cioè le definizioni, le formule e l’elenco dei calcoli e delle dimostrazioni, ciascuno con il rinvio al punto del testo.</p>
  <p>Ogni capitolo contiene quattro esercizi con un suggerimento e la soluzione. Le risposte del libro rimangono nella pagina durante la lettura. Nei laboratori autonomi puoi invece conservare i progressi nel browser.</p>
  <h2>Strumenti e quaderni</h2><p>Osserva otto modelli nella <a href="macchina/">macchina dell’inferenza</a>. Per ripassare apri <a href="mathematica/">Mathematica</a> o il <a href="glossario/">glossario</a>. I <a href="#quaderni">sei quaderni</a> estendono il libro con altri diciassette esperimenti.</p><h2>Dal testo alle reti profonde</h2><p>Nel <a href="#percorso">percorso LLM</a> ogni tappa apre sei esperimenti. Per partire da una prova concreta, <a href="gpt/#banco">scrivi una frase</a>. Confronta «il cane del vicino» con «i cani del vicino». Poi osserva il risultato con due complementi.</p>
- <h2>Tre modi di esplorare</h2>
- <p>La cornice ambra segue la fase in corso. Seleziona un simbolo per saltare a quella fase. Nella <a href="#rete">rete neurale</a>, ad esempio, scegli <strong>Ritorno</strong> per vedere come l’errore risale verso il primo neurone.</p>
+ <h2>I laboratori</h2>
+ <p>La pagina dei <a href="#laboratori">laboratori</a> li raccoglie per capitolo. In testa a ciascuno si trova la sezione del libro che ne spiega la teoria. La cornice ambra segue la fase in corso. Seleziona un simbolo per saltare a quella fase. Nella <a href="#rete">rete neurale</a>, ad esempio, scegli <strong>Ritorno</strong> per vedere come l’errore risale verso il primo neurone.</p>
  <ul><li><strong>Passo</strong> mostra una sola operazione. Con <strong>Indietro</strong> rivedi lo stato precedente.</li><li><strong>Avvia</strong> riproduce le operazioni in sequenza. Puoi cambiare velocità, mettere in pausa e spostarti con il cursore.</li><li><strong>Prova</strong> suggerisce un esperimento. Modifica i dati per confrontare lo stesso passaggio in due situazioni. Se il nuovo esperimento è più breve, il cursore si ferma al suo ultimo passo.</li></ul>
  <h2>Una strada per cominciare</h2>
- <p>Per capire che cosa misurano i bit, segui <a href="#bit">la chiave</a>, <a href="#entropia">la moneta</a> e <a href="#compressione">la lampada</a>. Per passare ai modelli, parti dalla <a href="#regressione">retta</a>, confronta <a href="#classificazione">le previsioni in bit</a> e apri <a href="#rete">la rete neurale</a>. Le <a href="#ieri">misure nel tempo</a> cominciano da una cisterna.</p>
- <p>Puoi leggere le formule dopo la prova. Ciascun esercizio spiega come arrivare alla risposta. Il segno di spunta indica una risposta corretta salvata nel browser.</p>`,
+ <p>I primi tre capitoli spiegano che cosa misurano i <a href="informazione/">bit</a>, quanto valga un <a href="inferenza/">indizio</a> e come una <a href="compressione/">previsione</a> accorci un messaggio. Ai modelli si arriva dalla <a href="apprendimento/">retta che impara dagli errori</a>, poi dalla <a href="generazione/">rete neurale</a>. Le <a href="serie/">misure nel tempo</a> cominciano da una cisterna.</p>
+ <p>Ciascun esercizio spiega come arrivare alla risposta. Il segno di spunta indica una risposta corretta salvata nel browser.</p>`,
   ],
   fonti: [
     'Bibliografia',

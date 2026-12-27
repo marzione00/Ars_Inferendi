@@ -5,7 +5,7 @@
       <h1>Following<br><em>a course</em></h1>
       <p class="ask">The annals of Mneme · The shuttle without readings</p>
       <p class="lead">The flight table gave one position, the antenna another. The clerk had learned to weigh testimonies about rain. Now he had to weigh two distances, and do the sum again every minute.</p>
-      <div class="tools"><a class="button primary" href="#lettura">Start reading</a><a class="button" href="#fusione">Go to the lab</a></div>
+      <div class="tools"><a class="button primary" href="#lettura">Start reading</a><a class="button" href="#teoria">The theory in brief</a><a class="button" href="#fusione">Go to the lab</a></div>
     </div>
     <figure class="clima">
       <img src="tavola.svg" width="640" height="286" alt="A shuttle between Mneme and the lighthouse, with the positions measured along the course and an oval marking its uncertainty.">
@@ -25,6 +25,7 @@
           <a href="#sordo">A filter that does not listen</a>
           <a href="#particelle">The two sides of the lighthouse</a>
           <a href="#stato">Who chooses the state</a>
+          <a href="#teoria">The theory in brief</a>
           <a href="#verifica">Exercises</a>
           <a href="../mathematica/">Mathematica</a>
           <a href="../glossario/">Glossary</a>
@@ -42,6 +43,7 @@
         {{figura:lune}}
         <p>Kalman had just published a new method (<a href="{{fonte:kalman1960}}">Kalman, 1960</a>). To update the estimate it needed only the last estimate, its uncertainty and the measurement just received. The earlier measurements could be forgotten. For a computer of the time this decided whether the undertaking was possible at all.</p>
         <p>The article proved difficult for those who were to use it. The first trial on the computer failed because of a programming error, and the second succeeded. Versions of that procedure would later fly with Apollo. The <strong>Kalman filter</strong> can nevertheless be explained with two numbers that do not agree.</p>
+        {{trattazione:lettura}}
       </section>
       <section id="fusione">
         <h2>Two values at odds</h2>
@@ -50,6 +52,7 @@
         <div class="formula-box"><div class="eq">estimate = x + <button type="button" data-term="The gain. The part of the deviation between reading and prediction that one decides to accept.">K</button> (<button type="button" data-term="Innovation. How far the reading y strays from the prediction x.">y − x</button>) &nbsp; &nbsp; K = <button type="button" data-term="Variance of the prediction, the square of its uncertainty. Here 4.">P</button> / (P + <button type="button" data-term="Variance of the reading. Here 1.">R</button>)</div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
         <p>The fraction K is called the <strong>gain</strong>. It is the part of the discrepancy that is accepted, a number between zero and one, and it is not to be confused with the <a href="../strutture/#guadagno">information gain</a>, which is measured in bits. Here K is 4/5. The estimate is 100 + 0.8 · 3 = 102.4 km, and its variance 0.8, with an uncertainty of 0.894 km. Two imprecise witnesses make one that is better than both. The reading has brought ½ log₂ 5 ≈ 1.161 bits.</p>
         {{figura:bilancia}}
+        {{trattazione:fusione}}
         <p class="prompt">Make the reading less and less precise. Predict where the estimate ends up when the error is 4 km.</p>
         <figure class="panel lab" data-lesson="fusione">
           <div class="strip">A table and an antenna <span class="position"></span></div>
@@ -57,11 +60,6 @@
           <figcaption>The prediction stays at 100 km, with an uncertainty of 2. The error of the antenna changes. <a href="../#fusione">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:fusione}}
-        <details data-depth="2" open><summary>Why that very weight</summary>
-          <p>With any weight K the variance of the estimate is the sum of two parts.</p>
-          <div class="eq">(1 − K)² P + K² R</div>
-          <p>With P = 4 and R = 1 one obtains 4 for K = 0, 1 for K = 1 and 1.25 for K = ½. The minimum is at K = P/(P + R) = 0.8, where the sum is 0.8. Among the combinations of the two values it is the least uncertain.</p>
-        </details>
         <p>The deviation between the reading and the prediction is called the <strong>innovation</strong>, because it holds the only news that the reading adds to what was known. If the prediction was certain K is zero, and the reading is of no use. If there was no prediction K is one, and the estimate is the reading.</p>
       </section>
       <section id="guadagno">
@@ -71,6 +69,7 @@
         <p>Take a quantity that at every step moves at random, with variance q, and that is read with an error of variance r. If the two numbers are equal, the uncertainty swings between two values ever closer to 1.618 and 0.618, and the gain settles at 0.618. It is the golden ratio, and it is reached from any initial ignorance.</p>
         {{figura:assestamento}}
         <p>The gain does not depend on the values read. It can be calculated in advance and written in a table. It depends on the ratio between the drift and the noise. If the quantity moves little the gain is small, and the estimate quiet and slow. If it moves much the gain approaches one, and the estimate chases every reading.</p>
+        {{trattazione:guadagno}}
         <p class="prompt">Reduce the drift in relation to the noise. Count how many readings of the past still weigh.</p>
         <figure class="panel lab" data-lesson="guadagno">
           <div class="strip">A level that drifts <span class="position"></span></div>
@@ -79,11 +78,6 @@
         </figure>
         {{nota:guadagno}}
         <p>In the steady state every new estimate is the previous one plus a fixed part of the innovation. Those who kept warehouses already did this sum, under the name of <strong>exponential smoothing</strong>, choosing the part by eye. In 1960, the same year as Kalman, John Muth showed for what kind of quantity that rule was the best, a level that drifts at random and is read with an error (<a href="{{fonte:muth1960}}">Muth</a>). It is also the ARIMA (0, 1, 1) model of the <a href="../serie/#bloccata">seventh chapter</a>, written in another language. In the terms of the <a href="../catena/#indietro">previous chapter</a> it is, despite its name, a filter, because it uses only the readings that have already arrived.</p>
-        <details data-depth="3"><summary>The steady gain</summary>
-          <p>Let P be the variance before the reading. After the reading it is P r/(P + r), and the drift brings it back to P.</p>
-          <div class="eq">P = P r / (P + r) + q<br>P² − q P − q r = 0<br>P = (q + √(q² + 4qr)) / 2</div>
-          <p>With q = r = 1 one has P = (1 + √5)/2 ≈ 1.618 and K = P/(P + 1) ≈ 0.618. In the corresponding ARIMA model the series of differences is a moving average with θ = K − 1 ≈ −0.382.</p>
-        </details>
       </section>
       <section id="navetta">
         <h2>The shuttle without readings</h2>
@@ -92,6 +86,7 @@
         <p>The filter drew it out by itself. If the distance exceeds the prediction, the shuttle may be further on by chance, or because it is going faster than believed. The two errors are bound together, and every innovation corrects both numbers. After eight readings the distance was known with an uncertainty of 2.4 km, less than that of a single reading, and the speed with 0.63.</p>
         {{figura:legame}}
         <p>From the ninth minute the readings were missing. The antenna served the tide bulletin as well, and for four minutes it was given over to it. The clerk went on calculating the prediction alone, at 9.5 km a minute. The uncertainty rose to 4.7 km. When the reading came back, it was 7.3 km short of what had been predicted, and the gain, which had fallen to a third, was 0.65. The estimate moved back by 4.7 km, and the speed went down by 0.66.</p>
+        {{trattazione:navetta}}
         <p class="prompt">Prolong the silence of the antenna. Predict how much weight the first reading afterwards will have.</p>
         <figure class="panel lab" data-lesson="navetta">
           <div class="strip">The first twenty minutes of flight <span class="position"></span></div>
@@ -100,11 +95,6 @@
         </figure>
         {{nota:navetta}}
         <p>A missing reading calls for no remedy. The correction is skipped, and the prediction goes on with its own declared uncertainty. Whoever had filled the empty minutes by copying the last reading would have declared a shuttle in flight to be motionless for four minutes.</p>
-        <details data-depth="3"><summary>Distance and speed together</summary>
-          <p>The state is the pair (x, v), and the prediction transforms it with a table F. The variance becomes a table P of four numbers, with the two variances and the bond between the errors.</p>
-          <div class="eq">x′ = F x &nbsp; &nbsp; P′ = F P Fᵀ + Q<br>K = P′Hᵀ (H P′Hᵀ + R)⁻¹<br>x = x′ + K (y − H x′) &nbsp; &nbsp; P = (I − K H) P′</div>
-          <p>Here F adds v to the distance, H extracts the distance from the state, Q gathers the small accelerations. The gain has two components, one for the distance and one for the speed. The second would be zero if the two errors were independent (<a href="{{fonte:murphy2}}">Murphy, § 8.2.2</a>).</p>
-        </details>
       </section>
       <section id="fiume">
         <h2>The level of the Nile</h2>
@@ -116,6 +106,7 @@
         <p>The century of the Nile has by now had many readings. A constant, a valve, a long memory, two hidden levels, a level that drifts. The clerk reckoned them on equal terms, starting all of them from the flow of 1871 and adding for each number of the model the cost of writing it.</p>
         {{figura:bilancio}}
         <p>The two levels cost 917.0 bits, the drifting level 919.2, the long memory 919.3. They are three very different tales of one river, and in a century little more than two bits separate them. Whoever wished to choose with confidence would have to look elsewhere, to the rains of Ethiopia or the works on the river. So much cannot be asked of the register alone.</p>
+        {{trattazione:fiume}}
       </section>
       <section id="sordo">
         <h2>A filter that does not listen</h2>
@@ -123,9 +114,7 @@
         {{figura:sordo}}
         <p>The Nile offers a simple case. If it is declared that the level never changes, the filter calculates the mean of all the previous flows. In 1920 the gain is already one fiftieth, and the estimate 984, while the river runs at about 850. In 1970 the filter declares an uncertainty of 12, and for seventy-two years the flows have fallen on average 119 below its predictions.</p>
         <p>The symptom is found in the innovations. In a well-tuned filter each is unpredictable, because if the earlier ones announced it something would be left to learn. A long run of deviations of the same sign reveals that the model is too sure of itself. The remedy adopted at Ames was to add at every step a little invented noise, just enough to keep the gain from dying out.</p>
-        <details data-depth="2"><summary>When the decimals run out</summary>
-          <p>There was a second cause, due to the machine. With few digits available the subtraction (1 − K) P could give a negative variance, which means nothing. James Potter, at MIT, proposed to keep the square root of the variance, which when squared cannot fall below zero. The onboard computer of Apollo adopted his form. For the course the main measurements came in the end from radars on the ground, and those on board were kept in reserve (<a href="{{fonte:mcgeeSchmidt}}">McGee and Schmidt</a>).</p>
-        </details>
+        {{trattazione:sordo}}
       </section>
       <section id="particelle">
         <h2>The two sides of the lighthouse</h2>
@@ -135,6 +124,7 @@
         <p>The boat moved east by a kilometre between one echo and the next. The distances measured were 3.4, 3.6, 5.3 and 5.6 km. Had it started from the west it should have drawn nearer. The probability of the east side went from 50% to 52%, to 84% and to 97%.</p>
         <p>To follow a shape that no formula describes, Neil Gordon, David Salmond and Adrian Smith proposed in 1993 to represent it with a crowd of possible positions (<a href="{{fonte:gordon1993}}">Gordon, Salmond and Smith</a>). Every position moves on according to the prediction. When the reading arrives it receives a weight, the greater the more probable it makes the reading. Then a new crowd is drawn according to the weights. The procedure is called a <strong>particle filter</strong>.</p>
         {{figura:folla}}
+        {{trattazione:particelle}}
         <p class="prompt">Follow the four echoes with fifty particles, then with five thousand. Compare the crowd with the exact calculation.</p>
         <figure class="panel lab" data-lesson="particelle">
           <div class="strip">Four echoes in the fog <span class="position"></span></div>
@@ -142,16 +132,15 @@
           <figcaption>The second line is the exact calculation, carried out on a grid of positions a hundred metres apart. <a href="../#particelle">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:particelle}}
-        <details data-depth="2"><summary>Between the bell and the crowd</summary>
-          <p>The measurements at Ames were not proportional to the position, and Schmidt’s group replaced at every step the curved law with the straight line that touches it at the current estimate. It is the <strong>extended</strong> Kalman filter, which had its origin there. Another way sends a few chosen points through the curved law and rebuilds the bell on the result, and is called unscented. Both cost little, and require that a bell be enough. The crowd does not require it, but with a state of many components it takes a number of particles that grows very fast (<a href="{{fonte:murphy2}}">Murphy, §§ 8.3, 8.4 and 13.2</a>).</p>
-        </details>
       </section>
       <section id="stato">
         <h2>Who chooses the state</h2>
         <p>The clerk put away the three registers. The cistern, the tape and the shuttle had had the same treatment. A summary of the past, a prediction, a correction in proportion to the surprise. What changed was the form of the summary, a number for the valve, a probability for the rain, a bell for the shuttle.</p>
         <p>In every case someone had decided beforehand what the summary should contain. Speed had entered the calculation because the clerk knew that a shuttle has one. Had he forgotten to write it down, no reading would have suggested it to him.</p>
         <p>At the lighthouse a different case was now arising. At the end of the day it was known whether an announcement had been right. No one indicated which quantities it was best to calculate along the way, nor which distinctions to make between one reading and the next. The director wished to know whether a machine could form them by itself, correcting them from the final error. This is the subject of the <a href="../generazione/">next chapter</a>.</p>
+        {{trattazione:stato}}
       </section>
+      {{teoria}}
       <section id="verifica">
         <h2>Exercises on the shuttle</h2>
         <div class="quiz" data-hint="Calculate the gain with the variances, 9 and 9.">

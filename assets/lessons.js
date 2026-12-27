@@ -3,49 +3,14 @@ import { agree } from './i18n/locale.js';
 // Le pagine seguono la stessa sequenza: intuizione, prova, modello, verifica.
 import { chapters } from './indice.js';
 import { lessons as advanced } from './percorso/indice.js';
+// Ogni gruppo ha un titolo e i laboratori che si aprono l'uno dall'altro.
 export const units = [
-  [
-    copy.foundations,
-    copy.informationAndProbability,
-    copy.howManyQuestionsDoYouNeed,
-    copy.countTheChoicesThenTryA,
-    ['bit', 'entropia'],
-  ],
-  [
-    copy.inference,
-    copy.inferenceAndCompression,
-    copy.whatCanYouLearnFromA,
-    copy.updateAPredictionUsingBayesRule,
-    ['bayes', 'compressione'],
-  ],
-  [
-    copy.channels,
-    copy.communicationAndNoise,
-    copy.canYouTrustANoisyMessage,
-    copy.flipBitsInTransitMeasureHow,
-    ['canale', 'mutua'],
-  ],
-  [
-    copy.models,
-    copy.modelsAndPredictions,
-    copy.howDoesAMachineLearnFrom,
-    copy.moveALineComparePredictionsAnd,
-    ['regressione', 'classificazione', 'alberi'],
-  ],
-  [
-    copy.structures,
-    copy.clustersGraphsAndComplexity,
-    copy.whatStructureLiesHiddenInThe,
-    copy.formGroupsCombineCluesAlongA,
-    ['gruppi', 'grafi', 'complessita'],
-  ],
-  [
-    copy.networks,
-    copy.neuralNetworksAndGeneration,
-    copy.whereDoesTheNextPredictionCome,
-    copy.followTheSignalAndTheGradient,
-    ['rete', 'generazione'],
-  ],
+  [copy.informationAndProbability, ['bit', 'entropia']],
+  [copy.inferenceAndCompression, ['bayes', 'compressione']],
+  [copy.communicationAndNoise, ['canale', 'mutua']],
+  [copy.modelsAndPredictions, ['regressione', 'classificazione', 'alberi']],
+  [copy.clustersGraphsAndComplexity, ['gruppi', 'grafi', 'complessita']],
+  [copy.neuralNetworksAndGeneration, ['rete', 'generazione']],
 ];
 
 export const lessons = {
@@ -260,8 +225,8 @@ export const lessons = {
   },
 };
 
-// I primi sei capitoli e quello sui neuroni hanno le unità scritte sopra.
+// I primi sei capitoli e quello sui neuroni hanno i gruppi scritti sopra.
 for (const ch of chapters.filter((chapter) => chapter.question)) {
-  units.push([ch.title, ch.title, ch.question, '', ch.labs]);
+  units.push([ch.title, ch.labs]);
   for (const id of ch.labs) lessons[id] = advanced[id];
 }

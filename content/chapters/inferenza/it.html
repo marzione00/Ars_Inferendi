@@ -5,7 +5,7 @@
       <h1>Indizi, cause<br><em>e probabilità</em></h1>
       <p class="ask">Gli annali di Mneme · Gli undici silenzi</p>
       <p class="lead">Il giorno in cui il Consiglio delle Acque approvò il verbale, da Vesper-3 giunsero due pacchi. Nel primo c’era un relè della stessa serie di quello montato sulla chiusa. Il secondo conteneva il registro dei collaudi, aperto alla pagina delle prove eseguite all’asciutto.</p>
-      <div class="tools"><a class="button primary" href="#lettura">Inizia a leggere</a><a class="button" href="#laboratorio">Vai al laboratorio</a></div>
+      <div class="tools"><a class="button primary" href="#lettura">Inizia a leggere</a><a class="button" href="#teoria">La teoria in breve</a><a class="button" href="#laboratorio">Vai al laboratorio</a></div>
     </div>
     <figure class="clima">
       <img src="tavola.svg" width="640" height="286" alt="Il relè di Helion-9 sotto la pioggia e con condensa sulle lamelle. In entrambi i casi si accende la spia.">
@@ -28,6 +28,7 @@
           <a href="#inchiesta">La seduta del Consiglio</a>
           <a href="#limiti">La taratura come problema di apprendimento</a>
           <a href="#fisher-rao">La distanza fra due tarature</a>
+          <a href="#teoria">La teoria in breve</a>
           <a href="#verifica">Esercizi</a>
           <a href="../mathematica/">Mathematica</a>
           <a href="../glossario/">Glossario</a>
@@ -49,6 +50,7 @@
         <p>Nel 1774 Pierre-Simon Laplace, nella memoria sulla probabilità delle cause dedotta dagli eventi, prese le mosse da un’urna contenente biglietti bianchi e neri. Il rapporto fra i due colori, che nel problema ordinario si dà per conosciuto, poteva essere proprio l’oggetto della ricerca. Nel linguaggio della memoria quel rapporto era la «causa» da cui dipendeva la probabilità del colore estratto.</p>
         {{figura:tickets}}
         <p>Riduciamo a due le composizioni possibili. Un’urna contiene una tessera chiara su quattro e l’altra tre su quattro. Si sceglie l’urna con una moneta equa, poi si estrae una tessera a caso. Alla notizia che la tessera è chiara possiamo attribuire alla seconda urna tre possibilità contro una. La semplicità del risultato deve molto alla moneta. Se la prima urna fosse stata scelta quattro volte più spesso della seconda, ci sarebbe convenuto puntare ancora sulla prima. Il registro arrivato da Vesper-3 permette di seguire il conto senza alcuna congettura sul modo in cui si è compiuta l’estrazione.</p>
+        {{trattazione:lettura}}
       </section>
       <section id="condizione">
         <h2>Il registro dei collaudi</h2>
@@ -67,6 +69,7 @@
         {{figura:mosaic}}
         <div class="formula-box"><div class="eq"><button type="button" data-term="Fra le prove asciutte, la quota che produce uno scatto.">P(R ∣ A)</button> = 8/80 ≠ <button type="button" data-term="Fra gli scatti, la quota che proviene da prove asciutte.">P(A ∣ R)</button> = 8/14</div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
         <p>La barra verticale, che leggeremo «sapendo che», introduce la condizione che restringe l’insieme dei casi. Quando la condizione ha probabilità positiva, la <strong>probabilità condizionata</strong> si ottiene dividendo la probabilità che i due fatti si verifichino insieme per quella del fatto già noto. Per lo scatto osservato la nuova quota di pioggia è dunque 6/14. Prima di aprire la scheda era 20/100. La pioggia ha guadagnato terreno e tuttavia resta meno probabile dell’asciutto.</p>
+        {{trattazione:condizione}}
         <figure class="panel compare" data-demo="inferenza">
           <div class="strip">Le cento schede di Vesper-3</div>
           <div class="interactive js"></div>
@@ -84,15 +87,12 @@
         <div class="eq">P(R) = P(A) P(R ∣ A) + P(B) P(R ∣ B)<br>= 8/100 + 6/100 = 14/100</div>
         <p>Dividendo l’identità della casella per <i>P(R)</i> si ottiene la <strong>regola di Bayes</strong>. La quota così calcolata prende il nome di probabilità <strong>a posteriori</strong>.</p>
         <div class="formula-box"><div class="eq"><button type="button" data-term="La probabilità aggiornata di una prova asciutta è 8/14.">P(A ∣ R)</button> = <button type="button" data-term="La verosimiglianza di A per questo dato è 1/10.">P(R ∣ A)</button> · <button type="button" data-term="Prima della lettura la quota asciutta era 80/100.">P(A)</button> / <button type="button" data-term="La normalizzazione divide entrambi i pesi per 14/100.">P(R)</button></div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
-        <details data-depth="2" open><summary>Molte ipotesi e un solo divisore</summary>
-        <p>Siano <i>h</i> le ipotesi di una famiglia finita di alternative che si escludono a vicenda ed esauriscono le possibilità. Per il dato <i>y</i> si preparano tanti pesi <i>w(h)</i> quante sono le ipotesi. La loro somma <i>Z</i> è il divisore comune.</p>
-        <div class="eq">w(h) = P(h) P(y ∣ h)<br>Z = ∑ₕ w(h) = P(y)<br>P(h ∣ y) = w(h) / Z</div>
-        <p>Se il modello attribuisce probabilità nulla al dato appena osservato, anche il divisore si annulla. Prima di assegnare una probabilità alle cause occorrerà riesaminare il modello o la trascrizione della misura.</p>
-        </details>
+        {{trattazione:regola}}
       </section>
       <section id="laboratorio">
         <h2>Il clima del banco e quello della città</h2>
         <p>Il primo errore che il segretario avrebbe potuto commettere era d’invertire le due probabilità condizionate. Il secondo, assai più insidioso, consisteva nel trasportare a Helion-9 il risultato corretto di Vesper-3. La proporzione di ottanta giornate asciutte su cento era stata decisa da un tecnico. Bastava ordinargli di ridurle a settanta perché, senza toccare una vite dell’apparecchio, si capovolgesse la conclusione.</p>
+        {{trattazione:laboratorio}}
         <figure class="panel lab" data-lesson="bayes">
           <div class="strip">La taratura del relè <span class="position"></span></div>
           <div class="playground js"></div>
@@ -106,10 +106,6 @@
           <figcaption>Nelle tre serie si attendono rispettivamente 20, 16 e 14 scatti ogni cento prove. La frazione dovuta all’asciutto cresce da 5/20 a 7/16 e infine a 8/14.</figcaption>
         </figure>
         {{figura:crossing}}
-        <details data-depth="2" open><summary>La proporzione del pareggio</summary>
-        <p>Indichiamo con <i>a</i> la quota di prove asciutte. A parità di peso dopo lo scatto, i numeratori delle due formule di Bayes sono uguali. Su duecento prove, centocinquanta asciutte e cinquanta di pioggia, ciascun gruppo darebbe in media quindici scatti.</p>
-        <div class="eq">a / 10 = 3(1 − a) / 10<br>4a = 3 &nbsp; ⇒ &nbsp; a = 3/4</div>
-        </details>
         <p>A Helion-9 piove in media un giorno su cento. Se il relè fosse riarmato ogni mattina e scegliessimo una giornata a caso, in diecimila giorni ci attenderemmo trenta scatti sotto la pioggia e novecentonovanta all’asciutto. La probabilità di pioggia a scatto avvenuto sarebbe appena 30/1.020, circa il 2,94%. Ben diversa è la domanda che riguarda un mese di cui conosciamo già il numero delle piogge. Conserveremo separati i due problemi.</p>
       </section>
       <section id="bit">
@@ -120,21 +116,12 @@
         <div class="eq">log₂ (8/6) = 2 − log₂ 3 ≈ 0,415 bit</div>
         {{figura:odds}}
         <p>Il numero 1,585 esprime in bit il <strong>peso dello scatto a favore della pioggia</strong>. Nel conto appena fatto compare col segno meno perché al numeratore avevamo messo l’asciutto. Se si invertisse l’ordine delle ipotesi cambierebbe il segno. La sorpresa di ricevere lo scatto nel campione del banco, −log₂(14/100) ≈ 2,837 bit, rimarrebbe la stessa. Nel primo calcolo si confrontano due spiegazioni di una notizia, nel secondo si considera la frequenza della notizia fra tutte quelle che lo strumento può dare.</p>
-        <details data-depth="2" open><summary>La stessa misura a Bletchley Park</summary>
-          <p>Durante la seconda guerra mondiale Alan Turing e i suoi colleghi dovevano ricostruire ogni giorno la disposizione delle macchine Enigma. Sommavano i pesi degli indizi su una scala in base dieci, la cui unità era il <strong>deciban</strong>, abbreviato in db. Il nome veniva da Banbury, la città nella quale si stampavano i fogli per i conteggi. Un deciban era ritenuto il più piccolo peso che una persona potesse apprezzare (<a href="{{fonte:mackay}}">MacKay, § 18.3</a>).</p>
-          <div class="eq">10 log₁₀ 3 ≈ 4,77 db<br>log₂ 3 ≈ 1,585 bit</div>
-          <p>Un deciban vale circa 0,332 bit. Il silenzio del relè, che divide 9/10 per 7/10, pesa 0,363 bit a favore dell’asciutto, poco più di un deciban. Le disposizioni possibili di Enigma erano circa ottomila miliardi. Per individuarne una partendo da probabilità uguali occorrevano 129 deciban, quasi 43 bit.</p>
-        </details>
         <h3>Uno scatto che accresce l’incertezza</h3>
         <p>Prima della prova le due probabilità erano 0,8 e 0,2. Dopo lo scatto, 8/14 e 6/14, sono assai più vicine alla parità. Il destinatario, che ha appena imparato qualcosa, si trova in maggiore imbarazzo nel pronosticare il tempo. Per misurare l’effetto torniamo all’entropia. Indichiamo con <i>X</i> il tempo, con <i>Y</i> la risposta del relè e con <i>R̄</i> il silenzio. Anche il silenzio ha una sua probabilità, 86/100, e lascia alla pioggia soltanto 14 possibilità su 86.</p>
         {{figura:profile}}
         <div class="eq">H(X ∣ Y) = (14/100) H₂(6/14) + (86/100) H₂(14/86)<br>I(X; Y) = H(X) − H(X ∣ Y) ≈ 0,0328 bit</div>
         <p>Il guadagno medio è piccolo. Il relè produce messaggi relativamente vari, ma buona parte di questa varietà rimarrebbe anche se il tempo ci fosse noto. Nella teoria della comunicazione il banco rappresenta un <strong>canale asimmetrico</strong>. All’ingresso si sceglie uno dei due stati del tempo e all’uscita si osserva la risposta. Il falso allarme ha probabilità 1/10, la mancata segnalazione sotto la pioggia 7/10. La lettura a ritroso dello stesso canale è un problema d’inferenza.</p>
-        <details data-depth="3"><summary>Il guadagno medio come risparmio di descrizione</summary>
-        <p>Dopo aver letto <i>y</i>, un archivista che debba descrivere il vero stato <i>x</i> può continuare a pagare −log₂ P(x) bit oppure adottare il costo aggiornato −log₂ P(x ∣ y). La media della differenza, calcolata sui casi che hanno dato proprio <i>y</i>, è la divergenza di Kullback e Leibler fra la distribuzione a posteriori e quella iniziale.</p>
-        <div class="eq">G(y) = ∑ₓ P(x ∣ y) log₂ [P(x ∣ y) / P(x)]<br>I(X; Y) = ∑ᵧ P(y) G(y)</div>
-        <p>Per lo scatto il risparmio medio condizionato vale 0,1938 bit, per il silenzio 0,0066. Con i pesi 0,14 e 0,86 si ritrovano 0,0328 bit. Nel calcolo di <i>G(y)</i> i due codici sono giudicati sugli stessi casi. Sottraendo invece l’entropia dopo lo scatto da quella iniziale si confrontano due popolazioni diverse. Si spiega così perché quella differenza possa avere segno negativo.</p>
-        </details>
+        {{trattazione:bit}}
         <figure class="panel relay-study" id="ricezione">
           <div class="strip">Il medesimo relè in tre città</div>
           <div class="pad">
@@ -154,11 +141,7 @@
         {{figura:magnet}}
         <div class="eq">P(B) / P(A) = exp[−(E(B) − E(A)) / kT] = 1/4</div>
         <p>Supponiamo che il lettore dia il segnale con probabilità 1/10 quando il magnete è in A e 3/10 quando è in B. Prelevando a caso una fotografia fra quelle contrassegnate dallo scatto si ritrovano le probabilità 4/7 e 3/7. La fisica statistica assegna i pesi prima della misura, la teoria della comunicazione descrive gli errori della lettura e la regola di Bayes combina le due leggi per ricostruire lo stato al momento della fotografia. Per compiere il calcolo non abbiamo avuto bisogno di supporre che la lettura portasse il magnete a una nuova temperatura.</p>
-        <details data-depth="3"><summary>La forma di Gibbs dei pesi aggiornati</summary>
-        <p>Posto <i>β = 1/(kT)</i>, possiamo assorbire la verosimiglianza positiva nell’esponente. Si usa il logaritmo naturale perché il peso termico è espresso in base <i>e</i>.</p>
-        <div class="eq">P(x ∣ y) ∝ exp[−βE(x) + ln P(y ∣ x)]</div>
-        <p>Il simbolo ∝ lascia sottinteso il divisore comune agli stati. Il termine aggiunto dipende dall’indicazione ricevuta. Interpretiamo perciò l’esponente come un modo di rappresentare la distribuzione delle nostre ipotesi sullo stato passato. Per descrivere l’azione fisica dello strumento sul magnete occorrerebbe un ulteriore modello dell’interazione.</p>
-        </details>
+        {{trattazione:equilibrio}}
       </section>
       <section id="silenzi">
         <h2>Gli undici silenzi</h2>
@@ -177,9 +160,7 @@
         <p>¹ Per alleggerire i conti abbiamo diviso ciascuna verosimiglianza per 0,9¹⁰ × 0,01. Anche la probabilità iniziale 1/30 è comune a tutte le date. Il peso indicato in tabella vale per una singola data e va ripetuto tante volte quante sono le date nella riga.</p>
         <div class="eq">11 × 7 + 27 + 18 × 9 = 266<br>P(D = 12 ∣ F) = 27/266 ≈ 10,15%<br>P(D ≤ 12 ∣ F) = (77 + 27)/266 ≈ 39,10%</div>
         <p>Al segretario parve singolare che il giorno dodici fosse divenuto il più probabile di tutti e che, insieme, la causa dei delegati del bacino si fosse lievemente indebolita. La spiegazione sta nelle undici date precedenti. Ciascuna ha perduto un poco del proprio credito, perché, se avesse piovuto quel giorno, sarebbe stato più difficile che il relè tacesse. Riunite, le undici perdite superano il guadagno del dodicesimo giorno. Il Consiglio giudicava una somma, mentre il segretario aveva cercato il massimo.</p>
-        <details data-depth="2" open><summary>Il conto che trascura i silenzi</summary>
-        <p>Un apparecchio riarmato ogni mattina, del quale si fosse conservata la sola lettura positiva del 12, darebbe peso tre al giorno 12 e uno a ciascuno degli altri ventinove giorni. La quota favorevole all’apertura salirebbe a (11 + 3)/(29 + 3) = 43,75%. È il conto giusto per un altro esperimento.</p>
-        </details>
+        {{trattazione:silenzi}}
       </section>
       <section id="grafo">
         <h2>Un ombrello sulla passerella</h2>
@@ -197,17 +178,13 @@
         {{figura:paths}}
         <div class="eq">P(S = 1 ∣ B) = 0,8 × 0,9 + 0,2 × 0,1 = 0,74<br>P(S = 1 ∣ A) = 0,1 × 0,9 + 0,9 × 0,1 = 0,18</div>
         <p>Nel collaudo della telecamera furono scelti trecento passaggi in giorni di pioggia e settecento in giorni asciutti. Ci si attendono 222 segnalazioni positive nel primo gruppo e 126 nel secondo. Il valore 222/348, circa il 63,8%, riguarda quella serie. Per il giorno dodici di Helion-9 ci serviranno separatamente i due numeri 0,74 e 0,18.</p>
+        {{trattazione:grafo}}
         <figure class="panel lab" data-lesson="grafi">
           <div class="strip">Dal tempo all’immagine e ritorno <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Con errore del 50% i due percorsi danno la stessa probabilità di segnale e si ritrova il 30% iniziale. Con errore nullo si conosce l’ombrello, ma rimane incerto il tempo. <a href="../#grafi">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:grafi}}
-        <details data-depth="3"><summary>Il messaggio che percorre un albero</summary>
-        <p>Ricevuto <i>s</i>, bastano due valori, uno per ciascuno stato del tempo. Il messaggio <i>m(x)</i> riassume tutto ciò che il ramo dell’ombrello ha da riferire su <i>x</i>.</p>
-        <div class="eq">m(x) = ∑ₒ P(o ∣ x) P(s ∣ o)<br>P(x ∣ s) = P(x) m(x) / ∑ᵤ P(u) m(u)</div>
-        <p>In un albero si può ripetere l’operazione dalle foglie verso il nodo che interessa. Si moltiplicano i fattori locali e i messaggi dei rami già visitati, poi si somma sulle variabili che si lasciano alle spalle. È l’algoritmo somma-prodotto. Su un grafo con cicli un messaggio può rientrare da un altro ramo e la stessa procedura iterativa perde la garanzia generale di esattezza.</p>
-        </details>
       </section>
       <section id="inchiesta">
         <h2>La seduta del Consiglio</h2>
@@ -227,11 +204,7 @@
         </figure>
         <p>Nell’aula di Mneme fu chiesto alla direttrice se avrebbe aperto la chiusa. Rispose che all’ufficio dei collaudi mancavano due cifre, il danno che un’apertura prematura avrebbe recato al bacino e quello che un’attesa inutile avrebbe recato alle serre. Si potevano avere opinioni diverse sui due danni pur essendo perfettamente d’accordo sul conto delle probabilità.</p>
         {{figura:council}}
-        <details data-depth="2" open><summary>Il costo atteso di una decisione</summary>
-        <p>Ricostruiamo una scelta con le informazioni del fascicolo. Sia <i>p</i> la probabilità che abbia già piovuto, <i>c</i> il costo di aprire troppo presto e <i>d</i> quello di attendere inutilmente. Assegniamo costo nullo alle due decisioni corrette. Il costo medio dell’apertura è <i>c(1 − p)</i>, quello dell’attesa <i>dp</i>. Si preferisce aprire quando</p>
-        <div class="eq">c(1 − p) &lt; dp &nbsp; ⇒ &nbsp; p &gt; c / (c + d)</div>
-        <p>Per costi uguali la soglia è un mezzo. Quando il danno al bacino vale il doppio del danno alle serre la soglia sale a due terzi. Il 53,71% si trova fra le due soglie. Il confronto riguarda la regola da adottare in futuro. Non sappiamo quali altre informazioni possedesse il custode di allora.</p>
-        </details>
+        {{trattazione:inchiesta}}
       </section>
       <section id="limiti">
         <h2>La taratura come problema di apprendimento</h2>
@@ -243,12 +216,8 @@
         <p>Nell’esempio dei tre lanci della seconda palla il prodotto vale <i>p²(1 − p)</i>. L’area sotto questa curva è 1/12, onde la densità si ottiene moltiplicandola per dodici. Per tornare alla domanda originaria di Bayes basta misurare la parte di quest’area compresa fra i due limiti proposti. Per prevedere invece il prossimo lancio, ogni valore di <i>p</i> dà la propria previsione e concorre alla media secondo il peso che ha ricevuto dai dati.</p>
         {{figura:density}}
         <div class="eq">P(R<sub>n+1</sub> ∣ k, n) = ∫₀¹ p f(p ∣ k, n) dp = (k + 1)/(n + 2)</div>
-        <details data-depth="3"><summary>Il rapporto fra due aree</summary>
-        <p>Con <i>r</i> successi e <i>s</i> insuccessi chiamiamo <i>J(r,s)</i> l’integrale di <i>pʳ(1 − p)ˢ</i> fra zero e uno. Integrando per parti, per <i>s ≥ 1</i> si riduce il secondo esponente di un’unità. Il valore finale è <i>J(r,0) = 1/(r+1)</i>.</p>
-        <div class="eq">J(r, s) = s J(r + 1, s − 1)/(r + 1)<br>J(r, s) = r! s! / (r + s + 1)!</div>
-        <p>Il fattore di normalizzazione è il reciproco di <i>J(k,n − k)</i>. Moltiplicare per <i>p</i> prima di integrare aumenta di uno il primo esponente. Dividendo i due integrali si trova la formula precedente. Quando conosciamo solo il conteggio, il numero degli ordini possibili moltiplica entrambi gli integrali per la stessa costante e si cancella.</p>
-        </details>
         <p>Nel caso dei tre lanci possiamo ora rispondere a due domande diverse. Per stabilire quanto sia probabile che la parte azzurra occupi almeno metà del tavolo si calcola l’area sotto la curva da 1/2 a 1. Si ottiene 11/16, ossia il 68,75%. Per prevedere il colore del prossimo lancio occorre invece tenere conto anche di tutte le linee che lasciano all’azzurro meno di metà del tavolo. La probabilità di ottenere azzurro vale 3/5, ossia il 60%.</p>
+        {{trattazione:limiti}}
         <figure class="panel relay-study" id="officina">
           <div class="strip">Il quaderno della direttrice</div>
           <div class="pad">
@@ -275,16 +244,12 @@
         {{figura:overlap}}
         <p>Per intendere il motivo di quella concessione basta scorrere i registri. Dal primo apparecchio, regolato all’1%, si ottenevano spesso cento silenzi di seguito. Con la vite al 6% un simile verbale era assai raro. Dal secondo, invece, anche un collaudatore scrupoloso poteva riportare quarantasette scatti con l’una o con l’altra regolazione.</p>
         <p>Per ogni conteggio l’apprendista sceglieva la taratura sotto la quale quel conteggio era più frequente. A parità di frequenza poteva scegliere a sorte. Su molte serie di cento prove, con questa regola avrebbe sbagliato nel <strong>6,80%</strong> dei casi col primo apparecchio e nel <strong>30,78%</strong> col secondo.</p>
-        <details data-depth="2" open><summary>Il conto per un registro senza scatti</summary>
-          <p>Alla prima taratura il silenzio ha probabilità 0,99. Per cento silenzi consecutivi si moltiplica quel numero cento volte. Ripetendo il conto con la seconda taratura si trova</p>
-          <div class="eq">0,99¹⁰⁰ ≈ 0,3660 &nbsp; &nbsp; 0,94¹⁰⁰ ≈ 0,0021</div>
-          <p>Il registro vuoto depone dunque a favore dell’1%. Per ottenere la frequenza complessiva degli errori si ripete il confronto per ogni possibile numero di scatti. Ogni volta si sbaglia nei casi della colonna più bassa. Poiché la moneta assegna alle due tarature lo stesso peso, l’errore medio è metà della somma delle altezze comuni.</p>
-        </details>
         <h3>Il quadrante di Vesper-3</h3>
         <p>Fissata la pioggia artificiale, a ogni posizione della vite corrisponde una coppia di probabilità, una per il silenzio e una per lo scatto. La <strong>geometria dell’informazione</strong> prende per punti queste distribuzioni. Qui basta una sola coordinata, la probabilità di scatto <i>p</i>, poiché quella del silenzio vale sempre <i>1 − p</i>.</p>
         <p>Da un registro di cento prove al successivo, il numero degli scatti oscilla attorno alla media. La misura consueta di queste oscillazioni, detta deviazione standard, vale cinque scatti quando la taratura è al 50% e appena uno, all’incirca, quando è all’1%. Vicino allo zero e all’unità le oscillazioni si fanno più piccole e uno spostamento della vite, a parità di punti percentuali, si riconosce più facilmente. L’<strong>informazione di Fisher</strong> stabilisce quanto allargare le divisioni della scala in ciascun punto. La <strong>distanza di Fisher–Rao</strong> si ottiene sommando lungo il percorso le lunghezze di queste piccole divisioni.</p>
         {{figura:dial}}
         <p>Per un apparecchio che ammette due soli esiti, la scala si può incidere su un quarto di circonferenza. I cinque punti fra l’1% e il 6% occupano un arco lungo circa 0,295. Fra il 45% e il 50% la stessa differenza occupa appena 0,100. Queste lunghezze si riferiscono alla legge di una prova. L’errore dell’apprendista dipende anche da quante prove gli sono concesse.</p>
+        {{trattazione:fisher-rao}}
         <figure class="panel relay-study" id="quadrante">
           <div class="strip">Il banco degli apprendisti</div>
           <div class="pad">
@@ -311,27 +276,6 @@
           <figcaption>Confronta le prime due coppie, prima con cento prove e poi con una sola. Il quadrante conserva la stessa scala. Gli assi del grafico si adattano ai conteggi più probabili. Nel calcolo dell’errore entrano tutti i conteggi, anche quelli fuori campo.</figcaption>
         </figure>
         <p>Con una sola prova l’apprendista commette in media il 47,5% di errori in entrambi i confronti. Gli basta scegliere la probabilità maggiore quando sente lo scatto e la minore quando il relè tace. È la ripetizione delle prove a far emergere la differenza che aveva indotto il maestro a concedere più tempo.</p>
-        <details data-depth="3"><summary>Quando smettere di provare</summary>
-          <p>Il maestro fissava in anticipo il numero delle prove. L’apprendista avrebbe potuto decidere strada facendo, sommando i pesi in bit degli esiti e fermandosi appena una taratura fosse diventata diciannove volte più credibile dell’altra, ossia a log₂ 19 ≈ 4,25 bit. È il metodo sequenziale esposto da Abraham Wald nel 1945.</p>
-          <p>Col primo relè uno scatto sposta il conto di 2,585 bit verso il 6%, un silenzio di 0,075 bit verso l’1%. Se il relè tace sempre, la prova si chiude al cinquantasettesimo silenzio. Tenendo conto di tutte le successioni possibili e della moneta del maestro, servono in media 69 prove per il primo relè e 539 per il secondo, con il 3,9% e il 4,8% di errori. Con un numero di prove stabilito in anticipo ne occorrerebbero rispettivamente 144 e 1.106 per non sbagliare più spesso.</p>
-          <p>La sproporzione fra i due relè dipende dalla <a href="../informazione/#modelli">divergenza</a>, che misura il guadagno medio di una prova. Con la vite all’1% è di 0,0482 bit, con la vite al 45% di 0,0072. Chiamiamo <i>N</i> il numero delle prove eseguite e <i>S</i> il peso raggiunto alla fine a favore della taratura vera. I due prodotti riguardano, nell’ordine, la vite all’1% e quella al 45%.</p>
-          <div class="eq">E[S] = E[N] · KL(Pₚ ∥ P<sub>q</sub>)<br>83,2 · 0,0482 ≈ 4,01<br>539,6 · 0,00723 ≈ 3,90</div>
-          <p>L’uguaglianza vale quando la decisione di fermarsi si basa soltanto sugli esiti già osservati (<a href="{{fonte:polyanskiyWu}}">Polyanskiy e Wu, § 16.3</a>). I valori medi restano sotto 4,25 perché qualche registro si chiude a favore della taratura sbagliata.</p>
-        </details>
-        <details data-depth="2" open><summary>Come si incidono le tacche</summary>
-          <p>Si disegnino due segmenti perpendicolari di lunghezze 2√(1 − p) e 2√p. Usati come coordinate individuano un punto del quadrante, poiché la somma dei quadrati delle lunghezze vale quattro. La probabilità del 25% dà un’altezza pari a uno, metà del raggio. La lancetta forma quindi un angolo di 30° con l’orizzontale. Per il 50% le coordinate sono uguali e l’angolo è di 45°.</p>
-          <div class="eq">x = 2√(1 − p) &nbsp; &nbsp; y = 2√p<br>x² + y² = 4</div>
-          <p>La lunghezza dell’arco è il prodotto del raggio per l’angolo espresso in radianti. Fra il 25% e il 50% si percorrono 15°, ossia π/12 radianti. Sul quadrante di raggio due la distanza è dunque π/6, circa 0,524.</p>
-        </details>
-        <details data-depth="3"><summary>Dall’informazione di Fisher al costo in bit</summary>
-          <p>Si consideri la derivata rispetto a <i>p</i> del logaritmo naturale della probabilità dell’esito osservato. Per lo scatto vale 1/p, per il silenzio −1/(1 − p). La media dei quadrati di queste due derivate, ciascuna con il proprio peso, dà l’informazione di Fisher per una prova nella coordinata <i>p</i>.</p>
-          <div class="eq">J(p) = p / p² + (1 − p) / (1 − p)²<br>= 1 / [p(1 − p)] &nbsp; &nbsp; 0 &lt; p &lt; 1</div>
-          <p>Per passare dal quadrato di una lunghezza alla lunghezza si estrae la radice. Il tratto infinitesimo misura perciò √J(p) |dp|. Integrando si ritrova l’arco del disegno.</p>
-          <div class="eq">ds² = J(p) dp²<br>d(p, q) = 2 |arcsin √q − arcsin √p|</div>
-          <p>Scriviamo <i>Pₚ</i> per la legge del relè. Se le due tarature sono molto vicine e <i>p</i> rimane fissato all’interno dell’intervallo, la divergenza di Kullback e Leibler misura il sovraccosto medio in bit di chi usa la seconda legge per descrivere esiti della prima.</p>
-          <div class="eq">KL(Pₚ ∥ Pₚ₊ₕ) = J(p) h² / (2 ln 2) + o(h²)</div>
-          <p>Il termine finale diventa trascurabile rispetto a h² quando h tende a zero. La distanza d è simmetrica e non si misura in bit. È il suo quadrato, diviso per 2 ln 2, ad approssimare localmente il sovraccosto. Per una serie di n prove indipendenti l’informazione di Fisher si moltiplica per n e la distanza fra le leggi delle due serie per √n.</p>
-        </details>
         <details><summary>Una prova per l’apprendista</summary>
           <p>Un tecnico inverte i fili e fa segnare al contatore i silenzi. Le tarature dell’1% e del 6% diventano il 99% e il 94%. L’incarico è divenuto più difficile?</p>
           <p><strong>Soluzione.</strong> In cento prove, a k scatti corrispondono esattamente 100 − k silenzi. Si leggono le medesime colonne in ordine inverso e l’errore resta invariato. Sul quadrante lo scambio delle coordinate riflette i due punti rispetto alla diagonale e conserva la lunghezza dell’arco.</p>
@@ -339,6 +283,7 @@
         <h3>Una disposizione per gli archivisti</h3>
         <p>Nella copia del patto che tornò a Vesper-3 la data del primo temporale rimase in bianco. Il Consiglio fece iscrivere accanto al giorno dodici la dicitura suggerita dalla direttrice. Per l’avvenire dispose che, insieme ai totali mensili, si conservassero le singole letture e l’ora in cui ogni apparecchio veniva posto fuori servizio. Al contabile di Mneme, che aveva appena ottenuto una riduzione dei locali di deposito, fu lasciata la cura di trovare il posto per le nuove carte. È il problema del <a href="../compressione/">prossimo capitolo</a>.</p>
       </section>
+      {{teoria}}
       <section id="verifica">
         <h2>Esercizi sui registri di Eidra</h2>
         <div class="quiz" data-hint="Tieni soltanto la colonna dei silenzi.">

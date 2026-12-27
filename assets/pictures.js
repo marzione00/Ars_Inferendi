@@ -433,29 +433,3 @@ export function symbol(key) {
     '</svg>'
   );
 }
-export function icon(i) {
-  return (
-    '<span class="stand">' +
-    symbol(['coins', 'table', 'signal', 'bars', 'cable', 'chip', 'books'][i]) +
-    '</span>'
-  );
-}
-export function preview(i) {
-  const path = [
-    'informazione',
-    'inferenza',
-    'comunicazione',
-    'apprendimento',
-    'strutture',
-    'generazione',
-  ][i];
-  return (
-    '<figure class="preview"><img src="' +
-    path +
-    '/' +
-    (i ? 'tavola' : 'paesaggio') +
-    '.svg" width="640" height="286" alt="" ' +
-    (i ? 'loading="lazy"' : 'fetchpriority="high"') +
-    '></figure>'
-  );
-}

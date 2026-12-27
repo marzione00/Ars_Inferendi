@@ -627,6 +627,158 @@ article li::marker {
   font-weight: 600;
   color: var(--gold);
 }
+/* La teoria in breve. Nome e formula sulla stessa riga, la definizione sotto. */
+/* La trattazione teorica: testo continuo, formule numerate, enunciati e dimostrazioni. */
+.treatise {
+  margin: 34px 0 38px;
+}
+.treatise h3 {
+  margin-top: 38px;
+}
+math {
+  font-family: 'Ars Math', 'STIX Two Math', 'Cambria Math', math;
+  font-size: 1.04em;
+}
+.treatise strong,
+.treatise i {
+  color: var(--bright);
+}
+.treatise p {
+  max-width: 70ch;
+}
+.treatise .joined {
+  white-space: nowrap;
+}
+.treatise .sheet {
+  overflow-x: auto;
+}
+.treatise :is(th, td) {
+  overflow-wrap: normal;
+}
+.treatise .sheet th[scope='row'] {
+  max-width: none;
+}
+.equation {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  max-width: 70ch;
+  margin: 20px 0 22px;
+  color: var(--bright);
+}
+.equation .scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 6px 0;
+  text-align: center;
+}
+.equation .part {
+  margin: 0 0.55em;
+}
+.equation .part > math {
+  display: inline-block math;
+  margin: 3px 0;
+}
+.equation math {
+  font-size: 1.14em;
+}
+.equation .number {
+  color: var(--muted);
+  font: 500 0.95rem/1 var(--mono);
+}
+.equation:target .number {
+  color: var(--cyan);
+}
+.rows mtd {
+  padding: 0.3em 0;
+}
+.rows .left {
+  text-align: right;
+}
+.rows .right,
+.cases mtd {
+  text-align: left;
+}
+.statement {
+  max-width: calc(70ch + 44px);
+  margin: 26px 0;
+  padding: 16px 22px 8px 20px;
+  background: var(--surface);
+  border: 1px solid var(--cyan-line);
+  border-left: 3px solid var(--cyan);
+}
+.statement.example {
+  border-color: var(--line);
+  border-left-color: var(--gold);
+}
+.statement h4 {
+  margin: 0 0 8px;
+  color: var(--cyan);
+  font: 600 1.06rem/1.4 var(--title);
+}
+.statement.example h4 {
+  color: var(--gold);
+}
+.statement h4 span {
+  color: var(--bright);
+}
+.proof {
+  margin: 0 0 30px;
+  padding-left: 23px;
+}
+.proof > .equation:last-child::after {
+  justify-self: end;
+}
+.proof > :last-child::after {
+  content: '∎';
+  float: right;
+  color: var(--cyan);
+}
+.theory {
+  margin: 22px 0 34px;
+  border-top: 1px solid var(--line-2);
+}
+.theory div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 24px;
+  align-items: baseline;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.theory dt {
+  font: 600 1.16rem/1.3 var(--title);
+}
+.theory dd {
+  margin: 0;
+}
+.theory .symbol {
+  font: 500 0.96rem/1.4 var(--mono);
+}
+.theory .symbol a {
+  color: var(--cyan);
+  text-decoration: none;
+}
+.theory .symbol a:hover {
+  text-decoration: underline;
+}
+.theory dd:last-child {
+  grid-column: 1 / -1;
+  color: var(--soft);
+}
+.proofs {
+  columns: 2;
+  column-gap: 36px;
+}
+.proofs li {
+  break-inside: avoid;
+  margin-top: 0;
+}
+.proofs small {
+  display: block;
+  color: var(--muted);
+}
 .quiz {
   border-top: 1px solid var(--line);
   padding-top: 22px;
@@ -805,6 +957,29 @@ article li::marker {
   }
 }
 @media (max-width: 570px) {
+  .equation {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .equation math {
+    font-size: 1.02em;
+  }
+  .equation .number {
+    justify-self: end;
+  }
+  .statement {
+    margin-inline: -8px;
+    padding: 14px 12px 6px 11px;
+  }
+  .proof {
+    padding-left: 0;
+  }
+  .theory div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .proofs {
+    columns: 1;
+  }
   .cover .lead {
     font-size: 1.04rem;
     margin: 12px 0 16px;
@@ -942,6 +1117,13 @@ article li::marker {
   }
 }
 @media print {
+  .statement,
+  .equation {
+    break-inside: avoid;
+  }
+  .treatise h3 {
+    break-after: avoid;
+  }
   @page {
     margin: 17mm 16mm;
   }

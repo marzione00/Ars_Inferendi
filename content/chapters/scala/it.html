@@ -5,7 +5,7 @@
       <h1>Alla scala<br><em>degli LLM</em></h1>
       <p class="ask">Gli annali di Mneme · Il conto dei depositi</p>
       <p class="lead">Prima di concedere una macchina quattrocento volte più grande, il Consiglio volle un preventivo. L’officina scoprì che una parte dello spazio dipendeva dalla macchina e l’altra da quanto a lungo le si parlava.</p>
-      <div class="tools"><a class="button primary" href="#lettura">Inizia a leggere</a><a class="button" href="#laboratorio">Vai al laboratorio</a></div>
+      <div class="tools"><a class="button primary" href="#lettura">Inizia a leggere</a><a class="button" href="#teoria">La teoria in breve</a><a class="button" href="#laboratorio">Vai al laboratorio</a></div>
     </div>
     <figure class="clima">
       <img src="tavola.svg" width="640" height="286" alt="Un processore è collegato a due banchi di memoria, K per le chiavi e V per i valori. I due banchi conservano chiavi e valori per ogni posizione già elaborata.">
@@ -25,6 +25,7 @@
           <a href="#esperti">Gli scrivani di turno</a>
           <a href="#precisione">La tacca più vicina</a>
           {{indice-misure}}
+          <a href="#teoria">La teoria in breve</a>
           <a href="#verifica">Esercizi</a>
           <a href="../mathematica/">Mathematica</a>
           <a href="../glossario/">Glossario</a>
@@ -44,22 +45,14 @@
         <p>A Mneme il problema si presentò rovesciato. La macchina esisteva e il Consiglio ne voleva una assai più grande, capace di leggere tutti i registri dell’anello. Il contabile domandò quanti scaffali occorressero. Il capo officina gli rispose con due cifre, una per la macchina e una per ogni persona che l’avrebbe interrogata.</p>
         {{figura:memoria}}
         <p>I modelli linguistici di grandi dimensioni si indicano con la sigla <strong>LLM</strong>, da <i>large language model</i>. Nessuna soglia separa i grandi dai piccoli. Le operazioni sono quelle dei <a href="../transformer/">due capitoli precedenti</a>, e per questo se ne può fare il preventivo.</p>
+        {{trattazione:lettura}}
       </section>
       <section id="laboratorio">
         <h2>Un preventivo</h2>
         <p>Il capo officina propose un lessico di 4.096 voci, vettori di 256 coordinate e otto blocchi. La tabella delle parole ha una riga per voce e una colonna per coordinata, cioè 1.048.576 caselle. Serve tanto all’ingresso quanto all’uscita, con un risparmio rispetto al piccolo GPT, che ne aveva due. In ogni blocco vi sono quattro tabelle quadrate per l’attenzione e due rettangolari per la rete interna, che qui allarga il vettore di quattro volte.</p>
         <div class="formula-box"><div class="eq"><button type="button" data-term="Numero approssimativo dei pesi.">N</button> ≈ <button type="button" data-term="Una tabella con V voci e d coordinate, comune all’ingresso e all’uscita.">V d</button> + <button type="button" data-term="Numero dei blocchi.">L</button> · <button type="button" data-term="Quattro tabelle quadrate per l’attenzione e due rettangolari, pari ad altre otto, per la rete interna.">12 d²</button></div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
         {{figura:preventivo}}
-        <details data-depth="2" open><summary>Il preventivo per otto blocchi</summary>
-          <div class="sheet"><table>
-            <thead><tr><th scope="col">Parte</th><th scope="col">Pesi</th><th scope="col">Spazio a 16 bit</th></tr></thead><tbody>
-            <tr><th scope="row">Tabella delle parole</th><td>1.048.576</td><td>2 MiB</td></tr>
-            <tr><th scope="row">Attenzione</th><td>2.097.152</td><td>4 MiB</td></tr>
-            <tr><th scope="row">Reti interne</th><td>4.194.304</td><td>8 MiB</td></tr>
-            <tr><th scope="row">Totale</th><td>7.340.032</td><td>14 MiB</td></tr>
-            </tbody></table></div>
-          <p>Un MiB vale 1.024 · 1.024 byte. Il conto trascura le normalizzazioni e i termini costanti. Durante l’addestramento servono inoltre le uscite intermedie, le pendenze e la memoria dell’ottimizzatore.</p>
-        </details>
+        {{trattazione:laboratorio}}
         <p class="prompt">Prima di cambiare configurazione prevedi quale parte del conto raddoppi e quale quadruplichi con la larghezza doppia.</p>
         <figure class="panel lab" data-lesson="dimensioni">
           <div class="strip">Il preventivo di un modello <span class="position"></span></div>
@@ -67,17 +60,13 @@
           <figcaption>Il termine dei blocchi cresce con il quadrato della larghezza, quello delle parole in proporzione. <a href="../#dimensioni">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:dimensioni}}
-        <details data-depth="3"><summary>Il fattore sei</summary>
-          <p>Per ogni peso di una grande tabella la lettura di un token richiede una moltiplicazione e un’addizione. Nel ritorno se ne fanno altrettante per la pendenza dei pesi e altrettante per quella da consegnare allo strato precedente. Con P token letti in tutto, comprese le ripetizioni, si ha circa</p>
-          <div class="eq">C ≈ 6 N P</div>
-          <p>operazioni (<a href="{{fonte:arxiv2001_08361}}">Kaplan e altri, 2020</a>). Per il preventivo e cento milioni di token sono 4,4 milioni di miliardi. Sono esclusi i confronti fra posizioni, che con testi lunghi pesano molto.</p>
-        </details>
       </section>
       <section id="posizione">
         <h2>Due lancette</h2>
         <p>Restava il difetto scoperto alla fine del <a href="../gpt/#limiti">capitolo precedente</a>. La macchina aveva imparato a memoria i numeri dei posti e al settimo metteva un punto. Un orologiaio dell’officina propose di scrivere il posto con una lancetta. La query e la chiave di ogni parola ruotano di un angolo proporzionale al loro numero d’ordine, e il prodotto fra due frecce dipende soltanto dall’angolo che le separa.</p>
         {{figura:lancette}}
         <p>Il metodo si chiama <strong>RoPE</strong>, da <i>rotary position embedding</i>, e fu pubblicato nel 2021 (<a href="{{fonte:arxiv2104_09864}}">Su e altri</a>). Con un passo di 30 gradi due frecce uguali, a tre posti di distanza, formano un angolo retto, ai posti 0 e 3 come ai posti 40 e 43. I modelli usano molte coppie di coordinate, ciascuna con la propria velocità. Una sola tornerebbe al punto di partenza dopo dodici posti.</p>
+        {{trattazione:posizione}}
         <p class="prompt">Cambia la distanza e poi fa’ avanzare insieme le due frecce. Cerca una seconda distanza che dia prodotto zero.</p>
         <figure class="panel lab" data-lesson="rope">
           <div class="strip">L’angolo fra due posti <span class="position"></span></div>
@@ -85,17 +74,13 @@
           <figcaption>A tre posti di distanza il prodotto è zero, a sei vale −1. Lo spostamento comune non lo cambia. <a href="../#rope">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:rope}}
-        <details data-depth="3"><summary>La sola distanza</summary>
-          <p>Sia R(a) la rotazione di un angolo <i>a</i>. La sua trasposta è la rotazione inversa, e due rotazioni successive sommano gli angoli.</p>
-          <div class="eq">(R(iθ) q)ᵀ R(jθ) k = qᵀ R((j − i)θ) k</div>
-          <p>Nel prodotto compare soltanto <i>j</i> − <i>i</i>. L’identità non promette buone previsioni a distanze che l’addestramento non ha mai mostrato.</p>
-        </details>
       </section>
       <section id="cache">
         <h2>Il lavoro già fatto</h2>
         <p>La seconda cifra del capo officina riguardava le conversazioni. Per scrivere una parola la macchina deve confrontare la nuova query con le chiavi di tutte le parole precedenti. Se ogni volta rileggesse il dispaccio da capo, otto parole richiederebbero 1 + 2 + … + 8 = 36 letture.</p>
         <p>La <a href="../transformer/#ordine">maschera causale</a> offre un rimedio. Una parola aggiunta in fondo non può alterare ciò che si è calcolato per le precedenti. Le loro chiavi e i loro valori si conservano, e bastano otto letture. Il deposito si chiama <strong>cache KV</strong>. Le vecchie query si possono buttare, perché hanno già ricevuto la loro risposta.</p>
         {{figura:ricalcolo}}
+        {{trattazione:cache}}
         <p class="prompt">Confronta i punteggi ottenuti rileggendo tutto con quelli ottenuti dalla cache, poi leggi il conto dei byte.</p>
         <figure class="panel lab" data-lesson="cache">
           <div class="strip">Una parola in più <span class="position"></span></div>
@@ -103,11 +88,6 @@
           <figcaption>Le due vie danno gli stessi 26 punteggi. Il piccolo GPT conserva 256 byte per ogni posizione, se i numeri si scrivono a 16 bit. <a href="../#cache">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:cache}}
-        <details data-depth="2" open><summary>I byte di una posizione</summary>
-          <p>Ogni posizione lascia una chiave e un valore in ciascuna testa di ciascun blocco. Con 16 coordinate, due teste, due blocchi e due byte per numero si ha</p>
-          <div class="eq">2 · 16 · 2 · 2 · 2 = 256</div>
-          <p>byte. Per il modello del preventivo i byte sono 2 · 256 · 8 · 2 = 8.192, cioè 8 KiB per posizione. Dopo 1.792 posizioni la conversazione occupa quanto i pesi.</p>
-        </details>
         {{figura:sorpasso}}
         <p>I pesi si comprano una volta e servono a tutti. Ogni conversazione aperta porta con sé il proprio deposito, che cresce a ogni parola. Il contabile ne ricavò una tariffa a parole. Era la prima volta, a Mneme, che si pagava per essere ricordati.</p>
       </section>
@@ -116,6 +96,7 @@
         <p>Per ridurre la tariffa l’officina guardò che cosa si conservasse. Otto teste di domanda tenevano otto registri distinti di chiavi e di valori. Se quattro teste consultassero lo stesso registro, ne basterebbero due. Ognuna continuerebbe a porre la propria domanda.</p>
         {{figura:rastrelliera}}
         <p>Con otto registri il metodo prende il nome di MHA, con uno solo di MQA. La soluzione intermedia si chiama <strong>GQA</strong>, da <i>grouped-query attention</i> (<a href="{{fonte:arxiv2305_13245}}">Ainslie e altri, 2023</a>). In dodici blocchi, con 1.024 posizioni e 64 coordinate per testa, la cache passa da 24 a 6 e a 3 MiB. Il conto non dice quanto peggiorino le previsioni. Per saperlo occorre addestrare le tre macchine.</p>
+        {{trattazione:gruppi}}
         <p class="prompt">Passa da otto registri a due e poi a uno. Prevedi i MiB prima di leggerli.</p>
         <figure class="panel lab" data-lesson="gqa">
           <div class="strip">Registri in comune <span class="position"></span></div>
@@ -129,6 +110,7 @@
         <p>Anche il lavoro si può risparmiare. Nella macchina del preventivo ogni parola attraversa tutte le reti interne. L’officina ne costruì tre in luogo di una e pose davanti a esse un piccolo selettore, il <strong>router</strong>, che a ogni parola dà un punteggio alle tre e ne sveglia una o due. È una <strong>miscela di esperti</strong>.</p>
         <p>Se ogni esperto ha un milione di pesi e le parti comuni ne hanno un altro milione, negli scaffali ve ne sono quattro. A ogni parola ne lavorano due con un solo esperto, tre con due. Lo spazio rimane quello di quattro, perché non si sa in anticipo chi verrà chiamato.</p>
         {{figura:turni}}
+        {{trattazione:esperti}}
         <p class="prompt">Segui i sei token e conta le chiamate di ciascun esperto. Ripeti con due esperti per token.</p>
         <figure class="panel lab" data-lesson="esperti">
           <div class="strip">Chi viene svegliato <span class="position"></span></div>
@@ -142,10 +124,7 @@
         <h2>La tacca più vicina</h2>
         <p>Restavano le cifre dei pesi. Se un righello ha una tacca ogni decimo, una lunghezza di 0,23 si registra come 0,2. La <strong>quantizzazione</strong> fa lo stesso con una tabella. Si cerca il peso più grande in valore assoluto, lo si fa coincidere con l’ultima tacca e si scrive per ogni altro peso il numero intero della tacca più vicina.</p>
         {{figura:griglia}}
-        <details data-depth="2" open><summary>Una griglia a quattro cifre</summary>
-          <p>Con quattro cifre binarie si usano i quindici interi da −7 a 7. Se il peso maggiore è 0,7, le tacche distano 0,7/7 = 0,1. Il peso 0,23 diventa l’intero 2. Cento pesi occupano 400 bit, più i 32 della scala.</p>
-          <p>Un solo peso molto grande allarga le tacche per tutti. Per questo si preferiscono molte scale, una per gruppo di pesi, e si paga lo spazio per scriverle.</p>
-        </details>
+        {{trattazione:precisione}}
         <p class="prompt">Riduci le cifre e ricalcola il costo delle frasi di prova. Prevedi a quale precisione la tabella diventi inservibile.</p>
         <figure class="panel lab" data-lesson="quantizzazione">
           <div class="strip">Arrotondare l’ultima tabella <span class="position"></span></div>
@@ -165,6 +144,7 @@
         <p>La grande macchina fu costruita e lesse tutti i registri dell’anello. Sapeva continuare qualunque frase. Il primo giorno in cui la si mise a disposizione del pubblico, un visitatore le chiese a che ora aprisse la sala di lettura. Essa continuò la domanda con altre due domande, nello stile dei verbali del Consiglio.</p>
       </section>
       {{misure}}
+      {{teoria}}
       <section id="verifica">
         <h2>Esercizi sul preventivo</h2>
         <div class="quiz" data-hint="Raddoppiano le righe e raddoppiano le colonne.">
@@ -213,6 +193,7 @@
           <li><a href="{{fonte:murphy1}}">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. § 13.6.2 per le miscele di esperti, § 15.6 per i Transformer efficienti.</li>
           <li><a href="{{fonte:polyanskiyWu}}">Y. Polyanskiy, Y. Wu · <i>Information Theory: From Coding to Learning</i></a>. § 24.1 per la quantizzazione.</li>
           <li><a href="{{fonte:arxiv2104_09864}}">J. Su e altri · <i>RoFormer</i> (2021)</a>. La posizione scritta con una rotazione.</li>
+          <li><a href="{{fonte:arxiv2203_15556}}">J. Hoffmann e altri · <i>Training Compute-Optimal Large Language Models</i> (2022)</a>. La ripartizione della spesa fra pesi e testo.</li>
           <li><a href="{{fonte:arxiv2305_13245}}">J. Ainslie e altri · <i>GQA</i> (2023)</a>. Chiavi e valori in comune.</li>
           <li><a href="{{fonte:arxiv2401_04088}}">A. Q. Jiang e altri · <i>Mixtral of Experts</i> (2024)</a>. Un modello con otto esperti per blocco.</li>
           <li><a href="{{fonte:arxiv2001_08361}}">J. Kaplan e altri · <i>Scaling Laws for Neural Language Models</i> (2020)</a>. Il conto delle operazioni.</li>

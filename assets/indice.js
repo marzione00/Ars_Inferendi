@@ -102,3 +102,29 @@ export const chapters = [
     question: copy.whenIsItWorthLooking,
   },
 ];
+
+// Il menu segue la teoria. Ogni voce apre il primo capitolo di una parte del libro.
+const parts = [
+  ['informazione', copy.foundations],
+  ['inferenza', copy.inference],
+  ['comunicazione', copy.channels],
+  ['apprendimento', copy.models],
+  ['strutture', copy.structures],
+  ['serie', copy.time],
+  ['generazione', copy.networks],
+  ['testo', 'LLM'],
+];
+const rank = (path) => chapters.findIndex((chapter) => chapter.path === path);
+/** La parte di un capitolo. L'ultimo chiude il libro e non ne ha una. */
+export const partOf = (path) =>
+  rank(path) < chapters.length - 1 && parts.findLast(([first]) => rank(first) <= rank(path))?.[0];
+export const menu = (here, base = '') =>
+  [
+    ...parts.map(([path, name]) => [path, path + '/', name]),
+    ['laboratori', '#laboratori', copy.labs],
+  ]
+    .map(
+      ([key, target, name]) =>
+        `<a href="${base}${target}"${key === here ? ' aria-current="location"' : ''}>${name}</a>`,
+    )
+    .join('');

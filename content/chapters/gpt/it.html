@@ -5,7 +5,7 @@
       <h1>Un piccolo GPT<br><em>in italiano</em></h1>
       <p class="ask">Gli annali di Mneme · Il lettore gemello</p>
       <p class="lead">Il contabile pagava le linee a cifra. Se al faro e a Mneme vi fossero state due macchine identiche, capaci delle medesime previsioni, della frase si sarebbe dovuto spedire soltanto ciò che nessuna delle due sapeva indovinare.</p>
-      <div class="tools"><a class="button primary" href="#lettura">Inizia a leggere</a><a class="button" href="#laboratorio">Vai al laboratorio</a></div>
+      <div class="tools"><a class="button primary" href="#lettura">Inizia a leggere</a><a class="button" href="#teoria">La teoria in breve</a><a class="button" href="#laboratorio">Vai al laboratorio</a></div>
     </div>
     <figure class="clima">
       <img src="tavola.svg" width="640" height="286" alt="Il prefisso «il cane del vicino» attraversa due blocchi con due teste ciascuno. La parola con la probabilità più alta è «abbaia».">
@@ -27,6 +27,7 @@
           <a href="#scelta">La parola estratta</a>
           <a href="#limiti">Una frase troppo lunga</a>
           {{indice-misure}}
+          <a href="#teoria">La teoria in breve</a>
           <a href="#verifica">Esercizi</a>
           <a href="../mathematica/">Mathematica</a>
           <a href="../glossario/">Glossario</a>
@@ -44,6 +45,7 @@
         <p>Il contabile propose dunque di farne costruire due, l’una per il faro e l’altra per Mneme. La prima avrebbe convertito ogni dispaccio nelle poche cifre che le sue previsioni lasciavano incerte. La seconda, rifacendo le medesime previsioni, lo avrebbe ricomposto.</p>
         {{figura:sosia}}
         <p>La macchina appartiene alla famiglia che legge soltanto ciò che precede. La sigla <strong>GPT</strong> sta per <i>Generative Pre-trained Transformer</i>. Quella di questo capitolo ha 18.560 pesi, conosce 26 voci e non sa altro che la grammatica di trentasei frasi. Se ne può leggere ogni numero.</p>
+        {{trattazione:lettura}}
       </section>
       <section id="banco">
         <h2>La macchina al lavoro</h2>
@@ -57,6 +59,7 @@
         {{figura:corpo}}
         <p>Le parole della prova sono tutte note. Ne è nuova la combinazione. Un successo mostrerebbe che la macchina ha separato il soggetto dal complemento. Sulla lettura di un romanzo la prova tace.</p>
         <p>Il testo si porta in minuscolo, si divide in parole e si stacca il punto. L’indice 0 segna l’inizio, l’indice 1 le parole sconosciute. Le altre voci si numerano nell’ordine in cui compaiono nelle ventotto frasi.</p>
+        {{trattazione:laboratorio}}
         <p class="prompt">Segui le parole fino agli indici e poi all’indietro. Prova «lupo», che il lessico non contiene, e osserva che cosa ne resta.</p>
         <figure class="panel lab" data-lesson="lessico">
           <div class="strip">Ventisei voci <span class="position"></span></div>
@@ -69,6 +72,7 @@
         <h2>La risposta è la parola seguente</h2>
         <p>Nessuno deve scrivere le risposte. Per ogni posizione la risposta esatta è la parola che segue nel testo, e basta spostare la riga di un posto. L’apprendimento si dice auto-supervisionato. La <a href="../transformer/#ordine">maschera</a> impedisce a ogni posizione di leggere la propria risposta, e così tutte le posizioni si possono istruire nello stesso passaggio.</p>
         {{figura:bersagli}}
+        {{trattazione:bersaglio}}
         <p class="prompt">Avanza dall’inizio al punto e prevedi quali parole costeranno di più.</p>
         <figure class="panel lab" data-lesson="bersagli">
           <div class="strip">La riga spostata di un posto <span class="position"></span></div>
@@ -76,16 +80,12 @@
           <figcaption>Nella frase di prova «del» costa 3,224 bit e «vicino» 4,186, perché altri complementi erano possibili. Il verbo ne costa 0,043. <a href="../#bersagli">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:bersagli}}
-        <details data-depth="2" open><summary>Il costo di una frase</summary>
-          <p>La probabilità della frase è il prodotto delle probabilità delle sue parole, ciascuna data quelle che la precedono. Il logaritmo ne fa una somma.</p>
-          <div class="formula-box"><div class="eq">L = −∑ₜ log₂ <button type="button" data-term="Probabilità data alla parola t dopo aver letto le precedenti.">Q(xₜ ∣ x₁,…,xₜ₋₁)</button></div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
-          <p>Il punto finale si conta, l’inizio no. Per confrontare due macchine si divide il totale per il numero delle parole, a parità di lessico.</p>
-        </details>
       </section>
       <section id="calcolo">
         <h2>Dal posto e dalla parola a un punteggio</h2>
         <p>A ogni voce corrisponde una riga di 32 numeri, e un’altra a ciascuno dei sedici posti. La macchina somma la riga della parola e quella del posto, fa passare il risultato per i <a href="../transformer/#blocco">due blocchi</a>, lo normalizza e lo confronta con una colonna di 32 pesi per ogni voce. Ne escono 26 punteggi, e la softmax li converte in probabilità.</p>
         {{figura:tabelle}}
+        {{trattazione:calcolo}}
         <p class="prompt">Segui l’ultima posizione da un passaggio all’altro. Al settimo compaiono i 32 contributi alla voce più probabile.</p>
         <figure class="panel lab" data-lesson="forward">
           <div class="strip">Il cammino dell’ultima posizione <span class="position"></span></div>
@@ -93,21 +93,13 @@
           <figcaption>Dopo «il cane del vicino» i 32 contributi ad «abbaia» sommano a 7,028. Con la softmax diventano una probabilità del 97,08%. <a href="../#forward">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:forward}}
-        <details data-depth="3"><summary>Ricostruire il punteggio di «abbaia»</summary>
-          <p>La prima coordinata finale è 1,98028, e il peso che la unisce ad «abbaia» 0,43854. Il loro prodotto, 0,86844, è il primo dei 32 addendi.</p>
-          <div class="eq">z = ∑ᵢ hᵢ Uᵢ,₄ ≈ 7,02793</div>
-          <p>L’esponenziale è circa 1.127,69, la somma degli esponenziali di tutte le voci 1.161,65. Il quoziente è 0,97077, e il costo 0,043 bit. I numeri si leggono nel <a href="#banco">pannello</a>.</p>
-        </details>
-        <details data-depth="3"><summary>Contare i pesi</summary>
-          <p>Le tabelle delle parole, dei posti e dell’uscita hanno 26, 16 e 26 righe o colonne di 32 numeri. Ogni blocco ha quattro tabelle quadrate per l’attenzione e due rettangolari per la rete interna.</p>
-          <div class="eq">32(26 + 16 + 26) = 2.176<br>4 · 32² + 2 · 32 · 64 = 8.192<br>2.176 + 2 · 8.192 = 18.560</div>
-        </details>
       </section>
       <section id="allenamento">
         <h2>Centoventi correzioni</h2>
         <p>All’inizio i pesi erano numeri casuali e la macchina spendeva 4,8 bit per parola, poco più che scegliendo a caso fra 26 voci. Per 120 volte si estrassero otto frasi fra le ventotto, si calcolò l’errore, lo si riportò a ritroso fino alle tabelle e si corressero i pesi con <a href="../strati/#ottimizzatore">Adam</a>.</p>
         {{figura:discesa}}
         <p>Il costo sulle frasi lette scende fino all’ultimo passo. Quello sulle frasi di controllo tocca il minimo, 1,258, dopo cento passi e poi risale a 1,285. Abbiamo conservato la macchina del passo 120, fissato in anticipo. È lo stesso segnale delle <a href="../apprendimento/#prova">curve troppo fedeli</a>.</p>
+        {{trattazione:allenamento}}
         <p class="prompt">Prosegui l’addestramento con una frase sola e osserva le due curve. Ripeti con quattro frasi.</p>
         <figure class="panel lab" data-lesson="addestramento">
           <div class="strip">Cinque correzioni in più <span class="position"></span></div>
@@ -131,14 +123,13 @@
         <p>La lunghezza dell’ultimo segmento è la probabilità dell’intera frase. Per indicarlo occorrono tante cifre binarie quanti sono i bit del suo costo, arrotondati, più una. La prima frase costa 9,929 bit e si spedisce con 11 cifre. Le quattro insieme ne richiedono 43. In caratteri da otto cifre ne occupavano 912, e 120 scrivendo cinque cifre per ognuna delle ventiquattro parole, punti compresi.</p>
         {{figura:bolletta}}
         <p>Quanto meglio la macchina prevede, tanto meno si spedisce, e il conto della previsione è lo stesso della compressione. Abbassare di un bit il costo medio di una parola toglie una cifra dalla linea per ogni parola del dispaccio.</p>
-        <details data-depth="2" open><summary>Il prezzo della macchina</summary>
-          <p>Il gemello va spedito anch’esso. A 16 cifre per peso le tabelle ne occupano 296.960, mentre le ventotto frasi del registro, scritte con cifre uguali per tutte le voci, ne occuperebbero 766. Sulle frasi di prova la macchina risparmia in media 3,122 bit per parola rispetto a quella scrittura, e il costo delle tabelle si recupera dopo circa 95.100 parole. È il criterio della <a href="../compressione/#regola">descrizione più breve</a>. Per un registro di poche frasi conviene spedire il registro.</p>
-        </details>
+        {{trattazione:gemello}}
       </section>
       <section id="scelta">
         <h2>La parola estratta</h2>
         <p>La stessa macchina può scrivere dispacci di esercizio. Dopo ogni parola si estrae un numero fra zero e uno e si guarda in quale tratto del righello cade, come con la <a href="../generazione/#ritmo">ruota delle strisce</a>. La parola estratta si aggiunge alla frase, e si ricomincia.</p>
         {{figura:righello}}
+        {{trattazione:scelta}}
         <p class="prompt">Tieni fermo il numero 0,42 e cambia regola. Individua quali regole escludano qualche voce e quali ne cambino soltanto la parte.</p>
         <figure class="panel lab" data-lesson="campionamento">
           <div class="strip">Un numero e cinque regole <span class="position"></span></div>
@@ -146,14 +137,11 @@
           <figcaption>Dopo «il cane» la regola del massimo sceglie sempre «dei». Con 0,42 altre regole giungono a voci meno probabili. <a href="../#campionamento">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:campionamento}}
-        <details data-depth="2" open><summary>Temperatura e filtri</summary>
-          <p>La temperatura divide i punteggi prima della softmax. Sotto uno accentua le differenze, sopra uno le attenua. Il filtro top-k conserva le <i>k</i> voci più probabili, il filtro top-p le più probabili fino a raggiungere una parte <i>p</i> del totale. Dopo il taglio le parti rimaste si ridividono in modo da sommare a uno.</p>
-          <p>Chi comprime deve usare le probabilità della macchina, senza ritocchi. Un filtro darebbe costo infinito a una parola esclusa che si presentasse davvero.</p>
-        </details>
       </section>
       <section id="limiti">
         <h2>Una frase troppo lunga</h2>
         <p>Le quattro frasi di prova furono superate tutte. Il verbo giusto era ogni volta il più probabile, mentre i <a href="../testo/#costo">trigrammi</a>, che dopo «del vicino» avevano veduto soltanto gatti, davano ad «abbaia» 1/28. Il guardiano, soddisfatto, scrisse una frase con due complementi, «il cane dei vicini del vicino». La macchina rispose con un punto.</p>
+        {{trattazione:limiti}}
         <p class="prompt">Confronta le quattro frasi di prova con la quinta. Il costo riguarda il solo verbo.</p>
         <figure class="panel lab" data-lesson="completa">
           <div class="strip">Quattro successi e un punto <span class="position"></span></div>
@@ -167,6 +155,7 @@
         <p>Il rimedio era un registro più vasto, con frasi di ogni lunghezza, e una macchina capace di impararlo. Il Consiglio chiese quanto spazio avrebbe occupato nei depositi dell’anello.</p>
       </section>
       {{misure}}
+      {{teoria}}
       <section id="verifica">
         <h2>Esercizi sul gemello</h2>
         <div class="quiz" data-hint="Ogni posizione prevede quella che segue.">
@@ -213,6 +202,8 @@
           <li><a href="{{fonte:shannon1951}}">C. E. Shannon · <i>Prediction and Entropy of Printed English</i> (1951)</a>. Il testo ridotto e il lettore gemello.</li>
           <li><a href="{{fonte:mackay}}">D. J. C. MacKay · <i>Information Theory, Inference, and Learning Algorithms</i></a>. §§ 6.1 e 6.2 per il gioco delle lettere e il codice dell’intervallo.</li>
           <li><a href="{{fonte:polyanskiyWu}}">Y. Polyanskiy, Y. Wu · <i>Information Theory: From Coding to Learning</i></a>. § 13.1 per il codice aritmetico.</li>
+          <li><a href="{{fonte:arxiv1711_03953}}">Z. Yang e altri · <i>Breaking the Softmax Bottleneck</i> (2018)</a>. Il rango delle distribuzioni raggiungibili.</li>
+          <li><a href="{{fonte:arxiv1904_09751}}">A. Holtzman e altri · <i>The Curious Case of Neural Text Degeneration</i> (2020)</a>. Il filtro top-p e i testi ripetitivi.</li>
           <li><a href="{{fonte:murphy1}}">K. P. Murphy · <i>Probabilistic Machine Learning, An Introduction</i></a>. § 15.7.2 per i modelli generativi.</li>
           <li><a href="{{fonte:murphy2}}">K. P. Murphy · <i>Probabilistic Machine Learning, Advanced Topics</i></a>. § 22.4.1 per la generazione di testi.</li>
           <li><a href="{{fonte:arxiv2305_07759}}">R. Eldan, Y. Li · <i>TinyStories</i> (2023)</a>. Che cosa imparano modelli piccoli da un corpus ristretto.</li>

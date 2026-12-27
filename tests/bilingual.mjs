@@ -35,6 +35,7 @@ for (const [id, lab] of Object.entries(en.labs)) {
 const expectedRoutes = new Set([
   'inizio',
   'libro',
+  'laboratori',
   'percorso',
   'quaderni',
   'contenuto',

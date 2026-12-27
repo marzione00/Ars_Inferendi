@@ -1,33 +1,11 @@
 import { localize as t } from '../../assets/i18n/locale.js';
 import { escapeText } from '../../assets/common/diagram.js';
+import { menu, partOf } from '../../assets/indice.js';
 
 export const lang = t('it', 'en');
 export const prefix = t('', 'en/');
 const root = t('../', '../../'),
   assets = root + 'assets/';
-const nav = [
-  ['bit', 'Fondamenti', 'Foundations'],
-  ['bayes', 'Inferenza', 'Inference'],
-  ['canale', 'Canali', 'Channels'],
-  ['regressione', 'Modelli', 'Models'],
-  ['gruppi', 'Strutture', 'Structures'],
-  ['ieri', 'Tempo', 'Time'],
-  ['rete', 'Reti', 'Networks'],
-  ['percorso', 'LLM', 'LLM'],
-];
-const location = {
-  informazione: 'bit',
-  inferenza: 'bayes',
-  compressione: 'bayes',
-  comunicazione: 'canale',
-  apprendimento: 'regressione',
-  strutture: 'gruppi',
-  serie: 'ieri',
-  catena: 'ieri',
-  rotta: 'ieri',
-  generazione: 'rete',
-  curiosita: '',
-};
 // Capitoli, quaderni e glossario condividono la testata e differiscono per modulo e foglio di stile.
 const kinds = {
   chapter: ['libro'],
@@ -38,7 +16,6 @@ const kinds = {
 export function header({ path, title }, intro, kind = 'chapter') {
   const first = path === 'informazione',
     special = t('', root + 'informazione/');
-  const active = kind === 'chapter' ? (location[path] ?? 'percorso') : null;
   const [script, sheet] = kinds[kind];
   const styles = [
     ...['common/fonts', 'common/theme', 'common/signature', 'home/home', 'ars'].map(
@@ -76,8 +53,8 @@ ${sheet ? `  <link rel="stylesheet" href="${assets}${sheet}.css">\n` : ''}</head
 <a class="skip" href="#lettura">${t('Vai al testo', 'Skip to text')}</a>
 <header class="top">
   <a class="brand" href="../#inizio"><img src="${assets}images/mark.svg" alt="" width="32" height="32"><span>Ars <strong>Inferendi</strong></span></a>
-  <nav class="languages" aria-label="${t('Laboratori', 'Labs')}">
-    ${nav.map(([key, i, e]) => `<a href="../#${key}"${active === key ? ' aria-current="location"' : ''}>${t(i, e)}</a>`).join('')}
+  <nav class="languages" aria-label="${t('Parti del libro', 'Parts of the book')}">
+    ${menu(kind === 'chapter' && partOf(path), '../')}
   </nav>
   <nav class="locale" aria-label="${t('Lingua', 'Language')}">
     <a lang="it" hreflang="it" href="${it}" aria-label="Italiano"${t(' aria-current="page"', '')}>IT</a>
@@ -88,14 +65,19 @@ ${sheet ? `  <link rel="stylesheet" href="${assets}${sheet}.css">\n` : ''}</head
 <div id="avance" aria-hidden="true"></div>
 <main class="page">`;
 }
-export const prefs = `<div class="prefs js">
+/** Il livello di lettura si offre soltanto dove vi sono riquadri da aprire. */
+export const prefs = (levels = true) => `<div class="prefs js">${
+  levels
+    ? `
         <label for="depth">${t('Livello di lettura', 'Reading level')}</label>
         <select id="depth">
           <option value="1">${t('Intuitivo', 'Intuitive')}</option>
           <option value="2" selected>${t('Matematico', 'Mathematical')}</option>
           <option value="3">${t('Avanzato', 'Advanced')}</option>
         </select>
-        <p id="depth-note"></p>
+        <p id="depth-note"></p>`
+    : ''
+}
         <button id="print">${t('Stampa la pagina', 'Print this page')}</button>
       </div>`;
 export const footer = `<footer class="signature"><div>

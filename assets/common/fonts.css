@@ -42,3 +42,8 @@
   font-display: swap;
   src: url(../fonts/ibm-plex-mono-600.woff2) format('woff2');
 }
+@font-face {
+  font-family: 'Ars Math';
+  font-display: swap;
+  src: url(../fonts/ars-math.woff2) format('woff2');
+}

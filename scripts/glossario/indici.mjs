@@ -5,6 +5,7 @@ import { chapters } from '../../assets/indice.js';
 import { notebooks, volumes } from '../../assets/atlante/indice.js';
 import { lessons } from '../atlante/testi.mjs';
 import { localize as t } from '../../assets/i18n/locale.js';
+import { treatise } from '../libro/trattazione.mjs';
 import { entries } from './voci.mjs';
 
 const plain = (html) =>
@@ -14,7 +15,12 @@ const plain = (html) =>
     .replaceAll('&nbsp;', ' ')
     .replace(/\s+/g, ' ');
 function read(folder, path, lang) {
-  const html = readFileSync(`content/${folder}/${path}/${lang}.html`, 'utf8');
+  const theory = folder === 'chapters' ? treatise(path, lang).sections : null;
+  // La trattazione si legge al suo posto. Le formule non contano come parole.
+  const html = readFileSync(`content/${folder}/${path}/${lang}.html`, 'utf8').replace(
+    /\{\{trattazione:([a-z0-9-]+)\}\}/g,
+    (_, id) => theory.get(id).replace(/<math[^]*?<\/math>/g, ' '),
+  );
   return new Map(
     html
       .split('<section id="')
@@ -256,6 +262,7 @@ assert.deepEqual(
 // Cognome, nome e, dove il cognome da solo trarrebbe in inganno, la forma da cercare nel testo italiano.
 const people = [
   ['Ainslie', 'Joshua'],
+  ['Austen', 'Jane'],
   ['Ba', 'Jimmy', 'Kingma e Ba|J\\. Ba'],
   ['Bahdanau', 'Dzmitry'],
   ['Baker', 'James'],
@@ -270,14 +277,23 @@ const people = [
   ['Bruineberg', 'Jelle'],
   ['Burks', 'Arthur'],
   ['Cho', 'Kyunghyun'],
+  ['Chow', 'C. K.'],
   ['Clausius', 'Rudolf'],
   ['Cobb', 'George'],
+  ['Cordonnier', 'Jean-Baptiste'],
+  ['Cramér', 'Harald'],
   ['Dayan', 'Peter'],
   ['Delambre', 'Jean-Baptiste'],
+  ['Dirichlet', 'Peter Gustav Lejeune'],
+  ['Dite', 'W.'],
+  ['Dong', 'Yihe'],
+  ['Donsker', 'Monroe'],
   ['Durbin', 'James'],
   ['Eldridge', 'R. C.'],
+  ['Elhage', 'Nelson'],
   ['Elias', 'Peter'],
   ['Elman', 'Jeffrey'],
+  ['Fano', 'Robert'],
   ['Ferguson', 'Jack'],
   ['Fisher', 'Ronald', '(?:Ronald|R\\. A\\.) (?:\\w+ )?Fisher|Fisher'],
   ['Floreano', 'Dario'],
@@ -298,13 +314,18 @@ const people = [
   ['Guyon', 'Isabelle'],
   ['Hamming', 'Richard'],
   ['Hartley', 'Ralph'],
+  ['Haviv', 'Adi'],
   ['He', 'Kaiming', 'Kaiming He|K\\. He|He e (?:altri|dai)'],
   ['Hebb', 'Donald'],
   ['Hillis', 'Danny'],
   ['Hinton', 'Geoffrey'],
   ['Ho', 'Jonathan', 'Ho e altri'],
   ['Hochreiter', 'Sepp'],
+  ['Hoeffding', 'Wassily'],
   ['Hoff', 'Marcian'],
+  ['Hoffmann', 'Jordan'],
+  ['Hölder', 'Otto'],
+  ['Holtzman', 'Ari'],
   ['Hopfield', 'John'],
   ['Hosking', 'Jonathan'],
   ['Hu', 'Edward', 'Hu e altri'],
@@ -314,10 +335,12 @@ const people = [
   ['Jaynes', 'Edwin T.'],
   ['Jelinek', 'Frederick'],
   ['Jenkins', 'Gwilym'],
+  ['Jensen', 'Johan'],
   ['Jiang', 'Albert'],
   ['Johnson', 'John'],
   ['Joyeux', 'Roselyne'],
   ['Kalman', 'Rudolf', '(?<!filtro di )Kalman'],
+  ['Kaplan', 'Jared'],
   ['Kearns', 'Michael'],
   ['Kimura', 'Motoo'],
   ['Kingma', 'Diederik'],
@@ -331,21 +354,26 @@ const people = [
   ['Lewis', 'Patrick'],
   ['Linnainmaa', 'Seppo'],
   ['Linsker', 'Ralph'],
+  [t('Ljapunov', 'Lyapunov'), 'Aleksandr', 'Ljapunov'],
   ['Lloyd', 'Stuart'],
+  ['Loukas', 'Andreas'],
   ['MacKay', 'David J. C.'],
   ['MacQueen', 'James'],
   ['Mandelbrot', 'Benoit'],
   ['Markov', t('Andrej', 'Andrei'), '(?<!coperta di )Markov'],
   ['Mattiussi', 'Claudio'],
   ['McGee', 'Leonard'],
+  ['McMillan', 'Brockway'],
   ['Méchain', 'Pierre'],
   ['Michie', 'Donald'],
   ['Mikolov', 'Tomas'],
   ['Murphy', 'Kevin P.'],
   ['Muth', 'John'],
+  ['Nadaraya', 'Èlizbar'],
   ['Nyquist', 'Harry'],
   ['Oja', 'Erkki'],
   ['Ouyang', 'Long'],
+  ['Panter', 'Philip'],
   ['Parr', 'Thomas'],
   ['Pasco', 'Richard'],
   ['Pearl', 'Judea'],
@@ -374,18 +402,24 @@ const people = [
   ['Steinhaus', 'Hugo'],
   ['Striebel', 'Charlotte'],
   ['Su', 'Jianlin', 'Su e altri'],
+  ['Szegő', 'Gábor'],
+  ['Taylor', 'Brook'],
   ['Thompson', 'Adrian'],
   ['Trofimov', 'V. K.'],
   ['Tung', 'Frank'],
   ['Turing', 'Alan'],
   ['Valiant', 'Leslie'],
   ['Vapnik', 'Vladimir'],
+  ['Varadhan', 'S. R. Srinivasa'],
   ['Vaswani', 'Ashish'],
   ['Viterbi', 'Andrew'],
   ['von Neumann', 'John'],
   ['Wald', 'Abraham'],
+  ['Walker', 'Gilbert'],
   ['Wallis', 'James'],
   ['Watkins', 'Christopher'],
+  ['Watson', 'Geoffrey'],
+  ['Welch', 'Lloyd'],
   ['Weldon', 'Walter'],
   ['Welling', 'Max'],
   ['Werbos', 'Paul'],
@@ -393,7 +427,9 @@ const people = [
   ['Wiesel', 'Torsten'],
   ['Williams', 'Ronald'],
   ['Wu', 'Yihong'],
+  ['Yang', 'Zhilin'],
   ['Yule', 'George Udny'],
+  ['Yun', 'Chulhee'],
   ['Zipf', 'George K.'],
 ];
 // Gli autori dei libri di riferimento ricorrono ovunque. Per loro si rinvia alle letture di ogni capitolo.

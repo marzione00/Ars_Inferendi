@@ -2,7 +2,7 @@
 
 [Italiano](https://marzione00.github.io/Ars_Inferendi/) · [English](https://marzione00.github.io/Ars_Inferendi/en/) · [Indice dei capitoli](https://marzione00.github.io/Ars_Inferendi/#libro) · [Percorso LLM](https://marzione00.github.io/Ars_Inferendi/#percorso)
 
-Laboratori in italiano e inglese per imparare teoria dell’informazione, inferenza e apprendimento automatico. Ogni esperimento parte da un problema quotidiano. Cambia i dati, ferma il diagramma, esplora la formula e metti alla prova la tua intuizione.
+Un libro interattivo in italiano e inglese sulla teoria dell’informazione, l’inferenza e l’apprendimento automatico. Diciotto capitoli introducono le definizioni, ricavano le formule e dimostrano i risultati. I 74 laboratori permettono di rifare gli stessi conti con altri dati.
 
 [Standard di sviluppo e revisione](CONTRIBUTING.md) · [Revisione didattica dei 18 capitoli](docs/revisione-didattica.md) · [Sicurezza e segnalazioni](SECURITY.md)
 
@@ -17,6 +17,14 @@ Le tavole interne accompagnano i passaggi del conto. Sono ventidue nel primo cap
 [Inventario](INVENTORY.md) · [Piano in nove parti](CURRICULUM.md) · [Architettura](ARCHITECTURE.md) · [Redazione](EDITORIAL.md) · [Storia delle idee](HISTORY.md) · [Matematica](MATHEMATICS.md) · [Disegno](VISUAL.md)
 
 **English** · The story follows the annals of Mneme, the archive in orbit around a small moon. Each of the eighteen chapters takes up the difficulty left open by the one before, from the [lost date of a rainfall](https://marzione00.github.io/Ars_Inferendi/en/informazione/#mneme) to the [journey made to look for it](https://marzione00.github.io/Ars_Inferendi/en/curiosita/). Every plate opens at full size. Run `npm run build` with Node.js 24 and serve `dist/` to preview both editions locally.
+
+## La teoria
+
+La pagina iniziale è l’indice del libro e riporta, sotto ogni capitolo, i concetti che esso spiega. Dal menu si raggiunge il primo capitolo di ciascuna parte, e i laboratori hanno una [pagina propria](https://marzione00.github.io/Ars_Inferendi/#laboratori). Ogni laboratorio si apre con il rinvio alla sezione che ne contiene la teoria.
+
+In ogni capitolo la teoria è scritta per esteso accanto al racconto e precede i laboratori, come in quello sul [Transformer](https://marzione00.github.io/Ars_Inferendi/transformer/#riga). Comprende 51 definizioni, 58 esempi svolti e 250 teoremi e proposizioni con la dimostrazione, seguiti dalla discussione delle ipotesi. Le formule richiamate nel testo sono numerate. La trattazione segue i libri di MacKay, di Murphy, di Polyanskiy e Wu, di Floreano e Mattiussi e di Parr, Pezzulo e Friston, citati con il paragrafo. In fondo al capitolo «La teoria in breve» riunisce i concetti e gli enunciati con il collegamento al punto in cui si trovano.
+
+**English** · In every chapter the theory is set out in full beside the story, before the laboratories. It contains 51 definitions, 58 worked examples and 250 theorems and propositions with their proofs, and follows the reference books paragraph by paragraph. “The theory in brief” closes each chapter with links to every statement.
 
 ## Strumenti e quaderni
 
@@ -80,7 +88,7 @@ L’[indice](https://marzione00.github.io/Ars_Inferendi/#libro) riunisce diciott
 | [17 · Dal testo all’assistente](https://marzione00.github.io/Ars_Inferendi/assistente/) | Sposta il peso del premio, cambia l’avviso consultato e giudica sette risposte. |
 | [18 · Agire per sapere](https://marzione00.github.io/Ars_Inferendi/curiosita/) | Cerca la credenza meno costosa, tieni asciutta una stanza, scegli la prima tappa e conta i viaggi a vuoto. |
 
-Il selettore del livello di lettura regola l’apertura dei calcoli e delle dimostrazioni. Il testo, le formule e le soluzioni sono disponibili anche senza JavaScript. Le risposte ai 72 esercizi del libro restano nella pagina fino a quando la si chiude o ricarica. I 74 esercizi dei laboratori autonomi hanno un conteggio separato.
+Il testo, le formule, le dimostrazioni e le soluzioni sono disponibili anche senza JavaScript. Nei quaderni un selettore regola l’apertura dei calcoli e delle derivazioni. Le risposte ai 72 esercizi del libro restano nella pagina fino a quando la si chiude o ricarica. I 74 esercizi dei laboratori autonomi hanno un conteggio separato.
 
 Nei capitoli 2, 4, 14, 15, 16 e 17 il pulsante **Verifica** accanto a un risultato apre il laboratorio al passo corrispondente. Nel capitolo 12 puoi [rivelare le leve di XOR](https://marzione00.github.io/Ars_Inferendi/strati/#indizi) e misurare quanta incertezza rimane.
 

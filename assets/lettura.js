@@ -46,26 +46,41 @@ export function reader(stop, terms = [], hints = []) {
   window.addEventListener('scroll', follow, { passive: true });
   window.addEventListener('resize', follow);
   const depth = $('#depth');
-  function adjust() {
-    const current = sections
-      .filter((s) => !s.hidden && s.getBoundingClientRect().top <= 100)
-      .at(-1);
-    const old = current?.getBoundingClientRect().top;
-    for (const box of all('[data-depth]')) box.open = +box.dataset.depth <= +depth.value;
-    set(
-      '#depth-note',
-      [
-        '',
-        copy.storyAndExamplesOpenTheFormulas,
-        copy.theStoryIncludesTheCalculationsAnd,
-        copy.allCalculationsAndProofsAreExpanded,
-      ][+depth.value],
-    );
-    if (current) window.scrollBy(0, current.getBoundingClientRect().top - old);
-    follow();
+  if (depth) {
+    function adjust() {
+      const current = sections
+        .filter((s) => !s.hidden && s.getBoundingClientRect().top <= 100)
+        .at(-1);
+      const old = current?.getBoundingClientRect().top;
+      for (const box of all('[data-depth]')) box.open = +box.dataset.depth <= +depth.value;
+      set(
+        '#depth-note',
+        [
+          '',
+          copy.storyAndExamplesOpenTheFormulas,
+          copy.theStoryIncludesTheCalculationsAnd,
+          copy.allCalculationsAndProofsAreExpanded,
+        ][+depth.value],
+      );
+      if (current) window.scrollBy(0, current.getBoundingClientRect().top - old);
+      follow();
+    }
+    depth.onchange = adjust;
+    adjust();
   }
-  depth.onchange = adjust;
-  adjust();
+  // Un rinvio a un riquadro di calcolo lo apre, qualunque sia il livello di lettura.
+  function reveal() {
+    const box = document.getElementById(location.hash.slice(1));
+    if (!box?.matches('[data-depth]')) return;
+    box.open = true;
+    box.scrollIntoView();
+  }
+  window.addEventListener('hashchange', reveal);
+  for (const link of all('.proofs a'))
+    link.addEventListener('click', () => {
+      if (link.hash === location.hash) reveal();
+    });
+  reveal();
   $('#print').onclick = () => window.print();
   let closed = [];
   window.addEventListener('beforeprint', () => {

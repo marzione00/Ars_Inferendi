@@ -242,7 +242,7 @@ const guides = {
 export const linksFor = (path) =>
   routes.filter(([page]) => page === path).map(([, id, , title]) => [id, title]);
 
-function section([id, title]) {
+function section([id, title], levels) {
   const g = guides[id],
     lab = experiments[id];
   const [, options, max, , initial] = lab.control;
@@ -261,11 +261,15 @@ function section([id, title]) {
  <div class="playground js"></div>
  <figcaption class="js"><span>${t('Confronta i casi', 'Compare cases')}</span> <div class="tools">${lab.presets.map(([name]) => `<button type="button" data-preset>${escape(name)}</button>`).join('')}</div></figcaption>
  </figure>
- <details data-depth="2" open><summary>${t('Il conto a mano', 'Work it out by hand')}</summary><p>${g.explain}</p></details>
- <details data-depth="3"><summary>${t('Derivazione e limiti', 'Derivation and limits')}</summary><div class="eq">${g.equation}</div><p>${g.proof}</p></details>
+ <details${levels ? ' data-depth="2"' : ''} open><summary>${t('Il conto a mano', 'Work it out by hand')}</summary><p>${g.explain}</p></details>
+ <details${levels ? ' data-depth="3"' : ' open'}><summary>${t('Derivazione e limiti', 'Derivation and limits')}</summary><div class="eq">${g.equation}</div><p>${g.proof}</p></details>
  <details class="bit-note"><summary><span>${t('Prova tu', 'Your turn')}</span> ${g.challenge}</summary><p>${g.answer}</p></details>
  <p class="reading">${t('Principi', 'Principles')} · ${readings(g.books)}${g.ref ? `<br><a href="${g.ref[0]}">${escape(g.ref[1])}</a>` : ''}</p>
  <p><a href="../${next[0]}/#${next[1]}">${t('Prossima misura', 'Next measurement')} · ${next[2]} → ${next[3]}</a></p>
  </section>`;
 }
-export const sectionsFor = (path) => linksFor(path).map(section).join('\n');
+/** Nelle pagine senza livelli di lettura, come i capitoli, i due conti sono aperti. */
+export const sectionsFor = (path, levels = true) =>
+  linksFor(path)
+    .map((link) => section(link, levels))
+    .join('\n');
