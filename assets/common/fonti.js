@@ -110,6 +110,7 @@ export const links = Object.freeze({
   arxiv1904_09751: 'https://arxiv.org/abs/1904.09751',
   arxiv1912_10077: 'https://arxiv.org/abs/1912.10077',
   arxiv2103_03404: 'https://arxiv.org/abs/2103.03404',
+  arxiv2203_15556: 'https://arxiv.org/abs/2203.15556',
   arxiv2203_16634: 'https://arxiv.org/abs/2203.16634',
   circuiti2021: 'https://transformer-circuits.pub/2021/framework/index.html',
   nadaraya1964: 'https://doi.org/10.1137/1109020',

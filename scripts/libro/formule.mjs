@@ -10,6 +10,7 @@ const LETTERS = {
   gamma: 'γ',
   delta: 'δ',
   varepsilon: 'ε',
+  epsilon: 'ϵ',
   zeta: 'ζ',
   eta: 'η',
   theta: 'θ',

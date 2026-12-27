@@ -20,6 +20,7 @@ import {
   valid,
 } from '../assets/percorso/decoder.js';
 import { w } from '../assets/percorso/modello.js';
+import { quantize } from '../assets/percorso/scala.js';
 import { sum, range as list } from '../assets/common/numeri.js';
 
 const range = (n) => list(n, (i) => i);
@@ -215,6 +216,60 @@ const near = (a, b, tolerance = 1e-9) => assert.ok(Math.abs(a - b) <= tolerance,
   q(-Math.log2(head(3)), 3);
   q(100 * (1 - 0.05 ** (1 / 4)), 1);
   assert.ok(1 - 0.05 ** (1 / 100) < 0.03);
+}
+
+// Capitolo «Alla scala degli LLM».
+{
+  const q = (...args) => quote('scala', ...args);
+  // Modello del preventivo: 4.096 voci, 256 coordinate, otto blocchi.
+  const [voices, d, blocks] = [4096, 256, 8],
+    weights = voices * d + 12 * blocks * d * d;
+  assert.equal(weights, 7340032);
+  assert.equal(voices / (2 * blocks) + 6 * d, 1792);
+  assert.equal(weights / (2 * blocks * d), 1792);
+  q(6 * d, 0, true);
+  q((6 * weights * 1e8) / 1e15, 1);
+  q(2 * blocks * d * 2 * 8, 0, true);
+  assert.equal(2 * 8 * 12 * 1024 * 64 * 2, 24 * 2 ** 20);
+  const small = V * D + 16 * D + V * D + L * (4 * D * D + 2 * D * F);
+  q(small, 0, true);
+  q((small * 16 * Math.LN2 + Math.log(2 / 0.05)) / (2 * 0.1 ** 2) / 1e6, 1);
+  const calls = [4, 1, 1].map((n) => n / 6);
+  q(-sum(calls.map((x) => x * Math.log2(x))), 3);
+  q(Math.log2(3), 3);
+  q(20 * Math.log10(2), 2);
+  // Arrotondamento della tabella di uscita: errore misurato, errore previsto e costo.
+  const table = Array.from(w.U),
+    peak = Math.max(...table.map(Math.abs)),
+    base = evaluate(w, test);
+  assert.equal(table.length, 832);
+  q(peak, 3);
+  q(base, 3);
+  const measured = Object.fromEntries(
+    [8, 4, 2].map((b) => {
+      const { values, scale, bytes } = quantize(table, b);
+      near(scale, peak / (2 ** (b - 1) - 1), 1e-12);
+      const rms = Math.sqrt(sum(values.map((x, i) => (x - table[i]) ** 2)) / 832);
+      q(rms / (scale / Math.sqrt(12)), 3);
+      return [b, { scale, bytes, loss: evaluate({ ...w, U: values }, test) }];
+    }),
+  );
+  for (const [b, factor] of [
+    [4, 2],
+    [2, 2],
+  ]) {
+    const deviation = Math.sqrt((D * measured[b].scale ** 2) / 12);
+    q(deviation, 3);
+    q(Math.exp(deviation), factor);
+    q(measured[b].loss, 3);
+  }
+  const saved = 8 * (measured[4].bytes - measured[2].bytes);
+  q(saved, 0, true);
+  q(Math.floor(saved / (measured[2].loss - measured[4].loss)), 0, true);
+  // Il vettore normalizzato ha lunghezza √D.
+  const { final } = run(w, tokens('il cane del vicino'));
+  const last = Array.from(final).flat().slice(-D);
+  near(Math.sqrt(sum(last.map((x) => x * x))), Math.sqrt(D), 1e-3);
 }
 function factorial(n) {
   return n ? n * factorial(n - 1) : 1;
