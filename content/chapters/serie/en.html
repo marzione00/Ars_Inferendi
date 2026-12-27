@@ -44,6 +44,7 @@
         {{figura:piselli}}
         <p>An error of reading concerns a single instant. A blow alters the motion, and all the later positions bear its trace. Yule wished to understand which of the two cases better described the number of sunspots, which rises and falls over about eleven years without ever repeating itself exactly. He chose the second.</p>
         <p>Measurements taken at regular intervals and read in their order form a <strong>time series</strong>. The tree and the centres of the <a href="../strutture/#confronto">previous chapter</a> would have given the same result with the cards shuffled. A shuffled series loses the very thing that sets it apart.</p>
+        {{trattazione:lettura}}
       </section>
       <section id="cisterna">
         <h2>The valve of Helion-9</h2>
@@ -53,6 +54,7 @@
         <div class="formula-box"><div class="eq">xₜ = <button type="button" data-term="Share of the deviation that is left after a night. Here 0.6.">φ</button> <button type="button" data-term="Deviation of the previous morning.">xₜ₋₁</button> + <button type="button" data-term="Deviation due to the withdrawals of the day. It is independent of all the earlier ones, with mean zero and variance 1.">eₜ</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
         <p>The model is called <strong>autoregressive</strong>, because the series is compared with itself. The level varies more than the withdrawals, part of which it keeps. Its variance is 1/(1 − 0.36) = 1.5625, and the typical deviation 1.25 centimetres. Whoever predicts with yesterday’s reading faces instead the variance of the withdrawals alone.</p>
         <p>With the <a href="../apprendimento/#unita">bell curve of Gauss</a> the cost of a measurement grows as the logarithm of the typical deviation. The saving is log₂ 1.25 ≈ 0.322 bits a day. It is the information that yesterday carries about today, the same difference met in the <a href="../compressione/#memoria">notebook of transitions</a>.</p>
+        {{trattazione:cisterna}}
         <p class="prompt">Increase the share that is left. Predict when yesterday’s reading is worth more than a bit.</p>
         <figure class="panel lab" data-lesson="ieri">
           <div class="strip">The level, day after day <span class="position"></span></div>
@@ -60,11 +62,6 @@
           <figcaption>The withdrawals are always the same. Only the share of the deviation that the valve lets through changes. <a href="../#ieri">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:ieri}}
-        <details id="divisore-1-5625" data-depth="2" open><summary>Where 1.5625 comes from</summary>
-          <p>Yesterday’s deviation and today’s withdrawals are independent, and the variances add up. If the series has been running for some time the variance v no longer changes.</p>
-          <div class="eq">v = 0.36 v + 1<br>v = 1 / 0.64 = 1.5625</div>
-          <p>The saving is ½ log₂ 1.5625 = log₂ 1.25.</p>
-        </details>
         <p>Two mornings one day apart have a correlation of 0.6, two days apart of 0.36, three days apart of 0.216. One might think that the day before yesterday adds something to yesterday. It adds nothing, because its influence passes wholly through yesterday’s level. Whoever knows this one may forget the other, as happened with the letters of <a href="../compressione/#memoria">Markov</a>.</p>
       </section>
       <section id="registro">
@@ -72,11 +69,7 @@
         <p>The ledger of withdrawals showed a bond of another kind. Whoever drew water after sunset was entered the following morning, and every line held the withdrawals of the day plus half of those of the day before. The clerk calculated the correlations. One day apart he found 0.4, two days apart zero.</p>
         {{figura:correlogrammi}}
         <p>A series composed of the deviations of today and of the last few days is called a <strong>moving average</strong>. Its memory ends abruptly when the delay ends. The graph of the correlations by distance, called a correlogram, tells the two cases apart. If it fades little by little it suggests a valve, if it breaks off it suggests a delay.</p>
-        <details id="ritrovare-prelievi" data-depth="3"><summary>Recovering the withdrawals</summary>
-          <p>With θ = 0.5 the correlation at one day is θ/(1 + θ²) = 0.4. With θ = 2 one obtains the same number, and the correlogram cannot choose. The choice comes from the use. To recover today’s withdrawal one subtracts half of yesterday’s, which in turn must be recovered in the same way.</p>
-          <div class="eq">eₜ = xₜ − 0.5 xₜ₋₁ + 0.25 xₜ₋₂ − 0.125 xₜ₋₃ + …</div>
-          <p>The weights shrink, and a ledger begun late is enough. With θ = 2 they would be −2, 4, −8, and any initial ignorance would grow without limit. The <strong>invertible</strong> form is therefore preferred. The same calculation shows that a moving average is equivalent to an autoregressive model with infinitely many terms, ever weaker.</p>
-        </details>
+        {{trattazione:registro}}
       </section>
       <section id="bloccata">
         <h2>The stuck valve</h2>
@@ -85,6 +78,7 @@
         {{figura:sorelle}}
         <p>Yule had described the phenomenon in 1926. In England and Wales, between 1866 and 1911, the proportion of marriages held in the Church of England and the mortality had shown a correlation of 0.9512 (<a href="{{fonte:yule1926}}">Yule, 1926</a>). Both had declined. Out of ten thousand simulated pairs of stuck cisterns, about forty in a hundred exceed 0.5 one way or the other.</p>
         <p>The remedy is to compare the changes. If two levels truly depend on each other, their daily movements answer each other as well. For the two cisterns the correlation of the changes is 0.07.</p>
+        {{trattazione:bloccata}}
         <p class="prompt">Go through the pairs and look for two levels that seem bound together. Predict the correlation of their changes.</p>
         <figure class="panel lab" data-lesson="estranee">
           <div class="strip">Levels and changes <span class="position"></span></div>
@@ -95,16 +89,6 @@
         <p>To subtract from every measurement the one before is to take a <strong>difference</strong>. The series of levels is then recovered by adding up the changes, and for this reason it is called integrated. George Box and Gwilym Jenkins gathered the three ingredients into a single model in 1970, which has taken the name <strong>ARIMA</strong> (<a href="{{fonte:boxJenkins}}">Box and Jenkins</a>). The symbol B stands for “the measurement before”.</p>
         <div class="formula-box"><div class="eq">(<button type="button" data-term="Autoregressive part of order p. How much is left of the earlier measurements.">1 − φB</button>) (<button type="button" data-term="Difference, repeated d times. For a stuck valve d = 1.">1 − B</button>)ᵈ xₜ = (<button type="button" data-term="Moving average part of order q. How much is left of the earlier deviations.">1 + θB</button>) eₜ</div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
         <p>The three numbers p, d and q say how many measurements, how many differences and how many deviations are used. The working cistern is a (1, 0, 0) model, the ledger a (0, 0, 1), the stuck cistern a (0, 1, 0). Box and Jenkins proposed to choose them by looking at the correlograms, to estimate the weights and finally to check that no bond had been left in the residuals.</p>
-        <details id="costa-differenza-troppo" data-depth="2" open><summary>What one difference too many costs</summary>
-          <p>Let us measure the extra expense, in bits per reading, compared with someone who knows the exact model.</p>
-          <div class="sheet"><table>
-            <thead><tr><th scope="col">Cistern</th><th scope="col">With the mean</th><th scope="col">With the difference</th></tr></thead><tbody>
-            <tr><th scope="row">Prompt, φ = 0.2</th><td>0.029</td><td>0.368</td></tr>
-            <tr><th scope="row">Slow, φ = 0.6</th><td>0.322</td><td>0.161</td></tr>
-            <tr><th scope="row">Stuck, a hundred days</th><td>2.029</td><td>0</td></tr>
-            </tbody></table></div>
-          <p>With a prompt valve the difference brings in a disturbance that the series did not have. With a stuck valve it is the mean that makes no sense, and the expense grows with the length of the register.</p>
-        </details>
       </section>
       <section id="ordine">
         <h2>How many years to look at</h2>
@@ -114,14 +98,7 @@
         {{figura:ordini}}
         <p>The lowest count is 1,037 bits, with two years. Yule had reached the same conclusion by another road. When further terms were added the error hardly moved, and he considered that calculation time lost (pp. 286–288).</p>
         <p>The eighty-four years from 1925 to 2008 allow a trial that Yule could not carry out. With the weights fixed on the past the typical error is 20.8 spots if two years are used, 29.8 if one is. It is higher than the 15.3 of the start, because the maxima of the twentieth century have been the highest of the series. The third and fourth years bring it to 20.6 and to 20.5.</p>
-        <details id="pendolo-nascosto-nei" data-depth="2"><summary>The pendulum hidden in the two weights</summary>
-          <p>Without fresh blows the series xₜ = a xₜ₋₁ + b xₜ₋₂ with b negative swings. Every year the amplitude shrinks by the factor √−b, and the period T satisfies</p>
-          <div class="eq">cos(2π / T) = a / (2√−b)</div>
-          <p>With a = 1.336 and b = −0.650 the factor is 0.806 and T = 10.57. Left to itself the cycle would die out in a few periods. It is the new deviations, the peas, that keep it alive.</p>
-        </details>
-        <details id="conto-stagioni" data-depth="2"><summary>The seasons</summary>
-          <p>When the strongest bond is with the same month of the year before, one subtracts that month in place of the previous one. The operation is written 1 − B¹², and it can go together with the ordinary difference. The seasonal ARIMA model holds the two bonds together, that with the previous month and that with the same month of the year before, and one weight may be enough for each.</p>
-        </details>
+        {{trattazione:ordine}}
       </section>
       <section id="serbatoio">
         <h2>A reservoir for the Nile</h2>
@@ -130,6 +107,7 @@
         <p>To cross the century without running dry it would have to hold 4,995 units of a hundred million cubic metres, more than five years of mean flow. Had the same hundred flows followed one another in a random order, a little over 1900 would have been enough on average. The rich years had come together, and so had the poor ones.</p>
         <p>Hurst compared 690 series of 75 different phenomena. Each time he divided the capacity by the typical deviation, and observed with what power of the duration the result grew. For independent measurements one expects the exponent 0.5. He found on average 0.72. For our century of the Nile the same rule gives 0.87.</p>
         <p>No model with a few weights produces this effect for long. The trace of the valve shrinks by 40% every day, and after twenty days nothing is left of it that can be measured. Benoit Mandelbrot, who took up the problem in the nineteen-sixties with James Wallis, called it the Joseph effect, after the seven years of plenty and the seven of famine.</p>
+        {{trattazione:serbatoio}}
       </section>
       <section id="frazione">
         <h2>Half a difference</h2>
@@ -139,6 +117,7 @@
         <div class="formula-box"><div class="eq">ρₖ ≈ c · <button type="button" data-term="Distance between the two measurements.">k</button><sup> <button type="button" data-term="Order of the difference, between 0 and ½. With the exponent H of Hurst, d = H − ½.">2d − 1</button></sup></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
         <p>The correlations decrease as a power of the distance. With d = 0.4 they are 0.667 after one step and 0.267 after a hundred. A valve with the same initial correlation leaves nothing at a hundred steps. One then speaks of <strong>long memory</strong>.</p>
         {{figura:lontano}}
+        {{trattazione:frazione}}
         <p class="prompt">Bring d close to one half. Predict to how many independent values the mean of a hundred measurements is equivalent.</p>
         <figure class="panel lab" data-lesson="frazione">
           <div class="strip">Between nothing and everything <span class="position"></span></div>
@@ -147,17 +126,13 @@
         </figure>
         {{nota:frazione}}
         <p>The last step of the lab has a practical consequence. With d = 0.4 the mean of a hundred measurements is as uncertain as that of 2.7 independent ones. Whoever declared the usual error, divided by the square root of a hundred, would be claiming a precision six times higher than the real one.</p>
-        <details id="pesi-differenza-frazionaria" data-depth="3"><summary>The weights of the fractional difference</summary>
-          <p>Every weight is obtained from the one before, and the correlations follow a similar rule.</p>
-          <div class="eq">w₀ = 1 &nbsp; &nbsp; wₖ = wₖ₋₁ (k − 1 − d) / k<br>ρₖ = ρₖ₋₁ (k − 1 + d) / (k − d)</div>
-          <p>With d = 1 the weight of the second day back is zero, and so are all those that follow. With d = 0.4 the first correlation is 0.4/0.6. For d between zero and one half the variance of the series stays finite. Beyond one half one returns to a level that no longer has a mark.</p>
-        </details>
       </section>
       <section id="orizzonte">
         <h2>How far one can see</h2>
         <p>The director asked the clerk for the level of Helion-9 a week ahead. The valve had been repaired, and that morning the cistern stood four centimetres above the mark. For the following day 2.4 were to be expected, then 1.44, then 0.86.</p>
         {{figura:ventaglio}}
         <p>After a week the prediction is almost the mark itself, and the typical error that of someone who had read nothing, 1.25 centimetres. The information in today’s reading is worth 0.322 bits for tomorrow, 0.100 for the day after, 0.034 for the third day. With the valve stuck the prediction would remain four, and the error would grow as the square root of the days.</p>
+        {{trattazione:orizzonte}}
         <p class="prompt">Move the day to be predicted further away. Decide when today’s reading ceases to be of use.</p>
         <figure class="panel lab" data-lesson="orizzonte">
           <div class="strip">The days that follow <span class="position"></span></div>
@@ -168,11 +143,6 @@
         <p>To judge the model the clerk thought of hiding some days of the register and trying to find them again. He covered ten at random, as is done with <a href="../apprendimento/#prova">cards kept aside</a>, and the error seemed to him very small.</p>
         {{figura:ammanchi}}
         <p>A covered day between two uncovered ones is easier to guess, because the day after bears its trace as well. The typical error falls from 1 to 0.857, and whoever will use the model will not have that tomorrow. A series is tested only forwards, keeping the most recent years for last.</p>
-        <details id="giorno-due-giorni" data-depth="3"><summary>The day between two days</summary>
-          <p>With yesterday and tomorrow known, the most probable value of today is a fraction of their sum, and the variance left is smaller than that of the withdrawals.</p>
-          <div class="eq">xₜ ≈ φ (xₜ₋₁ + xₜ₊₁) / (1 + φ²)<br>variance = 1 / (1 + φ²) = 1 / 1.36 ≈ 0.735</div>
-          <p>The illusory advantage is ½ log₂ 1.36 ≈ 0.222 bits for every covered day.</p>
-        </details>
       </section>
       <section id="salto">
         <h2>The end of 1898</h2>
@@ -180,10 +150,8 @@
         {{figura:portate}}
         <p>Up to 1898 the mean flow had been 1,098, afterwards it was 850. The change has long been known, and George Cobb studied its date in an article of 1978 (<a href="{{fonte:cobb1978}}">Cobb</a>). If from each period its own mean is subtracted, the correlations at one, two and three years go from 0.50, 0.38 and 0.33 to 0.16, −0.01 and −0.07. The capacity required falls from 4,995 to 1,217, the exponent from 0.87 to 0.58.</p>
         <p>A single step is thus enough to imitate a memory of a hundred years. The warning has accompanied Hurst’s discovery since the nineteen-seventies, and for many series the question is still open. A dependence that extends over centuries and a level that seldom changes leave almost the same traces in the correlograms.</p>
-        <details id="gradino-bit" data-depth="2"><summary>The step in bits</summary>
-          <p>The hundred flows cost 918.9 bits to the FARIMA model and 902.9 to someone who knows the step. The description must be added. Each has three numbers, which together cost about 10 bits, and the step needs its date as well, log₂ 99 ≈ 6.6. The totals are 928.9 and 919.5. The step remains the shorter explanation, provided it has been seen.</p>
-        </details>
         <p>In the register of Aswan no one had noted that something had changed. A hand that copies a flow every year does not know what regime the river is in. The clerk had to suppose a state that no one had observed, and that could be recognised only by its consequences. This is the subject of the <a href="../catena/">next chapter</a>.</p>
+        {{trattazione:salto}}
       </section>
       {{teoria}}
       <section id="verifica">

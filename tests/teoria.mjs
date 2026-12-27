@@ -22,6 +22,7 @@ import {
 import { w } from '../assets/percorso/modello.js';
 import { quantize } from '../assets/percorso/scala.js';
 import { sum, range as list } from '../assets/common/numeri.js';
+import { nile } from '../assets/common/annali.js';
 
 const range = (n) => list(n, (i) => i);
 const file = (path, lang) => `content/theory/${path}/${lang}.md`;
@@ -531,6 +532,60 @@ const near = (a, b, tolerance = 1e-9) => assert.ok(Math.abs(a - b) <= tolerance,
     );
   });
   for (const x of [...cost, cost[0] - cost[1]]) q(x, 3);
+}
+// Capitolo «Le serie nel tempo».
+{
+  const q = (...args) => quote('serie', ...args);
+  const half = (x) => Math.log2(x) / 2;
+  q(1 / (1 - 0.6 ** 2), 4);
+  for (const share of [0.2, 0.6]) {
+    q(half(1 / (1 - share ** 2)), 3);
+    q(half(2 / (1 + share)), 3);
+  }
+  const window = (100 ** 2 - 1) / 600;
+  q(window, 3);
+  q(half(window), 3);
+  // I due pesi di Yule: correlazioni, smorzamento, periodo e prezzo di un peso.
+  const [a, b] = [1.336, -0.65],
+    first = a / (1 - b);
+  q(first, 3);
+  q(a * first + b, 3);
+  q(Math.sqrt(-b), 3);
+  q((2 * Math.PI) / Math.acos(a / 2 / Math.sqrt(-b)), 2);
+  q(half(176), 2);
+  // La differenza frazionaria: covarianze dalla risposta all'impulso, esponente e misure equivalenti.
+  const d = 0.4,
+    echo = [1];
+  for (const k of range(100)) echo.push((echo[k] * (k + d)) / (k + 1 - d));
+  q(echo[1], 3);
+  q(echo[100], 3);
+  q(100 / (1 + 2 * sum(range(99).map((k) => (1 - (k + 1) / 100) * echo[k + 1]))), 1);
+  const small = 0.2,
+    answer = [1];
+  for (const k of range(400000)) answer.push((answer[k] * (k + small)) / (k + 1));
+  near(
+    sum(answer.slice(0, -1).map((v, i) => v * answer[i + 1])) / sum(answer.map((v) => v * v)),
+    small / (1 - small),
+    1e-3,
+  );
+  q(4 ** 5, 0, true);
+  for (const h of [1, 2, 3]) q(half(1 / (1 - 0.36 ** h)), 3);
+  q(1 / 1.36, 3);
+  q(1 / Math.sqrt(1.36), 3);
+  q(half(1.36), 3);
+  // Il gradino del Nilo.
+  const mean = (list) => sum(list) / list.length,
+    spread = (list) => mean(list.map((x) => (x - mean(list)) ** 2));
+  const parts = [nile.slice(0, 28), nile.slice(28)],
+    share = (0.28 * 0.72 * (mean(parts[0]) - mean(parts[1])) ** 2) / spread(nile);
+  q(100 * share, 0);
+  const flat = parts.flatMap((list) => list.map((x) => x - mean(list)));
+  for (const k of [1, 2, 3]) {
+    const own = sum(flat.slice(k).map((x, i) => x * flat[i])) / 100 / spread(flat);
+    q(own, 2);
+    q(own * (1 - share) + share, 2);
+  }
+  q(Math.log2(99), 1);
 }
 function factorial(n) {
   return n ? n * factorial(n - 1) : 1;

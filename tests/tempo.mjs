@@ -19,7 +19,12 @@ const log = Math.log2,
 const texts = {};
 for (const path of ['serie', 'catena', 'rotta'])
   texts[path] = ['it', 'en'].map((l) =>
-    readFileSync(`content/chapters/${path}/${l}.html`, 'utf8').replace(/<[^>]+>/g, ''),
+    (
+      readFileSync(`content/chapters/${path}/${l}.html`, 'utf8') +
+      readFileSync(`content/theory/${path}/${l}.md`, 'utf8')
+        .replaceAll('{,}', ',')
+        .replace(/-(?=\d)/g, '−')
+    ).replace(/<[^>]+>/g, ''),
   );
 function told(path, value, digits, tail = '') {
   const s = value

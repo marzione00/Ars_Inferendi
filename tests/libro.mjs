@@ -43,7 +43,8 @@ for (const [i, { path, title, labs, question }] of chapters.entries()) {
   for (const adjacent of [chapters[i - 1], chapters[i + 1]].filter(Boolean)) {
     assert.ok(html.includes('href="../' + adjacent.path + '/"'), adjacent.path);
   }
-  for (const depth of [2, 3]) assert.ok(html.includes('data-depth="' + depth + '"'));
+  // Il livello di lettura si sceglie soltanto dove vi sono riquadri da aprire.
+  assert.equal(html.includes('data-depth='), html.includes('id="depth"'), path);
   assert.ok(html.includes('href="../#libro"'));
   assert.ok(html.includes('creativecommons.org/licenses/by-nc-sa/4.0/'));
   const exercises = html.split('<div class="quiz"').slice(1);

@@ -65,14 +65,19 @@ ${sheet ? `  <link rel="stylesheet" href="${assets}${sheet}.css">\n` : ''}</head
 <div id="avance" aria-hidden="true"></div>
 <main class="page">`;
 }
-export const prefs = `<div class="prefs js">
+/** Il livello di lettura si offre soltanto dove vi sono riquadri da aprire. */
+export const prefs = (levels = true) => `<div class="prefs js">${
+  levels
+    ? `
         <label for="depth">${t('Livello di lettura', 'Reading level')}</label>
         <select id="depth">
           <option value="1">${t('Intuitivo', 'Intuitive')}</option>
           <option value="2" selected>${t('Matematico', 'Mathematical')}</option>
           <option value="3">${t('Avanzato', 'Advanced')}</option>
         </select>
-        <p id="depth-note"></p>
+        <p id="depth-note"></p>`
+    : ''
+}
         <button id="print">${t('Stampa la pagina', 'Print this page')}</button>
       </div>`;
 export const footer = `<footer class="signature"><div>

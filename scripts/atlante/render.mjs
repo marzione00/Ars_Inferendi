@@ -199,7 +199,7 @@ export function renderPage(volume, i, draw) {
  <summary>${t('In questa pagina', 'On this page')}</summary>
  <nav aria-label="${t('Indice', 'Contents')}">${sections.map(([key, text]) => `<a href="#${key}">${text}</a>`).join('\n')}</nav>
  </details>
- ${prefs}</aside>
+ ${prefs()}</aside>
  <article id="lettura">
  <noscript><p>${t('Le figure mostrano il risultato dell’esempio iniziale. Attiva JavaScript per cambiare i dati.', 'Figures show the result for the default example. Enable JavaScript to change the inputs.')}</p></noscript>
  ${machinePage ? machine(draw) : labs.map((id) => topic(id, path, draw)).join('\n')}

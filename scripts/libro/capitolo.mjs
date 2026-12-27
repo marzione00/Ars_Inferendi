@@ -41,7 +41,7 @@ function manuscript(folder, chapter, draw, still) {
       path + ' · direttiva ripetuta o non valida ' + slot,
     );
     seen.add(slot);
-    if (slot === 'preferenze') return prefs;
+    if (slot === 'preferenze') return prefs(text.includes('data-depth='));
     if (slot === 'teoria' && folder === 'chapters') return theorySection(path, lang);
     if (kind === 'figura') return draw(key);
     if (kind === 'nota' && labs.includes(key)) {
