@@ -265,18 +265,27 @@ function parse(tex) {
   }
   return sequence();
 }
-/** Una formula nel testo. Quando è lunga può andare a capo prima di un segno di relazione. */
-export function inline(tex) {
+/** Una formula lunga si divide prima dei segni di relazione, e nei tratti lunghi prima di un più. */
+function pieces(tex, enough) {
   const cuts = [0];
   let level = 0;
-  for (let i = 0; tex.length > 26 && i < tex.length; i++) {
+  for (let i = 0; tex.length > enough && i < tex.length; i++) {
     if ('({['.includes(tex[i])) level++;
     if (')}]'.includes(tex[i])) level--;
     if (!level && i > 6 && /^(?:=|<|>|\\(?:le|ge|ne|approx|to)(?![a-z]))/.test(tex.slice(i)))
       cuts.push(i);
+    if (!level && tex[i] === '+' && i > cuts.at(-1) + 24) cuts.push(i);
   }
-  return cuts.map((from, k) => `<math>${parse(tex.slice(from, cuts[k + 1]))}</math>`).join('<wbr>');
+  return cuts.map((from, k) => {
+    const piece = tex.slice(from, cuts[k + 1]);
+    return piece[0] === '+' ? '<mo form="infix">+</mo>' + parse(piece.slice(1)) : parse(piece);
+  });
 }
+/** Una formula nel testo. */
+export const inline = (tex) =>
+  pieces(tex, 26)
+    .map((piece) => `<math>${piece}</math>`)
+    .join('<wbr>');
 /** Una formula a sé. Più righe si allineano al segno &. */
 export function display(tex) {
   const rows = [],
@@ -298,11 +307,18 @@ export function display(tex) {
   }
   parts.push(tex.slice(start));
   rows.push(tex.slice(from));
-  // Formule affiancate: ciascuna va a capo da sé quando lo schermo è stretto.
-  if (rows.length === 1)
-    return parts.length === 1
+  // Formule affiancate o lunghe: le parti vanno a capo da sé quando lo schermo è stretto.
+  if (rows.length === 1) {
+    const broken = parts.map((part) => pieces(part, 44));
+    return broken.flat().length === 1
       ? `<math display="block">${parse(tex)}</math>`
-      : parts.map((part) => `<math displaystyle="true">${parse(part)}</math>`).join(' ');
+      : broken
+          .map(
+            (list) =>
+              `<span class="part">${list.map((piece) => `<math displaystyle="true">${piece}</math>`).join('<wbr>')}</span>`,
+          )
+          .join(' ');
+  }
   const row = (text) => {
     const cut = text.indexOf('&');
     assert.ok(cut >= 0, 'riga senza allineamento · ' + text);

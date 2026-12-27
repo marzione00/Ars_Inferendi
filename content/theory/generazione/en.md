@@ -104,7 +104,7 @@ The gradient describes the loss in the immediate neighbourhood of the point at w
 
 $$\Delta L \approx -\eta \left(\frac{\partial L}{\partial w}\right)^2 - \eta \left(\frac{\partial L}{\partial v}\right)^2.$$ {#previsione-lineare}
 
-For the hazy morning, with $\eta = 0.8$, the formula (@previsione-lineare) promises to pass from 1.582 to 1.209 bits. The loss measured after the correction is 1.244. The difference comes from the neglected terms, which grow with the square of the displacement, and from the fact that the slope of each weight was computed on the supposition that the other was still. With a rate ten times smaller the prediction would be much closer, and the path longer. The conditions under which every step really reduces the loss are discussed in the [fifth chapter](../apprendimento/#pendenza).
+For the hazy morning, with $\eta = 0.8$, the formula (@previsione-lineare) promises to pass from 1.582 to 1.209 bits. The loss measured after the correction is 1.244. The difference comes from the neglected terms, which grow with the square of the displacement, and from the fact that the slope of each weight was computed on the supposition that the other was still. With a rate ten times smaller the prediction would be much closer, and the path longer. The conditions under which every step really reduces the loss are discussed in the [fifth chapter](../apprendimento/#discesa-garantita).
 
 The slope of the first weight is proportional to $v$. As long as $v$ is negative the first weight decreases, and when $v$ changes sign the same formula makes it grow. In a network the direction of the correction of a weight depends on all those that follow it, and this mutual dependence distinguishes the training of several stages from that of one alone.
 

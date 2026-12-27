@@ -670,9 +670,12 @@ math {
   padding: 6px 0;
   text-align: center;
 }
-.equation .scroll > math:not([display]) {
+.equation .part {
+  margin: 0 0.55em;
+}
+.equation .part > math {
   display: inline-block math;
-  margin: 3px 0.55em;
+  margin: 3px 0;
 }
 .equation math {
   font-size: 1.14em;

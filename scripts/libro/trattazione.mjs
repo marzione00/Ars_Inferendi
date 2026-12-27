@@ -90,7 +90,10 @@ function compose(path, lang, source) {
             .map((item) => `<li>${prose(item)}</li>`)
             .join('')}</ul>`;
         if (/^\{\{figura:[a-z-]+\}\}$/.test(block)) return block;
-        return block.startsWith('<') ? prose(block) : `<p>${prose(block)}</p>`;
+        // Una parola breve non resta sola sull'ultima riga, come la copula prima di una formula.
+        return block.startsWith('<')
+          ? prose(block)
+          : `<p>${prose(block).replace(/ (\p{L}{1,2})$/u, '&nbsp;$1')}</p>`;
       })
       .join('\n        ');
   }

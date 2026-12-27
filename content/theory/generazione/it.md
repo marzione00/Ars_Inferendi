@@ -104,7 +104,7 @@ Il gradiente descrive la perdita nelle immediate vicinanze del punto in cui è s
 
 $$\Delta L \approx -\eta \left(\frac{\partial L}{\partial w}\right)^2 - \eta \left(\frac{\partial L}{\partial v}\right)^2.$$ {#previsione-lineare}
 
-Per la mattina velata, con $\eta = 0{,}8$, la (@previsione-lineare) promette di passare da 1,582 a 1,209 bit. La perdita misurata dopo la correzione è 1,244. Lo scarto proviene dai termini trascurati, che crescono con il quadrato dello spostamento, e dal fatto che la pendenza di ciascun peso è stata calcolata supponendo fermo l’altro. Con un tasso dieci volte minore la previsione sarebbe molto più vicina, e il cammino più lungo. Le condizioni sotto le quali ogni passo riduce davvero la perdita sono discusse nel [quinto capitolo](../apprendimento/#pendenza).
+Per la mattina velata, con $\eta = 0{,}8$, la (@previsione-lineare) promette di passare da 1,582 a 1,209 bit. La perdita misurata dopo la correzione è 1,244. Lo scarto proviene dai termini trascurati, che crescono con il quadrato dello spostamento, e dal fatto che la pendenza di ciascun peso è stata calcolata supponendo fermo l’altro. Con un tasso dieci volte minore la previsione sarebbe molto più vicina, e il cammino più lungo. Le condizioni sotto le quali ogni passo riduce davvero la perdita sono discusse nel [quinto capitolo](../apprendimento/#discesa-garantita).
 
 La pendenza del primo peso è proporzionale a $v$. Finché $v$ è negativo il primo peso diminuisce, e quando $v$ cambia segno la stessa formula lo fa crescere. In una rete il verso della correzione di un peso dipende da tutti quelli che lo seguono, e questa dipendenza reciproca distingue l’addestramento di più stadi da quello di uno solo.
 

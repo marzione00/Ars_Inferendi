@@ -800,6 +800,91 @@ const near = (a, b, tolerance = 1e-9) => assert.ok(Math.abs(a - b) <= tolerance,
   q(((3 - 25 / 3) ** 2 - 1) / (2 * width * Math.LN2), 2);
   q(100 * (1 - share[3]), 1);
 }
+// Capitolo «L'apprendimento».
+{
+  const q = (...args) => quote('apprendimento', ...args);
+  const [x, y] = [
+    [2, 4, 3, 1],
+    [6, 8, 5, 3],
+  ];
+  /** Minimi quadrati con le potenze da `low` a `high`, per eliminazione. */
+  const solve = (xs, ys, low, high) => {
+    const powers = range(high - low + 1).map((i) => i + low);
+    const rows = powers.map((i) => [
+      ...powers.map((j) => sum(xs.map((v) => v ** (i + j)))),
+      sum(xs.map((v, k) => v ** i * ys[k])),
+    ]);
+    for (const i of range(rows.length))
+      for (const j of range(rows.length))
+        if (i !== j) {
+          const ratio = rows[j][i] / rows[i][i];
+          rows[j] = rows[j].map((v, k) => v - ratio * rows[i][k]);
+        }
+    const weights = rows.map((row, i) => row.at(-1) / row[i]);
+    return (v) => sum(weights.map((w, i) => w * v ** powers[i]));
+  };
+  const squares = (rule) => sum(x.map((v, i) => (rule(v) - y[i]) ** 2));
+  q(squares(solve(x, y, 1, 1)), 3);
+  q(squares(solve(x, y, 0, 1)), 1);
+  q(
+    squares((v) => 1.8408 * v),
+    3,
+  );
+  // Convalida, escludendo una sera alla volta.
+  for (const [low, high, digits] of [
+    [1, 1, 2],
+    [0, 1, 2],
+    [0, 2, 1],
+  ])
+    q(
+      sum(
+        x.map((v, i) => {
+          const rest = (list) => list.filter((_, j) => j !== i);
+          return (solve(rest(x), rest(y), low, high)(v) - y[i]) ** 2;
+        }),
+      ),
+      digits,
+    );
+  // Curvature della valle.
+  const [large, small] = [1, -1].map((s) => 17 + s * Math.sqrt(17 ** 2 - 20));
+  q(large, 2);
+  q(small, 3);
+  q(large / small, 1);
+  q(Math.sqrt(100 * 0.055 * 0.945), 2);
+  q(Math.floor(100 * Math.sqrt(1.6)) / 100, 2);
+  const divergence = (p, r) => p * Math.log2(p / r) + (1 - p) * Math.log2((1 - p) / (1 - r));
+  q(divergence(0.8, 0.6), 3);
+  q(divergence(0.8, 0.99), 3);
+  q(1 / (4 * Math.LN2), 3);
+  q(8 * Math.LN2, 2);
+  // Regressione logistica sulle ottanta schede, con il metodo di Newton.
+  const sigmoid = (z) => 1 / (1 + Math.exp(-z)),
+    saved = [20, 18, 18, 16];
+  let [a, b] = [0, 0],
+    table;
+  for (const _ of range(40)) {
+    const p = saved.map((_, i) => sigmoid(a + b * (i + 1)));
+    const slope = [0, 1].map((k) => sum(p.map((v, i) => (20 * v - saved[i]) * (i + 1) ** k)));
+    table = [0, 1, 2].map((k) =>
+      sum(p.map((v) => 20 * v * (1 - v)).map((v, i) => v * (i + 1) ** k)),
+    );
+    const det = table[0] * table[2] - table[1] ** 2;
+    a -= (table[2] * slope[0] - table[1] * slope[1]) / det;
+    b -= (table[0] * slope[1] - table[1] * slope[0]) / det;
+  }
+  const det = table[0] * table[2] - table[1] ** 2,
+    width = Math.sqrt((table[2] - 10 * table[1] + 25 * table[0]) / det);
+  q(b, 3);
+  for (const i of range(4)) q(sigmoid(a + b * (i + 1)), 3);
+  q(Math.sqrt(table[0] / det), 3);
+  q(a + 5 * b, 3);
+  q(width, 3);
+  q(100 * sigmoid(a + 5 * b), 1);
+  q(100 * sigmoid(a + 5 * b - width), 0);
+  q(100 * sigmoid(a + 5 * b + width), 0);
+  q(Math.log2(squares(solve(x, y, 1, 1)) / 3.2) / 2, 3);
+  q(2 * Math.log2(squares(solve(x, y, 1, 1)) / 3.2), 3);
+}
 function factorial(n) {
   return n ? n * factorial(n - 1) : 1;
 }
