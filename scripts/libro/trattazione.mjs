@@ -1,5 +1,5 @@
-// La trattazione teorica di un capitolo: content/theory/<capitolo>/<lingua>.md. Ogni sezione porta l'id della
-// sezione del capitolo che la accoglie con la direttiva {{trattazione:id}}. La sintassi è un Markdown ridotto:
+// La trattazione teorica di un capitolo: content/theory/<capitolo>/<lingua>.md. Ogni sezione ha un
+// nome, di norma l'id della sezione del capitolo che la accoglie con la direttiva {{trattazione:nome}}. Sintassi:
 //   # sezione            ### Titolo            - voce di elenco            <table>…</table>
 //   $x$                  $$ … $$ {#nome}       formula, numerata se il testo la richiama con (@nome)
 //   :::proposizione{#nome} Titolo … :::        enunciato numerato, richiamato con [@nome]

@@ -48,7 +48,7 @@ function anatomy(path, lang) {
   const rest = source.replace(/\$\$[^$]+\$\$/g, '');
   const inline = [...rest.matchAll(/\$([^$]+)\$/g)].map((m) => neutral(m[1]));
   const prose = rest.replace(
-    /(?:§§?|esercizio|exercise|teorema|theorem) [\d.]+(?:(?:, | e | and |–)[\d.]*\d)*|\$[^$]+\$|\]\([^)]*\)|\{#[^}]*\}|\(@[^)]*\)|\[@[^\]]*\]/g,
+    /(?:§§?|esercizio|exercise|teorema|theorem|riquadro|box) [\d.]+(?:(?:, | e | and |–)[\d.]*\d)*|\$[^$]+\$|\]\([^)]*\)|\{#[^}]*\}|\(@[^)]*\)|\[@[^\]]*\]/g,
     ' ',
   );
   const numbers = [...prose.matchAll(/\d+(?:[.,]\d+)*/g)].map(([n]) =>
@@ -1264,6 +1264,85 @@ if (written.includes('informazione')) {
   q(Math.log2(30), 3);
   q(Math.log2(30 / 4), 3);
   q(H(0.4), 3);
+}
+// Agire per sapere: la guardiana, la messaggera, i conteggi.
+if (written.includes('curiosita')) {
+  const q = (...args) => quote('curiosita', ...args);
+  const H = (p) => (p % 1 ? -p * Math.log2(p) - (1 - p) * Math.log2(1 - p) : 0);
+  const D = (p, r) =>
+    [
+      [p, r],
+      [1 - p, 1 - r],
+    ].reduce((x, [a, b]) => x + (a && a * Math.log2(a / b)), 0);
+  // Credenza sull'umido dopo la lampada: distanza, complessità e spiegazione.
+  const miss = (p) => -p * Math.log2(3 / 4) - (1 - p) * Math.log2(1 / 4);
+  for (const p of [0, 0.3, 0.5, 0.75, 1]) near(D(p, 0.75) + 1, D(p, 0.5) + miss(p), 1e-12);
+  q(D(0.5, 0.75), 3);
+  q(1 + D(0.5, 0.75), 3);
+  q(D(1, 0.75), 3);
+  q(D(0.75, 0.5), 3);
+  q(miss(0.75), 3);
+  q(Math.log2(7), 3);
+  // Lettura e quaderno.
+  q(2 * 0.1 * 0.9, 2);
+  q(1 - H(0.1), 3);
+  q(1 - H(0.18), 3);
+  // Stanza: regime, avvicinamento e sorpresa media.
+  const damp = (r, days) => range(days).reduce((v) => v * (1 - r) + (1 - v) / 7, 0);
+  for (const [r, u] of [
+    [1 / 7, 1 / 2],
+    [4 / 7, 1 / 5],
+    [1, 1 / 8],
+  ]) {
+    near(damp(r, 400), u, 1e-12);
+    if (u !== 1 / 2) q(H(u), 3);
+    if (u !== 1 / 8) q(D(u, 1 / 8), 3);
+    q(H(u) + D(u, 1 / 8), 3);
+  }
+  assert.ok(1 / 2 - damp(1 / 7, 14) < 0.005);
+  q(Math.log2(8 / 7), 3);
+  // Preferenze e scelta della strada.
+  for (const w of [8, 1, 1 / 8]) q((100 * w) / 9.125, 1);
+  near((8 * 8) / 73, 8 / 9.125, 1e-12);
+  near(2 ** 4 / (2 ** 4 + 2 + 2), 0.8, 1e-12);
+  // Somma di rischio e ambiguità: due luoghi, osservazione certa o con due errori su cento.
+  for (const error of [0, 0.02]) {
+    const prefer = [0.7, 0.3],
+      see = [
+        [1 - error, error],
+        [error, 1 - error],
+      ],
+      out = [0, 1].map((o) => (see[0][o] + see[1][o]) / 2);
+    const info = 1 - H(error),
+      liked = out[0] * Math.log2(prefer[0]) + out[1] * Math.log2(prefer[1]);
+    near(-(info + liked), D(out[0], prefer[0]) + H(error), 1e-12);
+  }
+  for (const c of [0.5, 3, 7])
+    for (const b of [0.6, 0.74, 0.76, 0.9])
+      assert.equal(H(b) + c > H(b) + 2 * c * (2 * b - 1), b < 3 / 4);
+  q(1 - H(0.02), 3);
+  q(H(0.02), 3);
+  q(Math.log2(30), 3);
+  q(Math.log2(6), 3);
+  q(Math.log2(30) + 1, 3);
+  // Conteggi: viaggi a vuoto, memoria che si accorcia, novità.
+  const journeys = (n) => {
+    let k = 0;
+    while ((8 + n) / (16 + n + k) > 3 / 4) k++;
+    return k;
+  };
+  for (let n = 16; n < 100; n++) assert.equal(journeys(n), Math.ceil((n - 16) / 3));
+  q((32 - 16) / 3, 2);
+  assert.equal(Math.ceil(Math.log(4 / 3) / -Math.log(0.9)), 3);
+  near(1 / range(2000).reduce((x, i) => x + (0.1 * 0.9 ** i) ** 2, 0), 19, 1e-9);
+  const harmonic = (n) => range(n).reduce((x, i) => x + 1 / (i + 1), 0);
+  const novelty = (a, b) =>
+    H(a / (a + b)) -
+    [a, b].reduce((x, y) => x + (y / (a + b)) * (harmonic(a + b) - harmonic(y)), 0) / Math.LN2;
+  q(novelty(8, 8), 3);
+  q(novelty(24, 8), 3);
+  q(1 / (2 * 17 * Math.LN2), 3);
+  q(1 / (2 * 33 * Math.LN2), 3);
 }
 function factorial(n) {
   return n ? n * factorial(n - 1) : 1;

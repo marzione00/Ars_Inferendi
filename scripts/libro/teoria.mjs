@@ -27,10 +27,10 @@ function outline(path, lang) {
     section: inside(index),
   }));
   assert.equal(boxes.length, html.split('data-depth=').length - 1, path);
-  // Gli enunciati della trattazione precedono i riquadri di calcolo della stessa sezione.
+  // Gli enunciati della trattazione appartengono alla sezione del capitolo che li accoglie, prima dei riquadri.
   const statements = (treatise(path, lang)?.statements ?? []).map((statement) => ({
     ...statement,
-    section: heads.find((head) => head.id === statement.section),
+    section: inside(html.indexOf(`{{trattazione:${statement.section}}}`)),
   }));
   const rank = ({ section }) => heads.indexOf(section);
   boxes.unshift(...statements);

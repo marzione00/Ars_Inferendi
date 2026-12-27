@@ -48,13 +48,13 @@ One has $P(A ∣ R) = P(R ∣ A)$ if and only if $P(A) = P(R)$, when $A$ and $R$
 By (@condizionata) the two numbers have the same numerator, $P(A \cap R) > 0$, and the denominators $P(R)$ and $P(A)$.
 :::
 
-In the bench register the two fractions are 8/80 and 8/14. The first says how often the instrument errs in dry conditions, the second how often a click is due to an error. To confuse them is to suppose that the clicks are as many as the dry trials. The mistake is common in trials and in diagnoses, where the first fraction is known from the laboratory and the second is the one that matters.
+In the bench record the two fractions are 8/80 and 8/14. The first says how often the instrument errs in dry conditions, the second how often a signal is due to an error. To confuse them is to suppose that the signals are as many as the dry trials. The mistake is common in trials and in diagnoses, where the first fraction is known from the laboratory and the second is the one that matters.
 
 # regola
 
 ### Bayes’s rule
 
-:::teorema{#molte-ipotesi-divisore} Many hypotheses and a single divisor
+:::teorema{#molte-ipotesi-divisore} Many hypotheses and one divisor
 Let $h$ be the hypotheses of a finite list, which exclude one another and exhaust the possibilities, and $y$ a datum with $P(y) > 0$. Then
 
 $$P(h ∣ y) = \frac{P(h)\, P(y ∣ h)}{\sum_g P(g)\, P(y ∣ g)}.$$ {#bayes}
@@ -84,10 +84,10 @@ For two hypotheses it is convenient to write the rule with ratios. Dividing (@ba
 
 $$\frac{P(A ∣ y)}{P(B ∣ y)} = \frac{P(A)}{P(B)} \cdot \frac{P(y ∣ A)}{P(y ∣ B)}.$$ {#rapporti-bayes}
 
-The first factor depends on the place, the second on the instrument. The same relay, with the same click, supports opposite conclusions in two cities with different climates, and whoever carries a conclusion from one place to another must recalculate the first factor.
+The first factor depends on the place, the second on the instrument. The same relay, with the same signal, supports opposite conclusions in two cities with different climates, and whoever carries a conclusion from one place to another must recalculate the first factor.
 
 :::esempio{#proporzione-pareggio} The break-even proportion
-Let $a$ be the share of dry trials. The weights after the click are equal when $a \cdot \frac{1}{10} = (1 - a) \cdot \frac{3}{10}$, whence $a = 3/4$. Over two hundred trials, one hundred and fifty dry and fifty with rain, each group would give fifteen clicks on average.
+Let $a$ be the share of dry trials. The weights after the signal are equal when $a \cdot \frac{1}{10} = (1 - a) \cdot \frac{3}{10}$, whence $a = 3/4$. Over two hundred trials, one hundred and fifty dry and fifty with rain, each group would give fifteen signals on average.
 :::
 
 :::proposizione{#frequenza-rara} A rare phenomenon
@@ -98,7 +98,7 @@ If a phenomenon has frequency $f$ and an instrument signals it with probability 
 This is (@rapporti-bayes) with initial ratio $f/(1 - f)$ and likelihood ratio $s/e$. The product exceeds one under the stated condition.
 :::
 
-For a relay with $s = 0.3$ and $e = 0.1$ rain must occur more than once in four times. On Helion-9, where it rains one day in a hundred, a click is due to rain in 2.94% of cases. For rare phenomena the quality of an instrument is measured above all by its false alarms.
+For a relay with $s = 0.3$ and $e = 0.1$ rain must occur more than once in four times. On Helion-9, where it rains one day in a hundred, a signal is due to rain in 2.94% of cases. For rare phenomena the quality of an instrument is measured above all by its false alarms.
 
 # bit
 
@@ -121,10 +121,10 @@ The mean of $W(y)$ under $B$ is $\sum_y P(y ∣ B) \log_2 \left(P(y ∣ B)/P(y �
 On average the evidence points towards the truth, and it is difficult to be misled for long. In a single case a datum may lead away from the truth, and may even increase the uncertainty.
 
 :::esempio{#stessa-misura-bletchley} The same measure at Bletchley Park
-Turing and his colleagues added up the weights on a scale in base ten, whose unit was the deciban. A click of the relay is worth $10 \log_{10} 3 \approx 4.77$ decibans, that is $\log_2 3 \approx 1.585$ bits. Silence, which divides 9/10 by 7/10, weighs 0.363 bits in favour of dry weather, a little more than one deciban. The possible settings of Enigma were about eight million million. To single out one of them starting from equal probabilities took 129 decibans, almost 43 bits.
+Turing and his colleagues added up the weights on a scale in base ten, whose unit was the deciban. A signal of the relay is worth $10 \log_{10} 3 \approx 4.77$ decibans, that is $\log_2 3 \approx 1.585$ bits. Silence, which divides 9/10 by 7/10, weighs 0.363 bits in favour of dry weather, a little more than one deciban. The possible settings of Enigma were about eight million million. To single out one of them starting from equal probabilities took 129 decibans, almost 43 bits.
 :::
 
-:::proposizione{#guadagno-medio-risparmio} The mean gain as a saving in description
+:::proposizione{#guadagno-medio-risparmio} Mean gain as a saving in description length
 The mutual information between the state $X$ and the reading $Y$ is the mean, over the readings, of the divergence between the final and the initial distribution of the state,
 
 $$I(X; Y) = \sum_y P(y)\, G(y), \quad G(y) = \sum_x P(x ∣ y) \log_2 \frac{P(x ∣ y)}{P(x)}.$$ {#guadagno-lettura}
@@ -134,7 +134,7 @@ $$I(X; Y) = \sum_y P(y)\, G(y), \quad G(y) = \sum_x P(x ∣ y) \log_2 \frac{P(x 
 Multiplying by $P(y)$ and summing one finds $\sum_{x,y} P(x, y) \log_2 \left(P(x ∣ y)/P(x)\right)$, that is $H(X) - H(X ∣ Y)$.
 :::
 
-Formula (@guadagno-lettura) has a meaning in terms of codes. After reading $y$, whoever has to describe $x$ may go on paying $-\log_2 P(x)$ bits or adopt the updated cost. $G(y)$ is the mean saving, assessed on the cases that gave that reading, and it is never negative. For the click it is 0.1938 bits, for silence 0.0066, and with the weights 0.14 and 0.86 one recovers 0.0328 bits. The difference between the initial entropy and the entropy after the click compares two different populations instead, and may be negative.
+Formula (@guadagno-lettura) has a meaning in terms of codes. After reading $y$, whoever has to describe $x$ may go on paying $-\log_2 P(x)$ bits or adopt the updated cost. $G(y)$ is the mean saving, assessed on the cases that gave that reading, and it is never negative. For the signal it is 0.1938 bits, for silence 0.0066, and with the weights 0.14 and 0.86 one recovers 0.0328 bits. The difference between the initial entropy and the entropy after the signal compares two different populations instead, and may be negative.
 
 # equilibrio
 
@@ -166,16 +166,16 @@ $$F(q) = -\ln P(y) + \sum_x q(x) \ln \frac{q(x)}{P(x ∣ y)}.$$
 The last term is a divergence, non-negative and zero only between equal distributions.
 :::
 
-Quantity (@energia-libera-variazionale) is called the variational free energy. The theorem turns inference into a problem of minimisation, and when the sum in (@bayes) is too long to be carried out one may look for the minimum among distributions of a simple form ([MacKay, § 33.1]({{fonte:mackay}})). The value reached will be an upper bound for $-\ln P(y)$. It is the tool on which the [last chapter](../curiosita/#lettura) rests.
+Quantity (@energia-libera-variazionale) is called the variational free energy. The theorem turns inference into a problem of minimisation, and when the sum in (@bayes) is too long to be carried out one may look for the minimum among distributions of a simple form ([MacKay, § 33.1]({{fonte:mackay}})). The value reached will be an upper bound for $-\ln P(y)$. It is the tool on which the [last chapter](../curiosita/#umido) rests.
 
 # silenzi
 
 ### The probability of what has been reported
 
-The likelihood to be used is the probability of the whole of the news received, in the form in which it was collected. For an instrument that stops at the first click, on day $t$, the news is made up of $t - 1$ silences and of one click.
+The likelihood to be used is the probability of the whole of the news received, in the form in which it was collected. For an instrument that stops at the first signal, on day $t$, the news is made up of $t - 1$ silences and of one signal.
 
-:::proposizione{#verosimiglianza-primo-scatto} The first click
-Let it have rained only on day $D$, and let the instrument click with probability $s$ in the rain and $e$ in dry weather, independently on the various days. The probability that the first click occurs on day $t$ is
+:::proposizione{#verosimiglianza-primo-scatto} The first signal
+Let it have rained only on day $D$, and let the instrument signal with probability $s$ in the rain and $e$ in dry weather, independently on the various days. The probability that the first signal occurs on day $t$ is
 
 $$(1 - e)^{t-2} (1 - s)\, e, \quad (1 - e)^{t-1} s, \quad (1 - e)^{t-1} e$$ {#tre-casi}
 
@@ -183,7 +183,7 @@ according to whether $D$ is less than $t$, equal to $t$ or greater.
 :::
 
 :::dimostrazione
-The probabilities of the outcomes of the first $t$ days are multiplied. In the first case one of the silences took place in the rain and the click is a false alarm. In the second all the silences are in dry weather. In the third the day of rain follows the stop and leaves no trace.
+The probabilities of the outcomes of the first $t$ days are multiplied. In the first case one of the silences took place in the rain and the signal is a false alarm. In the second all the silences are in dry weather. In the third the day of rain follows the stop and leaves no trace.
 :::
 
 With $t = 12$ the (@tre-casi) are to one another as 7, 27 and 9. Counting the dates gives the divisor $11 \cdot 7 + 27 + 18 \cdot 9 = 266$, the probability $27/266$, about 10.15%, for day twelve and $104/266$, about 39.10%, for rain that fell by that day.
@@ -193,10 +193,10 @@ If the decision to break off the trials depends only on the outcomes already obs
 :::
 
 :::dimostrazione
-The probability of the register is the product of the probabilities of the outcomes, given the hypothesis and the earlier outcomes, and of the probabilities of going on or of stopping. The latter, by assumption, depend on the outcomes and not on the hypothesis, and in Bayes’s rule they cancel.
+The probability of the record is the product of the probabilities of the outcomes, given the hypothesis and the earlier outcomes, and of the probabilities of going on or of stopping. The latter, by assumption, depend on the outcomes and not on the hypothesis, and in Bayes’s rule they cancel.
 :::
 
-:::esempio{#conto-trascura-silenzi} The calculation that neglects the silences
+:::esempio{#conto-trascura-silenzi} What happens if the silences are omitted
 An instrument rearmed every morning, of which only the positive reading of the 12 had been preserved, would give weight three to day 12 and one to each of the other twenty-nine days. The share in favour of opening would rise to $(11 + 3)/(29 + 3)$, that is to 43.75%. It is the right calculation for another experiment.
 :::
 
@@ -212,7 +212,7 @@ Two quantities $X$ and $S$ are independent given $O$ when $P(s ∣ o, x) = P(s �
 
 A directed graph expresses a set of statements of this kind. Each quantity has as incoming arrows those on which it depends directly, and the joint law is the product of the probabilities of each given its own origins. For the weather, the umbrella and the signal $P(x, o, s) = P(x)\, P(o ∣ x)\, P(s ∣ o)$. The saving is already visible with three two-valued quantities, for which the complete table would have seven free numbers and the three factors have five.
 
-:::teorema{#messaggio-percorre-albero} The message that runs through a tree
+:::teorema{#messaggio-percorre-albero} A message on a tree
 If the graph of the dependences is a tree, the probability of a node given the observed values is obtained by multiplying its initial probability by the messages of the branches. The message of a branch that begins at $o$ towards the node $x$ is
 
 $$m(x) = \sum_o P(o ∣ x)\, g(o),$$ {#messaggio}
@@ -224,7 +224,7 @@ where $g(o)$ is the product of the messages that $o$ receives from its own branc
 Given $x$, the branches are independent, because between two of them there is no other connection. The probability of all the observations given $x$ is therefore the product of the probabilities of the observations of each branch. For a branch that begins at $o$ one sums over the values of $o$, and given $o$ the reasoning is repeated on its branches, as far as the leaves.
 :::
 
-This is the sum–product algorithm ([MacKay, §§ 16.2 and 26.2]({{fonte:mackay}})). Each sum concerns a single variable, whereas the complete list would grow exponentially with the number of nodes. For the footbridge (@messaggio) gives $0.8 \cdot 0.9 + 0.2 \cdot 0.1 = 0.74$ with rain and $0.1 \cdot 0.9 + 0.9 \cdot 0.1 = 0.18$ in dry weather. On a graph with cycles a message may come back along another branch, the branches are no longer independent and the guarantee of exactness fails.
+This is the sum–product algorithm ([MacKay, §§ 16.2 and 26.2]({{fonte:mackay}})). Each sum concerns a single variable, whereas the complete list would grow exponentially with the number of nodes. For the walkway (@messaggio) gives $0.8 \cdot 0.9 + 0.2 \cdot 0.1 = 0.74$ with rain and $0.1 \cdot 0.9 + 0.9 \cdot 0.1 = 0.18$ in dry weather. On a graph with cycles a message may come back along another branch, the branches are no longer independent and the guarantee of exactness fails.
 
 A faithful copy $C$ of a document $F$ depends only on $F$. The factor $P(C ∣ D, F)$ does not contain the date, and the weights remain unchanged. A second clue is worth what it adds to the first, and to count it as independent when it is not amounts to using the same evidence twice.
 
@@ -240,7 +240,7 @@ Let $p$ be the probability that it has already rained, $c$ the cost of opening t
 Opening costs $c (1 - p)$ on average, waiting $d p$. The first quantity is smaller when $p (c + d) > c$.
 :::
 
-For equal costs the threshold is one half, for harm to the basin twice that to the greenhouses it is two thirds. Bringing the two testimonies together, the weights of the dates become $27 \cdot 74$ for day twelve and $18$ times the previous weight for the others, the divisor 6,300 and the probability $3384/6300$, about 53.71%, which lies between the two thresholds. It is possible to agree on every probability and to decide differently.
+For equal costs the threshold is one half, for harm to the reservoir twice that to the glasshouses it is two thirds. Bringing the two testimonies together, the weights of the dates become $27 \cdot 74$ for day twelve and $18$ times the previous weight for the others, the divisor 6,300 and the probability $3384/6300$, about 53.71%, which lies between the two thresholds. It is possible to agree on every probability and to decide differently.
 
 :::teorema{#informazione-gratuita} A free observation does no harm
 If before deciding one can observe another quantity $Y$ without expense, the least mean cost does not increase.
@@ -257,7 +257,7 @@ The advantage is zero when no outcome would change the decision. An observation 
 ### An uncertain calibration
 
 :::teorema{#rapporto-due-aree} The density of the calibration
-If the probability $p$ of a click is initially uniform, after $k$ clicks in $n$ trials its density is
+If the probability $p$ of a signal is initially uniform, after $k$ signals in $n$ trials its density is
 
 $$f(p ∣ k, n) = \frac{(n + 1)!}{k!\,(n - k)!}\, p^k (1 - p)^{n - k}.$$ {#densita-taratura}
 
@@ -265,19 +265,19 @@ Its mean is $(k + 1)/(n + 2)$ and its variance $m (1 - m)/(n + 3)$, where $m$ is
 :::
 
 :::dimostrazione
-Given $p$, the probability of a register with $k$ clicks in an assigned order is $p^k (1 - p)^{n - k}$. By [@tavolo-bayes] its integral, multiplied by the number $\binom{n}{k}$ of orders, is $1/(n + 1)$, and this fixes the constant. The mean is the probability of the next click, that is (@successione). The mean of $p^2$ is the probability of two further clicks, $\frac{k + 1}{n + 2} \cdot \frac{k + 2}{n + 3}$, and subtracting the square of the mean gives the variance.
+Given $p$, the probability of a record with $k$ signals in an assigned order is $p^k (1 - p)^{n - k}$. By [@tavolo-bayes] its integral, multiplied by the number $\binom{n}{k}$ of orders, is $1/(n + 1)$, and this fixes the constant. The mean is the probability of the next signal, that is (@successione). The mean of $p^2$ is the probability of two further signals, $\frac{k + 1}{n + 2} \cdot \frac{k + 2}{n + 3}$, and subtracting the square of the mean gives the variance.
 :::
 
-For the three throws of the second ball the density is $12\, p^2 (1 - p)$. The density preserves what the frequency loses, that is the experience on which it rests. With six clicks in twenty the mean is 7/22, about 0.318, with a typical deviation of 0.097. With six thousand in twenty thousand the mean is 0.300 and the deviation 0.0032.
+For the three throws of the second ball the density is $12\, p^2 (1 - p)$. The density preserves what the frequency loses, that is the experience on which it rests. With six signals in twenty the mean is 7/22, about 0.318, with a typical deviation of 0.097. With six thousand in twenty thousand the mean is 0.300 and the deviation 0.0032.
 
 As $n$ grows (@densita-taratura) narrows around the observed frequency, and the initial choice loses importance. With few trials it keeps it.
 
 :::proposizione{#parametri-comuni} A parameter common to several trials
-If the calibration is uncertain, the outcomes of successive trials are not independent. The probability of two clicks is the mean of $p^2$, which exceeds the square of the mean of $p$ by an amount equal to the variance of $p$.
+If the calibration is uncertain, the outcomes of successive trials are not independent. The probability of two signals is the mean of $p^2$, which exceeds the square of the mean of $p$ by an amount equal to the variance of $p$.
 :::
 
 :::dimostrazione
-Given $p$ the probability of two clicks is $p^2$. Averaging over the distribution of $p$ gives $\mathbb{E}[p^2] = (\mathbb{E}[p])^2 + \Var p$.
+Given $p$ the probability of two signals is $p^2$. Averaging over the distribution of $p$ gives $\mathbb{E}[p^2] = (\mathbb{E}[p])^2 + \Var p$.
 :::
 
 The connection between the trials is neglected when $p$ is replaced by its mean in each factor. The evidence then appears stronger than it is.
@@ -298,8 +298,8 @@ and no other rule errs less.
 For each observation $k$ one of the two laws must be chosen, and the joint probability of the observation and of the error is half of the probability assigned to $k$ by the law that is rejected. By choosing the larger one rejects the smaller.
 :::
 
-:::esempio{#conto-registro-senza} The calculation for a register without clicks
-Under the first calibration silence has probability 0.99, under the second 0.94. For a hundred consecutive silences one has $0.99^{100} \approx 0.3660$ and $0.94^{100} \approx 0.0021$, and the empty register speaks in favour of 1%. Summing (@altezze-comuni) over all the counts one finds 6.80% for the first relay and 30.78% for the second, with calibrations at 45% and at 50%.
+:::esempio{#conto-registro-senza} A record without a single signal
+Under the first calibration silence has probability 0.99, under the second 0.94. For a hundred consecutive silences one has $0.99^{100} \approx 0.3660$ and $0.94^{100} \approx 0.0021$, and the empty record speaks in favour of 1%. Summing (@altezze-comuni) over all the counts one finds 6.80% for the first relay and 30.78% for the second, with calibrations at 45% and at 50%.
 :::
 
 ### Fisher information
@@ -310,7 +310,7 @@ For a family of laws $P_\theta$ that depends smoothly on $\theta$, the Fisher in
 $$J(\theta) = \mathbb{E}\left[\left(\frac{\partial}{\partial \theta} \ln P_\theta(X)\right)^2\right].$$ {#fisher}
 :::
 
-For a relay with probability $p$ the derivative is $1/p$ at a click and $-1/(1 - p)$ at a silence, and $J(p) = 1/p + 1/(1 - p) = 1/(p(1 - p))$. For $n$ independent trials the informations add up, because the derivatives have zero mean and are independent. Quantity (@fisher) measures the sensitivity of the law to small changes of the parameter, and limits the precision of any estimate.
+For a relay with probability $p$ the derivative is $1/p$ at a signal and $-1/(1 - p)$ at a silence, and $J(p) = 1/p + 1/(1 - p) = 1/(p(1 - p))$. For $n$ independent trials the informations add up, because the derivatives have zero mean and are independent. Quantity (@fisher) measures the sensitivity of the law to small changes of the parameter, and limits the precision of any estimate.
 
 :::teorema{#limite-cramer-rao} Cramér–Rao bound
 If an estimate $T(X)$ has mean $\theta$ for every value of $\theta$, its variance is not less than $1/J(\theta)$.
@@ -320,11 +320,11 @@ If an estimate $T(X)$ has mean $\theta$ for every value of $\theta$, its varianc
 Let $V$ be the derivative of the logarithm of the probability. Differentiating with respect to $\theta$ the equalities $\sum_x P_\theta(x) = 1$ and $\sum_x P_\theta(x)\, T(x) = \theta$ one obtains $\mathbb{E}[V] = 0$ and $\mathbb{E}[V T] = 1$. The covariance between $V$ and $T$ is therefore one. Its square does not exceed the product of the variances, $J(\theta)\, \Var T$.
 :::
 
-For the relay the frequency of clicks in $n$ trials has variance $p(1 - p)/n$, equal to the bound. No estimate free of systematic error can do better.
+For the relay the frequency of signals in $n$ trials has variance $p(1 - p)/n$, equal to the bound. No estimate free of systematic error can do better.
 
 ### A distance between laws
 
-:::teorema{#incidono-tacche} How the notches are cut
+:::teorema{#incidono-tacche} Marking out the scale
 Let a displacement $d\theta$ be assigned the length $\sqrt{J(\theta)}\, |d\theta|$. The length of a path does not depend on the parameter chosen to describe the laws. For the relay the distance between two calibrations is
 
 $$d(p, q) = 2\, |\arcsin \sqrt{q} - \arcsin \sqrt{p}|,$$ {#distanza-rele}
@@ -338,7 +338,7 @@ If $\theta$ is a function of another parameter $\eta$, the derivative with respe
 
 A probability of 25% corresponds to an angle of 30 degrees, one of 50% to 45, and between the two the distance is $\pi/6 \approx 0.524$. Formula (@distanza-rele) gives 0.295 between 1% and 6% and 0.100 between 45% and 50%.
 
-:::teorema{#informazione-fisher-costo} From Fisher information to the cost in bits
+:::teorema{#informazione-fisher-costo} From Fisher information to a cost in bits
 For two neighbouring laws of the same family
 
 $$D(P_\theta \,\|\, P_{\theta + h}) = \frac{J(\theta)\, h^2}{2 \ln 2} + \text{terms negligible with respect to}\; h^2.$$ {#divergenza-locale}
@@ -361,7 +361,7 @@ where $P$ is the true law and $Q$ the other.
 :::
 
 :::dimostrazione
-To err means to stop with a register that favours the false calibration by a factor of at least $2^b$, and [@prova-attesa], applied to the whole register, gives a probability of at most $2^{-b}$. As for the equality, $S$ is the sum of the weights of the trials carried out. Trial $i$ is carried out only if the earlier outcomes have not already decided, and the decision to carry it out is independent of its outcome. Its mean contribution is therefore $D(P \,\|\, Q)$ multiplied by the probability of carrying it out, and the sum of these probabilities is $\mathbb{E}[N]$.
+To err means to stop with a record that favours the false calibration by a factor of at least $2^b$, and [@prova-attesa], applied to the whole record, gives a probability of at most $2^{-b}$. As for the equality, $S$ is the sum of the weights of the trials carried out. Trial $i$ is carried out only if the earlier outcomes have not already decided, and the decision to carry it out is independent of its outcome. Its mean contribution is therefore $D(P \,\|\, Q)$ multiplied by the probability of carrying it out, and the sum of these probabilities is $\mathbb{E}[N]$.
 :::
 
-This is the method set out by Abraham Wald in 1945 ([Polyanskiy and Wu, § 16.3]({{fonte:polyanskiyWu}})). With $b = \log_2 19 \approx 4.25$ the error is below 5.3%. With the first relay a click moves the account by 2.585 bits towards 6%, a silence by 0.075 towards 1%, and if the relay is always silent the test closes at the fifty-seventh silence. On average 69 trials are needed for the first relay and 539 for the second, with 3.9% and 4.8% of errors, whereas with a number fixed in advance 144 and 1,106 would be needed in order not to err more often. Formula (@identita-wald) explains the disproportion by the two divergences. For the screw at 1% one has $83.2 \cdot 0.0482 \approx 4.01$, for the one at 45% $539.6 \cdot 0.00723 \approx 3.90$, values below 4.25 because some registers close in favour of the wrong calibration.
+This is the method set out by Abraham Wald in 1945 ([Polyanskiy and Wu, § 16.3]({{fonte:polyanskiyWu}})). With $b = \log_2 19 \approx 4.25$ the error is below 5.3%. With the first relay a signal moves the account by 2.585 bits towards 6%, a silence by 0.075 towards 1%, and if the relay is always silent the test closes at the fifty-seventh silence. On average 69 trials are needed for the first relay and 539 for the second, with 3.9% and 4.8% of errors, whereas with a number fixed in advance 144 and 1,106 would be needed in order not to err more often. Formula (@identita-wald) explains the disproportion by the two divergences. For the screw at 1% one has $83.2 \cdot 0.0482 \approx 4.01$, for the one at 45% $539.6 \cdot 0.00723 \approx 3.90$, values below 4.25 because some records close in favour of the wrong calibration.

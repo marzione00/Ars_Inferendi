@@ -36,7 +36,7 @@ $$P(w_1, \ldots, w_T) = \prod_{t=1}^{T} P(w_t ∣ w_{t-n+1}, \ldots, w_{t-1}),$$
 where the positions before the first are filled with a sign for the beginning.
 :::
 
-It is a [Markov chain](../compressione/#memoria) with a memory of $n - 1$ words. If $N(c, w)$ counts how many times the word $w$ follows the context $c$ and $N(c)$ how many times the context appears, the logarithm of the probability of the register is $\sum_{c,w} N(c,w) \ln P(w ∣ c)$. For each context the sum is greatest, by [Gibbs’s inequality](../informazione/#disuguaglianza-gibbs-limite), when
+It is a [Markov chain](../compressione/#memoria) with a memory of $n - 1$ words. If $N(c, w)$ counts how many times the word $w$ follows the context $c$ and $N(c)$ how many times the context appears, the logarithm of the probability of the register is $\sum_{c,w} N(c,w) \ln P(w ∣ c)$. For each context the sum is greatest, by [Gibbs’ inequality](../informazione/#disuguaglianza-gibbs-limite), when
 
 $$\hat{P}(w ∣ c) = \frac{N(c, w)}{N(c)}.$$ {#frequenze}
 

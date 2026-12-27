@@ -166,7 +166,7 @@ $$F(q) = -\ln P(y) + \sum_x q(x) \ln \frac{q(x)}{P(x ∣ y)}.$$
 L’ultimo termine è una divergenza, non negativa e nulla soltanto fra distribuzioni uguali.
 :::
 
-La (@energia-libera-variazionale) si chiama energia libera variazionale. Il teorema trasforma l’inferenza in un problema di minimo, e quando la somma nella (@bayes) è troppo lunga per essere eseguita si può cercare il minimo fra distribuzioni di forma semplice ([MacKay, § 33.1]({{fonte:mackay}})). Il valore raggiunto sarà un limite superiore per $-\ln P(y)$. È lo strumento sul quale si regge l’[ultimo capitolo](../curiosita/#lettura).
+La (@energia-libera-variazionale) si chiama energia libera variazionale. Il teorema trasforma l’inferenza in un problema di minimo, e quando la somma nella (@bayes) è troppo lunga per essere eseguita si può cercare il minimo fra distribuzioni di forma semplice ([MacKay, § 33.1]({{fonte:mackay}})). Il valore raggiunto sarà un limite superiore per $-\ln P(y)$. È lo strumento sul quale si regge l’[ultimo capitolo](../curiosita/#umido).
 
 # silenzi
 

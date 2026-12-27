@@ -31,7 +31,7 @@ Let $X$ be the question and $Y$ the correct answer, drawn from a distribution $P
 :::
 
 :::dimostrazione
-By [Gibbs’s inequality](../informazione/#disuguaglianza-gibbs-limite) the mean cost of a fixed distribution $q(y)$ is smallest when $q$ is the marginal distribution of $Y$, and is then $H(Y)$. Applying the same inequality to each question one obtains $H(Y ∣ X)$. The difference is the [mutual information](../informazione/#informazione-mutua-capacita).
+By [Gibbs’ inequality](../informazione/#disuguaglianza-gibbs-limite) the mean cost of a fixed distribution $q(y)$ is smallest when $q$ is the marginal distribution of $Y$, and is then $H(Y)$. Applying the same inequality to each question one obtains $H(Y ∣ X)$. The difference is the [mutual information](../informazione/#informazione-mutua-capacita).
 :::
 
 In the laboratory the model is reduced to a single weight, common to the two days. The answers are equiprobable and determined by the question, so that $H(Y) = 1$, $H(Y ∣ X) = 0$ and the mutual information is one bit. No value of the weight can take the mean cost of the two days below one bit, and the five corrections made on Tuesday alone increase it: from 1 bit each one passes to 0.351 and 2.212, with a mean of 1.281. It is the most elementary form of forgetting, by which partial training makes the model worse in the cases that it does not include.
@@ -182,7 +182,7 @@ The four separate judgements have a second function. An overall mark is a combin
 
 ### A mark for probabilities
 
-When the machine declares a probability, besides the answer, the mark must encourage it to declare the one that it believes to be true. The cost $-\log_2 q(y)$ possesses this property, because by Gibbs’s inequality its mean value is smallest when $q$ coincides with the distribution according to which the answer occurs. A rule of this kind is called **proper** ([Murphy I, § 5.1.6]({{fonte:murphy1}})). The count of exact answers lacks it: it rewards in the same way whoever declares 0.51 and whoever declares 0.99.
+When the machine declares a probability, besides the answer, the mark must encourage it to declare the one that it believes to be true. The cost $-\log_2 q(y)$ possesses this property, because by Gibbs’ inequality its mean value is smallest when $q$ coincides with the distribution according to which the answer occurs. A rule of this kind is called **proper** ([Murphy I, § 5.1.6]({{fonte:murphy1}})). The count of exact answers lacks it: it rewards in the same way whoever declares 0.51 and whoever declares 0.99.
 
 # soglia
 

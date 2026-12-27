@@ -103,7 +103,7 @@ Let $p_j = e^{s_j}/Z$ denote the softmax, for which $s_j = \ln p_j + \ln Z$. Sub
 
 $$F(a) = \ln Z - \sum_j a_j \ln \frac{a_j}{p_j}.$$
 
-The last sum is the Kullback–Leibler divergence between $a$ and $p$. By [Gibbs’s inequality](../informazione/#disuguaglianza-gibbs-limite) it is positive when $a$ differs from $p$ and vanishes when the two distributions coincide.
+The last sum is the Kullback–Leibler divergence between $a$ and $p$. By [Gibbs’ inequality](../informazione/#disuguaglianza-gibbs-limite) it is positive when $a$ differs from $p$ and vanishes when the two distributions coincide.
 :::
 
 The result is the one that in statistical physics characterises equilibrium as a minimum of the free energy, with the scores, changed in sign, in place of the energies ([MacKay, § 33.1]({{fonte:mackay}})), and it is a particular case of the variational formula of Donsker and Varadhan ([Polyanskiy and Wu, § 4.3]({{fonte:polyanskiyWu}})). The first term of (@compromesso) grows if the weight gathers on the sheets with the highest score, the second if it spreads over all of them. Multiplying the scores by a constant $\beta$ amounts to dividing the importance of the entropy by $\beta$: as $\beta$ grows the mean tends to the choice of the best sheet alone, and for $\beta = 0$ all the sheets receive the same weight. The divisor $\sqrt{d}$ acts on this ratio.
