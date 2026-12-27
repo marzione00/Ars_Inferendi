@@ -50,12 +50,12 @@ La prima riga contiene la descrizione in un elemento `meta`. Seguono la copertin
 
 ## Trattazione teorica
 
-Il file di un capitolo è diviso in sezioni. Una riga `# riga` apre quella che il manoscritto accoglie con `{{trattazione:riga}}`. `scripts/libro/trattazione.mjs` compone il testo e assegna i numeri, `scripts/libro/formule.mjs` traduce le formule in MathML. Un comando sconosciuto, un richiamo senza destinazione o una formula con un nome che nessuno richiama interrompono la compilazione.
+Il file di un capitolo è diviso in sezioni. Una riga `# riga` apre quella che il manoscritto accoglie con `{{trattazione:riga}}`. `scripts/libro/trattazione.mjs` compone il testo e assegna i numeri, `scripts/libro/formule.mjs` traduce le formule in MathML. Un comando sconosciuto o un richiamo senza destinazione interrompono la compilazione.
 
 | Scrittura | Effetto |
 | --- | --- |
 | `$x_i$` | Formula nel testo |
-| `$$ … $$ {#nome}` | Formula numerata, richiamata con `(@nome)`. Più righe si separano con `\\` e si allineano con `&` |
+| `$$ … $$ {#nome}` | Formula a sé. Riceve un numero se il testo la richiama con `(@nome)`. Più righe si separano con `\\` e si allineano con `&` |
 | `:::proposizione{#nome} Titolo` … `:::` | Enunciato numerato, richiamato con `[@nome]`. Sono ammessi anche `definizione`, `teorema` ed `esempio` |
 | `:::dimostrazione` … `:::` | Dimostrazione, chiusa dal segno ∎ |
 | `0{,}841` | Decimale italiano. L’edizione inglese scrive `0.841` |

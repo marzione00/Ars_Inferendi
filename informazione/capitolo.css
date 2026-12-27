@@ -659,6 +659,11 @@ math {
   overflow-x: auto;
   overflow-y: hidden;
   padding: 6px 0;
+  text-align: center;
+}
+.equation .scroll > math:not([display]) {
+  display: inline-block math;
+  margin: 3px 0.55em;
 }
 .equation math {
   font-size: 1.14em;

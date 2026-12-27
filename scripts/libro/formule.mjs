@@ -264,9 +264,11 @@ function parse(tex) {
 export const inline = (tex) => `<math>${parse(tex)}</math>`;
 /** Una formula a sé. Più righe si allineano al segno &. */
 export function display(tex) {
-  const rows = [];
+  const rows = [],
+    parts = [];
   let level = 0,
-    from = 0;
+    from = 0,
+    start = 0;
   for (let i = 0; i < tex.length; i++) {
     if (tex[i] === '{') level++;
     if (tex[i] === '}') level--;
@@ -274,9 +276,18 @@ export function display(tex) {
       rows.push(tex.slice(from, i));
       from = i += 2;
     }
+    if (!level && tex.startsWith('\\quad', i)) {
+      parts.push(tex.slice(start, i));
+      start = i + 5;
+    }
   }
+  parts.push(tex.slice(start));
   rows.push(tex.slice(from));
-  if (rows.length === 1) return `<math display="block">${parse(tex)}</math>`;
+  // Formule affiancate: ciascuna va a capo da sé quando lo schermo è stretto.
+  if (rows.length === 1)
+    return parts.length === 1
+      ? `<math display="block">${parse(tex)}</math>`
+      : parts.map((part) => `<math displaystyle="true">${parse(part)}</math>`).join(' ');
   const row = (text) => {
     const cut = text.indexOf('&');
     assert.ok(cut >= 0, 'riga senza allineamento · ' + text);

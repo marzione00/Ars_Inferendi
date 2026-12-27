@@ -44,6 +44,7 @@
         <p>Uno degli esempi era uno spoglio di giornali americani. Conteneva 43.989 parole, contando anche le ripetizioni, e 6.001 voci diverse. Quasi la metà delle voci, 2.976, vi si trovava una volta sola. Dopo quarantamila parole il vocabolario era ancora aperto.</p>
         {{figura:rango}}
         <p>Il <a href="../generazione/#contesto">registro dei dispacci serali</a> aveva lo stesso aspetto. Poche parole tornavano ogni sera, moltissime una volta l’anno. Il direttore desiderava che una macchina prevedesse la parola seguente, perché una parola prevista costa poche cifre. Il contabile cominciò da un caso che si potesse controllare a mano.</p>
+        {{trattazione:lettura}}
       </section>
       <section id="laboratorio">
         <h2>Quattro dispacci</h2>
@@ -58,6 +59,7 @@
         <p>Una raccolta di testi da studiare si chiama <strong>corpus</strong>. Questo contiene venti parole e dieci voci diverse, che ne formano il <strong>vocabolario</strong>. La previsione più povera ignora ciò che precede. Fra venti parole «abbaia» compare una volta, e in qualunque punto della frase le si assegna 1/20. Il modello si chiama unigramma.</p>
         <p>Se si è appena letto «vicino» restano quattro seguiti, ciascuno osservato una volta, e la probabilità sale a 1/4. Aggiungendo «del» non si guadagna nulla, perché nel corpus «vicino» è sempre preceduto da «del». La terza parola a ritroso è «cane» oppure «cani», e dimezza le possibilità. È la <a href="../generazione/#contesto">memoria</a> dei taccuini, misurata in parole. Un gruppo di <i>n</i> parole consecutive si chiama <strong>n-gramma</strong>. Un modello a trigrammi ne legge due e prevede la terza.</p>
         {{figura:seguiti}}
+        {{trattazione:laboratorio}}
         <p class="prompt">Conta quanti seguiti restano se diventa visibile «cane». Allarga poi il contesto da zero a tre parole e cerca il primo passaggio in cui «abbaiano» scompare.</p>
         <figure class="panel lab" data-lesson="ngrammi">
           <div class="strip">La finestra sul testo <span class="position"></span></div>
@@ -74,11 +76,6 @@
             <tr><th scope="row">cane del vicino</th><td>1/2</td><td>1</td></tr>
             </tbody></table></div>
           <p>La terza parola fa risparmiare un bit. Il secondo bit resta da pagare. Sapere che si parla di un cane solo non dice se dorma.</p>
-        </details>
-        <details id="informazione-portata-soggetto" data-depth="3"><summary>L’informazione portata dal soggetto</summary>
-          <p>Si estragga a caso una delle quattro righe e si indichi con <i>S</i> il soggetto e con <i>V</i> il verbo. Prima di leggere il soggetto i verbi equiprobabili sono quattro, dopo sono due.</p>
-          <div class="eq">I(V; S) = H(V) − H(V ∣ S) = 2 − 1 = 1</div>
-          <p>La simmetria del corpus fa coincidere il risparmio di ogni riga con quello medio, un bit. In generale una singola parola di contesto può anche rendere più sorprendente quella che segue. È la media, calcolata con le probabilità vere, a non essere mai negativa.</p>
         </details>
       </section>
       <section id="riserva">
@@ -103,11 +100,13 @@
             </tbody></table></div>
           <p>Ogni voce rara cede una parte del proprio conteggio, ed è così che si costituisce la riserva. Nei quattro dispacci la formula fallisce. Le voci viste una volta e quelle viste due volte sono quattro e quattro, e il conteggio corretto delle prime salirebbe a 2. Good raccomandava di regolarizzare la successione dei conteggi prima di servirsene (<a href="{{fonte:good1953}}">§ 3</a>).</p>
         </details>
+        {{trattazione:riserva}}
       </section>
       <section id="ignoto">
         <h2>Una tacca per ciascuno</h2>
         <p>La riserva indica quanto accantonare. Rimane da stabilire a chi destinarlo e a quali righe toglierlo. Il contabile provò dapprima il metodo dei taccuini. Fissò un elenco di cinque verbi, i quattro già letti e «corre», e diede a ciascuno la stessa quantità α in anticipo. In inglese l’operazione si chiama <strong>smoothing</strong>.</p>
         <div class="formula-box"><div class="eq"><button type="button" data-term="Probabilità assegnata alla parola w dopo il contesto c.">Q(w ∣ c)</button> = [<button type="button" data-term="Quante volte w è comparsa dopo c.">N(c,w)</button> + α] / [<button type="button" data-term="Quante parole sono state lette dopo c.">N(c)</button> + α<button type="button" data-term="Numero delle voci ammesse. Qui sono cinque.">V</button>]</div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
+        {{trattazione:ignoto}}
         <p class="prompt">Parti senza tacche iniziali, poi aggiungine una per voce. Controlla che il guadagno di «corre» compensi esattamente ciò che perdono le altre quattro.</p>
         <figure class="panel lab" data-lesson="smoothing">
           <div class="strip">Una quota per «corre» <span class="position"></span></div>
@@ -117,12 +116,6 @@
         {{nota:smoothing}}
         {{figura:quote}}
         <p>Il metodo tratta allo stesso modo tutti i contesti, e questo è il suo difetto. Dopo «del» si è letto quattro volte «vicino», e null’altro. Dopo «del vicino» si sono lette quattro parole diverse in quattro sere, e ogni sera ha portato una novità. Una riserva ragionevole dovrebbe essere piccola nel primo caso e grande nel secondo. Con una tacca per ognuna delle dieci voci del vocabolario accade il contrario. Alle voci mai viste in quel punto toccano 9/14 dopo «del» e 6/14 dopo «del vicino».</p>
-        <details id="mescolare-contesto-registro" data-depth="3"><summary>Mescolare contesto e registro</summary>
-          <p>Si può anche combinare la frequenza osservata nel contesto con quella dell’intero registro, dando alla seconda un peso λ.</p>
-          <div class="eq">Q(w ∣ c) = (1 − λ) f(w ∣ c) + λ f(w)</div>
-          <p>Con λ = 1/5, dopo «del vicino» la parola «abbaia» riceve 0,8 · 1/4 + 0,2 · 1/20 = 0,21, e costa 2,252 bit. Dopo «del» la parola «vicino» riceve 0,8 · 1 + 0,2 · 1/5 = 0,84, e costa 0,252 bit. Le voci note si sostengono così a vicenda, da un contesto all’altro. A quelle assenti dal registro serve ancora la riserva.</p>
-          <p>Una versione bayesiana sceglie λ contesto per contesto. In luogo della frequenza complessiva adopera poi il numero dei contesti diversi in cui la parola si è presentata, sicché una voce legata a un solo compagno non viene proposta ovunque (<a href="{{fonte:murphy2}}">Murphy, § 3.7.3</a>).</p>
-        </details>
       </section>
       <section id="token">
         <h2>I caratteri di piombo</h2>
@@ -130,6 +123,7 @@
         <p>Le parole note pagano la loro parte. La loro probabilità si riduce ai quattro quinti, e ciascuna costa 0,322 bit in più.</p>
         {{figura:annuncio}}
         <p>Le parole nuove, però, lo sono di rado per intero. Chi abbia letto «cane» riconosce buona parte di «cani». La tipografia dell’archivio teneva già fusi in un solo blocco i gruppi di lettere più frequenti, e il contabile ne adottò il metodo. Le unità consegnate al modello, lettere, frammenti o parole intere, si chiamano <strong>token</strong>. Un procedimento per sceglierle, ideato da Philip Gage nel 1994 per comprimere i dati, fonde a ogni passo la coppia di segni vicini più frequente. Porta il nome di BPE, dall’inglese <i>byte pair encoding</i> (<a href="{{fonte:murphy1}}">Murphy, § 1.5.4.4</a>). Rico Sennrich e i suoi colleghi lo adattarono in seguito alla traduzione delle parole rare (<a href="{{fonte:arxiv1508_07909}}">Sennrich, Haddow e Birch</a>).</p>
+        {{trattazione:token}}
         <p class="prompt">In «cane cani cane» le coppie «c a» e «a n» compaiono tre volte ciascuna. A parità si sceglie quella incontrata prima. Prevedi le prime due fusioni, poi controlla che la frase si ricomponga con i suoi spazi.</p>
         <figure class="panel lab" data-lesson="bpe">
           <div class="strip">I caratteri diventano blocchi <span class="position"></span></div>
@@ -144,6 +138,7 @@
         <h2>Un indirizzo per ogni parola</h2>
         <p>Per servirsi dell’<a href="../generazione/#avanti">apparecchio a stadi</a> occorreva trasformare i token in numeri. Assegnare a ogni voce il suo posto nell’elenco non basta. Se «cane» è la voce 1 e «cani» la voce 2, il doppio non significa nulla. Si prepara allora una casella per voce, si scrive 1 in quella scelta e 0 nelle altre. Una lista ordinata di numeri si chiama <strong>vettore</strong>, e questa, con un solo uno, si dice <strong>one-hot</strong>.</p>
         <p>Moltiplicando il vettore per una tabella di numeri si ottiene la riga della voce scelta. Il lavoro si riduce a una consultazione, e i numeri della riga diventano l’ingresso dello stadio seguente.</p>
+        {{trattazione:tabella}}
         <p class="prompt">Seleziona «cani» e osserva quali righe vengono moltiplicate per zero. Cambia parola e verifica quali numeri arrivano in uscita.</p>
         <figure class="panel lab" data-lesson="matrici">
           <div class="strip">Scegliere una riga <span class="position"></span></div>
@@ -170,11 +165,13 @@
         {{nota:duplicati}}
         {{figura:copia}}
         <p>La differenza di 0,893 bit misura la risposta fornita insieme alla domanda. Su un dispaccio davvero nuovo quel vantaggio non si ripeterebbe.</p>
+        {{trattazione:prova}}
       </section>
       <section id="costo">
         <h2>Il conto di un dispaccio</h2>
         <p>Rimaneva da calcolare la spesa per un messaggio intero. Si legge «il cane del vicino abbaia» da sinistra a destra, fermandosi prima di ogni parola, e si sommano le cinque sorprese. Il totale diviso per cinque è il costo medio per token, una misura empirica dell’<a href="../apprendimento/#colore">entropia incrociata</a>. Elevando due a quel numero si ha la <strong>perplessità</strong>, cioè il numero di alternative equiprobabili che costerebbero altrettanto.</p>
         <div class="formula-box"><div class="eq"><button type="button" data-term="Costo medio, in bit per token.">L</button> = −(1/N) ∑ log₂ <button type="button" data-term="Probabilità assegnata al token che si è poi presentato.">qᵢ</button> &nbsp; &nbsp; <button type="button" data-term="Perplessità.">PPL</button> = 2<sup>L</sup></div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
+        {{trattazione:costo}}
         <p class="prompt">Confronta le previsioni con e senza contesto. Individua la parola per cui il contesto fa risparmiare di più.</p>
         <figure class="panel lab" data-lesson="perplessita">
           <div class="strip">Il conto di tutta la riga <span class="position"></span></div>

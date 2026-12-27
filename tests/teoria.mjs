@@ -302,6 +302,60 @@ const near = (a, b, tolerance = 1e-9) => assert.ok(Math.abs(a - b) <= tolerance,
     grid = range(4001).map((i) => (i - 2000) / 200);
   near(sum(grid.map((u) => u * weight(u, 1.4))) / sum(grid.map((u) => weight(u, 1.4))), 0.7, 1e-6);
 }
+// Capitolo «Dal testo alla previsione».
+{
+  const q = (...args) => quote('testo', ...args);
+  const lines = [
+    'il cane del vicino abbaia',
+    'i cani del vicino abbaiano',
+    'il cane del vicino dorme',
+    'i cani del vicino dormono',
+  ];
+  // Costo medio con le frequenze del registro e contesti sempre più lunghi.
+  for (const size of range(4)) {
+    const table = new Map();
+    for (const line of lines) {
+      const list = ['', '', '', ...line.split(' ')];
+      for (let i = 3; i < 8; i++) {
+        const context = list.slice(i - size, i).join(' ');
+        table.set(context, [...(table.get(context) ?? []), list[i]]);
+      }
+    }
+    const cost = sum(
+      [...table.values()].flatMap((row) =>
+        row.map((x) => -Math.log2(row.filter((y) => y === x).length / row.length)),
+      ),
+    );
+    q(cost / 20, 3);
+  }
+  q(-Math.log2(0.21), 3);
+  q(-Math.log2(0.84), 3);
+  q(Math.log2(13 / 7), 3);
+  // Le prime due fusioni di «cane cani cane».
+  let units = [...'cane cani cane'],
+    kinds = new Set(units).size;
+  q(units.length * Math.log2(kinds), 3);
+  for (const pair of ['ca', 'can']) {
+    units = units.reduce(
+      (list, x) => (list.at(-1) + x === pair ? [...list.slice(0, -1), pair] : [...list, x]),
+      [],
+    );
+    q(units.length * Math.log2(++kinds), pair === 'ca' ? 3 : 0);
+  }
+  assert.deepEqual([units.length, kinds], [8, 8]);
+  near(1 - Math.log(1000) / Math.log(1001), 1.5e-4, 1e-5);
+  // La regola di Turing su tutte le sequenze di quattro parole, per somma esatta.
+  const p = [0.5, 0.3, 0.2];
+  let fresh = 0,
+    singles = 0;
+  for (const i of range(81)) {
+    const drawn = range(4).map((k) => Math.floor(i / 3 ** k) % 3),
+      weight = drawn.reduce((x, k) => x * p[k], 1);
+    singles += weight * range(3).filter((k) => drawn.filter((x) => x === k).length === 1).length;
+    if (!drawn.slice(0, 3).includes(drawn[3])) fresh += weight;
+  }
+  near(fresh, singles / 4);
+}
 function factorial(n) {
   return n ? n * factorial(n - 1) : 1;
 }

@@ -1,0 +1,183 @@
+# lettura
+
+### Un vocabolario che non si chiude
+
+Il modello più povero di una lingua estrae ogni parola da un’urna, indipendentemente dalle altre. Anche per esso occorre sapere come siano distribuite le probabilità, e George Zipf osservò che, ordinando le voci dalla più alla meno frequente, la probabilità di quella di rango $r$ è circa inversamente proporzionale a $r$. Benoît Mandelbrot propose una formula con due parametri in più,
+
+$$p_r = \frac{\kappa}{(r + v)^{\alpha}},$$ {#zipf}
+
+che [MacKay (§ 18.2)]({{fonte:mackay}}) adatta alle parole di *Emma* di Jane Austen con $\kappa = 0{,}56$, $v = 8{,}0$ e $\alpha = 1{,}26$. La (@zipf) descrive bene molti testi e altri meno; il manuale di MacKay, scritto in un miscuglio di inglese e di simboli, vi si adatta male.
+
+Una distribuzione di questo genere ha un numero enorme di voci rare, e il vocabolario di una raccolta continua perciò a crescere con la sua ampiezza. La velocità della crescita ha un significato probabilistico preciso.
+
+:::proposizione{#crescita-vocabolario} Crescita del vocabolario
+Si estraggano $N$ parole in modo indipendente dalla distribuzione $p$, e sia $D_N$ il numero delle voci diverse che compaiono. Allora
+
+$$\mathbb{E}[D_{N+1}] - \mathbb{E}[D_N] = \sum_r p_r (1 - p_r)^N,$$ {#prossima-nuova}
+
+e il secondo membro è la probabilità che la parola successiva sia una voce mai vista.
+:::
+
+:::dimostrazione
+La voce $r$ manca da $N$ estrazioni con probabilità $(1 - p_r)^N$, e quindi $\mathbb{E}[D_N] = \sum_r (1 - (1 - p_r)^N)$. Sottraendo l’espressione con $N$ da quella con $N + 1$ si trova $\sum_r (1 - p_r)^N (1 - (1 - p_r))$, cioè la (@prossima-nuova). Ogni addendo è la probabilità che la voce $r$ sia estratta per la prima volta nella posizione $N + 1$.
+:::
+
+Gli addendi della (@prossima-nuova) diminuiscono al crescere di $N$, e il vocabolario cresce sempre più lentamente. La somma è però positiva per ogni $N$ finché restano voci non viste, e chi assegna loro probabilità nulla è certo di essere smentito, prima o poi, con un costo infinito. La difficoltà consiste nello stimare quella somma senza conoscere le $p_r$.
+
+# laboratorio
+
+### I modelli a n-grammi
+
+:::definizione{#def-ngrammi} Modello a n-grammi
+Un modello a $n$-grammi suppone che la probabilità di una parola dipenda soltanto dalle $n - 1$ che la precedono,
+
+$$P(w_1, \ldots, w_T) = \prod_{t=1}^{T} P(w_t ∣ w_{t-n+1}, \ldots, w_{t-1}),$$ {#ngrammi-prodotto}
+
+dove le posizioni anteriori alla prima si riempiono con un segno di inizio.
+:::
+
+È una [catena di Markov](../compressione/#memoria) con memoria di $n - 1$ parole. Se $N(c, w)$ conta quante volte la parola $w$ segue il contesto $c$ e $N(c)$ quante volte il contesto compare, il logaritmo della probabilità del registro è $\sum_{c,w} N(c,w) \ln P(w ∣ c)$. Per ciascun contesto la somma è massima, in virtù della [disuguaglianza di Gibbs](../informazione/#disuguaglianza-gibbs-limite), quando
+
+$$\hat{P}(w ∣ c) = \frac{N(c, w)}{N(c)}.$$ {#frequenze}
+
+La stima di massima verosimiglianza coincide dunque con la frequenza osservata.
+
+Allungando il contesto il costo sul registro non può aumentare, perché la (@frequenze) con un contesto più lungo comprende come caso particolare quella con uno più breve. Nei quattro dispacci, contando anche l’inizio della frase, il costo medio per parola è di 3,122 bit senza contesto, 0,600 con una parola, 0,600 con due e 0,400 con tre. Quanto si debba al solo soggetto lo dice l’informazione mutua fra soggetto $S$ e verbo $Y$. Nelle quattro righe, estratte con uguale probabilità, $H(Y) = 2$ e $H(Y ∣ S) = 1$, e il risparmio medio è di un bit. Una singola parola di contesto può anche rendere più sorprendente quella che segue; la media, calcolata con le probabilità vere, non è mai negativa. Il prezzo del guadagno è il numero dei contesti. Con un vocabolario di $V$ voci essi sono $V^{n-1}$, e per ognuno si devono stimare $V - 1$ probabilità libere. Dieci voci e due parole di contesto comportano già 900 numeri, da ricavare in questo caso da venti parole. Quasi tutte le righe della tabella restano vuote, e la (@frequenze) non è nemmeno definita quando $N(c) = 0$.
+
+# riserva
+
+### La regola di Turing come teorema
+
+La prova di togliere una parola e di cercarne la voce nel resto conduce a un risultato esatto sui valori medi, che vale senza alcuna ipotesi sulla distribuzione delle voci.
+
+:::teorema{#good-turing} Massa delle voci viste r volte
+Le parole $w_1, \ldots, w_N$ siano estratte in modo che ogni loro riordinamento abbia la stessa probabilità. Sia $n_r$ il numero delle voci che compaiono esattamente $r$ volte fra le $N$ parole. La probabilità che l’ultima parola appartenga a una voce comparsa esattamente $r$ volte fra le prime $N - 1$ è
+
+$$\frac{(r + 1)\, \mathbb{E}[n_{r+1}]}{N}.$$ {#massa-r}
+:::
+
+:::dimostrazione
+La parola di posto $i$ si dica di tipo $r$ se la sua voce compare esattamente $r$ volte nelle altre $N - 1$ posizioni, cioè $r + 1$ volte in tutto. Le parole di tipo $r$ sono $(r + 1)\, n_{r+1}$, perché ogni voce che compare $r + 1$ volte occupa altrettante posizioni. Per ipotesi tutte le posizioni hanno la stessa probabilità di essere di tipo $r$, e questa è quindi la media di $(r + 1)\, n_{r+1}$ divisa per $N$. In particolare lo è per l’ultima.
+:::
+
+Per $r = 0$ la (@massa-r) è la regola di Turing: la probabilità di una voce nuova dopo $N - 1$ parole è il numero atteso delle voci comparse una volta sola, diviso per $N$. L’unica approssimazione della pratica consiste nel sostituire il valore atteso con quello osservato, e nel trascurare la differenza fra $N - 1$ e $N$.
+
+Il teorema richiede che l’ordine sia irrilevante, proprietà detta scambiabilità, più debole dell’indipendenza. È l’ipotesi che i capitoli del libro violano quando vengono letti nell’ordine: mescolando le parole la previsione del 9,7% è confermata, mentre l’ultimo capitolo contiene l’8,5% di parole nuove contro il 6,8% annunciato, perché tratta un argomento diverso da quelli dei primi sei.
+
+Dividendo la massa (@massa-r) fra le $n_r$ voci viste $r$ volte si ottiene la probabilità da attribuire a ciascuna, che equivale a sostituire il conteggio $r$ con un conteggio corretto. La sostituzione dei valori attesi con quelli osservati è qui assai meno sicura, poiché per $r$ grande gli $n_r$ sono piccoli e irregolari.
+
+# ignoto
+
+### La distribuzione di Dirichlet
+
+L’aggiunta di una quantità fissa a ogni conteggio, che il contabile introdusse come espediente, è la risposta esatta a un problema bayesiano. Le probabilità $\theta_1, \ldots, \theta_V$ dei seguiti di un contesto sono ignote. Si può descrivere ciò che se ne sa in partenza con una densità proporzionale a $\prod_w \theta_w^{\alpha_w - 1}$, detta di Dirichlet, i cui parametri $\alpha_w > 0$ si interpretano come conteggi immaginari anteriori ai dati.
+
+:::proposizione{#dirichlet} Previsione con conteggi immaginari
+Se la densità iniziale è di Dirichlet con parametri $\alpha_1, \ldots, \alpha_V$ e si osservano i conteggi $N_1, \ldots, N_V$, la probabilità che la parola successiva sia $w$ è
+
+$$P(w ∣ \text{dati}) = \frac{N_w + \alpha_w}{N + A}, \quad N = \sum_v N_v, \quad A = \sum_v \alpha_v.$$ {#previsione-dirichlet}
+:::
+
+:::dimostrazione
+La verosimiglianza è $\prod_v \theta_v^{N_v}$, e per la regola di Bayes la densità finale è ancora di Dirichlet, con parametri $N_v + \alpha_v$. La previsione è la media di $\theta_w$ rispetto a questa densità. L’integrale di $\prod_v \theta_v^{a_v - 1}$ sulle distribuzioni di probabilità vale $\prod_v \Gamma(a_v) / \Gamma(\sum_v a_v)$. La media di $\theta_w$ è il rapporto fra l’integrale con $a_w$ aumentato di uno e quello originale, e poiché $\Gamma(a + 1) = a\, \Gamma(a)$ esso vale $a_w / \sum_v a_v$. Con $a_v = N_v + \alpha_v$ si ha la tesi.
+:::
+
+Con parametri tutti uguali ad $\alpha$ si ritrova la formula del laboratorio, e con due sole voci e $\alpha = 1$ la [regola di Laplace](../inferenza/#limiti). Ponendo $\alpha_w = A\, m_w$, dove $m$ è una distribuzione di partenza, la (@previsione-dirichlet) si riscrive come una miscela,
+
+$$P(w ∣ \text{dati}) = (1 - \lambda)\, \frac{N_w}{N} + \lambda\, m_w, \quad \lambda = \frac{A}{N + A}.$$ {#miscela-dirichlet}
+
+La previsione combina la frequenza osservata con quella supposta, e il peso della seconda diminuisce da sé quando i dati aumentano ([Murphy I, § 4.6.3]({{fonte:murphy1}}); [Murphy II, § 3.7.3]({{fonte:murphy2}})).
+
+### Quale distribuzione di partenza
+
+Distribuire i conteggi immaginari in parti uguali equivale a ritenere tutte le voci ugualmente plausibili dopo qualunque contesto. Una scelta migliore per $m$ è la frequenza delle voci nell’intero registro. Con $\lambda = 1/5$ fissato in anticipo, dopo «del vicino» la parola «abbaia» riceve $0{,}8 \cdot 1/4 + 0{,}2 \cdot 1/20 = 0{,}21$ e costa 2,252 bit; dopo «del» la parola «vicino» riceve $0{,}8 \cdot 1 + 0{,}2 \cdot 1/5 = 0{,}84$ e costa 0,252 bit. Le voci note si sostengono così a vicenda da un contesto all’altro. La versione bayesiana (@miscela-dirichlet) ha in più il pregio di rendere $\lambda$ dipendente dal contesto, minore dove si è osservato molto.
+
+Quando $m$ è a sua volta ricavata dai dati, il calcolo porta a un’indicazione meno ovvia: il peso di una voce deve essere proporzionale al numero dei contesti diversi in cui essa è comparsa, più che al numero delle occorrenze ([Murphy II, § 3.7.3]({{fonte:murphy2}})). Una parola frequentissima e legata a un solo compagno, come può esserlo la seconda metà di un nome composto, è un cattivo candidato in ogni altro luogo. In nessuna di queste forme la miscela provvede alle voci assenti dal registro, per le quali $m_w = 0$. La loro parte si fissa con la regola di Turing.
+
+# token
+
+### Quando conviene una fusione
+
+Un testo diviso in $n$ unità scelte fra $V$ costa $n \log_2 V$ cifre, se tutte le unità si scrivono con la stessa lunghezza. Fondere una coppia frequente riduce $n$ e aumenta $V$ di uno.
+
+:::proposizione{#guadagno-fusione} Guadagno di una fusione
+Se la coppia scelta si può sostituire in $f$ punti senza sovrapposizioni, la fusione accorcia il testo quando
+
+$$\frac{f}{n} > 1 - \frac{\log_2 V}{\log_2 (V + 1)}.$$ {#criterio-fusione}
+:::
+
+:::dimostrazione
+Dopo la fusione le unità sono $n - f$ e il lessico ha $V + 1$ voci. La condizione $(n - f) \log_2 (V + 1) < n \log_2 V$ equivale alla (@criterio-fusione).
+:::
+
+Il secondo membro della (@criterio-fusione) è circa $1/(V \ln V)$ quando $V$ è grande. Con un lessico di mille unità basta che la coppia ricorra una volta e mezza ogni diecimila, e la scelta della coppia più frequente è a ogni passo la più vantaggiosa. In «cane cani cane» vi sono 14 segni di sei specie, compreso lo spazio, e il costo è di 36,189 cifre. Dopo la prima fusione le unità sono 11 e le specie sette, con un costo di 30,881; dopo la seconda le unità sono 8 e le specie otto, e il costo scende a 24. Il conto trascura l’elenco delle fusioni, che il ricevitore deve possedere e che in un testo tanto breve costerebbe più del risparmio.
+
+### Una parola, più divisioni
+
+Lo stesso testo si può comporre in più modi con i medesimi pezzi. La probabilità che un modello gli assegna è la somma su tutte le divisioni possibili, mentre il calcolo usuale considera soltanto quella prodotta dal procedimento.
+
+:::proposizione{#divisioni} Il costo di una divisione è un limite superiore
+Sia $P$ una distribuzione sulle sequenze di token e sia $x$ un testo. Per ogni divisione $s$ di $x$ si ha $-\log_2 P(x) \le -\log_2 P(s)$.
+:::
+
+:::dimostrazione
+Poiché $P(x) = \sum_{s'} P(s')$, con la somma estesa alle divisioni di $x$, si ha $P(x) \ge P(s)$.
+:::
+
+Un modello addestrato soltanto sulle divisioni prodotte dal procedimento assegna alle altre probabilità trascurabili, e la differenza fra i due membri è piccola. Il risultato serve a garantire che il costo misurato in questo modo non sia mai ottimista.
+
+# tabella
+
+### Vettori senza somiglianza
+
+La rappresentazione con una sola casella accesa ha una proprietà geometrica che ne costituisce anche il limite.
+
+:::proposizione{#one-hot} Equidistanza delle voci
+Due vettori one-hot distinti hanno sempre prodotto scalare zero e distanza $\sqrt{2}$. Moltiplicando un vettore one-hot per una tabella $E$ di $V$ righe si ottiene la riga corrispondente.
+:::
+
+:::dimostrazione
+Due voci diverse accendono caselle diverse, e nel prodotto scalare ogni termine contiene uno zero. Il quadrato della distanza è $1 + 1 - 0 = 2$. La coordinata $k$ del prodotto con $E$ è $\sum_j x_j E_{jk}$, nella quale il solo termine non nullo è quello della voce scelta.
+:::
+
+«Cane» è quindi lontano da «cani» quanto da «abbaia», e nulla di ciò che si impara sull’uno si trasferisce all’altro ([Murphy I, § 1.5.4]({{fonte:murphy1}})). Dopo il prodotto con la tabella la distanza fra due voci diventa quella fra due righe di $E$, e può essere piccola o grande secondo i numeri che vi sono scritti. Con $d$ colonne la tabella contiene $Vd$ numeri. Un modello a bigrammi, che assegna un punteggio a ogni coppia di voci, ne richiede $V^2$; se il punteggio si calcola come prodotto fra la riga di una tabella e la colonna di un’altra bastano $2Vd$ numeri, e due contesti con righe simili ricevono previsioni simili. È il passaggio dai conteggi alle rappresentazioni, che il [prossimo capitolo](../strati/#vettori) affida all’addestramento.
+
+# prova
+
+### Quanto vale una copia
+
+:::proposizione{#copia-registro} Effetto di una copia nel registro
+Si preveda la parola $w$ dopo un contesto con conteggi $N_w$ e $N$, un lessico di $V$ voci e una quantità $\alpha$ aggiunta a ciascuna. Se il registro contiene anche $k$ copie del documento in esame, il costo diminuisce di
+
+$$\log_2 \left( \frac{N_w + k + \alpha}{N_w + \alpha} \cdot \frac{N + \alpha V}{N + k + \alpha V} \right)$$ {#guadagno-copia}
+
+bit.
+:::
+
+:::dimostrazione
+Senza copie la probabilità è $(N_w + \alpha)/(N + \alpha V)$. Con $k$ copie i due conteggi aumentano di $k$, e la differenza dei costi è il logaritmo del rapporto fra le due probabilità.
+:::
+
+Nel laboratorio si ha $N_w = 0$, $N = 3$, $V = 10$, $\alpha = 1$ e $k = 1$, e la (@guadagno-copia) dà $\log_2(13/7) \approx 0{,}893$ bit. Il guadagno è tanto maggiore quanto più rara è la parola, e cresce senza limite quando $\alpha$ tende a zero: una macchina che si limiti a ricordare trae dalle copie il massimo vantaggio, e un esame contaminato la fa apparire la migliore. Lo stesso effetto si produce, in forma attenuata, ogni volta che i dati della prova hanno contribuito alle scelte del modello.
+
+# costo
+
+### L’entropia di una lingua
+
+Il costo medio per parola di un testo lungo tende a un valore che dipende dalla lingua e dal modello. Per una sorgente stazionaria il numero
+
+$$h = \lim_{n \to \infty} \frac{1}{n} H(w_1, \ldots, w_n)$$ {#tasso-entropia}
+
+esiste, e si chiama tasso di entropia. Un teorema di Shannon, esteso da McMillan, afferma che per una sorgente stazionaria ed ergodica, nella quale cioè le medie lungo un solo testo coincidono con quelle su tutti i testi, la quantità $-\frac{1}{n} \log_2 P(w_1, \ldots, w_n)$ tende ad $h$ con probabilità uno ([Polyanskiy e Wu, teorema 12.1]({{fonte:polyanskiyWu}})). Un testo solo, purché lungo, basta quindi a misurare il costo. Se al posto di $P$ si usa un modello $Q$ con memoria finita, il limite è $h$ aumentato della divergenza media per parola, e il costo misurato è una stima per eccesso della (@tasso-entropia).
+
+### L’unità di misura
+
+:::proposizione{#invarianza-byte} Confronto fra modelli con token diversi
+Un testo $x$ di $B$ byte sia diviso in $T_1$ token da un modello e in $T_2$ da un altro, con costi totali $C_1$ e $C_2$. I due costi per token e le due perplessità possono essere in ordine opposto rispetto a $C_1$ e $C_2$; i costi per byte, $C_1/B$ e $C_2/B$, hanno sempre lo stesso ordine.
+:::
+
+:::dimostrazione
+La seconda affermazione è immediata, perché il divisore è comune. Per la prima basta un esempio: con $C_1 = 12$, $T_1 = 4$, $C_2 = 10$ e $T_2 = 2$ il primo modello spende di più in tutto e di meno per token, 3 bit contro 5.
+:::
+
+La perplessità, che è $2^{C/T}$, è utile per confrontare modelli con lo stesso lessico ([Murphy I, § 6.1.5]({{fonte:murphy1}})). Quando i lessici differiscono si torna al costo dell’intero testo, l’unica quantità che un ricevitore pagherebbe.

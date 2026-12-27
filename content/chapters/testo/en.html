@@ -44,6 +44,7 @@
         <p>One of the examples was a count of American newspapers. It contained 43,989 words, repetitions included, and 6,001 different entries. Almost half of the entries, 2,976, were found there only once. After forty thousand words the vocabulary was still open.</p>
         {{figura:rango}}
         <p>The <a href="../generazione/#contesto">register of evening dispatches</a> looked the same. A few words came back every evening, a great many once a year. The director wished a machine to predict the next word, since a word that has been predicted costs few digits. The clerk began with a case that could be checked by hand.</p>
+        {{trattazione:lettura}}
       </section>
       <section id="laboratorio">
         <h2>Four dispatches</h2>
@@ -58,6 +59,7 @@
         <p>A collection of texts to be studied is called a <strong>corpus</strong>. This one contains twenty words and ten different entries, which make up its <strong>vocabulary</strong>. (The Italian lines say that the neighbour’s dog, or dogs, are barking or sleeping.) The poorest prediction ignores what comes before. Among twenty words “abbaia” appears once, and at any point of the sentence it is given 1/20. The model is called a unigram.</p>
         <p>If “vicino” has just been read, four continuations remain, each observed once, and the probability rises to 1/4. Adding “del” gains nothing, since in the corpus “vicino” is always preceded by “del”. The third word back is “cane” or “cani”, and it halves the possibilities. This is the <a href="../generazione/#contesto">memory</a> of the notebooks, measured in words. A group of <i>n</i> consecutive words is called an <strong>n-gram</strong>. A trigram model reads two and predicts the third.</p>
         {{figura:seguiti}}
+        {{trattazione:laboratorio}}
         <p class="prompt">Count how many continuations remain once “cane” becomes visible. Then widen the context from zero to three words and look for the first step at which “abbaiano” disappears.</p>
         <figure class="panel lab" data-lesson="ngrammi">
           <div class="strip">The window on the text <span class="position"></span></div>
@@ -74,11 +76,6 @@
             <tr><th scope="row">cane del vicino</th><td>1/2</td><td>1</td></tr>
             </tbody></table></div>
           <p>The third word saves one bit. The second bit remains to be paid. Knowing that there is only one dog does not say whether it is asleep.</p>
-        </details>
-        <details id="informazione-portata-soggetto" data-depth="3"><summary>The information carried by the subject</summary>
-          <p>Draw one of the four lines at random and write <i>S</i> for the subject and <i>V</i> for the verb. Before the subject is read there are four equally likely verbs, afterwards there are two.</p>
-          <div class="eq">I(V; S) = H(V) − H(V ∣ S) = 2 − 1 = 1</div>
-          <p>The symmetry of the corpus makes the saving on every line coincide with the mean, one bit. In general a single word of context may even make the one that follows more surprising. It is the mean, calculated with the true probabilities, that is never negative.</p>
         </details>
       </section>
       <section id="riserva">
@@ -103,11 +100,13 @@
             </tbody></table></div>
           <p>Every rare entry gives up part of its own count, and this is how the reserve is built up. In the four dispatches the formula fails. The entries seen once and those seen twice are four and four, and the corrected count of the former would rise to 2. Good recommended smoothing the succession of counts before making use of it (<a href="{{fonte:good1953}}">§ 3</a>).</p>
         </details>
+        {{trattazione:riserva}}
       </section>
       <section id="ignoto">
         <h2>One tally for each</h2>
         <p>The reserve says how much to set aside. It remains to establish whom it is for and from which rows to take it. The clerk first tried the method of the notebooks. He fixed a list of five verbs, the four already read and “corre”, and gave each the same amount α in advance. The operation is called <strong>smoothing</strong>.</p>
         <div class="formula-box"><div class="eq"><button type="button" data-term="Probability assigned to the word w after the context c.">Q(w ∣ c)</button> = [<button type="button" data-term="How many times w has appeared after c.">N(c,w)</button> + α] / [<button type="button" data-term="How many words have been read after c.">N(c)</button> + α<button type="button" data-term="Number of entries allowed. Here there are five.">V</button>]</div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
+        {{trattazione:ignoto}}
         <p class="prompt">Start without initial tallies, then add one for each entry. Check that what “corre” gains exactly offsets what the other four lose.</p>
         <figure class="panel lab" data-lesson="smoothing">
           <div class="strip">A share for “corre” <span class="position"></span></div>
@@ -117,12 +116,6 @@
         {{nota:smoothing}}
         {{figura:quote}}
         <p>The method treats every context alike, and this is its defect. After “del” the word “vicino” has been read four times, and nothing else. After “del vicino” four different words have been read on four evenings, and every evening brought a novelty. A reasonable reserve ought to be small in the first case and large in the second. With one tally for each of the ten entries of the vocabulary the opposite happens. The entries never seen at that point receive 9/14 after “del” and 6/14 after “del vicino”.</p>
-        <details id="mescolare-contesto-registro" data-depth="3"><summary>Mixing context and register</summary>
-          <p>The frequency observed in the context can also be combined with that of the whole register, giving the second a weight λ.</p>
-          <div class="eq">Q(w ∣ c) = (1 − λ) f(w ∣ c) + λ f(w)</div>
-          <p>With λ = 1/5, after “del vicino” the word “abbaia” receives 0.8 · 1/4 + 0.2 · 1/20 = 0.21, and costs 2.252 bits. After “del” the word “vicino” receives 0.8 · 1 + 0.2 · 1/5 = 0.84, and costs 0.252 bits. The known entries thus support one another from context to context. Those absent from the register still need the reserve.</p>
-          <p>A Bayesian version chooses λ context by context. In place of the overall frequency it then uses the number of different contexts in which the word has appeared, so that an entry tied to a single companion is not proposed everywhere (<a href="{{fonte:murphy2}}">Murphy, § 3.7.3</a>).</p>
-        </details>
       </section>
       <section id="token">
         <h2>The lead type</h2>
@@ -130,6 +123,7 @@
         <p>The known words pay their share. Their probability is reduced to four fifths, and each costs 0.322 bits more.</p>
         {{figura:annuncio}}
         <p>New words, however, are seldom new throughout. Anyone who has read “cane”, dog, recognises a good part of “cani”, dogs. The archive’s printing shop already kept the most frequent groups of letters cast in a single block, and the clerk adopted its method. The units handed to the model, whether letters, fragments or whole words, are called <strong>tokens</strong>. A procedure for choosing them, devised by Philip Gage in 1994 to compress data, merges at each step the most frequent pair of neighbouring signs. It is known as BPE, for <i>byte pair encoding</i> (<a href="{{fonte:murphy1}}">Murphy, § 1.5.4.4</a>). Rico Sennrich and his colleagues later adapted it to the translation of rare words (<a href="{{fonte:arxiv1508_07909}}">Sennrich, Haddow and Birch</a>).</p>
+        {{trattazione:token}}
         <p class="prompt">In “cane cani cane” the pairs “c a” and “a n” appear three times each. In a tie the one met first is chosen. Predict the first two merges, then check that the sentence can be put together again with its spaces.</p>
         <figure class="panel lab" data-lesson="bpe">
           <div class="strip">The letters become blocks <span class="position"></span></div>
@@ -144,6 +138,7 @@
         <h2>An address for every word</h2>
         <p>To make use of the <a href="../generazione/#avanti">device with stages</a> the tokens had to be turned into numbers. Giving each entry its place in the list is not enough. If “cane” is entry 1 and “cani” entry 2, the double has no meaning. One box is therefore prepared for each entry, with 1 written in the box chosen and 0 in the others. An ordered list of numbers is called a <strong>vector</strong>, and this one, with a single one, is called <strong>one-hot</strong>.</p>
         <p>Multiplying the vector by a table of numbers gives the row of the entry chosen. The work is reduced to looking something up, and the numbers in the row become the input of the next stage.</p>
+        {{trattazione:tabella}}
         <p class="prompt">Select “cani” and observe which rows are multiplied by zero. Change the word and check which numbers reach the output.</p>
         <figure class="panel lab" data-lesson="matrici">
           <div class="strip">Choosing a row <span class="position"></span></div>
@@ -170,11 +165,13 @@
         {{nota:duplicati}}
         {{figura:copia}}
         <p>The difference of 0.893 bits measures the answer supplied together with the question. On a dispatch that was really new the advantage would not be repeated.</p>
+        {{trattazione:prova}}
       </section>
       <section id="costo">
         <h2>The bill for a dispatch</h2>
         <p>It remained to calculate the expense of a whole message. “Il cane del vicino abbaia” is read from left to right, stopping before each word, and the five surprises are added. The total divided by five is the mean cost per token, an empirical measure of the <a href="../apprendimento/#colore">cross-entropy</a>. Raising two to that number gives the <strong>perplexity</strong>, that is, the number of equally likely alternatives that would cost as much.</p>
         <div class="formula-box"><div class="eq"><button type="button" data-term="Mean cost, in bits per token.">L</button> = −(1/N) ∑ log₂ <button type="button" data-term="Probability assigned to the token that then appeared.">qᵢ</button> &nbsp; &nbsp; <button type="button" data-term="Perplexity.">PPL</button> = 2<sup>L</sup></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
+        {{trattazione:costo}}
         <p class="prompt">Compare the predictions with and without context. Find the word for which the context saves most.</p>
         <figure class="panel lab" data-lesson="perplessita">
           <div class="strip">The bill for the whole line <span class="position"></span></div>

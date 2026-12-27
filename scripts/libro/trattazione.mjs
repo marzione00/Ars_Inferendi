@@ -1,7 +1,7 @@
 // La trattazione teorica di un capitolo: content/theory/<capitolo>/<lingua>.md. Ogni sezione porta l'id della
 // sezione del capitolo che la accoglie con la direttiva {{trattazione:id}}. La sintassi è un Markdown ridotto:
 //   # sezione            ### Titolo            - voce di elenco            <table>…</table>
-//   $x$                  $$ … $$ {#nome}       formula numerata, richiamata con (@nome)
+//   $x$                  $$ … $$ {#nome}       formula, numerata se il testo la richiama con (@nome)
 //   :::proposizione{#nome} Titolo … :::        enunciato numerato, richiamato con [@nome]
 //   :::dimostrazione … :::
 import assert from 'node:assert/strict';
@@ -37,20 +37,19 @@ function compose(path, lang, source) {
     /^:::([a-z]+)\{#([a-z0-9-]+)\}|\$\$ \{#([a-z0-9-]+)\}$/gm,
   )) {
     const id = statement ?? equation;
+    if (equation && !source.includes(`(@${equation})`)) continue;
     assert.ok(!marks.has(id), `${path} · nome ripetuto ${id}`);
     marks.set(id, {
       label: equation
         ? `(${chapter}.${++equations})`
         : `${KINDS[kind][index]} ${chapter}.${++statements}`,
       anchor: equation ? 'eq-' + id : id,
-      used: false,
     });
   }
   const mark = (id) => marks.get(id) ?? assert.fail(`${path} · ${lang} · richiamo ignoto ${id}`);
   const recall = (id) => {
-    const found = mark(id);
-    found.used = true;
-    return `<a href="#${found.anchor}">${found.label}</a>`;
+    const { anchor, label } = mark(id);
+    return `<a href="#${anchor}">${label}</a>`;
   };
   const prose = (text) =>
     text
@@ -75,7 +74,7 @@ function compose(path, lang, source) {
         const equation = block.match(/^\$\$([^]+?)\$\$(?: \{#([a-z0-9-]+)\})?$/);
         if (equation) {
           const [, tex, id] = equation;
-          return id
+          return marks.has(id)
             ? `<div class="equation" id="eq-${id}"><div class="scroll">${display(tex.trim())}</div><span class="number">${mark(id).label}</span></div>`
             : `<div class="equation"><div class="scroll">${display(tex.trim())}</div></div>`;
         }
@@ -117,10 +116,5 @@ function compose(path, lang, source) {
     assert.ok(!sections.has(rest[i]), `${path} · sezione ripetuta ${rest[i]}`);
     sections.set(rest[i], `<div class="treatise">${compile(rest[i + 1], rest[i])}</div>`);
   }
-  for (const [id, { used, anchor }] of marks)
-    assert.ok(
-      used || !anchor.startsWith('eq-'),
-      `${path} · ${lang} · formula mai richiamata ${id}`,
-    );
   return { sections, statements: found };
 }
