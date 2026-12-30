@@ -5,13 +5,13 @@ import {
   oval,
   repeat,
   ice,
-  amber,
+  green,
   ink,
   paper,
-  copper,
+  fern,
   sea,
   dim,
-  bronze,
+  moss,
   figure,
   t,
   label,
@@ -21,21 +21,21 @@ import {
 import { rim, sky, giant, trace, group, cupola, spire } from './eidra.mjs';
 import { archiveCode, archiveDay } from '../../informazione/archivio.js';
 
-const night = '#10191c';
+const night = '#10191f';
 const dot = (x, y, r, c) => oval(x, y, r, r, c);
 
 function orbit() {
   const p = plane(360, 77, 0.87);
   let s = sky(720, 184) + giant(115, 79, 44);
   s +=
-    trace('M-3 238Q360 73 723 238V253H-3Z', rim, '#102022', 2) +
+    trace('M-3 238Q360 73 723 238V253H-3Z', rim, '#111f28', 2) +
     trace('M0 228Q360 63 720 228M0 247Q360 82 720 247M85 250Q360 106 635 250', rim) +
     trace('M76 250Q245 138 360 156Q475 138 644 250M262 250Q329 137 360 156Q391 137 458 250', rim) +
     trace('M0 128Q360-10 720 128', dim);
   for (const [x, y, city, colour] of [
     [121, 194, 'Nereide-7', ice],
     [360, 158, 'Vesper-3', paper],
-    [599, 194, 'Helion-9', amber],
+    [599, 194, 'Helion-9', green],
   ]) {
     s +=
       line(
@@ -56,7 +56,7 @@ function orbit() {
         city,
         colour,
         21,
-        'font-weight="600" stroke="#102022" stroke-width="5" paint-order="stroke"',
+        'font-weight="600" stroke="#111f28" stroke-width="5" paint-order="stroke"',
       );
   }
   // Laboratori al centro della ruota, depositi sulla corona.
@@ -77,7 +77,7 @@ function orbit() {
         [360, 78],
         [360 + side * 169, 78],
       ],
-      copper,
+      fern,
       5,
     );
     for (let i = 0; i < 4; i++) {
@@ -107,7 +107,7 @@ function orbit() {
   }
   s +=
     p.disc(0, 0, -3, 75, 8, 'brass') +
-    p.ring(0, 0, 5, 61, night, amber) +
+    p.ring(0, 0, 5, 61, night, green) +
     repeat(12, (i) => {
       const a = (i * Math.PI) / 6,
         x = Math.cos(a),
@@ -156,7 +156,7 @@ function locks() {
   s +=
     trace(
       'M0 124L64 90 116 118 188 52 238 92 273 71 391 125 481 77 512 108 574 89 612 118 682 78 720 105V196H0Z',
-      '#695935',
+      '#46644c',
       '#231f16',
     ) +
     trace(
@@ -195,23 +195,23 @@ function locks() {
       );
   }
   s += cupola(q, 51, -19, 12, 16, true) + cupola(q, 51, 23, 12, 11, true);
-  s += repeat(5, (i) => rect(239 + 49 * i, 140, 11, 53 - (i % 2) * 4, bronze, dim));
+  s += repeat(5, (i) => rect(239 + 49 * i, 140, 11, 53 - (i % 2) * 4, moss, dim));
   s +=
-    trace('M182 129H425L503 157V169L425 141H182Z', copper, bronze, 1.6) +
+    trace('M182 129H425L503 157V169L425 141H182Z', fern, moss, 1.6) +
     trace('M182 129L208 116H451L529 144 503 157 425 129Z', ice, sea, 1.4) +
     trace('M222 123H439L511 149', ice, 'none', 1.5);
   s +=
     spire(p, 3, -47, 0, 57, true) +
     spire(p, 51, 32, 0, 88) +
-    trace('M215 66H309V77H215Z', amber, bronze, 1.5) +
-    trace('M251 77V87M278 77V87M241 87H288V110H241Z', amber, ink, 2) +
+    trace('M215 66H309V77H215Z', green, moss, 1.5) +
+    trace('M251 77V87M278 77V87M241 87H288V110H241Z', green, ink, 2) +
     repeat(4, (i) => trace(`M245 ${91 + 5 * i}H284`, dim)) +
     trace('M343 90H403L396 84M403 90L396 96', paper, 'none', 1.6);
   return (
     s +
     label(99, 47, t('Bacino', 'Reservoir'), ice, 20) +
     label(363, 216, t('Apertura · giorno 13', 'Opening · day 13'), paper, 22) +
-    label(634, 222, t('Serre', 'Glasshouses'), amber, 19)
+    label(634, 222, t('Serre', 'Glasshouses'), green, 19)
   );
 }
 
@@ -247,16 +247,16 @@ function racks() {
         [502, top + 49],
         [555, 125],
       ],
-      copper,
+      fern,
       2,
     );
   }
   return (
     s +
-    link(555, 581, 125, amber) +
-    plate(591, 82, 88, 86, copper, bronze) +
+    link(555, 581, 125, green) +
+    plate(591, 82, 88, 86, fern, moss) +
     label(635, 142, '1', paper, 49) +
-    label(636, 196, t('Totale', 'Total'), amber, 20)
+    label(636, 196, t('Totale', 'Total'), green, 20)
   );
 }
 
@@ -272,7 +272,7 @@ function cabin() {
       dim,
       4,
     );
-  s += trace('M0 50Q360-26 720 50M0 56Q360-20 720 56', copper, 'none', 1.8);
+  s += trace('M0 50Q360-26 720 50M0 56Q360-20 720 56', fern, 'none', 1.8);
   // Pannello di ricezione comune, due regolazioni indipendenti.
   s +=
     line(
@@ -281,16 +281,16 @@ function cabin() {
         [360, 166],
         [574, 142],
       ],
-      copper,
+      fern,
       4,
     ) +
-    plate(292, 114, 136, 68, amber, ink) +
+    plate(292, 114, 136, 68, green, ink) +
     label(360, 141, t('Pioggia', 'Rain'), paper, 21) +
     label(360, 169, '1', ice, 24);
   for (const [i, name] of ['Nyx', 'Kade'].entries()) {
     const x = i ? 560 : 160,
       y = 181,
-      c = i ? amber : ice,
+      c = i ? green : ice,
       k = i ? 1 : -1;
     const p = plane(x, y, 0.82);
     s +=
@@ -302,17 +302,12 @@ function cabin() {
     // L'operatore è visto di spalle, rivolto al proprio indicatore.
     s += group(
       `translate(${x + 69 * k} 177) scale(${k} 1)`,
-      trace(
-        'M-54 8L-26-4-16-30-8-35H15L27-23 37 10V36H-15L-16 7-44 17Z',
-        c,
-        i ? bronze : sea,
-        1.7,
-      ) +
+      trace('M-54 8L-26-4-16-30-8-35H15L27-23 37 10V36H-15L-16 7-44 17Z', c, i ? moss : sea, 1.7) +
         trace('M-16-6L-5-21M20-12L32 10M-16 8V28M-30-2L-25 10', c, 'none', 1.2) +
         trace(
           'M-17-40L-13-57 3-66 16-61 20-44 10-29-8-29Z',
           paper,
-          i ? '#6a5538' : '#1c3135',
+          i ? '#46614b' : '#1d2f3c',
           1.6,
         ) +
         trace('M-17-42Q-9-66 16-55M-6-29L9-35 16-49M-14-26L11-24', c, 'none', 1.6) +
@@ -329,11 +324,11 @@ function cabin() {
 
 function reader() {
   const word = archiveCode(archiveDay);
-  let s = plate(32, 29, 655, 188, copper, '#211d15', 13) + rect(56, 83, 432, 81, ink, dim);
+  let s = plate(32, 29, 655, 188, fern, '#211d15', 13) + rect(56, 83, 432, 81, ink, dim);
   for (const x of [48, 671])
     for (const y of [48, 197])
       s +=
-        dot(x, y, 4, copper) +
+        dot(x, y, 4, fern) +
         line(
           [
             [x - 2, y + 2],
@@ -349,13 +344,13 @@ function reader() {
       label(x, 65, String(2 ** (4 - i)), c, 22) +
       rect(x - 34, 90, 68, 67, on ? sea : ink, c) +
       oval(x, 123, 22, 22, ink, c, 1.5) +
-      oval(x, 123, 15, 15, on ? ice : '#241e13', c) +
+      oval(x, 123, 15, 15, on ? ice : '#18221a', c) +
       label(x, 196, word[i], on ? ice : paper, 23);
   }
   return (
     s +
-    link(496, 527, 123, amber) +
-    plate(537, 81, 116, 85, amber, bronze) +
+    link(496, 527, 123, green) +
+    plate(537, 81, 116, 85, green, moss) +
     label(595, 109, t('Giorno', 'Day'), paper, 19) +
     label(595, 148, String(archiveDay), paper, 37)
   );

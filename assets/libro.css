@@ -16,7 +16,7 @@
   text-align: left;
 }
 .sheet th[scope='col'] {
-  color: var(--gold);
+  color: var(--accent);
   background: var(--raised);
 }
 .sheet td {
@@ -81,8 +81,8 @@
   overflow-wrap: anywhere;
 }
 .source .running {
-  background: var(--gold-bg);
-  color: var(--gold);
+  background: var(--accent-bg);
+  color: var(--accent);
 }
 .clima figcaption span {
   display: block;

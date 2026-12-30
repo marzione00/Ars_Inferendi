@@ -4,9 +4,9 @@ import {
   repeat as rep,
   text,
   plate,
-  copper,
+  fern,
   ice,
-  amber,
+  green,
   paper,
   escape,
 } from '../../assets/solidi.js';
@@ -25,7 +25,7 @@ function picture(path, k, p) {
           disc(x, x, 0, 23, 10, 'brass') +
           disc(x, x, 10, 19, 23, 'teal') +
           disc(x, x, 33, 19, 6, 'cyan') +
-          ring(x, x, 39, 12, '#142a2f', ice) +
+          ring(x, x, 39, 12, '#152936', ice) +
           mark(x, x, 40, ['x', 'h', 'p'][k] + (k === 2 ? '' : i + 1), paper, 17)
         );
       })
@@ -40,7 +40,7 @@ function picture(path, k, p) {
             [0, -66, 2],
             [0, 66, 2],
           ],
-          amber,
+          green,
           3,
         ) +
         rep(6, (i) => disc(i < 3 ? -40 : 40, ((i % 3) - 1) * 38, 0, 11, 12, i < 3 ? 'cyan' : 'sun'))
@@ -60,7 +60,7 @@ function picture(path, k, p) {
                   [x, 0, h],
                   [x, y, h - 14],
                 ],
-                amber,
+                green,
                 2,
               ) + box(x - 12, y - 12, h - 24, 24, 24, 13, j ? 'cyan' : 'sun')
             );
@@ -92,7 +92,7 @@ function picture(path, k, p) {
           [-64, 0, 2],
           [64, 0, 2],
         ],
-        amber,
+        green,
         2,
       ) +
       rep(6, (i) => {
@@ -110,7 +110,7 @@ function picture(path, k, p) {
             : '') + disc(x, y, 0, 7, 10, k === 2 && i > 2 ? 'sun' : 'cyan')
         );
       }) +
-      (k === 2 ? rep(2, (i) => ring((i * 2 - 1) * 37, 0, 2, 32, 'none', i ? amber : ice, 2)) : '')
+      (k === 2 ? rep(2, (i) => ring((i * 2 - 1) * 37, 0, 2, 32, 'none', i ? green : ice, 2)) : '')
     );
   }
   if (path === 'selezione') {
@@ -181,8 +181,8 @@ export function cover({ path, title }) {
     const p = plane(x, 135, 0.81);
     art +=
       picture(path, k, p) +
-      plate(x - 62, 228, 124, 36, k === 1 ? copper : '#40747b', '#161511') +
-      text(x, 252, marks[path][k], k === 1 ? amber : ice, 17);
+      plate(x - 62, 228, 124, 36, k === 1 ? fern : '#44708e', '#161511') +
+      text(x, 252, marks[path][k], k === 1 ? green : ice, 17);
     if (k < 2)
       art +=
         line(
@@ -191,7 +191,7 @@ export function cover({ path, title }) {
             [x + 117, 49],
             [x + 111, 44],
           ],
-          copper,
+          fern,
           2,
         ) +
         line(
@@ -199,7 +199,7 @@ export function cover({ path, title }) {
             [x + 111, 54],
             [x + 117, 49],
           ],
-          copper,
+          fern,
           2,
         );
   }
@@ -212,7 +212,7 @@ export function cover({ path, title }) {
             [135, 103 + a * 0.81],
             [296, 103 + b * 0.81],
           ],
-          a === b ? ice : copper,
+          a === b ? ice : fern,
           1.65,
         );
       }

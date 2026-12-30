@@ -3,12 +3,12 @@
 import {
   plane,
   ice,
-  amber,
+  green,
   paper,
   ink,
-  copper,
+  fern,
   sea,
-  bronze,
+  moss,
   dim,
   t,
   line,
@@ -32,7 +32,7 @@ const cell = (x, y, w, h, value, fill, edge, size = 21) =>
 function letters() {
   const words = [
     [118, 'bay', '.-', t('Ho comprato', 'I have bought'), ice, sea],
-    [478, 'buy', '..-', t('Compra', 'Buy'), amber, bronze],
+    [478, 'buy', '..-', t('Compra', 'Buy'), green, moss],
   ];
   const sign = (kind, x, y, c, fill) =>
     kind === '.' ? oval(x + 9, y, 9, 9, fill, c, 2) : rect(x, y - 9, 58, 18, fill, c);
@@ -102,8 +102,8 @@ function parity() {
                 44,
                 50,
                 digit,
-                wrong ? ember : check ? bronze : sea,
-                wrong ? rust : check ? amber : ice,
+                wrong ? ember : check ? moss : sea,
+                wrong ? rust : check ? green : ice,
                 23,
               );
             })
@@ -123,7 +123,7 @@ function parity() {
       dash,
     ) +
     label(309, 219, t('Scheda', 'Card'), ice, 18) +
-    label(517, 219, t('Controllo', 'Check'), amber, 18)
+    label(517, 219, t('Controllo', 'Check'), green, 18)
   );
 }
 
@@ -143,7 +143,7 @@ function cube() {
   for (const a of words)
     for (const b of words)
       if (a < b && Array.from(a).filter((d, i) => d !== b[i]).length === 1)
-        edges += line([place(a), place(b)], copper, 1.5);
+        edges += line([place(a), place(b)], fern, 1.5);
   return (
     edges +
     words
@@ -152,15 +152,15 @@ function cube() {
           high = ones(w) > 1,
           code = ones(w) % 3 === 0;
         return (
-          rect(x - 27, y - 15, 54, 30, high ? sea : bronze, high ? ice : amber) +
-          (code ? rect(x - 31, y - 19, 62, 38, 'none', high ? ice : amber) : '') +
-          label(x, y + 7, w, high ? ice : amber, 19)
+          rect(x - 27, y - 15, 54, 30, high ? sea : moss, high ? ice : green) +
+          (code ? rect(x - 31, y - 19, 62, 38, 'none', high ? ice : green) : '') +
+          label(x, y + 7, w, high ? ice : green, 19)
         );
       })
       .join('') +
     [
       ['111', ice, sea, 82],
-      ['000', amber, bronze, 154],
+      ['000', green, moss, 154],
     ]
       .map(
         ([w, c, fill, y]) =>
@@ -176,7 +176,7 @@ function storm() {
     ['AAABBBCCC', t('Di seguito', 'In sequence'), 82],
     ['ABCABCABC', t('Distanziate', 'Interleaved'), 173],
   ];
-  const colors = { A: [ice, sea], B: [amber, bronze], C: [paper, '#30281a'] };
+  const colors = { A: [ice, sea], B: [green, moss], C: [paper, '#212d23'] };
   const x = (i) => 185 + 54 * i;
   return (
     rect(x(3) - 6, 27, 170, 200, '#241711', ember) +
@@ -239,8 +239,8 @@ function checks() {
             36,
             38,
             hit ? 1 - digit : digit,
-            hit ? ember : check ? bronze : sea,
-            hit ? rust : check ? amber : ice,
+            hit ? ember : check ? moss : sea,
+            hit ? rust : check ? green : ice,
           )
         );
       })
@@ -256,7 +256,7 @@ function checks() {
               [x(1) - 16, y],
               [x(11) + 16, y],
             ],
-            '#4a3b22',
+            '#2e4432',
             1,
           ) +
           repeat(11, (i) => ((i + 1) & w ? node(x(i + 1), y, !fails, 8) : '')) +
@@ -270,10 +270,10 @@ function checks() {
 // Cifre spedite e schede errate a un'inversione ogni cento cifre.
 function price() {
   const rows = [
-    [t('In chiaro', 'In full'), 12, '11.36', dim, '#30281a'],
+    [t('In chiaro', 'In full'), 12, '11.36', dim, '#212d23'],
     [t('Compressa', 'Compressed'), 7, '6.79', ice, sea],
-    [t('Quattro controlli', 'Four checks'), 11, '0.52', amber, bronze],
-    [t('Tre copie', 'Three copies'), 21, '0.21', paper, '#7d5a2b'],
+    [t('Quattro controlli', 'Four checks'), 11, '0.52', green, moss],
+    [t('Tre copie', 'Three copies'), 21, '0.21', paper, '#426d4c'],
   ];
   return (
     label(292, 30, t('Cifre spedite', 'Digits sent'), paper, 18) +
@@ -306,7 +306,7 @@ function pumps() {
         [x(i), y - ((i % 2 === 0) === on ? 34 : 0)],
         [x(i + 1), y - ((i % 2 === 0) === on ? 34 : 0)],
       ]).flat(),
-      on ? ice : amber,
+      on ? ice : green,
       2.6,
     );
   return (
@@ -316,7 +316,7 @@ function pumps() {
           [x(i), 24],
           [x(i), 226],
         ],
-        '#4a3b22',
+        '#2e4432',
         1,
         dash,
       ),
@@ -324,14 +324,14 @@ function pumps() {
     repeat(
       3,
       (i) =>
-        rect(x(2 * i), 112, 85, 34, sea, 'none') + rect(x(2 * i + 1), 184, 85, 34, bronze, 'none'),
+        rect(x(2 * i), 112, 85, 34, sea, 'none') + rect(x(2 * i + 1), 184, 85, 34, moss, 'none'),
     ) +
     line(
       [
         [x(0), 55],
         [x(6), 55],
       ],
-      copper,
+      fern,
       1,
       dash,
     ) +
@@ -340,7 +340,7 @@ function pumps() {
     steps(218, false) +
     label(80, 62, t('Marea', 'Tide'), paper, 20) +
     label(80, 136, t('Motore', 'Engine'), ice, 20) +
-    label(80, 208, t('Spia', 'Light'), amber, 20)
+    label(80, 208, t('Spia', 'Light'), green, 20)
   );
 }
 
@@ -369,8 +369,8 @@ function clouds() {
     ]);
   }
   return (
-    rect(35, 18, 306, 186, 'none', copper) +
-    rect(379, 18, 306, 186, 'none', copper) +
+    rect(35, 18, 306, 186, 'none', fern) +
+    rect(379, 18, 306, 186, 'none', fern) +
     few.map(([x, y]) => cloud(x, y, ice, '#7ac6cf22')).join('') +
     many.map(([x, y]) => cloud(x, y, rust, '#d1957322')).join('') +
     label(188, 230, t('Sotto la capacità', 'Below capacity'), ice, 19) +
@@ -404,7 +404,7 @@ function power() {
               [x(r), y(bits)],
               [x(r), y(0)],
             ],
-            copper,
+            fern,
             1,
             dash,
           ) +
@@ -415,7 +415,7 @@ function power() {
       })
       .join('') +
     label(40, 118, 'C/W', ice, 19) +
-    label(546, 241, 'P/N', amber, 19)
+    label(546, 241, 'P/N', green, 19)
   );
 }
 
@@ -426,7 +426,7 @@ function alarm() {
     copy = Math.log2(9);
   const rows = [
     [prior, t('Prima dei segnali', 'Before any signal'), '1%', dim],
-    [prior + copy, t('Due contro una', 'Two against one'), '8.3%', amber],
+    [prior + copy, t('Due contro una', 'Two against one'), '8.3%', green],
     [prior + 3 * copy, t('Tre concordi', 'Three in agreement'), '88.0%', ice],
   ];
   return (
@@ -435,7 +435,7 @@ function alarm() {
         [x(0), 20],
         [x(0), 194],
       ],
-      copper,
+      fern,
       1.4,
       dash,
     ) +

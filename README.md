@@ -125,7 +125,7 @@ I capitoli distinguono misure sul decoder, esempi semplificati e stime di memori
 
 Le 26 copertine e le 276 figure interne per edizione sono disegni SVG. Le scene dei capitoli si trovano in [scripts/tavole.mjs](scripts/tavole.mjs), le copertine dei percorsi complementari in [scripts/atlante](scripts/atlante) e le figure interne in [scripts/figure](scripts/figure). Il comando `npm run build` ricostruisce tutte le pagine di lettura e i disegni. Le tavole e i simboli condividono la proiezione isometrica di [assets/solidi.js](assets/solidi.js). Curve e matrici restano sul piano per facilitare il confronto dei valori.
 
-Nei laboratori seleziona un simbolo per passare alla fase corrispondente. La cornice ambra segue il calcolo. [assets/fasi.js](assets/fasi.js) associa ogni simbolo a un passo della simulazione. `npm test` controlla queste associazioni e verifica che le tavole pubblicate corrispondano alle sorgenti.
+Nei laboratori seleziona un simbolo per passare alla fase corrispondente. La cornice verde segue il calcolo. [assets/fasi.js](assets/fasi.js) associa ogni simbolo a un passo della simulazione. `npm test` controlla queste associazioni e verifica che le tavole pubblicate corrispondano alle sorgenti.
 
 ## Esecuzione
 

@@ -12,18 +12,18 @@ import {
   repeat as rep,
   text,
   plate,
-  copper,
+  fern,
   ice,
-  amber,
+  green,
   paper,
   ink,
 } from '../assets/solidi.js';
-const shadow = '#4a3b22',
-  lake = '#183034',
-  rim = '#608e92';
-const dot = (x, y, r, c = amber) => oval(x, y, r, r, c);
+const shadow = '#2e4432',
+  lake = '#1a2e3c',
+  rim = '#638aa6';
+const dot = (x, y, r, c = green) => oval(x, y, r, r, c);
 const range = (n, step) => Array.from({ length: n }, (_, i) => (i - (n - 1) / 2) * step);
-function cable(x, y, end, n = 3, c = copper) {
+function cable(x, y, end, n = 3, c = fern) {
   return range(n, 6)
     .map(
       (v) =>
@@ -40,7 +40,7 @@ function cable(x, y, end, n = 3, c = copper) {
     )
     .join('');
 }
-function tag(x, y, label, c = amber, leader) {
+function tag(x, y, label, c = green, leader) {
   const w = label.length * 11 + 26;
   return (
     (leader ? line([[x, y], ...leader], c, 1.1) + dot(...leader.at(-1), 3, c) : '') +
@@ -53,7 +53,7 @@ function house(p, x, y, w, l, h, tone = 'wood') {
     a = x + w,
     b = y + l,
     H = h + w * 0.37;
-  const edge = tone === 'teal' ? rim : '#b69354';
+  const edge = tone === 'teal' ? rim : '#72a87d';
   return (
     box(x, y, 0, w, l, h, tone) +
     flat(
@@ -72,7 +72,7 @@ function house(p, x, y, w, l, h, tone = 'wood') {
         [a + 2, y - 1, h - 1],
         [a + 2, b + 1, h - 1],
       ],
-      tone === 'teal' ? '#345358' : '#614725',
+      tone === 'teal' ? '#365163' : '#36553c',
       edge,
     ) +
     wire(
@@ -115,7 +115,7 @@ function boardBits(x, y, seq, c) {
           y - 14,
           step * 0.88,
           28,
-          v === '1' ? c : '#806536',
+          v === '1' ? c : '#4d7555',
           v === '1' ? '#282619' : ink,
           3,
         ) + text(X, y + 6, v, v === '1' ? c : paper)
@@ -155,7 +155,7 @@ function beacon(cx, tone) {
           [-21 + i * 12, 35, 5],
           [-21 + i * 12, 35, 13],
         ],
-        tone === 'sun' ? amber : ice,
+        tone === 'sun' ? green : ice,
         3,
       ),
     )
@@ -164,7 +164,7 @@ function beacon(cx, tone) {
 function code() {
   const input = '010101010101',
     { low, high } = encode(input).at(-1);
-  let s = boardBits(161, 43, input, ice) + boardBits(485, 43, binary(low, high), amber);
+  let s = boardBits(161, 43, input, ice) + boardBits(485, 43, binary(low, high), green);
   const p = plane(320, 162);
   s += cable(112, 139, 532, 5) + beacon(114, 'cyan') + beacon(526, 'sun') + p.base(124, 124);
   for (let i = 0; i < 4; i++)
@@ -194,7 +194,7 @@ function tower(cx) {
           [u * 26, v * 26, 0],
           [u * 3, v * 3, 130],
         ],
-        amber,
+        green,
         2.3,
       ) + p.box(u * 26 - 5, v * 26 - 5, 0, 10, 10, 7, 'brass');
     if (u < 0 || v < 0) continue;
@@ -209,7 +209,7 @@ function tower(cx) {
               [w * sign, w, h],
               [a * -sign, a, h + 30],
             ],
-            copper,
+            fern,
             1,
           ) +
           p.wire(
@@ -217,7 +217,7 @@ function tower(cx) {
               [w, w * sign, h],
               [a, a * -sign, h + 30],
             ],
-            copper,
+            fern,
             1,
           );
     }
@@ -228,7 +228,7 @@ function tower(cx) {
         [0, 0, 126],
         [0, 0, 152],
       ],
-      amber,
+      green,
       2,
     ) + dot(cx, 51, 5, ice);
   for (let i = 1; i <= 3; i++)
@@ -307,12 +307,12 @@ function windGauge() {
           [cx, cy],
           [cx + dx, cy + dy],
         ],
-        amber,
+        green,
         3,
       ) +
-      oval(cx + dx, cy + dy, 14, 11, '#214045', ice, 2) +
+      oval(cx + dx, cy + dy, 14, 11, '#233e50', ice, 2) +
       oval(cx + dx - 3, cy + dy - 2, 7, 5, ink, ice, 1.2);
-  s += dot(cx, cy, 6, amber);
+  s += dot(cx, cy, 6, green);
   for (const [y, w] of [
     [47, 74],
     [72, 96],
@@ -387,7 +387,7 @@ function twoBundles() {
   for (const v of [1, 2, 3, 6, 9, 10])
     s += q.box(-93 + 18 * v, -15, 10, 6, 20, 26, v < 4 ? 'brass' : 'cyan');
   for (const [v, c] of [
-    [2, amber],
+    [2, green],
     [25 / 3, ice],
   ]) {
     const [x, y] = q.at(-90 + 18 * v, -5, 46);
@@ -417,7 +417,7 @@ function chip(cx, y, name, kind = 'wood', k = 1) {
             [a, j * 47, 4],
             [a, j * 47, 0],
           ],
-          copper,
+          fern,
           2.4 * k,
         ) +
         p.wire(
@@ -426,7 +426,7 @@ function chip(cx, y, name, kind = 'wood', k = 1) {
             [j * 47, a, 4],
             [j * 47, a, 0],
           ],
-          copper,
+          fern,
           2.4 * k,
         );
     }
@@ -458,11 +458,11 @@ function lighthouse() {
     p.disc(0, 0, 101, 20, 6, 'brass') +
     p.box(30, 14, 0, 24, 24, 16, 'teal') +
     p.disc(42, 26, 16, 7, 5, 'cyan') +
-    oval(42, 48, 15, 15, '#856433', amber) +
+    oval(42, 48, 15, 15, '#4b7754', green) +
     rep(12, (i) => {
       const a = (i * Math.PI) / 6,
         pt = (r) => [42 + Math.cos(a) * r, 48 + Math.sin(a) * r];
-      return line([pt(20), pt(25)], amber);
+      return line([pt(20), pt(25)], green);
     });
   s += chip(306, 157, 'h', 'teal', 0.94) + chip(463, 157, 'q', 'brass', 0.94);
   s +=
@@ -473,7 +473,7 @@ function lighthouse() {
         [306, 54],
         [306, 104],
       ],
-      copper,
+      fern,
       1.8,
     ) +
     face(
@@ -482,8 +482,8 @@ function lighthouse() {
         [306, 104],
         [312, 92],
       ],
-      amber,
-      amber,
+      green,
+      green,
     ) +
     tag(384, 54, 'Errore');
   const q = plane(562, 149);
@@ -493,8 +493,8 @@ function lighthouse() {
     ['0', '0', '1', '0', '1', '0', '0', '1']
       .map(
         (l, i) =>
-          plate(264 + i * 41, 214, 34, 36, l === '1' ? amber : ice, ink, 4) +
-          text(281 + i * 41, 239, l, l === '1' ? amber : ice, 20),
+          plate(264 + i * 41, 214, 34, 36, l === '1' ? green : ice, ink, 4) +
+          text(281 + i * 41, 239, l, l === '1' ? green : ice, 20),
       )
       .join('')
   );
@@ -511,7 +511,7 @@ function press() {
         [-43, 0, 135],
         [43, 0, 135],
       ],
-      amber,
+      green,
       4,
     ) +
     p.disc(43, 0, 131, 5, 8, 'wood') +
@@ -537,7 +537,7 @@ function press() {
         [352, y + 13],
         [416, y + 13],
       ],
-      i === 0 ? amber : rim,
+      i === 0 ? green : rim,
       1.75,
     );
     for (let j = 0; j < 6 + (i ? 2 : 0); j++) {
@@ -551,8 +551,8 @@ function press() {
             [x + 30, y - 7],
             [x + 22, y],
           ],
-          i ? rim : '#775d34',
-          i ? ice : copper,
+          i ? rim : '#486c4f',
+          i ? ice : fern,
         ) +
         face(
           [
@@ -562,16 +562,16 @@ function press() {
             [x + 22, y + 29],
           ],
           ink,
-          i ? ice : copper,
+          i ? ice : fern,
         ) +
-        plate(x, y, 22, 29, i ? rim : copper, c === 'teal' ? lake : '#2a2111', 0) +
-        text(x + 11, y + 21, (i ? 'abbaiano' : 'abbaia')[j], i ? ice : amber, 19);
+        plate(x, y, 22, 29, i ? rim : fern, c === 'teal' ? lake : '#19261b', 0) +
+        text(x + 11, y + 21, (i ? 'abbaiano' : 'abbaia')[j], i ? ice : green, 19);
     }
   }
   const words = ['Il', 'cane', 'del', 'vicino', '?'];
   return (
     s +
-    words.map((v, i) => tag([284, 348, 416, 495, 563][i], 226, v, i === 4 ? amber : paper)).join('')
+    words.map((v, i) => tag([284, 348, 416, 495, 563][i], 226, v, i === 4 ? green : paper)).join('')
   );
 }
 function switches() {
@@ -597,7 +597,7 @@ function switches() {
           [436, 148],
           [548, 148],
         ],
-        copper,
+        fern,
         2,
       ) +
       p.base(67, 66) +
@@ -611,7 +611,7 @@ function switches() {
         paper,
         5,
       ) +
-      dot(i ? 78 : 116, y - 40, 9, i ? amber : ice) +
+      dot(i ? 78 : 116, y - 40, 9, i ? green : ice) +
       text(32, y + 5, i ? 'y' : 'x', paper, 23) +
       chip(306, y + 13, i ? 'y−x' : 'x−y', 'teal', 0.97) +
       tag(304, y + 52, 'ReLU', ice);
@@ -623,7 +623,7 @@ function switches() {
     p.base(77, 77) +
     p.disc(0, 0, 0, 19, 15, 'plate') +
     p.disc(0, 0, 15, 13, 16, 'brass') +
-    oval(548, 108, 31, 34, '#977334', amber, 2.3) +
+    oval(548, 108, 31, 34, '#53885f', green, 2.3) +
     line(
       [
         [537, 133],
@@ -642,7 +642,7 @@ function switches() {
           [548 + 41 * Math.cos(a), 108 - 42 * Math.sin(a)],
           [548 + 52 * Math.cos(a), 108 - 53 * Math.sin(a)],
         ],
-        amber,
+        green,
         2,
       );
     }) +
@@ -666,7 +666,7 @@ function railway() {
         [20, 183],
         [609, 183],
       ],
-      copper,
+      fern,
       2,
     ) +
     line(
@@ -674,7 +674,7 @@ function railway() {
         [29, 197],
         [618, 197],
       ],
-      copper,
+      fern,
       2,
     );
   for (const [i, w] of ['Il', 'cane', 'del', 'vicino'].entries()) {
@@ -686,7 +686,7 @@ function railway() {
       p.box(-16, -20, 38, 26, 26, 25, 'wood') +
       p.box(-18, -22, 63, 30, 30, 4, 'brass');
     s +=
-      oval(x - 8, 84, 8, 8, ink, amber) +
+      oval(x - 8, 84, 8, 8, ink, green) +
       line(
         [
           [x - 8, 78],
@@ -695,7 +695,7 @@ function railway() {
         ],
         paper,
       );
-    s += tag(x, 242, w, ice, [[x, 192]]) + dot(x, 190, 6, amber);
+    s += tag(x, 242, w, ice, [[x, 192]]) + dot(x, 190, 6, green);
     if (i < 3)
       s += face(
         [
@@ -703,8 +703,8 @@ function railway() {
           [x + 76, 190],
           [x + 63, 196],
         ],
-        amber,
-        amber,
+        green,
+        green,
       );
   }
   return s;
@@ -722,8 +722,8 @@ function mask() {
         y,
         69,
         43,
-        i < j ? shadow : j === 1 && i === 3 ? amber : rim,
-        i < j ? ink : i === 3 ? '#3b2d16' : lake,
+        i < j ? shadow : j === 1 && i === 3 ? green : rim,
+        i < j ? ink : i === 3 ? '#213525' : lake,
         5,
       );
       if (i < j)
@@ -737,11 +737,11 @@ function mask() {
             1.5,
           ),
         );
-      else s += oval(x + 34, y + 21, 6, 6, i === 3 ? amber : ice);
+      else s += oval(x + 34, y + 21, 6, 6, i === 3 ? green : ice);
     }
     s +=
       text(329 + i * 79, 36, words[i], paper, 17) +
-      text(246, y + 27, words[i], i === 3 ? amber : paper, 17);
+      text(246, y + 27, words[i], i === 3 ? green : paper, 17);
   }
   s += chip(114, 140, 'Q · K', 'teal', 1.14) + tag(113, 233, 'Maschera', ice);
   return s;
@@ -787,19 +787,19 @@ function decoder() {
           [42, 49, 78],
           [42, 49, 55],
         ],
-        amber,
+        green,
         1.65,
       ) + tag(x, 243, 'Blocco ' + (x === 234 ? '1' : '2'));
   }
   const rate = prediction.p[prediction.id];
   return (
     s +
-    plate(496, 74, 128, 134, copper, ink) +
+    plate(496, 74, 128, 134, fern, ink) +
     text(560, 102, 'Massimo', paper, 17) +
     text(560, 135, prediction.word, ice, 21) +
-    plate(510, 148, 100, 10, shadow, '#211d11', 1) +
+    plate(510, 148, 100, 10, shadow, '#162018', 1) +
     plate(510, 148, 100 * rate, 10, ice, lake, 1) +
-    text(560, 188, (100 * rate).toFixed(2).replace('.', ',') + '%', amber, 19)
+    text(560, 188, (100 * rate).toFixed(2).replace('.', ',') + '%', green, 19)
   );
 }
 function cache() {
@@ -819,12 +819,12 @@ function cache() {
             [-39 + 7.5 * k, y + 9, 12],
             [-39 + 7.5 * k, y + 9, 18],
           ],
-          amber,
+          green,
           1.6,
         ),
       );
     }
-    s += tag(x, 247, j ? 'V · valori' : 'K · chiavi', j ? amber : ice);
+    s += tag(x, 247, j ? 'V · valori' : 'K · chiavi', j ? green : ice);
   }
   s += chip(320, 162, 'KV', 'brass', 1.1);
   return s + tag(320, 48, 'Cache', paper, [[320, 98]]);
@@ -856,7 +856,7 @@ function library() {
             [x + 2, 20, h + 10],
             [x + 7, 20, h + 10],
           ],
-          amber,
+          green,
         );
     }
   }
@@ -872,7 +872,7 @@ function library() {
         [-38, -33 + i * 12, 15],
         [43 - (i % 3) * 8, -33 + i * 12, 15],
       ],
-      i === 3 ? '#087583' : shadow,
+      i === 3 ? '#1f6e9d' : shadow,
       i === 3 ? 5 : 2,
     );
   return (
@@ -882,17 +882,17 @@ function library() {
         [488, 159],
         [542, 199],
       ],
-      copper,
+      fern,
       12,
     ) +
     oval(456, 134, 44, 44, 'none', ink, 8) +
-    oval(456, 134, 44, 44, 'none', amber, 4) +
+    oval(456, 134, 44, 44, 'none', green, 4) +
     line(
       [
         [492, 160],
         [543, 201],
       ],
-      amber,
+      green,
       5,
     ) +
     tag(510, 43, 'Fonte', ice, [
@@ -953,7 +953,7 @@ function wharf() {
           [92, -8 + 6 * i, 27],
           [115 - (i % 2) * 7, -8 + 6 * i, 27],
         ],
-        i === 1 ? '#087583' : shadow,
+        i === 1 ? '#1f6e9d' : shadow,
         i === 1 ? 3 : 1.6,
       ),
     );
@@ -961,14 +961,14 @@ function wharf() {
     s +
     tag(508, 72, 'Levante', ice, [[432, 81]]) +
     tag(112, 240, 'Ponente', ice, [[162, 204]]) +
-    tag(556, 218, 'Registro', amber, [[494, 228]])
+    tag(556, 218, 'Registro', green, [[494, 228]])
   );
 }
 // La cisterna in sezione, con il galleggiante legato alla valvola, e il registro delle letture.
 function cistern() {
   const p = plane(232, 186, 0.78),
     q = plane(490, 176, 0.92);
-  const water = ['#2c5a60', '#17373b', '#1f474c', ice];
+  const water = ['#305670', '#1a3446', '#23445a', ice];
   let s =
     p.box(-84, -84, -8, 168, 168, 8, 'board') +
     p.box(-84, -84, 0, 168, 9, 96, 'wood') +
@@ -980,7 +980,7 @@ function cistern() {
         [-75, -75, 66],
         [75, -75, 66],
       ],
-      amber,
+      green,
       1.6,
       'stroke-dasharray="5 4"',
     );
@@ -990,7 +990,7 @@ function cistern() {
         [-58 + 34 * i, 58, 50],
         [-44 + 34 * i, 44, 50],
       ],
-      '#4f8d93',
+      '#5488ab',
       1.2,
     );
   s +=
@@ -1015,7 +1015,7 @@ function cistern() {
         [0, -48, 6],
         [0, 48, 6],
       ],
-      '#8d7449',
+      '#5e8365',
       2,
     );
   [22, -8, 14, -26, 6, 18, -12, 9].forEach((v, i) => {
@@ -1026,7 +1026,7 @@ function cistern() {
           [-46, y, 7],
           [-10, y, 7],
         ],
-        '#6b5836',
+        '#46634c',
         1.5,
       ) +
       q.wire(
@@ -1034,14 +1034,14 @@ function cistern() {
           [28, y, 7],
           [28 + v * 0.8, y, 7],
         ],
-        v > 0 ? '#087583' : '#8a4f1c',
+        v > 0 ? '#1f6e9d' : '#336f42',
         4,
       );
   });
   return (
     s +
-    tag(432, 46, 'Valvola', amber, [[326, 54]]) +
-    tag(84, 222, 'Segno', amber, [[131, 135]]) +
+    tag(432, 46, 'Valvola', green, [[326, 54]]) +
+    tag(84, 222, 'Segno', green, [[131, 135]]) +
     tag(500, 256, 'Registro', ice, [[492, 214]])
   );
 }
@@ -1054,7 +1054,7 @@ function curtain() {
     p.disc(-104, -62, 0, 27, 52, 'teal') +
     p.ring(-104, -62, 52, 22, ink, rim) +
     p.disc(-12, -62, 0, 27, 52, 'wood') +
-    p.ring(-12, -62, 52, 22, ink, copper) +
+    p.ring(-12, -62, 52, 22, ink, fern) +
     p.disc(80, -62, 0, 27, 52, 'teal') +
     p.ring(80, -62, 52, 22, ink, rim);
   for (const [x, on] of [
@@ -1065,7 +1065,7 @@ function curtain() {
     [74, 0],
     [88, 0],
   ])
-    s += oval(...p.at(x, -62, 56), 6.5, 6.5, on ? '#805f29' : '#39666b', on ? amber : ice, 1.3);
+    s += oval(...p.at(x, -62, 56), 6.5, 6.5, on ? '#44724e' : '#3d627c', on ? green : ice, 1.3);
   for (let i = 0; i < 14; i++) {
     const x = -160 + 22 * i,
       y = i % 2 ? 6 : 0;
@@ -1077,7 +1077,7 @@ function curtain() {
         [x, y, 24 + 10 * ((i + 2) % 3)],
       ],
       cloth[i % 2],
-      '#a37a33',
+      '#579264',
       1,
     );
   }
@@ -1086,14 +1086,14 @@ function curtain() {
       [-168, 3, 95],
       [156, 3, 95],
     ],
-    amber,
+    green,
     4,
   );
   s += p.box(-160, 44, 0, 320, 26, 8, 'pale');
   [...'0010111000'].forEach((mark, i) => {
     s += p.disc(-142 + 31 * i, 57, 8, 8, 8, mark === '1' ? 'brass' : 'cyan');
   });
-  return s + tag(512, 58, 'Stati', amber, [[437, 122]]) + tag(534, 214, 'Segni', ice, [[396, 230]]);
+  return s + tag(512, 58, 'Stati', green, [[437, 122]]) + tag(534, 214, 'Segni', ice, [[396, 230]]);
 }
 // La navetta fra Mneme e il faro. Dove mancano le letture l'ovale dell'incertezza si allarga.
 function course() {
@@ -1107,27 +1107,27 @@ function course() {
     p.disc(122, -32, 73, 11, 15, 'sun') +
     p.disc(122, -32, 88, 15, 4, 'brass');
   s +=
-    oval(92, 66, 46, 46, '#1d3a40', rim, 1.6) +
-    oval(92, 66, 66, 17, 'none', amber, 2.2) +
-    oval(78, 54, 7, 7, '#142a2f', rim, 1) +
-    oval(104, 82, 5, 5, '#142a2f', rim, 1);
+    oval(92, 66, 46, 46, '#1f3849', rim, 1.6) +
+    oval(92, 66, 66, 17, 'none', green, 2.2) +
+    oval(78, 54, 7, 7, '#152936', rim, 1) +
+    oval(104, 82, 5, 5, '#152936', rim, 1);
   s += line(
     Array.from({ length: 31 }, (_, i) => at(0.12 + 0.024 * i)),
-    copper,
+    fern,
     1.6,
     'stroke-dasharray="6 5"',
   );
   [0.18, 0.28, 0.38, 0.48].forEach((u, i) => {
     const [x, y] = at(u);
     s +=
-      oval(x, y, 9, 6, '#142a2f', ice, 1.4) + dot(x + [6, -8, 5, -4][i], y + [-9, 8, 7, -8][i], 4);
+      oval(x, y, 9, 6, '#152936', ice, 1.4) + dot(x + [6, -8, 5, -4][i], y + [-9, 8, 7, -8][i], 4);
   });
   [
     [0.59, 17, 11],
     [0.72, 30, 18],
   ].forEach(([u, a, b]) => {
     const [x, y] = at(u);
-    s += '<g fill-opacity=".45">' + oval(x, y, a, b, '#39666b', ice, 1.6) + '</g>';
+    s += '<g fill-opacity=".45">' + oval(x, y, a, b, '#3d627c', ice, 1.6) + '</g>';
   });
   const [x, y] = at(0.72);
   s +=
@@ -1152,8 +1152,8 @@ function course() {
   return (
     s +
     tag(92, 150, 'Mneme', ice, [[92, 113]]) +
-    tag(250, 218, 'Letture', amber, [[218, 111]]) +
-    tag(544, 44, 'Approdo', amber, [[465, 106]])
+    tag(250, 218, 'Letture', green, [[218, 111]]) +
+    tag(544, 44, 'Approdo', green, [[465, 106]])
   );
 }
 const plates = {
@@ -1207,7 +1207,7 @@ export function chapterCover(chapter) {
     '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="286" viewBox="0 0 640 286" font-family="monospace" stroke-linejoin="round" stroke-linecap="round">\n<title>' +
     chapter.title +
     '</title>\n' +
-    '<defs><pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#f2b648" opacity=".09"/></pattern></defs>\n' +
+    '<defs><pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#79d28d" opacity=".09"/></pattern></defs>\n' +
     '<rect width="640" height="286" fill="#0f0d0a"/><rect width="640" height="286" fill="url(#grid)"/>\n' +
     draw().replaceAll('><', '>\n<') +
     '\n</svg>\n';

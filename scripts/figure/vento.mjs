@@ -2,12 +2,12 @@
 // I parametri si ricavano qui dagli stessi conteggi, senza ricopiare i risultati.
 import {
   ice,
-  amber,
+  green,
   paper,
   ink,
-  copper,
+  fern,
   sea,
-  bronze,
+  moss,
   dim,
   t,
   line,
@@ -70,7 +70,7 @@ function meridian() {
   return (
     line(
       samples(50, 670, (x) => [x, Y(x)]),
-      copper,
+      fern,
       2.4,
     ) +
     line(
@@ -101,7 +101,7 @@ function meridian() {
                 (x + X(stations[i - 1][1])) / 2,
                 Y((x + X(stations[i - 1][1])) / 2) - 13,
                 i,
-                amber,
+                green,
                 19,
               )
             : '')
@@ -120,7 +120,7 @@ function zeros() {
         y = 27 + Math.floor(i / 20) * 34,
         on = altered.has(i);
       return (
-        rect(x - 12, y - 1, 24, 28, on ? ember : ink, on ? rust : '#5c4a28') +
+        rect(x - 12, y - 1, 24, 28, on ? ember : ink, on ? rust : '#38553e') +
         label(x, y + 20, on ? 1 : 0, on ? rust : dim, 18)
       );
     }) +
@@ -204,7 +204,7 @@ function squares() {
   };
   return (
     panel(52, 2.2, 'w = ' + decimal('2.2'), ice) +
-    panel(398, slope, 'w = ' + decimal(slope.toFixed(3)), amber)
+    panel(398, slope, 'w = ' + decimal(slope.toFixed(3)), green)
   );
 }
 
@@ -269,12 +269,12 @@ function path() {
                   [X(to), h + 5],
                   [X(to), h + 37],
                 ],
-                copper,
+                fern,
                 1,
                 dash,
               )
             : '') +
-          oval(X(y / x), h, 7, 7, bronze, amber, 1.8) +
+          oval(X(y / x), h, 7, 7, moss, green, 1.8) +
           label(X(to) + (s > 0 ? 38 : -42), h + (s > 0 ? -7 : 20), decimal(+to.toFixed(4)), ice, 17)
         );
       })
@@ -376,27 +376,27 @@ function cards() {
   const bar = (y, q, c) =>
     label(97, y + 21, Math.round(100 * q) + '%', c, 21) +
     rect(150, y, 500 * q, 30, sea, ice) +
-    rect(150 + 500 * q, y, 500 * (1 - q), 30, bronze, amber);
+    rect(150 + 500 * q, y, 500 * (1 - q), 30, moss, green);
   return (
     repeat(10, (i) => {
       const x = 124 + i * 48,
         ok = i < 8;
       return (
-        rect(x, 25, 38, 52, ok ? sea : bronze, ok ? ice : amber) +
+        rect(x, 25, 38, 52, ok ? sea : moss, ok ? ice : green) +
         repeat(3, (j) =>
           line(
             [
               [x + 8, 38 + 12 * j],
               [x + (ok || j !== 1 ? 30 : 16), 38 + 12 * j],
             ],
-            ok ? ice : amber,
+            ok ? ice : green,
             2,
           ),
         )
       );
     }) +
     label(320, 104, t('Otto salve', 'Eight saved'), ice, 19) +
-    label(553, 104, t('Due perdute', 'Two lost'), amber, 19) +
+    label(553, 104, t('Due perdute', 'Two lost'), green, 19) +
     bar(126, 0.6, paper) +
     bar(180, 0.99, paper) +
     label(
@@ -455,7 +455,7 @@ function sigmoid() {
               [X(0), Y(v)],
               [X(8), Y(v)],
             ],
-            '#5c4a28',
+            '#38553e',
             1,
             dash,
           ) + label(X(0) - 32, Y(v) + 6, 100 * v + '%', paper, 17),
@@ -501,7 +501,7 @@ function bell() {
     [-2, -1, 0, 1, 2]
       .map((s) => {
         const bits = (s * s) / (2 * Math.LN2),
-          c = s ? amber : ice;
+          c = s ? green : ice;
         return (
           line(
             [
@@ -612,8 +612,8 @@ export const winds = {
       'Eight cards saved and two lost. The two bars divide the probability into 60 and 40, and into 99 and 1.',
     ),
     t(
-      'Le dieci schede di una sera di forza 4 e le previsioni dei due impiegati. La parte ambra è la probabilità lasciata alla perdita della scheda. Nella seconda barra è appena visibile.',
-      'The ten cards of an evening of force 4 and the predictions of the two assistants. The amber part is the probability left to the loss of the card. In the second bar it is barely visible.',
+      'Le dieci schede di una sera di forza 4 e le previsioni dei due impiegati. La parte verde è la probabilità lasciata alla perdita della scheda. Nella seconda barra è appena visibile.',
+      'The ten cards of an evening of force 4 and the predictions of the two assistants. The green part is the probability left to the loss of the card. In the second bar it is barely visible.',
     ),
     cards,
   ),
@@ -623,8 +623,8 @@ export const winds = {
       'Confidence in a saved card decreases with the wind and is 64.1% at force 5.',
     ),
     t(
-      'La regressione logistica sulle ottanta schede. I dischi ambra sono le frequenze osservate. Oltre forza 4 la curva è tratteggiata, poiché nessuna scheda la conferma.',
-      'Logistic regression on the eighty cards. The amber discs are the observed frequencies. Beyond force 4 the curve is dashed, since no card confirms it.',
+      'La regressione logistica sulle ottanta schede. I dischi verdi sono le frequenze osservate. Oltre forza 4 la curva è tratteggiata, poiché nessuna scheda la conferma.',
+      'Logistic regression on the eighty cards. The green discs are the observed frequencies. Beyond force 4 the curve is dashed, since no card confirms it.',
     ),
     sigmoid,
   ),

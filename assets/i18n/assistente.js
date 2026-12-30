@@ -277,8 +277,8 @@ export const copy = {
     'The question is always the same. The notice changes, and the weights stay fixed.',
   ),
   theThreeTokenOfTheRequest: localize(
-    'Le tre parole della domanda hanno peso zero nel costo. L’ultima, in ambra, è la risposta voluta.',
-    'The three words of the question have weight zero in the cost. The last, in amber, is the answer wanted.',
+    'Le tre parole della domanda hanno peso zero nel costo. L’ultima, in verde, è la risposta voluta.',
+    'The three words of the question have weight zero in the cost. The last, in green, is the answer wanted.',
   ),
   threePreferencesAgainstOne: localize('Tre voti contro uno', 'Three votes against one'),
   tuesday: localize('Martedì', 'Tuesday'),

@@ -2,7 +2,7 @@
 import { random } from '../../assets/percorso/decoder.js';
 import {
   ice,
-  amber,
+  green,
   paper,
   dim,
   t,
@@ -57,9 +57,9 @@ function tuned() {
               cy - wide(Math.abs(x) + 6),
               16,
               2 * wide(Math.abs(x) + 6),
-              x ? '#563f21' : '#214047',
-              x ? amber : ice,
-            ) + label(cx + x, cy + 6, x ? '−' : '+', x ? amber : ice, 18),
+              x ? '#304c35' : '#233e51',
+              x ? green : ice,
+            ) + label(cx + x, cy + 6, x ? '−' : '+', x ? green : ice, 18),
         )
         .join('')
     );
@@ -124,19 +124,19 @@ function hull() {
               11,
               13.5,
               v ? tone[0] : '#161511',
-              v ? tone[1] : '#2d281c',
+              v ? tone[1] : '#212b23',
             ),
           )
           .join(''),
       )
       .join('');
   return (
-    draw(ship, 34, ['#3c3626', paper]) +
-    draw(across, 268, ['#214047', ice]) +
-    draw(down, 494, ['#563f21', amber]) +
+    draw(ship, 34, ['#2d3a30', paper]) +
+    draw(across, 268, ['#233e51', ice]) +
+    draw(down, 494, ['#304c35', green]) +
     label(133, 222, t('Lo scafo', 'The hull'), paper, 17) +
     label(361, 222, t('Da una colonna all’altra', 'From column to column'), ice, 17) +
-    label(593, 222, t('Da una riga all’altra', 'From row to row'), amber, 17)
+    label(593, 222, t('Da una riga all’altra', 'From row to row'), green, 17)
   );
 }
 // Due pesi condivisi da cinque posizioni, corretti sul quadrato dell'errore medio.
@@ -186,12 +186,12 @@ function learned() {
       .map((i) =>
         curve(
           path.map((w, s) => [X(s), Y(w[i])]),
-          i ? ice : amber,
+          i ? ice : green,
         ),
       )
       .join('') +
     label(640, Y(path[60][1]) + 4, t('Destra', 'Right'), ice, 17) +
-    label(640, Y(path[60][0]) + 6, t('Sinistra', 'Left'), amber, 17) +
+    label(640, Y(path[60][0]) + 6, t('Sinistra', 'Left'), green, 17) +
     [0, 20, 40, 60].map((s) => label(X(s), 230, s, paper, 16)).join('') +
     [-1, 0, 1].map((v) => label(80, Y(v) + 6, decimal(v), paper, 16)).join('')
   );
@@ -213,8 +213,8 @@ function places() {
       })
       .join('') +
     label(152, 232, t('Fotocellule', 'Photocells'), ice, 16) +
-    label(402, 232, t('Risposte', 'Responses'), amber, 16) +
-    label(584, 232, t('Massimo', 'Maximum'), amber, 16)
+    label(402, 232, t('Risposte', 'Responses'), green, 16) +
+    label(584, 232, t('Massimo', 'Maximum'), green, 16)
   );
 }
 function pyramid() {
@@ -346,11 +346,11 @@ function tower() {
         (row, k) =>
           curve(
             row.map((v, i) => [X(i), Y(v)]),
-            k ? ice : amber,
+            k ? ice : green,
           ) + row.map((v, i) => node(X(i), Y(v), k === 1, 6)).join(''),
       )
       .join('') +
-    label(640, Y(plain[4]) + 6, t('In fila', 'In a row'), amber, 17) +
+    label(640, Y(plain[4]) + 6, t('In fila', 'In a row'), green, 17) +
     label(640, Y(short[4]) + 2, t('Con la via diretta', 'With the direct way'), ice, 15) +
     depths.map((l, i) => label(X(i), 230, l, paper, 16)).join('') +
     [0.1, 0.01, 0.001].map((v) => label(66, Y(v) + 6, decimal(v), paper, 16)).join('')
@@ -405,7 +405,7 @@ function way() {
         [200, 172],
         [286, 172],
       ],
-      amber,
+      green,
       2,
     ) +
     line(
@@ -414,10 +414,10 @@ function way() {
         [450, 172],
         [450, 138],
       ],
-      amber,
+      green,
       2,
     ) +
-    `<circle cx="450" cy="125" r="13" fill="#214047" stroke="${ice}" stroke-width="1.8"/>` +
+    `<circle cx="450" cy="125" r="13" fill="#233e51" stroke="${ice}" stroke-width="1.8"/>` +
     label(450, 132, '+', ice, 20) +
     arrow(463, 125, 556, 125, ice, 2.4) +
     label(325, 46, t('La copia passa intatta', 'The copy passes intact'), ice, 17) +
@@ -425,7 +425,7 @@ function way() {
       325,
       226,
       t('Il ramo calcola la correzione', 'The branch calculates the correction'),
-      amber,
+      green,
       17,
     )
   );
@@ -464,13 +464,13 @@ function berth() {
       .map((k, r) =>
         poses[k]
           .map((v, i) =>
-            rect(36 + 13.5 * i, 46 + 54 * r, 12, 32, v ? '#214047' : '#161511', v ? ice : faint),
+            rect(36 + 13.5 * i, 46 + 54 * r, 12, 32, v ? '#233e51' : '#161511', v ? ice : faint),
           )
           .join(''),
       )
       .join('') +
     axes(312, 200, 320, 184) +
-    spectrum.map((v, k) => rect(X(k) - 11, Y(v), 22, 200 - Y(v), '#563f21', amber)).join('') +
+    spectrum.map((v, k) => rect(X(k) - 11, Y(v), 22, 200 - Y(v), '#304c35', green)).join('') +
     line(
       [
         [312, Y(0) - 1.5],
@@ -495,7 +495,7 @@ function bottleneck() {
         [X(0), Y(0)],
         [X(8), Y(8)],
       ],
-      amber,
+      green,
       2.6,
     ) +
     [
@@ -544,7 +544,7 @@ function bottleneck() {
     cell(542, 92, 46, 42, '4', 2, 20) +
     link(592, 622, 113) +
     cell(626, 92, 66, 42, '4, 4', 1, 18) +
-    label(565, 226, t('Un numero solo', 'A single number'), amber, 16)
+    label(565, 226, t('Un numero solo', 'A single number'), green, 16)
   );
 }
 
@@ -566,8 +566,8 @@ export const gazes = {
       'A ship on a grid, its vertical edges and its horizontal edges.',
     ),
     t(
-      'Una nave su nove righe di sedici fotocellule, e le celle nelle quali un filtro di due soli pesi trova una differenza. In azzurro i bordi verticali, in ambra quelli orizzontali.',
-      'A ship on nine rows of sixteen photocells, and the cells in which a filter with only two weights finds a difference. In blue the vertical edges, in amber the horizontal ones.',
+      'Una nave su nove righe di sedici fotocellule, e le celle nelle quali un filtro di due soli pesi trova una differenza. In azzurro i bordi verticali, in verde quelli orizzontali.',
+      'A ship on nine rows of sixteen photocells, and the cells in which a filter with only two weights finds a difference. In blue the vertical edges, in green the horizontal ones.',
     ),
     hull,
   ),

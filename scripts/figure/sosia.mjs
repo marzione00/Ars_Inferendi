@@ -14,11 +14,11 @@ import { w } from '../../assets/percorso/modello.js';
 import { history } from '../../assets/percorso/pesi.js';
 import {
   ice,
-  amber,
+  green,
   paper,
   ink,
   sea,
-  bronze,
+  moss,
   dim,
   t,
   line,
@@ -57,8 +57,8 @@ function doubles() {
   return (
     machine(96, t('Faro', 'Lighthouse')) +
     machine(474, 'Mneme') +
-    label(171, 40, 'il cane del vicino…', amber, 16) +
-    label(549, 40, 'il cane del vicino…', amber, 16) +
+    label(171, 40, 'il cane del vicino…', green, 16) +
+    label(549, 40, 'il cane del vicino…', green, 16) +
     arrow(256, 112, 466, 112, ice, 3) +
     label(360, 98, '01101001110', ice, 18) +
     label(360, 142, '11 bit', paper, 18)
@@ -95,8 +95,8 @@ function corpus() {
                 42 + 38 * i,
                 54,
                 30,
-                [ink, sea, bronze][k],
-                [dim, ice, amber][k],
+                [ink, sea, moss][k],
+                [dim, ice, green][k],
               );
             })
             .join(''),
@@ -105,7 +105,7 @@ function corpus() {
     [
       [t('28 per imparare', '28 to learn from'), dim, 232],
       [t('4 di controllo', '4 for checking'), ice, 420],
-      [t('4 di prova', '4 for the test'), amber, 594],
+      [t('4 di prova', '4 for the test'), green, 594],
     ]
       .map(([s, c, x]) => label(x, 218, s, c, 17))
       .join('')
@@ -130,10 +130,10 @@ function drawers() {
           y,
           Math.max(3, n / 21),
           27,
-          i === 2 || i === 3 ? sea : bronze,
-          i === 2 || i === 3 ? ice : amber,
+          i === 2 || i === 3 ? sea : moss,
+          i === 2 || i === 3 ? ice : green,
         ) +
-        label(236 + n / 21, y + 19, thousands(n), i === 2 || i === 3 ? ice : amber, 17)
+        label(236 + n / 21, y + 19, thousands(n), i === 2 || i === 3 ? ice : green, 17)
       );
     })
     .join('');
@@ -145,7 +145,7 @@ function descent() {
   return (
     axes(100, 196, 470, 176) +
     [
-      [1, amber],
+      [1, green],
       [2, ice],
     ]
       .map(([k, c]) =>
@@ -171,7 +171,7 @@ function descent() {
       634,
       Y(history.at(-1)[1]) + 12,
       t('Lettura ', 'Learning ') + decimal(history.at(-1)[1].toFixed(3)),
-      amber,
+      green,
       16,
     )
   );
@@ -200,7 +200,7 @@ function bill() {
     row = (y, values, tone, name) => {
       let x = 128;
       return (
-        label(66, y + 27, name, tone === 1 ? ice : amber, 17) +
+        label(66, y + 27, name, tone === 1 ? ice : green, 17) +
         values
           .map((b, i) => {
             const size = 19.5 * b,
@@ -212,8 +212,8 @@ function bill() {
                 y,
                 Math.max(1.5, size - 2),
                 42,
-                tone === 1 ? sea : bronze,
-                tone === 1 ? ice : amber,
+                tone === 1 ? sea : moss,
+                tone === 1 ? ice : green,
               ) + (size > 44 ? label(at + size / 2, y + 27, first[i].word, paper, 15) : '')
             );
           })
@@ -249,8 +249,8 @@ function interval() {
         b = a + Math.max(3, W * c.p);
       return (
         rect(x, y, W, 24, ink, dim) +
-        rect(a, y, b - a, 24, bronze, amber) +
-        label(638, y + 18, c.word + '  ' + decimal(c.p.toFixed(3)), amber, 16) +
+        rect(a, y, b - a, 24, moss, green) +
+        label(638, y + 18, c.word + '  ' + decimal(c.p.toFixed(3)), green, 16) +
         (i < 4
           ? line(
               [
@@ -298,9 +298,9 @@ function ruler() {
               x += size;
               return size < 1
                 ? ''
-                : rect(at, y, size, 34, k % 2 ? sea : bronze, k % 2 ? ice : amber) +
+                : rect(at, y, size, 34, k % 2 ? sea : moss, k % 2 ? ice : green) +
                     (size > 52
-                      ? label(at + size / 2, y + 23, vocab[i], k % 2 ? ice : amber, 15)
+                      ? label(at + size / 2, y + 23, vocab[i], k % 2 ? ice : green, 15)
                       : '');
             })
             .join('')
@@ -340,9 +340,9 @@ function place() {
           y = 50 + 52 * i;
         return (
           label(104, y + 23, name, paper, 17) +
-          rect(204, y, Math.max(2, 380 * verb), 15, bronze, amber) +
+          rect(204, y, Math.max(2, 380 * verb), 15, moss, green) +
           rect(204, y + 19, Math.max(2, 380 * stop), 15, sea, ice) +
-          label(622, y + 13, decimal(verb.toFixed(3)), amber, 16) +
+          label(622, y + 13, decimal(verb.toFixed(3)), green, 16) +
           label(622, y + 34, decimal(stop.toFixed(3)), ice, 16)
         );
       })
@@ -351,7 +351,7 @@ function place() {
       300,
       224,
       '«abbaia»'.replace(/[«»]/g, (c) => (c === '«' ? t('«', '“') : t('»', '”'))),
-      amber,
+      green,
       17,
     ) +
     label(470, 224, t('Il punto', 'The full stop'), ice, 17)
@@ -391,8 +391,8 @@ export const twins = {
       'A grid of four subjects by nine complements. Four boxes are reserved for the test and four for checking.',
     ),
     t(
-      'Le trentasei frasi del registro didattico. Ogni riga è un soggetto, ogni colonna un complemento, la prima senza complemento. Le combinazioni in ambra e in azzurro non entrano nelle correzioni.',
-      'The thirty-six sentences of the teaching register. Every row is a subject, every column a complement, the first with none. The combinations in amber and blue take no part in the corrections.',
+      'Le trentasei frasi del registro didattico. Ogni riga è un soggetto, ogni colonna un complemento, la prima senza complemento. Le combinazioni in verde e in azzurro non entrano nelle correzioni.',
+      'The thirty-six sentences of the teaching register. Every row is a subject, every column a complement, the first with none. The combinations in green and blue take no part in the corrections.',
     ),
     corpus,
   ),

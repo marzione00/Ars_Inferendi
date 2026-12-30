@@ -1,11 +1,11 @@
 // Figure di «memoria». Le due sigle si richiamano qui, le medie sono riportate come dati.
 import {
   ice,
-  amber,
+  green,
   paper,
   ink,
   sea,
-  bronze,
+  moss,
   dim,
   t,
   line,
@@ -70,7 +70,7 @@ function plates() {
     lamps(574, 58, found) +
     label(104, 214, 'Helion-9', paper, 17) +
     label(264, 214, 'Nereide-7', paper, 17) +
-    label(448, 214, t('Alterata', 'Damaged'), amber, 17) +
+    label(448, 214, t('Alterata', 'Damaged'), green, 17) +
     label(626, 214, t('Richiamata', 'Recalled'), ice, 17)
   );
 }
@@ -108,7 +108,7 @@ function capacity() {
       .map((k) =>
         curve(
           loads.map((r) => [X(r[0]), Y(r[k])]),
-          k === 1 ? amber : ice,
+          k === 1 ? green : ice,
         ),
       )
       .join('') +
@@ -116,7 +116,7 @@ function capacity() {
     [0, 0.5, 1].map((v) => label(62, Y(v) + 6, 100 * v + '%', paper, 16)).join('') +
     [0, 0.05, 0.1, 0.15, 0.2].map((v) => label(X(v), 220, decimal(v), paper, 16)).join('') +
     label(X(0.138) + 40, 44, decimal(0.138), rust, 16) +
-    label(646, 150, t('100 lampade', '100 lamps'), amber, 16) +
+    label(646, 150, t('100 lampade', '100 lamps'), green, 16) +
     label(646, 182, t('400 lampade', '400 lamps'), ice, 16)
   );
 }
@@ -146,7 +146,7 @@ function note() {
       1.2,
       dash,
     ) +
-    label(352, 44, t('Gli stessi pesi', 'The same weights'), amber, 18)
+    label(352, 44, t('Gli stessi pesi', 'The same weights'), green, 18)
   );
 }
 
@@ -171,7 +171,7 @@ function trace() {
     axes(100, 192, 500, 168) +
     curve(
       echo.map((r) => [X(r[0]), Y(r[1])]),
-      amber,
+      green,
     ) +
     curve(
       echo.map((r) => [X(r[0]), Y(r[2])]),
@@ -181,7 +181,7 @@ function trace() {
     [0, 0.5, 1].map((b) => label(66, Y(b) + 6, decimal(b), paper, 16)).join('') +
     [0, 5, 10, 15, 20].map((n) => label(X(n), 220, n, paper, 16)).join('') +
     label(430, 82, 'w = ' + decimal(1.5), ice, 18) +
-    label(262, 112, 'w = ' + decimal(0.8), amber, 18) +
+    label(262, 112, 'w = ' + decimal(0.8), green, 18) +
     label(652, 220, t('Parole', 'Words'), dim, 16)
   );
 }
@@ -201,7 +201,7 @@ function factors() {
       dash,
     ) +
     [
-      [0.6, amber],
+      [0.6, green],
       [1.6, ice],
     ]
       .map(
@@ -215,14 +215,14 @@ function factors() {
     [0.1, 1, 10].map((v) => label(70, Y(v) + 6, decimal(v), paper, 16)).join('') +
     repeat(7, (n) => label(X(n), 230, n, paper, 16)) +
     label(646, Y(1.6 ** 6) + 6, decimal(16.78), ice, 18) +
-    label(646, Y(0.6 ** 6) + 6, decimal(0.047), amber, 18)
+    label(646, Y(0.6 ** 6) + 6, decimal(0.047), green, 18)
   );
 }
 
 function gates() {
   const gate = (x, y, s, name) =>
-    rect(x - 20, y - 20, 40, 40, bronze, amber) +
-    label(x, y + 7, s, amber, 20) +
+    rect(x - 20, y - 20, 40, 40, moss, green) +
+    label(x, y + 7, s, green, 20) +
     label(x, y - 32, name, dim, 15);
   return (
     line(
@@ -244,7 +244,7 @@ function gates() {
         [330, 146],
         [330, 98],
       ],
-      amber,
+      green,
       2,
     ) +
     line(
@@ -296,7 +296,7 @@ function distance() {
           v
             .map((k, j) => {
               const x = 92 + 142 * i + 38 * j,
-                c = [rust, amber, ice][j];
+                c = [rust, green, ice][j];
               return (
                 rect(x, 194 - 1.4 * k, 32, Math.max(1, 1.4 * k), j === 2 ? sea : ink, c) +
                 label(x + 16, 186 - 1.4 * k, k, c, 15)
@@ -305,7 +305,7 @@ function distance() {
             .join('') + label(146 + 142 * i, 220, d, paper, 18),
       )
       .join('') +
-    names.map((n, j) => label(606, 74 + 34 * j, n, [rust, amber, ice][j], 16)).join('') +
+    names.map((n, j) => label(606, 74 + 34 * j, n, [rust, green, ice][j], 16)).join('') +
     label(596, 220, t('Nomi intermedi', 'Nouns between'), dim, 16)
   );
 }
@@ -319,7 +319,7 @@ function blend() {
     return (
       rect(180, y, W, 34, ink, dim) +
       rect(180, y, a, 34, sea, ice) +
-      (b > 1 ? rect(180 + a, y, b, 34, bronze, amber) : '') +
+      (b > 1 ? rect(180 + a, y, b, 34, moss, green) : '') +
       label(104, y + 23, `z ${decimal(z)}  r ${decimal(r)}`, paper, 16) +
       label(646, y + 23, decimal((z * h + (1 - z) * u).toFixed(3)), paper, 18)
     );
@@ -329,7 +329,7 @@ function blend() {
     row(94, 0.8, 0, 1) +
     row(150, 0, 0.5, 1) +
     label(280, 220, t('Vecchio stato', 'Old state'), ice, 16) +
-    label(480, 220, t('Proposta', 'Proposal'), amber, 16)
+    label(480, 220, t('Proposta', 'Proposal'), green, 16)
   );
 }
 
@@ -343,7 +343,7 @@ function luggage() {
       .map(
         ([it], i) =>
           cell(44, 44 + 90 * i, 132, 40, it) +
-          arrow(180, 64 + 90 * i, 292, 109, i ? ice : amber, 2),
+          arrow(180, 64 + 90 * i, 292, 109, i ? ice : green, 2),
       )
       .join('') +
     cell(298, 86, 92, 46, '[1]', 2, 22) +
@@ -352,7 +352,7 @@ function luggage() {
     rows
       .map(
         ([, en], i) =>
-          cell(506, 44 + 90 * i, 92, 40, en) + label(640, 70 + 90 * i, '1/2', amber, 20),
+          cell(506, 44 + 90 * i, 92, 40, en) + label(640, 70 + 90 * i, '1/2', green, 20),
       )
       .join('') +
     label(344, 164, t('Riassunto', 'Summary'), dim, 16)
@@ -375,10 +375,10 @@ function reread() {
             const on = keys.length === 3 || i > 0,
               v = on ? p[k++] : 0;
             return (
-              rect(x + 78, 54 + 42 * i, 190 * v, 26, i ? sea : bronze, i ? ice : amber) +
+              rect(x + 78, 54 + 42 * i, 190 * v, 26, i ? sea : moss, i ? ice : green) +
               label(x + 34, 73 + 42 * i, n, on ? paper : faint, 17) +
               (on
-                ? label(x + 104 + 190 * v, 73 + 42 * i, decimal(v.toFixed(2)), i ? ice : amber, 16)
+                ? label(x + 104 + 190 * v, 73 + 42 * i, decimal(v.toFixed(2)), i ? ice : green, 16)
                 : '')
             );
           })
@@ -486,8 +486,8 @@ export const notes = {
       'Three new states, 0.892 with both routes, 0.8 with the direct route alone, 0.462 with the proposal alone.',
     ),
     t(
-      'Il nuovo stato di una GRU dopo una parola neutra, partendo da uno. L’azzurro è la parte conservata, l’ambra quella ricalcolata.',
-      'The new state of a GRU after a neutral word, starting from one. Blue is the part kept, amber the part recalculated.',
+      'Il nuovo stato di una GRU dopo una parola neutra, partendo da uno. L’azzurro è la parte conservata, il verde quella ricalcolata.',
+      'The new state of a GRU after a neutral word, starting from one. Blue is the part kept, green the part recalculated.',
     ),
     blend,
   ),

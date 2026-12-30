@@ -20,7 +20,7 @@
 .opening h1 em {
   display: block;
   font-style: normal;
-  color: var(--gold);
+  color: var(--accent);
   text-shadow: 0 0 34px var(--glow);
 }
 .ask {
@@ -57,14 +57,14 @@
   margin-top: 6px;
 }
 .credits li::marker {
-  color: var(--gold);
+  color: var(--accent);
 }
 .credits .licence {
   margin-top: 22px;
   padding: 18px 22px;
-  border: 1px solid var(--gold);
+  border: 1px solid var(--accent);
   background:
-    linear-gradient(135deg, var(--gold) 8px, transparent 8px) 0 0 / 16px 16px no-repeat,
+    linear-gradient(135deg, var(--accent) 8px, transparent 8px) 0 0 / 16px 16px no-repeat,
     var(--raised);
 }
 .licence strong {

@@ -4,9 +4,9 @@ import {
   plane,
   line,
   oval,
-  copper,
+  fern,
   ice,
-  amber,
+  green,
   paper,
   ink,
   dim,
@@ -46,7 +46,7 @@ const beam = (left, right) => {
   return (
     slab(p, 96, 60, 'board', 0) +
     p.box(-7, -7, 0, 14, 14, 92, 'wood') +
-    line([L, R], amber, 5) +
+    line([L, R], green, 5) +
     ball([240, 108], 8) +
     repeat(2, (i) => {
       const [x, y] = i ? R : L;
@@ -57,9 +57,9 @@ const beam = (left, right) => {
             [x, y],
             [x + 34, y + 62],
           ],
-          copper,
+          fern,
           1.5,
-        ) + oval(x, y + 62, 44, 14, '#392b17', amber, 1.4)
+        ) + oval(x, y + 62, 44, 14, '#213324', green, 1.4)
       );
     }) +
     left(L[0], L[1] + 60) +
@@ -142,7 +142,7 @@ export const probability = {
         w: 30,
         h: 118,
         y: 186,
-      }) + say(66, 52, '−log₂ p', amber, 19),
+      }) + say(66, 52, '−log₂ p', green, 19),
   },
   entropia: {
     art: () => {
@@ -172,7 +172,7 @@ export const probability = {
           tone: (i, j, v) => (v ? 'cyan' : 'wood'),
           height: (i, j, v) => (v ? 20 : 6),
         }) +
-        tag(98, 52, t('2 su 4 in alto', '2 of 4 up'), amber) +
+        tag(98, 52, t('2 su 4 in alto', '2 of 4 up'), green) +
         say(388, 262, '6 → ' + num(lg(6)) + t(' bit', ' bits'), ice, 18)
       );
     },
@@ -189,8 +189,8 @@ export const probability = {
           y: 182,
           tones: ['wood', 'wood', 'cyan', 'wood', 'wood'],
         }) +
-        tag(92, 48, 'S = k ln Ω', amber) +
-        say(394, 60, 'Ω', amber, 20)
+        tag(92, 48, 'S = k ln Ω', green) +
+        say(394, 60, 'Ω', green, 20)
       );
     },
   },
@@ -205,7 +205,7 @@ export const probability = {
           height: (i, j, v) => (v ? 26 : 5),
         },
       ) +
-      tag(136, 252, t('99 sereni, 1 di pioggia', '99 dry, 1 of rain'), amber) +
+      tag(136, 252, t('99 sereni, 1 di pioggia', '99 dry, 1 of rain'), green) +
       say(392, 60, num(-99 * lg(0.99) - lg(0.01), 2) + t(' bit', ' bits'), ice, 18),
   },
   prob: {
@@ -236,7 +236,7 @@ export const probability = {
             ],
             dim,
             1.5,
-          ) + say(362, (i ? 62 : 226) + 6, i ? '1' : '0', amber, 18),
+          ) + say(362, (i ? 62 : 226) + 6, i ? '1' : '0', green, 18),
       ),
   },
   mutua: {
@@ -279,9 +279,9 @@ export const probability = {
           ],
           { p, at: 56, bare: true },
         ) +
-        p.mark(-60, 40, 1, 'H(P)', amber, 15, 'top') +
-        p.mark(56, 40, 1, 'H(P, Q)', amber, 15, 'top') +
-        tag(392, 74, 'KL(P ∥ Q)', amber, [334, 126])
+        p.mark(-60, 40, 1, 'H(P)', green, 15, 'top') +
+        p.mark(56, 40, 1, 'H(P, Q)', green, 15, 'top') +
+        tag(392, 74, 'KL(P ∥ Q)', green, [334, 126])
       );
     },
   },
@@ -299,8 +299,8 @@ export const probability = {
           );
         }) +
         legend([
-          ['#39666b', 'P'],
-          ['#453820', 'Q'],
+          ['#3d627c', 'P'],
+          ['#2b402f', 'Q'],
         ]) +
         tag(112, 262, 'KL(P ∥ Q) = ' + num(kl(P, [0.25, 0.25, 0.25, 0.25])) + ' bit', ice)
       ).replace(/ bit</, t(' bit<', ' bits<'));
@@ -308,7 +308,7 @@ export const probability = {
   },
 };
 
-const branch = (p, a, b, c = copper, w = 2) =>
+const branch = (p, a, b, c = fern, w = 2) =>
   p.wire(
     [
       [...a, 6],
@@ -332,8 +332,8 @@ export const inference = {
       ) +
       tag(122, 246, 'P(R ∣ B) = 6/20', ice) +
       legend([
-        ['#c69c53', t('8 scatti all’asciutto', '8 signals when dry')],
-        ['#39666b', t('6 sotto la pioggia', '6 in the rain')],
+        ['#77b584', t('8 scatti all’asciutto', '8 signals when dry')],
+        ['#3d627c', t('6 sotto la pioggia', '6 in the rain')],
       ]),
   },
   prior: {
@@ -359,7 +359,7 @@ export const inference = {
         y: 196,
         tones: ['sun', 'cyan'],
         size: 19,
-      }) + tag(110, 56, 'P(R ∣ ·)', amber),
+      }) + tag(110, 56, 'P(R ∣ ·)', green),
   },
   posteriore: {
     steps: [
@@ -386,7 +386,7 @@ export const inference = {
         y: 196,
         tones: ['sun', 'cyan'],
         size: 19,
-      }) + tag(96, 36, ['P(H)', 'P(H) P(R ∣ H)', 'P(H ∣ R)'][k], amber),
+      }) + tag(96, 36, ['P(H)', 'P(H) P(R ∣ H)', 'P(H ∣ R)'][k], green),
   },
   bayes: {
     art: () => {
@@ -414,7 +414,7 @@ export const inference = {
       return (
         slab(p, 256, 190) +
         E.map(([a, b]) =>
-          branch(p, N[a], N[b], lit.includes(b) ? amber : copper, lit.includes(b) ? 3 : 2),
+          branch(p, N[a], N[b], lit.includes(b) ? green : fern, lit.includes(b) ? 3 : 2),
         ).join('') +
         order
           .map((i) =>
@@ -445,8 +445,8 @@ export const inference = {
       const p = plane(226, 128);
       return (
         slab(p, 270, 86) +
-        branch(p, [-88, 0], [0, 0], amber, 3) +
-        branch(p, [0, 0], [88, 0], amber, 3) +
+        branch(p, [-88, 0], [0, 0], green, 3) +
+        branch(p, [0, 0], [88, 0], green, 3) +
         drum(p, -88, 0, 'X', 'cyan', 22, 14, 20) +
         p.box(-24, -24, 0, 48, 48, 34, 'brass') +
         p.mark(0, 0, 34, 'O', paper, 20, 'top') +
@@ -472,7 +472,7 @@ export const inference = {
           text: (i, j, v) => num(v, 2),
           color: (i) => (i === 2 ? ink : paper),
           size: 18,
-        }) + tag(116, 48, 'P(O) = ∑ P(X, O)', amber)
+        }) + tag(116, 48, 'P(O) = ∑ P(X, O)', green)
       );
     },
   },
@@ -483,7 +483,7 @@ export const inference = {
       return (
         r.s +
         ball(r.at(0.3, 0, 8), 8) +
-        r.p.mark(r.X(0.3), 44, 1, '0,3'.replace(',', t(',', '.')), amber, 16, 'top') +
+        r.p.mark(r.X(0.3), 44, 1, '0,3'.replace(',', t(',', '.')), green, 16, 'top') +
         tag(348, 56, t('6 scatti su 20', '6 signals in 20'), ice)
       );
     },
@@ -496,7 +496,7 @@ export const inference = {
         r.s +
         ball(r.at(0.5, 0, 8), 7) +
         say(...r.at(0.5, 0, 26), 'J = 4', paper, 16) +
-        tag(344, 46, 'J(p) = 1/[p(1 − p)]', amber)
+        tag(344, 46, 'J(p) = 1/[p(1 − p)]', green)
       );
     },
   },
@@ -527,13 +527,13 @@ export const inference = {
           2,
         ) +
         arc(0.01, 0.06, ice, 7) +
-        arc(0.45, 0.5, amber, 7) +
+        arc(0.45, 0.5, green, 7) +
         [0.01, 0.06, 0.45, 0.5]
           .map((q, i) => p.disc(...at(q), 2, 5, 9, i < 2 ? 'cyan' : 'sun'))
           .join('') +
         legend([
-          ['#7ac6cf', '1% – 6% · ' + num(dist(0.01, 0.06))],
-          ['#e0b461', '45% – 50% · ' + num(dist(0.45, 0.5))],
+          ['#80c0ec', '1% – 6% · ' + num(dist(0.01, 0.06))],
+          ['#89cf98', '45% – 50% · ' + num(dist(0.45, 0.5))],
         ])
       );
     },

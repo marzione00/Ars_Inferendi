@@ -158,8 +158,8 @@ export const copy = {
   oneGroup: localize(' gruppo · ', ' group · '),
   groups: localize(' gruppi · ', ' groups · '),
   inAmberTheQueryAndIn: localize(
-    'In ambra la query, in azzurro la chiave. Si spostano insieme e la distanza resta la stessa. Quando coincidono, una copre l’altra.',
-    'The query is in amber, the key in blue. They move together and the distance stays the same. When they coincide, one covers the other.',
+    'In verde la query, in azzurro la chiave. Si spostano insieme e la distanza resta la stessa. Quando coincidono, una copre l’altra.',
+    'The query is in green, the key in blue. They move together and the distance stays the same. When they coincide, one covers the other.',
   ),
   initialLength: localize('Lunghezza iniziale', 'Initial length'),
   integers: localize('Interi', 'Integers'),

@@ -2,7 +2,7 @@
 import { random } from '../../assets/percorso/decoder.js';
 import {
   ice,
-  amber,
+  green,
   paper,
   dim,
   t,
@@ -41,7 +41,7 @@ function ox() {
         [X(1198), 200],
         [X(1198), 28],
       ],
-      amber,
+      green,
       2,
       dash,
     ) +
@@ -59,7 +59,7 @@ function ox() {
       ice,
     ) +
     oxen.map((w, i) => node(X(w), Y(5 * (i + 1)), i !== 9, i === 9 ? 7 : 4)).join('') +
-    label(X(1198) - 58, 44, '1198', amber, 17) +
+    label(X(1198) - 58, 44, '1198', green, 17) +
     label(X(1207) + 42, Y(50) + 22, '1207', paper, 17) +
     [1100, 1150, 1200, 1250, 1300].map((w) => label(X(w), 226, w, paper, 16)).join('') +
     [0, 25, 50, 75, 100].map((c) => label(76, Y(c) + 6, c + '%', paper, 16)).join('') +
@@ -93,7 +93,7 @@ function tremble() {
             X(b) + (b === 6.5 ? 52 : 0),
             Y(slip(b)) + (b === 6.5 ? 0 : -16),
             decimal((100 * slip(b)).toFixed(1)) + '%',
-            b === 6.5 ? ice : amber,
+            b === 6.5 ? ice : green,
             17,
           ),
       )
@@ -133,7 +133,7 @@ function prices() {
         const m = -2.2 + i / 10;
         return [X(m), Y(hinge(m))];
       }),
-      amber,
+      green,
     ) +
     curve(
       range(45, (i) => {
@@ -142,7 +142,7 @@ function prices() {
       }),
       ice,
     ) +
-    label(632, 70, t('Cerniera', 'Hinge'), amber, 17) +
+    label(632, 70, t('Cerniera', 'Hinge'), green, 17) +
     label(632, 106, t('Sorpresa, in bit', 'Surprise, in bits'), ice, 17) +
     label(632, 142, t('Errore', 'Error'), rust, 17) +
     [-2, -1, 0, 1, 2].map((m) => label(X(m), 222, decimal(m), paper, 16)).join('') +
@@ -200,7 +200,7 @@ function street() {
   const touch = [pairs[0][4], pairs[1][1], pairs[1][3]];
   return (
     axes(130, 206, 400, 186) +
-    wire(0, amber, 2.6) +
+    wire(0, green, 2.6) +
     wire(half, dim, 1.6, dash) +
     wire(-half, dim, 1.6, dash) +
     pairs.map((g, k) => g.map(([x, y]) => node(X(x), Y(y), k === 1, 7)).join('')).join('') +
@@ -211,7 +211,7 @@ function street() {
       )
       .join('') +
     label(624, 70, 'Nereide-7', ice, 17) +
-    label(624, 104, 'Helion-9', amber, 17) +
+    label(624, 104, 'Helion-9', green, 17) +
     label(624, 146, t('Tre sostegni', 'Three supports'), paper, 17) +
     label(340, 238, t('Umidità', 'Humidity'), dim, 16) +
     label(92, 26, t('Gradi', 'Degrees'), dim, 16)
@@ -242,7 +242,7 @@ function bend() {
         [X(0), Y(8.5)],
         [X(12), Y(8.5)],
       ],
-      amber,
+      green,
       2.6,
     ) +
     [...ruined, ...sound]
@@ -264,7 +264,7 @@ function bend() {
         );
       })
       .join('') +
-    label(636, 78, t('Guaste', 'Spoilt'), amber, 17) +
+    label(636, 78, t('Guaste', 'Spoilt'), green, 17) +
     label(636, 192, t('Leggibili', 'Legible'), ice, 17) +
     label(300, 31, '(x − 6)²', dim, 16)
   );
@@ -347,7 +347,7 @@ function ballot() {
     notches
       .map((b) =>
         lottery[b] > 0
-          ? rect(X(b) - 13, Y(lottery[b]), 26, 200 - Y(lottery[b]), '#2d281c', dim)
+          ? rect(X(b) - 13, Y(lottery[b]), 26, 200 - Y(lottery[b]), '#212b23', dim)
           : '',
       )
       .join('') +
@@ -357,7 +357,7 @@ function ballot() {
     ) +
     notches.map((x, i) => node(X(x), Y(share(x)), first[i] === 1, 6)).join('') +
     label(X(7) - 48, Y(share(7)) - 8, decimal((100 * share(7)).toFixed(1)) + '%', ice, 16) +
-    label(X(8) + 48, Y(share(8)) + 14, decimal((100 * share(8)).toFixed(1)) + '%', amber, 16) +
+    label(X(8) + 48, Y(share(8)) + 14, decimal((100 * share(8)).toFixed(1)) + '%', green, 16) +
     notches.map((x) => label(X(x), 226, x, paper, 16)).join('') +
     [0, 0.5, 1].map((p) => label(70, Y(p) + 6, 100 * p + '%', paper, 16)).join('') +
     label(640, 226, t('Tacche', 'Notches'), dim, 16)
@@ -455,9 +455,9 @@ function wood() {
       1.8,
       dash,
     ) +
-    path(bags, amber) +
+    path(bags, green) +
     path(random2, ice) +
-    label(640, Y(bags.errors[63]) - 4, t('Sei misure', 'Six measures'), amber, 16) +
+    label(640, Y(bags.errors[63]) - 4, t('Sei misure', 'Six measures'), green, 16) +
     label(640, Y(random2.errors[63]) + 12, t('Due a caso', 'Two at random'), ice, 16) +
     label(640, Y(bags.floor) + 6, t('Minimo', 'Least'), dim, 16) +
     [1, 2, 4, 8, 16, 32, 64].map((k) => label(X(k), 228, k, paper, 16)).join('') +
@@ -513,8 +513,8 @@ function weights() {
               Y(v),
               17,
               184 - Y(v),
-              first[i] ? '#214047' : '#563f21',
-              first[i] ? ice : amber,
+              first[i] ? '#233e51' : '#304c35',
+              first[i] ? ice : green,
             ),
           )
           .join('') +
@@ -580,14 +580,14 @@ function halt() {
     ) +
     curve(
       log.map((o, r) => [X(r), Y(o.test)]),
-      amber,
+      green,
     ) +
     curve(
       log.map((o, r) => [X(r), Y(o.train)]),
       ice,
     ) +
     label(X(15) + 14, 40, '15', dim, 16) +
-    label(646, Y(log[60].test) + 4, t('Secondo fascio', 'Second bundle'), amber, 16) +
+    label(646, Y(log[60].test) + 4, t('Secondo fascio', 'Second bundle'), green, 16) +
     label(646, Y(log[60].train) + 4, t('Primo fascio', 'First bundle'), ice, 16) +
     [0, 15, 30, 45, 60].map((r) => label(X(r), 226, r, paper, 16)).join('') +
     [0, 0.5, 1].map((v) => label(80, Y(v) + 6, decimal(v), paper, 16)).join('')
@@ -601,8 +601,8 @@ export const fences = {
       'The centile curve of 787 estimates. The middlemost is 1207 pounds, the true weight 1198.',
     ),
     t(
-      'Le stime della gara di Plymouth secondo la tavola di Galton. A ogni peso corrisponde la quota dei biglietti che non lo superano. Il tratteggio in ambra è il peso della carcassa.',
-      'The estimates of the Plymouth competition from Galton’s table. To each weight corresponds the share of tickets that do not exceed it. The amber dashes are the weight of the carcass.',
+      'Le stime della gara di Plymouth secondo la tavola di Galton. A ogni peso corrisponde la quota dei biglietti che non lo superano. Il tratteggio in verde è il peso della carcassa.',
+      'The estimates of the Plymouth competition from Galton’s table. To each weight corresponds the share of tickets that do not exceed it. The green dashes are the weight of the carcass.',
     ),
     ox,
   ),
@@ -656,8 +656,8 @@ export const fences = {
       'Three sacks of eight cards drawn with replacement give thresholds 5, 6 and 8.',
     ),
     t(
-      'Tre sacchetti di otto schede estratte dal primo fascio, rimettendo ogni volta la scheda al suo posto. In ambra Helion-9, in azzurro Nereide-7. Ogni sacchetto sceglie una soglia diversa.',
-      'Three sacks of eight cards drawn from the first bundle, the card being put back each time. In amber Helion-9, in blue Nereide-7. Each sack chooses a different threshold.',
+      'Tre sacchetti di otto schede estratte dal primo fascio, rimettendo ogni volta la scheda al suo posto. In verde Helion-9, in azzurro Nereide-7. Ogni sacchetto sceglie una soglia diversa.',
+      'Three sacks of eight cards drawn from the first bundle, the card being put back each time. In green Helion-9, in blue Nereide-7. Each sack chooses a different threshold.',
     ),
     draws,
   ),

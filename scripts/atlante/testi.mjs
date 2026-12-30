@@ -13,8 +13,8 @@ export const lessons = {
     ),
     eq: 'P(X = 1) = p(1 − p) + (1 − p)p',
     math: t(
-      'Con reinserimento e mescolamento, blu seguito da oro vale 0,3 × 0,7. Anche l’ordine inverso vale 0,21. I due casi si escludono, quindi sommiamo e otteniamo 0,42. Nessun blu vale 0,49 e due blu 0,09.',
-      'With replacement and mixing, blue followed by gold has probability 0.3 × 0.7. The reverse order also gives 0.21. The cases are mutually exclusive, so we add them to get 0.42. No blues has probability 0.49 and two blues 0.09.',
+      'Con reinserimento e mescolamento, blu seguito da verde vale 0,3 × 0,7. Anche l’ordine inverso vale 0,21. I due casi si escludono, quindi sommiamo e otteniamo 0,42. Nessun blu vale 0,49 e due blu 0,09.',
+      'With replacement and mixing, blue followed by green has probability 0.3 × 0.7. The reverse order also gives 0.21. The cases are mutually exclusive, so we add them to get 0.42. No blues has probability 0.49 and two blues 0.09.',
     ),
     limit: t(
       'Senza reinserimento, dopo un blu ne restano due su nove. La probabilità di due blu si riduce a (3/10)(2/9). È la regola del prodotto con una probabilità condizionata. Anche prevedendo il prossimo token dobbiamo specificare che cosa sappiamo già.',

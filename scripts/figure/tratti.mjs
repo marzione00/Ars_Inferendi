@@ -1,11 +1,11 @@
 // Tratti, scale e numeri comuni alle figure.
 import {
   ice,
-  amber,
+  green,
   paper,
   ink,
   sea,
-  bronze,
+  moss,
   dim,
   t,
   line,
@@ -16,7 +16,7 @@ import {
 export * from './incisione.mjs';
 export const dash = 'stroke-dasharray="5 5"';
 export const rust = '#d19573';
-export const faint = '#4a3b22';
+export const faint = '#2e4432';
 export const decimal = (v) => t(String(v).replace('.', ','), String(v)).replace('-', '−');
 export const thousands = (n) => t(n.toLocaleString('de-DE'), n.toLocaleString('en-US'));
 export const axes = (x, y, w, h) =>
@@ -34,7 +34,7 @@ export const cell = (x, y, w, h, s, tone = 0, size = 18) => {
   const [fill, edge, color] = [
     [ink, dim, paper],
     [sea, ice, ice],
-    [bronze, amber, amber],
+    [moss, green, green],
     [ink, faint, faint],
   ][tone];
   return rect(x, y, w, h, fill, edge) + label(x + w / 2, y + h / 2 + size * 0.35, s, color, size);

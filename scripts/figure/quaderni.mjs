@@ -1,7 +1,7 @@
 import {
   plane,
   ice,
-  amber,
+  green,
   paper,
   dim,
   t,
@@ -37,7 +37,7 @@ function network() {
         label(x, y - 6, ['x', 'h', 'q'][i] + (i < 2 ? '₁₂'[j] : ''), paper, 20);
     }),
   );
-  return svg + label(226, 49, 'W', amber) + label(497, 49, 'v', ice);
+  return svg + label(226, 49, 'W', green) + label(497, 49, 'v', ice);
 }
 function derivative() {
   const at = (x) => [69 + 97 * x, 199 - 19 * (x - 3) ** 2];
@@ -55,13 +55,13 @@ function derivative() {
         [69, 104],
         [311.5, 199],
       ],
-      amber,
+      green,
       2,
     ) +
     node(...at(2), false) +
     node(...at(3)) +
     label(359, 53, 'L = (w − 3)² / 2', paper) +
-    label(142, 172, 'L′(2) = −1', amber, 19) +
+    label(142, 172, 'L′(2) = −1', green, 19) +
     repeat(7, (i) => label(69 + 97 * i, 223, i, paper, 16))
   );
 }
@@ -104,7 +104,7 @@ function photo() {
         );
       }) +
       (i ? '' : link(x + 99, x + 131, 120)) +
-      label(x, 220, i ? 'Δx' : 'X', i ? amber : paper)
+      label(x, 220, i ? 'Δx' : 'X', i ? green : paper)
     );
   });
 }

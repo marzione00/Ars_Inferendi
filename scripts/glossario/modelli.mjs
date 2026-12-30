@@ -9,9 +9,9 @@ import { range, num, edge } from './forme.mjs';
 import {
   plane,
   line,
-  copper,
+  fern,
   ice,
-  amber,
+  green,
   paper,
   ink,
   dim,
@@ -52,7 +52,7 @@ export const transformers = {
         h: 100,
         lsize: 16,
         tones: 'cyan',
-      }) + tag(128, 260, t('Chi legge è «vicino»', 'The reader is “vicino”'), amber),
+      }) + tag(128, 260, t('Chi legge è «vicino»', 'The reader is “vicino”'), green),
   },
   qkv: {
     art: () => {
@@ -71,7 +71,7 @@ export const transformers = {
           const y = 78 + i * 74,
             q = plane(330, y);
           return (
-            arrow([164, 160 + (i - 1) * 8], [262, y + 4], copper, 2) +
+            arrow([164, 160 + (i - 1) * 8], [262, y + 4], fern, 2) +
             board([v], {
               p: q,
               cell: 40,
@@ -80,7 +80,7 @@ export const transformers = {
               text: (a, b, c) => num(c),
               size: 19,
             }) +
-            say(416, y + 14, n, [ice, amber, rust][i], 22)
+            say(416, y + 14, n, [ice, green, rust][i], 22)
           );
         }).join('')
       );
@@ -127,8 +127,8 @@ export const transformers = {
       return (
         side(plane(134, 138), 0) +
         side(plane(346, 138), 1) +
-        tag(134, 252, t('Testa 1', 'Head 1'), amber) +
-        tag(346, 252, t('Testa 2', 'Head 2'), amber)
+        tag(134, 252, t('Testa 1', 'Head 1'), green) +
+        tag(346, 252, t('Testa 2', 'Head 2'), green)
       );
     },
   },
@@ -139,7 +139,7 @@ export const transformers = {
         b = p.at(92, 0, 14);
       return (
         slab(p, 280, 100) +
-        edge(p, [-100, 0], [92, 0], copper, 3) +
+        edge(p, [-100, 0], [92, 0], fern, 3) +
         p.box(-126, -20, 0, 40, 40, 24, 'cyan') +
         p.mark(-106, 0, 24, 'x', paper, 23, 'top') +
         p.box(-34, -28, 0, 58, 56, 34, 'brass') +
@@ -173,7 +173,7 @@ export const transformers = {
           3,
         ) +
         arrow([342, 70], [342, 46], ice, 3) +
-        say(396, 150, '2 × L', amber, 20)
+        say(396, 150, '2 × L', green, 20)
       );
     },
   },
@@ -199,7 +199,7 @@ export const generators = {
           text: (i, j, v) => v,
           color: (i, j) => (i && j === 3 ? ink : paper),
           size: 16,
-        }) + tag(384, 60, pct(machine.next[vocab.indexOf('abbaia')], 2), amber)
+        }) + tag(384, 60, pct(machine.next[vocab.indexOf('abbaia')], 2), green)
       );
     },
   },
@@ -227,7 +227,7 @@ export const generators = {
           h: 100,
           y: 178,
           tones: ['sun', 'cyan', 'cyan', 'cyan', 'cyan'],
-        }) + tag(372, 54, 'T = ' + num(T), amber)
+        }) + tag(372, 54, 'T = ' + num(T), green)
       );
     },
   },
@@ -260,7 +260,7 @@ export const generators = {
           h: 100,
           y: 178,
           tones: five.map((_, i) => (i < kept ? 'cyan' : 'wood')),
-        }) + tag(372, 54, ['P', 'k = 3', 'p = 90%'][k], amber)
+        }) + tag(372, 54, ['P', 'k = 3', 'p = 90%'][k], green)
       );
     },
   },
@@ -299,15 +299,15 @@ export const generators = {
           const u = (n * Math.PI) / 6;
           return p.wire(
             [80, 90].map((r) => [r * Math.cos(u), r * Math.sin(u), 13]),
-            copper,
+            fern,
             2,
           );
         }).join('') +
         hand(a, ice) +
-        hand(a + 3, amber) +
+        hand(a + 3, green) +
         legend([
           [ice, 'q · ' + a],
-          [amber, 'k · ' + (a + 3)],
+          [green, 'k · ' + (a + 3)],
         ])
       );
     },
@@ -336,7 +336,7 @@ export const scaling = {
           paper,
           23,
         ) +
-        say(364, 170, t('parametri', 'parameters'), amber, 17)
+        say(364, 170, t('parametri', 'parameters'), green, 17)
       );
     },
   },
@@ -356,7 +356,7 @@ export const scaling = {
       return (
         side(plane(134, 134), () => 'cyan') +
         side(plane(346, 134), (i, j) => (i === j ? 'cyan' : 'wood')) +
-        tag(134, 250, t('Rilettura · 36', 'Reading again · 36'), amber) +
+        tag(134, 250, t('Rilettura · 36', 'Reading again · 36'), green) +
         tag(346, 250, 'Cache · 8', ice)
       );
     },
@@ -367,9 +367,7 @@ export const scaling = {
         Y = (i, n) => (i - (n - 1) / 2) * (168 / n);
       return (
         slab(p, 250, 196) +
-        range(8, (i) => edge(p, [-84, Y(i, 8)], [70, Y(Math.floor(i / 4), 2)], copper, 2)).join(
-          '',
-        ) +
+        range(8, (i) => edge(p, [-84, Y(i, 8)], [70, Y(Math.floor(i / 4), 2)], fern, 2)).join('') +
         range(8, (i) => p.box(-96, Y(i, 8) - 8, 0, 24, 16, 16, 'cyan')).join('') +
         range(
           2,
@@ -378,10 +376,10 @@ export const scaling = {
             p.mark(76, Y(i, 2), 26, 'KV', ink, 17, 'top'),
         ).join('') +
         legend([
-          ['#39666b', t('8 domande', '8 questions')],
-          ['#c69c53', t('2 registri', '2 registers')],
+          ['#3d627c', t('8 domande', '8 questions')],
+          ['#77b584', t('2 registri', '2 registers')],
         ]) +
-        tag(104, 262, 'MiB 24 → 6', amber)
+        tag(104, 262, 'MiB 24 → 6', green)
       );
     },
   },
@@ -393,10 +391,10 @@ export const scaling = {
         slab(p, 270, 184) +
         s
           .map((v, i) =>
-            edge(p, [-20, 0], [80, (i - 1) * 60], v === 3 ? amber : dim, v === 3 ? 4 : 1.6),
+            edge(p, [-20, 0], [80, (i - 1) * 60], v === 3 ? green : dim, v === 3 ? 4 : 1.6),
           )
           .join('') +
-        edge(p, [-108, 0], [-20, 0], copper, 3) +
+        edge(p, [-108, 0], [-20, 0], fern, 3) +
         p.box(-122, -14, 0, 28, 28, 18, 'cyan') +
         p.box(-46, -24, 0, 48, 48, 28, 'brass') +
         p.mark(-22, 0, 28, 'router', paper, 15, 'top') +
@@ -425,12 +423,12 @@ export const scaling = {
           W.segment(
             [0, Y((i - 7) * q.scale)],
             [1, Y((i - 7) * q.scale)],
-            '#7d6536',
+            '#4d7455',
             1,
             'opacity=".6"',
           ),
         ).join('') +
-        W.segment([0, 0.5], [1, 0.5], copper, 2) +
+        W.segment([0, 0.5], [1, 0.5], fern, 2) +
         u
           .map((v, i) => {
             const x = 0.14 + i * 0.24;
@@ -456,7 +454,7 @@ export const assistants = {
         p.mark(0, -36, 14, t('A che ora il martedì?', 'What time on Tuesday?'), paper, 18, 'top') +
         p.box(-120, 14, 0, 104, 52, 34, 'cyan') +
         p.mark(-68, 40, 34, t('Alle 9.', 'At 9.'), paper, 21, 'top') +
-        tag(372, 54, '−log₂ P(y ∣ x)', amber)
+        tag(372, 54, '−log₂ P(y ∣ x)', green)
       );
     },
   },
@@ -469,7 +467,7 @@ export const assistants = {
           range(n, () => range(n, () => 0)),
           { p: A, cell: 21, tone: 'wood', height: () => 8 },
         ) +
-        say(134, 224, 'W', amber, 22) +
+        say(134, 224, 'W', green, 22) +
         board([range(n, () => 0)], {
           p: plane(366, 92),
           cell: 21,
@@ -500,7 +498,7 @@ export const assistants = {
           size: 19,
           lsize: 17,
           tones: ['wood', 'cyan', 'sun'],
-        }) + tag(396, 50, 'r = ln 3', amber)
+        }) + tag(396, 50, 'r = ln 3', green)
       );
     },
   },
@@ -536,7 +534,7 @@ export const assistants = {
               ),
           )
           .join('') +
-        tag(376, 60, 'u = ln 3', amber)
+        tag(376, 60, 'u = ln 3', green)
       );
     },
   },
@@ -565,7 +563,7 @@ export const assistants = {
           const on = k && i === 2;
           return S.box(-44 + i * 23, -36, on ? 34 : 0, 15, 72, 48, on ? 'sun' : 'wood');
         }).join('') +
-        (k ? arrow([166, 104], [232, 140], amber, 3.5) : '') +
+        (k ? arrow([166, 104], [232, 140], green, 3.5) : '') +
         slab(M, 96, 96, 'board', 0) +
         M.box(-32, -32, 0, 64, 64, 46, 'cyan') +
         M.mark(0, 0, 46, 'LM', paper, 23, 'top') +
@@ -575,7 +573,7 @@ export const assistants = {
             A.mark(0, 0, 8, '10', ink, 23, 'top')
           : '') +
         say(256, 270, t('Domanda', 'Question'), paper, 17) +
-        arrow([266, 252], [270, 222], copper, 3)
+        arrow([266, 252], [270, 222], fern, 3)
       );
     },
   },
@@ -586,14 +584,14 @@ export const assistants = {
       return (
         W.s +
         W.segment([0, Y(1)], [1, Y(1)], ice, 3) +
-        W.curve((u) => Y(4 * (1 - u)), amber, 3.5) +
+        W.curve((u) => Y(4 * (1 - u)), green, 3.5) +
         W.segment([0.75, 0], [0.75, Y(1)], paper, 1.5, dashed) +
         ball(W.point(0.75, Y(1)), 8) +
         W.mark(0.02, '0') +
         W.mark(0.75, '3/4') +
         W.mark(0.98, '1') +
         legend([
-          [amber, t('Rispondere', 'Answering')],
+          [green, t('Rispondere', 'Answering')],
           [ice, t('Astenersi', 'Abstaining')],
         ])
       );
@@ -626,7 +624,7 @@ export const messengers = {
             return arrow(
               p.at(x + (X - x) * 0.32, y + (Y - y) * 0.32, 6),
               p.at(x + (X - x) * 0.7, y + (Y - y) * 0.7, 6),
-              i < 2 ? ice : amber,
+              i < 2 ? ice : green,
               4,
             );
           })
@@ -646,7 +644,7 @@ export const messengers = {
           .join('') +
         legend([
           [ice, t('Lettura', 'Reading')],
-          [amber, t('Azione', 'Action')],
+          [green, t('Azione', 'Action')],
         ])
       );
     },
@@ -659,13 +657,13 @@ export const messengers = {
       return (
         W.s +
         W.segment([0, Y(1)], [1, Y(1)], ice, 2.5, dashed) +
-        W.curve((q) => Y(f(q)), amber, 4) +
+        W.curve((q) => Y(f(q)), green, 4) +
         ball(W.point(0.75, Y(1)), 8) +
         W.mark(0.02, '0') +
         W.mark(0.5, '½') +
         W.mark(0.75, '¾') +
         W.mark(0.98, '1') +
-        tag(250, 100, 'F = 1 + KL', amber)
+        tag(250, 100, 'F = 1 + KL', green)
       );
     },
   },
@@ -675,9 +673,7 @@ export const messengers = {
       return (
         slab(p, 280, 150) +
         [-34, 34]
-          .map(
-            (y) => edge(p, [-94, 0], [0, y], copper, 2.4) + edge(p, [0, y], [94, 0], copper, 2.4),
-          )
+          .map((y) => edge(p, [-94, 0], [0, y], fern, 2.4) + edge(p, [0, y], [94, 0], fern, 2.4))
           .join('') +
         drum(p, -94, 0, 'X', 'wood', 25, 14, 22) +
         [
@@ -707,7 +703,7 @@ export const messengers = {
               tone: (a, b, v) => (v ? 'cyan' : 'wood'),
               height: (a, b, v) => (v ? 22 : 4),
             }) +
-            tag(i ? 104 : 380, i ? 250 : 46, `${r.filter(Boolean).length}/56`, i ? amber : ice),
+            tag(i ? 104 : 380, i ? 250 : 46, `${r.filter(Boolean).length}/56`, i ? green : ice),
         )
         .join('');
     },
@@ -725,11 +721,11 @@ export const messengers = {
           { p, at: -66, w: 60, bare: true, size: 18 },
         ) +
         tower([[28, 'cyan', '1']], { p, at: 66, w: 60, bare: true, size: 18 }) +
-        p.mark(-66, 44, 1, t('Registro', 'Register'), amber, 16, 'top') +
-        p.mark(66, 44, 1, t('Levante', 'East'), amber, 16, 'top') +
+        p.mark(-66, 44, 1, t('Registro', 'Register'), green, 16, 'top') +
+        p.mark(66, 44, 1, t('Levante', 'East'), green, 16, 'top') +
         legend([
-          ['#39666b', 'I(S; O)'],
-          ['#c69c53', 'E[log₂ P(O)]'],
+          ['#3d627c', 'I(S; O)'],
+          ['#77b584', 'E[log₂ P(O)]'],
         ])
       );
     },
@@ -754,7 +750,7 @@ export const messengers = {
                 36,
                 1,
                 [t('Dado', 'Die'), t('Registro', 'Register'), t('Almanacco', 'Almanac')][i],
-                amber,
+                green,
                 15,
                 'top',
               )
@@ -762,8 +758,8 @@ export const messengers = {
           })
           .join('') +
         legend([
-          ['#453820', t('Entropia', 'Entropy')],
-          ['#39666b', t('Informazione', 'Information')],
+          ['#2b402f', t('Entropia', 'Entropy')],
+          ['#3d627c', t('Informazione', 'Information')],
         ])
       );
     },

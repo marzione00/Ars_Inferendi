@@ -6,9 +6,9 @@ import {
   oval,
   text,
   face,
-  copper,
+  fern,
   ice,
-  amber,
+  green,
   paper,
   ink,
   repeat,
@@ -17,7 +17,7 @@ import { localize as t } from '../../assets/i18n/locale.js';
 import { dim } from '../figure/incisione.mjs';
 import { rust } from '../figure/tratti.mjs';
 import { range } from '../../assets/common/numeri.js';
-export { plane, line, oval, face, copper, ice, amber, paper, ink, t, range, repeat, dim, rust };
+export { plane, line, oval, face, fern, ice, green, paper, ink, t, range, repeat, dim, rust };
 export const num = (v, digits = 3) =>
   v
     .toLocaleString(t('it-IT', 'en-GB'), { maximumFractionDigits: digits, useGrouping: false })
@@ -28,7 +28,7 @@ export const say = (x, y, s, c = paper, size = 17, anchor = 'middle') =>
     'text-anchor="' + anchor + '"',
   );
 export const dashed = 'stroke-dasharray="5 5"';
-export function arrow([x, y], [X, Y], c = amber, w = 2.2, extra = '') {
+export function arrow([x, y], [X, Y], c = green, w = 2.2, extra = '') {
   const a = Math.atan2(Y - y, X - x),
     tip = (d) => [X - 10 * Math.cos(a + d), Y - 10 * Math.sin(a + d)];
   return (
@@ -43,13 +43,13 @@ export function arrow([x, y], [X, Y], c = amber, w = 2.2, extra = '') {
     ) + line([tip(0.5), [X, Y], tip(-0.5)], c, w)
   );
 }
-export const ball = ([x, y], r = 8, c = amber, edge = paper) =>
+export const ball = ([x, y], r = 8, c = green, edge = paper) =>
   oval(x, y, r, r, c, edge, 1.4) + oval(x - r * 0.3, y - r * 0.35, r * 0.25, r * 0.2, '#fff6dd');
 
 /** Un piedistallo rettangolare centrato, con la griglia appena visibile. */
 export const slab = (p, w, l, tone = 'board', step = 20) => {
   let s = p.box(-w / 2, -l / 2, -8, w, l, 8, tone, 1.3);
-  const mark = (a, b) => p.wire([a, b], '#b6904b', 0.65, 'opacity=".2"');
+  const mark = (a, b) => p.wire([a, b], '#6da779', 0.65, 'opacity=".2"');
   if (step) {
     for (let x = step - w / 2; x < w / 2 - 1; x += step) s += mark([x, -l / 2], [x, l / 2]);
     for (let y = step - l / 2; y < l / 2 - 1; y += step) s += mark([-w / 2, y], [w / 2, y]);
@@ -92,7 +92,7 @@ export function columns(values, o = {}) {
         o.size ?? 16,
       );
     if (o.labels)
-      s += p.mark(X(i), w / 2 + 8, 1, o.labels[i], o.names?.[i] ?? amber, o.lsize ?? 15, 'top');
+      s += p.mark(X(i), w / 2 + 8, 1, o.labels[i], o.names?.[i] ?? green, o.lsize ?? 15, 'top');
   });
   return s;
 }
@@ -166,7 +166,7 @@ export function relief(f, o = {}) {
   const peak = () => Math.min(...range(n + 1, (i) => bare.at(X(i / n), -l / 2, h * f(i / n))[1]));
   while (low - peak() > 272 && h > 40) h -= 2;
   const p = plane(o.x ?? 240, Math.max(16 - peak(), Math.min(288 - low, o.y ?? 178))),
-    [top, left, edge] = o.colors ?? ['#39666b', '#152c2e', '#76c5cc'];
+    [top, left, edge] = o.colors ?? ['#3d627c', '#172a37', '#7cbeec'];
   let s = slab(p, L + 14, l + 50, 'board', 0);
   const pts = range(n + 1, (i) => [i / n, h * f(i / n)]);
   for (let i = 0; i < n; i++) {
@@ -196,7 +196,7 @@ export function relief(f, o = {}) {
       [X(1), l / 2, pts[n][1]],
       [X(1), l / 2, 0],
     ],
-    '#254749',
+    '#284457',
     edge,
     1,
   );
@@ -217,12 +217,12 @@ export function wall(o = {}) {
     [dx, dy] = [16, -10],
     at = (u, v) => [x0 + u * L, y0 - v * h];
   const back = ([x, y]) => [x + dx, y + dy];
-  const grid = (a, b) => line([a, b], '#b6904b', 0.7, 'opacity=".22"');
+  const grid = (a, b) => line([a, b], '#6da779', 0.7, 'opacity=".22"');
   const c = [at(0, 0), at(1, 0), at(1, 1), at(0, 1)];
   const s =
-    face([c[3], back(c[3]), back(c[2]), c[2]], '#453820', '#96733b', 1.2) +
-    face([c[1], back(c[1]), back(c[2]), c[2]], '#332913', '#96733b', 1.2) +
-    face(c, '#15130d', '#96733b', 1.4) +
+    face([c[3], back(c[3]), back(c[2]), c[2]], '#2b402f', '#568761', 1.2) +
+    face([c[1], back(c[1]), back(c[2]), c[2]], '#1d2f21', '#568761', 1.2) +
+    face(c, '#15130d', '#568761', 1.4) +
     repeat(5, (i) => grid(at(0, (i + 1) / 6), at(1, (i + 1) / 6))) +
     repeat(7, (i) => grid(at((i + 1) / 8, 0), at((i + 1) / 8, 1)));
   const clamp = ([x, y]) => [x, Math.min(y0, Math.max(y0 - h, y))];
@@ -234,7 +234,7 @@ export function wall(o = {}) {
       const shade = q.map(([x, y]) => [x + 7, y + 5]);
       return line(shade, '#070604', w + 1.5, 'opacity=".8"') + line(q, col, w, extra);
     },
-    segment: (a, b, col = amber, w = 2, extra = '') => line([at(...a), at(...b)], col, w, extra),
+    segment: (a, b, col = green, w = 2, extra = '') => line([at(...a), at(...b)], col, w, extra),
     area: (q, fill, col) =>
       face(
         q.map((v) => at(...v)),
@@ -242,7 +242,7 @@ export function wall(o = {}) {
         col,
         1.4,
       ),
-    mark: (u, str, col = amber, size = 16) => say(at(u, 0)[0], y0 + 22, str, col, size),
+    mark: (u, str, col = green, size = 16) => say(at(u, 0)[0], y0 + 22, str, col, size),
     ratio: h / L,
   };
 }
@@ -267,7 +267,7 @@ export function network(sizes, o = {}) {
             [...at(l, i), 5],
             [...at(l + 1, j), 5],
           ],
-          o.wire?.(l, i, j) ?? copper,
+          o.wire?.(l, i, j) ?? fern,
           1.6,
         );
   const all = [];
@@ -300,7 +300,7 @@ export function tower(parts, o = {}) {
   return s;
 }
 /** Una targhetta piana con un filo verso il punto indicato. */
-export function tag(x, y, s, c = amber, to) {
+export function tag(x, y, s, c = green, to) {
   const w = s.length * 9.2 + 20;
   return (
     (to ? line([[x, y], to], c, 1.1) + oval(...to, 3, 3, c) : '') +
@@ -346,14 +346,14 @@ export function envelope(title, body) {
   ];
   return `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300" stroke-linejoin="round" stroke-linecap="round" font-family="Georgia,serif">
 <title>${title}</title>
-<defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#ad8e56" stroke-opacity=".105"/></pattern></defs>
+<defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#71a17a" stroke-opacity=".105"/></pattern></defs>
 <rect width="480" height="300" fill="#100f0c"/><rect width="480" height="300" fill="url(#grid)"/>
-${corner.map(([x, y, a, b]) => `<path d="M0 15V0H15" transform="translate(${x} ${y}) scale(${a} ${b})" stroke="#866931" stroke-width="1.4" fill="none"/>`).join('')}
+${corner.map(([x, y, a, b]) => `<path d="M0 15V0H15" transform="translate(${x} ${y}) scale(${a} ${b})" stroke="#4c7b56" stroke-width="1.4" fill="none"/>`).join('')}
 ${body}
 </svg>\n`;
 }
 /** Un filo fra due nodi, poco sopra il piano. */
-export const edge = (p, a, b, c = copper, w = 2, extra = '') =>
+export const edge = (p, a, b, c = fern, w = 2, extra = '') =>
   p.wire(
     [
       [...a, 6],

@@ -148,8 +148,8 @@ function game(percent, { rate = 4 } = {}) {
       'stack',
       t('Togli le etichette', 'Remove the labels'),
       t(
-        'Mescola le due consegne in parti uguali. Per ogni forma la parte azzurra viene dall’atelier vero e la parte ocra dal generatore. La loro lunghezza complessiva dà la frequenza di quella forma.',
-        'Mix the two deliveries equally. Within each shape blue represents real items and ochre generated ones. Their combined length gives the frequency of that shape.',
+        'Mescola le due consegne in parti uguali. Per ogni forma la parte azzurra viene dall’atelier vero e la parte verde dal generatore. La loro lunghezza complessiva dà la frequenza di quella forma.',
+        'Mix the two deliveries equally. Within each shape blue represents real items and green generated ones. Their combined length gives the frequency of that shape.',
       ),
       text(260, 30, 'M = (P + Q) / 2') +
         mix

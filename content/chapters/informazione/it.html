@@ -72,7 +72,7 @@
             <div><h3>Helion-9</h3><div class="hundred" aria-hidden="true"></div><p>1 pioggia · 99 sole</p><output id="rock-cost"></output></div>
           </div>
           <div class="tools pad js" aria-label="Messaggio ricevuto" role="group"><button data-weather="rain" aria-pressed="true">Oggi piove</button><button data-weather="sun" aria-pressed="false">Oggi c’è il sole</button></div>
-          <figcaption id="atlas-text" aria-live="polite">In azzurro i casi di pioggia, in ambra quelli di sole. A Helion-9 la pioggia occupa un solo posto su cento. I quadrati rappresentano probabilità, non un calendario.</figcaption>
+          <figcaption id="atlas-text" aria-live="polite">In azzurro i casi di pioggia, in verde quelli di sole. A Helion-9 la pioggia occupa un solo posto su cento. I quadrati rappresentano probabilità, non un calendario.</figcaption>
         </figure>
         <p>Un pescatore di Nereide-7 che avesse steso ad asciugare le reti avrebbe avuto ottime ragioni per curarsi della pioggia al porto e per disinteressarsi di quella caduta a Helion-9. Il contabile di Mneme, che doveva trovare posto per tutti i bollettini, aveva invece interesse a sapere quanto spesso si ripetesse ciascuna notizia. A lui si presentava il problema che Shannon aveva isolato nello studio della comunicazione.</p>
         {{trattazione:mneme}}
@@ -145,7 +145,7 @@
           <div class="weight-strip" aria-hidden="true"><div></div><div></div></div>
           <p class="frame js" id="weight-note" role="status"></p>
           <div class="bar tools js"></div>
-          <figcaption>La barra divide la media fra il contributo della pioggia, in azzurro, e quello del sole, in ambra. A Helion-9 la pioggia rappresenta l’1% dei casi e circa l’82% dell’entropia. I calcoli usano i valori prima dell’arrotondamento.</figcaption>
+          <figcaption>La barra divide la media fra il contributo della pioggia, in azzurro, e quello del sole, in verde. A Helion-9 la pioggia rappresenta l’1% dei casi e circa l’82% dell’entropia. I calcoli usano i valori prima dell’arrotondamento.</figcaption>
         </figure>
         {{nota:entropia}}
       </section>
@@ -306,7 +306,7 @@
             <div class="line-meter js" aria-hidden="true"><span id="received-bit"></span></div>
             <div role="status"><div class="row"><span>Informazione mutua</span><b id="shared-bit">0,531 bit</b></div><div class="row"><span>Incertezza residua</span><b id="lost-bit">0,469 bit</b></div></div>
           </div>
-          <figcaption>La barra rappresenta il bit di incertezza iniziale. La parte azzurra misura la riduzione media dovuta alla lettura, quella ocra ciò che resta da stabilire sull’originale.</figcaption>
+          <figcaption>La barra rappresenta il bit di incertezza iniziale. La parte azzurra misura la riduzione media dovuta alla lettura, quella verde ciò che resta da stabilire sull’originale.</figcaption>
         </figure>
         <p>All’estremo destro della scala il ricevitore inverte tutte le cifre. Chi conosce il guasto ripristina il testo con una seconda inversione e recupera un bit intero per simbolo. La perdita completa si ha a metà corsa, quando ogni cifra ricevuta ha uguale probabilità di provenire da uno zero o da un uno. In tutte e tre le situazioni, linea integra, inversione casuale a metà e inversione certa, il registro di arrivo contiene in media altrettanti zeri che uni. A distinguerle è la relazione fra i due registri.</p>
       </section>
@@ -388,7 +388,7 @@
             <div class="tools js"><button id="fit-step" class="primary">Applica</button><button id="fit">Addestra</button><button id="fit-undo">Annulla passo</button><span>Correzioni <b id="pass-count">0</b></span></div>
             <p id="fit-note" class="js"></p>
           </div>
-          <figcaption>Ogni costo è in bit per giorno. Le barre hanno la stessa scala. La prima usa il diario. Nella seconda, l’azzurro indica l’incertezza del clima e l’ambra il costo aggiuntivo della previsione. Il clima è visibile a te per il confronto. Solo i conteggi del diario guidano la correzione. Con «Pioggia» e «Sole» esamini due pagine dello stesso diario senza alterare i conteggi.</figcaption>
+          <figcaption>Ogni costo è in bit per giorno. Le barre hanno la stessa scala. La prima usa il diario. Nella seconda, l’azzurro indica l’incertezza del clima e il verde il costo aggiuntivo della previsione. Il clima è visibile a te per il confronto. Solo i conteggi del diario guidano la correzione. Con «Pioggia» e «Sole» esamini due pagine dello stesso diario senza alterare i conteggi.</figcaption>
         </figure>
         <h3>Il rischio di imparare troppo da dieci giorni</h3>
         <p>Nel breve diario di Helion-9 che contiene una pioggia su dieci giorni, la frequenza della pioggia è dieci volte maggiore della probabilità che l’ha prodotta. Facciamo partire il modello proprio dall’1%, ossia dalla previsione esatta. Al primo aggiornamento la stima cresce. Il costo sul diario diminuisce, mentre aumenta il costo che ci attendiamo su nuove giornate dello stesso clima.</p>

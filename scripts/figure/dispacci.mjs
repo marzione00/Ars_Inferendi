@@ -2,11 +2,11 @@
 import { corpus, count, merge } from '../../assets/percorso/testo.js';
 import {
   ice,
-  amber,
+  green,
   paper,
   ink,
   sea,
-  bronze,
+  moss,
   dim,
   t,
   line,
@@ -22,8 +22,8 @@ import { decimal, thousands, rust } from './tratti.mjs';
 const words = corpus.flat();
 const once = new Set(words.filter((w) => words.filter((v) => v === w).length === 1));
 const word = (x, y, w, s, on, size = 18) =>
-  rect(x - w / 2, y - 17, w, 34, on ? bronze : ink, on ? amber : dim) +
-  label(x, y + 6, s, on ? amber : paper, size);
+  rect(x - w / 2, y - 17, w, 34, on ? moss : ink, on ? green : dim) +
+  label(x, y + 6, s, on ? green : paper, size);
 
 // Spoglio dei primi sette capitoli, edizione italiana, commit 45b62e8.
 const ranks = [
@@ -89,7 +89,7 @@ function rank() {
         [X(2303), Y(1)],
         [X(4435), Y(1)],
       ],
-      amber,
+      green,
       7,
     ) +
     ranks.map(([r, n]) => node(X(r), Y(n), n > 1, 4.5)).join('') +
@@ -103,7 +103,7 @@ function rank() {
     ) +
     [1, 10, 100, 1000].map((n) => label(68, Y(n) + 6, thousands(n), paper, 17)).join('') +
     [1, 10, 100, 1000].map((n) => label(X(n), 224, thousands(n), paper, 17)).join('') +
-    label(586, 132, t('Una volta sola', 'Only once'), amber, 18) +
+    label(586, 132, t('Una volta sola', 'Only once'), green, 18) +
     label(660, 224, t('Posto', 'Rank'), dim, 17)
   );
 }
@@ -118,17 +118,17 @@ function continuations() {
       return (
         repeat(3, (i) =>
           i < 3 - n
-            ? rect(52 + 78 * i, y - 15, 72, 30, ink, '#4a3b22')
+            ? rect(52 + 78 * i, y - 15, 72, 30, ink, '#2e4432')
             : word(88 + 78 * i, y, 72, before[i], false, 16),
         ) +
         link(294, 330, y) +
         verbs
           .map((v, i) => {
             const alive = count(corpus, ctx, v)[0] > 0;
-            return label(376 + 76 * i, y + 6, v, alive ? (i ? ice : amber) : '#4a3b22', 16);
+            return label(376 + 76 * i, y + 6, v, alive ? (i ? ice : green) : '#2e4432', 16);
           })
           .join('') +
-        label(680, y + 6, count(corpus, ctx, 'abbaia').join('/'), amber, 18)
+        label(680, y + 6, count(corpus, ctx, 'abbaia').join('/'), green, 18)
       );
     })
     .join('');
@@ -142,8 +142,8 @@ function reserve() {
       )
       .join('') +
     label(316, 222, t('Venti parole', 'Twenty words'), paper, 19) +
-    label(532, 222, t('Quattro uniche', 'Four found once'), amber, 19) +
-    label(652, 108, '4 / 20', amber, 25)
+    label(532, 222, t('Quattro uniche', 'Four found once'), green, 19) +
+    label(652, 108, '4 / 20', green, 25)
   );
 }
 
@@ -164,11 +164,11 @@ function estimate() {
     [0, 10000, 20000, 30000].map((n) => label(X(n), 225, thousands(n), paper, 17)).join('') +
     line(
       growth.map(([n, a]) => [X(n), Y(a)]),
-      amber,
+      green,
       2.4,
     ) +
     growth.map(([n, , b]) => node(X(n), Y(b), true, 5)).join('') +
-    label(410, 60, t('Riserva annunciata', 'Reserve announced'), amber, 19) +
+    label(410, 60, t('Riserva annunciata', 'Reserve announced'), green, 19) +
     label(410, 88, t('Parole nuove nel resto', 'New words in the rest'), ice, 19) +
     label(668, 225, t('Parole', 'Words'), dim, 17)
   );
@@ -200,11 +200,11 @@ function shares() {
             Y(seen ? 2 / 9 : 1 / 9),
             36,
             190 - Y(seen ? 2 / 9 : 1 / 9),
-            seen ? sea : bronze,
-            seen ? ice : amber,
+            seen ? sea : moss,
+            seen ? ice : green,
           ) +
-          label(x + 22, Y(seen ? 2 / 9 : 1 / 9) - 8, seen ? '2/9' : '1/9', seen ? ice : amber, 17) +
-          label(x, 217, v, seen ? paper : amber, 18)
+          label(x + 22, Y(seen ? 2 / 9 : 1 / 9) - 8, seen ? '2/9' : '1/9', seen ? ice : green, 17) +
+          label(x, 217, v, seen ? paper : green, 18)
         );
       })
       .join('')
@@ -223,22 +223,22 @@ function announcement() {
     return (
       label(56, y + 22, w, paper, 18) +
       rect(X(0), y, k * bits, 32, sea, ice) +
-      rect(X(bits), y, k * (full - bits), 32, bronze, amber) +
+      rect(X(bits), y, k * (full - bits), 32, moss, green) +
       label(X(full) + 40, y + 22, decimal(full.toFixed(3)), paper, 18)
     );
   };
   return (
     known(26, 'del', 4 / 20) +
     known(76, 'cane', 2 / 20) +
-    label(56, 156, 'corre', amber, 18) +
-    rect(X(0), 134, k * first, 32, bronze, amber) +
+    label(56, 156, 'corre', green, 18) +
+    rect(X(0), 134, k * first, 32, moss, green) +
     repeat(6, (i) => {
       const x = X(first + each * i);
       return (
         rect(x, 134, k * each, 32, sea, ice) + label(x + (k * each) / 2, 156, 'corre␣'[i], ice, 20)
       );
     }) +
-    label(X(first / 2) + 2, 156, '!', amber, 20) +
+    label(X(first / 2) + 2, 156, '!', green, 20) +
     label(X(first + 6 * each) + 42, 156, decimal((first + 6 * each).toFixed(1)), paper, 18) +
     line(
       [
@@ -285,7 +285,7 @@ function merges() {
           626,
           y + 7,
           j ? pairs[j - 1] : row.length + t(' token', ' tokens'),
-          j ? amber : dim,
+          j ? green : dim,
           18,
         )
       );
@@ -306,9 +306,9 @@ function table() {
         const y = 52 + 62 * i,
           on = i === 1;
         return (
-          label(92, y + 7, w, on ? amber : dim, 20) +
-          rect(152, y - 22, 48, 44, on ? bronze : ink, on ? amber : dim) +
-          label(176, y + 8, Number(on), on ? amber : dim, 22) +
+          label(92, y + 7, w, on ? green : dim, 20) +
+          rect(152, y - 22, 48, 44, on ? moss : ink, on ? green : dim) +
+          label(176, y + 8, Number(on), on ? green : dim, 22) +
           label(236, y + 7, '×', dim, 20) +
           m[i]
             .map(
@@ -344,8 +344,8 @@ function copies() {
             34,
             44,
             58,
-            on ? (i ? ink : bronze) : 'none',
-            on ? (i ? dim : amber) : '#4a3b22',
+            on ? (i ? ink : moss) : 'none',
+            on ? (i ? dim : green) : '#2e4432',
           ) +
           repeat(3, (j) =>
             on
@@ -354,7 +354,7 @@ function copies() {
                     [x + 52 * i + 9, 48 + 14 * j],
                     [x + 52 * i + 35, 48 + 14 * j],
                   ],
-                  i ? dim : amber,
+                  i ? dim : green,
                   2,
                 )
               : '',
@@ -362,12 +362,12 @@ function copies() {
         );
       }) +
       label(x + 102, 122, docs + t(' dispacci nel registro', ' dispatches kept'), paper, 17) +
-      rect(x, 146, 52 * bits, 28, own ? bronze : sea, own ? amber : ice) +
+      rect(x, 146, 52 * bits, 28, own ? moss : sea, own ? green : ice) +
       label(
         x + 102,
         204,
         '1/' + n + ' · ' + decimal(bits.toFixed(3)) + ' bit',
-        own ? amber : ice,
+        own ? green : ice,
         20,
       )
     );
@@ -402,7 +402,7 @@ function expense() {
               const part =
                 rect(x, y, k * b, 44, i % 2 ? ink : sea, i % 2 ? dim : ice) +
                 label(x + (k * b) / 2, y + 19, doc[i], paper, 16) +
-                label(x + (k * b) / 2, y + 38, decimal(b.toFixed(3)), i % 2 ? amber : ice, 15);
+                label(x + (k * b) / 2, y + 38, decimal(b.toFixed(3)), i % 2 ? green : ice, 15);
               x += k * b;
               return part;
             })
@@ -482,8 +482,8 @@ export const dispatches = {
       'With the reserve “del” costs 2.644 bits, “cane” 3.644 and “corre” about 30.9.',
     ),
     t(
-      'Il costo di due parole note e di una nuova, senza contesto. L’ambra è il prezzo della riserva, un piccolo supplemento per le parole note e l’annuncio per quella nuova. Seguono le cinque lettere e il segno di chiusura.',
-      'The cost of two known words and a new one, without context. The amber is the price of the reserve, a small supplement for the known words and the announcement for the new one. The five letters and the closing sign follow.',
+      'Il costo di due parole note e di una nuova, senza contesto. Il verde è il prezzo della riserva, un piccolo supplemento per le parole note e l’annuncio per quella nuova. Seguono le cinque lettere e il segno di chiusura.',
+      'The cost of two known words and a new one, without context. The green is the price of the reserve, a small supplement for the known words and the announcement for the new one. The five letters and the closing sign follow.',
     ),
     announcement,
   ),

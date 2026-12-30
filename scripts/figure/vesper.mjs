@@ -3,12 +3,12 @@ import { plate, face } from '../../assets/solidi.js';
 import {
   plane,
   ice,
-  amber,
+  green,
   ink,
   paper,
   sea,
-  bronze,
-  copper,
+  moss,
+  fern,
   dim,
   line,
   oval,
@@ -33,14 +33,14 @@ const drop = (x, y, k = 1) =>
   );
 
 function gauge(p, raining) {
-  const edge = raining ? ice : amber;
+  const edge = raining ? ice : green;
   let s = p.base(175, 144, raining ? 'teal' : 'plate', 0);
   s +=
     p.disc(-26, -6, 0, 39, 9, 'brass') +
     p.disc(-26, -6, 9, 30, 44, 'teal') +
     repeat(4, (i) => p.ring(-26, -6, 15 + i * 9, 30, 'none', rim, 1.1));
   for (const i of [-1, 1]) s += p.box(-30 + i * 32, -10, 9, 8, 8, 64, 'wood');
-  s += p.disc(-26, -6, 53, 35, 6, 'brass') + p.ring(-26, -6, 59, 27, ink, amber);
+  s += p.disc(-26, -6, 53, 35, 6, 'brass') + p.ring(-26, -6, 59, 27, ink, green);
   // Le due lamelle si collegano in presenza di acqua.
   for (const a of [-1, 1]) s += p.box(-26 + (a < 0 ? -18 : 2), -21, 59, 16, 30, 4, 'pale');
   const [x, y] = p.at(-26, -6, 64);
@@ -100,7 +100,7 @@ function table() {
       [18.6, 93, 3],
       [-93, 93, 3],
     ],
-    '#255259',
+    '#294f68',
     rim,
   );
   s += p.wire(
@@ -114,7 +114,7 @@ function table() {
   for (const [x, y, colour] of [
     [-60, -32, ice],
     [-25, 49, ice],
-    [62, 0, amber],
+    [62, 0, green],
     [18.6, -46, paper],
   ]) {
     const [a, b] = p.at(x, y, 10);
@@ -125,10 +125,10 @@ function table() {
     s +
     link(365, 412, 124) +
     label(547, 60, t('Area azzurra', 'Blue area'), ice, 22) +
-    rect(435, 96, 216, 49, bronze, amber) +
+    rect(435, 96, 216, 49, moss, green) +
     rect(435, 96, 129.6, 49, sea, ice) +
     label(500, 129, 'p', ice, 24) +
-    label(608, 129, '1 − p', amber, 20) +
+    label(608, 129, '1 − p', green, 20) +
     label(547, 193, 'p = 3 / 5', paper, 23)
   );
 }
@@ -142,15 +142,15 @@ function tickets() {
           p.disc(0, 0, 0, 37, 8, 'wood') +
           p.disc(0, 0, 8, 43, 59, 'teal') +
           p.disc(0, 0, 67, 48, 8, 'brass') +
-          p.ring(0, 0, 75, 38, ink, copper) +
+          p.ring(0, 0, 75, 38, ink, fern) +
           repeat(4, (k) =>
             p.box(-31 + k * 17, -9, 73 + 6 * (k % 2), 14, 11, 30, k < n ? 'pale' : 'dark'),
           ) +
-          label(170 + i * 380, 223, n + ' / 4', i ? ice : amber, 23)
+          label(170 + i * 380, 223, n + ' / 4', i ? ice : green, 23)
         );
       })
       .join('') +
-    rect(330, 71, 55, 77, paper, copper) +
+    rect(330, 71, 55, 77, paper, fern) +
     label(358, 182, t('Avorio', 'Ivory'), paper, 19)
   );
 }
@@ -176,12 +176,12 @@ function cabinet() {
   return (
     s +
     link(288, 345, 126) +
-    plate(370, 46, 307, 157, copper, '#251e12') +
+    plate(370, 46, 307, 157, fern, '#18221a') +
     label(519, 88, 'Vesper-3    /    12', paper, 23) +
     repeat(
       5,
       (i) =>
-        oval(422 + 48 * i, 126, 14, 14, '01011'[i] === '1' ? ice : ink, copper, 1.4) +
+        oval(422 + 48 * i, 126, 14, 14, '01011'[i] === '1' ? ice : ink, fern, 1.4) +
         label(422 + 48 * i, 178, '01011'[i], paper, 22),
     )
   );
@@ -198,9 +198,9 @@ function magnet() {
           p.disc(0, 0, 13, 16, 45, 'teal') +
           group(
             `translate(${x} 94) rotate(${180 * i})`,
-            trace('M0 43V-42M-14-26L0-42 14-26', i ? ice : amber, 'none', 4),
+            trace('M0 43V-42M-14-26L0-42 14-26', i ? ice : green, 'none', 4),
           ) +
-          label(x, 227, i ? 'B' : 'A', i ? ice : amber, 22)
+          label(x, 227, i ? 'B' : 'A', i ? ice : green, 22)
         );
       })
       .join('') +
@@ -211,7 +211,7 @@ function magnet() {
       1.8,
     ) +
     label(282, 60, 'E(B)', ice, 21) +
-    label(282, 201, 'E(A)', amber, 21) +
+    label(282, 201, 'E(A)', green, 21) +
     label(414, 127, 'kT ln 4', paper, 22)
   );
 }
@@ -232,25 +232,25 @@ function walkway() {
     spire(p, -12, -29, 0, 54) +
     cupola(p, 36, 12, 0, 26, true);
   s +=
-    trace('M0 202H476L543 224H0Z', copper, bronze, 2) +
+    trace('M0 202H476L543 224H0Z', fern, moss, 2) +
     repeat(12, (i) => trace(`M${i * 40} 202l26 22`, dim));
   s +=
-    trace('M68 196V49H127', copper, 'none', 7) +
+    trace('M68 196V49H127', fern, 'none', 7) +
     face(
       [
         [175, 77],
         [380, 85],
         [313, 145],
       ],
-      '#1b2c2d',
+      '#1c2a35',
       rim,
       1,
     ) +
     group(
       'translate(144 63) rotate(18)',
-      rect(-36, -20, 64, 39, bronze, amber) +
+      rect(-36, -20, 64, 39, moss, green) +
         rect(28, -11, 15, 21, sea, ice) +
-        oval(-20, 0, 5, 5, amber),
+        oval(-20, 0, 5, 5, green),
     );
   s +=
     trace('M350 98V174M327 159H346M310 201L329 162 356 201', paper, 'none', 5) +
@@ -278,13 +278,13 @@ function copies() {
     p.base(97, 100, 'teal', 0) +
     p.box(-25, -26, 0, 55, 52, 73, 'wood') +
     wheel(p, 0, 0, 73, 25, 0.73);
-  s += trace('M178 130H225V68H289M225 130V188H289', amber, 'none', 2);
+  s += trace('M178 130H225V68H289M225 130V188H289', green, 'none', 2);
   return (
     s +
     repeat(
       2,
       (i) =>
-        plate(290, 34 + i * 120, 207, 69, amber, bronze) +
+        plate(290, 34 + i * 120, 207, 69, green, moss) +
         repeat(5, (j) =>
           oval(322 + j * 36, 68 + 120 * i, 10, 10, '01011'[j] === '1' ? ice : ink, dim),
         ),
@@ -297,7 +297,7 @@ function copies() {
 function council() {
   const p = plane(357, 175, 0.9);
   let s =
-    sky(720, 128) + giant(340, 55, 46) + trace('M0 144Q360 13 720 144V258H0Z', rim, '#101d20');
+    sky(720, 128) + giant(340, 55, 46) + trace('M0 144Q360 13 720 144V258H0Z', rim, '#111c24');
   for (const x of [30, 110, 610, 690]) s += trace(`M${x} 0v226`, dim, 'none', 4);
   s += p.disc(0, 0, 0, 90, 9, 'brass') + p.ring(0, 0, 9, 71, ink, rim);
   for (let i = 0; i < 10; i++) {
@@ -306,12 +306,12 @@ function council() {
   }
   return (
     s +
-    plate(259, 124, 196, 64, copper, ink) +
+    plate(259, 124, 196, 64, fern, ink) +
     label(357, 164, t('P = 53,7 %', 'P = 53.7 %'), paper, 25) +
     label(157, 129, '1 : 1', ice, 24) +
-    label(561, 129, '2 : 1', amber, 24) +
+    label(561, 129, '2 : 1', green, 24) +
     label(155, 164, t('Aprire', 'Open'), ice, 21) +
-    label(561, 164, t('Attendere', 'Wait'), amber, 21)
+    label(561, 164, t('Attendere', 'Wait'), green, 21)
   );
 }
 
@@ -323,17 +323,17 @@ function instrument() {
   let s =
     p.base(183, 155, 'wood', 0) +
     p.disc(-12, 9, 0, 66, 12, 'brass') +
-    p.ring(-12, 9, 12, 60, ink, amber);
+    p.ring(-12, 9, 12, 60, ink, green);
   s += repeat(21, (i) =>
     p.wire([point(i / 20, i % 5 ? 49 : 44, 13), point(i / 20, 57, 13)], paper, 1.4),
   );
   s +=
     p.wire([[-12, 9, 14], point(0.1, 50, 14)], ice, 3) +
-    p.wire([[-12, 9, 14], point(0.3, 50, 14)], amber, 3);
+    p.wire([[-12, 9, 14], point(0.3, 50, 14)], green, 3);
   s += p.disc(-12, 9, 13, 7, 5, 'teal');
   for (const [x, y, tone, color] of [
     [-71, -56, 'teal', ice],
-    [71, 55, 'brass', amber],
+    [71, 55, 'brass', green],
   ]) {
     s +=
       p.disc(x, y, 0, 13, 13, tone) +
@@ -352,7 +352,7 @@ function instrument() {
     link(340, 398, 117) +
     group('translate(390 16)', dial({ p: 0.1, q: 0.3 })) +
     label(145, 232, 'p = 10%', ice, 19) +
-    label(251, 232, 'q = 30%', amber, 19)
+    label(251, 232, 'q = 30%', green, 19)
   );
 }
 
@@ -367,7 +367,7 @@ function pairedCounts() {
         const x = 35 + i * 342;
         return (
           label(x + 93, 36, Math.round(p * 100) + '%', ice, 22) +
-          label(x + 202, 36, Math.round(q * 100) + '%', amber, 22) +
+          label(x + 202, 36, Math.round(q * 100) + '%', green, 22) +
           group('translate(' + x + ' 39) scale(.91)', histogram(compareCalibrations(p, q, 100)))
         );
       })
@@ -382,8 +382,8 @@ export const inferencePlates = {
       'In a hundred trials, signal counts cluster around one and six on the left, and forty-five and fifty on the right.',
     ),
     t(
-      'Per ciascun conteggio si sovrappongono le due colonne. La parte color sabbia appartiene a entrambe, l’azzurro e l’ocra mostrano quanto sporge la più alta. Gli assi si adattano alle due coppie di tarature.',
-      'The two bars for each count are superimposed. Sand marks their common height. Blue or ochre shows how far the taller bar extends beyond it. Each pair has its own scales.',
+      'Per ciascun conteggio si sovrappongono le due colonne. La parte color sabbia appartiene a entrambe, l’azzurro e il verde mostrano quanto sporge la più alta. Gli assi si adattano alle due coppie di tarature.',
+      'The two bars for each count are superimposed. Sand marks their common height. Blue or green shows how far the taller bar extends beyond it. Each pair has its own scales.',
     ),
     pairedCounts,
   ),

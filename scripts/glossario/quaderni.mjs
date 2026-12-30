@@ -2,9 +2,9 @@
 import { train } from '../../assets/atlante/modelli.js';
 import {
   plane,
-  copper,
+  fern,
   ice,
-  amber,
+  green,
   paper,
   ink,
   dim,
@@ -43,7 +43,7 @@ const axes = (p) =>
       [-98, 0, 1],
       [98, 0, 1],
     ],
-    copper,
+    fern,
     1.6,
   ) +
   p.wire(
@@ -51,7 +51,7 @@ const axes = (p) =>
       [0, -98, 1],
       [0, 98, 1],
     ],
-    copper,
+    fern,
     1.6,
   );
 export const borders = {
@@ -68,7 +68,7 @@ export const borders = {
             [X(9), 62, 1],
             [X(6), 62, 1],
           ],
-          '#26474a',
+          '#294457',
           ice,
           1,
         ) +
@@ -90,7 +90,7 @@ export const borders = {
             );
           })
           .join('') +
-        tag(388, 52, comma('d = 1,5'), amber)
+        tag(388, 52, comma('d = 1,5'), green)
       );
     },
   },
@@ -121,7 +121,7 @@ export const borders = {
             [-40, 100, 1],
             [-100, 40, 1],
           ],
-          '#26474a',
+          '#294457',
           ice,
           1,
         ) +
@@ -179,10 +179,10 @@ export const borders = {
             edge(p, [x, -34], [x + 18, 10]) +
             p.disc(x - 18, 14, 0, 11, v[i] ? 8 : 24, 'cyan') +
             p.disc(x + 18, 14, 0, 11, v[i] ? 24 : 8, 'sun') +
-            p.mark(x, 50, 1, '≥ ' + b, amber, 17, 'top')
+            p.mark(x, 50, 1, '≥ ' + b, green, 17, 'top')
           );
         }).join('') +
-        tag(366, 52, '7 → 2/3', amber)
+        tag(366, 52, '7 → 2/3', green)
       );
     },
   },
@@ -250,7 +250,7 @@ export const shadows = {
           .join('') +
         tides.map((q) => ball(p.at(...foot(q), 6), 5, ice)).join('') +
         tides.map(([x, y]) => p.disc(x * G, y * G, 0, 9, 22, 'sun')).join('') +
-        tag(382, 262, comma('4,5 + 0,5'), amber)
+        tag(382, 262, comma('4,5 + 0,5'), green)
       );
     },
   },
@@ -301,14 +301,14 @@ export const shadows = {
       return (
         W.s +
         W.curve((u) => Y(mix(X(u))[0]), ice, 3.5) +
-        W.curve((u) => Y(mix(X(u))[1]), amber, 3.5) +
+        W.curve((u) => Y(mix(X(u))[1]), green, 3.5) +
         W.segment([U(7), 0], [U(7), Y(r[1])], paper, 1.5, dashed) +
         ball(W.point(U(7), Y(r[0])), 6, ice) +
         ball(W.point(U(7), Y(r[1])), 6) +
         W.mark(U(2), '2') +
         W.mark(U(8), '8') +
         W.mark(U(7) - 0.03, '7', paper) +
-        tag(376, 48, 'r(7) = ' + num(r[1] / (r[0] + r[1])), amber)
+        tag(376, 48, 'r(7) = ' + num(r[1] / (r[0] + r[1])), green)
       );
     },
   },
@@ -334,9 +334,9 @@ export const shadows = {
       return (
         W.s +
         W.curve((u) => f(0, X(u)) / max, ice, 3.5) +
-        W.curve((u) => f(1, X(u)) / max, amber, 3.5) +
+        W.curve((u) => f(1, X(u)) / max, green, 3.5) +
         E6.map((x) => ball(W.point(U(x), 0.05), 6, paper) + W.mark(U(x), String(x))).join('') +
-        tag(360, 48, s.m.map((v) => num(v, 2)).join(' · '), amber)
+        tag(360, 48, s.m.map((v) => num(v, 2)).join(' · '), green)
       );
     },
   },
@@ -413,7 +413,7 @@ export const sight = {
           .map((n, l) =>
             range(L[l], (i) =>
               range(n, (j) =>
-                edge(p, [X(l), Y(l, i)], [X(l + 1), Y(l + 1, j)], '#8a6a34', 1.2),
+                edge(p, [X(l), Y(l, i)], [X(l + 1), Y(l + 1, j)], '#4e7d58', 1.2),
               ).join(''),
             ).join(''),
           )
@@ -454,9 +454,9 @@ export const synthesis = {
         B.box(-34, -34, 0, 68, 68, 50, 'cyan') +
         B.mark(0, 0, 50, 'D', paper, 28, 'top') +
         arrow([176, 100], [306, 138], rust, 4) +
-        arrow([284, 206], [150, 170], amber, 4) +
+        arrow([284, 206], [150, 170], green, 4) +
         say(268, 104, t('schede', 'cards'), rust, 17) +
-        say(196, 218, t('giudizio', 'verdict'), amber, 17)
+        say(196, 218, t('giudizio', 'verdict'), green, 17)
       );
     },
   },
@@ -465,10 +465,10 @@ export const synthesis = {
       const r = relief((u) => Math.exp(-((6 * u - 3) ** 2) / 1.2), { y: 188, h: 96 });
       return (
         r.s +
-        r.p.mark(r.X(0.5), 42, 1, 'μ', amber, 21, 'top') +
+        r.p.mark(r.X(0.5), 42, 1, 'μ', green, 21, 'top') +
         ball(r.at(0.62, 0, 8), 8) +
-        arrow([284, 62], [r.at(0.62, 0, 8)[0] + 4, r.at(0.62, 0, 8)[1] - 14], amber, 3) +
-        tag(352, 48, 'z = μ + σ ε', amber)
+        arrow([284, 62], [r.at(0.62, 0, 8)[0] + 4, r.at(0.62, 0, 8)[1] - 14], green, 3) +
+        tag(352, 48, 'z = μ + σ ε', green)
       );
     },
   },
@@ -499,7 +499,7 @@ export const synthesis = {
       return (
         field(p) +
         pts.map(([x, y]) => p.disc(x, y, 0, 5, 9, 'cyan')).join('') +
-        tag(386, 48, 'ᾱ = ' + num(a), amber)
+        tag(386, 48, 'ᾱ = ' + num(a), green)
       );
     },
   },
@@ -518,10 +518,10 @@ export const actions = {
         B.disc(24, 20, 0, 18, 18, 'brass') +
         `<path d="M124 124C140 60 210 40 272 80" fill="none" stroke="${ice}" stroke-width="4"/>` +
         arrow([256, 71], [276, 83], ice, 4) +
-        `<path d="M338 196C320 252 250 262 188 222" fill="none" stroke="${amber}" stroke-width="4"/>` +
-        arrow([204, 232], [184, 219], amber, 4) +
+        `<path d="M338 196C320 252 250 262 188 222" fill="none" stroke="${green}" stroke-width="4"/>` +
+        arrow([204, 232], [184, 219], green, 4) +
         say(176, 50, t('azione', 'action'), ice, 18) +
-        say(330, 262, t('premio', 'reward'), amber, 18)
+        say(330, 262, t('premio', 'reward'), green, 18)
       );
     },
   },
@@ -537,7 +537,7 @@ export const actions = {
         n = ['s', 's′', '3', '2'];
       return (
         slab(p, 280, 180) +
-        edge(p, N[0], N[3], copper, 3) +
+        edge(p, N[0], N[3], fern, 3) +
         edge(p, N[0], N[1], ice, 4) +
         edge(p, N[1], N[2], ice, 4) +
         [0, 3, 1, 2]
@@ -569,7 +569,7 @@ export const actions = {
           w: 30,
           h: 90,
           lsize: 18,
-        }) + tag(376, 50, comma('γ = 0,8'), amber)
+        }) + tag(376, 50, comma('γ = 0,8'), green)
       );
     },
   },
@@ -580,7 +580,7 @@ export const actions = {
       return (
         slab(p, 260, 170) +
         edge(p, [-88, 0], [76, -48], ice, 6) +
-        edge(p, [-88, 0], [76, 48], copper, 2.5) +
+        edge(p, [-88, 0], [76, 48], fern, 2.5) +
         p.disc(-88, 0, 0, 32, 16, 'brass') +
         p.wire(
           [
@@ -594,7 +594,7 @@ export const actions = {
         p.mark(76, -50, 70 * q, 'A', paper, 22, 'top') +
         p.box(54, 28, 0, 44, 44, 70 * (1 - q), 'wood') +
         p.mark(76, 50, 70 * (1 - q), 'B', paper, 22, 'top') +
-        tag(114, 262, 'P(A) = σ(θ)', amber)
+        tag(114, 262, 'P(A) = σ(θ)', green)
       );
     },
   },
@@ -633,9 +633,9 @@ export const actions = {
                 : p.disc(x, 0, 0, 7, 6, 'wood');
           })
           .join('') +
-        p.mark(-112, 32, 1, t('Luce', 'Light'), amber, 16, 'top') +
-        p.mark(108, 32, 1, t('Pacchi', 'Parcels'), amber, 16, 'top') +
-        tag(388, 52, 'δ = ' + (k === 2 ? '−1' : '+1'), k === 2 ? rust : amber)
+        p.mark(-112, 32, 1, t('Luce', 'Light'), green, 16, 'top') +
+        p.mark(108, 32, 1, t('Pacchi', 'Parcels'), green, 16, 'top') +
+        tag(388, 52, 'δ = ' + (k === 2 ? '−1' : '+1'), k === 2 ? rust : green)
       );
     },
   },
@@ -673,7 +673,7 @@ export const selection = {
           height: (i, j, v) => (v ? 18 : 4),
         }) +
         tag(384, 52, 'F = ' + P.map(count).slice(0, 2).join(', '), ice) +
-        say(96, 262, 'F = ' + P.map(count).slice(2).join(', '), amber, 18)
+        say(96, 262, 'F = ' + P.map(count).slice(2).join(', '), green, 18)
       );
     },
   },
@@ -713,7 +713,7 @@ export const selection = {
           height: (i, j, v) => (i && j === 6 ? 34 : v ? 16 : 6),
           text: (i, j, v) => v,
           size: 20,
-        }) + tag(108, 262, 'm = 1/G', amber)
+        }) + tag(108, 262, 'm = 1/G', green)
       );
     },
   },

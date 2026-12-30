@@ -34,12 +34,12 @@ export const copy = {
   loss: localize(' cifre · Perdita ', ' digits · Loss '),
   prediction: localize('Previsione ', 'Prediction '),
   theAmberStraightRisesToThe: localize(
-    'La retta ambra sale verso destra. Per ridurre la perdita diminuisci il peso.',
-    'The amber line rises to the right. To reduce the loss, decrease the weight.',
+    'La retta verde sale verso destra. Per ridurre la perdita diminuisci il peso.',
+    'The green line rises to the right. To reduce the loss, decrease the weight.',
   ),
   theAmberStraightDownToThe: localize(
-    'La retta ambra scende verso destra. Per ridurre la perdita aumenta il peso.',
-    'The amber line falls to the right. To reduce the loss, increase the weight.',
+    'La retta verde scende verso destra. Per ridurre la perdita aumenta il peso.',
+    'The green line falls to the right. To reduce the loss, increase the weight.',
   ),
   theTangentIsHorizontalThisEvening: localize(
     'La tangente è orizzontale. Questa sera è prevista esattamente.',
@@ -67,8 +67,8 @@ export const copy = {
     'The fault hits all copies together. The two graphs coincide.',
   ),
   horizontallyTheRiskOfACopy: localize(
-    'In orizzontale il rischio di una copia, in verticale quello della decisione finale. Ambra per una copia e azzurro per il voto. ',
-    'Horizontally, the risk of a copy, vertically that of the final decision. Amber for a copy and blue for the vote. ',
+    'In orizzontale il rischio di una copia, in verticale quello della decisione finale. Verde per una copia e azzurro per il voto. ',
+    'Horizontally, the risk of a copy, vertically that of the final decision. Green for a copy and blue for the vote. ',
   ),
   sharedFault: localize('Guasto comune', 'Shared fault'),
   independentErrors: localize('Errori indipendenti', 'Independent errors'),

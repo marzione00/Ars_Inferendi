@@ -18,11 +18,11 @@ import { nile, sunspots } from '../../assets/common/annali.js';
 import {
   nileX,
   ice,
-  amber,
+  green,
   paper,
   ink,
   sea,
-  bronze,
+  moss,
   dim,
   t,
   line,
@@ -68,7 +68,7 @@ function pendulums() {
       paper,
       1.6,
     ) +
-    oval(x + 17 * side, 112, 10, 10, bronze, amber, 1.8);
+    oval(x + 17 * side, 112, 10, 10, moss, green, 1.8);
   const panel = (x, values, c) =>
     span(x, x + 250, 172, dim, 1.2) +
     curve(
@@ -80,7 +80,7 @@ function pendulums() {
     bob(72, 1) +
     panel(72, steady, ice) +
     marks.map((v, i) => (i % 3 ? '' : node(72 + (250 * i) / 60, 172 - 30 * v, false, 3))).join('') +
-    label(222, 66, t('Letture imprecise', 'Imprecise readings'), amber, 17) +
+    label(222, 66, t('Letture imprecise', 'Imprecise readings'), green, 17) +
     label(222, 92, t('Il moto resta regolare', 'The motion stays regular'), ice, 16) +
     upright(360, 34, 216, faint, 1.2) +
     bob(414, 1) +
@@ -98,7 +98,7 @@ function pendulums() {
       struck.map((v) => (1.35 * v) / top),
       ice,
     ) +
-    label(600, 62, t('Colpi di piselli', 'Blows from peas'), amber, 17) +
+    label(600, 62, t('Colpi di piselli', 'Blows from peas'), green, 17) +
     label(600, 118, t('Il moto stesso cambia', 'The motion itself changes'), ice, 16)
   );
 }
@@ -107,9 +107,9 @@ function float() {
   return (
     rect(70, 60, 250, 150, ink, dim) +
     rect(72, 142, 246, 66, sea, ice) +
-    span(52, 338, 100, amber, 1.8, dash) +
-    label(376, 106, t('Segno', 'Mark'), amber, 17) +
-    oval(196, 138, 26, 10, bronze, amber, 1.8) +
+    span(52, 338, 100, green, 1.8, dash) +
+    label(376, 106, t('Segno', 'Mark'), green, 17) +
+    oval(196, 138, 26, 10, moss, green, 1.8) +
     line(
       [
         [196, 128],
@@ -119,7 +119,7 @@ function float() {
       paper,
       2,
     ) +
-    rect(326, 36, 34, 32, bronze, amber) +
+    rect(326, 36, 34, 32, moss, green) +
     arrow(400, 52, 364, 52, ice, 2.2) +
     label(462, 58, t('Condotta', 'Conduit'), ice, 17) +
     upright(100, 100, 142, rust, 2) +
@@ -158,9 +158,9 @@ function correlograms() {
     bars(
       398,
       range(5, (k) => (k ? 0 : late(0.5))),
-      amber,
+      green,
       t('Registro, θ = 0,5', 'Ledger, θ = 0.5'),
-      bronze,
+      moss,
     ) +
     label(360, 238, t('Giorni di distanza', 'Days apart'), dim, 15)
   );
@@ -184,7 +184,7 @@ function strangersPlate() {
       .map((p, j) =>
         curve(
           p.map((v, i) => [X(i), Y(v)]),
-          j ? amber : ice,
+          j ? green : ice,
           2.2,
         ),
       )
@@ -198,8 +198,8 @@ function strangersPlate() {
       .join('') +
     label(532, 216, '−1', ice, 17) +
     label(620, 216, '+1', ice, 17) +
-    label(466, 104, '+1', amber, 17) +
-    label(466, 168, '−1', amber, 17)
+    label(466, 104, '+1', green, 17) +
+    label(466, 168, '−1', green, 17)
   );
 }
 
@@ -217,7 +217,7 @@ function spots() {
     ) +
     curve(
       values.slice(175).map((v, i) => [X(1924 + i), Y(v)]),
-      amber,
+      green,
       1.8,
     ) +
     upright(X(1924.5), 34, 190, dim, 1.4, dash) +
@@ -232,7 +232,7 @@ function spots() {
       ice,
       17,
     ) +
-    label(X(1967), 30, t('Prova, ', 'Trial, ') + round(orders[2].trial, 1), amber, 17)
+    label(X(1967), 30, t('Prova, ', 'Trial, ') + round(orders[2].trial, 1), green, 17)
   );
 }
 
@@ -246,7 +246,7 @@ function lengths() {
           best = p === 2;
         return (
           rect(x, Y(o.total), 58, 192 - Y(o.total), best ? sea : ink, best ? ice : dim) +
-          rect(x, Y(o.total), 58, (150 * o.description) / 250, bronze, amber) +
+          rect(x, Y(o.total), 58, (150 * o.description) / 250, moss, green) +
           label(x + 29, Y(o.total) - 10, thousands(Math.round(o.total)), best ? ice : paper, 18) +
           label(x + 29, 218, p, best ? ice : paper, 18)
         );
@@ -255,8 +255,8 @@ function lengths() {
     label(
       440,
       48,
-      t('In ambra la descrizione del modello', 'In amber, the description of the model'),
-      amber,
+      t('In verde la descrizione del modello', 'In green, the description of the model'),
+      green,
       16,
     ) +
     label(380, 240, t('Anni precedenti usati', 'Preceding years used'), dim, 15)
@@ -275,13 +275,13 @@ function reservoir() {
       ice,
     ) +
     span(X(28), 612, Y(hi), dim, 1.2, dash) +
-    upright(606, Y(hi), 196, amber, 2) +
-    span(599, 613, Y(hi), amber, 2) +
-    span(599, 613, 196, amber, 2) +
-    label(660, 114, thousands(Math.round(size)), amber, 20) +
-    label(660, 136, '10⁸ m³', amber, 15) +
+    upright(606, Y(hi), 196, green, 2) +
+    span(599, 613, Y(hi), green, 2) +
+    span(599, 613, 196, green, 2) +
+    label(660, 114, thousands(Math.round(size)), green, 20) +
+    label(660, 136, '10⁸ m³', green, 15) +
     node(X(28), Y(hi), false, 6) +
-    label(X(28), 34, '1898', amber, 17) +
+    label(X(28), 34, '1898', green, 17) +
     [
       [0, '1870'],
       [50, '1920'],
@@ -298,9 +298,9 @@ function fractions() {
   const rowOf = (y, d, tone) => {
     const w = fractional(d, 6);
     return (
-      label(96, y + 26, 'd = ' + decimal(d), tone === 2 ? amber : tone ? ice : paper, 18) +
+      label(96, y + 26, 'd = ' + decimal(d), tone === 2 ? green : tone ? ice : paper, 18) +
       w.map((v, k) => cell(156 + 86 * k, y, 80, 40, round(v), v ? tone : 3, 18)).join('') +
-      (d % 1 ? label(692, y + 26, '…', amber, 20) : '')
+      (d % 1 ? label(692, y + 26, '…', green, 20) : '')
     );
   };
   return (
@@ -335,7 +335,7 @@ function decay() {
     axes(80, 196, 540, 164) +
     curve(
       ks.map((k) => [X(k), Y(smooth(k))]),
-      amber,
+      green,
     ) +
     curve(
       drop.map((k) => [X(k), Y((2 / 3) ** k)]),
@@ -351,8 +351,8 @@ function decay() {
     ]
       .map(([v, s]) => label(48, Y(v) + 6, s, paper, 15))
       .join('') +
-    label(X(100) + 36, Y(echo(0.4, 100)) + 6, round(echo(0.4, 100)), amber, 17) +
-    label(470, 44, t('Differenza d = 0,4', 'Difference d = 0.4'), amber, 17) +
+    label(X(100) + 36, Y(echo(0.4, 100)) + 6, round(echo(0.4, 100)), green, 17) +
+    label(470, 44, t('Differenza d = 0,4', 'Difference d = 0.4'), green, 17) +
     label(232, 150, t('Valvola', 'Valve'), ice, 17) +
     label(650, 220, t('Giorni', 'Days'), dim, 15)
   );
@@ -386,7 +386,7 @@ function fans() {
     };
   return (
     panel(64, share, ice, sea, t('Valvola funzionante', 'Valve working')) +
-    panel(400, 1, amber, bronze, t('Valvola bloccata', 'Valve stuck')) +
+    panel(400, 1, green, moss, t('Valvola bloccata', 'Valve stuck')) +
     label(38, Y(0) + 5, '0', paper, 15) +
     label(38, Y(4) + 5, '4', paper, 15)
   );
@@ -402,14 +402,14 @@ function trials() {
           : rect(196 + 34 * i, y, 30, 36, sea, ice),
       ).join('');
   return (
-    label(104, 76, t('Giorni a caso', 'Days at random'), amber, 17) +
+    label(104, 76, t('Giorni a caso', 'Days at random'), green, 17) +
     strip(52, (i) => hidden.includes(i)) +
     label(
       434,
       118,
       t('Fra due giorni noti l’errore tipico è ', 'Between two known days the typical error is ') +
         round(Math.sqrt(between)),
-      amber,
+      green,
       17,
     ) +
     label(104, 172, t('Giorni finali', 'Final days'), ice, 17) +
@@ -439,9 +439,9 @@ function twoHeights() {
       1.6,
     ) +
     nile.map((v, i) => node(X(i), Y(v), i < leap ? false : true, 2.6)).join('') +
-    span(X(0), X(leap - 0.5), Y(a), amber, 2.6) +
+    span(X(0), X(leap - 0.5), Y(a), green, 2.6) +
     span(X(leap - 0.5), X(99), Y(b), ice, 2.6) +
-    label(X(33), Y(a) - 8, thousands(Math.round(a)), amber, 18) +
+    label(X(33), Y(a) - 8, thousands(Math.round(a)), green, 18) +
     label(X(99) + 26, Y(b) + 6, round(b, 0), ice, 18) +
     [
       [0, 1871],

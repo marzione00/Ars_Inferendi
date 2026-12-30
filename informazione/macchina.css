@@ -62,7 +62,7 @@
 }
 .weather-run span.dry {
   border-color: var(--edge);
-  background: var(--gold-bg);
+  background: var(--accent-bg);
 }
 .contestant {
   display: flex;
@@ -81,7 +81,7 @@
 }
 #bill-b,
 .legend span + span b {
-  color: var(--gold);
+  color: var(--accent);
 }
 .balance {
   margin: 6px 0 20px;
@@ -94,7 +94,7 @@
   background: var(--cyan);
 }
 #bar-b {
-  background: var(--gold);
+  background: var(--accent);
   width: 100%;
 }
 #bar-a {
@@ -147,7 +147,7 @@
     linear-gradient(#f2b6480d 1px, transparent 1px),
     linear-gradient(90deg, #f2b6480d 1px, transparent 1px);
   background-size: 24px 24px;
-  border-block: 1px solid #6b5425;
+  border-block: 1px solid #3c6244;
 }
 #instruments button {
   position: relative;
@@ -158,7 +158,7 @@
   justify-content: center;
   min-width: 0;
   background: #100e0b80;
-  border: 1px solid #4f4026;
+  border: 1px solid #324937;
   color: #e0d6bc;
   padding: 4px 2px 8px;
   font: 600 1rem/1.26 var(--title);
@@ -177,7 +177,7 @@
   top: 6px;
   left: 8px;
   font: 500 0.78rem var(--mono);
-  color: #b49e74;
+  color: #88ac8e;
 }
 .device {
   width: min(88%, 148px);
@@ -191,30 +191,30 @@
 }
 #instruments b {
   font: 500 0.9rem/1.45 var(--mono);
-  color: #8fced2;
+  color: #93c8ee;
 }
 #instruments button.seen {
-  border-color: #477375;
+  border-color: #4a6f89;
 }
 #instruments button:hover,
 #instruments button:focus-visible {
-  border-color: #91c7c7;
-  background: #132326;
+  border-color: #94c2e3;
+  background: #14222c;
 }
 #instruments button:focus-visible {
-  outline: 2px solid #8fced2;
+  outline: 2px solid #93c8ee;
   outline-offset: 1px;
 }
 #instruments button[aria-current] {
-  background: #2b2314;
-  border-color: #deb05e;
-  box-shadow: inset 0 -3px #d3a758;
-  color: #ffcf77;
+  background: #1b281d;
+  border-color: #86cb94;
+  box-shadow: inset 0 -3px #7ec18c;
+  color: #a1ecb0;
 }
 #instruments [aria-current] :is(.sequence-no, b) {
-  color: #f3c572;
+  color: #9ae1a8;
 }
-/* Un collegamento in rame per ogni coppia di stadi. */
+/* Un collegamento per ogni coppia di stadi. */
 #instruments button:not(:last-child):after {
   content: '';
   position: absolute;
@@ -223,7 +223,7 @@
   width: var(--wire-gap);
   height: 12px;
   pointer-events: none;
-  background: #9d7943;
+  background: #5d8d67;
   clip-path: polygon(
     0 30%,
     68% 30%,
@@ -263,7 +263,7 @@
   transform: rotate(180deg);
 }
 #instruments button.seen:after {
-  background: #75b9bc;
+  background: #7ab3db;
 }
 
 .machine-controls {
@@ -307,7 +307,7 @@
   color: var(--bright);
 }
 #predictor .metrics div:last-child strong {
-  color: var(--gold);
+  color: var(--accent);
 }
 .training .cost-row:first-child {
   margin: 0;
@@ -364,10 +364,10 @@
   font: 500 1rem/1.5 var(--mono);
 }
 #letters span:last-child {
-  border-color: var(--gold);
-  background: var(--gold-bg);
+  border-color: var(--accent);
+  background: var(--accent-bg);
   box-shadow: 3px -3px var(--edge);
-  color: var(--gold);
+  color: var(--accent);
   margin-left: 9px;
 }
 .token-row {
@@ -392,10 +392,10 @@
   background: var(--cyan);
 }
 .token-row.highlight {
-  color: var(--gold);
+  color: var(--accent);
 }
 .token-row.highlight i {
-  background: var(--gold);
+  background: var(--accent);
 }
 #others {
   background: var(--muted);
@@ -415,11 +415,11 @@
     animation: connect 0.36s ease-out;
   }
   #instruments button:has(+ [aria-current]):after {
-    background: linear-gradient(90deg, #679b9c 20%, #fff5cf 50%, #679b9c 80%) 100% 0/250% 100%;
+    background: linear-gradient(90deg, #6b96b5 20%, #fff5cf 50%, #6b96b5 80%) 100% 0/250% 100%;
     animation: transfer 0.78s linear 2;
   }
   #instruments button:nth-child(3):has(+ [aria-current]):after {
-    background: linear-gradient(#679b9c 20%, #fff5cf 50%, #679b9c 80%) 0 100%/100% 250%;
+    background: linear-gradient(#6b96b5 20%, #fff5cf 50%, #6b96b5 80%) 0 100%/100% 250%;
     animation-name: transfer;
   }
   @keyframes transfer {

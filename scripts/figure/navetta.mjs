@@ -22,11 +22,11 @@ import { nile } from '../../assets/common/annali.js';
 import {
   nileX,
   ice,
-  amber,
+  green,
   paper,
   ink,
   sea,
-  bronze,
+  moss,
   dim,
   t,
   line,
@@ -63,8 +63,8 @@ function cabin() {
   return (
     oval(118, 172, 46, 46, sea, ice, 2) +
     label(118, 178, t('Terra', 'Earth'), ice, 18) +
-    oval(604, 74, 26, 26, bronze, amber, 2) +
-    label(604, 36, t('Luna', 'Moon'), amber, 18) +
+    oval(604, 74, 26, 26, moss, green, 2) +
+    label(604, 36, t('Luna', 'Moon'), green, 18) +
     curve(
       range(41, (i) => {
         const u = i / 40;
@@ -84,7 +84,7 @@ function cabin() {
       [590, 53],
       [598, 99],
     ]
-      .map((p) => line([ship, p], amber, 1.3))
+      .map((p) => line([ship, p], green, 1.3))
       .join('') +
     line(
       [
@@ -97,7 +97,7 @@ function cabin() {
       2,
     ) +
     label(282, 178, t('Direzione e grandezza', 'Direction and size'), ice, 16) +
-    label(506, 128, t('Direzione e grandezza', 'Direction and size'), amber, 16) +
+    label(506, 128, t('Direzione e grandezza', 'Direction and size'), green, 16) +
     label(352, 48, t('Posizione? Velocità?', 'Position? Speed?'), paper, 17)
   );
 }
@@ -114,20 +114,20 @@ function scales() {
       );
   return (
     span(62, 660, 194, dim) +
-    draw(100, 4, amber) +
+    draw(100, 4, green) +
     draw(103, 1, paper) +
     draw(merged.value, merged.uncertainty, ice) +
     [
-      [100, amber, 4],
+      [100, green, 4],
       [merged.value, ice, merged.uncertainty],
       [103, paper, 1],
     ]
       .map(([x, c, v]) => upright(X(x), Y(bell(x, x, root(v))), 194, c, 1.2, dash))
       .join('') +
-    label(X(100), 220, 100, amber, 17) +
+    label(X(100), 220, 100, green, 17) +
     label(X(merged.value) - 10, 220, round(merged.value), ice, 17) +
     label(X(103) + 14, 220, 103, paper, 17) +
-    label(X(97.2), 100, t('Tabella ± 2', 'Table ± 2'), amber, 17) +
+    label(X(97.2), 100, t('Tabella ± 2', 'Table ± 2'), green, 17) +
     label(X(105.6), 88, t('Antenna ± 1', 'Antenna ± 1'), paper, 17) +
     label(X(99.4), 52, t('Stima ± 0,894', 'Estimate ± 0.894'), ice, 17)
   );
@@ -161,13 +161,13 @@ function cycles() {
           arrow(X(i), Y(a), X(i), Y(b) - 4, ice, 2.2) +
           node(X(i), Y(a), false, 4) +
           node(X(i), Y(b), true, 5) +
-          label(X(i) + 28, Y(a) - 2, round(a, 2), amber, 16) +
+          label(X(i) + 28, Y(a) - 2, round(a, 2), green, 16) +
           label(X(i) - 28, Y(b) + 7, round(b, 2), ice, 16) +
           label(X(i), 214, i + 1, paper, 16),
       )
       .join('') +
     label(38, Y(3) + 6, '3', paper, 16) +
-    label(462, 48, t('La previsione allarga', 'The prediction widens'), amber, 17) +
+    label(462, 48, t('La previsione allarga', 'The prediction widens'), green, 17) +
     label(462, 74, t('La lettura restringe', 'The reading narrows'), ice, 17) +
     label(360, 238, t('Letture, con q = r = 1', 'Readings, with q = r = 1'), dim, 15)
   );
@@ -195,7 +195,7 @@ function settling() {
         (b, j) =>
           curve(
             gains(b).map((k, i) => [X(i), Y(k)]),
-            [amber, paper, ice][j],
+            [green, paper, ice][j],
           ) +
           gains(b)
             .map((k, i) => node(X(i), Y(k), j > 0, 4))
@@ -205,7 +205,7 @@ function settling() {
     label(684, Y(gain) + 6, round(gain), paper, 17) +
     [0.5, 0.75, 1].map((k) => label(54, Y(k) + 6, round(k, 2), paper, 16)).join('') +
     range(8, (i) => label(X(i), 214, i + 1, paper, 16)).join('') +
-    label(250, Y(0.97), t('Nulla di certo all’inizio', 'Nothing certain at the start'), amber, 16) +
+    label(250, Y(0.97), t('Nulla di certo all’inizio', 'Nothing certain at the start'), green, 16) +
     label(236, Y(0.5), t('Tutto certo all’inizio', 'All certain at the start'), ice, 16) +
     label(360, 238, t('Letture', 'Readings'), dim, 15)
   );
@@ -236,7 +236,7 @@ function wake() {
     [1, 5, 10, 15, 20].map((m) => label(X(m - 1), 226, m, paper, 16)).join('') +
     [-10, 0, 10].map((v) => label(40, Y(v) + 6, round(v), paper, 15)).join('') +
     label(X(silence + 1.5), 54, t('Senza letture', 'No readings'), dim, 16) +
-    label(612, 50, t('Letture', 'Readings'), amber, 16) +
+    label(612, 50, t('Letture', 'Readings'), green, 16) +
     label(612, 196, t('Stima', 'Estimate'), ice, 16)
   );
 }
@@ -273,7 +273,7 @@ function bond() {
     u = 74;
   return (
     axes(150, 206, 520, 178) +
-    ellipse(x, y, wide * scale, tall * u, rho, amber, bronze) +
+    ellipse(x, y, wide * scale, tall * u, rho, green, moss) +
     ellipse(
       x + shift[0] * scale,
       y - shift[1] * u,
@@ -286,7 +286,7 @@ function bond() {
     upright(x + after.surprise * scale, 34, 206, paper, 1.4, dash) +
     arrow(x, y, x + shift[0] * scale + 4, y - shift[1] * u - 3, rust, 2.2) +
     label(x + after.surprise * scale, 228, t('Lettura', 'Reading'), paper, 16) +
-    label(644, 72, t('Previsione', 'Prediction'), amber, 17) +
+    label(644, 72, t('Previsione', 'Prediction'), green, 17) +
     label(190, 140, t('Stima', 'Estimate'), ice, 17) +
     label(600, 228, t('Distanza', 'Distance'), dim, 16) +
     label(94, 60, t('Velocità', 'Speed'), dim, 16)
@@ -311,7 +311,7 @@ function height() {
     ) +
     curve(
       steps.map((s, i) => [X(i), Y(s.value)]),
-      amber,
+      green,
       2.2,
     ) +
     curve(
@@ -321,7 +321,7 @@ function height() {
     ) +
     years([1871, 1898, 1930, 1970]) +
     [500, 1000].map((v) => label(42, Y(v) + 6, thousands(v), paper, 15)).join('') +
-    label(476, 42, t('Anno per anno', 'Year by year'), amber, 17) +
+    label(476, 42, t('Anno per anno', 'Year by year'), green, 17) +
     label(476, 66, t('Con il ritorno', 'With the return'), ice, 17)
   );
 }
@@ -344,7 +344,7 @@ function holes() {
     ) +
     curve(
       crossing.map((s, i) => [X(i), Y(s.value)]),
-      amber,
+      green,
       2,
     ) +
     curve(
@@ -377,7 +377,7 @@ function bills() {
         return (
           label(142, y + 19, names[id], best ? ice : paper, 17) +
           rect(246, y, W(data), 26, best ? sea : ink, best ? ice : dim) +
-          rect(246 + W(data), y, W(total) - W(data), 26, bronze, amber) +
+          rect(246 + W(data), y, W(total) - W(data), 26, moss, green) +
           label(246 + W(total) + 34, y + 19, round(total, 1), best ? ice : paper, 17)
         );
       })
@@ -386,10 +386,10 @@ function bills() {
       360,
       236,
       t(
-        'In ambra il costo dei numeri del modello',
-        'In amber, the cost of the numbers of the model',
+        'In verde il costo dei numeri del modello',
+        'In green, the cost of the numbers of the model',
       ),
-      amber,
+      green,
       16,
     )
   );
@@ -441,7 +441,7 @@ function sides() {
     ) +
     curve(
       seen.map(([x]) => [Z(x), Y(bell(x, mean, root(v)))]),
-      amber,
+      green,
       2.2,
       dash,
     ) +
@@ -455,11 +455,11 @@ function sides() {
       paper,
       2,
     ) +
-    oval(360, 145, 5, 5, bronze, amber, 1.8) +
+    oval(360, 145, 5, 5, moss, green, 1.8) +
     [-10, -5, 0, 5, 10].map((x) => label(Z(x), 202, round(Math.abs(x)), paper, 16)).join('') +
     label(Z(-7.6), 60, t('Ponente', 'West'), ice, 17) +
     label(Z(7.6), 60, t('Levante', 'East'), ice, 17) +
-    label(360, 48, t('Una campana sola', 'A single bell'), amber, 17) +
+    label(360, 48, t('Una campana sola', 'A single bell'), green, 17) +
     label(360, 230, t('Chilometri dal faro', 'Kilometres from the lighthouse'), dim, 15)
   );
 }
@@ -476,7 +476,7 @@ function crowd() {
         return (
           span(x, x + 144, 172, dim) +
           bars
-            .map((q, i) => (q ? rect(x + 6 * i, Y(q), 5, 172 - Y(q), bronze, amber) : ''))
+            .map((q, i) => (q ? rect(x + 6 * i, Y(q), 5, 172 - Y(q), moss, green) : ''))
             .join('') +
           curve(
             shares(grids[k], 1).map((q, i) => [x + 6 * i + 2.5, Y(q)]),

@@ -63,9 +63,9 @@ main {
 }
 .local-nav [aria-current],
 .local-nav a:hover {
-  color: var(--gold);
-  border-color: var(--gold);
-  background: var(--gold-bg);
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-bg);
 }
 .desk {
   display: grid;
@@ -84,7 +84,7 @@ main {
   justify-content: space-between;
   padding: 8px 16px;
   font: 600 1.08rem/1.5 var(--title);
-  color: var(--gold);
+  color: var(--accent);
   overflow-wrap: anywhere;
 }
 .phase-tip,
@@ -123,7 +123,7 @@ details {
 }
 summary {
   cursor: pointer;
-  color: var(--gold);
+  color: var(--accent);
   font-weight: 600;
   min-height: 32px;
 }
@@ -144,7 +144,7 @@ details .formula,
   justify-content: space-between;
 }
 input[type='range'] {
-  accent-color: var(--gold);
+  accent-color: var(--accent);
   padding: 0;
   cursor: pointer;
   min-height: 28px;
@@ -341,8 +341,8 @@ select {
   tab-size: 4;
 }
 #python .running {
-  background: var(--gold-bg);
-  color: var(--gold);
+  background: var(--accent-bg);
+  color: var(--accent);
   font-weight: 600;
 }
 .board svg .signal {
@@ -435,7 +435,7 @@ select {
 }
 .shelf li:focus-within,
 .shelf li:hover {
-  border-color: var(--gold);
+  border-color: var(--accent);
   background: var(--raised);
 }
 .chapter-link {
@@ -454,7 +454,7 @@ select {
   border: 1px solid var(--edge);
 }
 .chapter-link h2 {
-  color: var(--gold);
+  color: var(--accent);
   font-size: 1.45rem;
   margin: 5px 0;
 }
@@ -484,7 +484,7 @@ select {
   line-height: 1.35;
 }
 .shelf nav a:hover {
-  color: var(--gold);
+  color: var(--accent);
 }
 /* I concetti sono parole di lunghezza diversa e scorrono come in una riga di testo. */
 .shelf .concepts {
@@ -553,7 +553,7 @@ select {
   border: 1px solid var(--line-2);
 }
 .pathway h2 {
-  color: var(--gold);
+  color: var(--accent);
   margin: 7px 0;
 }
 .pathway p {
@@ -661,7 +661,7 @@ select {
   background-image:
     linear-gradient(#f2b6480e 1px, transparent 1px),
     linear-gradient(90deg, #f2b6480e 1px, transparent 1px);
-  border-bottom: 1px solid #6b5425;
+  border-bottom: 1px solid #3c6244;
   container-type: inline-size;
 }
 .parts .assembly button {
@@ -686,10 +686,10 @@ select {
   right: 100%;
   width: clamp(3px, 1vw, 12px);
   height: 3px;
-  border-block: 1px solid #81602f;
+  border-block: 1px solid #477350;
 }
 .assembly button.passed + button:before {
-  border-color: #6aa9ab;
+  border-color: #6fa3c8;
 }
 .assembly button svg {
   width: min(90%, 14cqi, 64px);
@@ -698,22 +698,22 @@ select {
 }
 .assembly button:hover,
 .assembly button:focus-visible {
-  background: #211b10;
-  border-color: #96733b;
+  background: #151f17;
+  border-color: #568761;
   color: #fff4d8;
 }
 .assembly button[aria-current] {
-  background: #292110;
-  color: #ffcf77;
-  border-color: #c89945;
+  background: #18261b;
+  color: #a1ecb0;
+  border-color: #6fb57e;
   border-bottom-width: 3px;
   padding-bottom: 5px;
 }
 .assembly button.passed {
-  color: #8fced2;
+  color: #93c8ee;
 }
 .assembly button:focus-visible {
-  outline: 2px solid #8fced2;
+  outline: 2px solid #93c8ee;
   outline-offset: 1px;
 }
 .assembly button span {
@@ -769,7 +769,7 @@ select {
   border-block-end: 2px solid transparent;
 }
 .locale [aria-current] {
-  color: var(--gold);
+  color: var(--accent);
   border-color: currentColor;
 }
 .locale a:hover {
@@ -856,7 +856,7 @@ select {
 }
 .bit-path strong,
 .bit-note summary span {
-  color: var(--gold);
+  color: var(--accent);
 }
 .bit-path a {
   display: inline-flex;

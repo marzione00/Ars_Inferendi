@@ -5,7 +5,7 @@ import { agree, locale, minus } from './i18n/locale.js';
 import { copy } from './i18n/experiments.js';
 import { drawers, tile3, repeat } from './solidi.js';
 // Funzioni pure. La traccia si può ricalcolare, riavvolgere e confrontare.
-const gold = 'var(--gold)',
+const green = 'var(--accent)',
   cyan = 'var(--cyan)',
   ink = 'var(--ink)',
   soft = 'var(--soft)',
@@ -26,7 +26,7 @@ const log = Math.log2;
 export { entropy };
 const line = (x, y, a, b, c = edge, w = 2, d = '') =>
   `<line x1="${x}" y1="${y}" x2="${a}" y2="${b}" stroke="${c}" stroke-width="${w}" stroke-dasharray="${d || 'none'}" stroke-linecap="round"/>`;
-const dot = (x, y, r, c = gold, stroke = 'none') =>
+const dot = (x, y, r, c = green, stroke = 'none') =>
   `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${stroke}" stroke-width="2"/>`;
 const box = (x, y, w, h, stroke = edge, fill = base) =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" stroke="${stroke}" fill="${fill}" stroke-width="1.6"/>`;
@@ -34,7 +34,7 @@ const txt = (x, y, v, color = ink, size = 18, anchor = 'middle') =>
   `<text x="${x}" y="${y}" text-anchor="${anchor}" fill="${color}" font-family="var(--sans)" font-size="${size}" font-weight="600">${escapeText(v)}</text>`;
 const curve = (d, c = cyan, w = 3) =>
   `<path d="${d}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`;
-function link(x, y, X, Y, c = gold) {
+function link(x, y, X, Y, c = green) {
   const a = Math.atan2(Y - y, X - x);
   return (
     line(x, y, X, Y, c, 2.4) +
@@ -46,7 +46,7 @@ function link(x, y, X, Y, c = gold) {
 function signal(x, y, X, Y, c) {
   return `<g class="signal" data-dx="${X - x}" data-dy="${Y - y}">${dot(x, y, 5, c, base)}</g>`;
 }
-function node(x, y, title, value, c = gold, w = 132) {
+function node(x, y, title, value, c = green, w = 132) {
   return (
     tile3(x - w / 2, y - 35, w, 70, c, base, 6) +
     txt(x, y - 8, title, soft, 17) +
@@ -63,9 +63,9 @@ function row(values, active = -1, y = 55) {
         y - 22,
         step - 7,
         43,
-        i === active ? gold : edge,
-        i === active ? 'var(--gold-bg)' : base,
-      ) + txt(21 + i * step + step / 2, y + 7, values[i], i === active ? gold : ink, 21),
+        i === active ? green : edge,
+        i === active ? 'var(--accent-bg)' : base,
+      ) + txt(21 + i * step + step / 2, y + 7, values[i], i === active ? green : ink, 21),
   );
 }
 function meter(y, title, p, val, c = cyan) {
@@ -89,9 +89,9 @@ function arcChart(p, fn, name) {
     txt(270, 208, '50%', soft) +
     txt(472, 208, '100%', soft) +
     curve(repeat(101, (i) => (i ? 'L' : 'M') + X(i / 100) + ' ' + Y(fn(i / 100)))) +
-    line(X(p), 182, X(p), Y(fn(p)), gold, 2, '4 5') +
-    dot(X(p), Y(fn(p)), 7, gold, base) +
-    txt(260, 24, name + ' = ' + fmt(fn(p), 3) + ' bit', gold, 20)
+    line(X(p), 182, X(p), Y(fn(p)), green, 2, '4 5') +
+    dot(X(p), Y(fn(p)), 7, green, base) +
+    txt(260, 24, name + ' = ' + fmt(fn(p), 3) + ' bit', green, 20)
   );
 }
 // Il primo simbolo è equiprobabile. Ogni contesto ha prior Beta(1,1).
@@ -218,9 +218,9 @@ export const traces = {
           y = i < 10 ? 78 : 141,
           head = i < Math.round(20 * p);
         return (
-          dot(x, y + 5, 19, 'var(--raised)', head ? gold : cyan) +
-          dot(x, y, 19, base, head ? gold : cyan) +
-          txt(x, y + 6, head ? copy.h : copy.t, head ? gold : cyan)
+          dot(x, y + 5, 19, 'var(--raised)', head ? green : cyan) +
+          dot(x, y, 19, base, head ? green : cyan) +
+          txt(x, y + 6, head ? copy.h : copy.t, head ? green : cyan)
         );
       }) +
       txt(260, 202, copy.heads2 + pct(p) + copy.tails2 + pct(1 - p), ink, 19);
@@ -229,7 +229,7 @@ export const traces = {
       f(
         copy.howSurprisingIsAnOutcome,
         copy.theSurpriseIncreasesWhenTheProbability,
-        meter(58, copy.heads, p, info(p), gold) +
+        meter(58, copy.heads, p, info(p), green) +
           meter(128, copy.tails, 1 - p, info(1 - p)) +
           txt(260, 206, copy.theBarsShowProbabilities, soft, 17),
         copy.surpriseLogP,
@@ -247,13 +247,13 @@ export const traces = {
     const total = r + s;
     function draw(stage) {
       return (
-        node(261, 41, copy.trials, '100', gold) +
-        link(210, 77, 142, 99, gold) +
+        node(261, 41, copy.trials, '100', green) +
+        link(210, 77, 142, 99, green) +
         link(310, 77, 378, 99, cyan) +
-        node(140, 136, copy.dryGroup, a, gold) +
+        node(140, 136, copy.dryGroup, a, green) +
         node(380, 136, copy.rainGroup, b, cyan) +
         (stage
-          ? txt(140, 204, r + (r === 1 ? copy.oneSignal : copy.signalSuffix), gold, 21) +
+          ? txt(140, 204, r + (r === 1 ? copy.oneSignal : copy.signalSuffix), green, 21) +
             txt(380, 204, s + (s === 1 ? copy.oneSignal : copy.signalSuffix), cyan, 21)
           : '')
       );
@@ -269,7 +269,7 @@ export const traces = {
       f(
         copy.recalculateTheShares,
         copy.signalsDenominator,
-        meter(60, copy.dryGroup, r / total, pct(r / total), gold) +
+        meter(60, copy.dryGroup, r / total, pct(r / total), green) +
           meter(137, copy.rainGroup, s / total, pct(s / total)),
         copy.dryGivenSignal + r + '/' + total + ' ≈ ' + pct(r / total),
         { posterior: r / total },
@@ -284,9 +284,9 @@ export const traces = {
       const diagram =
         row([...text], i, 37) +
         txt(260, 94, last === null ? copy.firstPrediction : copy.probabilityAfter + last, soft) +
-        box(34, 112, width, 19, 'none', gold) +
+        box(34, 112, width, 19, 'none', green) +
         box(34 + width, 112, 452 - width, 19, 'none', cyan) +
-        txt(34, 159, '0 · ' + pct(p), gold, 18, 'start') +
+        txt(34, 159, '0 · ' + pct(p), green, 18, 'start') +
         txt(486, 159, '1 · ' + pct(1 - p), cyan, 18, 'end') +
         txt(260, 203, copy.idealBlockCost + fmt(total) + ' bit', ink, 20);
       return {
@@ -317,7 +317,7 @@ export const traces = {
       vote = Number(bits.reduce((a, b) => a + b) >= 2);
     function draw(step) {
       return (
-        node(80, 110, copy.signal, 1, gold, 112) +
+        node(80, 110, copy.signal, 1, green, 112) +
         repeat(3, (i) => {
           const y = 38 + 72 * i,
             b = step > 0 ? bits[i] : 1,
@@ -362,7 +362,7 @@ export const traces = {
       f(
         copy.twoPossibleStates,
         copy.consider40RepresentativeMomentsWithThe,
-        meter(59, copy.on, 0.5, copy.value20OutOf40, gold) +
+        meter(59, copy.on, 0.5, copy.value20OutOf40, green) +
           meter(139, copy.off, 0.5, copy.value20OutOf40),
         copy.beforeReading1Bit,
       ),
@@ -375,7 +375,7 @@ export const traces = {
             copy.engineOn,
             1 - p,
             fmt(a) === '1' ? copy.oneCase : fmt(a) + copy.cases,
-            gold,
+            green,
           ) +
           meter(149, copy.engineOff, p, fmt(b) === '1' ? copy.oneCase : fmt(b) + copy.cases),
         copy.remainingUncertainty + fmt(h, 3) + ' bit',
@@ -439,7 +439,7 @@ export const traces = {
           ) +
           txt(55, 20, copy.alteredDigits, ink, 17, 'start') +
           txt(261, 20, copy.evening + (i + 1) + copy.of4, soft, 17) +
-          txt(480, 20, 'w = ' + fmt(m, 4), gold, 18, 'end') +
+          txt(480, 20, 'w = ' + fmt(m, 4), green, 18, 'end') +
           repeat(4, (j) => txt(X(j + 1), 206, j + 1, soft, 16)) +
           txt(59, 206, copy.windForce, ink, 16, 'start') +
           (k === 5 ? line(X(0), Y(0), X(4), Y(4 * w), soft, 2, '5 6') : '') +
@@ -449,7 +449,7 @@ export const traces = {
           (k >= 2 ? line(X(x), Y(y), X(x), Y(x * m), red, 4) : '') +
           (k === 5 ? signal(X(x), Y(pred), X(x), Y(after * x), cyan) : '') +
           data
-            .map(([a, b], j) => dot(X(a), Y(b), j === i ? 8 : 5, j === i ? gold : soft, base))
+            .map(([a, b], j) => dot(X(a), Y(b), j === i ? 8 : 5, j === i ? green : soft, base))
             .join('') +
           (k ? dot(X(x), Y(x * m), 6, base, cyan) : '');
         frames.push(f(title, body, chart, calc));
@@ -473,14 +473,14 @@ export const traces = {
         repeat(
           10,
           (j) =>
-            dot(50 + j * 46, 30, 15, j < 8 ? cyan : gold) +
+            dot(50 + j * 46, 30, 15, j < 8 ? cyan : green) +
             txt(50 + j * 46, 36, j < 8 ? copy.savedInitial : copy.lostInitial, 'var(--bg)', 16),
         ) +
         meter(91, copy.predictedSaved, q, pct(q), cyan) +
-        txt(24, 156, copy.entropy + fmt(h, 3), gold, 17, 'start') +
+        txt(24, 156, copy.entropy + fmt(h, 3), green, 17, 'start') +
         txt(494, 156, 'KL ' + fmt(kl, 3), cyan, 17, 'end') +
         box(24, 168, 470, 18, edge, 'var(--line)') +
-        box(24, 168, (470 * h) / max, 18, 'none', gold) +
+        box(24, 168, (470 * h) / max, 18, 'none', green) +
         box(24 + (470 * h) / max, 168, (470 * kl) / max, 18, 'none', cyan) +
         txt(260, 213, copy.meanCost + fmt(cost, 3) + ' bit', ink, 18);
       frames.push(
@@ -512,13 +512,13 @@ export const traces = {
         repeat(8, (i) => {
           const x = 43 + i * 62;
           return (
-            (cards[i] ? dot(x, 73, 14, gold) : curve('M' + x + ' 57l16 30h-32z', cyan, 4)) +
+            (cards[i] ? dot(x, 73, 14, green) : curve('M' + x + ' 57l16 30h-32z', cyan, 4)) +
             txt(x, 115, i + 4, ink)
           );
         }) +
         (k
           ? line(12 + 62 * n, 45, 12 + 62 * n, 126, red, 3) +
-            node(129, 175, copy.upTo + t, a + ' H · ' + (n - a) + ' N', gold, 183) +
+            node(129, 175, copy.upTo + t, a + ' H · ' + (n - a) + ' N', green, 183) +
             node(388, 175, copy.over + t, b + ' H · ' + (8 - n - b) + ' N', cyan, 183)
           : txt(260, 176, copy.value4HelionAnd4Nereide, ink, 21))
       );
@@ -559,7 +559,7 @@ export const traces = {
         points
           .map((p, i) => {
             const g = groups[i],
-              c = g === 0 ? gold : g === 1 ? cyan : ink;
+              c = g === 0 ? green : g === 1 ? cyan : ink;
             return (
               (g === undefined ? '' : line(X(p), 100, X(centers[g]), 164, c, 2)) +
               dot(X(p), 92, 9, c, base)
@@ -569,8 +569,8 @@ export const traces = {
         centers
           .map(
             (p, i) =>
-              box(X(p) - 8, 157, 16, 16, i ? cyan : gold, i ? cyan : gold) +
-              txt(X(p), 201, fmt(p), i ? cyan : gold, 18),
+              box(X(p) - 8, 157, 16, 16, i ? cyan : green, i ? cyan : green) +
+              txt(X(p), 201, fmt(p), i ? cyan : green, 18),
           )
           .join('')
       );
@@ -616,8 +616,8 @@ export const traces = {
     const { rain: a, dry: b, posterior: r } = camera(p);
     function plot(k) {
       let s =
-        node(77, 102, copy.rain, k === 3 ? pct(r) : '30%', k === 3 ? cyan : gold, 130) +
-        node(260, 102, copy.umbrella, copy.yesNo, gold, 126) +
+        node(77, 102, copy.rain, k === 3 ? pct(r) : '30%', k === 3 ? cyan : green, 130) +
+        node(260, 102, copy.umbrella, copy.yesNo, green, 126) +
         node(442, 102, copy.signal, copy.yes, cyan, 128);
       s += link(143, 102, 194, 102) + link(325, 102, 375, 102);
       if (k >= 1) s += link(444, 147, 264, 147, cyan);
@@ -656,7 +656,7 @@ export const traces = {
       b = a.slice().reverse(),
       price = 5 + 4 * k;
     const chart =
-      txt(24, 34, copy.training, gold, 18, 'start') +
+      txt(24, 34, copy.training, green, 18, 'start') +
       row(a, -1, 74) +
       txt(24, 140, copy.testOnFreshData, cyan, 18, 'start') +
       row(b, -1, 179);
@@ -670,7 +670,7 @@ export const traces = {
       f(
         copy.includeTheCostOfTheModel,
         copy.theRuleUsesOneBitOf,
-        meter(59, copy.ruleAndCorrections, price / 25, price + ' bit', gold) +
+        meter(59, copy.ruleAndCorrections, price / 25, price + ' bit', green) +
           meter(140, copy.memory2, 13 / 25, copy.value13Bits, cyan),
         price === 13
           ? copy.sameCost
@@ -714,13 +714,13 @@ export const traces = {
     return items.map(([name, body, calc], k) => {
       const end = k === 6;
       let svg =
-        node(69, 100, copy.lightX, fmt(x), gold, 110) +
+        node(69, 100, copy.lightX, fmt(x), green, 110) +
         node(260, 100, copy.middle, k ? fmt(end ? h2 : h, 3) : '?', k ? cyan : soft, 123) +
         node(450, 100, copy.day, k > 1 ? pct(end ? q2 : q) : '?', k > 1 ? cyan : soft, 115) +
         link(125, 100, 196, 100, k ? cyan : edge) +
         link(323, 100, 390, 100, k > 1 ? cyan : edge) +
-        txt(160, 47, 'w = ' + fmt(end ? w2 : w, 3), gold) +
-        txt(360, 47, 'v = ' + fmt(end ? v2 : v, 3), gold);
+        txt(160, 47, 'w = ' + fmt(end ? w2 : w, 3), green) +
+        txt(360, 47, 'v = ' + fmt(end ? v2 : v, 3), green);
       if (k >= 4 && !end) svg += link(450, 157, 260, 157, red) + txt(355, 189, fmt(gv, 3), red);
       if (k === 5) svg += link(255, 157, 69, 157, red) + txt(161, 189, fmt(gw, 3), red);
       if (k === 1 || end) svg += signal(125, 100, 196, 100, cyan);
@@ -728,7 +728,7 @@ export const traces = {
       if (k === 4) svg += signal(450, 157, 260, 157, red);
       if (k === 5) svg += signal(255, 157, 69, 157, red);
       if (k === 3 || end)
-        svg += txt(260, 189, copy.loss + fmt(-log(end ? q2 : q), 3) + ' bit', gold, 20);
+        svg += txt(260, 189, copy.loss + fmt(-log(end ? q2 : q), 3) + ' bit', green, 20);
       return f(name, body, svg, calc);
     });
   },

@@ -87,8 +87,8 @@ export const copy = {
   back: localize('Indietro', 'Back'),
   pause: localize('Pausa', 'Pause'),
   sunshineAppearsInAmberItFills: localize(
-    'In ambra il sole. A Nereide-7 occupa metà dei posti, a Helion-9 ben 99. Il sole vale 1 bit a Nereide-7 e solo 0,0145 a Helion-9.',
-    'Sunshine appears in amber. It fills half the squares at Nereide-7 and 99 at Helion-9. Sunshine carries 1 bit at Nereide-7 and just 0.0145 bits at Helion-9.',
+    'In verde il sole. A Nereide-7 occupa metà dei posti, a Helion-9 ben 99. Il sole vale 1 bit a Nereide-7 e solo 0,0145 a Helion-9.',
+    'Sunshine appears in green. It fills half the squares at Nereide-7 and 99 at Helion-9. Sunshine carries 1 bit at Nereide-7 and just 0.0145 bits at Helion-9.',
   ),
   rainAppearsInBlueItFills: localize(
     'In azzurro la pioggia. A Nereide-7 occupa metà dei posti, a Helion-9 uno solo. La stessa notizia vale 1 bit a Nereide-7 e circa 6,644 a Helion-9. I quadrati rappresentano probabilità, non un calendario.',

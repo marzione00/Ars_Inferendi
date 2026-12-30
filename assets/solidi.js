@@ -4,9 +4,9 @@ const cos30 = Math.sqrt(3) / 2;
 const n = (v) => Math.round(v * 10) / 10;
 export const repeat = (size, fn) => Array.from({ length: size }, (_, i) => fn(i)).join('');
 const d = (points) => points.map(([x, y], i) => (i ? 'L' : 'M') + n(x) + ' ' + n(y)).join('');
-export const line = (p, c = '#8f6b2f', w = 1.3, extra = '') =>
+export const line = (p, c = '#4d8058', w = 1.3, extra = '') =>
   '<path d="' + d(p) + '" fill="none" stroke="' + c + '" stroke-width="' + w + '" ' + extra + '/>';
-export const face = (p, fill, edge = '#8f6b2f', w = 1.2) =>
+export const face = (p, fill, edge = '#4d8058', w = 1.2) =>
   '<path d="' + d(p) + 'Z" fill="' + fill + '" stroke="' + edge + '" stroke-width="' + w + '"/>';
 export const oval = (x, y, rx, ry, c, edge = 'none', w = 1) =>
   '<ellipse cx="' +
@@ -57,20 +57,20 @@ export function plate(x, y, w, h, edge, fill, cut = 7) {
 }
 // Piano superiore, fianco sinistro, fianco destro e bordo. La tavola resta
 // scura anche nella versione chiara, come i simboli del laboratorio.
-export const copper = '#a37a33',
-  amber = '#e0b461',
-  ice = '#7ac6cf',
+export const fern = '#579264',
+  green = '#89cf98',
+  ice = '#80c0ec',
   paper = '#e0d6bc',
   ink = '#100e0b';
 const faces = {
-  board: ['#17150f', '#0b0a07', '#100e09', '#96733b'],
-  dark: ['#231e14', '#100e08', '#18150f', '#715a31'],
-  wood: ['#453820', '#211b10', '#332913', '#b38b45'],
-  brass: ['#805f29', '#392b17', '#56401e', '#d2a653'],
-  sun: ['#c69c53', '#654a1e', '#90703b', '#e0ba72'],
-  plate: ['#30281a', '#17130c', '#211c12', '#a37a33'],
-  teal: ['#1d3a40', '#0f2024', '#142a2f', '#50848b'],
-  cyan: ['#39666b', '#152c2e', '#254749', '#76c5cc'],
+  board: ['#17150f', '#0b0a07', '#100e09', '#568761'],
+  dark: ['#231e14', '#100e08', '#18150f', '#45684c'],
+  wood: ['#2b402f', '#151f17', '#1d2f21', '#67a374'],
+  brass: ['#44724e', '#213324', '#2f4d35', '#7bc18a'],
+  sun: ['#77b584', '#345a3c', '#55835e', '#94d1a0'],
+  plate: ['#212d23', '#17130c', '#211c12', '#579264'],
+  teal: ['#1f3849', '#101f29', '#152936', '#54809f'],
+  cyan: ['#3d627c', '#172a37', '#284457', '#7cbeec'],
   pale: ['#c6b995', '#796444', '#9c8966', '#e1cea2'],
   plum: ['#543449', '#28141f', '#3b2334', '#a86b81'],
 };
@@ -120,7 +120,7 @@ export function plane(ox, oy, k = 1) {
       )
     );
   }
-  const ring = (x, y, z, r, fill, edge = copper, w = 1.2) =>
+  const ring = (x, y, z, r, fill, edge = fern, w = 1.2) =>
     oval(...at(x, y, z), r * 1.225 * k, r * 0.707 * k, fill, edge, w);
   function disc(x, y, z, r, h, tone = 'wood') {
     const [top, left, , edge] = faces[tone];
@@ -173,7 +173,7 @@ export function plane(ox, oy, k = 1) {
             [x, -l / 2],
             [x, l / 2],
           ],
-          '#b6904b',
+          '#6da779',
           0.65,
           'opacity=".21"',
         );
@@ -183,14 +183,14 @@ export function plane(ox, oy, k = 1) {
             [-w / 2, y],
             [w / 2, y],
           ],
-          '#b6904b',
+          '#6da779',
           0.65,
           'opacity=".21"',
         );
     }
     for (const i of [-1, 1])
       for (const j of [-1, 1])
-        s += ring((w / 2 - 9) * i, (l / 2 - 9) * j, 0, 3.2, ink, '#705a32', 1);
+        s += ring((w / 2 - 9) * i, (l / 2 - 9) * j, 0, 3.2, ink, '#45674c', 1);
     return s;
   }
   return { at, flat, wire, box, ring, disc, mark, base };
@@ -245,10 +245,10 @@ export function drawers(lo, hi) {
     const x = 55 + ((i - 1) % 4) * 103,
       y = i <= 4 ? 36 : 97,
       visible = lo <= i && i <= hi;
-    const c = visible ? 'var(--gold)' : 'var(--line-3)';
+    const c = visible ? 'var(--accent)' : 'var(--line-3)';
     const selected = visible && lo === hi;
     const front = (X, Y) =>
-      tile3(X, Y, 97, 56, c, visible ? 'var(--gold-bg)' : 'var(--surface)', 3) +
+      tile3(X, Y, 97, 56, c, visible ? 'var(--accent-bg)' : 'var(--surface)', 3) +
       line(
         [
           [X + 33, Y + 12],

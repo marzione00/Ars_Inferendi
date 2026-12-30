@@ -2,7 +2,7 @@
 import { random } from '../../assets/percorso/decoder.js';
 import {
   ice,
-  amber,
+  green,
   paper,
   dim,
   t,
@@ -94,12 +94,12 @@ function sorter() {
           node(X[k], Y(j), true, 6),
       )
       .join('') +
-    at(stops[0], 100, amber) +
+    at(stops[0], 100, green) +
     at(stops[5], 572, ice) +
     [stops[2], stops[4]]
       .map((row, k) => row.map((v, i) => label([245, 395][k], Y(i) - 8, v, paper, 15)).join(''))
       .join('') +
-    label(100, 236, t('Ingresso', 'Input'), amber, 16) +
+    label(100, 236, t('Ingresso', 'Input'), green, 16) +
     label(572, 236, t('In ordine', 'In order'), ice, 16)
   );
 }
@@ -121,13 +121,13 @@ function exam() {
     axes(110, 200, 470, 184) +
     curve(
       range(101, (n) => [X(n), Y(pass(n))]),
-      amber,
+      green,
     ) +
     [10, 50]
       .map(
         (n) =>
           node(X(n), Y(pass(n)), false, 7) +
-          label(X(n) + 48, Y(pass(n)) - 8, decimal((100 * pass(n)).toFixed(1)) + '%', amber, 17),
+          label(X(n) + 48, Y(pass(n)) - 8, decimal((100 * pass(n)).toFixed(1)) + '%', green, 17),
       )
       .join('') +
     line(
@@ -209,7 +209,7 @@ function expert() {
     ) +
     curve(
       xs.map((x) => [X(x), P(spread(x))]).filter(([x]) => x > X(-0.6) && x < X(10.6)),
-      amber,
+      green,
     ) +
     curve(
       xs.map((x) => [X(x), D(judge(x, spread))]).filter(([x]) => x > X(-0.6) && x < X(10.6)),
@@ -223,13 +223,13 @@ function expert() {
             X(x),
             D(judge(x, spread)) + (x === 5 ? -12 : -11),
             decimal((100 * judge(x, spread)).toFixed(x === 5 ? 1 : 0)) + '%',
-            x === 5 ? amber : ice,
+            x === 5 ? green : ice,
             15,
           ),
       )
       .join('') +
     label(668, 60, t('Vere', 'Real'), ice, 17) +
-    label(668, 92, t('False', 'Fake'), amber, 17) +
+    label(668, 92, t('False', 'Fake'), green, 17) +
     label(668, 184, t('Giudizio', 'Verdict'), paper, 17) +
     [0, 2, 5, 8, 10].map((x) => label(X(x), 238, x + '°', dim, 15)).join('')
   );
@@ -242,7 +242,7 @@ function valleys() {
     axes(110, 206, 470, 186) +
     curve(
       ms.map((m) => [X(m), Y(fee(m))]).filter(([, y]) => y > 18),
-      amber,
+      green,
     ) +
     [2, 8]
       .map(
@@ -252,7 +252,7 @@ function valleys() {
       )
       .join('') +
     node(X(5), Y(fee(5)), false, 6) +
-    label(X(5) + 40, Y(fee(5)) + 4, decimal(fee(5).toFixed(2)), amber, 17) +
+    label(X(5) + 40, Y(fee(5)) + 4, decimal(fee(5).toFixed(2)), green, 17) +
     [0, 2, 4, 6, 8, 10].map((m) => label(X(m), 230, m + '°', paper, 16)).join('') +
     [0, 2, 4, 6].map((v) => label(80, Y(v) + 6, v, paper, 16)).join('') +
     label(646, 230, t('Centro', 'Centre'), dim, 16)
@@ -298,7 +298,7 @@ function spiral() {
         ) +
         curve(
           path.map(([a, b]) => [cx + s * a, cy - s * b]),
-          i ? ice : amber,
+          i ? ice : green,
           2,
         ) +
         node(cx + s, cy, true, 5) +
@@ -308,7 +308,7 @@ function spiral() {
           cx,
           238,
           i ? t('Uno alla volta', 'One at a time') : t('Insieme', 'Together'),
-          i ? ice : amber,
+          i ? ice : green,
           17,
         )
       );
@@ -361,7 +361,7 @@ function clouds() {
         ),
       )
       .join('') +
-    label(660, 66, t('Punti', 'Points'), amber, 17) +
+    label(660, 66, t('Punti', 'Points'), green, 17) +
     label(660, 190, t('Nuvole', 'Clouds'), ice, 17) +
     label(196, 112, t('Riferimento', 'Reference'), dim, 16) +
     [-2, -1, 0, 1, 2].map((z) => label(X(z), 226, decimal(z), paper, 16)).join('')
@@ -381,13 +381,13 @@ function width() {
     );
   return (
     axes(110, 204, 480, 186) +
-    wave(rebuild, amber) +
+    wave(rebuild, green) +
     wave(rate, ice) +
     wave((v) => rebuild(v) + rate(v), paper) +
     node(X(blur), Y(rebuild(blur) + rate(blur)), true, 7) +
     label(X(blur), Y(rebuild(blur) + rate(blur)) - 16, decimal(blur), paper, 17) +
     label(650, 56, t('Somma', 'Sum'), paper, 17) +
-    label(650, 90, t('Ricostruzione', 'Rebuilding'), amber, 17) +
+    label(650, 90, t('Ricostruzione', 'Rebuilding'), green, 17) +
     label(650, 124, t('Codice', 'Code'), ice, 17) +
     [0.01, 0.1, 1].map((v) => label(X(v), 230, decimal(v), paper, 16)).join('') +
     [0, 2, 4, 6].map((c) => label(80, Y(c) + 6, c, paper, 16)).join('')
@@ -430,13 +430,13 @@ function mist() {
             const x = -3 + j / 15;
             return [cx + 24 * x, 190 - 250 * fog(x, A)];
           }),
-          i ? (i === 3 ? amber : paper) : ice,
+          i ? (i === 3 ? green : paper) : ice,
         ) +
         label(
           cx,
           220,
           k ? k + t(' passi', ' steps') : t('Schede', 'Cards'),
-          i ? (i === 3 ? amber : paper) : ice,
+          i ? (i === 3 ? green : paper) : ice,
           16,
         ) +
         label(
@@ -471,7 +471,7 @@ function hunch() {
     [
       [10, ice],
       [30, paper],
-      [50, amber],
+      [50, green],
     ]
       .map(([k, c]) =>
         curve(
@@ -485,7 +485,7 @@ function hunch() {
       .join('') +
     label(640, 60, t('Dopo 10 passi', 'After 10 steps'), ice, 16) +
     label(640, 92, t('Dopo 30', 'After 30'), paper, 16) +
-    label(640, 124, t('Dopo 50', 'After 50'), amber, 16) +
+    label(640, 124, t('Dopo 50', 'After 50'), green, 16) +
     [-2, -1, 0, 1, 2].map((x) => label(X(x), 230, decimal(x), paper, 16)).join('') +
     [-1, 0, 1].map((v) => label(56, Y(v) + 6, decimal(v), paper, 16)).join('')
   );
@@ -516,7 +516,7 @@ function rewind() {
       .map((p) =>
         curve(
           p.map((x, k) => [X(k), Y(Math.max(-2.7, Math.min(2.7, x)))]),
-          p.at(-1) > 0 ? ice : amber,
+          p.at(-1) > 0 ? ice : green,
           1.2,
           'opacity="0.75"',
         ),
@@ -532,7 +532,7 @@ function rewind() {
       1.4,
     ) +
     [60, 40, 20, 0].map((k) => label(X(60 - k), 236, k, paper, 16)).join('') +
-    [-1, 1].map((v) => label(606, Y(v) + 6, 5 + 3 * v + '°', v > 0 ? ice : amber, 18)).join('') +
+    [-1, 1].map((v) => label(606, Y(v) + 6, 5 + 3 * v + '°', v > 0 ? ice : green, 18)).join('') +
     label(646, 236, t('Passi residui', 'Steps left'), dim, 14)
   );
 }
@@ -555,8 +555,8 @@ export const forgers = {
       'A faulty network passes ten random sequences in 54.7% of the cases and fifty in 4.9%.',
     ),
     t(
-      'Una rete per otto numeri alla quale manca un confronto sbaglia 15 sequenze di zeri e uni su 256. La curva in ambra è la probabilità che superi un esame di sequenze a caso. Un avversario che le cerchi la scopre al primo colpo.',
-      'A network for eight numbers that lacks one comparison gets 15 sequences of zeros and ones wrong out of 256. The amber curve is the probability that it passes an examination of random sequences. An opponent who looks for them finds it out at the first attempt.',
+      'Una rete per otto numeri alla quale manca un confronto sbaglia 15 sequenze di zeri e uni su 256. La curva in verde è la probabilità che superi un esame di sequenze a caso. Un avversario che le cerchi la scopre al primo colpo.',
+      'A network for eight numbers that lacks one comparison gets 15 sequences of zeros and ones wrong out of 256. The green curve is the probability that it passes an examination of random sequences. An opponent who looks for them finds it out at the first attempt.',
     ),
     exam,
   ),

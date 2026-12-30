@@ -1,5 +1,5 @@
 /* Colori, caratteri e comandi comuni a tutte le pagine. L'aspetto segue SistemiLab, il sito del corso di
-   architettura (vedi docs/componenti-di-terzi.md): nero caldo, ambra, azzurro per ciò che è corretto, angoli
+   architettura (vedi docs/componenti-di-terzi.md): nero caldo, verde, azzurro per ciò che è corretto, angoli
    tagliati. Il tema chiaro conserva forme e tinte su un fondo di carta. */
 :root {
   color-scheme: dark;
@@ -8,26 +8,26 @@
   --surface: #14120e;
   --raised: #1b1812;
   --field: #0f0d0a;
-  --line: #3a3120;
-  --line-2: #6b5425;
-  --line-3: #4a4233;
-  --edge: #8a6a2c;
-  --gold: #f2b648;
-  --gold-2: #ffd98a;
-  --gold-bg: #2a2110;
-  --on-gold: #14110a;
-  --cyan: #5ad1e6;
-  --cyan-bg: #10201f;
-  --cyan-line: #2c5560;
-  --on-cyan: #d9f4f8;
+  --line: #28372b;
+  --line-2: #3c6244;
+  --line-3: #3a473c;
+  --edge: #4b7d56;
+  --accent: #79d28d;
+  --accent-2: #c2f5c8;
+  --accent-bg: #18271b;
+  --on-accent: #14110a;
+  --cyan: #79c8fe;
+  --cyan-bg: #111e28;
+  --cyan-line: #2e536b;
+  --on-cyan: #dff1ff;
   --red: #ff6b5a;
   --red-bg: #2a1512;
   --ink: #ece3cf;
   --soft: #c9bfa6;
   --muted: #a69a80;
   --bright: #fbf4e2;
-  --grid: rgb(242 182 72 / 0.05);
-  --glow: rgb(242 182 72 / 0.22);
+  --grid: rgb(121 210 141 / 0.05);
+  --glow: rgb(121 210 141 / 0.22);
   --title: 'Chakra Petch', 'Space Grotesk', system-ui, sans-serif;
   --sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
@@ -40,26 +40,26 @@
   --surface: #fffdf7;
   --raised: #f3ecdb;
   --field: #fffdf7;
-  --line: #d8ccb0;
-  --line-2: #b39a62;
-  --line-3: #c4b48e;
-  --edge: #8a6a2c;
-  --gold: #764e00;
-  --gold-2: #5c3d00;
-  --gold-bg: #f8e6bd;
-  --on-gold: #ffffff;
-  --cyan: #0a5c6c;
-  --cyan-bg: #e0f2f4;
-  --cyan-line: #7fb6c0;
-  --on-cyan: #0b3d47;
+  --line: #c9d8c8;
+  --line-2: #7caa85;
+  --line-3: #9fbfa5;
+  --edge: #4b7d56;
+  --accent: #006737;
+  --accent-2: #004823;
+  --accent-bg: #d0f2d5;
+  --on-accent: #ffffff;
+  --cyan: #16587e;
+  --cyan-bg: #e1f0fc;
+  --cyan-line: #82b2d4;
+  --on-cyan: #113a53;
   --red: #a3271a;
   --red-bg: #fbe3de;
   --ink: #221c10;
   --soft: #40372a;
   --muted: #5d523d;
   --bright: #14100a;
-  --grid: rgb(118 78 0 / 0.05);
-  --glow: rgb(118 78 0 / 0.14);
+  --grid: rgb(0 103 55 / 0.05);
+  --glow: rgb(0 103 55 / 0.14);
 }
 * {
   box-sizing: border-box;
@@ -94,11 +94,11 @@ h3 {
   color: var(--bright);
 }
 a {
-  color: var(--gold);
+  color: var(--accent);
   text-underline-offset: 3px;
 }
 a:hover {
-  color: var(--gold-2);
+  color: var(--accent-2);
 }
 code,
 pre {
@@ -130,7 +130,7 @@ button,
 button:hover:not(:disabled),
 .button:hover {
   color: var(--bright);
-  border-color: var(--gold);
+  border-color: var(--accent);
 }
 button:disabled {
   opacity: 0.5;
@@ -138,18 +138,18 @@ button:disabled {
 }
 .primary,
 .primary:hover:not(:disabled) {
-  background: var(--gold);
-  border-color: var(--gold);
-  color: var(--on-gold);
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
   font-weight: 600;
   clip-path: var(--cut);
 }
 .primary:hover:not(:disabled) {
-  background: var(--gold-2);
+  background: var(--accent-2);
 }
 /* Gli angoli tagliati troncano anche il contorno, perciò il fuoco è disegnato all'interno. */
 .primary:focus-visible {
-  outline: 3px solid var(--on-gold);
+  outline: 3px solid var(--on-accent);
   outline-offset: -6px;
 }
 .quiet {
@@ -165,7 +165,7 @@ input {
   min-width: 0;
 }
 :focus-visible {
-  outline: 2px solid var(--gold-2);
+  outline: 2px solid var(--accent-2);
   outline-offset: 2px;
 }
 .skip {
@@ -173,29 +173,29 @@ input {
   left: -999px;
   top: 8px;
   z-index: 50;
-  background: var(--gold);
-  color: var(--on-gold);
+  background: var(--accent);
+  color: var(--on-accent);
   padding: 8px 14px;
 }
 .skip:focus {
   left: 8px;
-  color: var(--on-gold);
+  color: var(--on-accent);
 }
 /* La base di un simbolo resta scura nei due temi, perché i simboli sono disegnati per il fondo scuro. */
 .stand {
   flex: none;
   display: grid;
   place-items: center;
-  background: #1b1812 linear-gradient(rgb(242 182 72 / 0.08) 1px, transparent 1px) 0 0 / 16px 16px;
+  background: #1b1812 linear-gradient(rgb(121 210 141 / 0.08) 1px, transparent 1px) 0 0 / 16px 16px;
   background-image:
-    linear-gradient(rgb(242 182 72 / 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(242 182 72 / 0.08) 1px, transparent 1px);
-  border: 1px solid var(--gold);
+    linear-gradient(rgb(121 210 141 / 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(121 210 141 / 0.08) 1px, transparent 1px);
+  border: 1px solid var(--accent);
 }
 .eyebrow {
   font: 500 0.75rem/1.6 var(--mono);
   letter-spacing: 0.18em;
-  color: var(--gold);
+  color: var(--accent);
   text-transform: uppercase;
 }
 
@@ -223,7 +223,7 @@ input {
   color: var(--bright);
 }
 .brand strong {
-  color: var(--gold);
+  color: var(--accent);
   font-weight: 700;
 }
 .languages {
@@ -245,8 +245,8 @@ input {
   color: var(--bright);
 }
 .languages a[aria-current] {
-  color: var(--gold);
-  border-color: var(--gold);
+  color: var(--accent);
+  border-color: var(--accent);
   font-weight: 600;
 }
 .top .quiet {
@@ -314,7 +314,7 @@ input {
 }
 .tongue:hover {
   color: var(--bright);
-  border-bottom-color: var(--gold);
+  border-bottom-color: var(--accent);
 }
 @media (max-width: 480px) {
   .top {
@@ -342,18 +342,18 @@ input {
     --soft: #222;
     --ink: #121212;
     --bright: black;
-    --gold: #724500;
-    --cyan: #005768;
+    --accent: #005c31;
+    --cyan: #0d5379;
     --muted: #555;
     --line: #aaa;
-    --cyan-bg: #e9f4f4;
-    --gold-bg: #fff5da;
+    --cyan-bg: #e9f3fa;
+    --accent-bg: #e6fcea;
     --line-2: #aaa;
-    --on-gold: white;
-    --on-cyan: #0b3d47;
-    --cyan-line: #7fb6c0;
+    --on-accent: white;
+    --on-cyan: #113a53;
+    --cyan-line: #82b2d4;
     --field: white;
-    --gold-2: #5c3d00;
+    --accent-2: #004823;
     --line-3: #aaa;
     --red: #a3271a;
     --red-bg: #fbe3de;

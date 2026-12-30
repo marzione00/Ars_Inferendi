@@ -2,11 +2,11 @@ import { binaryEntropy } from '../../assets/common/informazione.js';
 import {
   plane,
   ice,
-  amber,
+  green,
   paper,
-  copper,
+  fern,
   sea,
-  bronze,
+  moss,
   dim,
   ink,
   t,
@@ -27,7 +27,7 @@ import { fmt } from '../../assets/percorso/grafica.js';
 // Due recipienti su supporti torniti, uniti da un conduttore di rame.
 function vessel(x, hot) {
   const p = plane(x, 154, 0.96),
-    c = hot ? amber : ice;
+    c = hot ? green : ice;
   const alloy = hot ? 'brass' : 'teal';
   return (
     p.base(128, 88, 'wood', 0) +
@@ -42,13 +42,13 @@ function vessel(x, hot) {
           [u, v, 12],
           [u, v, 54],
         ],
-        hot ? copper : '#51868e',
+        hot ? fern : '#5582a1',
         1,
       );
     }) +
     p.disc(0, 0, 60, 46, 5, 'wood') +
     p.disc(0, 0, 65, 41, 3, alloy) +
-    p.ring(0, 0, 69, 34, hot ? bronze : sea, c) +
+    p.ring(0, 0, 69, 34, hot ? moss : sea, c) +
     p.disc(0, 0, 69, 9, 10, 'brass') +
     p.disc(0, 0, 79, 5, 55, 'dark') +
     line(
@@ -79,7 +79,7 @@ function heat() {
         [165, 134],
         [558, 134],
       ],
-      copper,
+      fern,
       14,
     ) +
     line(
@@ -87,7 +87,7 @@ function heat() {
         [165, 135],
         [558, 135],
       ],
-      bronze,
+      moss,
       10,
     ) +
     line(
@@ -95,12 +95,12 @@ function heat() {
         [165, 131],
         [558, 131],
       ],
-      amber,
+      green,
       1,
     ) +
     vessel(156, true) +
     vessel(564, false) +
-    link(275, 445, 93, amber) +
+    link(275, 445, 93, green) +
     label(360, 69, 'Q = 12 J', paper, 24) +
     label(360, 191, 'ΔS ≈ ' + fmt(0.01, 2) + ' J/K', paper, 22)
   );
@@ -110,14 +110,14 @@ function magnets() {
     const x = 108 + i * 168,
       up = i < 2,
       d = up ? -1 : 1,
-      c = up ? ice : amber;
+      c = up ? ice : green;
     const p = plane(x, 146, 0.92);
     return (
       p.base(104, 72, 'wood', 0) +
       p.disc(0, 0, 0, 32, 8, 'brass') +
       p.disc(0, 0, 8, 19, 10, 'teal') +
       p.disc(0, 0, 18, 6, 40, 'brass') +
-      oval(x, 89, 51, 51, bronze, copper, 2) +
+      oval(x, 89, 51, 51, moss, fern, 2) +
       oval(x, 89, 46, 46, ink, c, 1) +
       repeat(24, (j) => {
         const a = (j * Math.PI) / 12;
@@ -159,19 +159,19 @@ function columns() {
         .map((state, j) => {
           const y = 61 + 24 * j;
           return (
-            rect(x - 48, y - 15, 96, 21, k === 2 ? sea : bronze, k === 2 ? ice : dim) +
+            rect(x - 48, y - 15, 96, 21, k === 2 ? sea : moss, k === 2 ? ice : dim) +
             label(x, y + 2, state.split('').join('  '), paper, 18)
           );
         })
         .join('') +
-      label(x, 226, 'Ω = ' + states.length, k === 2 ? ice : amber, 20)
+      label(x, 226, 'Ω = ' + states.length, k === 2 ? ice : green, 20)
     );
   });
 }
 function account() {
   return (
     label(237, 40, t('Lettura', 'Reading'), ice) +
-    label(500, 40, t('Incertezza residua', 'Residual uncertainty'), amber) +
+    label(500, 40, t('Incertezza residua', 'Residual uncertainty'), green) +
     [2, 1, 4]
       .map((k, i) => {
         const y = 60 + 50 * i,
@@ -182,8 +182,8 @@ function account() {
           rect(148, y, w, 34, sea, ice) +
           label(148 + w / 2, y + 24, fmt(information, 3), ice, 21) +
           (remaining
-            ? rect(148 + w, y, remaining * 123, 34, bronze, amber) +
-              label(148 + w + remaining * 61.5, y + 24, fmt(remaining, 3), amber, 21)
+            ? rect(148 + w, y, remaining * 123, 34, moss, green) +
+              label(148 + w + remaining * 61.5, y + 24, fmt(remaining, 3), green, 21)
             : '')
         );
       })
@@ -200,7 +200,7 @@ function fluctuations() {
         const y = 52 + 48 * i;
         const probability = centralBand(n);
         return (
-          label(96, y + 22, 'N = ' + n, amber, 21) +
+          label(96, y + 22, 'N = ' + n, green, 21) +
           rect(172, y, 398, 28, ink, dim) +
           rect(172, y, 398 * probability, 28, sea, ice) +
           label(627, y + 22, fmt(100 * probability, 1) + '%', ice)
@@ -232,15 +232,15 @@ function levels() {
             [82, y],
             [312, y],
           ],
-          i ? amber : ice,
+          i ? green : ice,
           3,
         ) +
-        label(197, y - 10, i ? '↓' : '↑', i ? amber : ice, 24) +
+        label(197, y - 10, i ? '↓' : '↑', i ? green : ice, 24) +
         repeat(i ? 3 : 1, (j) => {
           const p = plane(412 + j * 65, y + 7);
           return p.disc(0, 0, 0, 21, 6, 'wood') + p.disc(0, 0, 6, 19, 9, i ? 'brass' : 'cyan');
         }) +
-        label(631, y + 4, i ? '3/4' : '1/4', i ? amber : ice, 24)
+        label(631, y + 4, i ? '3/4' : '1/4', i ? green : ice, 24)
       );
     }) +
     label(196, 222, 'βε = ln 3', paper, 19) +
@@ -261,8 +261,8 @@ function archive() {
         const y = 43 + i * 55;
         return (
           label(117, y + 22, title, paper, 20) +
-          rect(220, y, 12 * lengths[i], 29, i ? sea : bronze, i ? ice : amber) +
-          label(635, y + 22, fmt(lengths[i], 3), i ? ice : amber, 20)
+          rect(220, y, 12 * lengths[i], 29, i ? sea : moss, i ? ice : green) +
+          label(635, y + 22, fmt(lengths[i], 3), i ? ice : green, 20)
         );
       })
       .join('') +
@@ -299,10 +299,10 @@ function channel() {
       return (
         node(xs[0], y, !i, 21) +
         node(xs[1], y, !i, 21) +
-        link(181, 537, y, i ? amber : ice) +
+        link(181, 537, y, i ? green : ice) +
         label(xs[0], y + 7, i, paper) +
         label(xs[1], y + 7, i, paper) +
-        label(360, y + (i ? 30 : -13), '45', i ? amber : ice, 22) +
+        label(360, y + (i ? 30 : -13), '45', i ? green : ice, 22) +
         label(258, y + (i ? -36 : 48), '5', paper, 21)
       );
     }) +
@@ -317,8 +317,8 @@ function grammar() {
         const y = 61 + i * 75;
         const { cost } = tokenReading(subject + ' del vicino', 'abbaia');
         return (
-          label(106, y + 20, subject, i ? amber : ice, 21) +
-          rect(194, y, 40 * cost, 31, i ? bronze : sea, i ? amber : ice) +
+          label(106, y + 20, subject, i ? green : ice, 21) +
+          rect(194, y, 40 * cost, 31, i ? moss : sea, i ? green : ice) +
           label(623, y + 21, fmt(cost, 3), paper, 21)
         );
       })
@@ -371,8 +371,8 @@ export const physics = {
       'Four bits divided between information received and remaining uncertainty for readings 2, 1 and 4.',
     ),
     t(
-      'La prima parte del dispaccio, in azzurro, identifica la colonna della tavola precedente. La seconda, in ocra, individua la riga. I numeri sono costi ideali in bit.',
-      'The first part of the dispatch, in blue, selects a column of the preceding plate. The second, in ochre, identifies the row. The numbers are ideal costs in bits.',
+      'La prima parte del dispaccio, in azzurro, identifica la colonna della tavola precedente. La seconda, in verde, individua la riga. I numeri sono costi ideali in bit.',
+      'The first part of the dispatch, in blue, selects a column of the preceding plate. The second, in green, identifies the row. The numbers are ideal costs in bits.',
     ),
     account,
   ),

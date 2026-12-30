@@ -7,8 +7,8 @@ export const copy = {
   backToTheWeight: localize('Calcola la pendenza', 'Calculate the slope'),
   bitsExample: localize(' bit/esempio', ' bits/example'),
   bluePointsRequire1Amber0: localize(
-    'In azzurro le schede con la spia accesa, in ambra le altre. ',
-    'Blue marks the cards with the light on, amber the others. ',
+    'In azzurro le schede con la spia accesa, in verde le altre. ',
+    'Blue marks the cards with the light on, green the others. ',
   ),
   both: localize('Entrambi', 'Both'),
   card: localize('Scheda ', 'Card '),

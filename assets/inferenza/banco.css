@@ -34,7 +34,7 @@
   left: 0;
   height: 6px;
   width: var(--probability, 0);
-  background: var(--gold);
+  background: var(--accent);
 }
 .relay-bars div:last-child::after {
   background: var(--cyan);
@@ -76,7 +76,7 @@
   bottom: -7px;
 }
 .date-bars span {
-  background: var(--gold);
+  background: var(--accent);
   position: relative;
 }
 .date-bars .before-gate {
@@ -90,7 +90,7 @@
   transform: translateX(-50%);
 }
 .file-note strong {
-  color: var(--gold);
+  color: var(--accent);
   font: 600 1.15rem var(--title);
 }
 .file-note p {
@@ -148,7 +148,7 @@
   stroke-width: 2.5;
 }
 .density line.mean {
-  stroke: var(--gold);
+  stroke: var(--accent);
   stroke-dasharray: 6 4;
   stroke-width: 2;
 }
@@ -217,10 +217,10 @@
 }
 .fisher-rates > div + div label::before {
   background: none;
-  border: 2px solid var(--gold);
+  border: 2px solid var(--accent);
 }
 .fisher-rates > div + div output {
-  color: var(--gold);
+  color: var(--accent);
 }
 .fisher-rates output {
   white-space: nowrap;
@@ -229,7 +229,7 @@
   font-variant-numeric: tabular-nums;
 }
 #quadrante .file-data p:last-child b {
-  color: var(--gold);
+  color: var(--accent);
 }
 @media (max-width: 600px) {
   .fisher-plots,

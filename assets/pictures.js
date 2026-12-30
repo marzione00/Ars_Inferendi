@@ -1,5 +1,5 @@
 // Le miniature sono disegni nello stesso sistema di coordinate delle tavole.
-import { plane, line, oval, repeat as rep, ice, amber, paper, copper, ink } from './solidi.js';
+import { plane, line, oval, repeat as rep, ice, green, paper, fern, ink } from './solidi.js';
 const p = plane(35, 45),
   { wire, box, disc, ring } = p;
 const pin = (x, y, r = 3, c = ice) => oval(x, y, r, r, c, ink, 0.65);
@@ -24,7 +24,7 @@ function chip() {
             [16 * a, i, 0],
             [22 * a, i, 0],
           ],
-          amber,
+          green,
           2,
         ) +
         wire(
@@ -32,7 +32,7 @@ function chip() {
             [i, 16 * a, 0],
             [i, 22 * a, 0],
           ],
-          amber,
+          green,
           2,
         );
   return s + box(-16, -16, 0, 32, 32, 8, 'wood') + box(-10, -10, 8, 20, 20, 4, 'cyan');
@@ -61,7 +61,7 @@ function network() {
     [58, 45],
   ];
   return (
-    rep(2, (i) => rep(3, (j) => line([pts[i], pts[2 + j], pts[5 + i]], copper, 1.3))) +
+    rep(2, (i) => rep(3, (j) => line([pts[i], pts[2 + j], pts[5 + i]], fern, 1.3))) +
     pts
       .map(([x, y], i) => plane(x, y).box(-4, -4, 0, 8, 8, 5, i < 2 || i > 4 ? 'brass' : 'cyan'))
       .join('')
@@ -82,7 +82,7 @@ function coins() {
   return (
     disc(-10, 6, 0, 10, 5, 'wood') +
     disc(-10, 6, 5, 10, 5, 'brass') +
-    ring(-10, 6, 10, 7, 'none', amber) +
+    ring(-10, 6, 10, 7, 'none', green) +
     disc(9, -6, 0, 10, 16, 'teal') +
     disc(9, -6, 16, 10, 7, 'cyan') +
     ring(9, -6, 23, 7, 'none', ice)
@@ -92,9 +92,9 @@ function dial() {
   return (
     ground() +
     disc(0, 0, 0, 12, 8, 'plate') +
-    oval(35, 28, 21, 21, ink, amber, 2) +
+    oval(35, 28, 21, 21, ink, green, 2) +
     rep(8, (i) =>
-      pin(35 + 16 * Math.sin((i * Math.PI) / 4), 28 + 16 * Math.cos((i * Math.PI) / 4), 1.6, amber),
+      pin(35 + 16 * Math.sin((i * Math.PI) / 4), 28 + 16 * Math.cos((i * Math.PI) / 4), 1.6, green),
     ) +
     line(
       [
@@ -116,7 +116,7 @@ function signal() {
         [0, 0],
         [0, 0, 31],
       ],
-      amber,
+      green,
       2.8,
     ) +
     wire(
@@ -125,7 +125,7 @@ function signal() {
         [0, 0, 26],
         [10, 0],
       ],
-      copper,
+      fern,
       1.5,
     ) +
     pin(35, 14, 4) +
@@ -179,7 +179,7 @@ function choice() {
         [15, 39],
         [15, 48],
       ],
-      amber,
+      green,
       1.8,
     ) +
     line(
@@ -188,7 +188,7 @@ function choice() {
         [55, 39],
         [55, 48],
       ],
-      amber,
+      green,
       1.8,
     ) +
     plane(35, 20).box(-7, -7, 0, 14, 14, 7, 'wood') +
@@ -214,7 +214,7 @@ function readout() {
         [19, 3, 37],
         [-19, 3, 37],
       ],
-      '#0a1416',
+      '#0b1319',
       ice,
     ) +
     rep(3, (i) =>
@@ -249,7 +249,7 @@ function senses() {
     ground() +
     disc(0, 0, 0, 13, 8, 'wood') +
     disc(0, 0, 8, 9, 16, 'teal') +
-    ring(0, 0, 24, 9, '#496766', ice) +
+    ring(0, 0, 24, 9, '#4b6476', ice) +
     pin(35, 20, 4, paper)
   );
 }
@@ -261,7 +261,7 @@ function compare() {
         [0, 0, 4],
         [0, 0, 32],
       ],
-      amber,
+      green,
       2,
     ) +
     line(
@@ -269,7 +269,7 @@ function compare() {
         [12, 15],
         [58, 15],
       ],
-      amber,
+      green,
       1.8,
     ) +
     [14, 56]
@@ -281,11 +281,11 @@ function compare() {
               [x, 15],
               [x + 10, 36],
             ],
-            copper,
+            fern,
           ) + plane(x, 40).disc(0, 0, 0, 8, 5, i ? 'brass' : 'cyan'),
       )
       .join('') +
-    pin(35, 14, 3, amber)
+    pin(35, 14, 3, green)
   );
 }
 function flow() {
@@ -326,7 +326,7 @@ function cable() {
         [35, 23],
         [57, 36],
       ],
-      copper,
+      fern,
       2,
     ) +
     line(
@@ -335,7 +335,7 @@ function cable() {
         [35, 52],
         [57, 36],
       ],
-      copper,
+      fern,
       2,
     ) +
     [
@@ -356,10 +356,10 @@ function lens() {
         [42, 33],
         [57, 49],
       ],
-      amber,
+      green,
       5,
     ) +
-    oval(31, 23, 15, 15, '#142a2f', ice, 2.2) +
+    oval(31, 23, 15, 15, '#152936', ice, 2.2) +
     line(
       [
         [24, 24],
@@ -380,7 +380,7 @@ function parcel() {
         [0, 15, 24],
         [0, 15, -4],
       ],
-      amber,
+      green,
       2.7,
     ) +
     wire(
@@ -389,7 +389,7 @@ function parcel() {
         [15, 0, 24],
         [15, 0, -4],
       ],
-      amber,
+      green,
       2.7,
     ) +
     wire(
