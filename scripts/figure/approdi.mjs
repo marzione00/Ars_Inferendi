@@ -3,7 +3,7 @@ import { random } from '../../assets/percorso/decoder.js';
 import { voyages } from '../../assets/atlante/modelli.js';
 import {
   ice,
-  amber,
+  green,
   paper,
   dim,
   t,
@@ -189,12 +189,12 @@ function tournament() {
     safe = at((b) => b[0] + b[1]);
   return (
     area(zero, wins, ice) +
-    area(wins, safe, amber) +
+    area(wins, safe, green) +
     curve(wins, ice) +
-    curve(safe, amber) +
+    curve(safe, green) +
     axes(110, 200, 470, 184) +
     label(646, Y(0.15), t('Vinte', 'Won'), ice, 17) +
-    label(646, Y(0.5), t('Pari', 'Drawn'), amber, 17) +
+    label(646, Y(0.5), t('Pari', 'Drawn'), green, 17) +
     label(646, Y(0.85), t('Perdute', 'Lost'), paper, 17) +
     [0, 100, 200, 300, 400].map((g) => label(X(g), 226, g, paper, 16)).join('') +
     [0, 0.5, 1].map((p) => label(76, Y(p) + 6, 100 * p + '%', paper, 16)).join('')
@@ -202,21 +202,21 @@ function tournament() {
 }
 function routes() {
   const dot = (x, y, s, on) =>
-    `<circle cx="${x}" cy="${y}" r="25" fill="${on ? '#214047' : '#161511'}" stroke="${on ? ice : dim}" stroke-width="2"/>` +
+    `<circle cx="${x}" cy="${y}" r="25" fill="${on ? '#233e51' : '#161511'}" stroke="${on ? ice : dim}" stroke-width="2"/>` +
     label(x, y + 6, s, on ? ice : paper, 18);
   return (
     dot(110, 122, 's', true) +
     arrow(138, 108, 296, 66, ice, 2.4) +
-    arrow(138, 136, 296, 184, amber, 2.4) +
+    arrow(138, 136, 296, 184, green, 2.4) +
     dot(326, 60, 's′', true) +
     dot(326, 190, '', false) +
     arrow(354, 60, 520, 60, ice, 2.4) +
     label(212, 66, '+1', ice, 20) +
-    label(212, 192, '+2', amber, 20) +
+    label(212, 192, '+2', green, 20) +
     label(436, 48, '+3', ice, 20) +
     dot(550, 60, '', false) +
     label(460, 108, '1 + 3γ', ice, 20) +
-    label(460, 196, '2', amber, 20) +
+    label(460, 196, '2', green, 20) +
     label(120, 172, t('Partenza', 'Departure'), dim, 15) +
     label(326, 236, t('Fine', 'End'), dim, 15) +
     label(550, 108, t('Fine', 'End'), dim, 15)
@@ -229,7 +229,7 @@ function patience() {
   return (
     axes(110, 200, 480, 186) +
     [
-      [0.5, amber],
+      [0.5, green],
       [0.9, ice],
       [0.99, paper],
     ]
@@ -242,7 +242,7 @@ function patience() {
       .join('') +
     label(650, 62, 'γ = ' + decimal(0.99), paper, 17) +
     label(650, 94, 'γ = ' + decimal(0.9), ice, 17) +
-    label(650, 126, 'γ = ' + decimal(0.5), amber, 17) +
+    label(650, 126, 'γ = ' + decimal(0.5), green, 17) +
     [0, 10, 20, 30].map((k) => label(X(k), 226, k, paper, 16)).join('') +
     [0, 0.5, 1].map((v) => label(78, Y(v) + 6, decimal(v), paper, 16)).join('')
   );
@@ -263,8 +263,8 @@ function wake() {
               Y(log[n][s]),
               15,
               Math.max(1, 196 - Y(log[n][s])),
-              k === 4 ? '#214047' : '#563f21',
-              k === 4 ? ice : amber,
+              k === 4 ? '#233e51' : '#304c35',
+              k === 4 ? ice : green,
             ),
           )
           .join('') + label(X(s, 2) + 8, 222, s + 1, paper, 17),
@@ -320,7 +320,7 @@ function attempts() {
       .map(({ best }, i) =>
         curve(
           smooth(best).map((v, j) => [X(10 * j + 5), Y(v)]),
-          [amber, ice, rust, paper][i],
+          [green, ice, rust, paper][i],
         ),
       )
       .join('') +
@@ -328,7 +328,7 @@ function attempts() {
       [t('Limite superiore', 'Upper bound'), paper],
       [t('Una prova su dieci', 'One trial in ten'), ice],
       [t('Una su due', 'One in two'), rust],
-      [t('Mai', 'Never'), amber],
+      [t('Mai', 'Never'), green],
     ]
       .map(([s, c], i) => label(646, 48 + 30 * i, s, c, 15))
       .join('') +
@@ -362,7 +362,7 @@ function baseline() {
           .map((path) =>
             curve(
               path.map((p, k) => [X(k), Y(p)]),
-              i ? ice : amber,
+              i ? ice : green,
               1.3,
               'opacity="0.8"',
             ),
@@ -375,7 +375,7 @@ function baseline() {
           i
             ? t('Con il riferimento', 'With the reference')
             : t('Senza riferimento', 'Without a reference'),
-          i ? ice : amber,
+          i ? ice : green,
           16,
         ) +
         (i ? '' : [0, 0.5, 1].map((p) => label(44, Y(p) + 6, 100 * p + '%', paper, 14)).join(''))
@@ -407,8 +407,8 @@ function optimism() {
         Y(Math.max(0, largest(i + 1))),
         16,
         Math.max(1, 200 - Y(Math.max(0, largest(i + 1)))),
-        '#563f21',
-        amber,
+        '#304c35',
+        green,
       ),
     ).join('') +
     line(
@@ -420,7 +420,7 @@ function optimism() {
       2.6,
     ) +
     [2, 5, 10, 20]
-      .map((n) => label(X(n), Y(largest(n)) - 10, decimal(largest(n).toFixed(2)), amber, 16))
+      .map((n) => label(X(n), Y(largest(n)) - 10, decimal(largest(n).toFixed(2)), green, 16))
       .join('') +
     [1, 2, 5, 10, 15, 20].map((n) => label(X(n), 226, n, paper, 16)).join('') +
     [0, 1, 2].map((v) => label(64, Y(v) + 6, v, paper, 16)).join('') +
@@ -471,8 +471,8 @@ function ahead() {
                     v > 0 ? y - 36 * v : y,
                     14,
                     36 * Math.abs(v),
-                    v > 0 ? '#214047' : '#563f21',
-                    v > 0 ? ice : amber,
+                    v > 0 ? '#233e51' : '#304c35',
+                    v > 0 ? ice : green,
                   )
                 : '',
             )
@@ -485,7 +485,7 @@ function ahead() {
               t('Dopo 300 volte', 'After 300 times'),
               t('Senza premio', 'Without prize'),
             ][r],
-            [paper, paper, amber][r],
+            [paper, paper, green][r],
             15,
           )
         );
@@ -523,7 +523,7 @@ function pair() {
     box(556, 156, 120, t('Premio', 'Prize'), 0) +
     arrow(152, 116, 264, 70, dim, 2) +
     arrow(152, 130, 264, 176, dim, 2) +
-    arrow(402, 67, 550, 67, amber, 2.4) +
+    arrow(402, 67, 550, 67, green, 2.4) +
     arrow(616, 92, 616, 152, dim, 2) +
     arrow(554, 179, 406, 179, ice, 2.4) +
     line(
@@ -569,8 +569,8 @@ export const landings = {
       'From the departure one route pays 2 and ends. The other pays 1 and leads to a landing worth 3 more.',
     ),
     t(
-      'Due rotte dalla stessa partenza. Quella in ambra paga subito di più. L’altra paga meno e conduce dove si guadagna ancora. Quale convenga dipende da quanto conta il domani.',
-      'Two routes from the same departure. The amber one pays more at once. The other pays less and leads where there is more to earn. Which is better depends on how much tomorrow counts.',
+      'Due rotte dalla stessa partenza. Quella in verde paga subito di più. L’altra paga meno e conduce dove si guadagna ancora. Quale convenga dipende da quanto conta il domani.',
+      'Two routes from the same departure. The green one pays more at once. The other pays less and leads where there is more to earn. Which is better depends on how much tomorrow counts.',
     ),
     routes,
   ),
@@ -591,8 +591,8 @@ export const landings = {
       'The value of the five landings after 1, 3, 5, 10 and 40 voyages. The last learns first.',
     ),
     t(
-      'Il valore dei cinque approdi dopo 1, 3, 5, 10 viaggi, in ambra, e dopo 40, in azzurro. Il premio si trova oltre il quinto. A ogni viaggio la notizia risale di un approdo.',
-      'The value of the five landings after 1, 3, 5, 10 voyages, in amber, and after 40, in blue. The prize lies beyond the fifth. At every voyage the news climbs back by one landing.',
+      'Il valore dei cinque approdi dopo 1, 3, 5, 10 viaggi, in verde, e dopo 40, in azzurro. Il premio si trova oltre il quinto. A ogni viaggio la notizia risale di un approdo.',
+      'The value of the five landings after 1, 3, 5, 10 voyages, in green, and after 40, in blue. The prize lies beyond the fifth. At every voyage the news climbs back by one landing.',
     ),
     wake,
   ),
@@ -624,8 +624,8 @@ export const landings = {
       'The largest of n estimates is on average 0.56 with two choices, 1.54 with ten, 1.87 with twenty.',
     ),
     t(
-      'Tutte le scelte valgono zero e ciascuna stima sbaglia con uno scarto tipico di uno. In ambra il valore medio della più alta. Chi prende il massimo delle stime crede di guadagnare qualcosa.',
-      'All the choices are worth zero and each estimate errs with a standard deviation of one. In amber the mean value of the highest. Whoever takes the maximum of the estimates believes he is gaining something.',
+      'Tutte le scelte valgono zero e ciascuna stima sbaglia con uno scarto tipico di uno. In verde il valore medio della più alta. Chi prende il massimo delle stime crede di guadagnare qualcosa.',
+      'All the choices are worth zero and each estimate errs with a standard deviation of one. In green the mean value of the highest. Whoever takes the maximum of the estimates believes he is gaining something.',
     ),
     optimism,
   ),

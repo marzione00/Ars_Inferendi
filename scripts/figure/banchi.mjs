@@ -4,11 +4,11 @@ import { run, tokens } from '../../assets/percorso/decoder.js';
 import { w } from '../../assets/percorso/modello.js';
 import {
   ice,
-  amber,
+  green,
   paper,
   ink,
   sea,
-  bronze,
+  moss,
   dim,
   t,
   line,
@@ -48,7 +48,7 @@ function relay() {
             const u = k / 20;
             return [a + (b - a) * u, 158 - (30 + 12 * (2 - i)) * 4 * u * (1 - u) * 0.8];
           }),
-          i === 1 ? amber : dim,
+          i === 1 ? green : dim,
           i === 1 ? 3 : 1.4,
         );
       })
@@ -88,7 +88,7 @@ function desks() {
             .join(''),
       )
       .join('') +
-    names.map((n, j) => label(225 + 180 * j, 38, n, [ice, amber, paper][j], 17)).join('')
+    names.map((n, j) => label(225 + 180 * j, 38, n, [ice, green, paper][j], 17)).join('')
   );
 }
 
@@ -141,7 +141,7 @@ function average() {
             X(a) + (a ? 70 : -72),
             Y(b) + 6,
             words[i] + '  ' + decimal(weights[3][i].toFixed(3)),
-            amber,
+            green,
             17,
           ),
       )
@@ -233,8 +233,8 @@ function swap() {
   return (
     row(52, words, 2) +
     row(152, ['il', 'cane', 'vicino', 'del'], 2) +
-    arrow(359, 94, 477, 148, amber, 2) +
-    arrow(477, 94, 359, 148, amber, 2) +
+    arrow(359, 94, 477, 148, green, 2) +
+    arrow(477, 94, 359, 148, green, 2) +
     label(622, 78, '(' + out + ')', ice, 17) +
     label(622, 178, '(' + out + ')', ice, 17)
   );
@@ -252,20 +252,20 @@ function heads() {
         return p
           .map(
             (v, i) =>
-              label(x + 36, 58 + 36 * i, names[i], i === 2 ? amber : paper, 17) +
+              label(x + 36, 58 + 36 * i, names[i], i === 2 ? green : paper, 17) +
               rect(
                 x + 80,
                 42 + 36 * i,
                 Math.max(1.5, 170 * v),
                 22,
-                i === 2 ? bronze : sea,
-                i === 2 ? amber : ice,
+                i === 2 ? moss : sea,
+                i === 2 ? green : ice,
               ) +
               label(
                 x + 108 + 170 * v,
                 58 + 36 * i,
                 decimal(v.toFixed(2)),
-                i === 2 ? amber : ice,
+                i === 2 ? green : ice,
                 15,
               ),
           )
@@ -306,23 +306,23 @@ function residual() {
       2,
     ) +
     node(x + 214, 172, false, 13) +
-    label(x + 214, 179, '+', amber, 20);
+    label(x + 214, 179, '+', green, 20);
   return (
     line(
       [
         [46, 172],
         [660, 172],
       ],
-      amber,
+      green,
       4,
     ) +
-    arrow(600, 172, 676, 172, amber, 4) +
+    arrow(600, 172, 676, 172, green, 4) +
     branch(108, t('Attenzione', 'Attention')) +
     branch(382, 'FFN') +
-    label(44, 154, 'x', amber, 21) +
-    label(352, 154, 'u', amber, 21) +
-    label(664, 154, 'y', amber, 21) +
-    label(360, 220, t('La copia conservata', 'The copy kept'), amber, 16)
+    label(44, 154, 'x', green, 21) +
+    label(352, 154, 'u', green, 21) +
+    label(664, 154, 'y', green, 21) +
+    label(360, 220, t('La copia conservata', 'The copy kept'), green, 16)
   );
 }
 
@@ -340,7 +340,7 @@ function permits() {
           repeat(4, (j) =>
             rect(x + 34 * j, 34 + 34 * i, 30, 30, ok(i, j) ? sea : ink, ok(i, j) ? ice : faint),
           ),
-        ) + label(x + 66, 208, name, k === 1 ? amber : paper, 19)
+        ) + label(x + 66, 208, name, k === 1 ? green : paper, 19)
       );
     })
     .join('');
@@ -364,8 +364,8 @@ export const readers = {
       'For each of the four words a query, a key and a value of two numbers.',
     ),
     t(
-      'Le tre liste ricavate da ogni parola nel laboratorio. In azzurro la domanda di «vicino», in ambra le intestazioni con cui la si confronta.',
-      'The three lists obtained from every word in the lab. In blue the question of “vicino”, in amber the headings with which it is compared.',
+      'Le tre liste ricavate da ogni parola nel laboratorio. In azzurro la domanda di «vicino», in verde le intestazioni con cui la si confronta.',
+      'The three lists obtained from every word in the lab. In blue the question of “vicino”, in green the headings with which it is compared.',
     ),
     desks,
   ),
@@ -430,8 +430,8 @@ export const readers = {
       'The vector continues along a line. Two branches read a copy of it and add a correction.',
     ),
     t(
-      'Un blocco. La linea in ambra porta il vettore iniziale fino in fondo. Attenzione e rete interna vi aggiungono ciascuna il proprio contributo.',
-      'One block. The amber line carries the initial vector to the end. Attention and the inner network each add their own contribution to it.',
+      'Un blocco. La linea in verde porta il vettore iniziale fino in fondo. Attenzione e rete interna vi aggiungono ciascuna il proprio contributo.',
+      'One block. The green line carries the initial vector to the end. Attention and the inner network each add their own contribution to it.',
     ),
     residual,
   ),

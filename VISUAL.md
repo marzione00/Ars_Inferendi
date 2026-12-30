@@ -8,21 +8,21 @@ I moduli si trovano in `scripts/figure/`. Assi, curve, frecce, celle e numeri co
 
 | Pagina | Figure | Modulo | Tinte |
 | --- | --- | --- | --- |
-| 01 · Informazione | 22 | `primo`, `fisica`, `mneme` | Azzurro per la pioggia, ocra per l’asciutto |
+| 01 · Informazione | 22 | `primo`, `fisica`, `mneme` | Azzurro per la pioggia, verde per l’asciutto |
 | 02 · Inferenza | 19 | `vesper` per luoghi e apparecchi, `indizi` per i calcoli | Le stesse. Nel banco degli apprendisti distinguono le due tarature, e la parte comune degli istogrammi è color sabbia |
 | 03 · Compressione | 11 | `deposito`, `capitoli` per il faro | Tinte comuni |
 | 04 · Comunicazione | 11 | `faro`, `capitoli` per le tre copie | Rosso per le cifre alterate |
-| 05 · Apprendimento | 10 | `vento` | Ambra per le osservazioni, azzurro per la previsione, tratteggio per ciò che nessun dato conferma |
+| 05 · Apprendimento | 10 | `vento` | Verde per le osservazioni, azzurro per la previsione, tratteggio per ciò che nessun dato conferma |
 | 06 · Strutture | 10 | `centri` | Helion-9 e Nereide-7, oppure i due gruppi di temperature |
-| 07 · Serie | 12 | `cisterna` | Azzurro per la valvola e i valori previsti, ambra per ciò che non torna al segno |
-| 08 · Catena | 12 | `tenda` | Azzurro per l’asciutto e il filtro, ambra per la pioggia e il nastro intero, ruggine per gli stati nascosti |
-| 09 · Rotta | 12 | `navetta` | Ambra per le previsioni e le letture, azzurro per le stime |
+| 07 · Serie | 12 | `cisterna` | Azzurro per la valvola e i valori previsti, verde per ciò che non torna al segno |
+| 08 · Catena | 12 | `tenda` | Azzurro per l’asciutto e il filtro, verde per la pioggia e il nastro intero, ruggine per gli stati nascosti |
+| 09 · Rotta | 12 | `navetta` | Verde per le previsioni e le letture, azzurro per le stime |
 | 10 · Generazione | 10 | `ritroso` | Rosso per il segnale d’errore, dischi pieni per le lampade accese |
-| 11 · Testo | 10 | `dispacci` | Ambra per le parole nuove e il loro prezzo |
-| 12 · Strati | 10 | `manopole` | Azzurro per la spia accesa, ambra per le manopole corrette |
-| 13–17 | 10 ciascuno | `appunti`, `banchi`, `sosia`, `depositi`, `delegati`, con quattro tavole in `capitoli` | Ambra per ciò che chiede o si corregge, azzurro per ciò che viene letto o resta fermo |
-| 18 · Agire per sapere | 15 | `messaggera` | Azzurro per l’informazione e l’umido, ambra per la preferenza e la stufa |
-| Quaderni | 10 ciascuno | `margini`, `ombre`, `pupille` con una tavola in `quaderni`, `falsari`, `approdi`, `nastri` | In «Proiezioni» azzurro per le letture, ambra per l’asse e le ombre |
+| 11 · Testo | 10 | `dispacci` | Verde per le parole nuove e il loro prezzo |
+| 12 · Strati | 10 | `manopole` | Azzurro per la spia accesa, verde per le manopole corrette |
+| 13–17 | 10 ciascuno | `appunti`, `banchi`, `sosia`, `depositi`, `delegati`, con quattro tavole in `capitoli` | Verde per ciò che chiede o si corregge, azzurro per ciò che viene letto o resta fermo |
+| 18 · Agire per sapere | 15 | `messaggera` | Azzurro per l’informazione e l’umido, verde per la preferenza e la stufa |
+| Quaderni | 10 ciascuno | `margini`, `ombre`, `pupille` con una tavola in `quaderni`, `falsari`, `approdi`, `nastri` | In «Proiezioni» azzurro per le letture, verde per l’asse e le ombre |
 | Macchina, Mathematica | 1 ciascuna | `quaderni` | Tinte comuni |
 
 Dove una distinzione dipende dal colore, la ripete un tratteggio, una forma o un’etichetta. La densità delle figure segue la complessità delle operazioni. Una sequenza di trasformazioni merita più disegni nello stesso capitolo, disposti accanto al paragrafo corrispondente. Si evita di raccoglierli in una galleria separata.
@@ -36,7 +36,7 @@ Dove una distinzione dipende dal colore, la ripete un tratteggio, una forma o un
 | Seguire una trasformazione | Stati successivi allineati, frecce e oggetto riconoscibile | Una sola convenzione di lettura nella stessa sequenza |
 | Studiare un esperimento | Esempio statico e animazione governata dal lettore | Si possono ricostruire gli ingressi e il risultato anche su carta |
 
-Fondo bruno quasi nero, tratto rame, carta avorio, azzurro e ocra per le due famiglie di elementi. Riprendere i colori da `assets/solidi.js`. La griglia resta appena percepibile. Per distinguere stati si usano anche posizione, contorno, altezza o simboli. Evitare bagliori, superfici lucide, ombre decorative e campiture che suggeriscano una grandezza quantitativa priva di scala.
+Fondo bruno quasi nero, tratto verde scuro, carta avorio, azzurro e verde per le due famiglie di elementi. Riprendere i colori da `assets/solidi.js`. La griglia resta appena percepibile. Per distinguere stati si usano anche posizione, contorno, altezza o simboli. Evitare bagliori, superfici lucide, ombre decorative e campiture che suggeriscano una grandezza quantitativa priva di scala.
 
 ## I disegni del glossario
 

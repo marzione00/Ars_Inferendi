@@ -12,11 +12,11 @@ import {
 } from '../../assets/percorso/curiosita.js';
 import {
   ice,
-  amber,
+  green,
   paper,
   ink,
   sea,
-  bronze,
+  moss,
   dim,
   t,
   line,
@@ -48,8 +48,8 @@ const bird = (x, y, k = 1, c = ice) =>
     c,
     2.6,
   ) + oval(x, y + 3 * k, 5 * k, 7 * k, sea, c, 1.8);
-const mouse = (x, y, c = amber) =>
-  oval(x, y, 9, 6, bronze, c, 1.8) +
+const mouse = (x, y, c = green) =>
+  oval(x, y, 9, 6, moss, c, 1.8) +
   line(
     [
       [x + 9, y],
@@ -146,7 +146,7 @@ function owl() {
       1.2,
       dash,
     ) +
-    arrow(558, 66, 618, 176, amber) +
+    arrow(558, 66, 618, 176, green) +
     mouse(630, 188) +
     label(528, 226, t('Prima in alto', 'First up high'), ice, 17)
   );
@@ -178,7 +178,7 @@ function valley() {
             X(q) - (q === 1 ? 6 : 0),
             Y(belief(q).total) - 16,
             decimal(Number(belief(q).total.toFixed(3))),
-            q === 0.75 ? amber : ice,
+            q === 0.75 ? green : ice,
             17,
           ),
       )
@@ -199,7 +199,7 @@ function gauge(x, y, wet) {
       const k = Math.PI * (0.85 + (i * 1.3) / 8);
       return line(
         [36, 42].map((r) => [x + r * Math.cos(k), y + r * Math.sin(k)]),
-        i < 4 ? ice : amber,
+        i < 4 ? ice : green,
         1.6,
       );
     }).join('') +
@@ -208,7 +208,7 @@ function gauge(x, y, wet) {
         [x, y],
         [x + 34 * Math.sin(a), y - 34 * Math.cos(a)],
       ],
-      wet ? ice : amber,
+      wet ? ice : green,
       3,
     ) +
     oval(x, y, 4, 4, paper)
@@ -225,7 +225,7 @@ const flame = (x, y) =>
       [x + 8, y - 8],
       [x, y],
     ],
-    amber,
+    green,
     2.2,
   );
 function stove() {
@@ -234,8 +234,8 @@ function stove() {
     label(150, 172, t('Umido', 'Damp'), ice, 18) +
     label(150, 206, '3 bit'.replace('bit', t('bit', 'bits')), paper, 20) +
     arrow(224, 96, 296, 96) +
-    rect(322, 70, 76, 86, bronze, amber) +
-    rect(336, 104, 48, 34, ink, amber) +
+    rect(322, 70, 76, 86, moss, green) +
+    rect(336, 104, 48, 34, ink, green) +
     flame(360, 137) +
     line(
       [
@@ -243,13 +243,13 @@ function stove() {
         [380, 34],
         [398, 34],
       ],
-      amber,
+      green,
       5,
     ) +
-    label(360, 192, t('Stufa', 'Stove'), amber, 18) +
+    label(360, 192, t('Stufa', 'Stove'), green, 18) +
     arrow(424, 96, 496, 96) +
     gauge(570, 96, false) +
-    label(570, 172, t('Asciutto', 'Dry'), amber, 18) +
+    label(570, 172, t('Asciutto', 'Dry'), green, 18) +
     label(570, 206, t('0,193 bit', '0.193 bits'), paper, 20)
   );
 }
@@ -262,7 +262,7 @@ function wall() {
         [268, 34],
         [268, 200],
       ],
-      amber,
+      green,
       1.6,
       dash,
     ) +
@@ -271,7 +271,7 @@ function wall() {
         [486, 34],
         [486, 200],
       ],
-      amber,
+      green,
       1.6,
       dash,
     ) +
@@ -281,10 +281,10 @@ function wall() {
     box(536, 92, 134, 52, t('Quaderno', 'Notebook'), 1, 20) +
     arrow(194, 106, 296, 74, ice) +
     arrow(456, 74, 552, 90, ice) +
-    arrow(552, 148, 458, 166, amber) +
-    arrow(298, 166, 194, 134, amber) +
+    arrow(552, 148, 458, 166, green) +
+    arrow(298, 166, 194, 134, green) +
     label(123, 226, 'X', dim, 18) +
-    label(377, 226, 'S, A', amber, 18) +
+    label(377, 226, 'S, A', green, 18) +
     label(603, 226, 'M', dim, 18)
   );
 }
@@ -328,7 +328,7 @@ function vigil() {
   };
   return (
     strip(44, stoves[0], t('Stufa spenta', 'Stove unlit'), ice) +
-    strip(152, stoves[2], t('Stufa sempre pronta', 'Stove always ready'), amber)
+    strip(152, stoves[2], t('Stufa sempre pronta', 'Stove always ready'), green)
   );
 }
 
@@ -343,15 +343,15 @@ function regimes() {
         return (
           label(108, y + 25, names[i], paper, 17) +
           rect(190, y, k * variety, 36, sea, ice) +
-          (distance > 1e-9 ? rect(190 + k * variety, y, k * distance, 36, bronze, amber) : '') +
+          (distance > 1e-9 ? rect(190 + k * variety, y, k * distance, 36, moss, green) : '') +
           label(190 + k * mean + 40, y + 25, decimal(Number(mean.toFixed(3))), paper, 18)
         );
       })
       .join('') +
     rect(232, 206, 16, 16, sea, ice) +
     label(294, 220, t('Entropia', 'Entropy'), ice, 16) +
-    rect(400, 206, 16, 16, bronze, amber) +
-    label(464, 220, t('Distanza', 'Distance'), amber, 16)
+    rect(400, 206, 16, 16, moss, green) +
+    label(464, 220, t('Distanza', 'Distance'), green, 16)
   );
 }
 
@@ -366,7 +366,7 @@ const hut = (x, y, w, h, on) =>
     on ? ice : dim,
     2,
   ) +
-  rect(x - 9, y - 28, 18, 28, bronze, amber);
+  rect(x - 9, y - 28, 18, 28, moss, green);
 function quays() {
   return (
     line(
@@ -387,21 +387,21 @@ function quays() {
     ) +
     hut(128, 112, 86, 48, true) +
     hut(592, 112, 86, 48, true) +
-    rect(320, 176, 80, 44, bronze, amber) +
+    rect(320, 176, 80, 44, moss, green) +
     range(3, (i) =>
       line(
         [
           [334, 188 + 10 * i],
           [386, 188 + 10 * i],
         ],
-        amber,
+        green,
         1.6,
       ),
     ).join('') +
     node(360, 92, true, 11) +
     label(128, 146, t('Ponente', 'West'), ice, 18) +
     label(592, 146, t('Levante', 'East'), ice, 18) +
-    label(474, 206, t('Registro', 'Register'), amber, 18) +
+    label(474, 206, t('Registro', 'Register'), green, 18) +
     label(360, 62, t('Partenza', 'Start'), paper, 17) +
     range(5, (i) =>
       line(
@@ -424,9 +424,9 @@ function stages() {
           y = 62 + 66 * i,
           k = 32;
         return (
-          label(x + 34, y + 27, names[i], i ? amber : ice, 16) +
+          label(x + 34, y + 27, names[i], i ? green : ice, 16) +
           rect(x + 84, y, k * information, 40, sea, ice) +
-          (preference ? rect(x + 84 + k * information, y, k * preference, 40, bronze, amber) : '') +
+          (preference ? rect(x + 84 + k * information, y, k * preference, 40, moss, green) : '') +
           label(
             x + 84 + k * (information + preference) + 34,
             y + 27,
@@ -442,8 +442,8 @@ function stages() {
     block(376, 0.9, 'b = ' + decimal(0.9)) +
     rect(196, 206, 16, 16, sea, ice) +
     label(278, 220, t('Informazione', 'Information'), ice, 16) +
-    rect(400, 206, 16, 16, bronze, amber) +
-    label(474, 220, t('Preferenza', 'Preference'), amber, 16)
+    rect(400, 206, 16, 16, moss, green) +
+    label(474, 220, t('Preferenza', 'Preference'), green, 16)
   );
 }
 
@@ -464,7 +464,7 @@ function threeQuarters() {
         [X(0.5), Y(3)],
         [X(1), Y(3)],
       ],
-      amber,
+      green,
     ) +
     line(
       [
@@ -478,7 +478,7 @@ function threeQuarters() {
     node(X(limit), Y(3), false, 7) +
     [0, 3, 6].map((v) => label(82, Y(v) + 6, v, paper, 16)).join('') +
     [0.5, 0.75, 1].map((b) => label(X(b), 222, decimal(b), paper, 16)).join('') +
-    label(230, Y(3) - 12, t('Prima il registro', 'Register first'), amber, 17) +
+    label(230, Y(3) - 12, t('Prima il registro', 'Register first'), green, 17) +
     label(452, 60, t('Dritti a levante', 'Straight east'), ice, 17) +
     label(660, 222, 'b', dim, 18)
   );
@@ -492,7 +492,7 @@ function dice() {
     (gain ? rect(356, y, k * gain, 34, sea, ice) : '') +
     (loss ? rect(356 + k * gain, y, k * loss, 34, ink, rust) : '');
   return (
-    rect(74, 62, 92, 92, bronze, amber) +
+    rect(74, 62, 92, 92, moss, green) +
     pip(98, 86) +
     pip(142, 86) +
     pip(120, 108) +
@@ -522,7 +522,7 @@ function detour() {
         [X(0), Y(1)],
         [X(6.4), Y(7.4)],
       ],
-      amber,
+      green,
     ) +
     curve(
       [
@@ -548,7 +548,7 @@ function detour() {
     [0, 3].map((u) => label(X(u), 222, u, paper, 16)).join('') +
     label(X(dates), 222, t('4,907', '4.907'), paper, 16) +
     label(224, Y(dates + 1) - 14, t('Almanacco', 'Almanac'), ice, 17) +
-    label(256, 172, t('Registro', 'Register'), amber, 17) +
+    label(256, 172, t('Registro', 'Register'), green, 17) +
     label(660, 222, 'u', dim, 18)
   );
 }
@@ -569,7 +569,7 @@ function mornings() {
         [96, Y(limit)],
         [636, Y(limit)],
       ],
-      amber,
+      green,
       1.4,
       dash,
     ) +
@@ -596,7 +596,7 @@ function mornings() {
       .map(([b, s]) => label(68, Y(b) + 6, s, paper, 16))
       .join('') +
     [0, 16, 32, n + k].map((i) => label(X(i), 222, i, paper, 16)).join('') +
-    label(188, Y(limit) - 14, t('Va dritta', 'Goes straight'), amber, 16) +
+    label(188, Y(limit) - 14, t('Va dritta', 'Goes straight'), green, 16) +
     label(330, 172, t('Consulta il registro', 'Consults the register'), ice, 16) +
     label(X(n) + 60, 36, t('I nastri si spostano', 'The tapes move'), dim, 16)
   );
@@ -619,13 +619,13 @@ function stubborn() {
         const v = wasted(n),
           x = 112 + 66 * i;
         return (
-          (v ? rect(x, Y(v), 40, 9 * v, bronze, amber) : '') +
-          label(x + 20, Y(v) - 10, v, v ? amber : dim, 18) +
+          (v ? rect(x, Y(v), 40, 9 * v, moss, green) : '') +
+          label(x + 20, Y(v) - 10, v, v ? green : dim, 18) +
           label(x + 20, 218, n, paper, 16)
         );
       })
       .join('') +
-    label(230, 44, t('Viaggi a vuoto', 'Wasted journeys'), amber, 17)
+    label(230, 44, t('Viaggi a vuoto', 'Wasted journeys'), green, 17)
   );
 }
 
@@ -634,7 +634,7 @@ function backwards() {
     label(104, y + 26, name, paper, 17) +
     cell(188, y, 172, 40, t('Casa ', 'Home ') + home, pick === 0 ? 1 : 0, 18) +
     cell(376, y, 172, 40, t('Pagina ', 'Page ') + page, pick === 1 ? 2 : 0, 18) +
-    label(626, y + 26, pick ? t('Esce', 'Goes out') : t('Resta', 'Stays'), pick ? amber : ice, 18);
+    label(626, y + 26, pick ? t('Esce', 'Goes out') : t('Resta', 'Stays'), pick ? green : ice, 18);
   return (
     label(274, 40, t('Bit per tappa', 'Bits per stage'), dim, 16) +
     label(462, 40, t('Bit per pagina', 'Bits per page'), dim, 16) +
@@ -661,7 +661,7 @@ function ring() {
         [X(0), 206],
         [X(0), 134],
       ],
-      amber,
+      green,
       2,
       dash,
     ) +
@@ -671,19 +671,19 @@ function ring() {
         [X(0), 136],
         [X(0) + 6, 148],
       ],
-      amber,
+      green,
       2,
     ) +
     names
       .map(
         ([name, n], i) =>
           (i ? arrow(X(i - 1) + 32, 104, X(i) - 34, 104) : '') +
-          oval(X(i), 104, 28, 28, i === 4 ? bronze : sea, i === 4 ? amber : ice, 2) +
-          label(X(i), 111, n, i === 4 ? amber : ice, 20) +
+          oval(X(i), 104, 28, 28, i === 4 ? moss : sea, i === 4 ? green : ice, 2) +
+          label(X(i), 111, n, i === 4 ? green : ice, 20) +
           label(X(i), 60, name, paper, 17),
       )
       .join('') +
-    label(360, 196, '−log₂ p', amber, 20)
+    label(360, 196, '−log₂ p', green, 20)
   );
 }
 

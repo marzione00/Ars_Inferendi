@@ -6,7 +6,7 @@ import { repeat } from './solidi.js';
 
 const fmt = (x, k = 3) => number(x, k);
 const pct = (x) => fmt(100 * x, 2) + '%';
-const A = 'var(--gold)',
+const A = 'var(--accent)',
   B = 'var(--cyan)',
   T = 'var(--ink)',
   M = 'var(--muted)',

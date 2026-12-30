@@ -7,8 +7,8 @@ import {
   oval,
   repeat as rep,
   ice,
-  amber,
-  copper,
+  green,
+  fern,
   paper,
   ink,
 } from '../assets/solidi.js';
@@ -71,7 +71,7 @@ function source({ wet }) {
     ring(11, 5, 36, 11, ink, ice);
   if (wet) {
     s +=
-      '<path d="M75 26Q74 16 84 15C87 -1 109 1 113 12Q130 12 130 26Z" fill="#1d3a40" stroke="' +
+      '<path d="M75 26Q74 16 84 15C87 -1 109 1 113 12Q130 12 130 26Z" fill="#1f3849" stroke="' +
       ice +
       '" stroke-width="1.6"/>';
     s +=
@@ -89,13 +89,13 @@ function source({ wet }) {
       '</g>';
   } else {
     s +=
-      pin(106, 24, 12, amber) +
+      pin(106, 24, 12, green) +
       rep(10, (i) => {
         const point = (r) => [
           106 + Math.cos((i * Math.PI) / 5) * r,
           24 + Math.sin((i * Math.PI) / 5) * r,
         ];
-        return line([point(16), point(21)], amber, 1.6);
+        return line([point(16), point(21)], green, 1.6);
       });
   }
   return s;
@@ -111,7 +111,7 @@ function memory({ r }) {
         [-20, y + 5, 13],
         [20, y + 5, 13],
       ],
-      amber,
+      green,
       2,
     );
   }
@@ -146,7 +146,7 @@ function predictor({ q }) {
             [v, a * 26, 8],
             [v, a * 26, 0],
           ],
-          amber,
+          green,
           2.1,
         ) +
         wire(
@@ -155,7 +155,7 @@ function predictor({ q }) {
             [a * 27, v, 8],
             [a * 27, v, 0],
           ],
-          amber,
+          green,
           2.1,
         );
     }
@@ -164,7 +164,7 @@ function predictor({ q }) {
     box(-18, -18, 13, 36, 36, 8, 'teal') +
     disc(0, 0, 21, 12, 19, 'brass') +
     disc(0, 0, 40, 13, 4, 'cyan') +
-    ring(0, 0, 44, 9, '#173338', ice);
+    ring(0, 0, 44, 9, '#193141', ice);
   const a = 2 * Math.PI * (q - 0.5);
   return (
     s +
@@ -185,12 +185,12 @@ function gauge({ cost }) {
     base() +
     disc(0, 0, 0, 19, 7, 'wood') +
     disc(0, 0, 7, 9, 24, 'brass') +
-    oval(85, 39, 32, 32, '#443219', copper, 1.6) +
-    oval(80, 42, 32, 32, ink, amber, 2) +
+    oval(85, 39, 32, 32, '#253c2a', fern, 1.6) +
+    oval(80, 42, 32, 32, ink, green, 2) +
     rep(13, (i) =>
       line(
         [pos(i % 3 ? 24 : 20, (i - 6) * 0.36), pos(28, (i - 6) * 0.36)],
-        i < 7 ? ice : amber,
+        i < 7 ? ice : green,
         1.8,
       ),
     );
@@ -204,13 +204,13 @@ function gauge({ cost }) {
   );
   return (
     s +
-    pin(80, 42, 4, amber) +
+    pin(80, 42, 4, green) +
     line(
       [
         [72, 60],
         [88, 60],
       ],
-      copper,
+      fern,
       3,
     )
   );
@@ -226,7 +226,7 @@ function scale({ gap }) {
       ],
       paper,
       2.4,
-    ) + pin(80, 21, 5, amber);
+    ) + pin(80, 21, 5, green);
   for (const a of [-1, 1]) {
     const x = 80 + a * 39,
       y = 21 + (a * dy * 39) / 42;
@@ -238,7 +238,7 @@ function scale({ gap }) {
           [x, y],
           [x + 18, y + 41],
         ],
-        copper,
+        fern,
         1.6,
       ) +
       plate.disc(0, 0, 0, 15, 4, a === 1 ? 'brass' : 'teal') +
@@ -254,11 +254,11 @@ function servo({ grad }) {
     disc(0, 0, 16, 13, 8, 'teal');
   s += rep(9, (i) => {
     const dot = (r) => [80 + r * Math.sin((i - 4) * 0.26), 49 - r * Math.cos((i - 4) * 0.26)];
-    return line([dot(38), dot(44)], i === 4 ? paper : copper, 1.7);
+    return line([dot(38), dot(44)], i === 4 ? paper : fern, 1.7);
   });
   const a = -grad * 0.7,
     tip = [80 + 31 * Math.sin(a), 49 - 31 * Math.cos(a)];
-  return s + line([[80, 49], tip], paper, 5) + pin(...tip, 8, ice) + pin(80, 49, 4, amber);
+  return s + line([[80, 49], tip], paper, 5) + pin(...tip, 8, ice) + pin(80, 49, 4, green);
 }
 const draw = [source, memory, predictor, gauge, scale, servo];
 export const names = [

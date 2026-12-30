@@ -72,7 +72,7 @@ function bar(value, limit, signed) {
   const length = ((100 - origin) * Math.abs(value)) / limit;
   const start = value < 0 ? origin - length : origin;
   const axis = signed ? '<path d="M50 0V6" stroke="var(--ink)" stroke-width=".4"/>' : '';
-  return `<svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect x="${start.toFixed(3)}" width="${length.toFixed(3)}" height="6" fill="var(--${value < 0 ? 'gold' : 'cyan'})"/>${axis}</svg>`;
+  return `<svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect x="${start.toFixed(3)}" width="${length.toFixed(3)}" height="6" fill="var(--${value < 0 ? 'accent' : 'cyan'})"/>${axis}</svg>`;
 }
 
 function rows(id, study, english) {

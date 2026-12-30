@@ -256,7 +256,7 @@ function score(i, { history = 2, temperature = 1, token = 5 } = {}) {
       'parcel',
       t('Scopri la parola vera', 'Reveal the actual word'),
       t(
-        'In ocra il token osservato, aggiunto alla lista se manca. Una previsione molto concentrata può costare cara quando sbaglia. Passa al token seguente per fornire al modello la parola vera.',
+        'In verde il token osservato, aggiunto alla lista se manca. Una previsione molto concentrata può costare cara quando sbaglia. Passa al token seguente per fornire al modello la parola vera.',
         'The observed token is highlighted and added if absent. A concentrated prediction can be costly when wrong. Move to the next token to feed the true word back to the model.',
       ),
       bars(
@@ -274,8 +274,8 @@ function score(i, { history = 2, temperature = 1, token = 5 } = {}) {
       'books',
       t('Dove si accumula il costo?', 'Where does the cost build up?'),
       t(
-        'In azzurro il riferimento con tutta la storia e T = 1. In ocra la prova. Sommiamo le sorprese dei sei token, punto compreso. Il cursore seleziona un token senza cambiare la somma.',
-        'Blue denotes full history at T = 1. Ochre is the trial. Add the surprises of all six tokens, including the full stop. Selecting a token leaves the total unchanged.',
+        'In azzurro il riferimento con tutta la storia e T = 1. In verde la prova. Sommiamo le sorprese dei sei token, punto compreso. Il cursore seleziona un token senza cambiare la somma.',
+        'Blue denotes full history at T = 1. Green is the trial. Add the surprises of all six tokens, including the full stop. Selecting a token leaves the total unchanged.',
       ),
       costs(trace, reference, j),
       'Σ S = ' + bit(baseline) + ' → ' + bit(total) + ' · Δ = ' + bit(total - baseline),

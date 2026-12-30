@@ -4,7 +4,7 @@ import { agree, minus } from '../i18n/locale.js';
 import { tile3 } from '../solidi.js';
 import { range } from '../common/numeri.js';
 // Diagrammi calcolati a partire dallo stato della simulazione.
-export const G = 'var(--gold)',
+export const G = 'var(--accent)',
   C = 'var(--cyan)',
   T = 'var(--ink)',
   R = 'var(--red)',

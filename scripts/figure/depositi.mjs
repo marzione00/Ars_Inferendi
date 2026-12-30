@@ -1,11 +1,11 @@
 // Figure di «scala». Le occupazioni si calcolano qui, i costi delle versioni arrotondate sono riportati come dati.
 import {
   ice,
-  amber,
+  green,
   paper,
   ink,
   sea,
-  bronze,
+  moss,
   dim,
   t,
   line,
@@ -36,8 +36,8 @@ function forty() {
           fits = n <= ROOM;
         return (
           label(78, y + 23, b + ' bit', paper, 18) +
-          rect(150, y, n / 82, 32, fits ? sea : bronze, fits ? ice : amber) +
-          label(X(n) + (b === 8 ? 74 : 48), y + 22, thousands(n), fits ? ice : amber, 17)
+          rect(150, y, n / 82, 32, fits ? sea : moss, fits ? ice : green) +
+          label(X(n) + (b === 8 ? 74 : 48), y + 22, thousands(n), fits ? ice : green, 17)
         );
       })
       .join('') +
@@ -67,8 +67,8 @@ function estimate() {
           W = n / 13000;
         return (
           label(112, y + 24, name, paper, 17) +
-          rect(214, y, W, 34, [bronze, sea, sea][i], [amber, ice, ice][i]) +
-          label(214 + W + 54, y + 24, n / 2 ** 19 + ' MiB', [amber, ice, ice][i], 18)
+          rect(214, y, W, 34, [moss, sea, sea][i], [green, ice, ice][i]) +
+          label(214 + W + 54, y + 24, n / 2 ** 19 + ' MiB', [green, ice, ice][i], 18)
         );
       })
       .join('') + label(360, 226, t('Pesi a 16 bit', 'Weights at 16 bits'), dim, 16)
@@ -84,7 +84,7 @@ function hands() {
       return (
         `<circle cx="${x}" cy="${y}" r="74" fill="${ink}" stroke="${dim}" stroke-width="1.4"/>` +
         repeat(12, (n) => line([tip(n, 68), tip(n, 74)], dim, 1.4)) +
-        arrow(x, y, ...tip(i, 62), amber, 3.4) +
+        arrow(x, y, ...tip(i, 62), green, 3.4) +
         arrow(x, y, ...tip(i + 3, 62), ice, 3.4) +
         label(x, 216, i + t(' e ', ' and ') + (i + 3), paper, 18)
       );
@@ -105,8 +105,8 @@ function again() {
               32 + 19 * i,
               26,
               15,
-              !k || j === i ? bronze : sea,
-              !k || j === i ? amber : ice,
+              !k || j === i ? moss : sea,
+              !k || j === i ? green : ice,
             ),
           ),
         ) +
@@ -116,7 +116,7 @@ function again() {
           k
             ? t('Con la cache ', 'With the cache ') + n
             : t('Da capo ', 'From scratch ') + (n * (n + 1)) / 2,
-          k ? ice : amber,
+          k ? ice : green,
           17,
         )
       );
@@ -134,7 +134,7 @@ function crossing() {
         [X(0), Y(14)],
         [X(4096), Y(14)],
       ],
-      amber,
+      green,
       3,
     ) +
     curve(
@@ -159,7 +159,7 @@ function crossing() {
     [0, 1792, 4096]
       .map((n) => label(X(n), 222, thousands(n), n === 1792 ? ice : paper, 16))
       .join('') +
-    label(X(3300), Y(14) + 24, t('Pesi', 'Weights'), amber, 18) +
+    label(X(3300), Y(14) + 24, t('Pesi', 'Weights'), green, 18) +
     label(X(2650), Y(28), 'Cache', ice, 18) +
     label(70, 30, 'MiB', dim, 15)
   );
@@ -200,7 +200,7 @@ function turns() {
   return (
     words.map((s, i) => cell(108 + 84 * i, 34, 76, 32, s, 0, 16)).join('') +
     shifts
-      .map((e, i) => arrow(146 + 84 * i, 70, 190 + 170 * e, 128, [amber, ice, rust][e], 1.8))
+      .map((e, i) => arrow(146 + 84 * i, 70, 190 + 170 * e, 128, [green, ice, rust][e], 1.8))
       .join('') +
     [0, 1, 2]
       .map((e) => {
@@ -244,8 +244,8 @@ function grid() {
       .map(
         (v) =>
           node(X(v), 84, false, 7) +
-          arrow(X(v), 94, X(Math.round(10 * v) / 10), 136, amber) +
-          label(X(v), 68, decimal(v), amber, 16),
+          arrow(X(v), 94, X(Math.round(10 * v) / 10), 136, green) +
+          label(X(v), 68, decimal(v), green, 16),
       )
       .join('') +
     label(360, 224, t('Quindici livelli, quattro bit', 'Fifteen levels, four bits'), dim, 16)
@@ -271,7 +271,7 @@ function precisions() {
         [150, Y(1.5776)],
         [650, Y(1.5776)],
       ],
-      amber,
+      green,
       1.6,
       dash,
     ) +
@@ -282,7 +282,7 @@ function precisions() {
     rounded.map(([b, c]) => node(X(b), Y(c), true, 6)).join('') +
     [1.5, 2, 2.5].map((c) => label(112, Y(c) + 6, decimal(c), paper, 16)).join('') +
     rounded.map(([b]) => label(X(b), 222, b, paper, 16)).join('') +
-    label(520, Y(1.5776) + 26, t('Pesi originali', 'Original weights'), amber, 16) +
+    label(520, Y(1.5776) + 26, t('Pesi originali', 'Original weights'), green, 16) +
     label(X(2) + 44, Y(2.511) + 6, decimal(2.511), ice, 17) +
     label(76, 30, t('Bit/token', 'Bits/token'), dim, 14)
   );
@@ -317,8 +317,8 @@ export const stores = {
       'Three dials. The two hands always stay at right angles while they advance together.',
     ),
     t(
-      'Domanda, in ambra, e chiave, in azzurro, a tre posti di distanza. Ogni posto vale 30 gradi. Spostandole entrambe l’angolo fra loro non cambia.',
-      'Query, in amber, and key, in blue, three places apart. Every place is worth 30 degrees. When both are moved the angle between them does not change.',
+      'Domanda, in verde, e chiave, in azzurro, a tre posti di distanza. Ogni posto vale 30 gradi. Spostandole entrambe l’angolo fra loro non cambia.',
+      'Query, in green, and key, in blue, three places apart. Every place is worth 30 degrees. When both are moved the angle between them does not change.',
     ),
     hands,
   ),
@@ -328,8 +328,8 @@ export const stores = {
       'Without a cache eight words require thirty-six readings. With the cache they require eight.',
     ),
     t(
-      'Una riga per ogni parola generata. In ambra le posizioni calcolate, in azzurro quelle ritrovate nella cache. Sono otto letture in luogo di trentasei.',
-      'One line for every word generated. Amber marks the positions calculated, blue those found in the cache. There are eight readings in place of thirty-six.',
+      'Una riga per ogni parola generata. In verde le posizioni calcolate, in azzurro quelle ritrovate nella cache. Sono otto letture in luogo di trentasei.',
+      'One line for every word generated. Green marks the positions calculated, blue those found in the cache. There are eight readings in place of thirty-six.',
     ),
     again,
   ),

@@ -3,7 +3,7 @@ import { random } from '../../assets/percorso/decoder.js';
 import { train } from '../../assets/atlante/modelli.js';
 import {
   ice,
-  amber,
+  green,
   paper,
   dim,
   t,
@@ -65,7 +65,7 @@ function gauges() {
               [255, Y(a)],
               [465, Y(b)],
             ],
-            i < 2 ? ice : amber,
+            i < 2 ? ice : green,
             2,
           ) +
           node(255, Y(a), i < 2, 6) +
@@ -73,7 +73,7 @@ function gauges() {
       )
       .join('') +
     label(575, 84, t('Alta', 'High'), ice, 17) +
-    label(575, 164, t('Bassa', 'Low'), amber, 17)
+    label(575, 164, t('Bassa', 'Low'), green, 17)
   );
 }
 function shadows() {
@@ -88,7 +88,7 @@ function shadows() {
             [X(-2.5 * u[0]), Y(-2.5 * u[1])],
             [X(2.5 * u[0]), Y(2.5 * u[1])],
           ],
-          amber,
+          green,
           2.4,
         ) +
         sea
@@ -116,7 +116,7 @@ function shadows() {
           180 + 360 * side,
           234,
           decimal(angle) + '° · ' + (side ? '10%' : '90%'),
-          side ? rust : amber,
+          side ? rust : green,
           18,
         )
       );
@@ -147,7 +147,7 @@ function turning() {
       .map(
         (a) =>
           node(X(a), Y(kept(a)), a < 0, 7) +
-          label(X(a), Y(kept(a)) + (a > 0 ? 28 : -14), decimal(kept(a)), a > 0 ? amber : ice, 17),
+          label(X(a), Y(kept(a)) + (a > 0 ? 28 : -14), decimal(kept(a)), a > 0 ? green : ice, 17),
       )
       .join('') +
     [-90, -45, 0, 45, 90].map((a) => label(X(a), 222, decimal(a) + '°', paper, 16)).join('') +
@@ -172,11 +172,11 @@ function lines() {
   return (
     ray(0.8, ice, 2.2, dash) +
     ray(1.25, rust, 2.2, dash) +
-    ray(1, amber, 3) +
+    ray(1, green, 3) +
     sea.map(([a, b]) => node(X(a), Y(b), true, 7)).join('') +
     label(575, 62, t('Molo dalla diga', 'Quay from breakwater'), rust, 17) +
     label(575, 92, t('Pendenza 1,25', 'Slope 1.25'), rust, 15) +
-    label(575, 128, t('Minima distanza, 1', 'Least distance, 1'), amber, 17) +
+    label(575, 128, t('Minima distanza, 1', 'Least distance, 1'), green, 17) +
     label(575, 168, t('Diga dal molo', 'Breakwater from quay'), ice, 17) +
     label(575, 198, t('Pendenza 0,8', 'Slope 0.8'), ice, 15)
   );
@@ -200,7 +200,7 @@ function bill() {
   };
   return (
     row(45, t('Molo e diga', 'Quay, breakwater'), [digits(2.5), digits(2.5)], [1, 1, ice]) +
-    row(140, t('Asse e scarto', 'Axis, remainder'), [digits(4.5), digits(0.5)], [2, 1, amber]) +
+    row(140, t('Asse e scarto', 'Axis, remainder'), [digits(4.5), digits(0.5)], [2, 1, green]) +
     label(360, 226, t('Cifre binarie per marea', 'Binary digits per tide'), dim, 16)
   );
 }
@@ -217,9 +217,9 @@ function brake() {
     ) + values.map((v, k) => node(X(k), Y(v), !side, 4)).join('');
   return (
     axes(96, 200, 460, 180) +
-    plot(wild, amber, true) +
+    plot(wild, green, true) +
     plot(tame, ice, false) +
-    label(X(12) + 78, Y(8) + 8, t('Senza freno', 'No brake'), amber, 17) +
+    label(X(12) + 78, Y(8) + 8, t('Senza freno', 'No brake'), green, 17) +
     label(X(16) + 78, Y(1) + 6, t('Con il freno', 'With brake'), ice, 17) +
     [0, 4, 8, 12, 16].map((k) => label(X(k), 226, k, paper, 16)).join('') +
     [0, 1, 4, 8].map((v) => label(70, Y(v) + 6, v, paper, 16)).join('')
@@ -275,7 +275,7 @@ function compass() {
         [X(600), Y(26.565)],
         [X(1200), Y(26.565)],
       ],
-      amber,
+      green,
       2,
       dash,
     ) +
@@ -283,7 +283,7 @@ function compass() {
     [0, 300, 600, 900, 1200].map((k) => label(X(k), 226, thousands(k), paper, 16)).join('') +
     [0, 15, 30, 45].map((a) => label(64, Y(a) + 6, a + '°', paper, 16)).join('') +
     label(668, 226, t('Maree', 'Tides'), dim, 15) +
-    label(500, 38, t('La diga si insabbia', 'The breakwater silts up'), amber, 16)
+    label(500, 38, t('La diga si insabbia', 'The breakwater silts up'), green, 16)
   );
 }
 const share = (x) => 1 / (1 + Math.exp(((x - 8) ** 2 - (x - 2) ** 2) / 8));
@@ -315,7 +315,7 @@ function slope() {
             X(x) + (x === 3 ? -6 : 46),
             Y(share(x)) + (x === 7 ? 24 : x === 3 ? -8 : 6),
             decimal(share(x).toFixed(3)),
-            amber,
+            green,
             16,
           ),
       )
@@ -389,7 +389,7 @@ function catchOf() {
     crabs
       .map((n, i) => rect(X(0.5795 + 0.004 * i) + 1, Y(n), 16.8, 1.75 * n, faint, dim))
       .join('') +
-    wave((x) => p.q * bell(x, p.a, p.s), amber, 2.4) +
+    wave((x) => p.q * bell(x, p.a, p.s), green, 2.4) +
     wave((x) => (1 - p.q) * bell(x, p.b, p.u), ice, 2.4) +
     wave((x) => height(x, p), paper, 1.6, dash) +
     line(
@@ -401,7 +401,7 @@ function catchOf() {
       1.4,
     ) +
     [0.58, 0.61, 0.64, 0.67, 0.69].map((x) => label(X(x), 230, decimal(x), paper, 16)).join('') +
-    label(215, 92, decimal((100 * p.q).toFixed(1)) + '%', amber, 19) +
+    label(215, 92, decimal((100 * p.q).toFixed(1)) + '%', green, 19) +
     label(585, 92, decimal((100 - 100 * p.q).toFixed(1)) + '%', ice, 19)
   );
 }
@@ -422,7 +422,7 @@ function valley() {
     ) +
     node(X(optimum().q), Y(0), true, 7) +
     printed.map((p) => node(X(p.q), Y(extra(p)), false, 6)).join('') +
-    label(615, 84, 'Pearson, 1894', amber, 17) +
+    label(615, 84, 'Pearson, 1894', green, 17) +
     label(615, 118, t('A turno', 'By turns'), ice, 17) +
     [0.2, 0.3, 0.4, 0.5, 0.6, 0.7]
       .map((q) => label(X(q), 220, Math.round(q * 100) + '%', paper, 16))
@@ -450,8 +450,8 @@ export const shades = {
       'The same four tides projected onto two lines perpendicular to each other.',
     ),
     t(
-      'Le ombre, in ambra, e ciò che si perde, tratteggiato. A 45° resta il 90% della varianza. A −45° le ombre si affollano attorno alla media e ne resta il 10%.',
-      'The shadows, in amber, and what is lost, dashed. At 45° 90% of the variance is left. At −45° the shadows crowd around the mean and 10% is left.',
+      'Le ombre, in verde, e ciò che si perde, tratteggiato. A 45° resta il 90% della varianza. A −45° le ombre si affollano attorno alla media e ne resta il 10%.',
+      'The shadows, in green, and what is lost, dashed. At 45° 90% of the variance is left. At −45° the shadows crowd around the mean and 10% is left.',
     ),
     shadows,
   ),
@@ -494,8 +494,8 @@ export const shades = {
       'Without a brake the length of the weight exceeds 7.9 after twelve tides. With the brake it stays close to one.',
     ),
     t(
-      'La lunghezza del vettore dei pesi, marea dopo marea, con passo 0,05. In azzurro la regola di Oja. In ambra la stessa regola senza il termine che dimentica.',
-      'The length of the weight vector, tide after tide, with step 0.05. In blue Oja’s rule. In amber the same rule without the forgetting term.',
+      'La lunghezza del vettore dei pesi, marea dopo marea, con passo 0,05. In azzurro la regola di Oja. In verde la stessa regola senza il termine che dimentica.',
+      'The length of the weight vector, tide after tide, with step 0.05. In blue Oja’s rule. In green the same rule without the forgetting term.',
     ),
     brake,
   ),
@@ -538,8 +538,8 @@ export const shades = {
       'The extra cost stays below one bit over a thousand crabs for every share of the first group between 30% and 55%.',
     ),
     t(
-      'I bit che si spendono in più, su tutti i mille granchi, fissando la quota del primo gruppo e scegliendo al meglio il resto. In ambra le due soluzioni stampate da Pearson.',
-      'The extra bits spent, over all thousand crabs, when the share of the first group is fixed and the rest chosen as well as possible. In amber the two solutions printed by Pearson.',
+      'I bit che si spendono in più, su tutti i mille granchi, fissando la quota del primo gruppo e scegliendo al meglio il resto. In verde le due soluzioni stampate da Pearson.',
+      'The extra bits spent, over all thousand crabs, when the share of the first group is fixed and the rest chosen as well as possible. In green the two solutions printed by Pearson.',
     ),
     valley,
   ),

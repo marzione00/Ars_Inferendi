@@ -159,8 +159,8 @@ function run(index, { window = 2, activation = 1, pixel = 6 } = {}) {
       'table',
       t('Fai scorrere i due filtri', 'Slide both filters'),
       t(
-        'Muovi il cursore Pixel. In ocra il punto di partenza, in azzurro i due vicini. A destra e in basso, se il vicino manca, riusa il punto di partenza.',
-        'Move the Pixel slider. Ochre marks the starting point and blue marks its two neighbours. At the right and bottom boundaries reuse the starting point when a neighbour is missing.',
+        'Muovi il cursore Pixel. In verde il punto di partenza, in azzurro i due vicini. A destra e in basso, se il vicino manca, riusa il punto di partenza.',
+        'Move the Pixel slider. Green marks the starting point and blue marks its two neighbours. At the right and bottom boundaries reuse the starting point when a neighbour is missing.',
       ),
       scan(source[0], diff, pixel - 1),
       'Δx = ' + fmt(diff[0][pixel - 1]) + ' · Δy = ' + fmt(diff[1][pixel - 1]),
@@ -171,8 +171,8 @@ function run(index, { window = 2, activation = 1, pixel = 6 } = {}) {
       'lens',
       t('Riunisci le sedici risposte', 'Collect the sixteen responses'),
       t(
-        'Ogni filtro usa gli stessi due pesi su tutta la griglia. Un rilievo azzurro vale +1, uno ocra −1. Il piano basso vale zero.',
-        'Each filter uses the same two weights across the grid. A raised blue tile means +1, ochre means −1. Low tiles mean zero.',
+        'Ogni filtro usa gli stessi due pesi su tutta la griglia. Un rilievo azzurro vale +1, uno verde −1. Il piano basso vale zero.',
+        'Each filter uses the same two weights across the grid. A raised blue tile means +1, green means −1. Low tiles mean zero.',
       ),
       maps(diff, ['Δx · [−1, +1]', 'Δy · [−1, +1]ᵀ']),
       stats(d),
@@ -212,8 +212,8 @@ function run(index, { window = 2, activation = 1, pixel = 6 } = {}) {
       'drawers',
       t('Quali originali spiegano la stessa uscita?', 'Which inputs explain the same output?'),
       t(
-        'Ocra per la scelta, azzurro per le alternative indistinguibili. Conta quante hanno un bordo verticale. Cambia la cartolina senza cambiare la rete.',
-        'Ochre marks your choice, blue its indistinguishable alternatives. Count the vertical edges. Change the postcard while holding the network fixed.',
+        'Verde per la scelta, azzurro per le alternative indistinguibili. Conta quante hanno un bordo verticale. Cambia la cartolina senza cambiare la rete.',
+        'Green marks your choice, blue its indistinguishable alternatives. Count the vertical edges. Change the postcard while holding the network fixed.',
       ),
       gallery(index, z.match),
       'X ∣ Z = z ∈ {' +

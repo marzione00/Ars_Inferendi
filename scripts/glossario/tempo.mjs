@@ -20,7 +20,7 @@ import {
   drum,
   dim,
   ice,
-  amber,
+  green,
   legend,
   range,
   num,
@@ -91,7 +91,7 @@ export const cisternWords = {
           w: 32,
           h: 104,
           lsize: 18,
-        }) + tag(360, 50, comma('ρ = 0,6ᵏ'), amber)
+        }) + tag(360, 50, comma('ρ = 0,6ᵏ'), green)
       );
     },
   },
@@ -113,7 +113,7 @@ export const cisternWords = {
         s +
         legend([
           [ice, t('oggi', 'today')],
-          [amber, t('metà di ieri', 'half of yesterday')],
+          [green, t('metà di ieri', 'half of yesterday')],
         ])
       );
     },
@@ -134,7 +134,7 @@ export const cisternWords = {
         w.curve(broken(walk, ...reach), ice, 3) +
         w.mark(0.03, '1') +
         w.mark(0.97, '100') +
-        tag(348, 48, t('cento passi', 'a hundred steps'), amber)
+        tag(348, 48, t('cento passi', 'a hundred steps'), green)
       );
     },
   },
@@ -159,7 +159,7 @@ export const cisternWords = {
               cell: 42,
               size: 19,
             },
-          ) + tag(352, 52, 'xₜ − xₜ₋₁', amber)
+          ) + tag(352, 52, 'xₜ − xₜ₋₁', green)
         : columns(levels, {
             gap: 42,
             w: 26,
@@ -174,8 +174,8 @@ export const cisternWords = {
       return (
         w.s +
         w.curve(broken(pair.levels[0], ...reach), ice, 3) +
-        w.curve(broken(pair.levels[1], ...reach), amber, 3) +
-        tag(142, 52, 'r = ' + num(pair.apparent, 2), amber) +
+        w.curve(broken(pair.levels[1], ...reach), green, 3) +
+        tag(142, 52, 'r = ' + num(pair.apparent, 2), green) +
         tag(342, 52, t('variazioni ', 'changes ') + num(pair.real, 2), ice)
       );
     },
@@ -191,13 +191,13 @@ export const cisternWords = {
       };
       return (
         w.s +
-        w.curve(slow, amber, 3.5) +
+        w.curve(slow, green, 3.5) +
         w.curve((u) => (2 / 3) ** k(u), ice, 3.5) +
         w.mark(0.02, '1') +
         w.mark(0.97, '40') +
         legend(
           [
-            [amber, 'd = ' + num(0.4)],
+            [green, 'd = ' + num(0.4)],
             [ice, t('valvola', 'valve')],
           ],
           390,
@@ -214,10 +214,10 @@ export const cisternWords = {
       return (
         w.s +
         w.curve(broken(water, 0, top), ice, 3.5) +
-        w.segment([0.28, 1 / 1.12], [0.97, 1 / 1.12], amber, 1.6, dashed) +
-        arrow(w.point(0.95, 0.5), w.point(0.95, 0.88), amber, 2.4) +
-        arrow(w.point(0.95, 0.4), w.point(0.95, 0.02), amber, 2.4) +
-        say(w.point(0.86, 0.45)[0], w.point(0.86, 0.45)[1] + 5, grouped(size), amber, 18) +
+        w.segment([0.28, 1 / 1.12], [0.97, 1 / 1.12], green, 1.6, dashed) +
+        arrow(w.point(0.95, 0.5), w.point(0.95, 0.88), green, 2.4) +
+        arrow(w.point(0.95, 0.4), w.point(0.95, 0.02), green, 2.4) +
+        say(w.point(0.86, 0.45)[0], w.point(0.86, 0.45)[1] + 5, grouped(size), green, 18) +
         w.mark(0.03, '1870') +
         w.mark(0.28, '1898') +
         w.mark(0.95, '1970')
@@ -306,7 +306,7 @@ export const chainWords = {
             );
       s += p.wire(
         states.map((q, i) => [X(i), Y[q], 6]),
-        amber,
+        green,
         5,
       );
       for (const q of [0, 1])
@@ -340,12 +340,12 @@ export const chainWords = {
         s.levels
           .map(
             (v, i) =>
-              w.segment([0, V(v)], [1, V(v)], i ? ice : amber, 3.5) +
+              w.segment([0, V(v)], [1, V(v)], i ? ice : green, 3.5) +
               say(
                 w.point(0.92, V(v))[0],
                 w.point(0, V(v))[1] + (i ? 21 : -9),
                 grouped(v),
-                i ? ice : amber,
+                i ? ice : green,
                 17,
               ),
           )
@@ -382,12 +382,12 @@ export const courseWords = {
         draw = (m, v, c, width) => w.curve((u) => bell(X(u), m, Math.sqrt(v)) / 0.5, c, width);
       return (
         w.s +
-        draw(100, 4, amber, k ? 2.2 : 4) +
+        draw(100, 4, green, k ? 2.2 : 4) +
         (k ? draw(103, 1, paper, k === 1 ? 4 : 2.2) : '') +
         (k === 2 ? draw(merged.value, merged.uncertainty, ice, 4) : '') +
         w.mark(U(100), '100') +
         (k ? w.mark(U(103) + 0.02, '103', paper) : '') +
-        tag(130, 52, ['100 ± 2', '103 ± 1', comma('102,4 ± 0,894')][k], [amber, paper, ice][k])
+        tag(130, 52, ['100 ± 2', '103 ± 1', comma('102,4 ± 0,894')][k], [green, paper, ice][k])
       );
     },
   },
@@ -402,9 +402,9 @@ export const courseWords = {
       ) +
       legend([
         [ice, t('lettura', 'reading')],
-        [amber, t('previsione', 'prediction')],
+        [green, t('previsione', 'prediction')],
       ]) +
-      say(140, 258, 'K = P / (P + R)', amber, 20),
+      say(140, 258, 'K = P / (P + R)', green, 20),
   },
   innovazione: {
     art: () => {
@@ -417,13 +417,13 @@ export const courseWords = {
           .map(({ surprise }, i) => {
             const u = 0.07 + 0.123 * i;
             return (
-              w.segment([u, 0.5], [u, V(surprise)], surprise > 0 ? ice : amber, 4) +
-              ball(w.point(u, V(surprise)), 7, surprise > 0 ? ice : amber) +
+              w.segment([u, 0.5], [u, V(surprise)], surprise > 0 ? ice : green, 4) +
+              ball(w.point(u, V(surprise)), 7, surprise > 0 ? ice : green) +
               w.mark(u, String(i + 1), paper)
             );
           })
           .join('') +
-        tag(368, 46, 'y − x', amber)
+        tag(368, 46, 'y − x', green)
       );
     },
   },
@@ -439,7 +439,7 @@ export const courseWords = {
           w: 30,
           h: 104,
           lsize: 18,
-        }) + tag(352, 50, 'K (1 − K)ᵏ', amber)
+        }) + tag(352, 50, 'K (1 − K)ᵏ', green)
       );
     },
   },
@@ -472,7 +472,7 @@ export const courseWords = {
           size: 14,
         }) +
         legend([
-          [amber, t('ponente', 'west')],
+          [green, t('ponente', 'west')],
           [ice, t('levante', 'east')],
         ])
       );

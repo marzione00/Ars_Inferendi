@@ -11,7 +11,7 @@ export const englishPages = {
   <h2>From text to deep networks</h2>
   <p>Each stage of the <a href="#percorso">LLM track</a> has six experiments. Try <a href="gpt/#banco">writing a sentence</a>. The tiny model was trained on Italian text. Compare “il cane del vicino” (the neighbour’s dog) with “i cani del vicino” (the neighbour’s dogs). See what happens to the probabilities of “abbaia” (barks) and “abbaiano” (bark).</p>
   <h2>The labs</h2>
-  <p>The <a href="#laboratori">labs page</a> arranges them by chapter. Each one opens with the section of the book that explains its theory. The amber outline follows the current stage. Select a symbol to jump to it. In the <a href="#rete">neural network</a>, select <strong>Backward</strong> to trace an error back to the first neuron.</p>
+  <p>The <a href="#laboratori">labs page</a> arranges them by chapter. Each one opens with the section of the book that explains its theory. The green outline follows the current stage. Select a symbol to jump to it. In the <a href="#rete">neural network</a>, select <strong>Backward</strong> to trace an error back to the first neuron.</p>
   <ul><li><strong>Step</strong> shows one operation. <strong>Back</strong> restores the preceding state.</li>
   <li><strong>Play</strong> runs the sequence. Adjust the speed, pause or move the slider.</li>
   <li>Change an input and compare the results. <strong>Restart</strong> takes you back to the first step.</li></ul>

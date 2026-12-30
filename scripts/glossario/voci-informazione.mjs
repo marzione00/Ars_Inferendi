@@ -276,8 +276,8 @@ export const beliefs = [
       'The sum of the joint probabilities over all the values of a variable that is not observed. The result is the probability of the other variable alone.',
     ],
     [
-      'Le due righe celesti sono pioggia e asciutto, le colonne con e senza ombrello. La riga dorata contiene le somme 0,24 e 0,76.',
-      'The two blue rows are rain and dry weather, the columns with and without umbrella. The golden row holds the sums 0.24 and 0.76.',
+      'Le due righe celesti sono pioggia e asciutto, le colonne con e senza ombrello. La riga verde contiene le somme 0,24 e 0,76.',
+      'The two blue rows are rain and dry weather, the columns with and without umbrella. The green row holds the sums 0.24 and 0.76.',
     ],
   ],
   [

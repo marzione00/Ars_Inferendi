@@ -72,7 +72,7 @@
             <div><h3>Helion-9</h3><div class="hundred" aria-hidden="true"></div><p>1 rainy day · 99 sunny days</p><output id="rock-cost"></output></div>
           </div>
           <div class="tools pad js" aria-label="Message received" role="group"><button data-weather="rain" aria-pressed="true">It is raining today</button><button data-weather="sun" aria-pressed="false">It is sunny today</button></div>
-          <figcaption id="atlas-text" aria-live="polite">Blue squares represent rain and amber squares sunshine. At Helion-9 only one in a hundred is blue. The squares illustrate probability, without specifying the order of the days.</figcaption>
+          <figcaption id="atlas-text" aria-live="polite">Blue squares represent rain and green squares sunshine. At Helion-9 only one in a hundred is blue. The squares illustrate probability, without specifying the order of the days.</figcaption>
         </figure>
         <p>A Nereide-7 fisherman who had laid his nets out to dry had excellent reasons to care about rain at the harbour and little reason to take an interest in a shower at Helion-9. The clerk at Mneme, who had to find room for every report, had an interest in how often each item of news recurred. His was the problem Shannon had singled out in the study of communication.</p>
         {{trattazione:mneme}}
@@ -145,7 +145,7 @@
           <div class="weight-strip" aria-hidden="true"><div></div><div></div></div>
           <p class="frame js" id="weight-note" role="status"></p>
           <div class="bar tools js"></div>
-          <figcaption>The bar splits the mean into the contribution from rain in blue and sunshine in amber. At Helion-9, rain accounts for 1% of days and about 82% of the entropy. Calculations use unrounded values.</figcaption>
+          <figcaption>The bar splits the mean into the contribution from rain in blue and sunshine in green. At Helion-9, rain accounts for 1% of days and about 82% of the entropy. Calculations use unrounded values.</figcaption>
         </figure>
         {{nota:entropia}}
       </section>
@@ -306,7 +306,7 @@
             <div class="line-meter js" aria-hidden="true"><span id="received-bit"></span></div>
             <div role="status"><div class="row"><span>Mutual information</span><b id="shared-bit">0.531 bits</b></div><div class="row"><span>Residual uncertainty</span><b id="lost-bit">0.469 bits</b></div></div>
           </div>
-          <figcaption>The bar represents the initial bit of uncertainty. Blue measures the average reduction due to the reading and ochre what remains to be determined about the original.</figcaption>
+          <figcaption>The bar represents the initial bit of uncertainty. Blue measures the average reduction due to the reading and green what remains to be determined about the original.</figcaption>
         </figure>
         <p>At the right-hand end of the scale the receiver reverses every digit. A recipient who knows the fault reverses the digits again and recovers a full bit per symbol. Complete loss occurs halfway along the scale, when either received digit is equally likely to have come from a zero or a one. A perfect line, a line that flips with probability one half, and a line that always flips all deliver equal proportions of zeros and ones on average. What distinguishes them is the relation between the two records.</p>
       </section>
@@ -388,7 +388,7 @@
             <div class="tools js"><button id="fit-step" class="primary">Apply</button><button id="fit">Train</button><button id="fit-undo">Undo step</button><span>Updates <b id="pass-count">0</b></span></div>
             <p id="fit-note" class="js"></p>
           </div>
-          <figcaption>Each cost is in bits per day. The bars use the same scale. The first uses the diary. In the second, blue shows the uncertainty of the climate and amber the extra cost of the prediction.</figcaption>
+          <figcaption>Each cost is in bits per day. The bars use the same scale. The first uses the diary. In the second, blue shows the uncertainty of the climate and green the extra cost of the prediction.</figcaption>
         </figure>
         <h3>The risk of learning too much from ten days</h3>
         <p>In the short Helion-9 diary with one rainy day in ten, rain is ten times as frequent as its underlying probability. Start the model at precisely 1%, the correct forecast. Its first update raises the estimate. The cost on the diary falls while the expected cost on new days from the same climate rises.</p>

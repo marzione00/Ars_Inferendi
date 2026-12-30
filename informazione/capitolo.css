@@ -11,14 +11,14 @@
 }
 :root:not(.ready) .hundred {
   height: 20px;
-  background: linear-gradient(to right, var(--cyan) 50%, var(--gold) 50%);
+  background: linear-gradient(to right, var(--cyan) 50%, var(--accent) 50%);
 }
 :root:not(.ready) .atlas > div + div .hundred {
-  background: linear-gradient(to right, var(--cyan) 1%, var(--gold) 1%);
+  background: linear-gradient(to right, var(--cyan) 1%, var(--accent) 1%);
 }
 :root:not(.ready) .tape {
   min-height: 12px;
-  background: var(--gold);
+  background: var(--accent);
 }
 :root:not(.ready) .encoded {
   width: 3.3333%;
@@ -71,7 +71,7 @@
 }
 .cover h1 em {
   font-style: normal;
-  color: var(--gold);
+  color: var(--accent);
   text-shadow: 0 0 34px var(--glow);
 }
 .cover .lead {
@@ -112,7 +112,7 @@
 }
 .clima strong {
   display: block;
-  color: var(--gold);
+  color: var(--accent);
   font: 600 1.28rem/1.35 var(--title);
 }
 .clima div:first-child strong,
@@ -120,7 +120,7 @@
   color: var(--cyan);
 }
 .clima div:last-child b {
-  color: var(--gold);
+  color: var(--accent);
 }
 .reading-grid {
   display: grid;
@@ -146,7 +146,7 @@
 .index summary,
 .prefs label {
   font: 600 1.08rem/1.3 var(--title);
-  color: var(--gold);
+  color: var(--accent);
   padding: 13px 15px;
   display: block;
 }
@@ -171,12 +171,12 @@
   border-left: 3px solid transparent;
 }
 .index a:hover {
-  color: var(--gold);
+  color: var(--accent);
 }
 .index [aria-current] {
-  background: var(--gold-bg);
-  border-color: var(--gold);
-  color: var(--gold);
+  background: var(--accent-bg);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 .prefs {
   border-top: 1px solid var(--line-2);
@@ -237,7 +237,7 @@ article details {
   margin: 22px 0;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-left: 3px solid var(--gold);
+  border-left: 3px solid var(--accent);
   font-size: 1.04rem;
 }
 article details[data-depth='3'] {
@@ -393,7 +393,7 @@ article .eq {
   color: var(--cyan);
 }
 .dry {
-  color: var(--gold);
+  color: var(--accent);
 }
 .hundred i.chosen {
   opacity: 1;
@@ -431,8 +431,8 @@ article .eq {
   color: var(--muted);
 }
 .shelves .keep {
-  color: var(--gold);
-  background: var(--gold-bg);
+  color: var(--accent);
+  background: var(--accent-bg);
   border-color: var(--edge);
 }
 .shelves .now .keep {
@@ -468,7 +468,7 @@ article .eq {
   color: var(--cyan);
 }
 .panel tbody tr:last-child th {
-  color: var(--gold);
+  color: var(--accent);
 }
 .panel td {
   font: 500 1rem/1.5 var(--mono);
@@ -497,7 +497,7 @@ article .eq {
 }
 .weight-strip div + div,
 .meter div + div {
-  background: var(--gold);
+  background: var(--accent);
 }
 .gridpaper svg {
   display: block;
@@ -527,12 +527,12 @@ article .eq {
   stroke-linecap: round;
 }
 .guide {
-  stroke: var(--gold);
+  stroke: var(--accent);
   stroke-dasharray: 5 4;
   stroke-width: 1.8;
 }
 .marker {
-  fill: var(--gold);
+  fill: var(--accent);
   stroke: var(--deep);
   stroke-width: 1.6;
 }
@@ -558,7 +558,7 @@ article .eq {
 }
 .metrics div:nth-child(2) strong,
 .keys span + span b {
-  color: var(--gold);
+  color: var(--accent);
 }
 .keys {
   padding-bottom: 0;
@@ -596,8 +596,8 @@ article .eq {
   margin-top: 7px;
 }
 .tape .prefix {
-  color: var(--on-gold);
-  background: var(--gold);
+  color: var(--on-accent);
+  background: var(--accent);
 }
 .cost-row {
   margin-top: 10px;
@@ -624,7 +624,7 @@ article li {
 }
 article li::marker {
   font-weight: 600;
-  color: var(--gold);
+  color: var(--accent);
 }
 /* La teoria in breve. Nome e formula sulla stessa riga, la definizione sotto. */
 /* La trattazione teorica: testo continuo, formule numerate, enunciati e dimostrazioni. */
@@ -709,7 +709,7 @@ math {
 }
 .statement.example {
   border-color: var(--line);
-  border-left-color: var(--gold);
+  border-left-color: var(--accent);
 }
 .statement h4 {
   margin: 0 0 8px;
@@ -717,7 +717,7 @@ math {
   font: 600 1.06rem/1.4 var(--title);
 }
 .statement.example h4 {
-  color: var(--gold);
+  color: var(--accent);
 }
 .statement h4 span {
   color: var(--bright);
@@ -1223,8 +1223,8 @@ math {
     opacity: 1;
   }
   .shelves .future .keep {
-    color: var(--gold);
-    background: var(--gold-bg);
+    color: var(--accent);
+    background: var(--accent-bg);
   }
   .shelves .future span:not(.keep) {
     color: var(--muted);
@@ -1282,7 +1282,7 @@ article figure.woodcut {
 .woodcut figcaption strong {
   font-family: var(--mono);
   font-size: 0.91em;
-  color: var(--gold);
+  color: var(--accent);
   margin-right: 0.5rem;
   white-space: nowrap;
 }
@@ -1314,8 +1314,8 @@ article figure.woodcut {
   padding: 0;
   width: 100%;
   aspect-ratio: 1;
-  background: var(--gold-bg);
-  color: var(--gold);
+  background: var(--accent-bg);
+  color: var(--accent);
   border: 1px solid currentColor;
   border-radius: 50%;
   box-shadow:
@@ -1348,7 +1348,7 @@ article figure.woodcut {
 .line-meter {
   height: 18px;
   border: 1px solid var(--line-2);
-  background: var(--gold);
+  background: var(--accent);
   margin: 0.8rem 0;
 }
 #received-bit {
@@ -1360,7 +1360,7 @@ article figure.woodcut {
   color: var(--cyan);
 }
 #lost-bit {
-  color: var(--gold);
+  color: var(--accent);
 }
 @media (prefers-reduced-motion: no-preference) {
   .line-meter span {
@@ -1401,8 +1401,8 @@ article figure.woodcut {
   border: 1px solid currentColor;
 }
 .archive-month span:nth-child(n + 13) {
-  color: var(--gold);
-  background: var(--gold-bg);
+  color: var(--accent);
+  background: var(--accent-bg);
 }
 .archive-month::before {
   content: '';

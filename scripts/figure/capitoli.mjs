@@ -1,12 +1,12 @@
 import {
   plane,
   ice,
-  amber,
+  green,
   paper,
   ink,
-  copper,
+  fern,
   sea,
-  bronze,
+  moss,
   dim,
   t,
   line,
@@ -36,7 +36,7 @@ function beacon() {
           [149, 72],
           [189, 49 + i * 23],
         ],
-        amber,
+        green,
       ),
     ) +
     tape(209, 124, Array.from('010101010101'), 39, (i) => i % 2) +
@@ -72,11 +72,11 @@ function repetition() {
               );
             })
             .join('') +
-          label(x, 206, a.join(' '), j === 2 ? amber : ice, 22) +
+          label(x, 206, a.join(' '), j === 2 ? green : ice, 22) +
           (j < 3 ? link(x + 70, x + 110, 115) : '')
         );
       })
-      .join('') + label(454, 36, t('Inversione', 'Flip'), amber, 19)
+      .join('') + label(454, 36, t('Inversione', 'Flip'), green, 19)
   );
 }
 function mask() {
@@ -85,7 +85,7 @@ function mask() {
     .map((w, i) => {
       const y = 70 + i * 43;
       return (
-        label(143, y + 7, w, i === 3 ? amber : paper) +
+        label(143, y + 7, w, i === 3 ? green : paper) +
         repeat(4, (j) => {
           const x = 239 + j * 114;
           return (
@@ -95,8 +95,8 @@ function mask() {
               y - 17,
               96,
               34,
-              j > i ? ink : i === 3 ? bronze : sea,
-              j > i ? dim : i === 3 ? amber : ice,
+              j > i ? ink : i === 3 ? moss : sea,
+              j > i ? dim : i === 3 ? green : ice,
             ) +
             (j > i ? label(x + 48, y + 7, '×', dim) : node(x + 48, y, i !== 3, 6))
           );
@@ -118,7 +118,7 @@ function targets() {
             [x, 91],
             [x, 147],
           ],
-          copper,
+          fern,
           2,
         ) +
         line(
@@ -127,7 +127,7 @@ function targets() {
             [x, 147],
             [x + 5, 141],
           ],
-          amber,
+          green,
           2,
         )
       );
@@ -139,7 +139,7 @@ function storage() {
   return (
     p.base(118, 95) +
     repeat(5, (i) => p.box(-40, -35, i * 13, 82, 70, 10, 'brass')) +
-    label(359, 232, 'W', amber, 23) +
+    label(359, 232, 'W', green, 23) +
     [2, 6]
       .map((n, i) => {
         const x = 119 + i * 481,

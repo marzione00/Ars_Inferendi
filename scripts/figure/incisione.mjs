@@ -4,20 +4,20 @@ import {
   line,
   oval,
   repeat,
-  copper,
+  fern,
   ice,
-  amber,
+  green,
   paper,
   ink,
 } from '../../assets/solidi.js';
 import { localize as t } from '../../assets/i18n/locale.js';
-export { plane, text, line, oval, repeat, ice, amber, paper, ink, copper, t };
-export const sea = '#214047',
-  bronze = '#563f21',
-  dim = '#907447';
+export { plane, text, line, oval, repeat, ice, green, paper, ink, fern, t };
+export const sea = '#233e51',
+  moss = '#304c35',
+  dim = '#5d8464';
 export const label = (x, y, s, color = paper, size = 21) =>
   text(x, y, s, color, size, 'font-weight="600"');
-export const link = (x, end, y = 115, c = copper) =>
+export const link = (x, end, y = 115, c = fern) =>
   line(
     [
       [x, y],
@@ -36,8 +36,8 @@ export const link = (x, end, y = 115, c = copper) =>
     2,
   );
 export const node = (x, y, on = true, r = 7) =>
-  oval(x, y, r, r, on ? sea : bronze, on ? ice : amber, 1.8);
-export const rect = (x, y, w, h, fill = ink, stroke = copper) =>
+  oval(x, y, r, r, on ? sea : moss, on ? ice : green, 1.8);
+export const rect = (x, y, w, h, fill = ink, stroke = fern) =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="${fill}" stroke="${stroke}" stroke-width="1.25"/>`;
 export function scale(x, y, length, steps = 10) {
   return (
@@ -65,9 +65,9 @@ export function tape(x, y, values, w = 44, active = () => false) {
   return values
     .map((value, i) => {
       const a = x + w * i,
-        c = active(i) ? amber : ice;
+        c = active(i) ? green : ice;
       return (
-        rect(a, y, w - 3, 46, active(i) ? bronze : sea, c) +
+        rect(a, y, w - 3, 46, active(i) ? moss : sea, c) +
         label(a + (w - 3) / 2, y + 31, value, c, 21)
       );
     })
@@ -77,7 +77,7 @@ export function wheel(p, x, y, z, r, needle) {
   const a = needle * Math.PI * 2;
   return (
     p.disc(x, y, z, r, 10, 'brass') +
-    p.ring(x, y, z + 10, r * 0.89, ink, copper) +
+    p.ring(x, y, z + 10, r * 0.89, ink, fern) +
     repeat(16, (i) => {
       const k = (Math.PI * i) / 8;
       return p.wire(
@@ -110,9 +110,9 @@ export function figure(alt, caption, art) {
 export function envelope(title, body) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="720" height="250" viewBox="0 0 720 250" stroke-linejoin="round" stroke-linecap="round" font-family="Georgia,serif">
 <title>${title}</title>
-<defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#ad8e56" stroke-opacity=".105"/></pattern></defs>
+<defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#71a17a" stroke-opacity=".105"/></pattern></defs>
 <rect width="720" height="250" fill="#100f0c"/><rect width="720" height="250" fill="url(#grid)"/>
-${[0, 1, 2, 3].map((i) => `<path d="M0 16V0H16M4 4H7" transform="translate(${i % 2 ? 709 : 11} ${i > 1 ? 239 : 11}) scale(${i % 2 ? -1 : 1} ${i > 1 ? -1 : 1})" stroke="#866931" stroke-width="1.4" fill="none"/>`).join('')}
+${[0, 1, 2, 3].map((i) => `<path d="M0 16V0H16M4 4H7" transform="translate(${i % 2 ? 709 : 11} ${i > 1 ? 239 : 11}) scale(${i % 2 ? -1 : 1} ${i > 1 ? -1 : 1})" stroke="#4c7b56" stroke-width="1.4" fill="none"/>`).join('')}
 ${body}
 </svg>\n`;
 }

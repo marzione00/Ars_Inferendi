@@ -193,8 +193,8 @@ export const copy = {
     'The two distributions almost coincide.',
   ),
   theGoldPartIsTheInevitable: localize(
-    'La parte ambra è l’incertezza delle dieci schede. La parte azzurra è il costo aggiunto dalla previsione. ',
-    'The amber part is the uncertainty of the ten cards. The blue part is the cost added by the prediction. ',
+    'La parte verde è l’incertezza delle dieci schede. La parte azzurra è il costo aggiunto dalla previsione. ',
+    'The green part is the uncertainty of the ten cards. The blue part is the cost added by the prediction. ',
   ),
   theInitialPrediction: localize('La previsione iniziale', 'The initial prediction'),
   updates: localize(' aggiornamenti', ' updates'),

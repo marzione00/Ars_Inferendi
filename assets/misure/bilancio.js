@@ -23,8 +23,8 @@ function budget(b, { length = 60000 } = {}) {
       'chip',
       t('Quanto occupa il dizionario finale?', 'How large is the output dictionary?'),
       t(
-        'Trasmettiamo la matrice finale una volta sola. Sostituiamo i pesi con interi e una scala comune da 32 bit. Qui vedi i primi 32 codici, in ocra quelli negativi.',
-        'Send the final matrix once. Replace its weights with integers and a shared 32-bit scale. These are the first 32 codes, with negative values in ochre.',
+        'Trasmettiamo la matrice finale una volta sola. Sostituiamo i pesi con interi e una scala comune da 32 bit. Qui vedi i primi 32 codici, in verde quelli negativi.',
+        'Send the final matrix once. Replace its weights with integers and a shared 32-bit scale. These are the first 32 codes, with negative values in green.',
       ),
       text(260, 30, 'U · 32 × 26') +
         tile(reduced.codes.slice(0, 32)) +

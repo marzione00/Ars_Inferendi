@@ -52,8 +52,8 @@ export const transformers = [
       'Independent readings carried out in parallel on the same sequence, each with its own tables. Their outputs are set side by side and a last table recombines them.',
     ],
     [
-      'I pesi delle due teste nel primo blocco della macchina del faro. In oro quelli superiori a un mezzo.',
-      'The weights of the two heads in the first block of the lighthouse machine. In gold those above a half.',
+      'I pesi delle due teste nel primo blocco della macchina del faro. In verde quelli superiori a un mezzo.',
+      'The weights of the two heads in the first block of the lighthouse machine. In green those above a half.',
     ],
   ],
   [

@@ -196,8 +196,8 @@ export const copy = {
   initialWeightsBatch: localize('Pesi iniziali · gruppo', 'Initial weights · batch'),
   input: localize('Ingresso', 'Input'),
   intensityRelativeToTheMaximumOf: localize(
-    ' Intensità relativa al massimo della riga, ambra per il segno negativo.',
-    ' Intensity relative to the maximum of the row, amber for the negative sign.',
+    ' Intensità relativa al massimo della riga, verde per il segno negativo.',
+    ' Intensity relative to the maximum of the row, green for the negative sign.',
   ),
   itHitsTheCoordinatesAndDivides: localize(
     'Centra le coordinate e dividile per la radice della varianza più ε.',
@@ -288,8 +288,8 @@ export const copy = {
   trigram: localize('Trigramma ', 'Trigram '),
   trigram2: localize('Trigramma', 'Trigram'),
   upTheEntrancesBlueTokenAre: localize(
-    'In alto la frase, in azzurro le parole leggibili. In basso, in ambra, la parola da prevedere, un posto più avanti.',
-    'Above, the sentence, with the readable words in blue. Below, in amber, the word to be predicted, one place further on.',
+    'In alto la frase, in azzurro le parole leggibili. In basso, in verde, la parola da prevedere, un posto più avanti.',
+    'Above, the sentence, with the readable words in blue. Below, in green, the word to be predicted, one place further on.',
   ),
   validation: localize(' · controllo ', ' · checking '),
   validation2: localize('Controllo', 'Checking'),
@@ -305,9 +305,9 @@ export const copy = {
   ),
   trainingCurves: localize(
     (count) =>
-      `Si corregge una copia dei pesi. In ambra il costo su ${count === 1 ? 'una frase' : count + ' frasi'} di addestramento, in azzurro quello sulle quattro frasi di controllo.`,
+      `Si corregge una copia dei pesi. In verde il costo su ${count === 1 ? 'una frase' : count + ' frasi'} di addestramento, in azzurro quello sulle quattro frasi di controllo.`,
     (count) =>
-      `A copy of the weights is corrected. Amber gives the cost on ${count === 1 ? 'one training sentence' : count + ' training sentences'}, blue that on the four sentences for checking.`,
+      `A copy of the weights is corrected. Green gives the cost on ${count === 1 ? 'one training sentence' : count + ' training sentences'}, blue that on the four sentences for checking.`,
   ),
   withStartToken: localize('Con inizio · ', 'With start token · '),
   write: localize('Scrivi «', 'Write “'),

@@ -1,11 +1,11 @@
 import {
   plane,
   ice,
-  amber,
+  green,
   paper,
   ink,
   sea,
-  bronze,
+  moss,
   dim,
   t,
   line,
@@ -31,7 +31,7 @@ function station(x, writer) {
       return (
         p.disc(a, -11, 7, 19, 6, 'brass') +
         p.disc(a, -11, 13, 16, 40, 'teal') +
-        repeat(9, (j) => p.ring(a, -11, 15 + j * 4, 16, 'none', '#50848b', 0.95)) +
+        repeat(9, (j) => p.ring(a, -11, 15 + j * 4, 16, 'none', '#54809f', 0.95)) +
         p.disc(a, -11, 53, 19, 6, 'brass') +
         p.disc(a, -11, 59, 9, 10, 'dark')
       );
@@ -91,7 +91,7 @@ function telegraph() {
       2.4,
     ) +
     scale(265, 134, 190, 20) +
-    repeat(5, (i) => label(284 + 38 * i, 164, word[i], amber, 20)) +
+    repeat(5, (i) => label(284 + 38 * i, 164, word[i], green, 20)) +
     label(132, 222, t('Trasmissione', 'Sender')) +
     label(360, 222, t('Segnale', 'Signal')) +
     label(587, 222, t('Ricezione', 'Receiver'))
@@ -115,7 +115,7 @@ function groups() {
             j < n ? 'cyan' : 'dark',
           ),
         ) +
-        label(x, 33, i + ' bit', amber) +
+        label(x, 33, i + ' bit', green) +
         label(x, 219, n + ' / 8', ice) +
         (i !== 3 ? link(x + 69, x + 102, 91) : '')
       );
@@ -137,11 +137,11 @@ function surprise() {
         label(...p.at(x, 0, h + 26), i + 1, ice, 20)
       );
     }) +
-    label(103, 46, '−log₂ p', amber, 23) +
+    label(103, 46, '−log₂ p', green, 23) +
     label(566, 75, 'p → p / 2', paper) +
     label(566, 108, '+1 bit', ice, 24) +
     label(122, 231, t('Probabilità', 'Probability'), paper, 18) +
-    repeat(6, (i) => label(274 + i * 65, 231, '1/' + 2 ** (i + 1), amber, 19))
+    repeat(6, (i) => label(274 + i * 65, 231, '1/' + 2 ** (i + 1), green, 19))
   );
 }
 function balance() {
@@ -155,7 +155,7 @@ function balance() {
           label(x, 44, 'p = ' + fmt(p), paper) +
           rect(x - 83, 69, 166, 45, ink, dim) +
           rect(x - 83, 69, 166 * ratio, 45, sea, ice) +
-          rect(x - 83 + 166 * ratio, 69, 166 * (1 - p) * bits(1 - p), 45, bronze, amber) +
+          rect(x - 83 + 166 * ratio, 69, 166 * (1 - p) * bits(1 - p), 45, moss, green) +
           scale(x - 83, 131, 166) +
           label(x, 168, fmt(binaryEntropy(p), 3) + ' bit', ice, 23)
         );
@@ -200,7 +200,7 @@ function calendar() {
             x + 119,
             205,
             (wet ? '1 + 30' : '0') + '   →   ' + code.length + ' bit',
-            wet ? ice : amber,
+            wet ? ice : green,
             22,
           )
         );
@@ -238,10 +238,10 @@ function cost() {
             [x, 180 - 1.17 * loss(1)],
             [x + 280, 180 - 1.17 * loss(100)],
           ],
-          i ? ice : amber,
+          i ? ice : green,
           3,
         ) +
-        label(x + 143, 214, fmt(loss(100), 2) + ' bit', i ? ice : amber, 22) +
+        label(x + 143, 214, fmt(loss(100), 2) + ' bit', i ? ice : green, 22) +
         label(x, 200, '1', paper, 15) +
         label(x + 280, 200, '100', paper, 15)
       );
@@ -264,7 +264,7 @@ function adjustment() {
         );
       })
       .join('') +
-    label(360, 88, '∂L/∂w', amber, 23) +
+    label(360, 88, '∂L/∂w', green, 23) +
     link(281, 439, 119) +
     label(360, 158, fmt(state.grad), ice, 23)
   );
@@ -276,8 +276,8 @@ function typecase() {
       const p = plane(88 + 135 * i, 127, 0.83);
       return (
         p.box(-52, -29, 0, 104, 58, 22, i === 4 ? 'brass' : 'teal') +
-        p.mark(0, 0, 23, cases[i], i === 4 ? amber : paper, 24, 'top') +
-        label(88 + 135 * i, 193, i === 4 ? 'x₅' : 'x' + '₁₂₃₄'[i], i === 4 ? amber : ice, 20)
+        p.mark(0, 0, 23, cases[i], i === 4 ? green : paper, 24, 'top') +
+        label(88 + 135 * i, 193, i === 4 ? 'x₅' : 'x' + '₁₂₃₄'[i], i === 4 ? green : ice, 20)
       );
     }) +
     line(
@@ -333,8 +333,8 @@ export const first = {
       'Binary entropy for rain probabilities of 50, 10 and 1 per cent.',
     ),
     t(
-      'Contributi alla sorpresa media della pioggia, in azzurro, e del sole, in ocra. A Helion-9 la rarità della pioggia ne riduce il peso nella media.',
-      'Rain contributes the blue portion of mean surprise and sunshine the ochre portion. Rare rainfall carries little weight in the average at Helion-9.',
+      'Contributi alla sorpresa media della pioggia, in azzurro, e del sole, in verde. A Helion-9 la rarità della pioggia ne riduce il peso nella media.',
+      'Rain contributes the blue portion of mean surprise and sunshine the green portion. Rare rainfall carries little weight in the average at Helion-9.',
     ),
     balance,
   ),

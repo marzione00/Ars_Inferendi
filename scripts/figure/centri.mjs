@@ -1,12 +1,12 @@
 // Figure di «strutture». Guadagni, medie e costi si ricavano dagli stessi due fasci del testo.
 import {
   ice,
-  amber,
+  green,
   paper,
   ink,
-  copper,
+  fern,
   sea,
-  bronze,
+  moss,
   dim,
   t,
   line,
@@ -26,7 +26,7 @@ const gain = (s, n) =>
   entropy(s) - (n * entropy(s.slice(0, n)) + (s.length - n) * entropy(s.slice(n))) / s.length;
 const mean = (a) => a.reduce((s, x) => s + x, 0) / a.length;
 const spread = (a) => a.reduce((s, x) => s + (x - mean(a)) ** 2, 0);
-const tint = (c) => (c === 'H' ? [bronze, amber] : [sea, ice]);
+const tint = (c) => (c === 'H' ? [moss, green] : [sea, ice]);
 
 function card(x, y, c, value, w = 40, h = 44) {
   const [fill, edge] = tint(c);
@@ -66,7 +66,7 @@ function thermometer(X, y, groups, centres, border) {
     centres
       .map((c, i) => {
         const x = X(c),
-          e = i ? ice : amber;
+          e = i ? ice : green;
         return `<path d="M${x} ${y + 12}l8 14h-16Z" fill="${ink}" stroke="${e}" stroke-width="2"/>`;
       })
       .join('')
@@ -95,7 +95,7 @@ function levels() {
             dim,
             1,
             dash,
-          ) + label(X(0) - 36, Y(v) + 6, ['00', '01', '10', '11'][i], amber, 18),
+          ) + label(X(0) - 36, Y(v) + 6, ['00', '01', '10', '11'][i], green, 18),
       )
       .join('') +
     repeat(count, (i) => {
@@ -116,7 +116,7 @@ function levels() {
             [X(x) - 9, Y(c)],
             [X(x) + 9, Y(c)],
           ],
-          amber,
+          green,
           3,
         )
       );
@@ -170,7 +170,7 @@ function gains() {
               [76, Y(g)],
               [604, Y(g)],
             ],
-            g ? '#4a3b22' : dim,
+            g ? '#2e4432' : dim,
             1.2,
             g ? dash : '',
           ) + label(48, Y(g) + 6, decimal(g), paper, 17),
@@ -180,8 +180,8 @@ function gains() {
       const g = gain(names, i + 1),
         top = g > 0.5;
       return (
-        rect(X(i + 4) - 21, Y(g), 42, Y(0) - Y(g), top ? bronze : sea, top ? amber : ice) +
-        label(X(i + 4), Y(g) - 9, decimal(g.toFixed(3)), top ? amber : ice, 17) +
+        rect(X(i + 4) - 21, Y(g), 42, Y(0) - Y(g), top ? moss : sea, top ? green : ice) +
+        label(X(i + 4), Y(g) - 9, decimal(g.toFixed(3)), top ? green : ice, 17) +
         label(X(i + 4), 225, i + 4, paper, 18)
       );
     }) +
@@ -193,9 +193,9 @@ function gains() {
 // Le tre domande e le quattro foglie del primo fascio.
 function tree() {
   const question = (x, y, v) =>
-    rect(x - 37, y - 19, 74, 38, ink, copper) + label(x, y + 7, '≤ ' + v, paper, 20);
+    rect(x - 37, y - 19, 74, 38, ink, fern) + label(x, y + 7, '≤ ' + v, paper, 20);
   const branch = (a, b, word) =>
-    line([a, b], copper, 1.6) +
+    line([a, b], fern, 1.6) +
     label((a[0] + b[0]) / 2 + (b[0] < a[0] ? -18 : 18), (a[1] + b[1]) / 2 - 3, word, dim, 16);
   const leaf = (x, y, s, first) =>
     [...s].map((c, i) => card(x + (i - (s.length - 1) / 2) * 34, y, c, first + i, 30, 32)).join('');
@@ -215,7 +215,7 @@ function tree() {
     leaf(592, 173, 'NNN', 9) +
     leaf(290, 219, 'N', 7) +
     leaf(430, 219, 'H', 8) +
-    label(96, 200, 'Helion-9', amber, 19) +
+    label(96, 200, 'Helion-9', green, 19) +
     label(96, 226, 'Nereide-7', ice, 19)
   );
 }
@@ -245,8 +245,8 @@ function chance() {
       .map(([g, k], i) => {
         const reached = g > 0.548;
         return (
-          rect(X(i) - 24, Y(k), 48, Y(0) - Y(k), reached ? bronze : sea, reached ? amber : ice) +
-          label(X(i), Y(k) - 9, k, reached ? amber : ice, 19) +
+          rect(X(i) - 24, Y(k), 48, Y(0) - Y(k), reached ? moss : sea, reached ? green : ice) +
+          label(X(i), Y(k) - 9, k, reached ? green : ice, 19) +
           label(X(i), 223, decimal(+g), paper, 18)
         );
       })
@@ -274,7 +274,7 @@ function pairs() {
         [377, 22],
         [377, 180],
       ],
-      copper,
+      fern,
       1.4,
       dash,
     ) +
@@ -283,7 +283,7 @@ function pairs() {
         [250, 101],
         [504, 101],
       ],
-      copper,
+      fern,
       1.4,
       dash,
     ) +
@@ -320,7 +320,7 @@ function parabola() {
         [104, Y(2)],
         [624, Y(2)],
       ],
-      '#5c4a28',
+      '#38553e',
       1.2,
       dash,
     ) +
@@ -383,7 +383,7 @@ function stable() {
         return (
           thermometer(X, y, g, centres, (centres[0] + centres[1]) / 2) +
           centres
-            .map((c, i) => label(X(c), y + 47, decimal(+c.toFixed(2)), i ? ice : amber, 17))
+            .map((c, i) => label(X(c), y + 47, decimal(+c.toFixed(2)), i ? ice : green, 17))
             .join('') +
           label(624, y + 7, decimal(+total(g).toFixed(2)), j ? rust : paper, 21)
         );
@@ -427,7 +427,7 @@ function staircase() {
     [0, 1, 2].map((v) => label(X(v), 224, v, paper, 18)).join('') +
     line(
       points.map(([b, v]) => [X(b), Y(v)]),
-      copper,
+      fern,
       1.6,
       dash,
     ) +
@@ -435,7 +435,7 @@ function staircase() {
       .map(
         ([b, v], i) =>
           node(X(b), Y(v), i !== 2, 7) +
-          label(X(b) + (i ? 5 : 20), Y(v) + (i ? -16 : 7), i + 1, i === 2 ? amber : ice, 19),
+          label(X(b) + (i ? 5 : 20), Y(v) + (i ? -16 : 7), i + 1, i === 2 ? green : ice, 19),
       )
       .join('') +
     label(664, 224, t('Cifre', 'Digits'), dim, 17)
@@ -449,8 +449,8 @@ export const centres = {
       'A continuous curve beside its values brought to four levels, each denoted by two digits.',
     ),
     t(
-      'Un segnale e la copia che ne riceve chi dispone di quattro livelli. I trattini ambra sono i valori ricomposti. I segmenti rossi sono gli errori, che Lloyd voleva rendere in media più piccoli.',
-      'A signal and the copy received by someone with four levels available. The amber dashes are the reconstructed values. The red segments are the errors, which Lloyd wished to make as small as possible on average.',
+      'Un segnale e la copia che ne riceve chi dispone di quattro livelli. I trattini verdi sono i valori ricomposti. I segmenti rossi sono gli errori, che Lloyd voleva rendere in media più piccoli.',
+      'A signal and the copy received by someone with four levels available. The green dashes are the reconstructed values. The red segments are the errors, which Lloyd wished to make as small as possible on average.',
     ),
     levels,
   ),
@@ -460,8 +460,8 @@ export const centres = {
       'The same bundle divided at six, seven and eight notches. The parts hold 3 · 0 and 1 · 4, 3 · 1 and 1 · 3, 4 · 1 and 0 · 3 cards.',
     ),
     t(
-      'Tre soglie per lo stesso fascio. Le schede ambra vengono da Helion-9, le azzurre da Nereide-7. A destra, per la parte bassa e per la parte alta, il numero delle une e delle altre.',
-      'Three thresholds for the same bundle. The amber cards come from Helion-9, the blue ones from Nereide-7. On the right, for the lower part and the upper part, the number of each.',
+      'Tre soglie per lo stesso fascio. Le schede verdi vengono da Helion-9, le azzurre da Nereide-7. A destra, per la parte bassa e per la parte alta, il numero delle une e delle altre.',
+      'Three thresholds for the same bundle. The green cards come from Helion-9, the blue ones from Nereide-7. On the right, for the lower part and the upper part, the number of each.',
     ),
     thresholds,
   ),
@@ -493,8 +493,8 @@ export const centres = {
       'The gain of the best threshold for the seventy arrangements of the names. In sixteen cases it reaches at least 0.549 bits.',
     ),
     t(
-      'Le settanta disposizioni dei nomi secondo il guadagno della soglia migliore. Sopra ogni colonna, quante sono. Le colonne ambra raggiungono il guadagno trovato dal contabile.',
-      'The seventy arrangements of the names according to the gain of the best threshold. Above each column, how many there are. The amber columns reach the gain found by the clerk.',
+      'Le settanta disposizioni dei nomi secondo il guadagno della soglia migliore. Sopra ogni colonna, quante sono. Le colonne verdi raggiungono il guadagno trovato dal contabile.',
+      'The seventy arrangements of the names according to the gain of the best threshold. Above each column, how many there are. The green columns reach the gain found by the clerk.',
     ),
     chance,
   ),
@@ -548,8 +548,8 @@ export const centres = {
       'The sum of squares falls from 70.83 to zero while the digits per card rise from zero to 2.585.',
     ),
     t(
-      'Il costo di una copia più fedele. Accanto a ogni punto, il numero dei centri. In ascissa le cifre per scheda, in ordinata la somma dei quadrati, su una scala che dilata i valori piccoli. Il punto ambra è quello scelto dal direttore.',
-      'The cost of a more faithful copy. Beside each point, the number of centres. Horizontally the digits per card, vertically the sum of squares, on a scale that stretches the small values. The amber point is the one the director chose.',
+      'Il costo di una copia più fedele. Accanto a ogni punto, il numero dei centri. In ascissa le cifre per scheda, in ordinata la somma dei quadrati, su una scala che dilata i valori piccoli. Il punto verde è quello scelto dal direttore.',
+      'The cost of a more faithful copy. Beside each point, the number of centres. Horizontally the digits per card, vertically the sum of squares, on a scale that stretches the small values. The green point is the one the director chose.',
     ),
     staircase,
   ),

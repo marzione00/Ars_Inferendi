@@ -2,7 +2,7 @@
 import { evolve, acquired } from '../../assets/atlante/popolazione.js';
 import {
   ice,
-  amber,
+  green,
   paper,
   dim,
   t,
@@ -41,8 +41,8 @@ function tapes() {
         range(12, (r) =>
           range(24, (c) =>
             (words[r * 2 + (c >> 5)] >>> c) & 1
-              ? rect(x + 6.2 * c, 30 + 13.5 * r, 5.2, 11.5, '#6fb5bf', '#6fb5bf')
-              : rect(x + 6.2 * c, 30 + 13.5 * r, 5.2, 11.5, '#1b1a15', '#3b3223'),
+              ? rect(x + 6.2 * c, 30 + 13.5 * r, 5.2, 11.5, '#74afd9', '#74afd9')
+              : rect(x + 6.2 * c, 30 + 13.5 * r, 5.2, 11.5, '#1b1a15', '#2a372c'),
           ).join(''),
         ).join('') +
         label(
@@ -70,10 +70,10 @@ function three() {
     axes(110, 200, 470, 186) +
     wave((o) => o.mean / 1000, paper) +
     wave((o) => Math.max(0, o.bits / 1000), ice) +
-    wave((o) => o.entropy / 1000, amber) +
+    wave((o) => o.entropy / 1000, green) +
     label(646, Y(1) + 6, t('Merito', 'Fitness'), paper, 17) +
     label(646, Y(0.82), t('Bit acquisiti', 'Bits acquired'), ice, 17) +
-    label(646, Y(0.04), t('Varietà', 'Variety'), amber, 17) +
+    label(646, Y(0.04), t('Varietà', 'Variety'), green, 17) +
     [0, 20, 40, 60, 80].map((k) => label(X(k), 226, k, paper, 16)).join('') +
     [0, 500, 1000].map((v) => label(76, Y(v / 1000) + 6, thousands(v), paper, 15)).join('')
   );
@@ -95,7 +95,7 @@ function copies() {
     [
       [0.25, ice],
       [1, paper],
-      [6, amber],
+      [6, green],
     ]
       .map(([m, c]) =>
         curve(
@@ -106,7 +106,7 @@ function copies() {
       .join('') +
     label(650, Y(1000) - 1, '1/4', ice, 18) +
     label(650, Y(955) + 12, '1', paper, 18) +
-    label(650, Y(copied(6).at(-1).mean) + 6, '6', amber, 18) +
+    label(650, Y(copied(6).at(-1).mean) + 6, '6', green, 18) +
     label(650, 172, t('Errori', 'Errors'), dim, 15) +
     label(650, 190, t('per nastro', 'per tape'), dim, 15) +
     [0, 500, 1000, 1500].map((k) => label(X(k), 226, thousands(k), paper, 16)).join('') +
@@ -132,7 +132,7 @@ function gait() {
     [
       [0.1, ice],
       [0.2, paper],
-      [0.3, amber],
+      [0.3, green],
     ]
       .map(
         ([d, c]) =>
@@ -144,7 +144,7 @@ function gait() {
       .join('') +
     label(650, 52, '60%', ice, 18) +
     label(650, 88, '70%', paper, 18) +
-    label(650, 124, '80%', amber, 18) +
+    label(650, 124, '80%', green, 18) +
     [0, 2, 4, 6, 8, 10].map((m) => label(X(m), 238, m, paper, 16)).join('') +
     [0, 0.5, 1].map((v) => label(78, Y(v) + 6, decimal(v), paper, 16)).join('')
   );
@@ -178,9 +178,9 @@ function limit() {
       1.6,
       dash,
     ) +
-    curve([[X(0), Y(1)], ...range(87, (i) => [X(1 + i / 10), Y(balance(1 + i / 10))])], amber) +
+    curve([[X(0), Y(1)], ...range(87, (i) => [X(1 + i / 10), Y(balance(1 + i / 10))])], green) +
     loads.map((f) => node(X(f), Y(settled(f)), true, 6)).join('') +
-    label(650, 60, t('Previsto', 'Predicted'), amber, 17) +
+    label(650, 60, t('Previsto', 'Predicted'), green, 17) +
     label(650, 92, t('Simulato', 'Simulated'), ice, 17) +
     label(650, Y(0.5) + 6, t('A caso', 'By chance'), dim, 16) +
     [0, 1, 3, 6, 9].map((f) => label(X(f), 230, f, paper, 16)).join('') +
@@ -212,7 +212,7 @@ function children() {
       dim,
       1.4,
     ) +
-    wave(broods.copy, amber) +
+    wave(broods.copy, green) +
     wave(broods.cross, ice) +
     line(
       [
@@ -223,7 +223,7 @@ function children() {
       1.4,
       dash,
     ) +
-    label(470, 60, t('Copia con un errore', 'Copy with one error'), amber, 17) +
+    label(470, 60, t('Copia con un errore', 'Copy with one error'), green, 17) +
     label(540, 172, t('Incrocio', 'Crossing'), ice, 17) +
     [570, 585, 600, 615, 630].map((F) => label(X(F), 226, F, paper, 16)).join('')
   );
@@ -248,7 +248,7 @@ function roots() {
     ) +
     curve(
       gs.map((G) => [X(G), Y(2 * G)]),
-      amber,
+      green,
     ) +
     sizes
       .map(
@@ -257,7 +257,7 @@ function roots() {
           label(X(G) + 6, Y(finish(G)) + (G === 100 ? -16 : 26), finish(G), ice, 16),
       )
       .join('') +
-    label(630, Y(2 * 4000) + 8, t('Copie', 'Copies'), amber, 17) +
+    label(630, Y(2 * 4000) + 8, t('Copie', 'Copies'), green, 17) +
     label(630, Y(2.52 * Math.sqrt(4000)) + 6, t('Incrocio', 'Crossing'), ice, 17) +
     sizes.map((G) => label(X(G), 230, thousands(G), paper, 16)).join('') +
     [10, 100, 1000, 10000].map((k) => label(76, Y(k) + 6, thousands(k), paper, 15)).join('')
@@ -282,15 +282,15 @@ function bill() {
     ) +
     curve(
       fs.map((f) => [X(f), Y(unlikely(f))]),
-      amber,
+      green,
     ) +
     node(X(0.6), Y(acquired(0.6, 1)), true, 6) +
     node(X(0.6), Y(unlikely(0.6)), false, 6) +
     label(X(0.6) - 38, Y(acquired(0.6, 1)) - 8, decimal(acquired(0.6, 1).toFixed(3)), ice, 16) +
-    label(X(0.6) + 40, Y(unlikely(0.6)) - 14, decimal(unlikely(0.6).toFixed(3)), amber, 16) +
+    label(X(0.6) + 40, Y(unlikely(0.6)) - 14, decimal(unlikely(0.6).toFixed(3)), green, 16) +
     label(648, 60, t('Selezione', 'Selection'), ice, 16) +
     label(648, 80, t('risparmiata', 'saved'), ice, 16) +
-    label(648, 126, t('Rarità', 'Rarity'), amber, 16) +
+    label(648, 126, t('Rarità', 'Rarity'), green, 16) +
     [0.5, 0.6, 0.7, 0.8, 0.9, 1].map((f) => label(X(f), 226, 100 * f + '%', paper, 15)).join('') +
     [0, 0.5, 1].map((v) => label(78, Y(v) + 6, decimal(v), paper, 16)).join('')
   );
@@ -307,13 +307,13 @@ function lots() {
       .map((N, i) =>
         curve(
           idle(N).map((o) => [X(o.t), Y(o.entropy / 256)]),
-          [amber, paper, ice][i],
+          [green, paper, ice][i],
         ),
       )
       .join('') +
     flocks
       .map((N, i) =>
-        label(650, Y(idle(N).at(-1).entropy / 256) + (i ? 6 : 2), N, [amber, paper, ice][i], 18),
+        label(650, Y(idle(N).at(-1).entropy / 256) + (i ? 6 : 2), N, [green, paper, ice][i], 18),
       )
       .join('') +
     label(650, 40, t('Nastri', 'Tapes'), dim, 16) +
@@ -371,11 +371,11 @@ function trap() {
                 Y(v),
                 44,
                 196 - Y(v),
-                n === 4 ? '#214047' : '#563f21',
-                n === 4 ? ice : amber,
+                n === 4 ? '#233e51' : '#304c35',
+                n === 4 ? ice : green,
               )
             : '') +
-          label(X(n), Y(v) - 10, v, n === 4 ? ice : amber, 18) +
+          label(X(n), Y(v) - 10, v, n === 4 ? ice : green, 18) +
           label(X(n), 222, n, paper, 17),
       )
       .join('') +
@@ -402,7 +402,7 @@ function trap() {
       )
       .join('') +
     label(636, 70, t('La cima', 'The peak'), ice, 17) +
-    label(636, 100, t('Il pendio', 'The slope'), amber, 17) +
+    label(636, 100, t('Il pendio', 'The slope'), green, 17) +
     label(636, 222, t('Uni nel blocco', 'Ones in block'), dim, 15)
   );
 }
@@ -491,8 +491,8 @@ export const reels = {
       'Two measures of the bits per position by the share of right positions. They coincide at zero and at one and differ in between.',
     ),
     t(
-      'I bit per posizione secondo la quota di posizioni giuste. In azzurro la selezione che non occorre più per estrarre il nastro perfetto, in ambra la rarità di un nastro così buono fra nastri a caso. Il tratteggio è il doppio del merito guadagnato.',
-      'The bits per position by the share of right positions. In blue the selection no longer needed to draw the perfect tape, in amber the rarity of so good a tape among random ones. The dashes are twice the fitness gained.',
+      'I bit per posizione secondo la quota di posizioni giuste. In azzurro la selezione che non occorre più per estrarre il nastro perfetto, in verde la rarità di un nastro così buono fra nastri a caso. Il tratteggio è il doppio del merito guadagnato.',
+      'The bits per position by the share of right positions. In blue the selection no longer needed to draw the perfect tape, in green the rarity of so good a tape among random ones. The dashes are twice the fitness gained.',
     ),
     bill,
   ),

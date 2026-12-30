@@ -15,11 +15,11 @@ import { nile } from '../../assets/common/annali.js';
 import {
   nileX,
   ice,
-  amber,
+  green,
   paper,
   ink,
   sea,
-  bronze,
+  moss,
   dim,
   t,
   line,
@@ -70,8 +70,8 @@ function curtain() {
           y + 24 - 20 * Math.floor(i / 3),
           9,
           9,
-          on ? bronze : sea,
-          on ? amber : ice,
+          on ? moss : sea,
+          on ? green : ice,
           1.5,
         ),
       )
@@ -92,10 +92,10 @@ function curtain() {
         2,
       ),
     ).join('') +
-    span(322, 440, 30, amber, 3) +
+    span(322, 440, 30, green, 3) +
     [...'0010110']
       .map((s, i) =>
-        oval(480 + 32 * i, 112, 12, 12, s === '1' ? bronze : sea, s === '1' ? amber : ice, 1.8),
+        oval(480 + 32 * i, 112, 12, 12, s === '1' ? moss : sea, s === '1' ? green : ice, 1.8),
       )
       .join('') +
     span(462, 690, 136, dim, 1.4) +
@@ -160,14 +160,12 @@ function trellis() {
       .join('') +
     days
       .map((i) =>
-        [0, 1]
-          .map((s) => oval(x(i), y[s], 11, 11, s ? bronze : sea, s ? amber : ice, 1.8))
-          .join(''),
+        [0, 1].map((s) => oval(x(i), y[s], 11, 11, s ? moss : sea, s ? green : ice, 1.8)).join(''),
       )
       .join('') +
-    [...tape].map((s, i) => label(x(i), 214, s, s === '1' ? amber : paper, 19)).join('') +
+    [...tape].map((s, i) => label(x(i), 214, s, s === '1' ? green : paper, 19)).join('') +
     label(48, 76, t('A', 'D'), ice, 19) +
-    label(48, 164, t('P', 'R'), amber, 19) +
+    label(48, 164, t('P', 'R'), green, 19) +
     label(664, 76, thousands(1024), paper, 20) +
     label(664, 100, t('storie', 'stories'), dim, 16) +
     label(664, 150, '20', paper, 20) +
@@ -194,12 +192,12 @@ function beliefs() {
           node(X(i) - 14, Y(expected[i][1]), true, 4) + node(X(i) + 6, Y(filtered[i][1]), false, 6),
       )
       .join('') +
-    [...tape].map((s, i) => label(X(i) - 2, 206, s, s === '1' ? amber : paper, 19)).join('') +
+    [...tape].map((s, i) => label(X(i) - 2, 206, s, s === '1' ? green : paper, 19)).join('') +
     label(52, Y(0.5) + 6, '50%', paper, 16) +
     label(52, 182, '0', paper, 16) +
     label(206, 38, t('Prima della lettura', 'Before the reading'), ice, 16) +
-    label(206, 60, t('Dopo la lettura', 'After the reading'), amber, 16) +
-    label(X(6) + 6, Y(filtered[6][1]) - 14, percent(filtered[6][1]), amber, 17) +
+    label(206, 60, t('Dopo la lettura', 'After the reading'), green, 16) +
+    label(X(6) + 6, Y(filtered[6][1]) - 14, percent(filtered[6][1]), green, 17) +
     label(360, 234, t('I dieci segni del nastro', 'The ten marks of the tape'), dim, 15)
   );
 }
@@ -217,17 +215,17 @@ function rethink() {
     ) +
     curve(
       smoothed.map((p, i) => [X(i), Y(p[1])]),
-      amber,
+      green,
     ) +
     days
       .map((i) => node(X(i), Y(filtered[i][1]), true, 4) + node(X(i), Y(smoothed[i][1]), false, 4))
       .join('') +
     arrow(X(3), Y(filtered[3][1]) - 8, X(3), Y(smoothed[3][1]) + 10, rust, 2) +
     label(X(3) + 38, Y(filtered[3][1]) + 14, percent(filtered[3][1], 0), ice, 17) +
-    label(X(3) - 34, Y(smoothed[3][1]) - 8, percent(smoothed[3][1], 0), amber, 17) +
-    [...tape].map((s, i) => label(X(i), 212, s, s === '1' ? amber : paper, 18)).join('') +
+    label(X(3) - 34, Y(smoothed[3][1]) - 8, percent(smoothed[3][1], 0), green, 17) +
+    [...tape].map((s, i) => label(X(i), 212, s, s === '1' ? green : paper, 18)).join('') +
     label(52, Y(0.5) + 6, '50%', paper, 16) +
-    label(430, 152, t('Con tutto il nastro', 'With the whole tape'), amber, 16) +
+    label(430, 152, t('Con tutto il nastro', 'With the whole tape'), green, 16) +
     label(
       430,
       174,
@@ -250,9 +248,9 @@ function stories() {
     label(640, y + 26, round(cost, 1) + t(' bit', ' bits'), c, 17);
   return (
     label(108, 60, t('Nastro', 'Tape'), paper, 16) +
-    [...tape].map((s, i) => label(223 + 38 * i, 61, s, s === '1' ? amber : paper, 20)).join('') +
+    [...tape].map((s, i) => label(223 + 38 * i, 61, s, s === '1' ? green : paper, 20)).join('') +
     strip(86, best.states, t('Storia migliore', 'Best story'), best.cost, ice) +
-    strip(148, daily, t('Giorni migliori', 'Best days'), weigh(daily, l), amber) +
+    strip(148, daily, t('Giorni migliori', 'Best days'), weigh(daily, l), green) +
     label(
       396,
       220,
@@ -289,8 +287,8 @@ function counting() {
       .map((v, n) => {
         const x = 92 + 50 * n;
         return (
-          rect(x, Y(v), 36, 186 - Y(v), n ? bronze : sea, n ? amber : ice) +
-          label(x + 18, Y(v) - 9, percent(v), n ? amber : ice, 16) +
+          rect(x, Y(v), 36, 186 - Y(v), n ? moss : sea, n ? green : ice) +
+          label(x + 18, Y(v) - 9, percent(v), n ? green : ice, 16) +
           label(x + 18, 210, n, paper, 17)
         );
       })
@@ -323,7 +321,7 @@ function rounds() {
     label(268, 60, t('Bit per cento portate', 'Bits for a hundred flows'), ice, 16) +
     label(246, 238, t('Giri', 'Rounds'), dim, 15) +
     label(478, 40, t('Giro', 'Round'), dim, 15) +
-    label(553, 40, t('Alto', 'High'), amber, 16) +
+    label(553, 40, t('Alto', 'High'), green, 16) +
     label(641, 40, t('Basso', 'Low'), ice, 16) +
     [0, 1, 3, 5, 12].map((i, k) => level(i, 68 + 38 * k)).join('')
   );
@@ -346,11 +344,9 @@ function century() {
       2.6,
     ) +
     smoothed
-      .map((p, i) =>
-        rect(X(i) - 3, 174, 6, 22, p[0] > 0.5 ? bronze : sea, p[0] > 0.5 ? amber : ice),
-      )
+      .map((p, i) => rect(X(i) - 3, 174, 6, 22, p[0] > 0.5 ? moss : sea, p[0] > 0.5 ? green : ice))
       .join('') +
-    label(X(20), Y(levels[0]) - 34, thousands(Math.round(levels[0])), amber, 18) +
+    label(X(20), Y(levels[0]) - 34, thousands(Math.round(levels[0])), green, 18) +
     label(X(92), Y(levels[1]) + 30, Math.round(levels[1]), ice, 18) +
     [
       [0, 1871],
@@ -376,7 +372,7 @@ function waiting() {
         (p, j) =>
           curve(
             list.map((i, k) => [X(k), Y(p[i][0])]),
-            j ? amber : ice,
+            j ? green : ice,
           ) + list.map((i, k) => node(X(k), Y(p[i][0]), !j, 5)).join(''),
       )
       .join('') +
@@ -387,10 +383,10 @@ function waiting() {
       )
       .join('') +
     label(X(3) + 40, Y(s.filtered[28][0]) + 2, percent(s.filtered[28][0], 0), ice, 17) +
-    label(X(3) + 26, Y(s.smoothed[28][0]) - 9, percent(s.smoothed[28][0], 0), amber, 17) +
+    label(X(3) + 26, Y(s.smoothed[28][0]) - 9, percent(s.smoothed[28][0], 0), green, 17) +
     label(X(4) + 38, Y(s.filtered[29][0]) - 6, percent(s.filtered[29][0], 0), ice, 17) +
     label(556, 50, t('Anno per anno', 'Year by year'), ice, 17) +
-    label(556, 74, t('Con il secolo intero', 'With the whole century'), amber, 17) +
+    label(556, 74, t('Con il secolo intero', 'With the whole century'), green, 17) +
     label(46, Y(1) + 6, '1', paper, 16) +
     label(46, 182, '0', paper, 16)
   );
@@ -404,8 +400,8 @@ function lengths() {
       const v = lasting(change[1][1], i + 1),
         x = 96 + 55 * i;
       return (
-        rect(x, Y(v), 36, 186 - Y(v), bronze, amber) +
-        label(x + 18, Y(v) - 9, percent(v, 0), amber, 17) +
+        rect(x, Y(v), 36, 186 - Y(v), moss, green) +
+        label(x + 18, Y(v) - 9, percent(v, 0), green, 17) +
         label(x + 18, 210, i + 1, paper, 17)
       );
     }).join('') +
@@ -435,11 +431,11 @@ function following() {
   };
   return (
     axes(84, 190, 580, 160) +
-    draw('1', amber, false) +
+    draw('1', green, false) +
     draw('0', ice, true) +
     range(9, (k) => label(X(k), 214, k, paper, 16)).join('') +
     [0.15, 0.2].map((v) => label(52, Y(v) + 6, round(v, 2), paper, 16)).join('') +
-    label(480, Y(sequel('1', 6)) - 18, t('Dopo k scatti', 'After k signals'), amber, 17) +
+    label(480, Y(sequel('1', 6)) - 18, t('Dopo k scatti', 'After k signals'), green, 17) +
     label(480, Y(sequel('0', 6)) + 24, t('Dopo k silenzi', 'After k silences'), ice, 17) +
     label(360, 238, 'k', dim, 16)
   );

@@ -212,8 +212,8 @@ export const copy = {
     'Last position of the first block, weights after the intervention. A head switched off sends a zero vector in both blocks.',
   ),
   lastPositionOfIlCaneDel: localize(
-    ' Ultima posizione di «il cane del vicino». Azzurro positivo, ambra negativo. L’intensità è relativa al massimo di ciascuna mappa.',
-    ' Last position of “il cane del vicino”. Blue is positive, amber negative. The intensity is relative to the maximum of each map.',
+    ' Ultima posizione di «il cane del vicino». Azzurro positivo, verde negativo. L’intensità è relativa al massimo di ciascuna mappa.',
+    ' Last position of “il cane del vicino”. Blue is positive, green negative. The intensity is relative to the maximum of each map.',
   ),
   lookUpTheKeys: localize('Consulta le chiavi', 'Look up the keys'),
   measureOnTheTestSet: localize('Misura sul test', 'Measure on the test set'),

@@ -77,8 +77,8 @@ function margin(b) {
       'compare',
       t('Margine', 'Margin'),
       t(
-        'La fascia in ocra è vuota e arriva alla scheda più vicina. È larga il doppio del margine.',
-        'The ochre band is empty and reaches the nearest card. It is twice as wide as the margin.',
+        'La fascia in verde è vuota e arriva alla scheda più vicina. È larga il doppio del margine.',
+        'The green band is empty and reaches the nearest card. It is twice as wide as the margin.',
       ),
       plot + line(X(b - d), 95, X(b + d), 95, G, 5) + text(260, 34, '2d = ' + fmt(2 * d), G),
       'd = min(b − 6, 9 − b) = ' + fmt(d),
@@ -167,8 +167,8 @@ function pca(angle) {
       'dial',
       t('Asse', 'Axis'),
       t(
-        'Ruota la retta dorata attorno al livello medio. I punti azzurri sono le quattro maree.',
-        'Rotate the gold line about the mean level. The blue points are the four tides.',
+        'Ruota la retta verde attorno al livello medio. I punti azzurri sono le quattro maree.',
+        'Rotate the green line about the mean level. The blue points are the four tides.',
       ),
       plot,
       'u = (' + fmt(u[0]) + ', ' + fmt(u[1]) + ')',
@@ -177,8 +177,8 @@ function pca(angle) {
       'lens',
       t('Ombra', 'Shadow'),
       t(
-        'I tratti perpendicolari sono la parte perduta. Quando due ombre coincidono si vede un solo punto dorato.',
-        'The perpendicular segments are the part lost. When two shadows coincide a single gold dot is seen.',
+        'I tratti perpendicolari sono la parte perduta. Quando due ombre coincidono si vede un solo punto verde.',
+        'The perpendicular segments are the part lost. When two shadows coincide a single green dot is seen.',
       ),
       plot + residuals,
       t('Varianza conservata ', 'Variance retained ') +

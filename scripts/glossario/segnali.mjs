@@ -3,9 +3,9 @@ import { binaryEntropy } from '../../assets/common/informazione.js';
 import {
   plane,
   line,
-  copper,
+  fern,
   ice,
-  amber,
+  green,
   paper,
   ink,
   dim,
@@ -45,7 +45,7 @@ const codeTree = (words, sizes) => {
     slab(p, 260, 190) +
     all
       .filter(Boolean)
-      .map((w) => edge(p, at(w.slice(0, -1)), at(w), words.includes(w) ? amber : copper))
+      .map((w) => edge(p, at(w.slice(0, -1)), at(w), words.includes(w) ? green : fern))
       .join('') +
     all
       .map((w) => {
@@ -89,7 +89,7 @@ export const compression = {
         size: 18,
         tones: ['wood', 'cyan'],
         labels: [t('Sola', 'Alone'), t('Dopo un’altra', 'After another')],
-      }) + tag(374, 50, 'H(X ∣ Y) ≤ H(X)', amber),
+      }) + tag(374, 50, 'H(X ∣ Y) ≤ H(X)', green),
   },
   aritmetica: {
     steps: [
@@ -151,8 +151,8 @@ export const compression = {
           ],
           { p, at: 62, w: 58, bare: true, size: 18 },
         ) +
-        p.mark(-62, 42, 1, t('Trascrivi', 'Copy out'), amber, 15, 'top') +
-        p.mark(62, 42, 1, t('Eccezioni', 'Exceptions'), amber, 15, 'top') +
+        p.mark(-62, 42, 1, t('Trascrivi', 'Copy out'), green, 15, 'top') +
+        p.mark(62, 42, 1, t('Eccezioni', 'Exceptions'), green, 15, 'top') +
         tag(392, 60, '13 → 9 bit', ice)
       ).replace('9 bit<', t('9 bit<', '9 bits<'));
     },
@@ -168,10 +168,10 @@ export const compression = {
         drum(p, 70, 0, '1', 'cyan', 26, 14, 24) +
         `<path d="M${A[0] + 26} ${A[1] - 14}Q250 60 ${B[0] - 4} ${B[1] - 24}" fill="none" stroke="${ice}" stroke-width="3"/>` +
         arrow([B[0] - 14, B[1] - 48], [B[0] - 3, B[1] - 24], ice, 3) +
-        `<path d="M${B[0] - 30} ${B[1] + 10}Q196 236 ${A[0] + 2} ${A[1] + 26}" fill="none" stroke="${amber}" stroke-width="3"/>` +
-        arrow([A[0] + 12, A[1] + 48], [A[0] + 2, A[1] + 25], amber, 3) +
+        `<path d="M${B[0] - 30} ${B[1] + 10}Q196 236 ${A[0] + 2} ${A[1] + 26}" fill="none" stroke="${green}" stroke-width="3"/>` +
+        arrow([A[0] + 12, A[1] + 48], [A[0] + 2, A[1] + 25], green, 3) +
         say(280, 72, '7/8', ice, 19) +
-        say(182, 250, '6/7', amber, 19) +
+        say(182, 250, '6/7', green, 19) +
         say(A[0] - 48, A[1] - 6, '1/8', dim, 17) +
         say(B[0] + 50, B[1] + 6, '1/7', dim, 17)
       );
@@ -226,7 +226,7 @@ export const transmission = {
           size: 24,
         }) +
         (k === 2
-          ? arrow([258, 150], [318, 184], amber, 3) +
+          ? arrow([258, 150], [318, 184], green, 3) +
             drum(plane(362, 210), 0, 0, '1', 'cyan', 30, 40, 26)
           : '')
       );
@@ -246,7 +246,7 @@ export const transmission = {
         E.map(([a, b]) =>
           p.wire(
             [cube(a), cube(b)],
-            path.includes(a + ',' + b) ? amber : copper,
+            path.includes(a + ',' + b) ? green : fern,
             path.includes(a + ',' + b) ? 4.5 : 1.8,
           ),
         ).join('') +
@@ -255,14 +255,14 @@ export const transmission = {
             ball(
               p.at(...cube(v)),
               v === 0 || v === 7 ? 13 : 7,
-              v === 0 || v === 7 ? '#39666b' : '#56401e',
-              v === 0 || v === 7 ? ice : amber,
+              v === 0 || v === 7 ? '#3d627c' : '#2f4d35',
+              v === 0 || v === 7 ? ice : green,
             ),
           )
           .join('') +
         say(p.at(...cube(0))[0] - 36, p.at(...cube(0))[1] + 2, '000', paper, 17) +
         say(p.at(...cube(7))[0] + 34, p.at(...cube(7))[1] + 6, '111', paper, 17) +
-        tag(96, 48, 'd = 3', amber)
+        tag(96, 48, 'd = 3', green)
       );
     },
   },
@@ -302,9 +302,9 @@ export const transmission = {
           color: (i, j) => (fails.includes(j + 1) && k === 2 ? ink : paper),
           size: 20,
         }) +
-        repeat(11, (j) => p.mark((j - 5) * 33, 40, -6, String(j + 1), amber, 14, 'top')) +
+        repeat(11, (j) => p.mark((j - 5) * 33, 40, -6, String(j + 1), green, 14, 'top')) +
         (k === 2
-          ? tag(376, 60, fails.join(' + ') + ' = ' + fails.reduce((a, b) => a + b), amber)
+          ? tag(376, 60, fails.join(' + ') + ' = ' + fails.reduce((a, b) => a + b), green)
           : '')
       );
     },
@@ -354,10 +354,10 @@ export const transmission = {
       return (
         r.s +
         ball(r.at(0.1, 0, 8), 8) +
-        tag(346, 48, 'C(10%) = ' + num(1 - binaryEntropy(0.1)), amber) +
-        r.p.mark(r.X(0.02), 44, 1, '0', amber, 16, 'top') +
-        r.p.mark(r.X(0.5), 44, 1, '½', amber, 16, 'top') +
-        r.p.mark(r.X(0.97), 44, 1, '1', amber, 16, 'top')
+        tag(346, 48, 'C(10%) = ' + num(1 - binaryEntropy(0.1)), green) +
+        r.p.mark(r.X(0.02), 44, 1, '0', green, 16, 'top') +
+        r.p.mark(r.X(0.5), 44, 1, '½', green, 16, 'top') +
+        r.p.mark(r.X(0.97), 44, 1, '1', green, 16, 'top')
       );
     },
   },
@@ -367,8 +367,8 @@ export const transmission = {
         [1, 3, 7, 15, 31].map((v) => lg(1 + v)),
         { labels: ['1', '3', '7', '15', '31'], gap: 58, w: 32, h: 112, y: 184, lsize: 17 },
       ) +
-      tag(108, 262, 'log₂(1 + P/N)', amber) +
-      say(410, 280, 'P/N', amber, 17),
+      tag(108, 262, 'log₂(1 + P/N)', green) +
+      say(410, 280, 'P/N', green, 17),
   },
 };
 const loss = (w) => (2 * w - 6) ** 2 / 2;
@@ -404,8 +404,8 @@ export const learning = {
               [U(x) + du, V(f(x))],
               [U(x) + du, V(y)],
             ],
-            '#563f21',
-            amber,
+            '#304c35',
+            green,
           );
         }).join('') +
         w.segment([0.02, V(f(0.3 + 4.6 * 0.02))], [0.98, V(f(0.3 + 4.6 * 0.98))], ice, 3.5) +
@@ -436,8 +436,8 @@ export const learning = {
       return (
         r.s +
         ball(a, 9) +
-        arrow([a[0] + 10, a[1] + 4], b, amber, 3.5) +
-        tag(330, 52, 'g = −8', amber) +
+        arrow([a[0] + 10, a[1] + 4], b, green, 3.5) +
+        tag(330, 52, 'g = −8', green) +
         r.p.mark(r.X(u(3)), 44, 1, 'w = 3', ice, 16, 'top')
       );
     },
@@ -463,7 +463,7 @@ export const learning = {
       return (
         r.s +
         repeat(k + 1, (i) =>
-          ball(r.at(u(W[i]), 0, 8), i === k ? 10 : 6, i === k ? amber : '#56401e'),
+          ball(r.at(u(W[i]), 0, 8), i === k ? 10 : 6, i === k ? green : '#2f4d35'),
         ) +
         tag(330, 52, 'w = ' + num(W[k]) + ' · L = ' + num(loss(W[k])), ice)
       );
@@ -517,8 +517,8 @@ export const learning = {
           { p, length: 280, h: 34, l: 50, size: 19 },
         ) +
         legend([
-          ['#39666b', t('Addestramento', 'Training')],
-          ['#c69c53', t('Validazione', 'Validation')],
+          ['#3d627c', t('Addestramento', 'Training')],
+          ['#77b584', t('Validazione', 'Validation')],
           ['#543449', t('Prova', 'Test')],
         ])
       );
@@ -537,7 +537,7 @@ export const learning = {
         w.mark(0.5, 'z = 0') +
         w.mark(0.06, '−6') +
         w.mark(0.95, '6') +
-        tag(140, 62, 'q = ½', amber)
+        tag(140, 62, 'q = ½', green)
       );
     },
   },
@@ -550,7 +550,7 @@ export const learning = {
         w.curve((u) => logistic(0.5 + 4 * u), ice, 4) +
         [1, 0.9, 0.9, 0.8].map((q, i) => ball(w.point(U(i + 1), q), 7)).join('') +
         repeat(4, (i) => w.mark(U(i + 1), String(i + 1))) +
-        tag(364, 60, 'z = a + b x', amber)
+        tag(364, 60, 'z = a + b x', green)
       );
     },
   },
@@ -567,13 +567,13 @@ export const learning = {
             ...pts.map((u) => [r.X(u), r.l / 2 + 0.5, r.h * f(u)]),
             [r.X(2 / 3), r.l / 2 + 0.5, 0],
           ],
-          '#c69c53',
-          amber,
+          '#77b584',
+          green,
           1.4,
         ) +
-        r.p.mark(r.X(1 / 3), 44, 1, '−σ', amber, 16, 'top') +
-        r.p.mark(r.X(2 / 3), 44, 1, '+σ', amber, 16, 'top') +
-        tag(358, 54, comma('68,3%'), amber)
+        r.p.mark(r.X(1 / 3), 44, 1, '−σ', green, 16, 'top') +
+        r.p.mark(r.X(2 / 3), 44, 1, '+σ', green, 16, 'top') +
+        tag(358, 54, comma('68,3%'), green)
       );
     },
   },
@@ -588,7 +588,7 @@ export const learning = {
         lsize: 18,
         size: 18,
       }) +
-      tag(356, 52, comma('10/4 = 2,5'), amber) +
+      tag(356, 52, comma('10/4 = 2,5'), green) +
       say(74, 60, 'x²', ice, 20),
   },
   derivata: {
@@ -599,11 +599,11 @@ export const learning = {
       return (
         w.s +
         w.curve(f, ice, 3.5) +
-        w.segment([0.02, V(0.12)], [2.45 / 6, V(2.45)], amber, 3) +
+        w.segment([0.02, V(0.12)], [2.45 / 6, V(2.45)], green, 3) +
         ball(w.point(2 / 6, 0.5 / 4.8), 8) +
         w.mark(2 / 6, '2') +
         w.mark(0.5, '3') +
-        tag(352, 62, 'L′(2) = −1', amber)
+        tag(352, 62, 'L′(2) = −1', green)
       );
     },
   },
@@ -632,7 +632,7 @@ export const learning = {
           ) +
             ' / 6 = ' +
             num(e.reduce((a, b) => a + b) / 6, 2),
-          amber,
+          green,
         )
       );
     },

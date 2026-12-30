@@ -1,11 +1,11 @@
 // Diagrammi piani. Il calcolo è condiviso con i simulatori.
 import {
   ice,
-  amber,
+  green,
   ink,
   paper,
   sea,
-  bronze,
+  moss,
   dim,
   line,
   oval,
@@ -24,15 +24,15 @@ const test = bench(80);
 const channel = relayChannel(0.2);
 
 function panel(x, y, name, blue) {
-  const edge = blue ? ice : amber;
-  return rect(x - 65, y - 24, 130, 48, blue ? sea : bronze, edge) + label(x, y + 7, name, edge, 21);
+  const edge = blue ? ice : green;
+  return rect(x - 65, y - 24, 130, 48, blue ? sea : moss, edge) + label(x, y + 7, name, edge, 21);
 }
 
 function mosaic() {
   const cell = (x, y, i) => {
     const dry = i < test.dry;
     const active = dry ? i < test.falseHits : i - test.dry < test.hits;
-    const c = dry ? amber : ice;
+    const c = dry ? green : ice;
     return (
       rect(x, y, 22, 15, active ? c : ink, c) +
       (active ? trace(`M${x + 6} ${y + 7.5}h10m-5 -5v10`, ink, 'none', 2) : '')
@@ -40,11 +40,11 @@ function mosaic() {
   };
   return (
     repeat(100, (i) => cell(61 + (i % 10) * 27, 28 + Math.floor(i / 10) * 19, i)) +
-    label(35, 108, 'A', amber, 20) +
+    label(35, 108, 'A', green, 20) +
     label(35, 207, 'B', ice, 20) +
     link(347, 407, 125) +
     repeat(14, (i) => cell(432 + (i % 8) * 29, i < 8 ? 71 : 159, i < 8 ? i : 80 + i - 8)) +
-    label(543, 53, '8 / 14', amber, 21) +
+    label(543, 53, '8 / 14', green, 21) +
     label(543, 205, '6 / 14', ice, 21)
   );
 }
@@ -55,9 +55,9 @@ function tree() {
     trace('M158 126H198V64H245M198 126V188H245', dim, 'none', 2) +
     panel(310, 64, 'A · 80', false) +
     panel(310, 188, 'B · 20', true) +
-    link(383, 547, 64, amber) +
+    link(383, 547, 64, green) +
     link(383, 547, 188, ice) +
-    label(464, 46, '× 10%', amber, 21) +
+    label(464, 46, '× 10%', green, 21) +
     label(464, 170, '× 30%', ice, 21) +
     panel(616, 64, '8', false) +
     panel(616, 188, '6', true)
@@ -68,7 +68,7 @@ function crossing() {
   const point = (a, b) => [75 + 550 * a, 197 - 500 * b];
   return (
     trace('M75 26V197H625', dim, 'none', 2) +
-    line([point(0, 0), point(1, 0.1)], amber, 3) +
+    line([point(0, 0), point(1, 0.1)], green, 3) +
     line([point(0, 0.3), point(1, 0)], ice, 3) +
     line([point(0.75, 0.075), point(0.75, 0)], paper, 1.5, 'stroke-dasharray="4 4"') +
     oval(...point(0.75, 0.075), 6, 6, paper) +
@@ -77,9 +77,9 @@ function crossing() {
     label(625, 225, '100%', paper, 18) +
     label(271, 228, 'P(A)', paper, 19) +
     label(40, 54, '30%', ice, 18) +
-    label(660, 151, '10%', amber, 18) +
+    label(660, 151, '10%', green, 18) +
     label(221, 49, 'P(B ∩ R)', ice, 21) +
-    label(568, 112, 'P(A ∩ R)', amber, 21)
+    label(568, 112, 'P(A ∩ R)', green, 21)
   );
 }
 
@@ -108,10 +108,10 @@ function odds() {
         [x(2), 82],
         [x(2), 155],
       ],
-      amber,
+      green,
       2,
     ) +
-    trace(`M${x(b) + 10} 75l-10 7 10 7`, amber, 'none', 2) +
+    trace(`M${x(b) + 10} 75l-10 7 10 7`, green, 'none', 2) +
     line(
       [
         [x(b), 82],
@@ -121,22 +121,22 @@ function odds() {
       2,
     ) +
     oval(x(b), 155, 6, 6, ice) +
-    oval(x(2), 155, 6, 6, amber) +
-    label(402, 70, '−log₂ 3', amber, 18) +
+    oval(x(2), 155, 6, 6, green) +
+    label(402, 70, '−log₂ 3', green, 18) +
     label(x(b) + 34, 126, fmt(b), ice, 20) +
     label(80, 224, 'B', ice, 21) +
-    label(631, 224, 'A', amber, 21)
+    label(631, 224, 'A', green, 21)
   );
 }
 function profile() {
   return [channel.initial, channel.on.remaining, channel.off.remaining, channel.residual]
     .map((v, i) => {
       const y = 40 + i * 56,
-        c = i === 1 ? amber : ice;
+        c = i === 1 ? green : ice;
       return (
         label(87, y + 6, ['H(X)', 'H(X ∣ R)', 'H(X ∣ R̄)', 'H(X ∣ Y)'][i], paper, 19) +
         rect(171, y - 12, 382, 24, ink, dim) +
-        rect(171, y - 12, 382 * v, 24, i === 1 ? bronze : sea, c) +
+        rect(171, y - 12, 382 * v, 24, i === 1 ? moss : sea, c) +
         label(627, y + 7, fmt(v, 4), c, 20)
       );
     })
@@ -159,8 +159,8 @@ function timeline() {
     row(76, 6) +
     row(137, 12) +
     row(198, 14) +
-    rect(531, 24, 38, 202, 'none', amber) +
-    label(550, 46, '12', amber, 19) +
+    rect(531, 24, 38, 202, 'none', green) +
+    label(550, 46, '12', green, 19) +
     label(318, 39, t('Undici silenzi', 'Eleven silences'), paper, 19)
   );
 }
@@ -180,7 +180,7 @@ function histogram() {
         ) +
         repeat(30, (j) => {
           const h = 430 * distribution[j];
-          return rect(x + 10 * j, 198 - h, 7, h, j < 12 ? sea : bronze, j < 12 ? ice : amber);
+          return rect(x + 10 * j, 198 - h, 7, h, j < 12 ? sea : moss, j < 12 ? ice : green);
         }) +
         line(
           [
@@ -202,10 +202,10 @@ function graph() {
     panel(108, 105, t('Tempo', 'Weather'), true) +
     panel(359, 105, t('Ombrello', 'Umbrella'), false) +
     panel(612, 105, t('Segnale', 'Signal'), true) +
-    link(180, 281, 105, amber) +
-    link(434, 536, 105, amber) +
+    link(180, 281, 105, green) +
+    link(434, 536, 105, green) +
     trace('M613 139V169H105L115 163M105 169L115 175', ice, 'none', 2) +
-    label(360, 46, t('Generazione', 'Generation'), amber, 21) +
+    label(360, 46, t('Generazione', 'Generation'), green, 21) +
     label(360, 206, t('Inferenza', 'Inference'), ice, 21)
   );
 }
@@ -214,7 +214,7 @@ function paths() {
   return [rain, dry]
     .map((v, i) => {
       const y = i ? 177 : 70;
-      const c = i ? amber : ice;
+      const c = i ? green : ice;
       return (
         label(85, y + 6, i ? t('Sole', 'Sun') : t('Pioggia', 'Rain'), c, 21) +
         rect(154, y - 24, 143, 48, ink, c) +
@@ -259,11 +259,11 @@ function density() {
             [x + 160 * prediction, 53],
             [x + 160 * prediction, 185],
           ],
-          amber,
+          green,
           1.8,
           'stroke-dasharray="5 6"',
         ) +
-        label(x + 80, 218, fmt(prediction), amber, 19)
+        label(x + 80, 218, fmt(prediction), green, 19)
       );
     })
     .join('');
@@ -353,8 +353,8 @@ export const evidencePlates = {
       'Weather, umbrella and signal form a chain. Inference goes from the signal back to the weather.',
     ),
     t(
-      'Le frecce ocra specificano come si genera l’osservazione. La freccia di ritorno indica il verso del calcolo che sfrutta la lettura già ricevuta.',
-      'Ochre arrows specify how an observation is generated. The return arrow indicates the direction of the calculation that uses the observed reading.',
+      'Le frecce verdi specificano come si genera l’osservazione. La freccia di ritorno indica il verso del calcolo che sfrutta la lettura già ricevuta.',
+      'Green arrows specify how an observation is generated. The return arrow indicates the direction of the calculation that uses the observed reading.',
     ),
     graph,
   ),

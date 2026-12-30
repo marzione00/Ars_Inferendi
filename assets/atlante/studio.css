@@ -27,9 +27,9 @@
   color: var(--cyan);
 }
 [data-machine] a[aria-current] {
-  background: var(--gold-bg);
-  border-color: var(--gold);
-  color: var(--gold);
+  background: var(--accent-bg);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 article section.mode {
   margin-top: 24px;
@@ -38,7 +38,7 @@ article section.mode {
   scroll-margin-top: 155px;
 }
 .mode h2 {
-  color: var(--gold);
+  color: var(--accent);
 }
 .mode .param {
   padding-block: 6px;
@@ -78,7 +78,7 @@ article section.mode {
   font-size: inherit;
 }
 .register tbody tr td:nth-child(3) {
-  color: var(--gold);
+  color: var(--accent);
 }
 .register tbody tr td:last-child {
   color: var(--cyan);

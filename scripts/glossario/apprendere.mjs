@@ -3,9 +3,9 @@ import { entropy } from '../../assets/common/informazione.js';
 import { wheel } from '../figure/incisione.mjs';
 import {
   plane,
-  copper,
+  fern,
   ice,
-  amber,
+  green,
   paper,
   ink,
   dim,
@@ -54,7 +54,7 @@ const chain = (p, xs, names, tones, o = {}) =>
   slab(p, xs.at(-1) - xs[0] + 80, 74, 'board', 20) +
   xs
     .slice(1)
-    .map((x, i) => edge(p, [xs[i], 0], [x, 0], o.wire ?? copper, o.w ?? 3))
+    .map((x, i) => edge(p, [xs[i], 0], [x, 0], o.wire ?? fern, o.w ?? 3))
     .join('') +
   xs
     .map(
@@ -83,7 +83,7 @@ export const structures = {
       return (
         side(A, (i) => (i < 3 ? 'cyan' : 'sun')) +
         side(B, () => 'plate') +
-        tag(142, 248, t('Con i nomi', 'With names'), amber) +
+        tag(142, 248, t('Con i nomi', 'With names'), green) +
         tag(338, 54, t('Senza nomi', 'Without names'), ice)
       );
     },
@@ -114,15 +114,15 @@ export const structures = {
         (b ? p.box(56, y - 22, 9 * a, 44, 44, 9 * b, 'sun') : '');
       return (
         slab(p, 250, 180) +
-        edge(p, [-76, 0], [74, -52], amber, 3) +
-        edge(p, [-76, 0], [74, 52], amber, 3) +
+        edge(p, [-76, 0], [74, -52], green, 3) +
+        edge(p, [-76, 0], [74, 52], green, 3) +
         leaf(-52, 3, 0) +
         p.box(-104, -28, 0, 56, 56, 36, 'brass') +
         p.mark(-76, 0, 36, '< 6', paper, 20, 'top') +
         leaf(52, 1, 4) +
         legend([
-          ['#39666b', 'Helion-9'],
-          ['#c69c53', 'Nereide-7'],
+          ['#3d627c', 'Helion-9'],
+          ['#77b584', 'Nereide-7'],
         ])
       );
     },
@@ -164,7 +164,7 @@ export const structures = {
             p.mark(X(v), -25, 20, String(v), v < m ? paper : ink, 14, 'top'),
         ).join('') +
         c.map((v, i) => p.disc(X(v), 24, 0, 13, 30, i ? 'sun' : 'cyan')).join('') +
-        tag(372, 52, c.map((v) => num(v, 2)).join(' · '), amber)
+        tag(372, 52, c.map((v) => num(v, 2)).join(' · '), green)
       );
     },
   },
@@ -176,13 +176,13 @@ export const nets = {
         I = [-56, 0, 56];
       return (
         slab(p, 260, 166) +
-        I.map((y) => edge(p, [-92, y], [20, 0], copper, 3)).join('') +
-        edge(p, [20, 0], [98, 0], amber, 4) +
+        I.map((y) => edge(p, [-92, y], [20, 0], fern, 3)).join('') +
+        edge(p, [20, 0], [98, 0], green, 4) +
         I.map((y, i) => drum(p, -92, y, 'x' + '₁₂₃'[i], 'cyan', 17, 12, 17)).join('') +
         p.box(-10, -30, 0, 60, 60, 34, 'brass') +
         p.mark(20, 0, 34, '∑ σ', paper, 21, 'top') +
         drum(p, 102, 0, 'q', 'sun', 17, 12, 18) +
-        tag(368, 52, 'q = σ(w · x + b)', amber)
+        tag(368, 52, 'q = σ(w · x + b)', green)
       );
     },
   },
@@ -224,12 +224,12 @@ export const nets = {
           {
             h: [26, 26, k ? 44 : 26],
             color: [paper, paper, k ? paper : ink],
-            wire: k === 2 ? amber : ice,
+            wire: k === 2 ? green : ice,
             w: k === 2 ? 2 : 4,
           },
         ) +
         (k === 2
-          ? arrow(a(84, 74), a(12, 62), amber, 3) + arrow(a(-12, 62), a(-84, 62), amber, 3)
+          ? arrow(a(84, 74), a(12, 62), green, 3) + arrow(a(-12, 62), a(-84, 62), green, 3)
           : '') +
         (k ? tag(374, 62, '−log₂ q = ' + num(-lg(q)), rust) : '')
       );
@@ -249,7 +249,7 @@ export const nets = {
           ],
           { p: plane(336, 122), length: 190, h: 24, size: 18 },
         ) +
-        tag(330, 232, comma('0,42 > 1/8 → 1'), amber)
+        tag(330, 232, comma('0,42 > 1/8 → 1'), green)
       );
     },
   },
@@ -282,8 +282,8 @@ export const nets = {
         slab(p, 96, 96) +
         p.box(-30, -30, 0, 60, 60, 38, 'brass') +
         p.mark(0, 0, 38, 'Q', paper, 24, 'top') +
-        `<path d="M${last[0]} ${last[1] - 14}C${last[0]} 44 150 40 150 146" fill="none" stroke="${amber}" stroke-width="3"/>` +
-        arrow([150, 130], [150, 152], amber, 3)
+        `<path d="M${last[0]} ${last[1] - 14}C${last[0]} 44 150 40 150 146" fill="none" stroke="${green}" stroke-width="3"/>` +
+        arrow([150, 130], [150, 152], green, 3)
       );
     },
   },
@@ -302,7 +302,7 @@ export const language = {
         text: (i, j, v) => v,
         color: (i, j) => (j < 2 ? dim : j === 4 ? ink : paper),
         size: 15,
-      }) + tag(376, 54, 'n = 3', amber),
+      }) + tag(376, 54, 'n = 3', green),
   },
   smoothing: {
     steps: [
@@ -350,7 +350,7 @@ export const language = {
             );
           })
           .join('') +
-        tag(354, 48, t('Due parole, tre token', 'Two words, three tokens'), amber)
+        tag(354, 48, t('Due parole, tre token', 'Two words, three tokens'), green)
       );
     },
   },
@@ -407,7 +407,7 @@ export const language = {
               .join('');
           })
           .join('') +
-        tag(380, 54, [12, 9, 6][k] + t(' segni', ' signs'), amber)
+        tag(380, 54, [12, 9, 6][k] + t(' segni', ' signs'), green)
       );
     },
   },
@@ -439,7 +439,7 @@ export const language = {
           color: (i) => (i === 1 ? paper : dim),
           size: 21,
         }) +
-        arrow([176, 128], [244, 164], amber, 3)
+        arrow([176, 128], [244, 164], green, 3)
       );
     },
   },
@@ -448,7 +448,7 @@ export const language = {
       columns(
         range(4, () => 0.25),
         { values: range(4, () => '¼'), gap: 60, w: 36, h: 64, y: 168 },
-      ) + tag(352, 54, 'L = 2 → PPL = 4', amber),
+      ) + tag(352, 54, 'L = 2 → PPL = 4', green),
   },
   'good-turing': {
     art: () => {
@@ -466,7 +466,7 @@ export const language = {
             tone: (i, j, v) => (v ? 'sun' : 'wood'),
             height: (i, j, v) => (v ? 30 : 8),
           },
-        ) + tag(376, 54, 'n₁/N = 4/20', amber)
+        ) + tag(376, 54, 'n₁/N = 4/20', green)
       );
     },
   },
@@ -502,8 +502,8 @@ export const language = {
           dashed,
         ) +
         arrow(p.at(-80, -80, 3), p.at(40, 0, 3), ice, 5) +
-        p.mark(-20, -92, 1, '3', amber, 20, 'top') +
-        p.mark(-92, -40, 1, '2', amber, 20, 'top') +
+        p.mark(-20, -92, 1, '3', green, 20, 'top') +
+        p.mark(-92, -40, 1, '2', green, 20, 'top') +
         tag(364, 60, 'x = (3, 2)', ice)
       );
     },
@@ -524,7 +524,7 @@ export const layers = {
           tone: (i, j, v) => (v ? 'cyan' : 'dark'),
           height: (i, j, v) => (v ? 10 : 4),
         }) +
-        arrow([176, 128], [216, 148], copper, 3) +
+        arrow([176, 128], [216, 148], fern, 3) +
         slab(B, 96, 96, 'board', 0) +
         repeat(4, (i) => {
           const x = (i % 2) * 42 - 21,
@@ -542,9 +542,9 @@ export const layers = {
             )
           );
         }) +
-        arrow([322, 190], [364, 206], copper, 3) +
+        arrow([322, 190], [364, 206], fern, 3) +
         C.disc(0, 0, 0, 20, 8, 'wood') +
-        ball(C.at(0, 0, 26), 17, '#7ac6cf')
+        ball(C.at(0, 0, 26), 17, '#80c0ec')
       );
     },
   },
@@ -576,7 +576,7 @@ export const layers = {
         w.mark(0.03, '−3') +
         w.mark(0.5, '0') +
         w.mark(0.97, '3') +
-        tag(142, 60, 'max(0, z)', amber)
+        tag(142, 60, 'max(0, z)', green)
       );
     },
   },
@@ -604,7 +604,7 @@ export const layers = {
             [-128, 26, 0],
             [128, 26, 0],
           ],
-          amber,
+          green,
           2,
         ) +
         z
@@ -637,7 +637,7 @@ export const layers = {
         y: 196,
         size: 19,
         tones: ['cyan', 'sun', 'cyan'][k],
-      }) + tag(368, 56, ['zᵢ', 'exp(zᵢ)', 'exp(zᵢ) / ∑'][k], amber),
+      }) + tag(368, 56, ['zᵢ', 'exp(zᵢ)', 'exp(zᵢ) / ∑'][k], green),
   },
   sgd: {
     art: () => {
@@ -652,7 +652,7 @@ export const layers = {
             p.mark(x, 0, i === 0 ? 40 : 10, v ? t('sì', 'yes') : 'no', paper, 21, 'top')
           );
         }).join('') +
-        tag(374, 58, t('Uno su quattro', 'One in four'), amber)
+        tag(374, 58, t('Uno su quattro', 'One in four'), green)
       );
     },
   },
@@ -673,11 +673,11 @@ export const layers = {
             })
             .join(''),
         ).join('') +
-        p.mark(-59, 38, 1, 'SGD', amber, 19, 'top') +
-        p.mark(59, 38, 1, 'Adam', amber, 19, 'top') +
+        p.mark(-59, 38, 1, 'SGD', green, 19, 'top') +
+        p.mark(59, 38, 1, 'Adam', green, 19, 'top') +
         legend([
-          ['#39666b', 'g₁'],
-          ['#c69c53', 'g₂'],
+          ['#3d627c', 'g₁'],
+          ['#77b584', 'g₂'],
         ])
       );
     },
@@ -723,7 +723,7 @@ export const layers = {
           text: (i, j, v) => v,
           size: 30,
         },
-      ) + tag(366, 54, 'Jᵢⱼ = ∂yᵢ / ∂xⱼ', amber),
+      ) + tag(366, 54, 'Jᵢⱼ = ∂yᵢ / ∂xⱼ', green),
   },
 };
 const glyph = (r) => r.flatMap((x) => [...x].map((c) => (c === '1' ? 1 : -1)));
@@ -780,9 +780,9 @@ export const memories = {
       return (
         slab(p, 300, 128) +
         [-102, -34, 34, 102]
-          .map((x, i) => (i ? edge(p, [x - 68, -18], [x, -18], amber, 4) : ''))
+          .map((x, i) => (i ? edge(p, [x - 68, -18], [x, -18], green, 4) : ''))
           .join('') +
-        [-102, -34, 34, 102].map((x) => edge(p, [x, 44], [x, -18], copper, 2)).join('') +
+        [-102, -34, 34, 102].map((x) => edge(p, [x, 44], [x, -18], fern, 2)).join('') +
         [-102, -34, 34, 102]
           .map(
             (x, i) =>
@@ -809,7 +809,7 @@ export const memories = {
           h: 104,
           y: 178,
           lsize: 17,
-        }) + tag(364, 52, comma('h ← tanh(0,8 h)'), amber)
+        }) + tag(364, 52, comma('h ← tanh(0,8 h)'), green)
       );
     },
   },
@@ -842,7 +842,7 @@ export const memories = {
           k ? 112 : 366,
           56,
           k ? '1,6ⁿ'.replace(',', t(',', '.')) : '0,6ⁿ'.replace(',', t(',', '.')),
-          amber,
+          green,
         )
       );
     },
@@ -857,8 +857,8 @@ export const memories = {
         p.mark(130, 0, 8, 'c′', paper, 20, 'top') +
         gates(p, [-70, 0, 70], ['f', 'i', 'o']) +
         legend([
-          ['#39666b', t('Memoria', 'Memory')],
-          ['#805f29', t('Porte', 'Gates')],
+          ['#3d627c', t('Memoria', 'Memory')],
+          ['#44724e', t('Porte', 'Gates')],
         ])
       );
     },
@@ -873,8 +873,8 @@ export const memories = {
         p.mark(114, 0, 8, 'h′', ink, 20, 'top') +
         gates(p, [-46, 46], ['r', 'z']) +
         legend([
-          ['#c69c53', t('Stato', 'State')],
-          ['#805f29', t('Porte', 'Gates')],
+          ['#77b584', t('Stato', 'State')],
+          ['#44724e', t('Porte', 'Gates')],
         ])
       );
     },
@@ -918,9 +918,9 @@ export const memories = {
           );
       return (
         slab(p, 300, 140, 'board', 0) +
-        tri(-136, -34, 58, 18, ['#39666b', '#152c2e', '#76c5cc']) +
+        tri(-136, -34, 58, 18, ['#3d627c', '#172a37', '#7cbeec']) +
         p.box(-14, -16, 0, 28, 32, 30, 'sun') +
-        tri(34, 136, 18, 58, ['#39666b', '#152c2e', '#76c5cc']) +
+        tri(34, 136, 18, 58, ['#3d627c', '#172a37', '#7cbeec']) +
         p.mark(-90, 0, 30, 'E', paper, 26, 'top') +
         p.mark(0, 0, 30, 'h', ink, 22, 'top') +
         p.mark(92, 0, 30, 'D', paper, 26, 'top')

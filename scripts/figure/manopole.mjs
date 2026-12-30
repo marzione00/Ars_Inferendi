@@ -1,11 +1,11 @@
 // Figure di «strati». I conteggi sono rifatti qui, le prove ripetute sono riportate come dati.
 import {
   ice,
-  amber,
+  green,
   paper,
   ink,
   sea,
-  bronze,
+  moss,
   dim,
   t,
   line,
@@ -103,7 +103,7 @@ function perceptron() {
     node(574, 124, true, 15) +
     label(107, 218, t('400 fotocellule', '400 photocells'), paper, 17) +
     label(230, 34, t('A caso', 'At random'), dim, 16) +
-    label(452, 34, t('512 motori', '512 motors'), amber, 17) +
+    label(452, 34, t('512 motori', '512 motors'), green, 17) +
     label(630, 118, t('Risposta', 'Response'), ice, 17)
   );
 }
@@ -126,8 +126,8 @@ function rounds() {
                 y,
                 15,
                 36,
-                wrong ? bronze : sea,
-                wrong ? amber : ice,
+                wrong ? moss : sea,
+                wrong ? green : ice,
               ),
             )
             .join('')
@@ -136,8 +136,8 @@ function rounds() {
       .join('') +
     repeat(6, (i) => label(256 + 79 * i, 40, i + 1, dim, 16)) +
     label(116, 40, t('Giro', 'Round'), dim, 16) +
-    rect(236, 220, 16, 14, bronze, amber) +
-    label(318, 233, t('Corretta', 'Corrected'), amber, 16) +
+    rect(236, 220, 16, 14, moss, green) +
+    label(318, 233, t('Corretta', 'Corrected'), green, 16) +
     rect(424, 220, 16, 14, sea, ice) +
     label(506, 233, t('Già giusta', 'Already right'), ice, 16)
   );
@@ -183,7 +183,7 @@ function share() {
           label(80, y + 6, k, paper, 20) +
           rect(140, y - 14, w, 28, ink, dim) +
           rect(140, y - 14, Math.max(4, (w * ok) / all), 28, sea, ice) +
-          label(580, y + 6, n(ok) + ' / ' + n(all), i > 1 ? amber : paper, 18)
+          label(580, y + 6, n(ok) + ' / ' + n(all), i > 1 ? green : paper, 18)
         );
       })
       .join('') + label(80, 226, t('Leve', 'Levers'), dim, 16)
@@ -199,7 +199,7 @@ function fold() {
     axes(452, 190, 172, 166) +
     cards.map(([x, y]) => node(X(x), Y(y), x !== y, 11)).join('') +
     link(302, 396, 116) +
-    label(349, 100, 'ReLU', amber, 17) +
+    label(349, 100, 'ReLU', green, 17) +
     line(
       [
         [U(-0.1), Y(0.62)],
@@ -217,7 +217,7 @@ function fold() {
     label(72, 40, 'y', paper, 18) +
     label(636, 214, 'h₁', paper, 18) +
     label(428, 40, 'h₂', paper, 18) +
-    label(U(0), 222, t('Due schede', 'Two cards'), amber, 16)
+    label(U(0), 222, t('Due schede', 'Two cards'), green, 16)
   );
 }
 
@@ -245,15 +245,15 @@ function trials() {
         const x = 84 + 96 * i;
         return (
           rect(x, 196 - H(sig), 34, Math.max(H(sig), 0.5), sea, ice) +
-          rect(x + 38, 196 - H(rel), 34, Math.max(H(rel), 0.5), bronze, amber) +
+          rect(x + 38, 196 - H(rel), 34, Math.max(H(rel), 0.5), moss, green) +
           label(x + 17, 188 - H(sig), sig, ice, 14) +
-          label(x + 55, 188 - H(rel), rel, amber, 14) +
+          label(x + 55, 188 - H(rel), rel, green, 14) +
           label(x + 36, 220, h, paper, 18)
         );
       })
       .join('') +
     label(636, 86, t('Sigmoide', 'Sigmoid'), ice, 18) +
-    label(636, 116, 'ReLU', amber, 18) +
+    label(636, 116, 'ReLU', green, 18) +
     label(628, 220, t('Unità', 'Units'), dim, 16)
   );
 }
@@ -275,7 +275,7 @@ function verbs() {
             .map(
               (v, i) =>
                 rect(40 + 74 * i, y - 20, 66, 40, ink, dim) +
-                label(73 + 74 * i, y + 7, v, i ? paper : amber, 19),
+                label(73 + 74 * i, y + 7, v, i ? paper : green, 19),
             )
             .join('') +
           link(262, 290, y) +
@@ -285,15 +285,15 @@ function verbs() {
                 at = x;
               x += size;
               return (
-                rect(at, y - 20, size - 3, 40, i ? sea : bronze, i ? ice : amber) +
-                label(at + size / 2, y + 7, v + '/' + sum, i ? ice : amber, 19)
+                rect(at, y - 20, size - 3, 40, i ? sea : moss, i ? ice : green) +
+                label(at + size / 2, y + 7, v + '/' + sum, i ? ice : green, 19)
               );
             })
             .join('')
         );
       })
       .join('') +
-    names.map((v, i) => label(73 + 74 * i, 34, v, i ? ice : amber, 15)).join('') +
+    names.map((v, i) => label(73 + 74 * i, 34, v, i ? ice : green, 15)).join('') +
     label(145, 216, t('Punteggi', 'Scores'), dim, 16) +
     label(495, 216, t('Probabilità', 'Probabilities'), dim, 16)
   );
@@ -307,7 +307,7 @@ function push() {
     points = [
       [0, t('Partenza', 'Start'), paper, 46, -12],
       [0.25 * g, t('Gruppo', 'Batch'), ice, 42, -4],
-      [0.5 * g, t('Un sì', 'One yes'), amber, 44, -2],
+      [0.5 * g, t('Un sì', 'One yes'), green, 44, -2],
       [0.2, 'Adam', rust, 38, 2],
     ];
   return (
@@ -360,7 +360,7 @@ function map() {
     Y = (v) => 124 - 128 * v,
     trace = rows(10),
     names = [
-      ['cane', amber, 40, 18],
+      ['cane', green, 40, 18],
       ['cucciolo', ice, -52, -4],
       ['gatto', rust, -44, 4],
     ];
@@ -446,8 +446,8 @@ export const knobs = {
       'The photocells reach the units through connections fixed at random. A knob moved by a motor corresponds to each unit.',
     ),
     t(
-      'La disposizione del Mark I, con poche unità in luogo di 512 e una sola delle otto risposte. Soltanto le manopole in ambra venivano corrette. I collegamenti a sinistra restavano quelli iniziali.',
-      'The layout of the Mark I, with a few units in place of 512 and only one of the eight responses. Only the knobs in amber were corrected. The connections on the left remained as they were at the start.',
+      'La disposizione del Mark I, con poche unità in luogo di 512 e una sola delle otto risposte. Soltanto le manopole in verde venivano corrette. I collegamenti a sinistra restavano quelli iniziali.',
+      'The layout of the Mark I, with a few units in place of 512 and only one of the eight responses. Only the knobs in green were corrected. The connections on the left remained as they were at the start.',
     ),
     perceptron,
   ),
@@ -457,8 +457,8 @@ export const knobs = {
       'With “at least one high” the corrections cease in the fourth round. With “only one high” every card calls for a correction from the third round onwards.',
     ),
     t(
-      'Sei giri delle quattro schede. In ambra le schede dopo le quali i motori si sono mossi. La prima regola si apprende con cinque correzioni, la seconda non si apprende.',
-      'Six rounds of the four cards. Amber marks the cards after which the motors moved. The first rule is learnt with five corrections, the second is not learnt.',
+      'Sei giri delle quattro schede. In verde le schede dopo le quali i motori si sono mossi. La prima regola si apprende con cinque correzioni, la seconda non si apprende.',
+      'Six rounds of the four cards. Green marks the cards after which the motors moved. The first rule is learnt with five corrections, the second is not learnt.',
     ),
     rounds,
   ),

@@ -3,12 +3,12 @@
 import {
   plane,
   ice,
-  amber,
+  green,
   paper,
   ink,
-  copper,
+  fern,
   sea,
-  bronze,
+  moss,
   dim,
   t,
   line,
@@ -26,9 +26,9 @@ import { dash } from './tratti.mjs';
 // Spoglio di Markov. Percentuale di vocali secondo la lettera precedente.
 function vowels() {
   const rows = [
-    [43.2, t('Tutte le lettere', 'All letters'), paper, bronze],
+    [43.2, t('Tutte le lettere', 'All letters'), paper, moss],
     [12.8, t('Dopo una vocale', 'After a vowel'), ice, sea],
-    [66.3, t('Dopo una consonante', 'After a consonant'), amber, bronze],
+    [66.3, t('Dopo una consonante', 'After a consonant'), green, moss],
   ];
   return (
     rows
@@ -57,7 +57,7 @@ function twins() {
       p.base(98, 88, 'plate', 0) +
       p.box(-37, -30, 0, 74, 60, 34, 'teal') +
       p.disc(0, 0, 34, 23, 6, 'brass') +
-      p.ring(0, 0, 40, 18, ink, amber) +
+      p.ring(0, 0, 40, 18, ink, green) +
       p.wire(
         [
           [0, 0, 41],
@@ -80,7 +80,7 @@ function twins() {
     tape(606, 86, text.slice(0, 3), 34) +
     label(103, 190, t('Testo', 'Text'), ice, 19) +
     label(262, 190, t('Lettore', 'Reader'), paper, 19) +
-    label(397, 190, t('Tentativi', 'Attempts'), amber, 19) +
+    label(397, 190, t('Tentativi', 'Attempts'), green, 19) +
     label(530, 190, t('Gemello', 'Twin'), paper, 19) +
     label(655, 190, t('Testo', 'Text'), ice, 19)
   );
@@ -100,13 +100,13 @@ function tide() {
         [44, 88],
         [676, 88],
       ],
-      copper,
+      fern,
       1.2,
       dash,
     ) +
     line(wave, ice, 2.4) +
     repeat(12, (i) => node(x(i), y(i), i % 2 === 1, 8)) +
-    repeat(12, (i) => label(x(i), 171, i % 2, i % 2 ? ice : amber, 22)) +
+    repeat(12, (i) => label(x(i), 171, i % 2, i % 2 ? ice : green, 22)) +
     repeat(6, (i) =>
       line(
         [
@@ -124,11 +124,11 @@ function tide() {
 
 // Albero dei tre inizi. Il tratteggio separa l'inizio dalle cifre che lo seguono.
 function months() {
-  const branch = (a, b, c = copper) => line([a, b], c, 2.2);
+  const branch = (a, b, c = fern) => line([a, b], c, 2.2);
   const leaves = [
     [52, '0', t('Mese sereno · 1 cifra', 'Dry month · 1 digit'), paper, 215],
     [119, '10', t('Una pioggia · 2 + 5 cifre', 'One rainy day · 2 + 5 digits'), ice, 325],
-    [196, '11', t('Mese intero · 2 + 30 cifre', 'Whole month · 2 + 30 digits'), amber, 325],
+    [196, '11', t('Mese intero · 2 + 30 cifre', 'Whole month · 2 + 30 digits'), green, 325],
   ];
   return (
     branch([62, 104], [190, 52]) +
@@ -144,7 +144,7 @@ function months() {
     leaves
       .map(
         ([y, code, name, c, x]) =>
-          rect(x - 25, y - 17, 50, 34, c === ice ? sea : bronze, c) +
+          rect(x - 25, y - 17, 50, 34, c === ice ? sea : moss, c) +
           label(x, y + 7, code, c, 21) +
           line(
             [
@@ -171,7 +171,7 @@ function notebooks() {
     .map(([left, context, seen]) => {
       const total = seen[0] + seen[1] + 2;
       return (
-        rect(left, 24, 310, 200, ink, copper) +
+        rect(left, 24, 310, 200, ink, fern) +
         label(left + 155, 55, t('Dopo ', 'After ') + context, paper, 22) +
         line(
           [
@@ -184,11 +184,11 @@ function notebooks() {
         seen
           .map((n, value) => {
             const y = 91 + value * 63,
-              c = value ? ice : amber;
+              c = value ? ice : green;
             return (
               label(left + 32, y + 25, value, c, 23) +
               repeat(n + 1, (i) =>
-                rect(left + 56 + 25 * i, y, 19, 34, i ? (value ? sea : bronze) : 'none', c),
+                rect(left + 56 + 25 * i, y, 19, 34, i ? (value ? sea : moss) : 'none', c),
               ) +
               label(left + 272, y + 25, n + 1 + '/' + total, c, 21)
             );
@@ -212,12 +212,12 @@ function intervals() {
     steps
       .map(([digit, low, high, width], i) => {
         const y = 24 + 43 * i,
-          c = digit === '1' ? ice : amber;
+          c = digit === '1' ? ice : green;
         const next = steps[i + 1];
         return (
           label(43, y + 21, digit, c, 23) +
           rect(82, y, 540, 27, 'none', dim) +
-          rect(x(low), y, x(high) - x(low), 27, digit === '1' ? sea : bronze, c) +
+          rect(x(low), y, x(high) - x(low), 27, digit === '1' ? sea : moss, c) +
           label(668, y + 21, width, c, 20) +
           (next
             ? repeat(2, (j) =>
@@ -264,10 +264,10 @@ function nesting() {
       (x(low) + x(high)) / 2,
       45,
       t('Tratto della striscia', 'Segment of the strip'),
-      amber,
+      green,
       20,
     ) +
-    rect(x(low), 61, x(high) - x(low), 42, bronze, amber) +
+    rect(x(low), 61, x(high) - x(low), 42, moss, green) +
     label(x(low) + 62, 89, t('0,317123', '0.317123'), paper, 18) +
     label(x(high) - 62, 89, t('0,329028', '0.329028'), paper, 18) +
     drop(a, ice) +
@@ -297,13 +297,13 @@ function account() {
   const k = 33,
     rule = Math.log2(7 * 6);
   const parts = [
-    [1, bronze, paper],
+    [1, moss, paper],
     [rule, sea, ice],
   ];
   const legend = [
-    [152, paper, bronze, t('Prima cifra', 'First digit')],
+    [152, paper, moss, t('Prima cifra', 'First digit')],
     [334, ice, sea, t('Conteggi', 'Counts')],
-    [503, amber, '#7d5a2b', t('Posizioni', 'Positions')],
+    [503, green, '#426d4c', t('Posizioni', 'Positions')],
   ];
   return (
     rows
@@ -311,7 +311,7 @@ function account() {
         const y = 24 + 53 * i,
           total = 1 + rule + places;
         let x = 132;
-        const bars = [...parts, [places, '#7d5a2b', amber]]
+        const bars = [...parts, [places, '#426d4c', green]]
           .map(([bits, fill, edge]) => {
             const s = bits ? rect(x, y, bits * k, 33, fill, edge) : '';
             x += bits * k;
@@ -339,9 +339,9 @@ function account() {
 function board() {
   const x = (i) => 74 + 52 * i;
   return (
-    rect(38, 22, 644, 88, '#17150f', copper) +
+    rect(38, 22, 644, 88, '#17150f', fern) +
     repeat(12, (i) => node(x(i), 55, i > 0, 14)) +
-    repeat(12, (i) => label(x(i), 97, i + 1, i ? dim : amber, 17)) +
+    repeat(12, (i) => label(x(i), 97, i + 1, i ? dim : green, 17)) +
     tape(157, 142, Array.from('100010000'), 46, (i) => i > 0 && i < 5) +
     label(120, 219, t('Metodo', 'Method'), ice, 18) +
     line(
@@ -351,7 +351,7 @@ function board() {
       ],
       ice,
     ) +
-    label(294, 219, t('Posizione 1', 'Position 1'), amber, 18) +
+    label(294, 219, t('Posizione 1', 'Position 1'), green, 18) +
     label(478, 219, t('Chiusura', 'End'), ice, 18) +
     label(630, 172, t('9 cifre', '9 digits'), paper, 20)
   );
@@ -389,7 +389,7 @@ function threshold() {
         [x(2), y(13)],
         [x(2), y(0)],
       ],
-      copper,
+      fern,
       1.2,
       dash,
     ) +
@@ -406,12 +406,12 @@ function threshold() {
         [x(0), y(5)],
         [x(5), y(25)],
       ],
-      amber,
+      green,
       2.6,
     ) +
     repeat(6, (k) => node(x(k), y(13), true, 5) + node(x(k), y(5 + 4 * k), false, 5)) +
     repeat(6, (k) => label(x(k), 230, k, paper, 18)) +
-    label(632, y(25) + 7, t('Regola', 'Rule'), amber, 20) +
+    label(632, y(25) + 7, t('Regola', 'Rule'), green, 20) +
     label(632, y(13) + 7, t('Memoria', 'Memory'), ice, 20) +
     label(56, 34, 'bit', dim, 18) +
     label(632, 230, t('Spente', 'Lamps out'), dim, 17)

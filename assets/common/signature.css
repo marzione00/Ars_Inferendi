@@ -27,7 +27,7 @@
   gap: 4px 20px;
 }
 .signature a {
-  color: var(--gold);
+  color: var(--accent);
 }
 .signature div a {
   display: inline-block;

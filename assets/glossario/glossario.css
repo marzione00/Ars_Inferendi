@@ -29,9 +29,9 @@
   gap: 8px 12px;
 }
 .kinds [aria-current] {
-  color: var(--gold);
-  border-color: var(--gold);
-  background: var(--gold-bg);
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-bg);
 }
 .filters {
   margin-top: 10px;
@@ -73,18 +73,18 @@
   justify-content: center;
   min-width: 36px;
   min-height: 36px;
-  color: var(--gold);
+  color: var(--accent);
   font: 600 1.05rem var(--title);
   text-decoration: none;
   border: 1px solid transparent;
 }
 .letters a:hover {
-  border-color: var(--gold);
+  border-color: var(--accent);
 }
 .initial {
   margin-top: 28px;
   font: 600 1.7rem var(--title);
-  color: var(--gold);
+  color: var(--accent);
 }
 .entry,
 .initial {
@@ -101,7 +101,7 @@
   border: 1px solid var(--line-2);
 }
 .entry:target {
-  border-color: var(--gold);
+  border-color: var(--accent);
   box-shadow: 0 0 22px var(--glow);
 }
 .entry h3 {
@@ -113,7 +113,7 @@
   text-decoration: none;
 }
 .entry h3 a:hover {
-  color: var(--gold);
+  color: var(--accent);
 }
 .other {
   margin-top: 3px;
@@ -209,7 +209,7 @@
   color: var(--bright);
 }
 .line li strong {
-  color: var(--gold);
+  color: var(--accent);
   font-weight: 600;
 }
 .nothing {

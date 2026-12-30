@@ -1,9 +1,9 @@
-import { line, oval, text, repeat, ice, amber, paper, ink } from '../solidi.js';
+import { line, oval, text, repeat, ice, green, paper, ink } from '../solidi.js';
 import { localize as t, locale } from '../i18n/locale.js';
 import { renderDiagram } from '../common/diagram.js';
 import { angle, compareCalibrations, fisher } from './geometria.js';
 
-const rule = '#967f52';
+const rule = '#678d6e';
 const shared = '#b6aa89';
 const label = (x, y, s, color = paper, size = 17) =>
   text(x, y, s, color, size, 'font-weight="600"');
@@ -41,9 +41,9 @@ export function dial({ p, q }) {
   s += line([point(Math.PI / 2), origin, point(0)], rule, 1.4);
   s += arc(start, end, paper, 8);
   s += line([origin, point(start)], ice, 2.4);
-  s += line([origin, point(end)], amber, 2.4, 'stroke-dasharray="6 3"');
+  s += line([origin, point(end)], green, 2.4, 'stroke-dasharray="6 3"');
   s += oval(...point(start), 5, 5, ice, ink, 1.3);
-  s += oval(...point(end), 8, 8, 'none', amber, 2.4);
+  s += oval(...point(end), 8, 8, 'none', green, 2.4);
   s += oval(...origin, 5, 5, ink, paper, 2);
   return s + label(138, 208, t('raggio 2', 'radius 2'), shared, 15);
 }
@@ -99,7 +99,7 @@ export function histogram({ n, first, second, overlap }) {
           [x(k), y(m)],
           [x(k), y(Math.max(a, b))],
         ],
-        a > b ? ice : amber,
+        a > b ? ice : green,
         width,
       );
   }

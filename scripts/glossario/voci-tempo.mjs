@@ -151,8 +151,8 @@ export const hidden = [
       'Finds the most probable succession of states given a tape. For every state and every step it keeps only the cheapest arrival, then goes back from the end.',
     ],
     [
-      'Dieci giorni con quattro scatti consecutivi. Il percorso in ambra, 6 giorni di pioggia e 4 asciutti, è la storia che costa meno.',
-      'Ten days with four signals in a row. The path in amber, 6 days of rain and 4 dry ones, is the story that costs least.',
+      'Dieci giorni con quattro scatti consecutivi. Il percorso in verde, 6 giorni di pioggia e 4 asciutti, è la storia che costa meno.',
+      'Ten days with four signals in a row. The path in green, 6 days of rain and 4 dry ones, is the story that costs least.',
     ],
   ],
   [

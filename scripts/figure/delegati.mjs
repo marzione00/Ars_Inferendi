@@ -2,11 +2,11 @@
 import { answers } from '../../assets/percorso/assistente.js';
 import {
   ice,
-  amber,
+  green,
   paper,
   ink,
   sea,
-  bronze,
+  moss,
   dim,
   t,
   line,
@@ -55,10 +55,10 @@ function cells() {
         [476, 74],
         [476, 178],
       ],
-      amber,
+      green,
       2.4,
     ) +
-    label(416, 210, '1 kHz', amber, 17) +
+    label(416, 210, '1 kHz', green, 17) +
     line(
       Array.from({ length: 22 }, (_, k) => [
         536 + 6 * Math.floor(k / 2),
@@ -83,7 +83,7 @@ function covered() {
       )
       .join('') +
     label(280, 220, t('Letti, senza costo', 'Read, at no cost'), dim, 16) +
-    label(597, 220, t('Costo', 'Cost'), amber, 16)
+    label(597, 220, t('Costo', 'Cost'), green, 16)
   );
 }
 
@@ -119,13 +119,13 @@ function adapter() {
     rect(70, 34, 160, 160, ink, dim) +
     label(150, 122, 'W', paper, 30) +
     label(150, 220, thousands(1048576), paper, 17) +
-    label(290, 122, '+', amber, 28) +
-    rect(372, 34, 8, 160, bronze, amber) +
-    label(376, 220, 'B', amber, 18) +
+    label(290, 122, '+', green, 28) +
+    rect(372, 34, 8, 160, moss, green) +
+    label(376, 220, 'B', green, 18) +
     label(420, 122, '×', dim, 22) +
-    rect(456, 110, 160, 8, bronze, amber) +
-    label(536, 146, 'A', amber, 18) +
-    label(536, 220, thousands(8192), amber, 17)
+    rect(456, 110, 160, 8, moss, green) +
+    label(536, 146, 'A', green, 18) +
+    label(536, 220, thousands(8192), green, 17)
   );
 }
 
@@ -172,14 +172,14 @@ function ratio() {
             X(p) + 42,
             Y(-Math.log2(p)) - 10,
             decimal((-Math.log2(p)).toFixed(3).replace(/\.?0+$/, '')),
-            p === 0.5 ? amber : ice,
+            p === 0.5 ? green : ice,
             17,
           ) +
           label(X(p), 222, decimal(p), paper, 16),
       )
       .join('') +
     [0, 2, 4].map((c) => label(76, Y(c) + 6, c, paper, 16)).join('') +
-    label(X(0.5) + 6, Y(1) + 28, t('Riferimento', 'Reference'), amber, 16)
+    label(X(0.5) + 6, Y(1) + 28, t('Riferimento', 'Reference'), green, 16)
   );
 }
 
@@ -256,7 +256,7 @@ function verdicts() {
                             [x - 5, y - 5],
                             [x + 5, y + 5],
                           ],
-                          amber,
+                          green,
                           2,
                         ) +
                         line(
@@ -264,7 +264,7 @@ function verdicts() {
                             [x + 5, y - 5],
                             [x - 5, y + 5],
                           ],
-                          amber,
+                          green,
                           2,
                         ));
             })
@@ -282,8 +282,8 @@ function answer() {
         y,
         13,
         34,
-        on(i + 1) ? (i < 12 ? bronze : sea) : ink,
-        on(i + 1) ? (i < 12 ? amber : ice) : faint,
+        on(i + 1) ? (i < 12 ? moss : sea) : ink,
+        on(i + 1) ? (i < 12 ? green : ice) : faint,
       ),
     );
   return (
@@ -301,10 +301,10 @@ function answer() {
       dash,
     ) +
     label(158, 202, 1, paper, 15) +
-    label(150 + 17 * 11.4, 202, 12, amber, 16) +
+    label(150 + 17 * 11.4, 202, 12, green, 16) +
     label(150 + 17 * 29.4, 202, 30, paper, 15) +
     label(400, 110, '4,907 bit'.replace(',', t(',', '.')), ice, 17) +
-    label(400, 228, '0 bit', amber, 17)
+    label(400, 228, '0 bit', green, 17)
   );
 }
 
@@ -348,8 +348,8 @@ export const delegates = {
       'A matrix of 1,048,576 weights and two thin strips that together contain 8,192.',
     ),
     t(
-      'La matrice congelata e la correzione di rango 4, per un lato di 1.024. Si addestrano soltanto le due strisce in ambra, 8.192 numeri. Il loro spessore è esagerato.',
-      'The frozen matrix and the correction of rank 4, for a side of 1,024. Only the two strips in amber are trained, 8,192 numbers. Their thickness is exaggerated.',
+      'La matrice congelata e la correzione di rango 4, per un lato di 1.024. Si addestrano soltanto le due strisce in verde, 8.192 numeri. Il loro spessore è esagerato.',
+      'The frozen matrix and the correction of rank 4, for a side of 1,024. Only the two strips in green are trained, 8,192 numbers. Their thickness is exaggerated.',
     ),
     adapter,
   ),

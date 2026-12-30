@@ -1,12 +1,12 @@
 // Figure di «generazione». I pesi, le correzioni e le estrazioni sono ricalcolati qui.
 import {
   ice,
-  amber,
+  green,
   paper,
   ink,
-  copper,
+  fern,
   sea,
-  bronze,
+  moss,
   dim,
   t,
   line,
@@ -22,8 +22,8 @@ import { decimal, dash, rust } from './tratti.mjs';
 const ember = '#513121';
 const sigmoid = (a) => 1 / (1 + Math.exp(-a));
 const lamp = (x, y, on, r = 13) =>
-  `<circle cx="${x}" cy="${y}" r="${r}" fill="${on ? bronze : ink}" stroke="${on ? amber : dim}" stroke-width="2"/>`;
-const arrow = (a, b, c = copper, w = 2) => {
+  `<circle cx="${x}" cy="${y}" r="${r}" fill="${on ? moss : ink}" stroke="${on ? green : dim}" stroke-width="2"/>`;
+const arrow = (a, b, c = fern, w = 2) => {
   const l = Math.hypot(b[0] - a[0], b[1] - a[1]),
     u = [(b[0] - a[0]) / l, (b[1] - a[1]) / l];
   return (
@@ -49,7 +49,7 @@ function mirror() {
     return (
       [...s]
         .map(
-          (c, i) => lamp(X(i), y, c === '1') + label(X(i), y + 6, c, c === '1' ? amber : dim, 17),
+          (c, i) => lamp(X(i), y, c === '1') + label(X(i), y + 6, c, c === '1' ? green : dim, 17),
         )
         .join('') +
       link(502, 548, y) +
@@ -60,8 +60,8 @@ function mirror() {
     w
       .map(
         (v, i) =>
-          rect(X(i) - 23, 24, 46, 34, v > 0 ? sea : bronze, v > 0 ? ice : amber) +
-          label(X(i), 47, (v > 0 ? '+' : '−') + Math.abs(v), v > 0 ? ice : amber, 19),
+          rect(X(i) - 23, 24, 46, 34, v > 0 ? sea : moss, v > 0 ? ice : green) +
+          label(X(i), 47, (v > 0 ? '+' : '−') + Math.abs(v), v > 0 ? ice : green, 19),
       )
       .join('') +
     line(
@@ -81,8 +81,8 @@ function mirror() {
 
 function stage(x, y, name, value, on = true) {
   return (
-    rect(x - 52, y - 39, 104, 78, on ? sea : bronze, on ? ice : amber) +
-    label(x, y - 6, name, on ? ice : amber, 23) +
+    rect(x - 52, y - 39, 104, 78, on ? sea : moss, on ? ice : green) +
+    label(x, y - 6, name, on ? ice : green, 23) +
     label(x, y + 24, value, paper, 20)
   );
 }
@@ -97,8 +97,8 @@ function cascade() {
     stage(600, 124, 'q', decimal(q0.toFixed(4))) +
     link(180, 298, 124) +
     link(420, 538, 124) +
-    label(239, 105, 'w = 1', amber, 21) +
-    label(479, 105, 'v = −1', amber, 21) +
+    label(239, 105, 'w = 1', green, 21) +
+    label(479, 105, 'v = −1', green, 21) +
     label(120, 194, t('Fotocellula', 'Photocell'), dim, 19) +
     label(360, 194, t('Primo stadio', 'First stage'), dim, 19) +
     label(600, 194, t('Secondo stadio', 'Second stage'), dim, 19)
@@ -159,7 +159,7 @@ function slopes() {
     return (
       line(
         p.map(([c, e]) => [X(c), Y(e)]),
-        '#5c4a28',
+        '#38553e',
         1.5,
       ) + label(X(a) + 31, Y(b) + 6, decimal(l), dim, 17)
     );
@@ -183,8 +183,8 @@ function slopes() {
       1.8,
     ) +
     path.map(([a, b], i) => node(X(a), Y(b), i > 0, i ? 3.6 : 7)).join('') +
-    label(X(2.4) + 22, 218, 'w', amber, 20) +
-    label(52, 35, 'v', amber, 20) +
+    label(X(2.4) + 22, 218, 'w', green, 20) +
+    label(52, 35, 'v', green, 20) +
     label(664, 35, 'bit', dim, 17)
   );
 }
@@ -231,20 +231,20 @@ function dark() {
         [X(0), Y(0.5)],
         [X(1), Y(0.5)],
       ],
-      '#5c4a28',
+      '#38553e',
       1.2,
       dash,
     ) +
     [0, 0.5, 1].map((p) => label(68, Y(p) + 6, 100 * p + '%', paper, 17)).join('') +
     [0, 0.2, 0.4, 0.6, 0.8, 1].map((x) => label(X(x), 224, decimal(x), paper, 17)).join('') +
-    curve(h, amber) +
+    curve(h, green) +
     curve(q, ice) +
     node(X(0.8), Y(q(0.8)), true, 7) +
     node(X(0.1), Y(q(0.1)), true, 7) +
     node(X(0.8), Y(h(0.8)), false, 6) +
     node(X(0.1), Y(h(0.1)), false, 6) +
     label(X(1) + 26, Y(q(1)) + 7, 'q', ice, 21) +
-    label(X(1) + 26, Y(h(1)) - 3, 'h', amber, 21) +
+    label(X(1) + 26, Y(h(1)) - 3, 'h', green, 21) +
     label(660, 224, t('Luce', 'Light'), dim, 17)
   );
 }
@@ -307,14 +307,14 @@ function learned() {
       r
         .slice(0, 6)
         .map((v, i) => {
-          const c = v > 0 ? ice : amber;
+          const c = v > 0 ? ice : green;
           return (
             rect(
               X(i) - 15,
               Math.min(Y(0), Y(v)),
               30,
               Math.abs(Y(v) - Y(0)),
-              v > 0 ? sea : bronze,
+              v > 0 ? sea : moss,
               c,
             ) + label(X(i), v > 0 ? Y(v) - 9 : Y(v) + 21, decimal(v.toFixed(1)), c, 17)
           );
@@ -371,12 +371,12 @@ function wheel() {
       u = draws[i];
     return (
       lamp(62, y + 13, last === '1') +
-      label(62, y + 19, last, last === '1' ? amber : dim, 17) +
+      label(62, y + 19, last, last === '1' ? green : dim, 17) +
       link(84, 134, y + 13) +
       rect(X(0), y, 480 * p, 26, ink, dim) +
-      rect(X(p), y, 480 * (1 - p), 26, bronze, amber) +
+      rect(X(p), y, 480 * (1 - p), 26, moss, green) +
       (480 * p > 30 ? label(X(p / 2), y + 19, 0, dim, 17) : '') +
-      (480 * (1 - p) > 30 ? label(X((1 + p) / 2), y + 19, 1, amber, 17) : '') +
+      (480 * (1 - p) > 30 ? label(X((1 + p) / 2), y + 19, 1, green, 17) : '') +
       line(
         [
           [X(u), y - 7],
@@ -412,14 +412,14 @@ function practice() {
 // Probabilità delle quattro continuazioni di due cifre dopo uno zero.
 function fork() {
   const branch = (a, b, text, up) =>
-    line([a, b], copper, 1.8) +
+    line([a, b], fern, 1.8) +
     label((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + (up ? -11 : 23), text, paper, 18);
   const leaf = (y, s, p, bits) =>
     label(520, y + 6, s, ice, 20) +
     label(584, y + 6, p, paper, 19) +
-    label(664, y + 6, decimal(bits.toFixed(3)), amber, 18);
+    label(664, y + 6, decimal(bits.toFixed(3)), green, 18);
   const dot = (x, y, c) =>
-    lamp(x, y, c === '1', 17) + label(x, y + 7, c, c === '1' ? amber : dim, 20);
+    lamp(x, y, c === '1', 17) + label(x, y + 7, c, c === '1' ? green : dim, 20);
   return (
     branch([110, 122], [278, 70], '1/8', true) +
     branch([110, 122], [278, 178], '7/8', false) +
@@ -458,7 +458,7 @@ function contexts() {
     tables.map(([k]) => label(X(k), 224, k, paper, 17)).join('') +
     line(
       tables.map(([k, n]) => [X(k), Y(n)]),
-      amber,
+      green,
       1.8,
     ) +
     line(
@@ -468,7 +468,7 @@ function contexts() {
     ) +
     tables.map(([k, n]) => node(X(k), Y(n), false, 5)).join('') +
     dials.map(([k, n]) => node(X(k), Y(n), true, 5)).join('') +
-    label(420, 60, t('Taccuini', 'Notebooks'), amber, 19) +
+    label(420, 60, t('Taccuini', 'Notebooks'), green, 19) +
     label(520, 104, t('Manopole', 'Dials'), ice, 19) +
     label(668, 224, t('Cifre', 'Digits'), dim, 16)
   );
@@ -525,8 +525,8 @@ export const backward = {
       'As the light grows the intermediate value falls from 0.5 almost to zero and the announcement of day rises from 2 to 93 per cent.',
     ),
     t(
-      'L’apparecchio con termine costante dopo duecento coppie di correzioni. La curva ambra è il valore intermedio, alto al buio. L’azzurra è l’annuncio di giorno. I segni corrispondono alla notte di luna e alla mattina.',
-      'The device with a constant term after two hundred pairs of corrections. The amber curve is the intermediate value, high in the dark. The blue one is the announcement of day. The marks correspond to the moonlit night and to the morning.',
+      'L’apparecchio con termine costante dopo duecento coppie di correzioni. La curva verde è il valore intermedio, alto al buio. L’azzurra è l’annuncio di giorno. I segni corrispondono alla notte di luna e alla mattina.',
+      'The device with a constant term after two hundred pairs of corrections. The green curve is the intermediate value, high in the dark. The blue one is the announcement of day. The marks correspond to the moonlit night and to the morning.',
     ),
     dark,
   ),
