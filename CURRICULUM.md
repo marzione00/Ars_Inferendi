@@ -2,6 +2,8 @@
 
 Il filo del libro è il costo di descrivere ciò che si osserva quando si dispone di una conoscenza incompleta. Nella prima parte il lettore conosce la distribuzione degli esiti. Più avanti deve stimarla, trasmettere un messaggio attraverso un canale, giudicare un modello a partire dai dati e infine prevedere una parola sulla base delle precedenti.
 
+## Parti tematiche
+
 L’[inventario](INVENTORY.md) assegna ogni pagina a una parte e ne conserva gli indirizzi in italiano e inglese. Le parti raggruppano gli argomenti. L’ordine di lettura è quello della numerazione dei capitoli.
 
 | Parte | Problema da cui muovere | Passaggio teorico | Risultato che il lettore deve saper ricostruire |
@@ -78,11 +80,8 @@ Per le posizioni rotanti, le query raggruppate, la cache, LoRA, DPO, il recupero
 
 I testi si trovano in `content/notebooks`, una pagina per lingua, e adoperano le direttive dei capitoli. «Confini» continua il racconto del capitolo 06. «Sintesi» comincia dal giudice, perché la sua omissione porta al codice e la sfocatura del codice porta alla nebbia. Ogni numero stampato è calcolato di nuovo da `tests/quaderni.mjs`.
 
-### Riscontri aperti
+### Riscontri delle fonti
 
-1. Le pagine originali del manuale del Mark I e dell’articolo di Boser, Guyon e Vapnik, finora riscontrati su trascrizioni.
-2. L’articolo di Bruineberg, Dołęga, Dewhurst e Baltieri, del quale si è letto il sommario.
+La [guida storica](HISTORY.md) distingue in ogni caso il documento consultato, il passo utilizzato e la ricostruzione dell’esempio. Per il Mark I si dispone di una trascrizione del manuale. Per le cifre manoscritte si sono confrontati il § 4 e la figura 3 dell’articolo di Boser, Guyon e Vapnik. La distinzione fra le due coperte si legge nel § 2.5 di Bruineberg e colleghi. Il rinvio alla stanza buia è a Friston, Thornton e Clark (2012).
 
-I diciotto capitoli, i sei quaderni e i testi dei laboratori sono stati letti di seguito in italiano e in inglese. La lettura comprende i suggerimenti degli esercizi, le spiegazioni dei termini nelle formule, le didascalie e le descrizioni delle figure. Le etichette composte dal programma sono controllate in ogni fotogramma da `tests/edition.mjs`, che in inglese verifica il plurale delle unità e le virgolette.
-
-Lo stato del riscontro di ogni fonte è indicato nella [guida storica](HISTORY.md).
+Per rivedere un capitolo si leggono insieme il manoscritto e gli inserti teorici, poi la pagina composta nelle due lingue. Si includono suggerimenti, spiegazioni dei simboli, didascalie e descrizioni delle figure. Le prove in `tests/edition.mjs` riguardano le etichette dei fotogrammi, il plurale delle unità e le virgolette inglesi.

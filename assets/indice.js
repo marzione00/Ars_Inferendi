@@ -103,7 +103,7 @@ export const chapters = [
   },
 ];
 
-// Il menu segue la teoria. Ogni voce apre il primo capitolo di una parte del libro.
+// Otto accessi rapidi seguono la numerazione dei capitoli. Le nove parti tematiche sono nell’inventario.
 const parts = [
   ['informazione', copy.foundations],
   ['inferenza', copy.inference],
@@ -115,7 +115,7 @@ const parts = [
   ['testo', 'LLM'],
 ];
 const rank = (path) => chapters.findIndex((chapter) => chapter.path === path);
-/** La parte di un capitolo. L'ultimo chiude il libro e non ne ha una. */
+/** Accesso da evidenziare per il capitolo corrente. La conclusione si raggiunge anche dall’indice. */
 export const partOf = (path) =>
   rank(path) < chapters.length - 1 && parts.findLast(([first]) => rank(first) <= rank(path))?.[0];
 export const menu = (here, base = '') =>

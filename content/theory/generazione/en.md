@@ -48,7 +48,7 @@ The derivative is thus computed from the value already produced, without evaluat
 
 ### The backward calculation
 
-A network, however large, reduces to a succession of elementary operations. Let $u_1, \ldots, u_n$ be the quantities that are computed one after another, from the inputs and the weights to the loss $L = u_n$. Each depends directly on some of the preceding ones, and we shall write $i \to j$ when $u_i$ appears in the operation that produces $u_j$.
+A network, however large, reduces to a sequence of elementary operations. Let $u_1, \ldots, u_n$ be the quantities that are computed one after another, from the inputs and the weights to the loss $L = u_n$. Each depends directly on some of the preceding ones, and we shall write $i \to j$ when $u_i$ appears in the operation that produces $u_j$.
 
 :::teorema{#calcolo-ritroso} Backpropagation
 The derivatives $\bar{u}_i = \partial L/\partial u_i$ are all obtained, in reverse order, by setting $\bar{u}_n = 1$ and
@@ -169,7 +169,7 @@ With a greater variance the values grow from layer to layer and saturate the uni
 ### Composing by drawing
 
 :::definizione{#def-catena-uno} Markov chain
-A succession of symbols is a first-order Markov chain if the probability of each, given all the preceding ones, depends only on the last. The transition probabilities $A_{ij} = P(x_{t+1} = j ∣ x_t = i)$ form a table whose rows have sum one.
+A sequence of symbols is a first-order Markov chain if the probability of each, given all the preceding ones, depends only on the last. The transition probabilities $A_{ij} = P(x_{t+1} = j ∣ x_t = i)$ form a table whose rows have sum one.
 :::
 
 The two notebooks of Nereide-7 are the two rows of the table ([Murphy II, § 2.6]({{fonte:murphy2}})). The wheel derives a symbol from them by dividing the turn into parts as long as the probabilities. A number uniform between zero and one falls in the part of length $p_j$ with probability $p_j$, and the strip composed therefore has the probabilities required.
@@ -186,18 +186,18 @@ $$\pi_t - \pi^{*} = (1 - a - b)^t\, (\pi_0 - \pi^{*}), \quad \pi^{*} = \frac{b}{
 The next symbol is 0 if the present one is 0 and does not change, or is 1 and changes, hence $\pi_{t+1} = (1 - a)\pi_t + b(1 - \pi_t) = b + (1 - a - b)\pi_t$. The value $\pi^{*}$ satisfies $\pi^{*} = b + (1 - a - b)\pi^{*}$. On subtracting the two equalities the deviation is multiplied at every step by $1 - a - b$, which is smaller than one in absolute value.
 :::
 
-For Nereide-7 one has $a = 7/8$ and $b = 6/7$, whence $\pi^{*} \approx 0.495$. The factor is $-0.732$, and the negative sign expresses the alternation: after a zero the probability of another zero is smaller than the final value, after two steps greater, and the oscillations die out. The hypotheses exclude two cases. If $a = b = 0$ the chain keeps the first symbol for ever. If $a = b = 1$ it alternates without end, and the probability in place $t$ goes on depending on the start. For chains with more symbols the corresponding theorem requires that every symbol be reachable from every other and that there be no fixed period of return ([Murphy II, § 2.6.4]({{fonte:murphy2}})).
+For Nereide-7 we have $a = 7/8$ and $b = 6/7$, whence $\pi^{*} \approx 0.495$. The factor is $-0.732$, and the negative sign expresses the alternation: after a zero the probability of another zero is smaller than the final value, after two steps greater, and the oscillations die out. The hypotheses exclude two cases. If $a = b = 0$ the chain keeps the first symbol for ever. If $a = b = 1$ it alternates without end, and the probability in place $t$ goes on depending on the start. For a finite chain, mutual reachability of all states and aperiodicity suffice for convergence to the same distribution from every initial state ([Murphy II, § 2.6.4]({{fonte:murphy2}})).
 
 ### How much chance is needed
 
-Composing strips consumes random numbers. The minimum is found by counting the tosses of a coin.
+In the [game of questions](../informazione/#domande-decisione) the answer was already in the drawer and we had to find it. Here the drawer is empty. Each toss of a fair coin takes us down one branch of the tree until we reach a leaf that tells us which symbol to write. Each symbol must occur with its assigned probability. How many tosses will that cost us on average?
 
 :::proposizione{#lanci-minimi} Tosses required
 A procedure that derives a symbol $X$ from tosses of a fair coin, stopping when the tosses already seen determine it, uses on average at least $H(X)$ of them.
 :::
 
 :::dimostrazione
-The successions of tosses on which the procedure stops are the leaves of a binary tree, and the one that requires $\ell$ tosses has probability $2^{-\ell}$. The entropy of the leaf reached is $\sum 2^{-\ell}\, \ell$, that is, the mean number of tosses. The symbol is a function of the leaf, and its entropy cannot be greater.
+The sequences of tosses on which the procedure stops are the leaves of a binary tree, and the one that requires $\ell$ tosses has probability $2^{-\ell}$. The entropy of the leaf reached is $\sum 2^{-\ell}\, \ell$, that is, the mean number of tosses. The symbol is a function of the leaf, and its entropy cannot be greater.
 :::
 
 :::esempio{#compressore-letto-contrario} The compressor read backwards
@@ -233,7 +233,7 @@ where $y_c = 1$ and the other $y_i$ are zero.
 :::
 
 :::dimostrazione
-One has $L \ln 2 = \ln \sum_j e^{z_j} - z_c$. The derivative of the first term with respect to $z_i$ is $e^{z_i}/\sum_j e^{z_j} = q_i$, that of the second is $-y_i$.
+We have $L \ln 2 = \ln \sum_j e^{z_j} - z_c$. The derivative of the first term with respect to $z_i$ is $e^{z_i}/\sum_j e^{z_j} = q_i$, that of the second is $-y_i$.
 :::
 
 The form is the same as in the case of two symbols, [Murphy I (§ 13.3.3.1)]({{fonte:murphy1}}) derives it in the same way, and the signals of all the symbols have sum zero. The formula (@errore-softmax) is the point from which the return starts in every network that predicts symbols, including those of the following chapters. No derivative of the softmax multiplies the difference, and an announcement that is wrong with great confidence receives a correction close to the greatest possible.

@@ -63,7 +63,7 @@ Un codice a prefisso con somma di Kraft $Z$ sottintende la distribuzione $q_i = 
 
 $$\sum_i p_i \ell_i = H(p) + D(p \,\|\, q) - \log_2 Z \ge H(p),$$ {#lunghezza-divergenza}
 
-ed esiste un codice con lunghezza media minore di $H(p) + 1$.
+e, limitandosi agli esiti di probabilità positiva e ammettendo la parola vuota per un unico esito certo, esiste un codice di lunghezza media minore di $H(p) + 1$.
 :::
 
 :::dimostrazione
@@ -71,6 +71,8 @@ Dalla definizione $\ell_i = -\log_2 q_i - \log_2 Z$. Mediando e aggiungendo e so
 :::
 
 La lunghezza ideale di una parola è la sorpresa dell’evento, e scegliere un codice equivale a dichiarare una distribuzione. È la distribuzione di Gibbs per livelli di energia proporzionali a $\ell_i$, con $\beta \varepsilon = \ln 2$ per ogni cifra ([capitolo primo](../informazione/#distribuzione-canonica-principio)). Nel codice dei mesi la media è 3,465 e l’entropia 2,424. Dell’eccedenza di 1,042 bit appena 0,023 dipendono dallo spazio inutilizzato, cioè da $-\log_2 (63/64)$, e il resto dalla divergenza fra il clima vero e quello sottinteso.
+
+Possiamo ora saldare un debito del primo capitolo. Per il [diario](../informazione/#limite-lunghezza-media) la parola di codice descrive un blocco di giornate. Per la [chiusa](../informazione/#domande-decisione) raccoglie le risposte date al segretario fino alla decisione. In entrambi i casi nessuna parola completa può essere l’inizio di un’altra. Questo bastava per applicare il limite inferiore.
 
 ### Il codice migliore
 
@@ -87,6 +89,8 @@ La costruzione è quella di [MacKay (§ 5.5)]({{fonte:mackay}}). Applicata ai tr
 # memoria
 
 ### Prevedere con un taccuino vuoto
+
+Questa è la [regola di successione](../inferenza/#regola-successione) già ottenuta ordinando le palle sul tavolo di Bayes. Qui la ricaviamo dalle probabilità per poter cambiare la distribuzione iniziale.
 
 :::teorema{#previsione-taccuino-appena} La regola di Laplace
 Le cifre siano indipendenti e uguali a uno con una probabilità ignota $\theta$, che prima dei dati si considera distribuita uniformemente fra zero e uno. Dopo $n$ cifre, delle quali $k$ uguali a uno, la probabilità che la successiva sia uno è

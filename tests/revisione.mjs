@@ -97,25 +97,49 @@ assert.deepEqual(
 );
 // Un rinvio che nomina un capitolo per posto deve condurre al capitolo che occupa quel posto.
 const ordinals = {
-  it: 'primo secondo terzo quarto quinto sesto settimo ottavo nono decimo undicesimo dodicesimo tredicesimo',
-  en: 'first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth thirteenth',
+  it: 'primo secondo terzo quarto quinto sesto settimo ottavo nono decimo undicesimo dodicesimo tredicesimo quattordicesimo quindicesimo sedicesimo diciassettesimo diciottesimo',
+  en: 'first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth thirteenth fourteenth fifteenth sixteenth seventeenth eighteenth',
 };
+function destination(i, label, lang) {
+  const words = label.toLowerCase().split(/[^\p{L}]+/u);
+  const noun = words.indexOf(lang === 'it' ? 'capitolo' : 'chapter');
+  if (noun < 0) return null;
+  const before = words[noun - 1],
+    after = words[noun + 1];
+  const rank = ordinals[lang].split(' ');
+  if (['precedente', 'previous'].some((w) => w === before || w === after)) return i - 1;
+  if (['prossimo', 'next', 'successivo', 'following'].some((w) => w === before || w === after))
+    return i + 1;
+  const at = rank.findIndex((w) => w === before || w === after);
+  return at < 0 ? null : at;
+}
+for (const lang of ['it', 'en']) {
+  const words = ordinals[lang].split(' ');
+  assert.equal(words.length, chapters.length);
+  for (const [place, word] of words.entries())
+    assert.equal(destination(0, word + (lang === 'it' ? ' capitolo' : ' chapter'), lang), place);
+}
+assert.equal(destination(5, 'capitolo primo', 'it'), 0);
 let ranked = 0;
 for (const [i, { path }] of chapters.entries())
   for (const lang of ['it', 'en']) {
-    const html = readFileSync(`content/chapters/${path}/${lang}.html`, 'utf8');
-    for (const [, target, words] of html.matchAll(
-      /<a href="\.\.\/([a-z]+)\/[^"]*">([^<]*(?:capitolo|chapter)[^<]*)<\/a>/g,
-    )) {
-      const at = ordinals[lang].split(' ').findIndex((word) => words.includes(word + ' '));
-      const place = /precedente|previous/.test(words)
-        ? i - 1
-        : /prossimo|next/.test(words)
-          ? i + 1
-          : at;
+    const html = readFileSync('content/chapters/' + path + '/' + lang + '.html', 'utf8');
+    const theory = readFileSync('content/theory/' + path + '/' + lang + '.md', 'utf8');
+    const refs = [
+      ...Array.from(
+        html.matchAll(/<a href="\.\.\/([a-z]+)\/[^"]*">([^<]*(?:capitolo|chapter)[^<]*)<\/a>/gi),
+        (m) => [m[1], m[2]],
+      ),
+      ...Array.from(
+        theory.matchAll(/\[([^\]]*(?:capitolo|chapter)[^\]]*)\]\(\.\.\/([a-z]+)\/[^)]*\)/gi),
+        (m) => [m[2], m[1]],
+      ),
+    ];
+    for (const [target, words] of refs) {
       assert.doesNotMatch(words, /\d/, path + ' · ' + words);
-      if (place < 0) continue;
-      assert.equal(chapters[place].path, target, path + ' · ' + lang + ' · ' + words);
+      const place = destination(i, words, lang);
+      if (place === null) continue;
+      assert.equal(chapters[place]?.path, target, path + ' · ' + lang + ' · ' + words);
       ranked++;
     }
   }

@@ -11,7 +11,7 @@ $$\mathbb{E}[u ∣ r] = \frac{\sigma_u^2}{\sigma_u^2 + \sigma_e^2}\; r.$$ {#meri
 :::
 
 :::dimostrazione
-The density of $u$ given $r$ is proportional to the product of the density of $u$ and that of $e = r - u$, that is, to the exponential of $-u^2/2\sigma_u^2 - (r - u)^2/2\sigma_e^2$. The exponent is a quadratic function of $u$, and the density is therefore a Gaussian curve with its mean at the point of maximum. Setting the derivative to zero one has $-u/\sigma_u^2 + (r - u)/\sigma_e^2 = 0$, whence the thesis.
+The density of $u$ given $r$ is proportional to the product of the density of $u$ and that of $e = r - u$, that is, to the exponential of $-u^2/2\sigma_u^2 - (r - u)^2/2\sigma_e^2$. The exponent is a quadratic function of $u$, and the density is therefore a Gaussian curve with its mean at the point of maximum. Setting the derivative to zero gives $-u/\sigma_u^2 + (r - u)/\sigma_e^2 = 0$, which proves the claim.
 :::
 
 It is the calculation that in [MacKay (§ 36.1)]({{fonte:mackay}}) serves to correct the estimate of a deposit with the result of a prospecting. If the two standard deviations are equal, half of the measured advantage is illusory, and (@merito-reale) shows that the illusory part grows in proportion to the score reached. The error $e$ includes everything that the test rewards without meaning to: the temperature of the room in the case of the circuit, the probability of the continuations in that of the machine of Mneme.
@@ -100,7 +100,7 @@ From (@ottimo-premio) one obtains $r_i = \beta \ln(\pi^{*}_i/\rho_i) + \beta \ln
 
 The proof is that of the [softmax as the solution of a maximum problem](../transformer/#variazionale), with the reference distribution in place of the uniform one, and the statement is the formula of Donsker and Varadhan ([Polyanskiy and Wu, § 4.3]({{fonte:polyanskiyWu}})) read as a rule of behaviour. In practice the answers are too many for $Z$ to be computed, and one proceeds by successive corrections, limiting at every step the distance from the previous machine ([Murphy II, § 35.3.4]({{fonte:murphy2}})).
 
-In the case of the two equiprobable answers with an advantage of $\ln 3$, with $\beta = 4$ the probability of “9” is 0.568 and the distance from the reference 0.013 bits; with $\beta = 1$ one has 0.750 and 0.189; with $\beta = 0.25$ one arrives at 0.988 and 0.905, close to the whole bit that certainty costs.
+In the case of the two equiprobable answers with an advantage of $\ln 3$, with $\beta = 4$ the probability of “9” is 0.568 and the distance from the reference 0.013 bits; with $\beta = 1$ we have 0.750 and 0.189; with $\beta = 0.25$ one arrives at 0.988 and 0.905, close to the whole bit that certainty costs.
 
 ### When the reward leads away from the purpose
 
@@ -245,9 +245,9 @@ $$P_e \ge 1 - \frac{I(X; Y) + 1}{\log_2 M}.$$ {#limite-fano}
 :::
 
 :::dimostrazione
-In [Fano’s inequality](../comunicazione/#disuguaglianza-fano) replace $H_2(P_e)$ by the larger value one and $M - 1$ by $M$. Since the values are equiprobable $H(X ∣ Y) = \log_2 M - I(X; Y)$, and one has $\log_2 M - I(X; Y) \le 1 + P_e \log_2 M$.
+In [Fano’s inequality](../comunicazione/#disuguaglianza-fano) replace $H_2(P_e)$ by the larger value one and $M - 1$ by $M$. Since the values are equiprobable $H(X ∣ Y) = \log_2 M - I(X; Y)$, and we have $\log_2 M - I(X; Y) \le 1 + P_e \log_2 M$.
 :::
 
-The monthly summary reported a single day of rain, without the date. The information that it contains on the day is zero, and with thirty equiprobable dates (@limite-fano) ensures a probability of error of at least 0.796; the exact value is 29/30. No training can remedy this, because the limitation concerns the data ([Polyanskiy and Wu, § 6.3]({{fonte:polyanskiyWu}})). To come down to zero error one needs an observation that supplies all the $\log_2 30 \approx 4.907$ bits, and the five digits of the tape can contain up to five. Four digits would distinguish at most sixteen dates.
+The monthly summary reported a single day of rain, without the date. The information that it contains on the day is zero, and with thirty equiprobable dates (@limite-fano) ensures a probability of error of at least 0.796; the exact value is 29/30. No training can remedy this, because the limitation concerns the data ([Polyanskiy and Wu, § 6.3]({{fonte:polyanskiyWu}})). To come down to zero error one needs an observation that supplies all the $\log_2 30 \approx 4.907$ bits, and five binary digits can distinguish thirty-two cases. Four digits can distinguish at most sixteen dates.
 
-The theorem thus offers the criterion that in the story belongs to the keeper. Before judging an answer one compares the information that the sources can contain with that which the question requires, and if the first is insufficient the only correct answer is the referral to a better source.
+To interpret the date we still need to know what triggers the recorder. A faithful copy preserves the instrument’s errors too.

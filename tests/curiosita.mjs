@@ -1,6 +1,7 @@
 // Il capitolo 18 viene ricalcolato da un modello esplicito, senza usare le formule del laboratorio.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { chapters } from '../assets/indice.js';
 import { diary } from '../scripts/figure/messaggera.mjs';
 import {
   belief,
@@ -19,6 +20,21 @@ const near = (a, b, tol = 1e-9) => assert.ok(Math.abs(a - b) <= tol, a + ' ≠ '
 const log = Math.log2;
 const sum = (a) => a.reduce((x, y) => x + y, 0);
 const H = (p) => -sum(p.filter((x) => x > 0).map((x) => x * log(x)));
+
+// La tavola finale deve seguire anche gli spostamenti di capitolo.
+for (const prefix of ['', 'en/']) {
+  const ring = readFileSync('dist/' + prefix + 'curiosita/fig-impieghi.svg', 'utf8');
+  const order = ['informazione', 'compressione', 'apprendimento', 'gpt', 'curiosita'];
+  const numbers = order.map((path) => {
+    const index = chapters.findIndex((entry) => entry.path === path);
+    assert.ok(index >= 0);
+    return String(index + 1).padStart(2, '0');
+  });
+  assert.deepEqual(
+    [...ring.matchAll(/>(\d{2})<\/text>/g)].map((m) => m[1]),
+    numbers,
+  );
+}
 
 // La guardiana. F è calcolata dalla congiunta e confrontata con sorpresa e distanza.
 for (let v = 0; v <= 100; v += 5) {

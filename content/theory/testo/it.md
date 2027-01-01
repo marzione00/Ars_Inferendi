@@ -66,9 +66,9 @@ $$\frac{(r + 1)\, \mathbb{E}[n_{r+1}]}{N}.$$ {#massa-r}
 La parola di posto $i$ si dica di tipo $r$ se la sua voce compare esattamente $r$ volte nelle altre $N - 1$ posizioni, cioè $r + 1$ volte in tutto. Le parole di tipo $r$ sono $(r + 1)\, n_{r+1}$, perché ogni voce che compare $r + 1$ volte occupa altrettante posizioni. Per ipotesi tutte le posizioni hanno la stessa probabilità di essere di tipo $r$, e questa è quindi la media di $(r + 1)\, n_{r+1}$ divisa per $N$. In particolare lo è per l’ultima.
 :::
 
-Per $r = 0$ la (@massa-r) è la regola di Turing: la probabilità di una voce nuova dopo $N - 1$ parole è il numero atteso delle voci comparse una volta sola, diviso per $N$. L’unica approssimazione della pratica consiste nel sostituire il valore atteso con quello osservato, e nel trascurare la differenza fra $N - 1$ e $N$.
+Per $r = 0$ la (@massa-r) dà la regola di Turing. La probabilità di una voce nuova dopo $N - 1$ parole è il numero atteso delle voci che compaiono una volta sola nelle $N$ parole, diviso per $N$. In pratica si sostituisce al numero atteso il conteggio fatto sul registro e si trascura la differenza fra $N - 1$ e $N$.
 
-Il teorema richiede che l’ordine sia irrilevante, proprietà detta scambiabilità, più debole dell’indipendenza. È l’ipotesi che i capitoli del libro violano quando vengono letti nell’ordine: mescolando le parole la previsione del 9,7% è confermata, mentre l’ultimo capitolo contiene l’8,5% di parole nuove contro il 6,8% annunciato, perché tratta un argomento diverso da quelli dei primi sei.
+Il teorema richiede che, permutando le parole, la probabilità della sequenza rimanga la stessa. Questa proprietà si chiama scambiabilità. Estrazioni indipendenti dalla medesima urna, con reinserimento, la garantiscono. La si ha però anche pescando senza reinserimento, quando le estrazioni dipendono l’una dall’altra. Nel libro l’ordine conta. A parole mescolate la previsione del 9,7% trova conferma. Letto di seguito ai primi sei capitoli, il settimo cambia argomento e porta l’8,5% di parole nuove contro il 6,8% previsto.
 
 Dividendo la massa (@massa-r) fra le $n_r$ voci viste $r$ volte si ottiene la probabilità da attribuire a ciascuna, che equivale a sostituire il conteggio $r$ con un conteggio corretto. La sostituzione dei valori attesi con quelli osservati è qui assai meno sicura, poiché per $r$ grande gli $n_r$ sono piccoli e irregolari.
 
@@ -112,7 +112,7 @@ Quando $m$ è a sua volta ricavata dai dati, il calcolo porta a un’indicazione
 
 ### Quando conviene una fusione
 
-Un testo diviso in $n$ unità scelte fra $V$ costa $n \log_2 V$ cifre, se tutte le unità si scrivono con la stessa lunghezza. Fondere una coppia frequente riduce $n$ e aumenta $V$ di uno.
+Con un modello uniforme su $V$ voci, il costo ideale di un testo di $n$ unità è $n \log_2 V$ bit. Per scrivere invece ogni unità con una parola binaria di lunghezza fissa occorre arrotondare per eccesso il costo per unità. Qui confronteremo i costi ideali. Fondere una coppia frequente riduce $n$ e aumenta $V$ di uno.
 
 :::proposizione{#guadagno-fusione} Guadagno di una fusione
 Se la coppia scelta si può sostituire in $f$ punti senza sovrapposizioni, la fusione accorcia il testo quando
@@ -138,7 +138,7 @@ Sia $P$ una distribuzione sulle sequenze di token e sia $x$ un testo. Per ogni d
 Poiché $P(x) = \sum_{s'} P(s')$, con la somma estesa alle divisioni di $x$, si ha $P(x) \ge P(s)$.
 :::
 
-Un modello addestrato soltanto sulle divisioni prodotte dal procedimento assegna alle altre probabilità trascurabili, e la differenza fra i due membri è piccola. Il risultato serve a garantire che il costo misurato in questo modo non sia mai ottimista.
+Quanto si paga in più dipende dalla probabilità complessiva delle altre divisioni. Se due divisioni esauriscono le possibilità e hanno lo stesso peso, contarne una sola costa un bit in più. Per sapere se lo scarto è piccolo occorre misurare la probabilità che il modello assegna alle divisioni escluse.
 
 # tabella
 

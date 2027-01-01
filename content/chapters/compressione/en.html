@@ -4,7 +4,7 @@
       <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; Chapter 03</p>
       <h1>Prediction<br><em>and compression</em></h1>
       <p class="ask">The Annals of Mneme · The smaller vaults</p>
-      <p class="lead">The Council’s instruction reached the clerk at Mneme as workmen were carrying the last shelves out of the wing he had himself arranged to give up. From now on the archive was to keep every reading from every instrument on Eidra.</p>
+      <p class="lead">The Council’s order reached the clerk at Mneme as the workmen were carrying the last shelves out of the wing he himself had ordered cleared. From now on the archive was to keep every reading from every instrument on Eidra.</p>
       <div class="tools"><a class="button primary" href="#lettura">Start reading</a><a class="button" href="#teoria">The theory in brief</a><a class="button" href="#laboratorio">Go to the lab</a></div>
     </div>
     <figure class="clima">
@@ -40,13 +40,13 @@
 
       <section id="lettura">
         <h2>Twenty thousand letters and an identical twin</h2>
-        <p>In January 1913 Andrei Markov laid before the Academy of Sciences in St Petersburg the results of a count that must have cost him many hours. He had copied out the first twenty thousand letters of <i>Eugene Onegin</i>, leaving aside the two Russian signs that have no sound of their own, and had recorded of each only whether it was a vowel or a consonant. All that remained of Pushkin’s poem was a long succession of two symbols. There were 8,638 vowels, a little over forty-three in every hundred letters.</p>
+        <p>In January 1913 Andrei Markov laid before the Academy of Sciences in St Petersburg the results of a count that must have cost him many hours. He had copied out the first twenty thousand letters of <i>Eugene Onegin</i>, leaving aside the two Russian signs that have no sound of their own, and had recorded of each only whether it was a vowel or a consonant. All that remained of Pushkin’s poem was a long sequence of two symbols. There were 8,638 vowels, a little over forty-three in every hundred letters.</p>
         <p>The count was addressed to a question in the theory of probability. Theorems about averages had first been proved for independent trials, and Markov had sought to extend them to the case in which each trial depends on the one before. In the poem that dependence could be measured. Only 1,104 vowels followed another vowel, about 12.8% of the occasions on which a vowel had just been read. After a consonant the frequency rose to 66.3%.</p>
         {{figura:onegin}}
-        <p>To anyone who has to transmit the succession, the difference represents a saving. A recipient who knows only the overall frequency pays <i>H₂(0.432)</i>, or 0.987 bits, for the average symbol. If he may also take the preceding letter into account, the mean falls to about 0.762 bits. This is the conditional entropy we calculated in the <a href="../informazione/#microstati">first chapter</a> for the photographs of the magnets, weighting the uncertainty left in each case by its frequency.</p>
+        <p>To anyone who has to transmit the sequence, the difference represents a saving. A recipient who knows only the overall frequency pays <i>H₂(0.432)</i>, or 0.987 bits, for the average symbol. If he may also take the preceding letter into account, the mean falls to about 0.762 bits. This is the conditional entropy we calculated in the <a href="../informazione/#microstati">first chapter</a> for the photographs of the magnets, weighting the uncertainty left in each case by its frequency.</p>
         <div class="eq">0.432 · H₂(0.128) + 0.568 · H₂(0.663) ≈ 0.762 bits</div>
         <h3>Shannon’s experiment</h3>
-        <p>In 1951 Claude Shannon entrusted the prediction to a person. The subject was asked to guess the first letter of a hidden passage of English prose. In one version of the experiment the guesses continued until the letter was found. The subject then went on to the next, with all the letters discovered so far in view. In place of the text, Shannon wrote down the number of attempts. A practised reader is often right at the first try, so the new succession consisted largely of ones.</p>
+        <p>In 1951 Claude Shannon entrusted the prediction to a person. The subject was asked to guess the first letter of a hidden passage of English prose. In one version of the experiment the guesses continued until the letter was found. The subject then went on to the next, with all the letters discovered so far in view. In place of the text, Shannon wrote down the number of attempts. A practised reader is often right at the first try, so the new sequence consisted largely of ones.</p>
         {{figura:gemelli}}
         <p>Shannon pointed out that the row of numbers preserved the entire text. To recover it one would need an identical twin of the first reader, who could be relied upon to reason in the same way in every circumstance. Faced with the same opening words, the twin would propose the same letters in the same order, and the number received would tell him where to stop. No such twin is to be found among human beings. Two instruments with the same settings will do just as well, provided that each prediction is made before the symbol it concerns is known.</p>
         {{trattazione:lettura}}
@@ -62,7 +62,7 @@
           <tr><th scope="row">Helion-9 · In blocks</th><td>000000111111</td><td>6</td></tr>
           <tr><th scope="row">Vesper-3 · Shuffled</th><td>001101100011</td><td>6</td></tr>
         </tbody></table></div>
-        <p>Under the old regulations the three strips would have produced three identical cards. The number six is consistent with 924 different successions. If only the total is known and they are all equally likely, log₂ 924 ≈ 9.852 bits are still needed to recover the right one. The entropy calculated from the frequency of single digits is one bit for each of the strips. What distinguishes the three successions is their order, which neither measure takes into account.</p>
+        <p>Under the old regulations the three strips would have produced three identical cards. The number six is consistent with 924 different sequences. If only the total is known and they are all equally likely, log₂ 924 ≈ 9.852 bits are still needed to recover the right one. The entropy calculated from the frequency of single digits is one bit for each of the strips. What distinguishes the three sequences is their order, which neither measure takes into account.</p>
         {{figura:faro}}
         <p>The clerk and the lookout could agree in advance on the length of the strips and on the procedure to be followed. Agreements of this kind, made once and for all, stayed off the bill. Any other digit needed to tell one strip from the rest had to be transmitted and would take up its place in the vaults.</p>
         {{trattazione:deposito}}
@@ -123,7 +123,7 @@
         </tbody></table></div>
         <p>The strip from Vesper-3 had come out of the encoder longer than it went in. The notebooks had looked for a rule in the apprentices’ trials and at every step had seen it refuted. The clerk, who disliked surprises, ruled that each strip should be preceded by one digit. A zero would announce a strip copied out in full, a one a strip in code. The three lengths became 8, 11 and 13. The total was still thirty-two digits against the original thirty-six, and no strip could now exceed its own transcription by more than a digit.</p>
         {{figura:incastro}}
-        <p>Dividing the 6.392 bits for Nereide-7 among the twelve readings gives about <strong>0.533 bits per reading</strong>. Counting the digits actually sent, we obtain 7/12, or about 0.583. The first figure judges the forecasts on this strip, and the second includes the rounding needed to close the code. On a long succession the two values draw together. The same mean surprise will serve to measure the <a href="../testo/#costo">cost of a sentence</a>, when the two notebooks give way to a model of language.</p>
+        <p>Dividing the 6.392 bits for Nereide-7 among the twelve readings gives about <strong>0.533 bits per reading</strong>. Counting the digits actually sent, we obtain 7/12, or about 0.583. The first figure judges the forecasts on this strip, and the second includes the rounding needed to close the code. On a long sequence the two values draw together. The same mean surprise will serve to measure the <a href="../testo/#costo">cost of a sentence</a>, when the two notebooks give way to a model of language.</p>
       </section>
       <section id="conto">
         <h2>The price of an empty notebook</h2>
@@ -181,7 +181,7 @@
           <p>A code consists of the words 0, 10 and 11. Can a fourth be added while preserving the prefix property?</p>
           <div class="tools js"><button>Yes, 01</button><button>Yes, 110</button><button data-ok>No, none</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Worked solution</summary><p>The three words take up ½ + ¼ + ¼ = 1. Any other succession begins with one of them. The word 01 begins with 0, and 110 with 11. In the code for the <a href="#mesi">months</a> the same openings are followed by a prescribed number of further digits.</p></details>
+          <details><summary>Worked solution</summary><p>The three words take up ½ + ¼ + ¼ = 1. Any other sequence begins with one of them. The word 01 begins with 0, and 110 with 11. In the code for the <a href="#mesi">months</a> the same openings are followed by a prescribed number of further digits.</p></details>
         </div>
         <div class="quiz" data-hint="Count the digit for the method and the closing group as well.">
           <h3>III. Three idle instruments</h3>

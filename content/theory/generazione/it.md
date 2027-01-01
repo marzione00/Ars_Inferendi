@@ -186,11 +186,11 @@ $$\pi_t - \pi^{*} = (1 - a - b)^t\, (\pi_0 - \pi^{*}), \quad \pi^{*} = \frac{b}{
 Il simbolo seguente è 0 se il presente è 0 e non cambia, oppure è 1 e cambia, dunque $\pi_{t+1} = (1 - a)\pi_t + b(1 - \pi_t) = b + (1 - a - b)\pi_t$. Il valore $\pi^{*}$ soddisfa $\pi^{*} = b + (1 - a - b)\pi^{*}$. Sottraendo le due uguaglianze lo scarto si moltiplica a ogni passo per $1 - a - b$, che in modulo è minore di uno.
 :::
 
-Per Nereide-7 si ha $a = 7/8$ e $b = 6/7$, da cui $\pi^{*} \approx 0{,}495$. Il fattore è $-0{,}732$, e il segno negativo esprime l’alternanza: dopo uno zero la probabilità di un altro zero è minore del valore finale, dopo due passi maggiore, e le oscillazioni si smorzano. Le ipotesi escludono due casi. Se $a = b = 0$ la catena conserva per sempre il primo simbolo. Se $a = b = 1$ alterna senza fine, e la probabilità al posto $t$ continua a dipendere dalla partenza. Per catene con più simboli il teorema corrispondente richiede che ogni simbolo sia raggiungibile da ogni altro e che non vi sia un periodo fisso di ritorno ([Murphy II, § 2.6.4]({{fonte:murphy2}})).
+Per Nereide-7 si ha $a = 7/8$ e $b = 6/7$, da cui $\pi^{*} \approx 0{,}495$. Il fattore è $-0{,}732$, e il segno negativo esprime l’alternanza: dopo uno zero la probabilità di un altro zero è minore del valore finale, dopo due passi maggiore, e le oscillazioni si smorzano. Le ipotesi escludono due casi. Se $a = b = 0$ la catena conserva per sempre il primo simbolo. Se $a = b = 1$ alterna senza fine, e la probabilità al posto $t$ continua a dipendere dalla partenza. Per una catena finita, la raggiungibilità reciproca di tutti gli stati e l’assenza di una periodicità nei ritorni bastano a garantire la convergenza alla stessa legge da ogni stato iniziale ([Murphy II, § 2.6.4]({{fonte:murphy2}})).
 
 ### Quanto caso occorre
 
-Comporre strisce consuma numeri casuali. Il minimo si trova contando i lanci di moneta.
+Nel [gioco delle domande](../informazione/#domande-decisione) la risposta era già nel cassetto e bisognava scoprirla. Qui il cassetto è vuoto. A ogni lancio di una moneta equa si prende un ramo dell’albero, finché alla foglia si trova il simbolo da scrivere. Vogliamo che ciascun simbolo esca con la frequenza assegnata. Quanti lanci ci costerà in media?
 
 :::proposizione{#lanci-minimi} Lanci necessari
 Un procedimento che ricava un simbolo $X$ da lanci di una moneta equa, fermandosi quando i lanci già visti lo determinano, ne impiega in media almeno $H(X)$.

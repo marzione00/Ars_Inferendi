@@ -290,7 +290,7 @@ function copies() {
         ),
     ) +
     trace('M504 68H540V188H504M540 126H581', dim, 'none', 2) +
-    label(628, 134, '+ 0 bit', paper, 21)
+    label(628, 134, t('+ 0 bit', '+ 0 bits'), paper, 21)
   );
 }
 

@@ -42,7 +42,7 @@
         <p>Nel giugno del 2017 otto ricercatori, quasi tutti di Google, pubblicarono un articolo sulla traduzione automatica dal titolo insolito, <i>Attention Is All You Need</i>. Vi si proponeva di abbandonare la lettura parola per parola. La consultazione degli appunti, che <a href="../memoria/#attenzione">Bahdanau e i suoi colleghi</a> avevano aggiunto a una rete ricorrente, diventava l’intera macchina (<a href="{{fonte:arxiv1706_03762}}">Vaswani e altri, 2017</a>).</p>
         <p>Il direttore volle vedere l’idea messa in pratica prima di concedere altri fili. Fece sedere quattro scrivani in una sala, diede a ciascuno un foglietto con una parola del dispaccio, «il», «cane», «del», «vicino», e li autorizzò a consultarsi. Dopo un segnale ognuno riscriveva il proprio foglietto tenendo conto di ciò che aveva letto sugli altri. L’ultimo doveva proporre la parola seguente.</p>
         {{figura:staffetta}}
-        <p>Con l’appunto passato di mano in mano il soggetto raggiunge il verbo dopo tante copiature quante sono le parole intermedie. Con la consultazione diretta ne basta una. Il guadagno si paga in confronti. Quattro scrivani che possono leggere i fogli precedenti e il proprio ne fanno dieci. Per mille parole i confronti sono 500.500. Tutti gli scrivani, però, lavorano nello stesso momento.</p>
+        <p>Passato di mano in mano, l’appunto sul soggetto doveva fare un passo per ogni banco che lo separava dal verbo. Allo scrivano del verbo bastava ora una sola lettura. Il tempo guadagnato si pagava in confronti. Quattro scrivani, ciascuno autorizzato a leggere il proprio foglio e i precedenti, ne facevano dieci. Per mille parole ne occorrevano 500.500. Gli scrivani, però, potevano lavorare tutti insieme.</p>
         {{trattazione:lettura}}
       </section>
       <section id="laboratorio">
@@ -62,17 +62,20 @@
       </section>
       <section id="riga">
         <h2>Una media di quattro foglietti</h2>
-        <p>Il confronto fra una query e una chiave è la somma dei prodotti delle coordinate, divisa per la radice del loro numero. I punteggi di una riga passano per la <a href="../strati/#softmax">softmax</a> e diventano pesi positivi di somma uno. L’uscita è la media dei valori, ciascuno contato secondo il proprio peso.</p>
+        <p>Per confrontare una query con una chiave lo scrivano moltiplica le coordinate a due a due, somma i prodotti e divide per la radice quadrata del numero delle coordinate. La <a href="../strati/#softmax">softmax</a> trasforma i punteggi della riga in pesi positivi di somma uno. Con quei pesi lo scrivano fa la media dei valori.</p>
         <div class="formula-box"><div class="eq"><button type="button" data-term="Punteggio che la posizione i dà alla posizione j.">sᵢⱼ</button> = <button type="button" data-term="Somma dei prodotti fra le coordinate della query e della chiave.">qᵢ · kⱼ</button> / <button type="button" data-term="Radice del numero delle coordinate della chiave.">√d</button></div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
         {{figura:leggio}}
+        <p>Lo scrivano di «vicino» ha davanti quattro valori. Sulla prima coordinata tre foglietti portano uno e quello di «del» porta zero. Quanto manca alla media per arrivare a uno? Basta conoscere il peso di un solo foglietto.</p>
         {{trattazione:riga}}
-        <p class="prompt">Scegli una riga e controlla che i pesi sommino a uno. Prevedi una coordinata dell’uscita prima di rivelarla.</p>
+        <p class="prompt">Scegli la riga di «vicino». Dal peso di «del» ricava la prima coordinata dell’uscita, poi scopri il risultato.</p>
         <figure class="panel lab" data-lesson="attenzione">
           <div class="strip">La media di una riga <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>Per «vicino» l’uscita è (0,461, 1,480). La prima parola può leggere soltanto sé stessa e le assegna peso uno. <a href="../#attenzione">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:attenzione}}
+        <p>A «del» spetta un peso di circa 0,539. Di altrettanto la prima coordinata resta al di sotto di uno. Che cosa direbbe il peso, da solo, se due foglietti portassero lo stesso valore? Lo scrivano lasciò sui banchi <a href="#valori-uguali">due foglietti per la prova</a>.</p>
+        {{trattazione:pendenze}}
         <p>Il divisore pareva una pedanteria, e l’officina provò a farne a meno. Con chiavi e query casuali di 256 coordinate, fra dieci foglietti uno solo raccoglieva in media il 93% del peso. Con il divisore il peso maggiore restava intorno al 32%, quale che fosse il numero delle coordinate.</p>
         {{figura:radice}}
       </section>
@@ -132,17 +135,17 @@
       </section>
       <section id="famiglie">
         <h2>Leggere, completare, tradurre</h2>
-        <p>La maschera serve quando la frase va continuata. Chi debba restaurare una parola cancellata nel mezzo, «i … del vicino abbaiano», ha davanti anche il seguito, e il verbo è un ottimo indizio. Un modello come BERT legge senza maschera in tutte e due le direzioni. Un modello come GPT legge soltanto ciò che precede. Un modello come T5 legge liberamente la richiesta e scrive la risposta con la maschera, consultando gli appunti sulla richiesta a ogni parola.</p>
+        <p>Per continuare una frase bisogna nascondere le parole che seguono. Per restaurarne una cancellata nel mezzo, «i … del vicino abbaiano», si può leggere anche il seguito, e il verbo è un ottimo indizio. BERT legge in entrambe le direzioni. In GPT ciascuna posizione legge sé stessa e le precedenti per prevedere la parola successiva. T5 legge per intero la richiesta e, mentre scrive la risposta una parola alla volta, può sempre consultare gli appunti sulla richiesta.</p>
         {{trattazione:famiglie}}
         <p class="prompt">Scegli la prima riga in ciascuna famiglia e conta i fogli che può leggere.</p>
         <figure class="panel lab" data-lesson="famiglie">
           <div class="strip">Tre regolamenti per la sala <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>Nel primo ogni posizione legge tutte le altre. Nel terzo legge sé stessa e le precedenti. Nel secondo le due regole valgono per due parti diverse del testo. <a href="../#famiglie">Apri il laboratorio separato</a></figcaption>
+          <figcaption>Nel banco, la prima posizione di BERT legge tutti e quattro i fogli. In T5 i primi due fogli contengono la richiesta e il primo può leggere entrambi. In GPT il primo foglio legge soltanto sé stesso. <a href="../#famiglie">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:famiglie}}
         {{figura:permessi}}
-        <p>Per il telegrafo del faro serviva la seconda specie di lettura, quella che ignora il futuro. L’officina ne aveva ormai un esemplare funzionante, con due blocchi e due teste. Il contabile, che da anni pagava le linee, si accorse di poterne fare un uso al quale nessuno aveva pensato.</p>
+        <p>Per il telegrafo del faro serviva la lettura causale di GPT. L’officina ne aveva ormai un esemplare funzionante, con due blocchi e due teste. Il contabile, che da anni pagava le linee, si accorse di poterne fare un uso al quale nessuno aveva pensato.</p>
       </section>
       {{misure}}
       {{teoria}}
@@ -156,7 +159,7 @@
           <details><summary>Soluzione ragionata</summary><p>La <a href="#riga">radice</a> di 4 è 2, e 6/2 = 3.</p></details>
         </div>
         <div class="quiz" data-hint="Una media di numeri uguali non dipende dai pesi.">
-          <h3>II. Due contenuti uguali</h3>
+          <h3 id="valori-uguali">II. Due valori uguali</h3>
           <p>Una testa dà pesi 0,9 e 0,1 a due valori entrambi uguali a 7. Quale uscita produce?</p>
           <div class="tools js"><button>6,3</button><button data-ok>7</button><button>14</button></div>
           <p class="feedback" role="status"></p>

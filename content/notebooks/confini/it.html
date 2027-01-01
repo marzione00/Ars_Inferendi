@@ -4,7 +4,7 @@
       <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; <a href="../#quaderni">Quaderni</a> &nbsp; / &nbsp; 01</p>
       <h1>Margini, foreste<br><em>e correzioni</em></h1>
       <p class="ask">Quaderni di Mneme · Le due schede contese</p>
-      <p class="lead">L’albero con tre domande non aveva sbagliato una scheda del primo fascio, e nel secondo ne aveva sbagliate due. Il contabile volle sapere se una regola si potesse rendere più prudente.</p>
+      <p class="lead">Con tre domande l’albero aveva giudicato bene tutte le schede del primo fascio. Nel secondo aveva sbagliato due volte. Il contabile volle sapere se una regola si potesse rendere più prudente.</p>
       <div class="tools"><a class="button primary" href="#lettura">Inizia a leggere</a><a class="button" href="#svm">Vai al laboratorio</a></div>
     </div>
     <figure class="clima">
@@ -80,7 +80,7 @@
         <h2>Una misura in più</h2>
         <p>Su alcune schede i guardiani avevano segnato anche la temperatura. Con due misure ogni scheda è un punto del foglio, la soglia diventa una retta e il margine una striscia vuota da una parte e dall’altra. Per quattordici schede ne bastarono tre a fissarla.</p>
         {{figura:strada}}
-        <p>Nel 1992 Bernhard Boser, Isabelle Guyon e Vladimir Vapnik ne ricavarono un metodo per riconoscere cifre scritte a mano, alcune prese da vera corrispondenza. La risposta si scriveva come una somma sulle sole immagini di supporto. Fra quelle con il peso maggiore si trovavano i caratteri ambigui o privi di senso, e togliendoli l’errore diminuiva (<a href="{{fonte:boser1992}}">Boser, Guyon e Vapnik, 1992</a>).</p>
+        <p>Nel 1992 Bernhard Boser, Isabelle Guyon e Vladimir Vapnik misero alla prova il metodo sulle cifre scritte a mano. Alcune provenivano dagli indirizzi della corrispondenza. Il calcolo della risposta richiedeva soltanto le immagini di supporto. Gli autori ordinarono quelle della cifra due secondo il peso che avevano nella decisione. Fra le prime comparvero segni che anche un lettore avrebbe stentato a riconoscere. Tolte dal campione le figure ambigue o prive di senso, il classificatore lineare commise meno errori (<a href="{{fonte:boser1992}}">Boser, Guyon e Vapnik, figura 3 e § 4</a>).</p>
         <p>Vi era un secondo motivo d’interesse. Il contabile aveva sette schede e voleva sapere quale umidità le conservasse. Si erano guastate quelle tenute a 1, 2, 10 e 11 tacche, per il secco o per la muffa. Erano leggibili quelle tenute a 5, 6 e 7. Nessuna soglia separa il mezzo dagli estremi. Se accanto all’umidità si scrive il quadrato della sua distanza da sei, le leggibili finiscono in basso e le guaste in alto, e una retta le divide.</p>
         {{figura:arco}}
         <details data-depth="3"><summary>Aggiungere misure senza scriverle</summary>
@@ -150,7 +150,7 @@
         <p>Sul fascio intero ogni albero ha una domanda sola, e ciascuno dei due gruppi riceve la media dei propri residui. Per quindici correzioni le domande cadono a sei o a otto tacche, mai a sette. Le due schede contese ricevono sempre lo stesso punteggio, e la loro probabilità resta vicina a un mezzo. Il costo scende da 1 a 0,339 bit per scheda, e poiché in quella regola i due fasci sono indistinguibili vale per entrambi.</p>
         {{figura:arresto}}
         <p>Alla sedicesima correzione la domanda cade a sette tacche. Le due schede si separano e il primo fascio non contiene più errori. Nel secondo diventano sbagliate tutte e due. Dopo sessanta correzioni il costo è sceso a 0,177 bit sul primo ed è salito a 0,505 sul secondo. È di nuovo l’albero con tre domande, ricostruito a piccoli passi.</p>
-        <p>La foresta riduce la variabilità dei propri giudici, questo metodo la rigidità di alberi troppo semplici (<a href="{{fonte:murphy1}}">Murphy, § 18.5</a>). Aggiungere alberi a una foresta è innocuo. Le correzioni richiedono un arresto, deciso con schede che non hanno partecipato alle correzioni.</p>
+        <p>La foresta media le previsioni di molti alberi per ridurne la variabilità. Se al voto si aggiunge un albero, il verdetto su una scheda in bilico può cambiare anche in peggio. Aumentando il numero di alberi si stabilizza la media. Nel procedimento a correzioni, invece, ogni albero cerca di colmare le lacune dei precedenti. Per scegliere quando fermarsi si può misurare il costo su schede tenute da parte (<a href="{{fonte:murphy1}}">Murphy, §§ 18.4 e 18.5</a>).</p>
       </section>
       <section id="regole">
         <h2>Sei regole e due fasci</h2>

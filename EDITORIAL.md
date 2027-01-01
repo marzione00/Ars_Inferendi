@@ -22,7 +22,7 @@ Il seguito deve chiarire il passaggio dal costo ideale al codice materialmente t
 
 ## La trattazione
 
-Il racconto introduce la difficoltà, la trattazione la risolve. In ogni sezione essa segue l’apertura e precede il laboratorio, in quest’ordine: il problema e la sua origine, le definizioni con la notazione, il risultato con la derivazione completa, un caso calcolato, il significato e i limiti.
+Il racconto introduce la difficoltà, la trattazione la risolve. Il problema e la sua origine precedono le definizioni. Alla notazione seguono la derivazione, un caso calcolato e la discussione dei limiti. Prima di chiedere una previsione si mettono a disposizione tutti i dati e i passaggi che servono per farla. Se il laboratorio suggerisce una seconda domanda, la derivazione che le risponde può seguire la prova. Nel capitolo 14 il lettore sa fare la media prima di muovere i pesi. Ha motivo di calcolarne la derivata quando ne ha visto cambiare uno.
 
 - La prosa è impersonale, con periodi articolati di circa trenta parole. Un termine tecnico si definisce prima dell’uso e conserva lo stesso nome in tutto il libro.
 - I testi di partenza sono i libri della [mappa](CURRICULUM.md), che si aprono prima di scrivere: MacKay, Murphy I e II, Polyanskiy e Wu, Floreano e Mattiussi, Parr, Pezzulo e Friston. Se ne riprendono le definizioni e l’ordine degli argomenti, si riscrivono le dimostrazioni con la notazione del capitolo e si cita il paragrafo. Gli articoli servono per ciò che i libri non trattano.

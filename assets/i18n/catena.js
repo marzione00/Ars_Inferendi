@@ -116,7 +116,7 @@ export const copy = {
   camminoControl: localize('Nastro del relè', 'Tape of the relay'),
   camminoIntro: localize(
     'Una storia è una successione completa di dieci giorni. Se ne cerca la meno sorprendente fra 1.024.',
-    'A story is a complete succession of ten days. The least surprising of 1,024 is sought.',
+    'Each history covers all ten days. We want the least surprising of the 1,024 histories.',
   ),
   camminoQuestion: localize(
     'La storia migliore è fatta dei giorni migliori?',

@@ -135,10 +135,10 @@ The maximum, $1 - H_2(p)$, is reached for $u = 1/2$.
 :::
 
 :::dimostrazione
-Write $I(X; Y) = H(Y) - H(Y ∣ X)$. Given the input, the output is as uncertain as the inversion, and $H(Y ∣ X) = H_2(p)$. The entropy of the output does not exceed one bit, a value reached when $v = 1/2$, that is $u = 1/2$.
+Write $I(X; Y) = H(Y) - H(Y ∣ X)$. Once we know the input, all that remains in doubt is whether the digit was reversed. Thus $H(Y ∣ X) = H_2(p)$. The output entropy reaches one bit at $v = 1/2$. Choosing $u = 1/2$ suffices. If $p = 1/2$, every choice of $u$ gives the same result and we learn nothing about the digit sent.
 :::
 
-With the engine on for half of the time and 10% of inversions one has $1 - 0.469 \approx 0.531$ bits. The quantity (@informazione-canale) does not change when $1 - p$ is substituted for $p$, and the lamp with its wires exchanged is worth as much as a perfect one. For an emergency pump, almost always still, $v$ is close to $p$ and the gain is small, however the lamp is made.
+With the motor running half the time and 10% of the digits reversed, the gain is $1 - 0.469 \approx 0.531$ bits. Interchanging the wires of the lamp replaces $p$ by $1 - p$ and leaves (@informazione-canale) unchanged. In the extreme case a lamp that is always wrong is worth as much as one that is always right, provided we know how to read it. An emergency pump is idle most of the time. Here $v$ is close to $p$ and the mean gain is small.
 
 The residual uncertainty in its turn sets a limit to the quality of any decision.
 
@@ -169,7 +169,7 @@ $$e \ge 1 - \frac{C}{R} - \frac{1}{n R}.$$ {#errore-inevitabile}
 :::
 
 :::dimostrazione
-Let $W$ be the message, $H(W) = nR$. The information that the received word possesses about the message does not exceed that between the word sent and the word received, and this does not exceed $nC$. For $H(Y_1, \ldots, Y_n) \le \sum_i H(Y_i)$, while given the input the outputs are independent and $H(Y ∣ X) = \sum_i H(Y_i ∣ X_i)$. The difference is at most the sum of $n$ terms $I(X_i; Y_i) \le C$. The inequality (@fano) then gives $nR - nC \le H(W ∣ Y) \le 1 + e\, n R$, whence the thesis.
+Let $W$ be the message, $H(W) = nR$. The information that the received word possesses about the message does not exceed that between the word sent and the word received, and this does not exceed $nC$. For $H(Y_1, \ldots, Y_n) \le \sum_i H(Y_i)$, while given the input the outputs are independent and $H(Y ∣ X) = \sum_i H(Y_i ∣ X_i)$. The difference is at most the sum of $n$ terms $I(X_i; Y_i) \le C$. The inequality (@fano) then gives $nR - nC \le H(W ∣ Y) \le 1 + e\, n R$, which proves the claim.
 :::
 
 If $R > C$ the error cannot go below $1 - C/R$ by lengthening the blocks. In the storm the capacity of the lighthouse line is 0.531 and Hamming’s rate $7/11 \approx 0.636$. A code with the same rate, on very long blocks, would be wrong on at least 16.6% of the messages.
@@ -201,7 +201,7 @@ and both terms tend to zero. At least one of the codes has an error not greater 
 The argument is that of [MacKay (§§ 10.1–10.5)]({{fonte:mackay}}) and of [Polyanskiy and Wu (§§ 18–19)]({{fonte:polyanskiyWu}}), here reduced to the binary case. It shows that almost all the codes drawn at random are good, and says nothing about how to decode them. Comparing the received word with $2^{nR}$ others is impossible already for $n$ of a few hundred, and the construction of codes with a structure that allows a rapid decoding occupied half a century. In fine weather, at Hamming’s rate and with $n = 100$, (@errore-casuale) guarantees, with a good choice of $\lambda$ and an exact count of the words, an error of about 0.14% at most. Hamming’s code is wrong on 0.52% of the cards of eleven digits, and nine of them in a row would all be exact in 95.4% of the cases.
 
 :::esempio{#prezzo-rimescolamento} The price of the shuffling
-Interleaving gives up a useful piece of information, because the inversions produced by a discharge lie close together. Let the transmission be divided into blocks of one hundred digits, one in five of which is struck, and in the blocks struck let every digit arrive inverted with probability one half. Whoever shuffles treats the inversions as independent, and has $1 - H_2(0.1) \approx 0.531$ at his disposal. Whoever keeps the order considers lost the digits of the blocks struck and must moreover establish which they are, with an uncertainty of $H_2(0.2)$ bits per block. The possible rate is $1 - 0.2 - H_2(0.2)/100 \approx 0.793$, one and a half times the first. The example is proposed by [MacKay (exercise 11.4)]({{fonte:mackay}}).
+Interleaving gives up a useful piece of information, because the inversions produced by a discharge lie close together. Let the transmission be divided into blocks of one hundred digits, one in five of which is struck, and in the blocks struck let every digit arrive inverted with probability one half. Whoever shuffles treats the inversions as independent, and has $1 - H_2(0.1) \approx 0.531$ at his disposal. Whoever keeps the order considers lost the digits of the blocks struck and must moreover establish which they are, with an uncertainty of $H_2(0.2)$ bits per block. For independent blocks this estimate counts the burst and the flips separately. Even during a burst, every digit could happen to remain unchanged. Neglecting this possibility gives the lower estimate $1 - 0.2 - H_2(0.2)/100 \approx 0.793$, one and a half times the first. The example is proposed by [MacKay (exercise 11.4)]({{fonte:mackay}}).
 :::
 
 # fruscio

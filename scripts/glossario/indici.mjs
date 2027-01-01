@@ -150,7 +150,7 @@ const forms = {
   campionamento: ['campionament\\w+', 'sampling'],
   autoregressiva: ['uscite come ingressi|modelli autoregressivi', 'outputs as inputs'],
   ngramma: ['n-gramm[ai]|trigramm[ai]|bigramm[ai]', 'n-grams?|trigrams?|bigrams?'],
-  smoothing: ['smoothing|regola di Laplace', 'smoothing the succession|Laplace’s rule'],
+  smoothing: ['smoothing|regola di Laplace', 'smoothing the sequence|Laplace’s rule'],
   'good-turing': ['regola di Turing|voci uniche', 'Turing’s rule|unique entries'],
   token: ['token', 'tokens?'],
   onehot: ['one-hot', 'one-hot'],

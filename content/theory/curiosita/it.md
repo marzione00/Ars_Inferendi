@@ -307,13 +307,13 @@ Il teorema ha anche un impiego positivo. Poiché preferenze adatte esistono semp
 ### Conservare per domande future
 
 :::proposizione{#conservare} Quando conviene conservare
-Un documento costi $c$ a chi lo conserva, e faccia risparmiare $v$ se una certa domanda verrà posta. Se la domanda ha probabilità $p$, conservarlo conviene quando $p > c/v$.
+Conservare un documento costa $c$. Se arriverà una domanda, con probabilità $p$, il documento farà risparmiare $v$ nella stessa unità di costo. Per $v > 0$ conviene conservarlo se $p > c/v$.
 :::
 
 :::dimostrazione
 Chi conserva spende $c$ e risparmia in media $p v$.
 :::
 
-È la regola con la quale si decideva se [aprire la chiusa](../inferenza/#costo-atteso-decisione), con $v$ al posto della somma dei due danni. Il contabile conosceva $c$, cioè lo spazio occupato dal nastro. Dopo la richiesta dei delegati conosceva anche $v$, un’ora di viaggio. Per il tempo in cui il nastro fu inciso gli mancava $p$, e nessuno dei documenti in suo possesso poteva fornirlo, perché le domande del passato riguardavano altro.
+Come per la decisione di [aprire la chiusa](../inferenza/#costo-atteso-decisione), il conto precede la scelta. Si supponga che interessi soltanto il giorno della pioggia e che valgano le tarature del secondo capitolo. Per un primo scatto al giorno $t$ i [pesi del fascicolo](../inferenza/#silenzi) danno come probabilità massima $27/(7(t-1)+27+9(30-t))$. Anche al trentesimo giorno si arriva appena a $27/230$. Se il relè tace per tutto il mese, ogni data conserva lo stesso peso. Qualunque sia l’esito, conviene astenersi. Per questa decisione il risparmio è dunque $v = 0$. Al tempo dell’incisione restava da stimare quali altre domande sarebbero arrivate e quanto il nastro avrebbe fatto risparmiare per ciascuna.
 
 Le grandezze del libro misurano quanto costa descrivere ciò che accade a chi abbia una previsione. L’energia libera attesa vi aggiunge quanto si può sperare di imparare. Quale parte del mondo meriti una previsione è una scelta che le precede tutte, e che il calcolo riceve da chi lo compie.

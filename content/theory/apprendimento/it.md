@@ -39,7 +39,7 @@ Una regola non può nemmeno prevedere tutto. Le cifre alterate su cento oscillan
 ### La perdita decide che cosa si prevede
 
 :::teorema{#media-condizionata} Il bersaglio dei quadrati
-Fra tutte le funzioni $f$, quella che rende minimo $\mathbb{E}\left[(y - f(x))^2\right]$ è la media condizionata $m(x) = \mathbb{E}[y ∣ x]$, e per ogni altra
+Se la risposta ha momento secondo finito, fra le previsioni $f$ di quadrato integrabile, quella che rende minimo $\mathbb{E}\left[(y - f(x))^2\right]$ è la media condizionata $m(x) = \mathbb{E}[y ∣ x]$, e per ogni altra
 
 $$\mathbb{E}\left[(y - f(x))^2\right] = \mathbb{E}\left[(y - m(x))^2\right] + \mathbb{E}\left[(m(x) - f(x))^2\right].$$ {#rumore-errore}
 :::
@@ -51,14 +51,14 @@ Si scriva $y - f = (y - m) + (m - f)$ e si sviluppi il quadrato. Fissato $x$, il
 Il primo addendo della (@rumore-errore) è l’oscillazione delle misure attorno alla loro media, e nessuna regola che legga soltanto $x$ può ridurlo. Il secondo misura quanto la regola si discosti dalla migliore, ed è la sola parte sulla quale l’addestramento possa agire.
 
 :::proposizione{#quantile-perdita} Penalità diverse nei due versi
-Se una previsione troppo bassa costa $a$ per ogni unità di scarto e una troppo alta $b$, la previsione migliore è il valore superato con probabilità $b/(a + b)$.
+Se prevedere per difetto costa $a > 0$ per unità e prevedere per eccesso costa $b > 0$, per una risposta $y$ di valore assoluto integrabile è ottima ogni previsione $c$ tale che $P(y < c) \le a/(a+b) \le P(y \le c)$.
 :::
 
 :::dimostrazione
-Aumentando di poco la previsione $c$ il costo diminuisce di $a$ quando il valore vero è maggiore, aumenta di $b$ quando è minore. L’effetto medio è nullo quando $a\, P(y > c) = b\, P(y < c)$, cioè $P(y > c) = b/(a + b)$.
+La perdita media è convessa. A sinistra di $c$ la sua pendenza è $(a+b)P(y < c)-a$, a destra è $(a+b)P(y \le c)-a$. La differenza viene dai casi in cui la previsione è esatta. Al minimo la prima pendenza è al più nulla e la seconda almeno nulla, da cui le due disuguaglianze.
 :::
 
-Con $a = b$ si ha il valore assoluto dello scarto, e la previsione migliore è la mediana. Per una sirena, se tacere costa nove volte più che suonare a vuoto, la soglia deve essere superata una volta su dieci.
+Con $a = b$ si ottiene la mediana. Se la risposta non ha massa in $c$, la previsione viene superata con probabilità $b/(a+b)$. Quando una sottostima costa nove volte una sovrastima, questa probabilità è un decimo ([Murphy II, § 14.3.2.1]({{fonte:murphy2}})).
 
 :::esempio{#scarti-presi-senza} Gli scarti presi senza segno
 Per le quattro sere la somma dei valori assoluti è $|2w - 6| + |4w - 8| + |3w - 5| + |w - 3|$, una linea spezzata con il minimo in $w = 2$, dove vale 4. Se nella quarta sera un impiegato trascrive 30 in luogo di 3, con i valori assoluti il peso migliore rimane 2. Con i quadrati passa da 2,067 a 2,967, perché uno scarto dieci volte maggiore pesa cento volte tanto. Legendre conosceva il pericolo e consigliava di togliere le equazioni il cui errore apparisse troppo grande.
@@ -178,7 +178,7 @@ Una famiglia povera sbaglia sempre nello stesso modo, una ricca insegue i dati e
 
 ### La convalida
 
-Quando le misure sono poche se ne può escludere una alla volta, stimare i parametri con le altre e sommare i quadrati degli errori sulle escluse ([Murphy I, § 4.5.5]({{fonte:murphy1}})). Per le quattro sere si ottiene 8,84 con un parametro, 9,43 con due e 142,2 con tre. Con quattro parametri tre sere non bastano a determinare la curva. La prova non conferma il vantaggio della seconda retta, che sulle sere usate pareva netto, e condanna senza incertezza le curve. La quinta e la sesta sera diedero invece ragione alla retta con due parametri. Quattro misure sono troppo poche per decidere fra le prime due regole, e chi abbia un’informazione d’altra provenienza, come la vedetta che conosceva le sere di calma, fa bene a usarla.
+Si lasci da parte una sera, si stimino i parametri sulle altre tre e si calcoli l’errore sulla sera esclusa. Ripetendo la prova per ciascuna sera e sommando i quadrati degli errori si ottiene 8,84 con un parametro, 9,43 con due e 142,2 con tre ([Murphy I, § 4.5.5]({{fonte:murphy1}})). Tre sere non bastano a determinare una curva con quattro parametri. La curva con tre parametri sbaglia molto in questa prova. Il confronto fra le due rette rimane incerto. La prima ha un lieve vantaggio sulle quattro sere prese a turno, la seconda prevede meglio la quinta e la sesta. Per scegliere fra le due sarebbe utile sapere che cosa accade alla linea nelle sere di calma.
 
 :::esempio{#oscilla-sera} Quanto oscilla una sera
 Per cento cifre indipendenti con probabilità $p$ d’inversione lo scarto tipico del conteggio è $\sqrt{100\, p (1 - p)}$. Con $p = 0{,}055$ vale circa 2,28 cifre. Per il [@scarto-atteso] la retta con due parametri suggerisce $\sigma^2 \approx 3{,}2/2 = 1{,}6$, cioè 1,26 cifre. Quattro sere fortunate possono dare l’impressione di una regola più precisa di quanto la linea consenta. Per dimezzare l’oscillazione relativa occorre spedire quattrocento zeri in luogo di cento.
@@ -216,7 +216,7 @@ $$\frac{dL}{dz} = \frac{q - p}{\ln 2}, \quad \frac{d^2 L}{dz^2} = \frac{q (1 - q
 Dalla (@costo-previsione) la derivata rispetto a $q$ è $(q - p)/(q (1 - q) \ln 2)$, e la derivata della sigmoide è $q (1 - q)$. Il prodotto si semplifica. Derivando ancora rispetto a $z$ si ottiene la seconda formula.
 :::
 
-La derivata seconda è positiva, dunque il costo è una funzione convessa di $z$, e la discesa conduce al solo minimo. Non supera $1/(4 \ln 2) \approx 0{,}361$, e per il [@discesa-garantita] ogni tasso inferiore a $8 \ln 2 \approx 5{,}55$ riduce il costo a ogni passo. Partendo da $z = 0$ il gradiente per $p = 0{,}8$ è circa $-0{,}433$, e con il passo di 1,7 usato nel laboratorio si arriva a $z \approx 0{,}736$, cioè a una fiducia del 67,6%.
+La derivata seconda è positiva per ogni valore finito di $z$. Se $0 < p < 1$ vi è un unico minimo, dove $q = p$. Se le schede sono tutte salve o tutte perdute, il costo si avvicina a zero spingendo il punteggio sempre più lontano, in un verso o nell’altro. La derivata seconda non supera $1/(4 \ln 2) \approx 0{,}361$. Per il [@discesa-garantita], con un tasso positivo inferiore a $8 \ln 2 \approx 5{,}55$ il costo diminuisce a ogni passo finché il gradiente è diverso da zero. Partendo da $z = 0$ con $p = 0{,}8$ il gradiente vale circa $-0{,}433$. Il passo di 1,7 usato nel laboratorio porta a $z \approx 0{,}736$, cioè a una fiducia del 67,6%.
 
 La semplificazione dipende dall’avere accoppiato la sigmoide al costo logaritmico. Se si usasse il quadrato dello scarto, la derivata rispetto a $z$ conterrebbe il fattore $q (1 - q)$, e chi dichiarasse il 99,9% sbagliando riceverebbe una correzione quasi nulla. Con le (@derivate-fiducia) la correzione è massima proprio quando l’errore è grande.
 

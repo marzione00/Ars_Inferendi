@@ -3,14 +3,14 @@
 ### The model
 
 :::definizione{#def-catena-nascosta} Hidden Markov model
-A succession of states $s_1, \ldots, s_T$, each among $N$ possible ones, is a Markov chain with initial probabilities $\pi_i$ and transition probabilities $A_{ij} = P(s_{t+1} = j ∣ s_t = i)$. At every step the state produces a sign $o_t$ with probability $E_j(o_t) = P(o_t ∣ s_t = j)$, without regard to the other states and the other signs. Only the signs are observed.
+A sequence of states $s_1, \ldots, s_T$, each among $N$ possible ones, is a Markov chain with initial probabilities $\pi_i$ and transition probabilities $A_{ij} = P(s_{t+1} = j ∣ s_t = i)$. At every step the state produces a sign $o_t$ with probability $E_j(o_t) = P(o_t ∣ s_t = j)$, without regard to the other states and the other signs. Only the signs are observed.
 :::
 
 The definition contains two hypotheses of independence. Given the present state, the future of the chain does not depend on the past. Given the present state, the sign does not depend on anything else. It follows that the joint probability of a history and of a register is a product,
 
 $$P(o, s) = \pi_{s_1} E_{s_1}(o_1) \prod_{t=2}^{T} A_{s_{t-1} s_t} E_{s_t}(o_t).$$ {#prodotto-storia}
 
-The signs, considered alone, depend on one another even at a great distance, and the dependence passes entirely through the states. The model adds succession in time to the [mixture of bells](../strutture/#lettura): if the rows of $A$ were all equal, every sign would come from a component chosen independently of the others ([Murphy II, § 29.2]({{fonte:murphy2}})).
+The signs taken by themselves may depend on one another even a long way apart. The link runs through the states. Here the model differs from the [mixture of bells](../strutture/#lettura). If all the rows of $A$ were alike, knowing which bell gave today’s sign would tell us nothing about the choice of tomorrow’s bell ([Murphy II, § 29.2]({{fonte:murphy2}})).
 
 # nastro
 
@@ -76,7 +76,7 @@ The number $Z_t$ is the probability of the sign $o_t$ given the preceding ones, 
 The first formula sums over the possible states of yesterday. The second is [Bayes’ rule](../inferenza/#regola) with initial probability $p_t$. The denominator sums the joint probabilities of the sign and of the state, given the past signs. The product of the $Z_t$ is $P(o)$ by the [chain rule](../informazione/#regola-catena).
 :::
 
-Every day thus comprises a prediction, which spreads the probability according to the table of transitions, and a correction, which concentrates it according to the sign read ([Murphy II, § 9.2.2]({{fonte:murphy2}})). The same alternation will be found again in the following chapter with continuous states. The tape 0010111000 costs 11.832 bits. A model that knows only the frequency of the clicks requires 12.355, and the difference is the value of the information about the succession.
+Every day thus comprises a prediction, which spreads the probability according to the table of transitions, and a correction, which concentrates it according to the sign read ([Murphy II, § 9.2.2]({{fonte:murphy2}})). The same alternation will be found again in the following chapter with continuous states. The tape 0010111000 costs 11.832 bits. A model that knows only the frequency of the clicks requires 12.355, and the difference is the value of the information about the sequence.
 
 # indietro
 
@@ -91,7 +91,7 @@ The denominator is equal to $P(o)$ for every $t$.
 :::
 
 :::dimostrazione
-Sum over $s_{t+1} = j$. Given $s_{t+1}$, the sign $o_{t+1}$ and the following ones do not depend on $s_t$ nor on one another, and the probability splits into the three factors indicated. For the second formula, given $s_t$ the past and the future signs are independent, hence $P(o, s_t = j) = a_t(j)\, b_t(j)$. The sum over $j$ is $P(o)$, whatever the day chosen.
+Sum over $s_{t+1} = j$. Given $s_{t+1}$, the observation $o_{t+1}$ is independent of both $s_t$ and the entire string of later observations. Once the new state is known, the law of that string no longer depends on the old state either. This gives the three factors. The observations within the string may still depend on one another. For the second formula, given $s_t$, the observations up to and including that day are independent of those that follow. Hence $P(o, s_t = j) = a_t(j)\, b_t(j)$. Summing over $j$ gives $P(o)$ whichever day we choose.
 :::
 
 The last observation offers a free check. If the sums computed on two days differ, one of the two tables contains an error. The factor $b_t$ is not a probability distribution over the states, and its two entries may both be small. What counts is their ratio. For the fourth day of the tape $\log_2 (b_4(\text{rain})/b_4(\text{dry})) \approx 1.811$, and the probability of rain passes from 31% to 61.2%.
@@ -195,14 +195,14 @@ The likelihood reached corresponds to 908.8 bits. The numbers estimated are five
 ### How long a state lasts
 
 :::proposizione{#durata-geometrica} Geometric durations
-If a state is kept at every step with probability $r$, the probability that it lasts exactly $d$ steps is $r^{d-1}(1 - r)$, and the mean duration is $1/(1 - r)$.
+If a state that has lasted until the current step persists for another step with constant probability $0 \le r < 1$, the probability that it lasts exactly $d$ steps is $r^{d-1}(1 - r)$, and the mean duration is $1/(1 - r)$.
 :::
 
 :::dimostrazione
 The state must be kept $d - 1$ times and then change. The duration exceeds $d$ with probability $r^d$, and the mean is the sum of these probabilities for $d \ge 0$.
 :::
 
-The succession is always decreasing, and the most frequent duration is a single step. For the rain of Vesper-3 the mean is $1/0.3 \approx 3.3$ days. Durations with a measure of their own are obtained by replacing a state with a row of $n$ states having the same signs. The duration becomes the sum of $n$ geometric durations, and the distribution has a maximum far from the start ([Murphy II, § 29.5.1]({{fonte:murphy2}})).
+The probabilities never increase, and the most frequent duration is a single step. For the rain of Vesper-3 the mean is $1/0.3 \approx 3.3$ days. Durations with a measure of their own are obtained by replacing a state with a row of $n$ states having the same signs. The duration becomes the sum of $n$ geometric durations, and the distribution has a maximum far from the start ([Murphy II, § 29.5.1]({{fonte:murphy2}})).
 
 ### A summary of the past
 

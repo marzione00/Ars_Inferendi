@@ -34,6 +34,7 @@ const glossary = read('dist/glossario/index.html'),
   entries = glossary.split('class="entry"').length - 1,
   drawings = readdirSync('dist/glossario').filter((name) => name.endsWith('.svg')).length;
 let quizzes = 0,
+  chapterQuizzes = 0,
   figures = 0,
   presets = 0;
 const table = [];
@@ -52,7 +53,9 @@ for (const [i, [name, ids]] of sections.entries()) {
     const html = read('dist/' + url + 'index.html');
     const art = [...html.matchAll(/src="fig-([a-z-]+)\.svg\?v=[0-9a-f]{16}"/g)].map((m) => m[1]);
     const deep = routes.filter(([id]) => id === path).map(([, id]) => id);
-    quizzes += (html.match(/class="quiz"/g) ?? []).length;
+    const count = (html.match(/class="quiz"/g) ?? []).length;
+    quizzes += count;
+    if (chapters.includes(item)) chapterQuizzes += count;
     figures += art.length;
     presets += (html.match(/data-preset/g) ?? []).length;
     const link = '[' + item.title + '](' + base + url + ') · [EN](' + base + 'en/' + url + ')';
@@ -68,11 +71,11 @@ assert.deepEqual(covered, new Set(pagesById.keys()));
 const output = [
   '# Inventario di Ars Inferendi',
   '',
-  'Generato da `npm run inventory`. Le parti seguono il [progetto del libro](CURRICULUM.md). I capitoli conservano sul sito la propria numerazione.',
+  'Generato da `npm run inventory`. Le nove parti tematiche seguono il [progetto del libro](CURRICULUM.md). Gli otto accessi rapidi seguono invece la numerazione del sito. Il capitolo 18, Agire per sapere, si raggiunge dall’indice e dalla fine del 17.',
   '',
   '## Consistenza di una edizione',
   '',
-  `Le due lingue hanno ciascuna una pagina iniziale, ${chapters.length} capitoli e ${volumes.length} percorsi complementari. I testi includono ${quizzes} esercizi di capitolo, ${pages.length} copertine e ${figures} figure interne. Ogni edizione offre ${bookLabs.length} laboratori del libro e ${total - bookLabs.length} complementari, per un totale di ${total} con altrettante schede In bit. I ${routes.length} approfondimenti propongono ${presets} casi riproducibili. Il glossario conta ${entries} voci e ${drawings} disegni.`,
+  `Le due lingue hanno ciascuna una pagina iniziale, ${chapters.length} capitoli e ${volumes.length} percorsi complementari. Dei ${quizzes} esercizi, ${chapterQuizzes} si trovano nei capitoli e ${quizzes - chapterQuizzes} nei percorsi complementari. Le copertine sono ${pages.length} e le figure interne ${figures}. Ogni edizione offre ${bookLabs.length} laboratori del libro e ${total - bookLabs.length} complementari, per un totale di ${total} con altrettante schede In bit. I ${routes.length} approfondimenti propongono ${presets} casi riproducibili. Il glossario conta ${entries} voci e ${drawings} disegni.`,
   '',
   'La macchina ripropone ' +
     reused.join(', ') +

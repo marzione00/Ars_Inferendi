@@ -43,7 +43,7 @@ Between 400 and 300 kelvin at most one quarter of the heat can become work. The 
 ### Sources
 
 :::definizione{#def-sorgente} Source
-A discrete source is a succession of random quantities $X_1, X_2, \ldots$ with values in a finite repertoire, together with the law that assigns its probability to every sequence $x_1, \ldots, x_n$. It is memoryless when the quantities are independent and have the same distribution $P$, and in that case
+A discrete source is a sequence of random quantities $X_1, X_2, \ldots$ with values in a finite repertoire, together with the law that assigns its probability to every sequence $x_1, \ldots, x_n$. It is memoryless when the quantities are independent and have the same distribution $P$, and in that case
 
 $$P(x_1, \ldots, x_n) = P(x_1)\, P(x_2) \cdots P(x_n).$$ {#senza-memoria}
 :::
@@ -54,7 +54,7 @@ A source is a model of the message and not the message. The meaning of the entri
 
 ### How many questions
 
-A succession of $n$ answers, each with two values, can distinguish at most $2^n$ cases. To single out one among $M$ thus takes, in the worst case, at least $\log_2 M$ answers, and if $M$ is a power of two these suffice. In the other cases it is the mean that matters.
+A sequence of $n$ answers, each with two values, can distinguish at most $2^n$ cases. To single out one among $M$ thus takes, in the worst case, at least $\log_2 M$ answers, and if $M$ is a power of two these suffice. In the other cases it is the mean that matters.
 
 :::teorema{#numero-cassetti-sia} A cabinet whose size is not a power of two
 Let $M = 2^k + m$ with $0 \le m < 2^k$. If the $M$ cases are equally probable, the least mean number of answers that singles them out is
@@ -79,7 +79,7 @@ The surprise of an outcome $x$ of probability $P(x) > 0$ is $I(x) = -\log_2 P(x)
 It is never negative, it is zero only for a certain outcome and it grows as the probability decreases.
 
 :::proposizione{#addizione-sorprese} Adding surprises
-For two outcomes $A$ and $B$ one has $I(A \cap B) = I(A) + I(B ∣ A)$, where $I(B ∣ A) = -\log_2 P(B ∣ A)$. If they are independent, $I(A \cap B) = I(A) + I(B)$.
+For two outcomes $A$ and $B$ we have $I(A \cap B) = I(A) + I(B ∣ A)$, where $I(B ∣ A) = -\log_2 P(B ∣ A)$. If they are independent, $I(A \cap B) = I(A) + I(B)$.
 :::
 
 :::dimostrazione
@@ -95,10 +95,10 @@ Let $f(p)$ be continuous for $0 < p \le 1$, with $f(pq) = f(p) + f(q)$ and $f(1/
 :::
 
 :::dimostrazione
-Put $g(t) = f(2^{-t})$ for $t \ge 0$. Then $g(s + t) = g(s) + g(t)$ and $g(1) = 1$. Adding $m$ times one finds $g(m) = m$, and since $n\, g(m/n) = g(m)$ one has $g(m/n) = m/n$. By continuity $g(t) = t$ for every $t \ge 0$. It remains to put $t = -\log_2 p$.
+Put $g(t) = f(2^{-t})$ for $t \ge 0$. Then $g(s + t) = g(s) + g(t)$ and $g(1) = 1$. Adding $m$ times one finds $g(m) = m$, and since $n\, g(m/n) = g(m)$ we have $g(m/n) = m/n$. By continuity $g(t) = t$ for every $t \ge 0$. It remains to put $t = -\log_2 p$.
 :::
 
-Whoever wants a measure that depends only on the probability, that adds up for independent pieces of news and that makes no jumps has therefore no choice other than that of the unit. The name of information lends itself, however, to a misunderstanding. A succession of digits drawn at random has the greatest surprise and no usefulness ([MacKay, § 4.1]({{fonte:mackay}})).
+Whoever wants a measure that depends only on the probability, that adds up for independent pieces of news and that makes no jumps has therefore no choice other than that of the unit. The name of information lends itself, however, to a misunderstanding. A sequence of digits drawn at random has the greatest surprise and no usefulness ([MacKay, § 4.1]({{fonte:mackay}})).
 
 # entropia
 
@@ -112,7 +112,7 @@ $$H(X) = -\sum_x P(x) \log_2 P(x).$$ {#shannon}
 Terms with $P(x) = 0$ are counted as zero.
 :::
 
-The convention is the only continuous one. With $p = 2^{-t}$ one has $-p \log_2 p = t\, 2^{-t}$, which tends to zero as $t$ grows. An almost impossible outcome surprises greatly, but so seldom that it does not contribute to the mean. The case of a model that declares impossible what can happen is different, because then the probability that weighs and the one that surprises do not coincide and the mean cost is infinite.
+The convention is the only continuous one. With $p = 2^{-t}$ we have $-p \log_2 p = t\, 2^{-t}$, which tends to zero as $t$ grows. An almost impossible outcome surprises greatly, but so seldom that it does not contribute to the mean. The case of a model that declares impossible what can happen is different, because then the probability that weighs and the one that surprises do not coincide and the mean cost is infinite.
 
 :::teorema{#entropia-massima} The extreme values
 For a quantity with $M$ possible values $0 \le H(X) \le \log_2 M$. The minimum occurs only when one value is certain, the maximum only when all are equally probable.
@@ -131,7 +131,7 @@ If there are two outcomes, with probabilities $p$ and $1 - p$, the entropy is $H
 :::
 
 :::proposizione{#massimo-entropia-binaria} The shape of binary entropy
-For $0 < p < 1$ one has $H_2'(p) = \log_2 \left((1 - p)/p\right)$ and $H_2''(p) = -1/(p (1 - p) \ln 2)$. The function grows up to $p = 1/2$, where it is one, then decreases, and it is concave everywhere.
+For $0 < p < 1$ we have $H_2'(p) = \log_2 \left((1 - p)/p\right)$ and $H_2''(p) = -1/(p (1 - p) \ln 2)$. The function grows up to $p = 1/2$, where it is one, then decreases, and it is concave everywhere.
 :::
 
 :::dimostrazione
@@ -153,7 +153,7 @@ $$H(M) = H(K) + \sum_k P(K = k)\, H(M ∣ K = k).$$ {#raggruppamento}
 :::
 
 :::dimostrazione
-For every state $m$ with reading $k$ one has $P(m) = P(k)\, P(m ∣ k)$, and hence $I(m) = I(k) + I(m ∣ k)$. Average over all the states. The first term gives $H(K)$, the second, collected by reading, the sum.
+For every state $m$ with reading $k$ we have $P(m) = P(k)\, P(m ∣ k)$, and hence $I(m) = I(k) + I(m ∣ k)$. Average over all the states. The first term gives $H(K)$, the second, collected by reading, the sum.
 :::
 
 Rule (@raggruppamento) can be applied several times, and the entropy does not depend on the order in which a choice is divided into steps ([MacKay, § 2.5]({{fonte:mackay}})). For the four magnets the readings have probabilities 1/16, 4/16, 6/16, 4/16 and 1/16. The reading carries 2.031 bits on average, and $\frac{8}{16} \log_2 4 + \frac{6}{16} \log_2 6 \approx 1.969$ remain. The sum is four, whatever instrument is used. A different instrument would divide the total differently.
@@ -218,7 +218,7 @@ $$S - \left(-\sum_i q_i \ln q_i\right) = \sum_i q_i \ln \frac{q_i}{p_i} \ge 0.$$
 The last quantity is a divergence, non-negative by [Gibbs’ inequality](#disuguaglianza-gibbs-limite) and zero only if $q = p$. As $\beta$ varies the mean of $E$ runs continuously through all the values between the extremes.
 :::
 
-In 1957 Jaynes proposed to read the result as a rule of inference, which requires that nothing be assumed beyond what is known. The sum $Z$ is called the partition function. For the two levels with $\beta \varepsilon = \ln 3$ one has $Z = 4/3$, and the arrow is up with probability 1/4. The same form will reappear in the [softmax](../transformer/#variazionale), which turns the scores of a network into probabilities.
+In 1957 Jaynes proposed to read the result as a rule of inference, which requires that nothing be assumed beyond what is known. The sum $Z$ is called the partition function. For the two levels with $\beta \varepsilon = \ln 3$ we have $Z = 4/3$, and the arrow is up with probability 1/4. The same form will reappear in the [softmax](../transformer/#variazionale), which turns the scores of a network into probabilities.
 
 The parameter $\beta$ has so far been a number introduced to satisfy a constraint. Two bodies in contact reveal its meaning.
 
@@ -266,9 +266,11 @@ For a memoryless source the typical sequences have a total probability of at lea
 The surprise of a sequence is the sum of the surprises of the symbols, and the first statement is [@fluttuazioni-media-osservata]. Every typical sequence has probability at least $2^{-n (H + \varepsilon)}$. The sum of their probabilities does not exceed one, and this limits their number. In the last set consider separately the sequences that are not typical, whose probability tends to zero. The typical ones each have probability at most $2^{-n (H - \varepsilon)}$, and all together at most $2^{-n \varepsilon}$.
 :::
 
-Out of $2^n$ possible diaries only about $2^{nH}$ are really met with, and they have almost the same probability ([MacKay, §§ 4.4–4.5]({{fonte:mackay}})). Entropy measures how many they are. In the thousand days of Helion-9, with $\varepsilon = 0.04$, the typical diaries are those that contain from four to sixteen rainy days. They gather 96.4% of the probability and are about $2^{115}$ out of $2^{1000}$. The wholly sunny diary, which is the most probable of all with $0.99^{1000}$, about one chance in twenty-three thousand, is not typical. Its surprise is 14.5 bits, against the 80.8 of a diary with ten rainy days, but the diaries with ten rainy days are about $2^{77.8}$.
+As the length grows, a typical subset of the $2^n$ binary diaries accounts for almost all the probability. The estimate $2^{nH}$ gives the exponential scale of its size ([MacKay, §§ 4.4–4.5]({{fonte:mackay}})). At a fixed tolerance, the surprise per day is close to the entropy. The probabilities of individual diaries can differ by many orders of magnitude. In the thousand days of Helion-9, with $\varepsilon = 0.04$, the typical diaries are those that contain from four to sixteen rainy days. They gather 96.4% of the probability and are about $2^{115}$ out of $2^{1000}$. The wholly sunny diary, which is the most probable of all with $0.99^{1000}$, about one chance in twenty-three thousand, is not typical. Its surprise is 14.5 bits, against the 80.8 of a diary with ten rainy days, but the diaries with ten rainy days are about $2^{77.8}$.
 
 ### The limit of the mean length
+
+To go from the diary to the tape we need a result about prefix codes. We shall use it here to do the sum. In the third chapter, when we arrange the codewords for the months on a tree, we shall prove it.
 
 :::teorema{#limite-lunghezza-media} A bound on the mean length
 If $L_n$ is the least mean length of a binary prefix code for blocks of $n$ symbols of a memoryless source,
@@ -357,7 +359,7 @@ $$\frac{dL}{dw} = \frac{q - r}{\ln 2}.$$ {#derivata-peso}
 :::
 
 :::dimostrazione
-One has $\frac{dL}{dq} = \frac{q - r}{q (1 - q) \ln 2}$ and $\frac{dq}{dw} = q (1 - q)$. Their product is (@derivata-peso).
+We have $\frac{dL}{dq} = \frac{q - r}{q (1 - q) \ln 2}$ and $\frac{dq}{dw} = q (1 - q)$. Their product is (@derivata-peso).
 :::
 
 The function that links $q$ to $w$ is the canonical distribution of a two-level system, with $w = -\beta \varepsilon$. The correction is proportional to the error of the prediction. For $r = 1/4$ and $w = 0$ the derivative is 0.361, and a unit step takes the weight to −0.361 and the prediction from 50% to 41.08%. If the record contains only sunshine the prediction approaches zero without reaching it with a finite weight.
@@ -380,7 +382,7 @@ and the cost of a sequence is the sum of the costs of its symbols, each assessed
 For two symbols (@catena) is the definition of conditional probability, and one proceeds by adding one at a time. The logarithm turns the product into a sum. Averaging the costs when $Q$ is the true distribution gives the entropies.
 :::
 
-The relation requires no assumption about the dependences, and reduces the prediction of a text to a succession of predictions of a single symbol. For a source with memory the terms decrease, because [knowing more does not increase the mean uncertainty](#informazione-mutua-capacita). In the series that alternates sunshine and rain the first costs one bit and the others nothing, with the fair coin they all cost one bit. The two series have the same frequencies for every single day, and only the conditional entropy distinguishes them.
+The rule holds however the symbols depend on one another. We can predict a text one symbol at a time. For a stationary source the terms of the sum never increase. To see why, move a stretch of the diary forward by one day. By stationarity the law of the whole stretch stays the same, and so does the mean cost of its last bulletin. [Knowing one more day of its past cannot raise that cost](#informazione-mutua-capacita). Let a fair coin decide the weather on the first day. If sunshine and rain alternate thereafter, the first bulletin costs one bit and the rest cost nothing. If we toss the coin afresh every morning, each bulletin costs one bit. Any single day, taken by itself, has the same distribution in the two diaries.
 
 :::definizione{#def-perplessita} Perplexity
 If a model has a mean cost of $b$ bits per symbol on a text, its perplexity is $2^b$, the number of equally probable alternatives that would give the same cost.
@@ -399,7 +401,7 @@ Let a procedure ask questions with two answers, each chosen on the basis of the 
 :::
 
 :::dimostrazione
-The successions of answers with which the procedure may end form a prefix code, because after one of them no other question is asked. By the [theorem on the mean length](../compressione/#lunghezza-energia) their mean length is at least the entropy of the final succession $Z$. Since $A$ is a function of $Z$, (@raggruppamento) gives $H(Z) \ge H(A)$.
+The possible complete strings of answers form a prefix code. Once we reach the end of one string, we ask no further questions. By the [bound on mean length](../compressione/#lunghezza-energia) we borrowed for the diary, the mean number of questions is at least the entropy of the final string $Z$. Since $A$ is a function of $Z$, (@raggruppamento) gives $H(Z) \ge H(A)$.
 :::
 
 Reading the tape from the left, the answer is decided after one digit if this is one, after two if the first are 00, after three in the other cases. The corresponding dates are 14, 8 and 8. On average $(14 + 2 \cdot 8 + 3 \cdot 8)/30 = 1.8$ digits are read, almost twice the limit, and the clerk found himself in the longest case. With the first three he had acquired $\log_2 (30/4) \approx 2.907$ bits about the date, more than were needed, and he still lacked two in order to know it.

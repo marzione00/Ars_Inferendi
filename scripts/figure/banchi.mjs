@@ -437,12 +437,12 @@ export const readers = {
   ),
   permessi: figure(
     t(
-      'Tre tabelle di permessi. Lettura libera, lettura del solo passato, e una richiesta letta per intero seguita da una risposta causale.',
-      'Three tables of permits. Free reading, reading of the past alone, and a request read in full followed by a causal answer.',
+      'BERT permette ogni lettura. GPT permette di leggere la posizione corrente e le precedenti. In T5 la risposta può consultare tutta la richiesta e la parte di risposta già disponibile.',
+      'BERT allows all positions to interact. GPT allows each position to read itself and earlier positions. In T5 the answer can draw on the whole request and the answer so far.',
     ),
     t(
-      'Chi può leggere chi in tre famiglie di modelli. Righe e colonne sono posizioni, in azzurro gli accessi permessi. Nella terza le prime due posizioni sono la richiesta.',
-      'Who can read whom in three families of models. Rows and columns are positions, with permitted access in blue. In the third the first two positions are the request.',
+      'Chi può leggere chi in tre famiglie di modelli. Righe e colonne sono posizioni, in azzurro gli accessi permessi. In T5 le prime due posizioni contengono la richiesta.',
+      'Who can read whom in three families of models. Rows and columns are positions, with permitted access in blue. In T5 the first two positions hold the request.',
     ),
     permits,
   ),

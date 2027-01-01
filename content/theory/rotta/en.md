@@ -7,7 +7,7 @@ A state $x_t$, which may be a number or a vector, evolves by a law $P(x_t ∣ x_
 
 $$x_t = F x_{t-1} + u_t, \quad y_t = H x_t + r_t,$$ {#modello-lineare}
 
-with $u_t$ and $r_t$ independent Gaussian noises, of zero mean and variances $Q$ and $R$.
+where the initial state is Gaussian and the Gaussian noises $u_t$ and $r_t$ have zero mean and covariances $Q$ and $R$. They are independent of each other, across time and of the initial state.
 :::
 
 The hypotheses of independence are those of the [hidden chain](../catena/#lettura), and the reasoning that leads to the filter is repeated without modification, except that the sum over the states is replaced by an integral.
@@ -22,7 +22,7 @@ $$P(x_t ∣ y_{<t}) &= \int P(x_t ∣ x_{t-1}) \\ &\quad \cdot P(x_{t-1} ∣ y_{
 The first formula sums over the preceding position, and uses the hypothesis that $x_t$, given $x_{t-1}$, does not depend on the past measurements. The second is Bayes’ rule with initial distribution $P(x_t ∣ y_{<t})$, and uses the hypothesis that the measurement, given the state, does not depend on the preceding ones.
 :::
 
-The formulas (@due-mosse) say that the past measurements can be forgotten, provided the distribution of the state is kept. For a continuous state a distribution is an entire function, and a computer cannot carry it along. Kalman’s result consists in observing that for the model (@modello-lineare) it always remains a Gaussian bell, described in full by a mean and a variance ([Murphy II, § 8.2]({{fonte:murphy2}})).
+By (@due-mosse), the current state distribution can replace the entire record. A general density requires a function. For model (@modello-lineare) a mean and a covariance matrix suffice. Starting from a Gaussian state, both linear prediction with Gaussian noise and conditioning on the next observation preserve the Gaussian form ([Murphy II, § 8.2]({{fonte:murphy2}})).
 
 # fusione
 
@@ -75,7 +75,7 @@ and near the limit the deviation is reduced at every step by the factor $(1 - K)
 :::
 
 :::dimostrazione
-A fixed point satisfies $P^2 - q P - q r = 0$, which has a single positive root. The difference between two successions that follow the same rule is multiplied at every step by $r^2/((P + r)(\tilde{P} + r))$, where $P$ and $\tilde{P}$ are the two present values. After the first step both are at least $q$, and the factor does not exceed $r^2/(q + r)^2 < 1$. Taking for one of the two successions the fixed one there follows the convergence. Near the limit the factor is $(r/(P + r))^2 = (1 - K)^2$.
+A fixed point satisfies $P^2 - q P - q r = 0$, which has a single positive root. The difference between two sequences that follow the same rule is multiplied at every step by $r^2/((P + r)(\tilde{P} + r))$, where $P$ and $\tilde{P}$ are the two present values. After the first step both are at least $q$, and the factor does not exceed $r^2/(q + r)^2 < 1$. Take the second sequence to be constant at the fixed point. The bound forces the first sequence to converge to it. Near the limit the factor is $(r/(P + r))^2 = (1 - K)^2$.
 :::
 
 With $q = r = 1$ one finds $P = (1 + \sqrt{5})/2 \approx 1.618$ and $K \approx 0.618$. The initial deviation is reduced each time to less than a sixth, and after a few readings the ignorance of the start no longer has any effect. The hypothesis $q > 0$ is essential. With $q = 0$ the variance tends to zero, and with it the gain, with the consequences that will be seen.
@@ -88,7 +88,7 @@ $$m_t = \sum_{j \ge 0} K (1 - K)^j\, y_{t-j},$$ {#pesi-esponenziali}
 
 that is, a mean of the past readings with weights that decrease in geometric progression and have sum one. The mean age of a reading is $(1 - K)/K$, and a gain of 0.267 corresponds to a little less than four effective readings, $1/K \approx 3.7$.
 
-:::proposizione{#muth} Equivalence with an ARIMA model
+:::proposizione{#muth} From the filter gain to the moving average coefficient
 In the steady state the differences of the readings are a first-order moving average,
 
 $$y_t - y_{t-1} = e_t - (1 - K)\, e_{t-1},$$ {#differenze-innovazioni}
@@ -97,7 +97,7 @@ where $e_t = y_t - m_{t-1}$ is the innovation.
 :::
 
 :::dimostrazione
-One has $y_t = m_{t-1} + e_t$ and $m_{t-1} = m_{t-2} + K e_{t-1}$. On subtracting $y_{t-1} = m_{t-2} + e_{t-1}$ there remains (@differenze-innovazioni).
+We have $y_t = m_{t-1} + e_t$ and $m_{t-1} = m_{t-2} + K e_{t-1}$. On subtracting $y_{t-1} = m_{t-2} + e_{t-1}$ there remains (@differenze-innovazioni).
 :::
 
 It is the model that in the [seventh chapter](../serie/#livello-arima) had been derived from the covariances, with $\theta = K - 1$. For $q = r = 1$ the two ways give the same correlation at one step, $-1/3$. The equivalence makes clear in what circumstance the old rule of the warehouses is the best, and supplies the weight that used to be chosen by eye.
@@ -229,7 +229,7 @@ Among all the Gaussian bells $q$, the one that makes smallest the divergence $D(
 :::
 
 :::dimostrazione
-One has $D(p \,\|\, q) = \mathbb{E}_p[\ln p] - \mathbb{E}_p[\ln q]$, and only the second term depends on $q$. For a bell of mean $m$ and variance $s^2$ it is $\frac{1}{2} \ln (2 \pi s^2) + \mathbb{E}_p[(x - m)^2]/(2 s^2)$. The minimum in $m$ is at the mean of $p$, and on differentiating with respect to $s^2$ one finds that $s^2$ is the variance.
+We have $D(p \,\|\, q) = \mathbb{E}_p[\ln p] - \mathbb{E}_p[\ln q]$, and only the second term depends on $q$. For a bell of mean $m$ and variance $s^2$ it is $\frac{1}{2} \ln (2 \pi s^2) + \mathbb{E}_p[(x - m)^2]/(2 s^2)$. The minimum in $m$ is at the mean of $p$, and on differentiating with respect to $s^2$ one finds that $s^2$ is the variance.
 :::
 
 For the boat the best bell is centred on the lighthouse, with a typical deviation of 3.74 km. It assigns 21% to the strip within one kilometre of the rocks, where the true distribution has 4%. The criterion guarantees only that no other bell is better.
@@ -260,10 +260,10 @@ The astronauts’ measurements were not proportional to the position. The extend
 
 # stato
 
-### Three summaries of the past
+### What to keep from the past
 
 The three chapters on measurements in time have applied the same scheme, that of (@due-mosse), to states of a different nature.
 
-<div class="sheet"><table><thead><tr><th scope="col">Model</th><th scope="col">Summary</th><th scope="col">Prediction</th><th scope="col">Correction</th></tr></thead><tbody><tr><th scope="row">Autoregression</th><td>The last values, read without error</td><td>Combination with fixed weights</td><td>The new value replaces the oldest</td></tr><tr><th scope="row">Hidden chain</th><td>A probability for every state</td><td>Product by the table of transitions</td><td>Bayes’ rule, state by state</td></tr><tr><th scope="row">Kalman filter</th><td>A mean and a variance</td><td>Linear transformation and added noise</td><td>A part of the innovation</td></tr><tr><th scope="row">Particle filter</th><td>A crowd of positions</td><td>Every position moves</td><td>Weights and a new drawing</td></tr></tbody></table></div>
+<div class="sheet"><table><thead><tr><th scope="col">Model</th><th scope="col">Summary</th><th scope="col">Prediction</th><th scope="col">Correction</th></tr></thead><tbody><tr><th scope="row">Autoregression</th><td>The last values, read without error</td><td>Combination with fixed weights</td><td>The new value replaces the oldest</td></tr><tr><th scope="row">Hidden chain</th><td>A probability for every state</td><td>Product by the table of transitions</td><td>Bayes’ rule, state by state</td></tr><tr><th scope="row">Kalman filter</th><td>Mean and covariance</td><td>Linear transformation and added noise</td><td>A part of the innovation</td></tr><tr><th scope="row">Particle filter</th><td>A crowd of positions</td><td>Every position moves</td><td>Weights and a new drawing</td></tr></tbody></table></div>
 
-The summary is sufficient in an exact sense: given the distribution of the state, the past measurements add nothing to the prediction of the future ones. The sufficiency depends on the hypotheses. If the model neglects a quantity that influences the motion, the summary loses for ever what the measurements would have said about it. The innovations reveal it, by ceasing to be unpredictable.
+Under the model assumptions, once we know the distribution of the current state, past measurements add nothing to predictions of future ones. A particle filter approximates that distribution. Predictable innovations can warn us that the summary misses part of the motion. Uncorrelated innovations alone cannot establish that the model is correct.

@@ -3,16 +3,16 @@
 ### Processi e correlazioni
 
 :::definizione{#def-stazionaria} Serie stazionaria
-Una successione di variabili casuali $x_t$ si dice stazionaria se la media è la stessa a ogni istante e la covarianza fra due valori dipende soltanto dalla loro distanza,
+Una serie $x_t$ di variabili con momento secondo finito si dice stazionaria in senso debole se la media è costante e la covarianza dipende soltanto dalla distanza temporale,
 
 $$\gamma_k = \mathbb{E}\left[(x_t - \mu)(x_{t+k} - \mu)\right].$$ {#autocovarianza}
 
-Il rapporto $\rho_k = \gamma_k/\gamma_0$ è la correlazione a distanza $k$. Se $\gamma_k = 0$ per ogni $k \ne 0$ la serie si dice rumore bianco.
+Se $\gamma_0 > 0$, il rapporto $\rho_k = \gamma_k/\gamma_0$ è la correlazione a distanza $k$. Chiameremo rumore bianco una serie stazionaria a media nulla con $\gamma_k = 0$ per ogni $k \ne 0$.
 :::
 
-L’ipotesi permette di stimare una correlazione da un solo registro, perché tutte le coppie alla stessa distanza sono esempi della medesima grandezza. Quando cade, come si vedrà per i livelli che vagano e per quelli che cambiano, i numeri calcolati con la (@autocovarianza) si riferiscono al caso di una serie che non esiste.
+Con la stazionarietà, tutte le coppie alla stessa distanza hanno la stessa covarianza (@autocovarianza). Per ricavarla dalla media di un solo registro occorre anche che le medie temporali convergano alle corrispondenti medie di popolazione. Si estragga una volta sola un livello casuale e lo si conservi per sempre. La serie è stazionaria, ma per quanto si allunghi il registro vi si leggerà sempre lo stesso livello.
 
-I colpi di Yule sono un rumore bianco $e_t$ di varianza $\sigma^2$, e ogni posizione ne raccoglie le conseguenze. Se il sistema risponde in proporzione, la serie è una somma dei colpi passati con pesi che dipendono dal tempo trascorso.
+I colpi di Yule sono per ipotesi indipendenti e formano un rumore bianco $e_t$ di varianza $\sigma^2$, e ogni posizione ne raccoglie le conseguenze. Se il sistema risponde in proporzione, la serie è una somma dei colpi passati con pesi che dipendono dal tempo trascorso.
 
 :::teorema{#processo-lineare} Serie generata da scarti indipendenti
 Sia $x_t = \sum_{j \ge 0} \psi_j\, e_{t-j}$ con $\sum_j \psi_j^2$ finita. La serie è stazionaria, di media nulla, e
@@ -314,8 +314,8 @@ $$y_t = \mu_t + r_t, \quad \mu_t = \mu_{t-1} + u_t,$$ {#livello-locale}
 
 con $r_t$ e $u_t$ rumori indipendenti di varianze $\sigma_r^2$ e $\sigma_u^2$.
 
-:::proposizione{#livello-arima} Un livello nascosto è un ARIMA
-Le variazioni $y_t - y_{t-1}$ hanno correlazione a un passo $-\sigma_r^2/(\sigma_u^2 + 2\sigma_r^2)$ e nulla a distanze maggiori, come una media mobile del primo ordine.
+:::proposizione{#livello-arima} Le covarianze delle differenze nel modello del livello locale
+Le variazioni $y_t - y_{t-1}$ hanno correlazione a un passo $-\sigma_r^2/(\sigma_u^2 + 2\sigma_r^2)$ e nulla a distanze maggiori, come una media mobile del primo ordine. Si suppone che almeno una delle due varianze sia positiva.
 :::
 
 :::dimostrazione
@@ -323,3 +323,5 @@ Dalle (@livello-locale) si ha $y_t - y_{t-1} = u_t + r_t - r_{t-1}$, di varianza
 :::
 
 La stessa serie si può dunque descrivere con la (@arima) di ordini 0, 1, 1, che parla soltanto di misure, oppure con uno stato che nessuno osserva. La seconda descrizione dice che cosa si vorrebbe conoscere, il livello, e chiede come stimarlo. Il [prossimo capitolo](../catena/#lettura) affronta il problema quando lo stato assume pochi valori, [quello seguente](../rotta/#lettura) quando è un numero qualunque.
+
+Dalle covarianze abbiamo riconosciuto la forma della media mobile. Per trovarne il coefficiente seguiremo, sulla [rotta della navetta](../rotta/#muth), le correzioni che il filtro apporta a ogni nuova lettura.

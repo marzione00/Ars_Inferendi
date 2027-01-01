@@ -2,7 +2,7 @@
 
 ### Predicting and compressing
 
-A succession of symbols $X_1, X_2, \ldots$ can be transmitted one symbol at a time, and the cost of each depends on what is known of the preceding ones. The [chain rule](../informazione/#regola-catena) gives the overall uncertainty as a sum,
+A sequence of symbols $X_1, X_2, \ldots$ can be transmitted one symbol at a time, and the cost of each depends on what is known of the preceding ones. The [chain rule](../informazione/#regola-catena) gives the overall uncertainty as a sum,
 
 $$H(X_1, \ldots, X_n) = \sum_{t=1}^{n} H(X_t ∣ X_1, \ldots, X_{t-1}).$$ {#catena-simboli}
 
@@ -11,13 +11,13 @@ For a Markov chain in the steady state every term after the first is $H(X_2 ∣ 
 Shannon’s experiment shows that prediction, by itself, is already a form of compression.
 
 :::proposizione{#testo-ridotto} The reduced text
-Let a reader order at every step the possible symbols in a way that depends only on the text already uncovered, and let the place $G_t$ occupied by the true symbol be recorded. The succession $G_1, \ldots, G_n$ determines the text, and
+Let a reader order at every step the possible symbols in a way that depends only on the text already uncovered, and let the place $G_t$ occupied by the true symbol be recorded. The sequence $G_1, \ldots, G_n$ determines the text, and
 
 $$H(X_1, \ldots, X_n) = H(G_1, \ldots, G_n) \le \sum_t H(G_t).$$ {#limite-tentativi}
 :::
 
 :::dimostrazione
-Knowing the first $t - 1$ symbols one can repeat the ordering of the reader, and the place $G_t$ indicates the symbol $X_t$. Proceeding from the beginning the whole text is reconstructed. The two successions are therefore invertible functions of each other and have the same entropy. The inequality follows from (@catena-simboli) applied to the $G_t$, since knowing the preceding ones cannot increase the mean uncertainty.
+Knowing the first $t - 1$ symbols one can repeat the ordering of the reader, and the place $G_t$ indicates the symbol $X_t$. Proceeding from the beginning the whole text is reconstructed. The two sequences are therefore invertible functions of each other and have the same entropy. The inequality follows from (@catena-simboli) applied to the $G_t$, since knowing the preceding ones cannot increase the mean uncertainty.
 :::
 
 The inequality (@limite-tentativi) allowed Shannon to estimate the entropy of English by counting the attempts, without any explicit model of the language. [MacKay (§ 6.1)]({{fonte:mackay}}) takes up the game as an introduction to codes that depend on the context. The order of the symbols however contains only a part of the prediction. Whoever also knows the probabilities can spend less, and the following paragraphs show how.
@@ -63,14 +63,16 @@ A prefix code with Kraft sum $Z$ implies the distribution $q_i = 2^{-\ell_i}/Z$.
 
 $$\sum_i p_i \ell_i = H(p) + D(p \,\|\, q) - \log_2 Z \ge H(p),$$ {#lunghezza-divergenza}
 
-and there exists a code with mean length smaller than $H(p) + 1$.
+and on the positive-probability support, allowing an empty codeword for a single certain outcome, there is a code with mean length less than $H(p) + 1$.
 :::
 
 :::dimostrazione
-From the definition $\ell_i = -\log_2 q_i - \log_2 Z$. Taking the mean and adding and subtracting $H(p)$ one has (@lunghezza-divergenza), where the divergence is not negative and $Z \le 1$. For the second part choose $\ell_i$ equal to $-\log_2 p_i$ rounded up. Then $2^{-\ell_i} \le p_i$, (@somma-kraft) is satisfied, and $\ell_i < 1 - \log_2 p_i$.
+From the definition $\ell_i = -\log_2 q_i - \log_2 Z$. Taking the mean and adding and subtracting $H(p)$ we have (@lunghezza-divergenza), where the divergence is not negative and $Z \le 1$. For the second part choose $\ell_i$ equal to $-\log_2 p_i$ rounded up. Then $2^{-\ell_i} \le p_i$, (@somma-kraft) is satisfied, and $\ell_i < 1 - \log_2 p_i$.
 :::
 
 The ideal length of a word is the surprise of the event, and to choose a code is equivalent to declaring a distribution. It is the Gibbs distribution for energy levels proportional to $\ell_i$, with $\beta \varepsilon = \ln 2$ for every digit ([first chapter](../informazione/#distribuzione-canonica-principio)). In the code of the months the mean is 3.465 and the entropy 2.424. Of the excess of 1.042 bits barely 0.023 depend on the unused room, that is on $-\log_2 (63/64)$, and the rest on the divergence between the true climate and the implied one.
+
+We can now settle a debt from the first chapter. In the [diary](../informazione/#limite-lunghezza-media) a codeword describes a block of days. At the [sluice](../informazione/#domande-decisione) it records the answers the secretary receives up to the moment of decision. In both cases no complete codeword can be the beginning of another. That was all we needed for the lower bound.
 
 ### The best code
 
@@ -87,6 +89,8 @@ The construction is that of [MacKay (§ 5.5)]({{fonte:mackay}}). Applied to the 
 # memoria
 
 ### Predicting with an empty notebook
+
+This is the [rule of succession](../inferenza/#regola-successione) obtained by ordering the balls on Bayes’ table. Deriving it from probabilities lets us change the prior.
 
 :::teorema{#previsione-taccuino-appena} Laplace’s rule
 Let the digits be independent and equal to one with an unknown probability $\theta$, which before the data is considered uniformly distributed between zero and one. After $n$ digits, of which $k$ equal to one, the probability that the next is one is
@@ -139,17 +143,17 @@ The words shorter than $n$ digits, including the empty one, are $1 + 2 + \ldots 
 For twelve digits the strips are 4,096 and the shorter words 4,095. Fewer than one strip in sixteen can save five digits or more, as happens to that of Nereide-7. A compressor succeeds because the strips that really occur are few among all those possible, and because its model has foreseen them. On strips drawn at random no procedure can gain on average.
 
 :::esempio{#nereide-7-bastano} Why seven digits are enough for Nereide-7
-For the alternating strip the stretch goes from about 0.317123 to 0.329028. The code 0101001 is 41 in base ten, and its boundaries, 41/128 and 42/128, that is 0.3203125 and 0.328125, both fall within the stretch. With six digits the interval would be 1/64 wide, more than the 1/84 available. The recipient takes the midpoint of the interval received and repeats the divisions of the sender. At every step the side on which the point falls reveals a digit, with which the notebooks are updated. For long successions the stretch must be enlarged periodically, otherwise the ends would come to coincide within the precision of the calculation.
+For the alternating strip the stretch goes from about 0.317123 to 0.329028. The code 0101001 is 41 in base ten, and its boundaries, 41/128 and 42/128, that is 0.3203125 and 0.328125, both fall within the stretch. With six digits the interval would be 1/64 wide, more than the 1/84 available. The recipient takes the midpoint of the interval received and repeats the divisions of the sender. At every step the side on which the point falls reveals a digit, with which the notebooks are updated. For long sequences the stretch must be enlarged periodically, otherwise the ends would come to coincide within the precision of the calculation.
 :::
 
-For the strip of Nereide-7 seven digits are sent, against the 6.392 bits of surprise. By [@codifica-aritmetica] the overall difference remains smaller than two digits at every length, and on a long succession the two values merge.
+For the strip of Nereide-7 seven digits are sent, against the 6.392 bits of surprise. By [@codifica-aritmetica] the overall difference remains smaller than two digits at every length, and on a long sequence the two values merge.
 
 # conto
 
 ### What it costs to learn
 
 :::teorema{#costo-taccuino} The cost of a notebook
-When the predictions of Laplace’s rule are multiplied, a notebook with $n$ outcomes of which $k$ equal to one assigns to the succession the probability $k!\,(n - k)!/(n + 1)!$, in whatever order the outcomes come. The cost is
+When the predictions of Laplace’s rule are multiplied, a notebook with $n$ outcomes of which $k$ equal to one assigns to the sequence the probability $k!\,(n - k)!/(n + 1)!$, in whatever order the outcomes come. The cost is
 
 $$\log_2 (n + 1) + \log_2 \binom{n}{k}.$$ {#due-parti-taccuino}
 :::
@@ -158,7 +162,7 @@ $$\log_2 (n + 1) + \log_2 \binom{n}{k}.$$ {#due-parti-taccuino}
 In the numerators of the successive (@regola-laplace) there appear, for the ones, the numbers $1, 2, \ldots, k$, for the zeros $1, 2, \ldots, n - k$, in the denominators $2, 3, \ldots, n + 1$. The order does not matter. Dividing and multiplying by $n!$ one separates the two terms.
 :::
 
-The first term of (@due-parti-taccuino) is the cost of communicating which of the $n + 1$ values of $k$ has occurred, the second that of indicating the strip among those with the same total. For Nereide-7 the notebook of zero contributes 1/7 and that of one 1/6. With the first digit one has $\frac{1}{2} \cdot \frac{1}{7} \cdot \frac{1}{6} = \frac{1}{84}$, that is 6.392 bits. For the shuffled strip $\frac{1}{2} \cdot \frac{1}{140} \cdot \frac{1}{60} = \frac{1}{16800}$, and 14.036 bits.
+The first term of (@due-parti-taccuino) is the cost of communicating which of the $n + 1$ values of $k$ has occurred, the second that of indicating the strip among those with the same total. For Nereide-7 the notebook of zero contributes 1/7 and that of one 1/6. With the first digit we have $\frac{1}{2} \cdot \frac{1}{7} \cdot \frac{1}{6} = \frac{1}{84}$, that is 6.392 bits. For the shuffled strip $\frac{1}{2} \cdot \frac{1}{140} \cdot \frac{1}{60} = \frac{1}{16800}$, and 14.036 bits.
 
 :::proposizione{#prezzo-apprendimento} The price of learning
 The cost of a notebook exceeds that of whoever had known the frequency $k/n$ from the beginning by an amount lying between zero and $\log_2 (n + 1)$.

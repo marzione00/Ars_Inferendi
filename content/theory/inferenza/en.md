@@ -41,7 +41,7 @@ Two facts are independent when $P(A \cap R) = P(A)\, P(R)$, that is when news of
 With $R$ held fixed, the numbers $P(\cdot ∣ R)$ form a probability distribution in their own right. They are not negative, and summed over alternatives that exclude one another and exhaust the cases they give one. Conditioning means excluding the cases incompatible with the news and enlarging the remaining ones in the same proportion, until the total is one again.
 
 :::proposizione{#scambio-condizioni} Exchanging the conditions
-One has $P(A ∣ R) = P(R ∣ A)$ if and only if $P(A) = P(R)$, when $A$ and $R$ can occur together.
+We have $P(A ∣ R) = P(R ∣ A)$ if and only if $P(A) = P(R)$, when $A$ and $R$ can occur together.
 :::
 
 :::dimostrazione
@@ -210,18 +210,18 @@ The preceding theorem does not authorise one to ignore how the data were chosen.
 Two quantities $X$ and $S$ are independent given $O$ when $P(s ∣ o, x) = P(s ∣ o)$ for all possible values, that is when news of $X$ adds nothing about $S$ for whoever knows $O$.
 :::
 
-A directed graph expresses a set of statements of this kind. Each quantity has as incoming arrows those on which it depends directly, and the joint law is the product of the probabilities of each given its own origins. For the weather, the umbrella and the signal $P(x, o, s) = P(x)\, P(o ∣ x)\, P(s ∣ o)$. The saving is already visible with three two-valued quantities, for which the complete table would have seven free numbers and the three factors have five.
+A directed acyclic graph with a conditional distribution at each node expresses a set of statements of this kind. Each quantity has as incoming arrows those on which it depends directly, and the joint law is the product of the probabilities of each given its own origins. For the weather, the umbrella and the signal $P(x, o, s) = P(x)\, P(o ∣ x)\, P(s ∣ o)$. The saving is already visible with three two-valued quantities, for which the complete table would have seven free numbers and the three factors have five.
 
 :::teorema{#messaggio-percorre-albero} A message on a tree
-If the graph of the dependences is a tree, the probability of a node given the observed values is obtained by multiplying its initial probability by the messages of the branches. The message of a branch that begins at $o$ towards the node $x$ is
+Consider a tree of discrete variables in which the branches at any node are independent given its value. For observations of positive probability, multiply the prior probability of each root value by the incoming branch messages and divide each product by their sum. The message from child $o$ to root $x$ is
 
 $$m(x) = \sum_o P(o ∣ x)\, g(o),$$ {#messaggio}
 
-where $g(o)$ is the product of the messages that $o$ receives from its own branches and of the probability of the observations that depend on it.
+where $g(o)$ multiplies the messages from the children of $o$ by the local observation likelihood, taken to be one when no local observation is available.
 :::
 
 :::dimostrazione
-Given $x$, the branches are independent, because between two of them there is no other connection. The probability of all the observations given $x$ is therefore the product of the probabilities of the observations of each branch. For a branch that begins at $o$ one sums over the values of $o$, and given $o$ the reasoning is repeated on its branches, as far as the leaves.
+Given $x$, the likelihood of the observations factors by branch under the independence assumption. For the branch starting at $o$ we sum over the values of $o$ and repeat the calculation down to the leaves. Bayes’ rule then supplies the normalisation at the root.
 :::
 
 This is the sum–product algorithm ([MacKay, §§ 16.2 and 26.2]({{fonte:mackay}})). Each sum concerns a single variable, whereas the complete list would grow exponentially with the number of nodes. For the walkway (@messaggio) gives $0.8 \cdot 0.9 + 0.2 \cdot 0.1 = 0.74$ with rain and $0.1 \cdot 0.9 + 0.9 \cdot 0.1 = 0.18$ in dry weather. On a graph with cycles a message may come back along another branch, the branches are no longer independent and the guarantee of exactness fails.
@@ -299,7 +299,7 @@ For each observation $k$ one of the two laws must be chosen, and the joint proba
 :::
 
 :::esempio{#conto-registro-senza} A record without a single signal
-Under the first calibration silence has probability 0.99, under the second 0.94. For a hundred consecutive silences one has $0.99^{100} \approx 0.3660$ and $0.94^{100} \approx 0.0021$, and the empty record speaks in favour of 1%. Summing (@altezze-comuni) over all the counts one finds 6.80% for the first relay and 30.78% for the second, with calibrations at 45% and at 50%.
+Under the first calibration silence has probability 0.99, under the second 0.94. For a hundred consecutive silences we have $0.99^{100} \approx 0.3660$ and $0.94^{100} \approx 0.0021$, and the empty record speaks in favour of 1%. Summing (@altezze-comuni) over all the counts one finds 6.80% for the first relay and 30.78% for the second, with calibrations at 45% and at 50%.
 :::
 
 ### Fisher information
@@ -310,7 +310,7 @@ For a family of laws $P_\theta$ that depends smoothly on $\theta$, the Fisher in
 $$J(\theta) = \mathbb{E}\left[\left(\frac{\partial}{\partial \theta} \ln P_\theta(X)\right)^2\right].$$ {#fisher}
 :::
 
-For a relay with probability $p$ the derivative is $1/p$ at a signal and $-1/(1 - p)$ at a silence, and $J(p) = 1/p + 1/(1 - p) = 1/(p(1 - p))$. For $n$ independent trials the informations add up, because the derivatives have zero mean and are independent. Quantity (@fisher) measures the sensitivity of the law to small changes of the parameter, and limits the precision of any estimate.
+Let $p$ be the probability that the relay clicks, with $0 < p < 1$. The derivative is $1/p$ for a click and $-1/(1 - p)$ for silence. Hence $J(p) = 1/p + 1/(1 - p) = 1/(p(1 - p))$. For $n$ independent trials the Fisher information is $n J(p)$. The derivatives add, and when we square their sum the cross terms have mean zero. The quantity (@fisher) measures how sensitive the law is to a small change in the parameter. For unbiased estimates this sets a limit to the precision attainable.
 
 :::teorema{#limite-cramer-rao} Cramér–Rao bound
 If an estimate $T(X)$ has mean $\theta$ for every value of $\theta$, its variance is not less than $1/J(\theta)$.
@@ -350,10 +350,10 @@ Let $\ln P_{\theta+h}(x)$ be expanded in powers of $h$. The mean of the first-de
 
 The divergence is therefore, locally, the square of the distance divided by $2 \ln 2$ ([Polyanskiy and Wu, § 2.6.2]({{fonte:polyanskiyWu}})). Between 45% and 50% it is 0.00723 bits and (@divergenza-locale) gives 0.00724. Between 1% and 6%, far apart on the scale, the two quantities are 0.0482 and 0.0626. The distance is symmetric, the divergence is not, and only the second is measured in bits.
 
-### When to stop testing
+# wald
 
 :::teorema{#smettere-provare} Wald’s sequential test
-Let the weights of the outcomes be added until the total reaches $b$ bits in favour of one of the two calibrations, and let that one be chosen. The probability of erring does not exceed $2^{-b}$. If $S$ is the weight reached in favour of the true calibration and the number $N$ of trials has a finite mean,
+Suppose the trials are independent and the setting stays fixed. The two possible settings give distinct distributions with the same finite support. Add the weights of the observations until the evidence for one setting reaches or exceeds a positive threshold of $b$ bits. Choose that setting. The probability of error is at most $2^{-b}$. If $S$ is the final weight of evidence, signed in favour of the true setting, and the number $N$ of trials has finite mean,
 
 $$\mathbb{E}[S] = \mathbb{E}[N]\; D(P \,\|\, Q),$$ {#identita-wald}
 
@@ -364,4 +364,4 @@ where $P$ is the true law and $Q$ the other.
 To err means to stop with a record that favours the false calibration by a factor of at least $2^b$, and [@prova-attesa], applied to the whole record, gives a probability of at most $2^{-b}$. As for the equality, $S$ is the sum of the weights of the trials carried out. Trial $i$ is carried out only if the earlier outcomes have not already decided, and the decision to carry it out is independent of its outcome. Its mean contribution is therefore $D(P \,\|\, Q)$ multiplied by the probability of carrying it out, and the sum of these probabilities is $\mathbb{E}[N]$.
 :::
 
-This is the method set out by Abraham Wald in 1945 ([Polyanskiy and Wu, § 16.3]({{fonte:polyanskiyWu}})). With $b = \log_2 19 \approx 4.25$ the error is below 5.3%. With the first relay a signal moves the account by 2.585 bits towards 6%, a silence by 0.075 towards 1%, and if the relay is always silent the test closes at the fifty-seventh silence. On average 69 trials are needed for the first relay and 539 for the second, with 3.9% and 4.8% of errors, whereas with a number fixed in advance 144 and 1,106 would be needed in order not to err more often. Formula (@identita-wald) explains the disproportion by the two divergences. For the screw at 1% one has $83.2 \cdot 0.0482 \approx 4.01$, for the one at 45% $539.6 \cdot 0.00723 \approx 3.90$, values below 4.25 because some records close in favour of the wrong calibration.
+This is the method set out by Abraham Wald in 1945 ([Polyanskiy and Wu, § 16.3]({{fonte:polyanskiyWu}})). With $b = \log_2 19 \approx 4.25$ the error is below 5.3%. With the first relay a signal moves the account by 2.585 bits towards 6%, a silence by 0.075 towards 1%, and if the relay is always silent the test closes at the fifty-seventh silence. On average 69 trials are needed for the first relay and 539 for the second, with 3.9% and 4.8% of errors, whereas with a number fixed in advance 144 and 1,106 would be needed in order not to err more often. Formula (@identita-wald) explains the disproportion by the two divergences. For the screw at 1% we have $83.2 \cdot 0.0482 \approx 4.01$, for the one at 45% $539.6 \cdot 0.00723 \approx 3.90$, values below 4.25 because some records close in favour of the wrong calibration.

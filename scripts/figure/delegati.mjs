@@ -289,7 +289,7 @@ function answer() {
   return (
     label(80, 70, t('Sommario', 'Summary'), paper, 17) +
     strip(48, () => true) +
-    label(80, 152, t('Nastro', 'Tape'), paper, 17) +
+    label(80, 152, t('Caso ideale', 'Ideal case'), paper, 17) +
     strip(130, (d) => d === 12) +
     line(
       [
@@ -303,8 +303,8 @@ function answer() {
     label(158, 202, 1, paper, 15) +
     label(150 + 17 * 11.4, 202, 12, green, 16) +
     label(150 + 17 * 29.4, 202, 30, paper, 15) +
-    label(400, 110, '4,907 bit'.replace(',', t(',', '.')), ice, 17) +
-    label(400, 228, '0 bit', green, 17)
+    label(400, 110, t('4,907 bit', '4.907 bits'), ice, 17) +
+    label(400, 228, t('0 bit', '0 bits'), green, 17)
   );
 }
 
@@ -399,12 +399,12 @@ export const delegates = {
   ),
   delegati: figure(
     t(
-      'Con il solo sommario restano trenta date possibili. Con il nastro ne resta una, la dodicesima.',
-      'With the summary alone thirty possible dates remain. With the tape one remains, the twelfth.',
+      'Con un datario infallibile si passa da trenta date possibili a una sola, il dodicesimo giorno.',
+      'With a faultless recorder, thirty possible dates narrow down to one, the twelfth.',
     ),
     t(
-      'Le date ancora possibili per la prima pioggia di Helion-9. Il tratteggio separa quelle che davano ragione al bacino. Il documento giusto toglie 4,907 bit di incertezza.',
-      'The dates still possible for the first rain of Helion-9. The dashes separate those that proved the reservoir delegates right. The right document removes 4.907 bits of uncertainty.',
+      'Il tratteggio separa i primi dodici giorni dagli altri. Solo nel caso ideale il nastro toglie tutti i 4,907 bit di incertezza sulla data della pioggia.',
+      'The dashed line marks the end of day twelve. Only in the ideal case does the tape remove all 4.907 bits of uncertainty about the date of the rain.',
     ),
     answer,
   ),

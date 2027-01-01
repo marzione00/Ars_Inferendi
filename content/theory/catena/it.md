@@ -10,7 +10,7 @@ La definizione contiene due ipotesi di indipendenza. Dato lo stato presente, il 
 
 $$P(o, s) = \pi_{s_1} E_{s_1}(o_1) \prod_{t=2}^{T} A_{s_{t-1} s_t} E_{s_t}(o_t).$$ {#prodotto-storia}
 
-I segni, considerati da soli, dipendono l’uno dall’altro anche a grande distanza, e la dipendenza passa per intero attraverso gli stati. Il modello aggiunge alla [miscela di campane](../strutture/#lettura) la successione temporale: se le righe di $A$ fossero tutte uguali, ogni segno proverrebbe da una componente scelta indipendentemente dalle altre ([Murphy II, § 29.2]({{fonte:murphy2}})).
+I segni, presi da soli, possono dipendere l’uno dall’altro anche a grande distanza. Il legame passa per gli stati. Qui sta la differenza rispetto alla [miscela di campane](../strutture/#lettura). Se la tabella $A$ avesse tutte le righe uguali, sapere quale campana abbia dato il segno di oggi non aiuterebbe a scegliere quella di domani ([Murphy II, § 29.2]({{fonte:murphy2}})).
 
 # nastro
 
@@ -91,7 +91,7 @@ Il denominatore è uguale a $P(o)$ per ogni $t$.
 :::
 
 :::dimostrazione
-Si sommi su $s_{t+1} = j$. Dato $s_{t+1}$, il segno $o_{t+1}$ e quelli successivi non dipendono da $s_t$ né fra loro, e la probabilità si divide nei tre fattori indicati. Per la seconda formula, dato $s_t$ i segni passati e quelli futuri sono indipendenti, dunque $P(o, s_t = j) = a_t(j)\, b_t(j)$. La somma su $j$ è $P(o)$, qualunque sia il giorno scelto.
+Si sommi su $s_{t+1} = j$. Fissato $s_{t+1}$, il segno $o_{t+1}$ è indipendente sia da $s_t$ sia dall’intera coda dei segni successivi. Anche la legge della coda, dato il nuovo stato, non dipende più dal vecchio. Si ottengono così i tre fattori. I segni della coda possono ben dipendere l’uno dall’altro. Per la seconda formula, fissato $s_t$, i segni fino a quel giorno e quelli successivi sono indipendenti. Dunque $P(o, s_t = j) = a_t(j)\, b_t(j)$. La somma su $j$ è $P(o)$, qualunque sia il giorno scelto.
 :::
 
 L’ultima osservazione offre un controllo gratuito. Se le somme calcolate in due giorni differiscono, una delle due tabelle contiene un errore. Il fattore $b_t$ non è una distribuzione di probabilità sugli stati, e le sue due voci possono essere entrambe piccole. Ne conta il rapporto. Per il quarto giorno del nastro $\log_2 (b_4(\text{pioggia})/b_4(\text{asciutto})) \approx 1{,}811$, e la probabilità di pioggia passa dal 31% al 61,2%.
@@ -195,14 +195,14 @@ La verosimiglianza raggiunta corrisponde a 908,8 bit. I numeri stimati sono cinq
 ### Quanto dura uno stato
 
 :::proposizione{#durata-geometrica} Durate geometriche
-Se uno stato si conserva a ogni passo con probabilità $r$, la probabilità che duri esattamente $d$ passi è $r^{d-1}(1 - r)$, e la durata media è $1/(1 - r)$.
+Se, dato che lo stato dura ancora, esso si conserva al passo successivo con probabilità costante $0 \le r < 1$, la probabilità che duri esattamente $d$ passi è $r^{d-1}(1 - r)$, e la durata media è $1/(1 - r)$.
 :::
 
 :::dimostrazione
 Lo stato deve conservarsi $d - 1$ volte e poi cambiare. La durata supera $d$ con probabilità $r^d$, e la media è la somma di queste probabilità per $d \ge 0$.
 :::
 
-La successione è sempre decrescente, e la durata più frequente è di un passo solo. Per la pioggia di Vesper-3 la media è $1/0{,}3 \approx 3{,}3$ giorni. Durate con una misura propria si ottengono sostituendo a uno stato una fila di $n$ stati con gli stessi segni. La durata diventa la somma di $n$ durate geometriche, e la distribuzione ha un massimo lontano dall’inizio ([Murphy II, § 29.5.1]({{fonte:murphy2}})).
+La successione è non crescente, e la durata più frequente è di un passo solo. Per la pioggia di Vesper-3 la media è $1/0{,}3 \approx 3{,}3$ giorni. Durate con una misura propria si ottengono sostituendo a uno stato una fila di $n$ stati con gli stessi segni. La durata diventa la somma di $n$ durate geometriche, e la distribuzione ha un massimo lontano dall’inizio ([Murphy II, § 29.5.1]({{fonte:murphy2}})).
 
 ### Un riassunto del passato
 

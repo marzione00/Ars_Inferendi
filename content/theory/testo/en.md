@@ -66,9 +66,9 @@ $$\frac{(r + 1)\, \mathbb{E}[n_{r+1}]}{N}.$$ {#massa-r}
 Let the word in place $i$ be called of type $r$ if its entry appears exactly $r$ times in the other $N - 1$ positions, that is, $r + 1$ times in all. The words of type $r$ are $(r + 1)\, n_{r+1}$, because every entry that appears $r + 1$ times occupies as many positions. By hypothesis all positions have the same probability of being of type $r$, and this is therefore the mean of $(r + 1)\, n_{r+1}$ divided by $N$. In particular it is so for the last.
 :::
 
-For $r = 0$ the expression (@massa-r) is Turing’s rule: the probability of a new entry after $N - 1$ words is the expected number of the entries that appeared only once, divided by $N$. The only approximation made in practice consists in replacing the expected value with the one observed, and in neglecting the difference between $N - 1$ and $N$.
+For $r = 0$, (@massa-r) gives Turing’s rule. The probability of a new entry after $N - 1$ words is the expected number of entries occurring just once in all $N$ words, divided by $N$. In practice we use the count in the register in place of its expectation and neglect the difference between $N - 1$ and $N$.
 
-The theorem requires that the order be irrelevant, a property called exchangeability, weaker than independence. It is the hypothesis that the chapters of the book violate when they are read in order: if the words are shuffled the prediction of 9.7% is confirmed, while the last chapter contains 8.5% of new words against the 6.8% announced, because it deals with a subject different from those of the first six.
+The theorem requires that rearranging the words leave the probability of the sequence unchanged. This property is called exchangeability. Independent draws from the same urn with replacement have it. So do draws without replacement, although each draw then depends on the earlier ones. In the book the order matters. Once the words are shuffled, the prediction of 9.7% is borne out. Read in its proper place after the first six chapters, the seventh changes the subject and brings in 8.5% new words against the predicted 6.8%.
 
 Dividing the mass (@massa-r) among the $n_r$ entries seen $r$ times one obtains the probability to be attributed to each, which amounts to replacing the count $r$ with a corrected count. The replacement of expected values with those observed is much less safe here, since for large $r$ the $n_r$ are small and irregular.
 
@@ -77,7 +77,7 @@ The corrected count is $r^{*} = (r + 1)\, n_{r+1}/n_r$. In the seven chapters fr
 
 <div class="sheet"><table><thead><tr><th scope="col">Times</th><th scope="col">Entries</th><th scope="col">Corrected count</th></tr></thead><tbody><tr><th scope="row">1</th><td>2,132</td><td>0.66</td></tr><tr><th scope="row">2</th><td>703</td><td>1.50</td></tr><tr><th scope="row">3</th><td>352</td><td>2.57</td></tr><tr><th scope="row">4</th><td>226</td><td>3.65</td></tr></tbody></table></div>
 
-Every rare entry gives up part of its own count, and this is how the reserve is built up. In the four dispatches the formula fails. The entries seen once and those seen twice are four and four, and the corrected count of the former would rise to 2. Good recommended smoothing the succession of counts before making use of it ([§ 3]({{fonte:good1953}})).
+Every rare entry gives up part of its own count, and this is how the reserve is built up. In the four dispatches the formula fails. The entries seen once and those seen twice are four and four, and the corrected count of the former would rise to 2. Good recommended smoothing the sequence of counts before making use of it ([§ 3]({{fonte:good1953}})).
 :::
 
 # ignoto
@@ -93,7 +93,7 @@ $$P(w ∣ \text{data}) = \frac{N_w + \alpha_w}{N + A}, \quad N = \sum_v N_v, \qu
 :::
 
 :::dimostrazione
-The likelihood is $\prod_v \theta_v^{N_v}$, and by Bayes’s rule the final density is again a Dirichlet density, with parameters $N_v + \alpha_v$. The prediction is the mean of $\theta_w$ with respect to this density. The integral of $\prod_v \theta_v^{a_v - 1}$ over probability distributions is $\prod_v \Gamma(a_v) / \Gamma(\sum_v a_v)$. The mean of $\theta_w$ is the ratio between the integral with $a_w$ increased by one and the original one, and since $\Gamma(a + 1) = a\, \Gamma(a)$ it is $a_w / \sum_v a_v$. With $a_v = N_v + \alpha_v$ one has the thesis.
+The likelihood is $\prod_v \theta_v^{N_v}$, and by Bayes’s rule the final density is again a Dirichlet density, with parameters $N_v + \alpha_v$. The prediction is the mean of $\theta_w$ with respect to this density. The integral of $\prod_v \theta_v^{a_v - 1}$ over probability distributions is $\prod_v \Gamma(a_v) / \Gamma(\sum_v a_v)$. The mean of $\theta_w$ is the ratio between the integral with $a_w$ increased by one and the original one, and since $\Gamma(a + 1) = a\, \Gamma(a)$ it is $a_w / \sum_v a_v$. Substituting $a_v = N_v + \alpha_v$ gives the result.
 :::
 
 With parameters all equal to $\alpha$ one recovers the formula of the laboratory, and with only two entries and $\alpha = 1$ [Laplace’s rule](../inferenza/#limiti). Setting $\alpha_w = A\, m_w$, where $m$ is a starting distribution, the prediction (@previsione-dirichlet) can be rewritten as a mixture,
@@ -112,7 +112,7 @@ When $m$ is in its turn derived from the data, the calculation leads to a less o
 
 ### When a merge is worthwhile
 
-A text divided into $n$ units chosen among $V$ costs $n \log_2 V$ digits, if all the units are written with the same length. Merging a frequent pair reduces $n$ and increases $V$ by one.
+Under a uniform model with a vocabulary of size $V$, the ideal cost of a text of $n$ units is $n \log_2 V$ bits. A fixed-length binary code for individual units rounds the cost per unit up to the next integer whenever it is fractional. We compare ideal costs here. Merging a frequent pair reduces $n$ and increases $V$ by one.
 
 :::proposizione{#guadagno-fusione} Gain of a merge
 If the pair chosen can be replaced at $f$ points without overlaps, the merge shortens the text when
@@ -131,14 +131,14 @@ The right-hand side of (@criterio-fusione) is about $1/(V \ln V)$ when $V$ is la
 The same text can be composed in several ways with the same pieces. The probability that a model assigns to it is the sum over all the possible divisions, while the usual calculation considers only the one produced by the procedure.
 
 :::proposizione{#divisioni} The cost of a division is an upper bound
-Let $P$ be a distribution over sequences of tokens and let $x$ be a text. For every division $s$ of $x$ one has $-\log_2 P(x) \le -\log_2 P(s)$.
+Let $P$ be a distribution over sequences of tokens and let $x$ be a text. For every division $s$ of $x$ we have $-\log_2 P(x) \le -\log_2 P(s)$.
 :::
 
 :::dimostrazione
-Since $P(x) = \sum_{s'} P(s')$, with the sum extended to the divisions of $x$, one has $P(x) \ge P(s)$.
+Since $P(x) = \sum_{s'} P(s')$, with the sum extended to the divisions of $x$, we have $P(x) \ge P(s)$.
 :::
 
-A model trained only on the divisions produced by the procedure assigns negligible probabilities to the others, and the difference between the two sides is small. The result serves to guarantee that the cost measured in this way is never optimistic.
+The excess cost depends on the total probability of the other segmentations. If exactly two segmentations are possible and they are equally likely, counting only one costs an extra bit. To establish that the gap is small we must measure how much probability the model assigns to the alternatives.
 
 # tabella
 
@@ -180,7 +180,7 @@ bits.
 Without copies the probability is $(N_w + \alpha)/(N + \alpha V)$. With $k$ copies the two counts increase by $k$, and the difference between the costs is the logarithm of the ratio between the two probabilities.
 :::
 
-In the laboratory one has $N_w = 0$, $N = 3$, $V = 10$, $\alpha = 1$ and $k = 1$, and (@guadagno-copia) gives $\log_2(13/7) \approx 0.893$ bits. The gain is the greater the rarer the word, and grows without limit when $\alpha$ tends to zero: a machine that merely remembers draws the greatest advantage from copies, and a contaminated examination makes it appear the best. The same effect is produced, in an attenuated form, every time the data of the test have contributed to the choices of the model.
+In the laboratory $N_w = 0$, $N = 3$, $V = 10$, $\alpha = 1$ and $k = 1$, and (@guadagno-copia) gives $\log_2(13/7) \approx 0.893$ bits. The gain is the greater the rarer the word, and grows without limit when $\alpha$ tends to zero: a machine that merely remembers draws the greatest advantage from copies, and a contaminated examination makes it appear the best. The same effect is produced, in an attenuated form, every time the data of the test have contributed to the choices of the model.
 
 # costo
 

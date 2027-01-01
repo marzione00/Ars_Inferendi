@@ -1,10 +1,10 @@
 # Inventario di Ars Inferendi
 
-Generato da `npm run inventory`. Le parti seguono il [progetto del libro](CURRICULUM.md). I capitoli conservano sul sito la propria numerazione.
+Generato da `npm run inventory`. Le nove parti tematiche seguono il [progetto del libro](CURRICULUM.md). Gli otto accessi rapidi seguono invece la numerazione del sito. Il capitolo 18, Agire per sapere, si raggiunge dall’indice e dalla fine del 17.
 
 ## Consistenza di una edizione
 
-Le due lingue hanno ciascuna una pagina iniziale, 18 capitoli e 8 percorsi complementari. I testi includono 104 esercizi di capitolo, 26 copertine e 276 figure interne. Ogni edizione offre 74 laboratori del libro e 24 complementari, per un totale di 98 con altrettante schede In bit. I 7 approfondimenti propongono 21 casi riproducibili. Il glossario conta 147 voci e 210 disegni.
+Le due lingue hanno ciascuna una pagina iniziale, 18 capitoli e 8 percorsi complementari. Dei 104 esercizi, 72 si trovano nei capitoli e 32 nei percorsi complementari. Le copertine sono 26 e le figure interne 276. Ogni edizione offre 74 laboratori del libro e 24 complementari, per un totale di 98 con altrettante schede In bit. I 7 approfondimenti propongono 21 casi riproducibili. Il glossario conta 147 voci e 210 disegni.
 
 La macchina ripropone bayes, regressione, alberi, gruppi, cnn, attenzione, completa. Il conteggio li include una volta sola. L’identificatore `vettori` indica due lezioni autonome, sugli embedding in `strati` e sulle matrici in `mathematica`. Per i rimandi si usa la coppia pagina e identificatore.
 

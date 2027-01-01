@@ -152,7 +152,7 @@ For the keeper the minimum is $\log_2 \frac{8}{7} \approx 0.193$ bits, against t
 The preference for an observation is the logarithm of the probability with which it is predicted, $C(o) = \log_2 P(o)$, up to a constant that is the same for all.
 :::
 
-The constant does not matter when paths with the same number of stages are compared, because it adds the same quantity to each. With the values 3, 0 and −3 bits the probabilities are to one another as 8, 1 and 1/8. Dividing by the sum one has 64/73, 8/73 and 1/73, that is 87.7%, 11.0% and 1.4%. The messenger behaves like someone who predicts that nearly all her stages will be spent copying.
+The constant does not matter when paths with the same number of stages are compared, because it adds the same quantity to each. With the values 3, 0 and −3 bits the probabilities are to one another as 8, 1 and 1/8. Dividing by the sum gives 64/73, 8/73 and 1/73, that is 87.7%, 11.0% and 1.4%. The messenger behaves like someone who predicts that nearly all her stages will be spent copying.
 
 The utility scales of economics have an arbitrary unit. Here the unit is the bit, the same as that of information, and this makes it possible to add the two quantities. The arbitrariness does not disappear. It moves to the choice of the probabilities, since to double all the preferences is the same as to halve the weight of information.
 
@@ -307,13 +307,13 @@ The theorem also has a positive use. Since suitable preferences always exist, th
 ### Keeping for future questions
 
 :::proposizione{#conservare} When it pays to keep
-Let a document cost $c$ to whoever keeps it, and save $v$ if a certain question is asked. If the question has probability $p$, keeping it pays when $p > c/v$.
+Keeping a document costs $c$. A question arises with probability $p$. If it does, the document saves $v$ in the same units. For $v > 0$, keeping the document pays if $p > c/v$.
 :::
 
 :::dimostrazione
 Whoever keeps it spends $c$ and saves $p v$ on average.
 :::
 
-It is the rule by which it was decided whether to [open the sluice](../inferenza/#costo-atteso-decisione), with $v$ in place of the sum of the two losses. The clerk knew $c$, that is the space taken up by the tape. After the delegates’ request he also knew $v$, one hour of travel. For the time at which the tape was cut he lacked $p$, and none of the documents in his possession could supply it, because the questions of the past concerned other things.
+As with the decision to [open the sluice](../inferenza/#costo-atteso-decisione), we must do the calculation before choosing. Suppose we want only the date of the rain and the calibration results from the second chapter apply. If the relay first trips on day $t$, the [weights in the file](../inferenza/#silenzi) give a maximum probability of $27/(7(t-1)+27+9(30-t))$. Even on the last day this reaches only $27/230$. If the relay is silent all month, every date retains equal weight. Abstaining is best whatever the outcome. For this decision the saving is therefore $v = 0$. At the time of recording, the clerk would still have had to estimate which other questions might arise and how much the tape would save in each case.
 
 The quantities of the book measure how much it costs to describe what happens to whoever has a prediction. Expected free energy adds to them how much one may hope to learn. Which part of the world deserves a prediction is a choice that precedes them all, and that the calculation receives from whoever makes it.

@@ -115,7 +115,7 @@ function groups() {
             j < n ? 'cyan' : 'dark',
           ),
         ) +
-        label(x, 33, i + ' bit', green) +
+        label(x, 33, i + t(' bit', i === 1 ? ' bit' : ' bits'), green) +
         label(x, 219, n + ' / 8', ice) +
         (i !== 3 ? link(x + 69, x + 102, 91) : '')
       );
@@ -157,7 +157,7 @@ function balance() {
           rect(x - 83, 69, 166 * ratio, 45, sea, ice) +
           rect(x - 83 + 166 * ratio, 69, 166 * (1 - p) * bits(1 - p), 45, moss, green) +
           scale(x - 83, 131, 166) +
-          label(x, 168, fmt(binaryEntropy(p), 3) + ' bit', ice, 23)
+          label(x, 168, fmt(binaryEntropy(p), 3) + t(' bit', p === 0.5 ? ' bit' : ' bits'), ice, 23)
         );
       })
       .join('') +
@@ -199,7 +199,10 @@ function calendar() {
           label(
             x + 119,
             205,
-            (wet ? '1 + 30' : '0') + '   →   ' + code.length + ' bit',
+            (wet ? '1 + 30' : '0') +
+              '   →   ' +
+              code.length +
+              t(' bit', code.length === 1 ? ' bit' : ' bits'),
             wet ? ice : green,
             22,
           )
@@ -241,7 +244,7 @@ function cost() {
           i ? ice : green,
           3,
         ) +
-        label(x + 143, 214, fmt(loss(100), 2) + ' bit', i ? ice : green, 22) +
+        label(x + 143, 214, fmt(loss(100), 2) + t(' bit', ' bits'), i ? ice : green, 22) +
         label(x, 200, '1', paper, 15) +
         label(x + 280, 200, '100', paper, 15)
       );

@@ -210,18 +210,18 @@ Il teorema precedente non autorizza a ignorare come i dati siano stati scelti. S
 Due grandezze $X$ e $S$ sono indipendenti data $O$ quando $P(s ∣ o, x) = P(s ∣ o)$ per tutti i valori possibili, cioè quando la notizia di $X$ non aggiunge nulla su $S$ per chi conosca $O$.
 :::
 
-Un grafo orientato esprime un insieme di affermazioni di questo genere. Ogni grandezza ha come frecce entranti quelle dalle quali dipende direttamente, e la legge congiunta è il prodotto delle probabilità di ciascuna date le proprie origini. Per il tempo, l’ombrello e il segnale $P(x, o, s) = P(x)\, P(o ∣ x)\, P(s ∣ o)$. Il risparmio è già visibile con tre grandezze a due valori, per le quali la tabella completa avrebbe sette numeri liberi e i tre fattori ne hanno cinque.
+Un grafo orientato aciclico, con una distribuzione condizionata per nodo, esprime un insieme di affermazioni di questo genere. Ogni grandezza ha come frecce entranti quelle dalle quali dipende direttamente, e la legge congiunta è il prodotto delle probabilità di ciascuna date le proprie origini. Per il tempo, l’ombrello e il segnale $P(x, o, s) = P(x)\, P(o ∣ x)\, P(s ∣ o)$. Il risparmio è già visibile con tre grandezze a due valori, per le quali la tabella completa avrebbe sette numeri liberi e i tre fattori ne hanno cinque.
 
 :::teorema{#messaggio-percorre-albero} Il messaggio che percorre un albero
-Se il grafo delle dipendenze è un albero, la probabilità di un nodo dati i valori osservati si ottiene moltiplicando la sua probabilità iniziale per i messaggi dei rami. Il messaggio di un ramo che comincia in $o$ verso il nodo $x$ è
+Si consideri un albero di variabili discrete nel quale, dato il valore di un nodo, i rami che ne partono siano indipendenti. Per osservazioni di probabilità positiva, si moltiplica la probabilità iniziale di ciascun valore della radice per i messaggi dei rami e si divide ciascun prodotto per la loro somma. Il messaggio dal figlio $o$ alla radice $x$ è
 
 $$m(x) = \sum_o P(o ∣ x)\, g(o),$$ {#messaggio}
 
-dove $g(o)$ è il prodotto dei messaggi che $o$ riceve dai propri rami e della probabilità delle osservazioni che ne dipendono.
+dove $g(o)$ moltiplica i messaggi dei figli di $o$ per la verosimiglianza della sola osservazione locale, che vale uno se manca.
 :::
 
 :::dimostrazione
-Dato $x$, i rami sono indipendenti, perché fra due di essi non vi è altro collegamento. La probabilità di tutte le osservazioni dato $x$ è dunque il prodotto delle probabilità delle osservazioni di ciascun ramo. Per un ramo che comincia in $o$ si somma sui valori di $o$, e dato $o$ il ragionamento si ripete sui suoi rami, fino alle foglie.
+Dato $x$, per ipotesi la verosimiglianza delle osservazioni è il prodotto delle verosimiglianze dei rami. Per il ramo che comincia in $o$ si somma sui valori di $o$ e si ripete il ragionamento fino alle foglie. La regola di Bayes fornisce infine la normalizzazione alla radice.
 :::
 
 È l’algoritmo somma-prodotto ([MacKay, §§ 16.2 e 26.2]({{fonte:mackay}})). Ogni somma riguarda una sola variabile, mentre l’elenco completo crescerebbe esponenzialmente con il numero dei nodi. Per la passerella la (@messaggio) dà $0{,}8 \cdot 0{,}9 + 0{,}2 \cdot 0{,}1 = 0{,}74$ con la pioggia e $0{,}1 \cdot 0{,}9 + 0{,}9 \cdot 0{,}1 = 0{,}18$ all’asciutto. Su un grafo con cicli un messaggio può rientrare da un altro ramo, i rami non sono più indipendenti e la garanzia di esattezza viene meno.
@@ -310,7 +310,7 @@ Per una famiglia di leggi $P_\theta$ che dipende regolarmente da $\theta$, l’i
 $$J(\theta) = \mathbb{E}\left[\left(\frac{\partial}{\partial \theta} \ln P_\theta(X)\right)^2\right].$$ {#fisher}
 :::
 
-Per un relè con probabilità $p$ la derivata vale $1/p$ allo scatto e $-1/(1 - p)$ al silenzio, e $J(p) = 1/p + 1/(1 - p) = 1/(p(1 - p))$. Per $n$ prove indipendenti le informazioni si sommano, perché le derivate hanno media nulla e sono indipendenti. La (@fisher) misura la sensibilità della legge a piccoli cambiamenti del parametro, e limita la precisione di qualunque stima.
+Sia $p$ la probabilità che il relè scatti, con $0 < p < 1$. La derivata vale $1/p$ allo scatto e $-1/(1 - p)$ al silenzio. Si ha dunque $J(p) = 1/p + 1/(1 - p) = 1/(p(1 - p))$. In $n$ prove indipendenti l’informazione di Fisher è $n J(p)$. Le derivate si sommano e, nel quadrato della somma, i prodotti fra termini diversi hanno media nulla. La (@fisher) misura quanto la legge risenta di una piccola variazione del parametro. Per le stime senza errore sistematico ne segue un limite alla precisione.
 
 :::teorema{#limite-cramer-rao} Limite di Cramér e Rao
 Se una stima $T(X)$ ha media $\theta$ per ogni valore di $\theta$, la sua varianza non è minore di $1/J(\theta)$.
@@ -350,10 +350,10 @@ Si sviluppi $\ln P_{\theta+h}(x)$ in potenze di $h$. La media del termine di pri
 
 La divergenza è dunque, localmente, il quadrato della distanza diviso per $2 \ln 2$ ([Polyanskiy e Wu, § 2.6.2]({{fonte:polyanskiyWu}})). Fra il 45% e il 50% essa vale 0,00723 bit e la (@divergenza-locale) dà 0,00724. Fra l’1% e il 6%, lontani sulla scala, le due quantità sono 0,0482 e 0,0626. La distanza è simmetrica, la divergenza no, e soltanto la seconda si misura in bit.
 
-### Quando smettere di provare
+# wald
 
 :::teorema{#smettere-provare} La prova sequenziale di Wald
-Si sommino i pesi degli esiti finché il totale non raggiunga $b$ bit a favore di una delle due tarature, e si scelga questa. La probabilità di sbagliare non supera $2^{-b}$. Se $S$ è il peso raggiunto a favore della taratura vera e il numero $N$ delle prove ha media finita,
+Le prove siano indipendenti e tutte alla stessa taratura, una fra due leggi distinte che assegnano probabilità positive agli stessi esiti di un insieme finito. Si sommino i pesi degli esiti finché il totale non raggiunga o superi $b$ bit a favore di una delle due tarature, con soglia positiva. Scelta questa taratura, la probabilità di sbagliare non supera $2^{-b}$. Se $S$ è il peso finale, col segno riferito alla taratura vera, e il numero $N$ delle prove ha media finita,
 
 $$\mathbb{E}[S] = \mathbb{E}[N]\; D(P \,\|\, Q),$$ {#identita-wald}
 

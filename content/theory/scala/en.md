@@ -73,11 +73,11 @@ If the loss follows (@legge-scala) and the expense $C = 6NT$ is fixed, the loss 
 
 $$\frac{\alpha A}{N^{\alpha}} = \frac{\beta B}{T^{\beta}},$$ {#equilibrio-spesa}
 
-and as the expense grows one has $N \propto C^{\beta/(\alpha + \beta)}$ and $T \propto C^{\alpha/(\alpha + \beta)}$.
+and as the expense grows we have $N \propto C^{\beta/(\alpha + \beta)}$ and $T \propto C^{\alpha/(\alpha + \beta)}$.
 :::
 
 :::dimostrazione
-Set $u = \ln N$ and $v = \ln T$, with $u + v$ constant. The loss becomes $E + A e^{-\alpha u} + B e^{-\beta v}$, a convex function of $u$ when $v$ is expressed by means of $u$. Setting the derivative to zero one has $-\alpha A e^{-\alpha u} + \beta B e^{-\beta v} = 0$, which is (@equilibrio-spesa). It follows that $T^{\beta} \propto N^{\alpha}$, and substituting in the expense one obtains the two exponents.
+Set $u = \ln N$ and $v = \ln T$, with $u + v$ constant. The loss becomes $E + A e^{-\alpha u} + B e^{-\beta v}$, a convex function of $u$ when $v$ is expressed by means of $u$. Setting the derivative to zero gives $-\alpha A e^{-\alpha u} + \beta B e^{-\beta v} = 0$, which is (@equilibrio-spesa). It follows that $T^{\beta} \propto N^{\alpha}$, and substituting in the expense one obtains the two exponents.
 :::
 
 If the two exponents are equal, model and register must grow in the same proportion, and this is the conclusion reached by the authors of 2022 on the basis of more than four hundred training runs. The law (@legge-scala) is a description of measurements made over a certain range, without a proof, and the proposition inherits its limits.
@@ -94,15 +94,15 @@ One MiB is $1024 \cdot 1024$ bytes. The calculation neglects the normalisations 
 
 The defect discovered with the [sentence that was too long](../gpt/#limiti) depended on a table that assigns to every place a row independent of the others. One would like the comparison between two words to depend on their distance, and to remain the same when the whole sentence is shifted. The request can be expressed precisely. Apply to the query of place $i$ and to the key of place $j$ a matrix that depends on the place, respectively $U_i$ and $U_j$, and compute the scalar product of the two results.
 
-:::teorema{#rotazioni-necessarie} Rotations as the only choice
+:::teorema{#rotazioni-necessarie} Powers of an orthogonal matrix
 Let $U_0 = I, U_1, U_2, \ldots$ be square matrices of order $d$. The product $(U_i \mathbf{q}) \cdot (U_j \mathbf{k})$ depends on $i$ and $j$ only through the difference $j - i$, for every pair of vectors $\mathbf{q}$ and $\mathbf{k}$, if and only if there exists an orthogonal matrix $R$ such that $U_i = R^i$.
 :::
 
 :::dimostrazione
-If $U_i = R^i$ with $R$ orthogonal, one has $U_i^\top U_j = R^{-i} R^{j} = R^{j - i}$, and the product is $\mathbf{q}^\top R^{j-i} \mathbf{k}$. Conversely, if the product depends only on the difference for all vectors, the matrix $U_i^\top U_j$ is a function of $j - i$, and can be denoted by $S_{j-i}$. For $i = 0$ one finds $U_j = S_j$. For $j = i$ one finds $U_i^\top U_i = S_0 = U_0 = I$, and hence every $U_i$ is orthogonal. Then $U_{i+1} = U_i\, U_i^\top U_{i+1} = U_i S_1$, whence $U_i = S_1^i$. Set $R = S_1$.
+If $U_i = R^i$ with $R$ orthogonal, we have $U_i^\top U_j = R^{-i} R^{j} = R^{j - i}$, and the product is $\mathbf{q}^\top R^{j-i} \mathbf{k}$. Conversely, if the product depends only on the difference for all vectors, the matrix $U_i^\top U_j$ is a function of $j - i$, and can be denoted by $S_{j-i}$. For $i = 0$ one finds $U_j = S_j$. For $j = i$ one finds $U_i^\top U_i = S_0 = U_0 = I$, and hence every $U_i$ is orthogonal. Then $U_{i+1} = U_i\, U_i^\top U_{i+1} = U_i S_1$, whence $U_i = S_1^i$. Set $R = S_1$.
 :::
 
-A real orthogonal matrix reduces, in a suitable basis, to rotations of independent planes and to possible changes of sign. The choice of Su and his colleagues, which divides the coordinates two by two and makes each pair rotate at its own speed, is therefore the general form of the solutions, up to a change of basis that the tables of queries and keys can absorb.
+In a suitable basis, a real orthogonal matrix acts by rotations in independent planes and possible sign changes on individual axes. A reflection in the plane, for example, satisfies the theorem and reverses orientation. Su and colleagues use the case in which all coordinates can be paired and each pair rotates at its own rate.
 
 :::proposizione{#conto-distanza} The score with rotations
 Let $\theta_1, \ldots, \theta_{d/2}$ be the speeds of the $d/2$ pairs. If $\rho_t$ and $\varphi_t$ denote the product of the lengths and the angle between the components of $\mathbf{q}$ and $\mathbf{k}$ in pair $t$, the score between positions $i$ and $j$ is
@@ -129,7 +129,7 @@ $$n^{*} = \frac{V}{2L} + 6d.$$ {#lunghezza-pareggio}
 :::
 
 :::dimostrazione
-Every block stores a key and a value, and the coordinates of the heads added together are $d$ for each of the two. Equating $2 L d \beta\, n$ to $\beta (V d + 12 L d^2)$ and dividing by $2 L d \beta$ one has the thesis.
+Every block stores a key and a value, and the coordinates of the heads added together are $d$ for each of the two. Equating $2 L d \beta\, n$ to $\beta (V d + 12 L d^2)$ and dividing by $2 L d \beta$ gives the result.
 :::
 
 For the model of the estimate the formula (@lunghezza-pareggio) gives $4096/16 + 6 \cdot 256 = 1792$ positions. The term that prevails is $6d$, the same value at which the comparisons between positions equal the rest of the calculation: beyond a few thousand positions, both the time and the space of a model of this width are spent on the past of the conversation.
@@ -264,7 +264,7 @@ $$b^{*} = \frac{1}{2} \log_2 \frac{2 \kappa \ln 2 \cdot T}{N}.$$ {#cifre-ottime}
 :::
 
 :::dimostrazione
-The derivative of $Nb + T\kappa\, 4^{-b}$ with respect to $b$ is $N - T \kappa \ln 4 \cdot 4^{-b}$. Setting it to zero one has $4^{b} = 2\kappa \ln 2 \cdot T/N$. The second derivative is positive, and the point is a minimum.
+The derivative of $Nb + T\kappa\, 4^{-b}$ with respect to $b$ is $N - T \kappa \ln 4 \cdot 4^{-b}$. Setting it to zero gives $4^{b} = 2\kappa \ln 2 \cdot T/N$. The second derivative is positive, and the point is a minimum.
 :::
 
 The hypothesis on the loss follows from the preceding propositions: near a minimum the loss grows with the square of the errors on the weights, and these have variance proportional to $4^{-b}$. According to (@cifre-ottime) every time the use of the model quadruples it is convenient to add one digit to all the weights. For the output table alone the comparison can be made directly. Passing from four to two digits one saves 208 bytes, that is 1,664 bits, and loses 0.418 bits per token: the coarser table is convenient for texts that do not exceed 3,984 tokens.

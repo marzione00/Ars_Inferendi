@@ -8,8 +8,8 @@ export const measures = [
     'informazione#mneme informazione#entropia',
     'entropia tipica markov',
     [
-      'Tutto ciò che produce esiti secondo una legge di probabilità. Il registro delle piogge di Helion-9 è una sorgente di due simboli. Quando gli esiti successivi non dipendono dai precedenti la sorgente si dice senza memoria.',
-      'Anything that produces outcomes according to a law of probability. The weather record of Helion-9 is a source with two symbols. When successive outcomes do not depend on the earlier ones the source is called memoryless.',
+      'Una sorgente è un modello che assegna probabilità alle successioni di simboli. A Helion-9 i simboli sono due, pioggia e sole. Il registro conserva una delle successioni possibili. Se conoscere il passato non cambia le probabilità del prossimo simbolo, la sorgente si dice senza memoria.',
+      'A source is a model that assigns probabilities to strings of symbols. At Helion-9 the two symbols stand for rain and sunshine. The register records one possible string. If knowing the past leaves the probabilities of the next symbol unchanged, the source is memoryless.',
     ],
     [
       'La sorgente emette una cifra al giorno. L’uno segna la pioggia.',
@@ -406,7 +406,7 @@ export const codes = [
     'entropia-condizionata ngramma stato indipendenza hmm',
     [
       'Successione nella quale la probabilità del passo seguente dipende soltanto dallo stato presente. Una tabella con una riga per stato la descrive per intero.',
-      'A succession in which the probability of the next step depends only on the present state. A table with one row per state describes it in full.',
+      'A sequence in which the probability of the next step depends only on the present state. A table with one row per state describes it in full.',
     ],
     [
       'Due stati con le probabilità di passare all’altro o di restare. La somma delle frecce uscenti è uno.',

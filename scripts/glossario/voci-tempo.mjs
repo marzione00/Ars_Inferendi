@@ -18,8 +18,8 @@ export const series = [
     'serie#cisterna serie#registro',
     'media-mobile serie-temporale memoria-lunga markov autoregressiva',
     [
-      'Correlazione fra una serie e la stessa serie spostata di alcuni passi. In un modello autoregressivo ogni valore è una frazione del precedente più uno scarto nuovo, e la correlazione si riduce ogni volta nello stesso rapporto.',
-      'The correlation between a series and the same series shifted by some steps. In an autoregressive model every value is a fraction of the previous one plus a new deviation, and the correlation shrinks each time in the same ratio.',
+      'Correlazione fra una serie e la stessa serie spostata di alcuni passi. In un modello autoregressivo stazionario del primo ordine ogni valore è una frazione del precedente più uno scarto nuovo, e la correlazione si riduce ogni volta nello stesso rapporto.',
+      'The correlation between a series and the same series shifted by some steps. In a stationary first-order autoregressive model each value is a fraction of the previous one plus a new deviation, and the correlation shrinks each time in the same ratio.',
     ],
     [
       'La cisterna di Helion-9, dove resta ogni notte il 60% dello scarto. Le distanze vanno da uno a cinque giorni.',
@@ -148,7 +148,7 @@ export const hidden = [
     'hmm avanti-indietro controllo',
     [
       'Trova la successione di stati più probabile dato un nastro. Per ogni stato e ogni passo conserva soltanto l’arrivo che costa meno, poi risale dalla fine.',
-      'Finds the most probable succession of states given a tape. For every state and every step it keeps only the cheapest arrival, then goes back from the end.',
+      'Finds the most probable sequence of states given a tape. For every state and every step it keeps only the cheapest arrival, then goes back from the end.',
     ],
     [
       'Dieci giorni con quattro scatti consecutivi. Il percorso in verde, 6 giorni di pioggia e 4 asciutti, è la storia che costa meno.',

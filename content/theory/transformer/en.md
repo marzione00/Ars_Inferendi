@@ -86,7 +86,11 @@ $$a_{ij} = \frac{e^{s_{ij}}}{\sum_{l=1}^{n} e^{s_{il}}}, \quad \mathbf{o}_i = \s
 In matrix form $O = \softmax(Q K^\top / \sqrt{d})\, V$, with the softmax applied to each row.
 :::
 
-The weights are positive and sum to one, so that the output is a convex combination of the values. Two limits follow. Every coordinate of the output lies between the smallest and the largest of the corresponding coordinates of the values, and a head can therefore select and mix contents already present on the sheets, without being able to produce new ones. A mean is moreover insensitive to the number of copies, since ten identical sheets give the same output as a single one, and another device is needed to count the occurrences of a word.
+The weights are positive and add up to one. Each coordinate of the mean therefore lies between the smallest and largest entries in that coordinate. If we copy the entire pack, each slip shares its weight with its copy and the mean stays the same. Copying just one slip can shift the mean towards the value written on it.
+
+# pendenze
+
+### How the weights are distributed
 
 The choice of the exponential admits a justification that takes up [Jaynes’s principle](../informazione/#distribuzione-canonica-principio).
 
@@ -106,7 +110,7 @@ $$F(a) = \ln Z - \sum_j a_j \ln \frac{a_j}{p_j}.$$
 The last sum is the Kullback–Leibler divergence between $a$ and $p$. By [Gibbs’ inequality](../informazione/#disuguaglianza-gibbs-limite) it is positive when $a$ differs from $p$ and vanishes when the two distributions coincide.
 :::
 
-The result is the one that in statistical physics characterises equilibrium as a minimum of the free energy, with the scores, changed in sign, in place of the energies ([MacKay, § 33.1]({{fonte:mackay}})), and it is a particular case of the variational formula of Donsker and Varadhan ([Polyanskiy and Wu, § 4.3]({{fonte:polyanskiyWu}})). The first term of (@compromesso) grows if the weight gathers on the sheets with the highest score, the second if it spreads over all of them. Multiplying the scores by a constant $\beta$ amounts to dividing the importance of the entropy by $\beta$: as $\beta$ grows the mean tends to the choice of the best sheet alone, and for $\beta = 0$ all the sheets receive the same weight. The divisor $\sqrt{d}$ acts on this ratio.
+The result is the one that in statistical physics characterises equilibrium as a minimum of the free energy, with the scores, changed in sign, in place of the energies ([MacKay, § 33.1]({{fonte:mackay}})), and it is a particular case of the variational formula of Donsker and Varadhan ([Polyanskiy and Wu, § 4.3]({{fonte:polyanskiyWu}})). The first term of (@compromesso) grows if the weight gathers on the sheets with the highest score, the second if it spreads over all of them. Multiplying the scores by a positive constant $\beta$ gives the same weights as dividing the entropy term by $\beta$. As $\beta$ grows, the weight concentrates on the slips with the highest score, in equal shares if several tie. At $\beta = 0$ every slip receives the same weight. The divisor $\sqrt{d}$ governs this balance.
 
 :::esempio{#conto-vicino} The row of “vicino”
 The query is $(1, -1)$ and $d = 2$. The products with the four keys are divided by $\sqrt{2}$, and the softmax gives the weights of the fourth column.
@@ -127,7 +131,7 @@ If the keys all have the same length, the estimator (@nadaraya) with $\tau = \sq
 :::
 
 :::dimostrazione
-One has $|\mathbf{q} - \mathbf{k}_j|^2 = |\mathbf{q}|^2 + |\mathbf{k}_j|^2 - 2\,\mathbf{q} \cdot \mathbf{k}_j$. By hypothesis the first two terms are the same for every $j$, and the factor that comes from them cancels between numerator and denominator. There remains $e^{\mathbf{q} \cdot \mathbf{k}_j / \tau}$, which for $\tau = \sqrt{d}$ is the exponential of the score.
+We have $|\mathbf{q} - \mathbf{k}_j|^2 = |\mathbf{q}|^2 + |\mathbf{k}_j|^2 - 2\,\mathbf{q} \cdot \mathbf{k}_j$. By hypothesis the first two terms are the same for every $j$, and the factor that comes from them cancels between numerator and denominator. There remains $e^{\mathbf{q} \cdot \mathbf{k}_j / \tau}$, which for $\tau = \sqrt{d}$ is the exponential of the score.
 :::
 
 The hypothesis on the lengths is necessary. If the keys have different lengths, the score that reproduces the regression contains the additional term $-|\mathbf{k}_j|^2 / 2\tau$, and the plain scalar product favours the longer keys. The substantial difference between the two procedures lies in the origin of the space in which distances are measured, which in statistics is assigned with the data and in the Transformer is built by training through $W_Q$ and $W_K$ ([Murphy I, § 15.4.2]({{fonte:murphy1}}), and [Murphy II, § 16.2.7]({{fonte:murphy2}})). The parameter $\tau$ governs the width of the curve: if it is too small the regression reproduces every observation with its noise, if it is too large it confuses them all.
@@ -210,7 +214,7 @@ When the mask is missing, the output that must predict $w_i$ may depend on $w_i$
 ### The order of the words
 
 :::teorema{#equivarianza} Equivariance under permutations
-Let $f$ be an attention layer without a mask and let $P$ be a permutation matrix of order $n$. For every $X$ one has $f(PX) = P f(X)$.
+Let $f$ be an attention layer without a mask and let $P$ be a permutation matrix of order $n$. For every $X$ we have $f(PX) = P f(X)$.
 :::
 
 :::dimostrazione
@@ -299,7 +303,7 @@ Denoting by $J_l$ the matrix of the derivatives of $F_l$ and by $I$ the identity
 
 $$\frac{\partial X_L}{\partial X_0} = (I + J_{L-1}) \cdots (I + J_1)(I + J_0).$$ {#cammini}
 
-Expanding the product one has $2^L$ terms, one for each set of branches traversed, and one of them is the identity. The derivative of the loss therefore reaches the first layer even when all the matrices $J_l$ are small, whatever the depth ([Murphy I, § 13.4.4]({{fonte:murphy1}})). In a single dimension, with $J_l = 0.1$ and twenty-four branches, the product (@cammini) is about 9.85, whereas without the sum it would be $10^{-24}$. The first of the two numbers also warns of the opposite danger, since the quantities summed grow with depth, and introduces the second operation of the block.
+Expanding the product gives $2^L$ terms, one for each set of branches traversed, and one of them is the identity. The derivative of the loss therefore reaches the first layer even when all the matrices $J_l$ are small, whatever the depth ([Murphy I, § 13.4.4]({{fonte:murphy1}})). In a single dimension, with $J_l = 0.1$ and twenty-four branches, the product (@cammini) is about 9.85, whereas without the sum it would be $10^{-24}$. The first of the two numbers also warns of the opposite danger, since the quantities summed grow with depth, and introduces the second operation of the block.
 
 ### Normalisation
 
@@ -311,7 +315,7 @@ $$\LN(\mathbf{x}) = \mathbf{g} \odot \frac{\mathbf{x} - \mu}{\sigma} + \mathbf{b
 where the sign $\odot$ denotes the product coordinate by coordinate and the vectors $\mathbf{g}$ and $\mathbf{b}$ are parameters. In the model of this book the coordinates of $\mathbf{g}$ are one and those of $\mathbf{b}$ zero.
 :::
 
-For every $\alpha > 0$ and every $\beta$ one has $\LN(\alpha\mathbf{x} + \beta) = \LN(\mathbf{x})$, because the mean becomes $\alpha\mu + \beta$ and the standard deviation $\alpha\sigma$. The operation that follows a normalisation is therefore insensitive to the overall size of the vector, which the sums (@residua) tend to increase, and receives coordinates with zero mean and unit variance, close to the hypotheses of [@radice-varianza]. The quantities $\mu$ and $\sigma$ are computed on the coordinates of a single position, and (@layernorm) consequently satisfies the conditions of [@protezione-vale-tutti]. In the block described here the normalisation precedes each operation and is internal to the branch, so that the direct path of (@cammini) remains free of it; the paper of 2017 placed it after the sum ([Murphy I, §§ 14.2.4.2 and 15.5.4]({{fonte:murphy1}})).
+For every $\alpha > 0$ and every $\beta$ we have $\LN(\alpha\mathbf{x} + \beta) = \LN(\mathbf{x})$, because the mean becomes $\alpha\mu + \beta$ and the standard deviation $\alpha\sigma$. The operation that follows a normalisation is therefore insensitive to the overall size of the vector, which the sums (@residua) tend to increase, and receives coordinates with zero mean and unit variance, close to the hypotheses of [@radice-varianza]. The quantities $\mu$ and $\sigma$ are computed on the coordinates of a single position, and (@layernorm) consequently satisfies the conditions of [@protezione-vale-tutti]. In the block described here the normalisation precedes each operation and is internal to the branch, so that the direct path of (@cammini) remains free of it; the paper of 2017 placed it after the sum ([Murphy I, §§ 14.2.4.2 and 15.5.4]({{fonte:murphy1}})).
 
 ### The inner network
 
@@ -320,7 +324,7 @@ Once the weights are fixed, the output of attention is a linear function of the 
 $$\text{FFN}(\mathbf{x}) &= \GELU(\mathbf{x} W_1)\, W_2 \\
 \GELU(t) &= t\, \Phi(t)$$ {#ffn}
 
-The function $\Phi$ is the probability that a Gaussian variable, with zero mean and unit variance, is smaller than $t$. For large positive values $\Phi$ is close to one and the GELU lets the number through, for large negative values it cancels it, and in between it joins the two behaviours; one has $\GELU(1) \approx 0.841$ and $\GELU(-1) \approx -0.159$. The two matrices of (@ffn) have $32 \cdot 64$ elements each. Adding them to the 4,096 weights of the four tables of attention gives the 8,192 parameters of a block, divided equally between the reading of the other sheets and the processing of one’s own.
+The function $\Phi$ is the probability that a Gaussian variable, with zero mean and unit variance, is smaller than $t$. For large positive values $\Phi$ is close to one and the GELU lets the number through, for large negative values it cancels it, and in between it joins the two behaviours; we have $\GELU(1) \approx 0.841$ and $\GELU(-1) \approx -0.159$. The two matrices of (@ffn) have $32 \cdot 64$ elements each. Adding them to the 4,096 weights of the four tables of attention gives the 8,192 parameters of a block, divided equally between the reading of the other sheets and the processing of one’s own.
 
 # famiglie
 
@@ -330,7 +334,7 @@ A causal model supplies the factors of (@catena-testo), and their product is a p
 
 $$\ell = -\frac{1}{|M|} \sum_{i \in M} \log_2 Q(w_i ∣ w_{\setminus M}).$$ {#mascherato}
 
-The sum is known as the pseudo-likelihood ([Murphy I, § 15.7.1.3]({{fonte:murphy1}})). Each term benefits from the text on both sides, and by the [inequality on conditional entropy](../informazione/#informazione-mutua-capacita) the lowest cost attainable does not exceed that of whoever knows only the past. It remains to establish whether a distribution over whole sentences can be derived from the probabilities of (@mascherato).
+Equation (@mascherato) gives the average log loss at the masked positions ([Murphy I, § 15.7.1.3]({{fonte:murphy1}})). If just one word is masked, the model sees the entire past and the following words. By the [conditional entropy inequality](../informazione/#informazione-mutua-capacita), the optimal expected cost for that word is then at most the cost given the past alone. Masking several words changes the comparison. Toss a fair coin and write the resulting digit twice. Anyone who sees the first digit knows the second. With both hidden, predicting the second costs one bit. It remains to ask whether the learned conditionals are compatible with a joint distribution over sentences.
 
 :::proposizione{#compatibilita} Incompatible conditionals
 There exist conditional distributions $Q(a ∣ b)$ and $Q(b ∣ a)$, all positive, that do not come from any joint distribution.

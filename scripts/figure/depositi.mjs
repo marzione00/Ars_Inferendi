@@ -35,7 +35,7 @@ function forty() {
           y = 48 + 50 * i,
           fits = n <= ROOM;
         return (
-          label(78, y + 23, b + ' bit', paper, 18) +
+          label(78, y + 23, b + t(' bit', ' bits'), paper, 18) +
           rect(150, y, n / 82, 32, fits ? sea : moss, fits ? ice : green) +
           label(X(n) + (b === 8 ? 74 : 48), y + 22, thousands(n), fits ? ice : green, 17)
         );
@@ -50,7 +50,7 @@ function forty() {
       2,
       dash,
     ) +
-    label(X(ROOM), 224, '4.096 × 40 bit'.replace('4.096', thousands(4096)), paper, 17)
+    label(X(ROOM), 224, thousands(4096) + t(' × 40 bit', ' × 40 bits'), paper, 17)
   );
 }
 

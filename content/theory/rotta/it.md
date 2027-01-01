@@ -7,7 +7,7 @@ Uno stato $x_t$, che può essere un numero o un vettore, evolve con una legge $P
 
 $$x_t = F x_{t-1} + u_t, \quad y_t = H x_t + r_t,$$ {#modello-lineare}
 
-con $u_t$ e $r_t$ rumori gaussiani indipendenti, di media nulla e varianze $Q$ e $R$.
+con stato iniziale gaussiano e rumori gaussiani $u_t$ e $r_t$ di media nulla e covarianze $Q$ e $R$. I rumori sono indipendenti fra loro, nel tempo e dallo stato iniziale.
 :::
 
 Le ipotesi di indipendenza sono quelle della [catena nascosta](../catena/#lettura), e il ragionamento che porta al filtro si ripete senza modifiche, salvo sostituire la somma sugli stati con un integrale.
@@ -22,7 +22,7 @@ $$P(x_t ∣ y_{<t}) &= \int P(x_t ∣ x_{t-1}) \\ &\quad \cdot P(x_{t-1} ∣ y_{
 La prima formula somma sulla posizione precedente, e usa l’ipotesi che $x_t$, dato $x_{t-1}$, non dipenda dalle misure passate. La seconda è la regola di Bayes con distribuzione iniziale $P(x_t ∣ y_{<t})$, e usa l’ipotesi che la misura, dato lo stato, non dipenda dalle precedenti.
 :::
 
-La (@due-mosse) dice che le misure passate si possono dimenticare, purché se ne conservi la distribuzione dello stato. Per uno stato continuo una distribuzione è un’intera funzione, e un calcolatore non può trasportarla. Il risultato di Kalman consiste nell’osservare che per il modello (@modello-lineare) essa resta sempre una campana di Gauss, descritta per intero da una media e da una varianza ([Murphy II, § 8.2]({{fonte:murphy2}})).
+La (@due-mosse) permette di sostituire l’intero registro con la distribuzione corrente dello stato. In generale una densità richiede una funzione. Nel modello (@modello-lineare) bastano una media e una matrice di covarianza. A partire da uno stato gaussiano, sia la previsione lineare con rumore gaussiano sia il condizionamento sulla nuova misura conservano la forma gaussiana ([Murphy II, § 8.2]({{fonte:murphy2}})).
 
 # fusione
 
@@ -88,7 +88,7 @@ $$m_t = \sum_{j \ge 0} K (1 - K)^j\, y_{t-j},$$ {#pesi-esponenziali}
 
 cioè una media delle letture passate con pesi che diminuiscono in progressione geometrica e hanno somma uno. L’età media di una lettura è $(1 - K)/K$, e un guadagno di 0,267 corrisponde a poco meno di quattro letture effettive, $1/K \approx 3{,}7$.
 
-:::proposizione{#muth} Equivalenza con un modello ARIMA
+:::proposizione{#muth} Dal guadagno del filtro al coefficiente della media mobile
 A regime le differenze delle letture sono una media mobile del primo ordine,
 
 $$y_t - y_{t-1} = e_t - (1 - K)\, e_{t-1},$$ {#differenze-innovazioni}
@@ -260,10 +260,10 @@ Le misure degli astronauti non erano proporzionali alla posizione. Il filtro est
 
 # stato
 
-### Tre sintesi del passato
+### Come si conserva il passato
 
 I tre capitoli sulle misure nel tempo hanno applicato lo stesso schema, quello della (@due-mosse), a stati di natura diversa.
 
-<div class="sheet"><table><thead><tr><th scope="col">Modello</th><th scope="col">Sintesi</th><th scope="col">Previsione</th><th scope="col">Correzione</th></tr></thead><tbody><tr><th scope="row">Autoregressione</th><td>Gli ultimi valori, letti senza errore</td><td>Combinazione con pesi fissi</td><td>Il nuovo valore sostituisce il più vecchio</td></tr><tr><th scope="row">Catena nascosta</th><td>Una probabilità per ogni stato</td><td>Prodotto per la tabella dei passaggi</td><td>Regola di Bayes, stato per stato</td></tr><tr><th scope="row">Filtro di Kalman</th><td>Una media e una varianza</td><td>Trasformazione lineare e aggiunta di rumore</td><td>Una parte dell’innovazione</td></tr><tr><th scope="row">Filtro a particelle</th><td>Una folla di posizioni</td><td>Ogni posizione si muove</td><td>Pesi e nuova estrazione</td></tr></tbody></table></div>
+<div class="sheet"><table><thead><tr><th scope="col">Modello</th><th scope="col">Sintesi</th><th scope="col">Previsione</th><th scope="col">Correzione</th></tr></thead><tbody><tr><th scope="row">Autoregressione</th><td>Gli ultimi valori, letti senza errore</td><td>Combinazione con pesi fissi</td><td>Il nuovo valore sostituisce il più vecchio</td></tr><tr><th scope="row">Catena nascosta</th><td>Una probabilità per ogni stato</td><td>Prodotto per la tabella dei passaggi</td><td>Regola di Bayes, stato per stato</td></tr><tr><th scope="row">Filtro di Kalman</th><td>Media e covarianza</td><td>Trasformazione lineare e aggiunta di rumore</td><td>Una parte dell’innovazione</td></tr><tr><th scope="row">Filtro a particelle</th><td>Una folla di posizioni</td><td>Ogni posizione si muove</td><td>Pesi e nuova estrazione</td></tr></tbody></table></div>
 
-La sintesi è sufficiente in un senso esatto: data la distribuzione dello stato, le misure passate non aggiungono nulla alla previsione delle future. La sufficienza dipende dalle ipotesi. Se il modello trascura una grandezza che influisce sul moto, la sintesi perde per sempre ciò che le misure ne avrebbero detto. Lo rivelano le innovazioni, che cessano di essere imprevedibili.
+Se valgono le ipotesi del modello, una volta nota la distribuzione dello stato presente le misure passate non aggiungono nulla alla previsione delle future. Il filtro a particelle rappresenta quella distribuzione in modo approssimato. Una sequenza di innovazioni prevedibili può segnalare che la sintesi trascura qualcosa del moto. Anche innovazioni prive di correlazione, da sole, non garantiscono che il modello sia giusto.

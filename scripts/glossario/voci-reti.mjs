@@ -38,7 +38,7 @@ export const structures = [
     'guadagno foresta boosting overfitting',
     [
       'Successione di domande su una misura alla volta. La prima si chiama radice, i gruppi finali foglie. Ogni foglia risponde con le frequenze delle schede che vi sono cadute.',
-      'A succession of questions about one measurement at a time. The first is called the root, the final groups leaves. Each leaf answers with the frequencies of the cards that fell into it.',
+      'A sequence of questions about one measurement at a time. The first is called the root, the final groups leaves. Each leaf answers with the frequencies of the cards that fell into it.',
     ],
     [
       'Sotto le sei tacche tre schede di Helion-9. Dalle sei in su una di Helion-9 e quattro di Nereide-7.',

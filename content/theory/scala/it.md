@@ -94,7 +94,7 @@ Un MiB vale $1024 \cdot 1024$ byte. Il conto trascura le normalizzazioni e i ter
 
 Il difetto scoperto con la [frase troppo lunga](../gpt/#limiti) dipendeva da una tabella che assegna a ogni posto una riga indipendente dalle altre. Si vorrebbe che il confronto fra due parole dipendesse dalla loro distanza, e che restasse lo stesso quando l’intera frase si sposta. La richiesta si può esprimere in modo preciso. Si applichi alla query di posto $i$ e alla chiave di posto $j$ una matrice che dipende dal posto, rispettivamente $U_i$ e $U_j$, e si calcoli il prodotto scalare dei due risultati.
 
-:::teorema{#rotazioni-necessarie} Le rotazioni come unica scelta
+:::teorema{#rotazioni-necessarie} Potenze di una matrice ortogonale
 Siano $U_0 = I, U_1, U_2, \ldots$ matrici quadrate di ordine $d$. Il prodotto $(U_i \mathbf{q}) \cdot (U_j \mathbf{k})$ dipende da $i$ e $j$ soltanto attraverso la differenza $j - i$, per ogni coppia di vettori $\mathbf{q}$ e $\mathbf{k}$, se e soltanto se esiste una matrice ortogonale $R$ tale che $U_i = R^i$.
 :::
 
@@ -102,7 +102,7 @@ Siano $U_0 = I, U_1, U_2, \ldots$ matrici quadrate di ordine $d$. Il prodotto $(
 Se $U_i = R^i$ con $R$ ortogonale, si ha $U_i^\top U_j = R^{-i} R^{j} = R^{j - i}$, e il prodotto vale $\mathbf{q}^\top R^{j-i} \mathbf{k}$. Viceversa, se il prodotto dipende soltanto dalla differenza per tutti i vettori, la matrice $U_i^\top U_j$ è funzione di $j - i$, e la si può indicare con $S_{j-i}$. Per $i = 0$ si trova $U_j = S_j$. Per $j = i$ si trova $U_i^\top U_i = S_0 = U_0 = I$, e quindi ogni $U_i$ è ortogonale. Allora $U_{i+1} = U_i\, U_i^\top U_{i+1} = U_i S_1$, da cui $U_i = S_1^i$. Si ponga $R = S_1$.
 :::
 
-Una matrice ortogonale reale si riduce, in una base opportuna, a rotazioni di piani indipendenti e a eventuali inversioni di segno. La scelta di Su e dei suoi colleghi, che divide le coordinate a due a due e fa ruotare ogni coppia con una propria velocità, è pertanto la forma generale delle soluzioni, a meno di un cambiamento di base che le tabelle di query e chiavi possono assorbire.
+In una base adatta, una matrice ortogonale reale agisce per rotazioni su piani indipendenti e per eventuali cambi di segno su singoli assi. Una riflessione del piano, per esempio, soddisfa il teorema e inverte l’orientamento. Su e colleghi adottano il caso in cui tutte le coordinate si possono riunire a coppie e ciascuna coppia ruota con una propria velocità.
 
 :::proposizione{#conto-distanza} Il punteggio con le rotazioni
 Siano $\theta_1, \ldots, \theta_{d/2}$ le velocità delle $d/2$ coppie. Indicando con $\rho_t$ e $\varphi_t$ il prodotto delle lunghezze e l’angolo fra le componenti di $\mathbf{q}$ e $\mathbf{k}$ nella coppia $t$, il punteggio fra le posizioni $i$ e $j$ è

@@ -23,7 +23,7 @@ $$\mathbb{E}\left[(X - c)^2\right] = \Var X + (\mathbb{E}[X] - c)^2,$$ {#spostam
 because on expanding the square of $(X - \mathbb{E}[X]) + (\mathbb{E}[X] - c)$ the double product has zero mean. The minimum is reached when $c$ is the mean.
 :::
 
-If in place of a distribution one has $n$ cards, each with probability $1/n$, the noise is the sum of the squares of the deviations divided by $n$, and the problem becomes that of dividing the cards into groups ([Polyanskiy and Wu, § 24.1.3]({{fonte:polyanskiyWu}})). Quantisation and grouping are the same problem, studied with two vocabularies.
+If in place of a distribution we have $n$ cards, each with probability $1/n$, the noise is the sum of the squares of the deviations divided by $n$, and the problem becomes that of dividing the cards into groups ([Polyanskiy and Wu, § 24.1.3]({{fonte:polyanskiyWu}})). Quantisation and grouping are the same problem, studied with two vocabularies.
 
 # domanda
 
@@ -54,7 +54,7 @@ Let $Y$ be the name of a card taken at random from the bundle and $R$ the answer
 :::
 
 :::teorema{#guadagno-positivo} No question does harm
-One has $0 \le G \le H(Y)$. The gain is zero if and only if all the groups have the same proportions of names, and is greatest if and only if every group contains a single name.
+We have $0 \le G \le H(Y)$. The gain is zero if and only if all the groups have the same proportions of names, and is greatest if and only if every group contains a single name.
 :::
 
 :::dimostrazione
@@ -149,14 +149,14 @@ The first member does not depend on the division. To make the internal dispersio
 For the cards with 1, 2 and 3 degrees (@spostamento-media) is written $(1 - c)^2 + (2 - c)^2 + (3 - c)^2 = 2 + 3(c - 2)^2$. The first term is the dispersion around the mean, the second the penalty for having moved away from it, multiplied by the number of the cards.
 :::
 
-The square is a choice. If the penalty were the absolute value of the deviation, on moving $c$ a little to the right the sum would vary by the number of the points on the left less that of the points on the right, and the minimum would be reached when the two numbers are equal, that is, at the median. The median is little affected by an exceptional value, the mean is affected in proportion to the distance. If only the greatest deviation counted, the centre would be the midpoint between the extremes, which depends on two cards alone.
+Under absolute loss the best centre is a [median](../apprendimento/#quantile-perdita). At most half the observations lie strictly on either side of $c$, even when several cards show the same number. An extreme value has little effect on the median and shifts the mean in proportion to its distance. Minimising the largest deviation instead gives the midpoint of the two extremes.
 
 # centri
 
 ### Two steps that never increase the sum
 
 :::teorema{#procedimento-arresta} Why the procedure stops
-When the assignment of every point to the nearest centre and the displacement of every centre to the mean of its own points are alternated, the sum of the squares never increases, and after a finite number of steps the assignments stay still.
+Assign each point to its nearest centre. In a tie keep the previous assignment if it is still among the best, otherwise choose the centre with the lowest index. Use the same index rule for initial ties. Move each centre to the mean of its points, leaving it in place if its group is empty. The sum of squares never increases and the assignments stop changing after finitely many steps.
 :::
 
 :::dimostrazione
@@ -264,7 +264,7 @@ Then $P(x ∣ \theta') \ge P(x ∣ \theta)$.
 :::
 
 :::dimostrazione
-For every $z$ one has $\log P(x ∣ \theta') = \log P(x, z ∣ \theta') - \log P(z ∣ x, \theta')$. Taking the mean with the probabilities $P(z ∣ x, \theta)$ and subtracting the same equality written for $\theta$ one finds
+For every $z$ we have $\log P(x ∣ \theta') = \log P(x, z ∣ \theta') - \log P(z ∣ x, \theta')$. Taking the mean with the probabilities $P(z ∣ x, \theta)$ and subtracting the same equality written for $\theta$ one finds
 
 $$\log \frac{P(x ∣ \theta')}{P(x ∣ \theta)} &= Q(\theta') - Q(\theta) \\ &\quad + D(P(z ∣ x, \theta) \,\|\, P(z ∣ x, \theta')).$$
 

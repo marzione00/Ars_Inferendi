@@ -5,7 +5,7 @@ export const lessons = {
     title: t('Probabilità e distribuzioni', 'Probability and distributions'),
     lead: t(
       'Pensa a dieci palline ugualmente facili da pescare. Tre sono blu. Un singolo numero, 3/10, basta a descrivere la possibilità di pescare blu. Per contare i blu in due estrazioni ci servono invece tre probabilità, una per ciascun conteggio possibile. Insieme formano una distribuzione.',
-      'Imagine ten balls, all equally easy to draw. Three are blue. A single number, 3/10, describes the chance of drawing blue. To describe the number of blues in two draws we need three probabilities, one for each possible count. Together they form a distribution.',
+      'An urn holds ten balls, three of them blue. Each has the same chance of being drawn. A single number, 3/10, describes the chance of drawing blue. To describe the number of blues in two draws we need three probabilities, one for each possible count. Together they form a distribution.',
     ),
     try: t(
       'Prima di avanzare, scegli il conteggio più probabile. Poi porta le palline blu a cinque.',
@@ -44,8 +44,8 @@ export const lessons = {
   gradiente: {
     title: t('Derivate e gradienti', 'Derivatives and gradients'),
     lead: t(
-      'Immagina che il valore giusto sia tre. Paghi metà del quadrato dello scarto. L’altezza della curva indica quanto sbagli. La pendenza locale risponde a un’altra domanda. Di quanto cambierebbe il costo se aumentassi appena il peso?',
-      'Suppose the right value is three. You pay half the squared difference. The height of the curve tells you how far off you are. The local slope answers another question. How would the cost change if you increased the weight just a little?',
+      'Il bersaglio è 3. Se il peso cresce di un centesimo, il costo aumenta o diminuisce? L’altezza della curva dà il costo, metà del quadrato dello scarto dal bersaglio. La pendenza indica da che parte conviene muoversi.',
+      'The target is 3. If the weight increases by a hundredth, will the cost rise or fall? The height of the curve gives the cost, half the squared distance from the target. The slope tells us which way to move.',
     ),
     try: t(
       'Confronta 1 e 5. Hanno la stessa perdita. Osserva il verso della tangente.',

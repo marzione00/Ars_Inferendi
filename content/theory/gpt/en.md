@@ -13,12 +13,12 @@ $$H(w_1, \ldots, w_n) \le n\, H(\bar{R}).$$ {#limite-ranghi}
 :::
 
 :::dimostrazione
-The receiver has the same predictor. Knowing $w_1, \ldots, w_{i-1}$ it reconstructs the ordering used by the sender, reads in it at place $r_i$ the symbol $w_i$, and repeats the operation for the next symbol. The correspondence between texts and reduced texts is therefore one to one, and the two sequences have the same entropy. The entropy of a sequence does not exceed the sum of the entropies of its terms, and by the concavity of the entropy the mean of the entropies of the single $r_i$ does not exceed the entropy of the mean distribution $\bar{q}$.
+With the same predictor the receiver recovers the text from the ranks as in the [letter guessing game](../compressione/#testo-ridotto). We have already shown that the entropy of the text cannot exceed the sum of the rank entropies. The new step is to pool the counts across positions. By concavity of entropy, the average of the entropies of the individual $r_i$ cannot exceed the entropy of the average distribution $\bar{q}$. Multiplying by the number of positions gives the result.
 :::
 
-The inequality (@limite-ranghi) is the result that Shannon used: it suffices to count how many times the reader guesses at the first attempt, how many at the second and so on, and the entropy of those frequencies is an upper bound on the content of the language per symbol. A better predictor concentrates the frequencies on the first place and lowers the bound. [MacKay (§ 6.1)]({{fonte:mackay}}) reports the outcome of the test on an English sentence of 36 characters, chosen among twenty-six letters and the space: 24 were guessed at the first attempt, 6 at the second, and the remaining 6 after a number of attempts between three and seventeen. The entropy of these frequencies is 1.682 bits, against the 4.755 of an alphabet of twenty-seven equiprobable symbols. The value is only indicative, because the frequencies were estimated on the same short sentence to which they are applied.
+The rank probabilities in (@limite-ranghi) can be estimated by counting guesses. [MacKay (§ 6.1)]({{fonte:mackay}}) reports a trial with an English sentence of 36 characters drawn from the twenty-six letters and a space. The reader guessed 24 on the first attempt and 6 on the second. The remaining 6 took between three and seventeen guesses each. The observed frequencies give an entropy of 1.682 bits, compared with 4.755 for twenty-seven equally likely symbols. The first number describes the trial. A single sentence cannot guarantee an upper bound for the language as a whole.
 
-The proof employs a single hypothesis, the identity of the two predictors, which is more demanding than it seems. In a machine that computes with rounded numbers the order of the operations can change the last digit of a score, and an exchange between two almost equiprobable entries alters the reconstruction from that point to the end of the message. The two devices must therefore share, besides the weights, the exact succession of the calculations.
+The proof employs a single hypothesis, the identity of the two predictors, which is more demanding than it seems. In a machine that computes with rounded numbers the order of the operations can change the last digit of a score, and an exchange between two almost equiprobable entries alters the reconstruction from that point to the end of the message. The two devices must therefore share, besides the weights, the exact sequence of the calculations.
 
 # laboratorio
 
@@ -46,7 +46,7 @@ where $Q(S)$ is the total probability that $Q$ assigns to $S$, $Q_S$ the distrib
 :::
 
 :::dimostrazione
-For every $x$ in $S$ one has $Q(x) = Q(S)\, Q_S(x)$. The mean of $-\log_2 Q_S(x)$ with respect to the uniform distribution is the entropy of the latter, that is $\log_2 M$, increased by the divergence between $U$ and $Q_S$. The last two terms of (@scomposizione-costo) are non-negative, the first of the two because $Q(S)$ does not exceed one.
+For every $x$ in $S$ we have $Q(x) = Q(S)\, Q_S(x)$. The mean of $-\log_2 Q_S(x)$ with respect to the uniform distribution is the entropy of the latter, that is $\log_2 M$, increased by the divergence between $U$ and $Q_S$. The last two terms of (@scomposizione-costo) are non-negative, the first of the two because $Q(S)$ does not exceed one.
 :::
 
 For the thirty-six sentences the bound is $\log_2 36 \approx 5.170$ bits, two for the subject and 3.170 for the complement, while the verb and the full stop are free for whoever knows the rule. Our model spends on average 6.181 bits. The excess of 1.011 bits is divided according to (@scomposizione-costo): the machine assigns to the thirty-six sentences a total probability of 0.850, and scatters the rest over sentences foreign to the register, at a cost of 0.234 bits; the remaining 0.777 depend on the inequality with which the probability is distributed among the correct sentences.
@@ -67,7 +67,7 @@ $$L(\theta) = -\frac{1}{N} \sum_{c, w} N(c, w) \log_2 Q_\theta(w ∣ c).$$ {#per
 
 The probability that the model assigns to the whole register is the product of the probabilities of the single words, and its logarithm with the sign changed and divided by $N$ is (@perdita-gpt). Minimising the loss amounts to choosing the weights that maximise the probability of the data, according to the principle of [maximum likelihood](../inferenza/#limiti). The quantity $2^{L}$ is called perplexity, and it is the number of equiprobable entries that would give the same cost ([Murphy I, § 6.1.5]({{fonte:murphy1}})). The sum contains one position for every word of the text, and no answer has to be added by hand: this is the meaning of self-supervised learning.
 
-The principle admits a geometrical reading. Among the distributions that the model can represent, the one of maximum likelihood is the closest to the frequencies observed, if distance is measured by the Kullback–Leibler divergence ([Murphy I, § 4.2.2]({{fonte:murphy1}})). For a language model the statement holds context by context.
+Maximum likelihood selects the available model that minimises the divergence from the observed frequencies, if a minimum exists ([Murphy I, § 6.2.5]({{fonte:murphy1}})). In a language model each context contributes in proportion to its frequency.
 
 :::proposizione{#minimo-perdita} Minimum of the loss
 Setting $N(c) = \sum_w N(c, w)$ and $\hat{P}(w ∣ c) = N(c, w)/N(c)$, one has
@@ -75,14 +75,14 @@ Setting $N(c) = \sum_w N(c, w)$ and $\hat{P}(w ∣ c) = N(c, w)/N(c)$, one has
 $$L(\theta) &= \sum_c \frac{N(c)}{N} H(\hat{P}(\cdot ∣ c)) \\
 &+ \sum_c \frac{N(c)}{N} \KL(\hat{P}(\cdot ∣ c) \,\|\, Q_\theta(\cdot ∣ c))$$ {#scomposizione-perdita}
 
-The loss is smallest when $Q_\theta(w ∣ c) = \hat{P}(w ∣ c)$ for every context present in the register.
+The first term is a lower bound. It is attained if and only if $Q_\theta(w ∣ c) = \hat{P}(w ∣ c)$ for every word and every observed context.
 :::
 
 :::dimostrazione
 Collect in (@perdita-gpt) the terms with the same context. For each of them the sum over $w$ is the cross-entropy between $\hat{P}(\cdot ∣ c)$ and $Q_\theta(\cdot ∣ c)$, which is decomposed into [entropy and divergence](../informazione/#costo-risparmiare). The entropy does not depend on the weights, and the divergence vanishes only when the two distributions coincide.
 :::
 
-The result has a consequence that deserves attention. By (@scomposizione-perdita) the minimum is reached by the table of the frequencies, that is, by the [register of the counts](../testo/#laboratorio) with the longest possible context, which remembers every sentence and can say nothing of new ones. A model with enough weights and prolonged training tends to that table. The ability to predict sentences never read cannot therefore be attributed to the loss alone: it depends on the constraints of the structure, which obliges similar contexts to share the same weights, and on the moment at which the corrections are interrupted.
+If each context has its own unrestricted row, the [table of counts](../testo/#laboratorio) attains the bound in (@scomposizione-perdita). In the small GPT many rows share the same weights. With finite scores, softmax also assigns positive probability to words never seen in that context. The mean divergence can therefore approach zero without vanishing for any finite weights. To assess predictions on new sentences we need sentences held out of training.
 
 It must be noted, finally, that in (@perdita-gpt) every context is made of words from the register, by the procedure called *teacher forcing*, in which the teacher imposes the correct past on the machine. When the machine writes, the context is made of the words that it has itself chosen, and an initial error can lead it into situations that no correction has ever concerned ([Murphy I, § 15.2.4]({{fonte:murphy1}})).
 
@@ -111,7 +111,7 @@ Consider any $C$ contexts and the matrix $\Lambda$ with $C$ rows and $V$ columns
 :::
 
 :::dimostrazione
-For context $c$ one has $\ln q_w(c) = \mathbf{h}(c) \cdot \mathbf{u}_w - \ln Z(c)$, where $Z(c)$ is the sum of the exponentials. The matrix $\Lambda$ is thus the sum of the product of two matrices with inner dimension $D$, which has rank at most $D$, and of a matrix whose columns are all equal, which has rank one.
+For context $c$ we have $\ln q_w(c) = \mathbf{h}(c) \cdot \mathbf{u}_w - \ln Z(c)$, where $Z(c)$ is the sum of the exponentials. The matrix $\Lambda$ is thus the sum of the product of two matrices with inner dimension $D$, which has rank at most $D$, and of a matrix whose columns are all equal, which has rank one.
 :::
 
 In the model of this chapter the bound has no effect, because $D + 1 = 33$ exceeds the 26 entries of the vocabulary. Large models have tens of thousands of entries and vectors of a few thousand coordinates, and [@rango-uscita] then rules out that the distributions associated with different contexts be chosen freely. [Yang and others (2018)]({{fonte:arxiv1711_03953}}) called this constraint the softmax bottleneck, and showed that prediction improves when it is relaxed.
@@ -139,6 +139,8 @@ $$\frac{\partial \ell}{\partial z_v} = q_v - y_v, \quad \frac{\partial \ell}{\pa
 :::dimostrazione
 The first formula is that of the [error signal of a softmax](../generazione/#piu-due-simboli), in natural units. The second is obtained from the first by the rule for differentiating composite functions, since by (@uscita) $z_v = \mathbf{h} \cdot \mathbf{u}_v$.
 :::
+
+Equation (@errore) gives the derivatives of the cost in nats. To express them in bits, divide each by $\ln 2$. If the machine gave the observed word probability $1/2$, the derivative with respect to its score is $-0.5$ in nats, or about $-0.721$ in bits.
 
 The error is the difference between the probability assigned and the one that the register requires. Its components sum to zero, and what is taken away from the scores of the absent entries is given to that of the entry present. The formula (@errore) also shows why the corrections diminish as the machine learns: when the observed word has probability 0.97, the component that concerns it is only $-0.03$. It is the same formula as that of logistic regression with several classes ([Murphy I, § 10.3.2]({{fonte:murphy1}})), of which the last layer of a language model is an example with as many classes as there are entries. The error is then propagated backwards through the blocks by the procedure described in the chapter on [neurons](../generazione/#errore).
 
@@ -171,7 +173,7 @@ because the minimum does not exceed any of its arguments. The value observed at 
 
 ### From the segment to the digits
 
-The [division of the segment](../compressione/#intervallo) was introduced for a source with two symbols and constant probabilities. Nothing in the procedure requires the probabilities to be the same at every step, and one can therefore employ the model, which recomputes them after every word. MacKay makes this the principal feature of the method, in which the task of predicting remains separate from that of writing the digits ([§ 6.2]({{fonte:mackay}}); [Polyanskiy and Wu, § 13.1]({{fonte:polyanskiyWu}})). Let the $V$ entries be ordered and, once the context $c$ has been read, set
+The [interval construction](../compressione/#codifica-aritmetica) already allows probabilities to change after each digit. The small GPT recomputes them after each word. The predictor assigns space to each entry and the encoder writes the digits that identify the chosen interval ([MacKay, § 6.2]({{fonte:mackay}}), [Polyanskiy and Wu, § 13.1]({{fonte:polyanskiyWu}})). Order the $V$ entries and, given the context $c$, let
 
 $$F(w ∣ c) = \sum_{v < w} Q(v ∣ c).$$ {#cumulata}
 
@@ -186,7 +188,7 @@ binary digits, in such a way that no sequence is the beginning of another.
 :::
 
 :::dimostrazione
-A sequence of $k$ digits identifies, between zero and one, the set of the numbers whose binary expansion begins with those digits, that is, a segment of length $2^{-k}$ whose first end is a multiple of $2^{-k}$. By (@cifre-intervallo) one has $2^{-k} \le Q(x)/2$. Let $a$ be the beginning of the segment of $x$ and let $m\, 2^{-k}$ be the smallest multiple of $2^{-k}$ not less than $a$, whose distance from $a$ is less than $2^{-k}$. Then
+A sequence of $k$ digits identifies, between zero and one, the set of the numbers whose binary expansion begins with those digits, that is, a segment of length $2^{-k}$ whose first end is a multiple of $2^{-k}$. By (@cifre-intervallo) we have $2^{-k} \le Q(x)/2$. Let $a$ be the beginning of the segment of $x$ and let $m\, 2^{-k}$ be the smallest multiple of $2^{-k}$ not less than $a$, whose distance from $a$ is less than $2^{-k}$. Then
 
 $$(m + 1)\, 2^{-k} < a + 2 \cdot 2^{-k} \le a + Q(x),$$
 
@@ -228,7 +230,7 @@ $$q_w^{(T)} = \frac{e^{z_w / T}}{\sum_v e^{z_v / T}}.$$ {#con-temperatura}
 The top-k filter keeps the $k$ most probable entries, the top-p filter the smallest set of entries, taken in order of probability, whose sum reaches $p$. In both cases the remaining probabilities are divided by their sum.
 :::
 
-As $T$ tends to zero the distribution (@con-temperatura) concentrates on the entry with the greatest score, as $T$ grows without limit it tends to the uniform distribution. Between the two extremes the uncertainty varies in one direction only.
+As $T$ tends to zero, (@con-temperatura) shares the probability equally among the highest-scoring entries. As $T$ grows without bound, all entries become equally likely.
 
 :::proposizione{#entropia-temperatura} Entropy increases with temperature
 Let $H(T)$ be the entropy in natural units of $q^{(T)}$. If $\Var_T(z)$ denotes the variance of the scores with respect to the same distribution, one has
@@ -237,19 +239,19 @@ $$\frac{dH}{dT} = \frac{\Var_T(z)}{T^3} \ge 0.$$ {#pendenza-entropia}
 :::
 
 :::dimostrazione
-Set $\beta = 1/T$ and $Z(\beta) = \sum_v e^{\beta z_v}$. The definition of entropy gives $H = \ln Z - \beta\, \mathbb{E}[z]$. The derivative of $\ln Z$ with respect to $\beta$ is $\mathbb{E}[z]$, and that of $\mathbb{E}[z]$ is the variance, so that $dH/d\beta = -\beta \Var_T(z)$. Multiplying by $d\beta/dT = -1/T^2$ one obtains the thesis.
+Set $\beta = 1/T$ and $Z(\beta) = \sum_v e^{\beta z_v}$. The definition of entropy gives $H = \ln Z - \beta\, \mathbb{E}[z]$. The derivative of $\ln Z$ with respect to $\beta$ is $\mathbb{E}[z]$, and that of $\mathbb{E}[z]$ is the variance, so that $dH/d\beta = -\beta \Var_T(z)$. Multiplying by $d\beta/dT = -1/T^2$ gives the result.
 :::
 
-In thermodynamics the heat capacity of a system in equilibrium is the variance of the energy divided by the square of the temperature ([MacKay, § 31.1]({{fonte:mackay}})), and the ratio between heat capacity and temperature is the slope of the entropy. The formula (@pendenza-entropia) reproduces this relation, with the scores, changed in sign, in place of the energies, and it justifies the name of the parameter. After “il cane” the entropy of the next word is 2.942 bits; with $T = 0.5$ it falls to 2.211 and with $T = 2$ it rises to 3.902. If the thirty-six sentences were equiprobable it would be 2.725.
+In the canonical ensemble with fixed energy levels, the heat capacity is $C = \Var(E)/(k_B T^2)$ ([MacKay, p. 401]({{fonte:mackay}}), equation $31.11$). The derivative of physical entropy with respect to temperature is $C/T$. The formula (@pendenza-entropia) reproduces this relation, with the scores, changed in sign, in place of the energies, and it justifies the name of the parameter. After “il cane” the entropy of the next word is 2.942 bits; with $T = 0.5$ it falls to 2.211 and with $T = 2$ it rises to 3.902. If the thirty-six sentences were equiprobable it would be 2.725.
 
 The two filters are conditionings on a set $S$ of entries. Among all the distributions concentrated on $S$ the one obtained by dividing by the sum is the closest to the model, in the precise sense that follows.
 
 :::proposizione{#filtro-divergenza} The price of a filter
-For every distribution $r$ that is zero outside $S$ one has $\KL(r \,\|\, q) \ge -\log_2 q(S)$, with equality only for $r = q_S$, where $q_S(w) = q_w / q(S)$.
+For every distribution $r$ that is zero outside $S$ we have $\KL(r \,\|\, q) \ge -\log_2 q(S)$, with equality only for $r = q_S$, where $q_S(w) = q_w / q(S)$.
 :::
 
 :::dimostrazione
-For $w$ in $S$ one has $q_w = q(S)\, q_S(w)$, and hence $\KL(r \,\|\, q) = \KL(r \,\|\, q_S) - \log_2 q(S)$. The first term is non-negative and vanishes only for $r = q_S$.
+For $w$ in $S$ we have $q_w = q(S)\, q_S(w)$, and hence $\KL(r \,\|\, q) = \KL(r \,\|\, q_S) - \log_2 q(S)$. The first term is non-negative and vanishes only for $r = q_S$.
 :::
 
 After “il cane” the top-p filter with $p = 0.9$ keeps six entries, with total probability 0.918, and departs from the model by 0.124 bits. With only three entries the distance rises to 0.761. Top-p was proposed by [Holtzman and others (2020)]({{fonte:arxiv1904_09751}}), who observed that texts composed by always choosing the most probable entries turn out to be repetitive, and that the number of reasonable entries varies greatly from one context to another. Whoever compresses must instead use the probabilities intact, since an excluded entry that did occur would have infinite cost.

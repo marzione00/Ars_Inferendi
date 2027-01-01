@@ -4,7 +4,7 @@
       <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; <a href="../#quaderni">Quaderni</a> &nbsp; / &nbsp; 04</p>
       <h1>Imparare<br><em>a generare</em></h1>
       <p class="ask">Quaderni di Mneme · Le schede mai scritte</p>
-      <p class="lead">Per istruire i nuovi impiegati servivano schede credibili che nessuna stazione avesse mai spedito. Il contabile ne scrisse qualcuna, e il guardiano più anziano le riconobbe tutte.</p>
+      <p class="lead">Per istruire i nuovi impiegati servivano schede che avessero tutta l’aria di venire da una stazione e che nessuna stazione avesse mai spedito. Il contabile ne scrisse qualcuna. Il guardiano più anziano le riconobbe tutte.</p>
       <div class="tools"><a class="button primary" href="#lettura">Inizia a leggere</a><a class="button" href="#gan">Vai al laboratorio</a></div>
     </div>
     <figure class="clima">
@@ -109,14 +109,14 @@
         <h2>Il prezzo di un codice</h2>
         <p>Quanto larga dev’essere la campana? Una stretta ricostruisce meglio e si allontana di più dal riferimento. Il contabile prese il caso più semplice, in cui la ricostruzione è una moltiplicazione seguita da un poco di rumore, e fece il conto per una scheda sola.</p>
         {{figura:larghezza}}
-        <p>La somma dei due costi è minima quando la varianza del codice è 0,1, la stessa del rumore. In quel punto indicare il codice della scheda costa 2,47 bit, e in media su tutte le schede 1,66. È la quantità di informazione che passa per la strozzatura. Chi volesse ricostruzioni più nitide dovrebbe pagarne di più.</p>
+        <p>Nel modello gaussiano del contabile la somma dei due costi è minima per una varianza del codice di 0,1. La divergenza dalla campana di riferimento vale 2,47 bit per la scheda della figura e in media 1,66 bit. Qui la media coincide con l’informazione mutua perché, mescolando le campane di tutte le schede secondo il modello, si ritrova proprio la distribuzione di riferimento.</p>
         <details data-depth="2" open><summary>Il conto medio</summary>
-          <p>Le schede hanno varianza uno, e x = √0,9 z + rumore di varianza 0,1. Il codice migliore ha centro √0,9 x e varianza 0,1. In media μ² vale 0,9, e</p>
+          <p>Si estraggano z e il rumore da due gaussiane indipendenti di media nulla e varianze rispettive uno e 0,1. Allora x = √0,9 z + rumore ha varianza uno. Dato x, il codice ha media μ = √0,9 x e varianza 0,1. In media μ² vale 0,9, da cui</p>
           <div class="eq">[0,9 + 0,1 − 1 − ln 0,1] / (2 ln 2) = ½ log₂ 10 ≈ 1,661</div>
           <p>È l’<a href="../comunicazione/#capacita">informazione mutua</a> fra scheda e codice, la stessa formula incontrata per le <a href="../proiezioni/#cifre">maree</a>.</p>
         </details>
         <details data-depth="3"><summary>Il limite inferiore</summary>
-          <p>Il modello dà alla scheda la probabilità p(x) = ∑ p(z) p(x ∣ z), sommata su tutti i codici e di solito impossibile da calcolare. Per qualunque campana q(z ∣ x) vale</p>
+          <p>Per il codice continuo di questo esempio la densità della scheda si ottiene integrando su tutti i codici, p(x) = ∫ p(z) p(x ∣ z) dz. Per codici discreti l’integrale diventa una somma. In modelli più complessi questo calcolo è spesso inaccessibile. Per una densità gaussiana q(z ∣ x) e con le aspettative prese rispetto a essa vale</p>
           <div class="eq">−log₂ p(x) = E[−log₂ p(x ∣ z)] + KL(q(z ∣ x) ∥ p(z)) − KL(q(z ∣ x) ∥ p(z ∣ x))</div>
           <p>L’ultimo termine si sottrae ed è positivo o nullo. I primi due sono dunque un limite superiore al costo della scheda, e rendendolo minimo si addestrano insieme le due parti. Con il segno cambiato la somma è nota come ELBO. MacKay presenta lo stesso principio come energia libera variazionale (<a href="{{fonte:mackay}}">MacKay, § 33.1</a>). Se la seconda parte della rete è tanto abile da fare a meno del codice, il minimo si raggiunge con tutte le campane uguali al riferimento, e il codice non dice più nulla (<a href="{{fonte:murphy2}}">Murphy, II, § 21.4</a>).</p>
         </details>

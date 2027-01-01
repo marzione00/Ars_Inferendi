@@ -44,7 +44,7 @@ Il sito usa soltanto risorse locali. Prettier è uno strumento di sviluppo con v
 
 Individua il problema storico che motiva la lezione e il conto che il lettore dovrà saper ripetere. Scegli un esempio quotidiano e una piccola modifica che produca una conseguenza osservabile. Mostra una previsione prima del calcolo, il calcolo e l’interpretazione del risultato. Chiudi con un esercizio diverso dall’esempio guidato.
 
-Nei capitoli la teoria è sempre in vista. Definizioni, enunciati, dimostrazioni ed esempi svolti si scrivono in `content/theory/`, e il manoscritto li accoglie con `{{trattazione:nome}}` prima della consegna del laboratorio.
+Nei capitoli la teoria è sempre in vista. Definizioni, enunciati, dimostrazioni ed esempi svolti si scrivono in `content/theory/`, e il manoscritto li accoglie con `{{trattazione:nome}}` prima della consegna del laboratorio. Una derivazione che interpreta il risultato della prova può seguirla, con un richiamo al calcolo appena fatto. Vedi la riga dei pesi e le sue pendenze nel capitolo 14.
 
 Nei quaderni e nelle pagine della macchina e di Mathematica i conti stanno in riquadri che il lettore apre con il livello di lettura.
 

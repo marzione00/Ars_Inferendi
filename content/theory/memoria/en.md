@@ -39,7 +39,7 @@ $$N \le \frac{I}{4 \ln I + 2 \ln (1/\varepsilon)}.$$ {#ricordi-esatti}
 :::
 
 :::dimostrazione
-The lamps to be checked are $NI$, and the probability that at least one is unstable does not exceed the sum of the probabilities. For large $z > 0$ one has $\Phi(-z) < e^{-z^2/2}$. With $z^2 = I/N$ and $N < I$ it is therefore enough that $I^2 e^{-I/(2N)} \le \varepsilon$, which on passing to the logarithms is (@ricordi-esatti).
+The lamps to be checked are $NI$, and the probability that at least one is unstable does not exceed the sum of the probabilities. For large $z > 0$ we have $\Phi(-z) < e^{-z^2/2}$. With $z^2 = I/N$ and $N < I$ it is therefore enough that $I^2 e^{-I/(2N)} \le \varepsilon$, which on passing to the logarithms is (@ricordi-esatti).
 :::
 
 For a thousand lamps and $\varepsilon = 0.01$ one finds 27 memories. By accepting a few errors many more can be stored, but (@lampada-instabile) describes the first consultation only. The lamps that change disturb the others, and beyond a certain density the disturbance becomes an avalanche. For large $I$ the passage is sharp and takes place at $0.138\, I$. Just before that value there still exists beside every memory a state of rest, with 1.6% of the lamps different; just after it only states of rest foreign to all the memories remain.
@@ -57,23 +57,23 @@ The neuron that classifies reached [two bits per weight](../strati/#capacita-neu
 ### The hidden state
 
 :::definizione{#def-rnn} Recurrent network
-A recurrent network reads a succession $\mathbf{x}_1, \mathbf{x}_2, \ldots$ and updates a state $\mathbf{h}_t$ by the same rule at every step,
+A recurrent network reads a sequence $\mathbf{x}_1, \mathbf{x}_2, \ldots$ and updates a state $\mathbf{h}_t$ by the same rule at every step,
 
 $$\mathbf{h}_t = \tanh(\mathbf{x}_t U + \mathbf{h}_{t-1} W + \mathbf{b}).$$ {#rnn}
 
 The prediction at step $t$ is a softmax applied to an affine transformation of $\mathbf{h}_t$.
 :::
 
-In a window model the words that have left the window have no influence at all, whatever the number of the weights. In (@rnn) the state depends on the whole succession read, and the weights remain the same at any length. Compared with [hidden chains](../catena/#lettura) the state is a determinate function of the inputs, and can take a continuum of values ([Murphy I, § 15.2]({{fonte:murphy1}})). It remains to be seen for how long what has been read is kept in it.
+In a window model the words that have left the window have no influence at all, whatever the number of the weights. In (@rnn) the state depends on the whole sequence read, and the weights remain the same at any length. Compared with [hidden chains](../catena/#lettura) the state is a determinate function of the inputs, and can take a continuum of values ([Murphy I, § 15.2]({{fonte:murphy1}})). It remains to be seen for how long what has been read is kept in it.
 
 In the case of a single unit and of zero inputs the rule reduces to $h_t = \tanh(w\, h_{t-1})$, and the behaviour changes when $w$ exceeds one.
 
 :::proposizione{#punti-fermi} One or two memories
-If $0 < w \le 1$ the state tends to zero from any initial value, and $|h_t| \le w^t |h_0|$. If $w > 1$ there exist a value $h^{*} > 0$ and its opposite that the rule leaves at rest, and the state tends to that of the two which has the sign of $h_0$.
+If $0 < w \le 1$, the state tends to zero from any starting value and $|h_t| \le w^t |h_0|$. For $w > 1$, zero remains a fixed point. From any nonzero initial value the sequence converges to the fixed point of the same sign, either $h^{*} > 0$ or its negative.
 :::
 
 :::dimostrazione
-For $u > 0$ one has $0 < \tanh u < u$, hence $|h_t| \le w |h_{t-1}|$, and by iteration one obtains the first inequality. If $w = 1$ the succession $|h_t|$ decreases strictly and its limit $\ell$ satisfies $\tanh \ell = \ell$, that is $\ell = 0$. Now let $w > 1$ and $h > 0$. The function $\tanh(w h) - h$ is concave, zero at zero, with initial derivative $w - 1 > 0$, and negative at $h = 1$; it therefore vanishes at a single positive point $h^{*}$, before which it is positive and after which it is negative. Since $\tanh(wh)$ is increasing, the succession approaches $h^{*}$ without going past it and tends to it. For $h < 0$ all the signs are changed.
+For $u > 0$ we have $0 < \tanh u < u$, hence $|h_t| \le w |h_{t-1}|$, and by iteration one obtains the first inequality. If $w = 1$ the sequence $|h_t|$ decreases strictly and its limit $\ell$ satisfies $\tanh \ell = \ell$, that is $\ell = 0$. Now let $w > 1$ and $h > 0$. The function $\tanh(w h) - h$ is concave, zero at zero, with initial derivative $w - 1 > 0$, and negative at $h = 1$; it therefore vanishes at a single positive point $h^{*}$, before which it is positive and after which it is negative. Since $\tanh(wh)$ is increasing, the sequence approaches $h^{*}$ without going past it and tends to it. For $h < 0$ all the signs are changed.
 :::
 
 With $w = 0.8$ the estimate gives 0.410 after four words, and the actual value is 0.288, because the tangent compresses more than the estimate supposes. With $w = 1.5$ one finds $h^{*} \approx 0.859$. The sign of the subject is in theory preserved in both cases. The difference shows itself when the state is disturbed.
@@ -114,7 +114,7 @@ $$\delta_{t-1} = w (1 - h_t^2)\, \delta_t, \quad \frac{\partial L}{\partial w} =
 The derivative of the hyperbolic tangent at the point where its value is $h_t$ is $1 - h_t^2$. The loss depends on $h_{t-1}$ only through $h_t$, and the first formula is the chain rule. If the weights $w_t$ of the various copies are treated as distinct variables, the derivative with respect to $w_t$ is $\delta_t (1 - h_t^2)\, h_{t-1}$, and when they are all set equal to $w$ the derivatives add up.
 :::
 
-The cost is proportional to $T$, and the states must be kept until the return. For very long successions the path is interrupted after a fixed number of steps. The correction obtained then ignores by construction every more distant dependence.
+The cost is proportional to $T$, and the states must be kept until the return. For very long sequences the path is interrupted after a fixed number of steps. The correction obtained then ignores by construction every more distant dependence.
 
 ### Attenuation and explosion
 
@@ -125,7 +125,7 @@ $$|\mathbf{\delta}_{t-k}| \le s^k\, |\mathbf{\delta}_t|.$$ {#limite-segnale}
 :::
 
 :::dimostrazione
-At every step the signal is multiplied component by component by the numbers $1 - h_{t,i}^2$, lying between zero and one, and then by the transpose of $W$. The first operation does not lengthen the vector. The second lengthens it by at most $s$, because a matrix and its transpose have the same greatest stretching. After $k$ steps one has (@limite-segnale).
+At every step the signal is multiplied component by component by the numbers $1 - h_{t,i}^2$, lying between zero and one, and then by the transpose of $W$. The first operation does not lengthen the vector. The second lengthens it by at most $s$, because a matrix and its transpose have the same greatest stretching. After $k$ steps we have (@limite-segnale).
 :::
 
 If $s < 1$ the signal is attenuated at least exponentially. Explosion requires $s > 1$, which is a necessary condition and does not suffice, since the slopes of the tangent may compensate for it. A constant factor of 0.6 leaves 0.047 of the signal after six steps, one of 1.6 takes it to 16.777. In the network with one unit and $w = 0.8$ the product of the factors is 0.138 after four words and 0.020 after twelve.
@@ -141,7 +141,7 @@ The direction does not change, and the displacement remains a descent, a shorter
 One might think of choosing $w > 1$, which protects the memory from noise. The following proposition shows that the returning signal receives no benefit from it.
 
 :::proposizione{#dilemma-memoria} Keeping and learning
-In the network with one unit, $w > 1$ and zero inputs the factor of the returning signal at the point of rest $h^{*}$ is
+In the network with one unit, $w > 1$ and zero inputs the factor of the returning signal at the positive fixed point $h^{*}$ is
 
 $$w\,(1 - h^{*2}) < 1.$$ {#fattore-fermo}
 :::
@@ -197,7 +197,7 @@ $$b = \ln \frac{f}{1 - f} = -\ln\left(2^{1/T} - 1\right) \approx \ln \frac{T}{\l
 :::
 
 :::dimostrazione
-The first condition is $f^T = 1/2$. The inverse of the sigmoid is $\ln(f/(1 - f))$, and $(1 - f)/f = 2^{1/T} - 1$. For large $T$ one has $2^{1/T} - 1 \approx (\ln 2)/T$.
+The first condition is $f^T = 1/2$. The inverse of the sigmoid is $\ln(f/(1 - f))$, and $(1 - f)/f = 2^{1/T} - 1$. For large $T$ we have $2^{1/T} - 1 \approx (\ln 2)/T$.
 :::
 
 For sixteen words (@termine-iniziale) requires $b \approx 3.12$, for thirty-two 3.82. The term grows only with the logarithm of the distance, and even an approximate choice lengthens the memory many times over. Murphy points out the same device, without which the performance is often much worse.
@@ -253,7 +253,7 @@ If $\mathbf{h}$ can take at most $2^B$ values, $H(Y ∣ \mathbf{h}) \ge H(Y) - B
 :::
 
 :::dimostrazione
-Since $\mathbf{h}$ is determined by $x$ one has $H(Y ∣ X) = H(Y ∣ X, \mathbf{h})$, and the difference is by definition the conditional mutual information. For the second part, $H(Y) - H(Y ∣ \mathbf{h}) = I(Y; \mathbf{h}) \le H(\mathbf{h}) \le B$.
+Since $\mathbf{h}$ is determined by $x$ we have $H(Y ∣ X) = H(Y ∣ X, \mathbf{h})$, and the difference is by definition the conditional mutual information. For the second part, $H(Y) - H(Y ∣ \mathbf{h}) = I(Y; \mathbf{h}) \le H(\mathbf{h}) \le B$.
 :::
 
 In the pair “cane nero” and “cane bianco”, equiprobable, the summary that keeps the noun alone loses one bit, which is the uncertainty about the colour. The best summary need not keep the most: it is enough that it makes (@perdita-riassunto) zero, that is, that it contains as much of the first sentence as the second needs. For a translation this is almost everything. The information of a text grows in proportion to its length, while $B$ is fixed by the number of the units and by their precision, and beyond a certain length the theorem imposes a loss that no training can avoid.

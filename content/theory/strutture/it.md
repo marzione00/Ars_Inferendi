@@ -149,14 +149,14 @@ Il primo membro non dipende dalla divisione. Rendere minima la dispersione inter
 Per le schede con 1, 2 e 3 gradi la (@spostamento-media) si scrive $(1 - c)^2 + (2 - c)^2 + (3 - c)^2 = 2 + 3(c - 2)^2$. Il primo addendo è la dispersione attorno alla media, il secondo la penalità per essersene allontanati, moltiplicata per il numero delle schede.
 :::
 
-Il quadrato è una scelta. Se la penalità fosse il valore assoluto dello scarto, spostando $c$ di poco verso destra la somma varierebbe del numero dei punti a sinistra meno quello dei punti a destra, e il minimo si avrebbe quando i due numeri sono uguali, cioè nella mediana. La mediana risente poco di un valore eccezionale, la media ne risente in proporzione alla distanza. Se contasse soltanto lo scarto più grande, il centro sarebbe il punto medio fra gli estremi, che dipende da due schede sole.
+Con gli scarti assoluti il centro migliore è una [mediana](../apprendimento/#quantile-perdita). Da ciascun lato di $c$ cade al più metà delle schede, anche quando più schede portano lo stesso numero. Un valore eccezionale sposta poco la mediana e influisce sulla media in proporzione alla sua distanza. Se contasse soltanto lo scarto più grande, il centro sarebbe il punto medio fra gli estremi.
 
 # centri
 
 ### Due passi che non aumentano mai la somma
 
 :::teorema{#procedimento-arresta} Perché il procedimento si arresta
-Alternando l’assegnazione di ogni punto al centro più vicino e lo spostamento di ogni centro nella media dei propri punti, la somma dei quadrati non aumenta mai, e dopo un numero finito di passi le assegnazioni restano ferme.
+Si assegni ogni punto al centro più vicino, conservando in caso di parità la scelta precedente se è fra quelle migliori. Negli altri casi di parità si scelga il primo centro in ordine di indice. Si sposti ogni centro nella media dei suoi punti, lasciandolo fermo se il gruppo è vuoto. La somma dei quadrati non aumenta e dopo un numero finito di passi le assegnazioni restano ferme.
 :::
 
 :::dimostrazione

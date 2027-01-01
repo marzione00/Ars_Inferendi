@@ -53,7 +53,7 @@ ${sheet ? `  <link rel="stylesheet" href="${assets}${sheet}.css">\n` : ''}</head
 <a class="skip" href="#lettura">${t('Vai al testo', 'Skip to text')}</a>
 <header class="top">
   <a class="brand" href="../#inizio"><img src="${assets}images/mark.svg" alt="" width="32" height="32"><span>Ars <strong>Inferendi</strong></span></a>
-  <nav class="languages" aria-label="${t('Parti del libro', 'Parts of the book')}">
+  <nav class="languages" aria-label="${t('Accessi rapidi', 'Quick links')}">
     ${menu(kind === 'chapter' && partOf(path), '../')}
   </nav>
   <nav class="locale" aria-label="${t('Lingua', 'Language')}">

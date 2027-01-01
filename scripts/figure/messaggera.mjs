@@ -1,4 +1,5 @@
 // Figure di «curiosita». Le curve usano le funzioni del laboratorio.
+import { chapters } from '../../assets/indice.js';
 import {
   belief,
   confidence,
@@ -645,12 +646,17 @@ function backwards() {
 }
 
 function ring() {
+  const numberOf = (path) => {
+    const index = chapters.findIndex((entry) => entry.path === path);
+    if (index < 0) throw new Error('Capitolo assente · ' + path);
+    return String(index + 1).padStart(2, '0');
+  };
   const names = [
-      [t('Pioggia', 'Rain'), '01'],
-      [t('Codice', 'Code'), '03'],
-      [t('Retta', 'Line'), '05'],
-      [t('Verbo', 'Verb'), '12'],
-      [t('Viaggio', 'Journey'), '15'],
+      [t('Pioggia', 'Rain'), numberOf('informazione')],
+      [t('Codice', 'Code'), numberOf('compressione')],
+      [t('Retta', 'Line'), numberOf('apprendimento')],
+      [t('Verbo', 'Verb'), numberOf('gpt')],
+      [t('Viaggio', 'Journey'), numberOf('curiosita')],
     ],
     X = (i) => 104 + 128 * i;
   return (

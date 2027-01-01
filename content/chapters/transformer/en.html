@@ -4,7 +4,7 @@
       <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; Chapter 14</p>
       <h1>Inside the<br><em>Transformer</em></h1>
       <p class="ask">The Annals of Mneme · The room with four desks</p>
-      <p class="lead">Four scribes, one word each, and permission to consult the sheets of the others. In the archive the machine built on that model was almost never wrong. In the evening, before a real dispatch, it did not know where to begin.</p>
+      <p class="lead">Four scribes, one word apiece, and leave to consult one another’s slips. In the archive the machine built on this plan hardly ever made a mistake. That evening, faced with a real dispatch, it had no idea where to begin.</p>
       <div class="tools"><a class="button primary" href="#lettura">Start reading</a><a class="button" href="#teoria">The theory in brief</a><a class="button" href="#laboratorio">Open the lab</a></div>
     </div>
     <figure class="clima">
@@ -42,7 +42,7 @@
         <p>In June 2017 eight researchers, almost all of them at Google, published an article on machine translation with an unusual title, <i>Attention Is All You Need</i>. It proposed to abandon reading word by word. The consultation of notes, which <a href="../memoria/#attenzione">Bahdanau and his colleagues</a> had added to a recurrent network, became the whole machine (<a href="{{fonte:arxiv1706_03762}}">Vaswani and others, 2017</a>).</p>
         <p>The director wished to see the idea put into practice before granting more wires. He had four scribes sit in a room, gave each a slip with one word of the dispatch, “il”, “cane”, “del”, “vicino”, the dog of the neighbour, and authorised them to consult one another. At a signal each rewrote his own slip taking account of what he had read on the others. The last had to propose the next word.</p>
         {{figura:staffetta}}
-        <p>With the note passed from hand to hand the subject reaches the verb after as many copyings as there are words in between. With direct consultation one is enough. The gain is paid for in comparisons. Four scribes who can read the preceding sheets and their own make ten. For a thousand words the comparisons are 500,500. All the scribes, however, work at the same moment.</p>
+        <p>Passed from hand to hand, the note about the subject had to travel one desk at a time until it reached the verb. Now the scribe at the verb could read it at a glance. The saving in time came at a price. Four scribes, each allowed to read the slips up to and including his own, made ten comparisons. A thousand words called for 500,500. The scribes, however, could all work at once.</p>
         {{trattazione:lettura}}
       </section>
       <section id="laboratorio">
@@ -62,18 +62,21 @@
       </section>
       <section id="riga">
         <h2>A mean of four slips</h2>
-        <p>The comparison between a query and a key is the sum of the products of the coordinates, divided by the square root of their number. The scores of a row pass through <a href="../strati/#softmax">softmax</a> and become positive weights that add up to one. The output is the mean of the values, each counted according to its own weight.</p>
+        <p>To compare a query with a key, the scribe multiplies the corresponding coordinates, adds the products and divides by the square root of the number of coordinates. The <a href="../strati/#softmax">softmax</a> turns the scores in the row into positive weights that add up to one. The scribe uses those weights to take the mean of the values.</p>
         <div class="formula-box"><div class="eq"><button type="button" data-term="Score that position i gives to position j.">sᵢⱼ</button> = <button type="button" data-term="Sum of the products of the coordinates of the query and the key.">qᵢ · kⱼ</button> / <button type="button" data-term="Square root of the number of coordinates of the key.">√d</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
         {{figura:leggio}}
+        <p>The scribe at “vicino” has four values before him. Three slips have a one in the first coordinate. The slip for “del” has a zero. How far short of one will the mean fall? The weight of a single slip will tell us.</p>
         {{trattazione:riga}}
-        <p class="prompt">Choose a row and check that the weights add up to one. Predict one coordinate of the output before revealing it.</p>
+        <p class="prompt">Choose the row for “vicino”. Use the weight of “del” to work out the first coordinate of the output, then reveal the result.</p>
         <figure class="panel lab" data-lesson="attenzione">
           <div class="strip">The mean of a row <span class="position"></span></div>
           <div class="playground js"></div>
           <figcaption>For “vicino” the output is (0.461, 1.480). The first word can read only itself and gives itself weight one. <a href="../#attenzione">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:attenzione}}
-        <p>The divisor seemed a pedantry, and the workshop tried to do without it. With random keys and queries of 256 coordinates, among ten slips a single one collected 93% of the weight on average. With the divisor the largest weight stayed around 32%, whatever the number of coordinates.</p>
+        <p>The weight of “del” is about 0.539. That is how far the first coordinate falls short of one. What could the weight alone tell us if two slips bore the same value? The scribe left <a href="#valori-uguali">two slips on the desk</a> for us to try.</p>
+        {{trattazione:pendenze}}
+        <p>The workshop found the divisor fussy and tried leaving it out. With random keys and queries of 256 coordinates, one slip out of ten took 93% of the weight on average. With the divisor the largest weight stayed around 32%, whatever the number of coordinates.</p>
         {{figura:radice}}
       </section>
       <section id="ordine">
@@ -132,17 +135,17 @@
       </section>
       <section id="famiglie">
         <h2>Reading, completing, translating</h2>
-        <p>The mask is needed when the sentence has to be continued. Someone who has to restore a word erased in the middle, “i … del vicino abbaiano”, has what follows in front of him as well, and the verb is an excellent clue. A model such as BERT reads without a mask in both directions. A model such as GPT reads only what comes before. A model such as T5 reads the request freely and writes the answer with the mask, consulting the notes on the request at every word.</p>
+        <p>When a model learns to continue a sentence, we hide the words that follow. To restore a missing word in the middle, as in “i … del vicino abbaiano”, it can also use what comes next. Here the verb is an excellent clue. BERT reads in both directions. In GPT each position reads itself and all earlier positions to predict the next word. T5 reads the entire request and can consult its notes as it writes each word of the answer.</p>
         {{trattazione:famiglie}}
         <p class="prompt">Choose the first row in each family and count the sheets it can read.</p>
         <figure class="panel lab" data-lesson="famiglie">
           <div class="strip">Three regulations for the room <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>In the first every position reads all the others. In the third it reads itself and the preceding ones. In the second the two rules hold for two different parts of the text. <a href="../#famiglie">Open the standalone lab</a></figcaption>
+          <figcaption>In this experiment the first position in BERT can read all four sheets. In T5 the first two sheets hold the request, and the first can read both. In GPT the first sheet can read only itself. <a href="../#famiglie">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:famiglie}}
         {{figura:permessi}}
-        <p>The lighthouse telegraph needed the kind of reading that ignores the future. The workshop by now had a working specimen, with two blocks and two heads. The clerk, who had been paying for the lines for years, realised that it could be put to a use nobody had thought of.</p>
+        <p>The lighthouse telegraph needed the causal rule used by GPT. The workshop by now had a working specimen, with two blocks and two heads. The clerk, who had been paying for the lines for years, realised that it could be put to a use nobody had thought of.</p>
       </section>
       {{misure}}
       {{teoria}}
@@ -156,7 +159,7 @@
           <details><summary>Worked solution</summary><p>The <a href="#riga">square root</a> of 4 is 2, and 6/2 = 3.</p></details>
         </div>
         <div class="quiz" data-hint="A mean of equal numbers does not depend on the weights.">
-          <h3>II. Two equal contents</h3>
+          <h3 id="valori-uguali">II. Two equal values</h3>
           <p>A head gives weights 0.9 and 0.1 to two values both equal to 7. What output does it produce?</p>
           <div class="tools js"><button>6.3</button><button data-ok>7</button><button>14</button></div>
           <p class="feedback" role="status"></p>

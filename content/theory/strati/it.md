@@ -146,7 +146,7 @@ Il risparmio ha un prezzo. Settantacinque numeri non possono descrivere una qual
 
 ### Il rumore di un campione
 
-Sia la perdita una media su molti esempi, e si stimi il suo gradiente con quello di un gruppo di $B$ esempi estratti a caso. La stima è corretta in media, e la sua varianza è inversamente proporzionale a $B$. Raddoppiare il gruppo raddoppia il lavoro e dimezza la varianza, e l’errore tipico si riduce soltanto di un fattore $\sqrt{2}$. Conviene perciò compiere molti passi imprecisi, finché il rumore non diventa il fattore dominante. La proposizione seguente dice quando ciò accade.
+Sia la perdita una media su molti esempi, e si stimi il suo gradiente con quello di un gruppo di $B$ esempi estratti indipendentemente e con reinserimento. La stima è corretta in media, e la sua varianza è inversamente proporzionale a $B$. Raddoppiare il gruppo raddoppia il lavoro e dimezza la varianza, e l’errore tipico si riduce soltanto di un fattore $\sqrt{2}$. Conviene perciò compiere molti passi imprecisi, finché il rumore non diventa il fattore dominante. La proposizione seguente dice quando ciò accade.
 
 :::proposizione{#regime-sgd} Discesa con rumore
 Si minimizzi $\frac{1}{2} h (w - w^{*})^2$ con passi $w \leftarrow w - \eta\,(h (w - w^{*}) + \xi)$, dove $\xi$ è a ogni passo un rumore indipendente di media nulla e varianza $s^2/B$. Se $0 < \eta h < 2$, il valore medio di $(w - w^{*})^2$ tende a

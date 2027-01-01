@@ -95,10 +95,33 @@ assert.ok(
   JSON.stringify(kinds),
 );
 
-/** Il valore calcolato, arrotondato, deve comparire nei testi delle due lingue. */
+// Distinguere il segno unario dalla sottrazione fra due termini.
+function normalise(source) {
+  return source
+    .replaceAll('{,}', ',')
+    .replaceAll('−', '-')
+    .replace(/(^|[($=,]|\\approx)(\s*)-\s+(?=\d)/gm, '$1$2-');
+}
+function matches(source, expected, section, unit) {
+  const part = section ? source.split(/^# /m).find((s) => s.startsWith(section + '\n')) : source;
+  if (!part) return false;
+  const raw = normalise(part);
+  for (const match of raw.matchAll(/-?\d+(?:[,.]\d+)*/g)) {
+    if (match[0] !== expected) continue;
+    if (!unit || unit.test(raw.slice(match.index + expected.length))) return true;
+  }
+  return false;
+}
+const demo = '# segno\n$−0{,}721$ in bit\n# altro\n0,721 in nat';
+assert.ok(matches(demo, '-0,721', 'segno', /^\$ in bit\b/));
+assert.ok(!matches(demo.replace('−', ''), '-0,721', 'segno', /^\$ in bit\b/));
+assert.ok(!matches(demo.replace('segno', 'prima').replace('altro', 'segno'), '-0,721', 'segno'));
+assert.ok(!matches(demo, '-0,721', 'segno', /^\$ in nat\b/));
+assert.ok(!matches('10,721', '0,721'));
+assert.ok(!matches('0,7214', '0,721'));
 let quoted = 0;
-function quote(path, value, digits, group = false) {
-  const en = value.toFixed(digits).replace('-', '');
+function quote(path, value, digits, group = false, section, unit) {
+  const en = value.toFixed(digits);
   const spell = (lang) =>
     group
       ? value.toLocaleString(lang, { useGrouping: 'always' })
@@ -107,11 +130,15 @@ function quote(path, value, digits, group = false) {
         : en;
   for (const [i, lang] of ['it', 'en'].entries())
     assert.ok(
-      text[path][i].replaceAll('{,}', ',').includes(spell(lang)),
-      `${path} · ${lang} · manca ${spell(lang)}`,
+      matches(text[path][i], spell(lang), section, unit?.[i]),
+      [path, lang, section, spell(lang), unit?.[i]].filter(Boolean).join(' · '),
     );
   quoted++;
 }
+quote('gpt', -0.5, 1, false, 'allenamento', [/^\$ in nat\b/, /^\$ in nats\b/]);
+quote('gpt', -0.5 / Math.LN2, 3, false, 'allenamento', [/^\$ in bit\b/, /^\$ in bits\b/]);
+quote('inferenza', Math.log2(19), 2, false, 'wald');
+quote('curiosita', 27, 0, false, 'ritorno', [/^\/230\$/, /^\/230\$/]);
 const near = (a, b, tolerance = 1e-9) => assert.ok(Math.abs(a - b) <= tolerance, `${a} ≠ ${b}`);
 
 // Capitolo «Dentro il Transformer».
@@ -121,8 +148,8 @@ const near = (a, b, tolerance = 1e-9) => assert.ok(Math.abs(a - b) <= tolerance,
   const a = weights[3],
     s = raw[3],
     o = result[3];
-  a.forEach((w) => q(w, 3));
-  o.forEach((x) => q(x, 3));
+  a.forEach((w) => q(w, 3, false, 'pendenze'));
+  o.forEach((x) => q(x, 3, false, 'pendenze'));
   const entropy = -sum(a.map((w) => w * Math.log(w))),
     mean = sum(a.map((w, j) => w * s[j]));
   near(entropy + mean, Math.log(sum(s.map(Math.exp))));
@@ -179,8 +206,9 @@ const near = (a, b, tolerance = 1e-9) => assert.ok(Math.abs(a - b) <= tolerance,
     0.5 +
     sum(range(30).map((k) => (-1) ** k / (2 ** k * factorial(k) * (2 * k + 1)))) /
       Math.sqrt(2 * Math.PI);
-  q(phi, 3);
-  q(1 - phi, 3);
+  q(phi, 3, false, 'blocco');
+  // GELU(−1) = −Φ(−1), non la sola probabilità della coda.
+  q(phi - 1, 3, false, 'blocco');
   // Condizionate incompatibili e conto delle letture.
   near((0.8 * 0.8) / (0.2 * 0.2), 16);
   q((0.6 * 0.6) / (0.4 * 0.4), 2);
@@ -944,8 +972,8 @@ const near = (a, b, tolerance = 1e-9) => assert.ok(Math.abs(a - b) <= tolerance,
   q(vote(3, 0.01), 6);
   q(1 - (1 - vote(3, 0.01)) ** 7, 4);
   q(100 * (1 - lost) ** 9, 1);
-  q(H(0.1), 3);
-  q(1 - H(0.1), 3);
+  q(H(0.1), 3, false, 'spia');
+  q(1 - H(0.1), 3, false, 'spia', [/^\$ bit\b/, /^\$ bits\b/]);
   q(7 / 11, 3);
   q(100 * (1 - (1 - H(0.1)) / (7 / 11)), 1);
   // Codici estratti a caso di cento cifre, con il raggio migliore.

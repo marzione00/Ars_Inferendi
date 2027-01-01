@@ -13,10 +13,10 @@ $$H(w_1, \ldots, w_n) \le n\, H(\bar{R}).$$ {#limite-ranghi}
 :::
 
 :::dimostrazione
-Il ricevitore dispone dello stesso predittore. Conoscendo $w_1, \ldots, w_{i-1}$ ricostruisce l’ordinamento usato dal mittente, vi legge al posto $r_i$ il simbolo $w_i$, e ripete l’operazione per il simbolo seguente. La corrispondenza fra testi e testi ridotti è dunque biunivoca, e le due sequenze hanno la stessa entropia. L’entropia di una sequenza non supera la somma delle entropie dei suoi termini, e per la concavità dell’entropia la media delle entropie dei singoli $r_i$ non supera l’entropia della distribuzione media $\bar{q}$.
+Con lo stesso predittore, il destinatario ricostruisce il testo dai ranghi come nel [gioco delle lettere](../compressione/#testo-ridotto). Abbiamo già dimostrato che l’entropia del testo non supera la somma delle entropie dei ranghi. Resta da sostituire i molti conteggi, uno per posizione, con un conteggio comune. Per la concavità dell’entropia, la media delle entropie dei singoli $r_i$ non supera l’entropia della distribuzione media $\bar{q}$. Moltiplicando per il numero di posizioni si ottiene la tesi.
 :::
 
-La (@limite-ranghi) è il risultato di cui Shannon si serviva: basta contare quante volte il lettore indovina al primo tentativo, quante al secondo e così via, e l’entropia di quelle frequenze è un limite superiore al contenuto della lingua per simbolo. Un predittore migliore concentra le frequenze sul primo posto e abbassa il limite. [MacKay (§ 6.1)]({{fonte:mackay}}) riporta l’esito della prova su una frase inglese di 36 caratteri, scelti fra ventisei lettere e lo spazio: 24 furono indovinati al primo tentativo, 6 al secondo, e i restanti 6 dopo un numero di tentativi compreso fra tre e diciassette. L’entropia di queste frequenze è 1,682 bit, contro i 4,755 di un alfabeto di ventisette simboli equiprobabili. Il valore è soltanto indicativo, perché le frequenze sono state stimate sulla stessa breve frase alla quale si applicano.
+Nella (@limite-ranghi) entrano le probabilità dei ranghi, che possiamo stimare contando i tentativi. [MacKay (§ 6.1)]({{fonte:mackay}}) riporta i risultati per una frase inglese di 36 caratteri, scelti fra ventisei lettere e lo spazio. Il lettore ne indovinò 24 al primo tentativo e 6 al secondo. Per gli altri 6 gli occorsero da tre a diciassette tentativi. Le frequenze osservate danno un’entropia di 1,682 bit, contro i 4,755 di ventisette simboli equiprobabili. Il primo numero descrive la prova. Una sola frase non garantisce un limite superiore per l’intera lingua.
 
 La dimostrazione impiega una sola ipotesi, l’identità dei due predittori, che è più impegnativa di quanto appaia. In una macchina che calcola con numeri arrotondati l’ordine delle operazioni può modificare l’ultima cifra di un punteggio, e uno scambio fra due voci quasi equiprobabili altera la ricostruzione da quel punto fino al termine del messaggio. I due apparecchi devono perciò condividere, oltre ai pesi, anche l’esatta successione dei calcoli.
 
@@ -67,7 +67,7 @@ $$L(\theta) = -\frac{1}{N} \sum_{c, w} N(c, w) \log_2 Q_\theta(w ∣ c).$$ {#per
 
 La probabilità che il modello assegna all’intero registro è il prodotto delle probabilità delle singole parole, e il suo logaritmo cambiato di segno e diviso per $N$ è la (@perdita-gpt). Rendere minima la perdita equivale a scegliere i pesi che rendono massima la probabilità dei dati, secondo il principio di [massima verosimiglianza](../inferenza/#limiti). La quantità $2^{L}$ si chiama perplessità, ed è il numero di voci equiprobabili che darebbero lo stesso costo ([Murphy I, § 6.1.5]({{fonte:murphy1}})). La somma contiene una posizione per ogni parola del testo, e nessuna risposta deve essere aggiunta a mano: è questo il significato di apprendimento auto-supervisionato.
 
-Il principio ammette una lettura geometrica. Fra le distribuzioni che il modello può rappresentare, quella di massima verosimiglianza è la più vicina alle frequenze osservate, se la distanza si misura con la divergenza di Kullback e Leibler ([Murphy I, § 4.2.2]({{fonte:murphy1}})). Per un modello linguistico l’enunciato vale contesto per contesto.
+La massima verosimiglianza sceglie, fra i modelli disponibili, quello che rende minima la divergenza dalle frequenze osservate, se il minimo esiste ([Murphy I, § 6.2.5]({{fonte:murphy1}})). In un modello linguistico ogni contesto contribuisce in proporzione alla sua frequenza.
 
 :::proposizione{#minimo-perdita} Minimo della perdita
 Posto $N(c) = \sum_w N(c, w)$ e $\hat{P}(w ∣ c) = N(c, w)/N(c)$, si ha
@@ -75,14 +75,14 @@ Posto $N(c) = \sum_w N(c, w)$ e $\hat{P}(w ∣ c) = N(c, w)/N(c)$, si ha
 $$L(\theta) &= \sum_c \frac{N(c)}{N} H(\hat{P}(\cdot ∣ c)) \\
 &+ \sum_c \frac{N(c)}{N} \KL(\hat{P}(\cdot ∣ c) \,\|\, Q_\theta(\cdot ∣ c))$$ {#scomposizione-perdita}
 
-La perdita è minima quando $Q_\theta(w ∣ c) = \hat{P}(w ∣ c)$ per ogni contesto presente nel registro.
+Il primo termine è un limite inferiore. Si raggiunge se e soltanto se $Q_\theta(w ∣ c) = \hat{P}(w ∣ c)$ per ogni parola e ogni contesto osservato.
 :::
 
 :::dimostrazione
 Si raccolgano nella (@perdita-gpt) i termini con lo stesso contesto. Per ciascuno la somma su $w$ è l’entropia incrociata fra $\hat{P}(\cdot ∣ c)$ e $Q_\theta(\cdot ∣ c)$, che si scompone in [entropia e divergenza](../informazione/#costo-risparmiare). L’entropia non dipende dai pesi, e la divergenza si annulla soltanto quando le due distribuzioni coincidono.
 :::
 
-Il risultato ha una conseguenza che merita attenzione. Per la (@scomposizione-perdita) il minimo è raggiunto dalla tabella delle frequenze, cioè dal [registro dei conteggi](../testo/#laboratorio) con il contesto più lungo possibile, che ricorda ogni frase e nulla sa dire di quelle nuove. Un modello con pesi sufficienti e un addestramento prolungato tende a quella tabella. La capacità di prevedere frasi mai lette non può dunque essere attribuita alla sola perdita: dipende dai vincoli della struttura, che obbliga contesti simili a condividere i medesimi pesi, e dal momento in cui si interrompono le correzioni.
+Se si può compilare una riga indipendente per ogni contesto, basta il [registro dei conteggi](../testo/#laboratorio) per raggiungere il limite della (@scomposizione-perdita). Nel piccolo GPT gli stessi pesi servono a più righe. Inoltre, con punteggi finiti, la softmax assegna una probabilità positiva anche alle parole mai osservate in quel contesto. La divergenza media può quindi tendere a zero senza annullarsi per alcuna scelta finita dei pesi. Per sapere come si comporta la rete con frasi nuove occorre provarla su frasi escluse dall’addestramento.
 
 Va notato infine che nella (@perdita-gpt) ogni contesto è formato da parole del registro, secondo il procedimento detto *teacher forcing*, nel quale il maestro impone alla macchina il passato corretto. Quando la macchina scrive, il contesto è formato dalle parole che essa stessa ha scelto, e un errore iniziale può condurla in situazioni che nessuna correzione ha mai riguardato ([Murphy I, § 15.2.4]({{fonte:murphy1}})).
 
@@ -140,6 +140,8 @@ $$\frac{\partial \ell}{\partial z_v} = q_v - y_v, \quad \frac{\partial \ell}{\pa
 La prima formula è quella del [segnale d’errore di una softmax](../generazione/#piu-due-simboli), in unità naturali. La seconda si ottiene dalla prima con la regola di derivazione delle funzioni composte, giacché per la (@uscita) $z_v = \mathbf{h} \cdot \mathbf{u}_v$.
 :::
 
+La (@errore) vale per il costo in nat. Per leggere le due derivate in bit si divide ciascuna per $\ln 2$. Se alla parola osservata la macchina assegnava probabilità $1/2$, la derivata rispetto al suo punteggio vale $-0{,}5$ in nat e circa $-0{,}721$ in bit.
+
 L’errore è la differenza fra la probabilità assegnata e quella che il registro richiede. Le sue componenti hanno somma nulla, e ciò che si sottrae ai punteggi delle voci assenti viene dato a quello della voce presente. La (@errore) mostra anche perché le correzioni diminuiscano man mano che la macchina impara: quando la parola osservata ha probabilità 0,97, la componente che la riguarda vale soltanto $-0{,}03$. È la stessa formula della regressione logistica con più classi ([Murphy I, § 10.3.2]({{fonte:murphy1}})), della quale l’ultimo strato di un modello linguistico è un esempio con tante classi quante sono le voci. L’errore si propaga poi all’indietro attraverso i blocchi con il procedimento descritto nel capitolo sui [neuroni](../generazione/#errore).
 
 ### Il costo di una macchina non istruita
@@ -171,7 +173,7 @@ perché il minimo non supera alcuno dei suoi argomenti. Il valore osservato nel 
 
 ### Dal segmento alle cifre
 
-La [divisione del segmento](../compressione/#intervallo) fu introdotta per una sorgente con due simboli e probabilità costanti. Nulla nel procedimento richiede che le probabilità siano le stesse a ogni passo, e si può quindi impiegare il modello, che le ricalcola dopo ogni parola. MacKay ne fa la caratteristica principale del metodo, nel quale il compito di prevedere resta separato da quello di scrivere le cifre ([§ 6.2]({{fonte:mackay}}); [Polyanskiy e Wu, § 13.1]({{fonte:polyanskiyWu}})). Si ordinino le $V$ voci e, letto il contesto $c$, si ponga
+La [divisione del segmento](../compressione/#codifica-aritmetica) ammette già previsioni che cambiano dopo ogni cifra. Il piccolo GPT le ricalcola dopo ogni parola. Il predittore stabilisce quanto spazio riservare a ogni voce, il codificatore scrive le cifre che individuano il segmento scelto ([MacKay, § 6.2]({{fonte:mackay}}), [Polyanskiy e Wu, § 13.1]({{fonte:polyanskiyWu}})). Si ordinino le $V$ voci e, letto il contesto $c$, si ponga
 
 $$F(w ∣ c) = \sum_{v < w} Q(v ∣ c).$$ {#cumulata}
 
@@ -228,7 +230,7 @@ $$q_w^{(T)} = \frac{e^{z_w / T}}{\sum_v e^{z_v / T}}.$$ {#con-temperatura}
 Il filtro top-k conserva le $k$ voci più probabili, il filtro top-p il più piccolo insieme di voci, prese in ordine di probabilità, la cui somma raggiunga $p$. In entrambi i casi le probabilità rimaste si dividono per la loro somma.
 :::
 
-Per $T$ che tende a zero la (@con-temperatura) si concentra sulla voce di punteggio massimo, per $T$ che cresce senza limite tende alla distribuzione uniforme. Fra i due estremi l’incertezza varia in un solo verso.
+Quando $T$ tende a zero, la (@con-temperatura) ripartisce la probabilità in parti uguali fra le voci di punteggio massimo. Quando $T$ cresce senza limite, tutte le voci diventano equiprobabili.
 
 :::proposizione{#entropia-temperatura} L’entropia cresce con la temperatura
 Sia $H(T)$ l’entropia in unità naturali di $q^{(T)}$. Indicata con $\Var_T(z)$ la varianza dei punteggi rispetto alla medesima distribuzione, si ha
@@ -240,7 +242,7 @@ $$\frac{dH}{dT} = \frac{\Var_T(z)}{T^3} \ge 0.$$ {#pendenza-entropia}
 Si ponga $\beta = 1/T$ e $Z(\beta) = \sum_v e^{\beta z_v}$. Dalla definizione di entropia si ricava $H = \ln Z - \beta\, \mathbb{E}[z]$. La derivata di $\ln Z$ rispetto a $\beta$ è $\mathbb{E}[z]$, e quella di $\mathbb{E}[z]$ è la varianza, perciò $dH/d\beta = -\beta \Var_T(z)$. Moltiplicando per $d\beta/dT = -1/T^2$ si ottiene la tesi.
 :::
 
-In termodinamica la capacità termica di un sistema in equilibrio è la varianza dell’energia divisa per il quadrato della temperatura ([MacKay, § 31.1]({{fonte:mackay}})), e il rapporto fra la capacità termica e la temperatura è la pendenza dell’entropia. La (@pendenza-entropia) riproduce questa relazione, con i punteggi cambiati di segno al posto delle energie, e giustifica il nome del parametro. Dopo «il cane» l’entropia della parola seguente è 2,942 bit; con $T = 0{,}5$ scende a 2,211 e con $T = 2$ sale a 3,902. Se le trentasei frasi fossero equiprobabili varrebbe 2,725.
+Nell’insieme canonico, a livelli energetici fissi, la capacità termica è $C = \Var(E)/(k_B T^2)$ ([MacKay, p. 401]({{fonte:mackay}}), formula $31.11$). La derivata dell’entropia fisica rispetto alla temperatura è $C/T$. La (@pendenza-entropia) riproduce questa relazione, con i punteggi cambiati di segno al posto delle energie, e giustifica il nome del parametro. Dopo «il cane» l’entropia della parola seguente è 2,942 bit; con $T = 0{,}5$ scende a 2,211 e con $T = 2$ sale a 3,902. Se le trentasei frasi fossero equiprobabili varrebbe 2,725.
 
 I due filtri sono il condizionamento a un insieme $S$ di voci. Fra tutte le distribuzioni concentrate su $S$ quella che si ottiene dividendo per la somma è la più vicina al modello, nel senso preciso che segue.
 

@@ -4,7 +4,7 @@
       <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; Chapter 08</p>
       <h1>A hidden<br><em>chain</em></h1>
       <p class="ask">The annals of Mneme · Ten days without a diary</p>
-      <p class="lead">Of ten days at Vesper-3 the tape of the relay was left, and the weather diary was missing. The tape said when the instrument had tripped. When it had rained had to be reconstructed.</p>
+      <p class="lead">At Vesper-3 ten days of relay tape had survived. The weather diary had gone missing. The tape told the keepers when the relay had tripped. They still had to work out on which days it had rained.</p>
       <div class="tools"><a class="button primary" href="#lettura">Start reading</a><a class="button" href="#teoria">The theory in brief</a><a class="button" href="#avanti">Go to the lab</a></div>
     </div>
     <figure class="clima">
@@ -50,12 +50,12 @@
         <p>The <a href="../inferenza/#condizione">relay</a> of Vesper-3 gives a signal three times out of ten in rain, once out of ten in dry weather. For the first bulletins the <a href="../informazione/#mneme">days had been taken as independent</a>. The weather, however, has a constancy of its own. After a dry day it rains one time in ten, after a day of rain seven in ten. In the long run it still rains one day in four.</p>
         {{figura:nascosti}}
         <p>Of the period in question the tape 0010111000 was left. The relay had tripped on the third day, the fifth, the sixth and the seventh. The director of the testing office asked three questions. How credible was that tape? What was the weather on each day? And had the probabilities been unknown, could they have been drawn from the tape?</p>
-        <p>They are, in the same order, the three problems that Rabiner takes up from Ferguson. The first question could be answered by listing all the successions of rain and dry weather. In ten days there are 1,024. In a hundred their number would have thirty-one digits.</p>
+        <p>They are, in the same order, the three problems that Rabiner takes up from Ferguson. The first question could be answered by listing all the sequences of rain and dry weather. In ten days there are 1,024. In a hundred their number would have thirty-one digits.</p>
         {{trattazione:nastro}}
       </section>
       <section id="avanti">
         <h2>The forward table</h2>
-        <p>The successions are many, the states only two. All the stories that reach rain on the evening of the fourth day have the same future, and their probabilities can be added at once. A table with two numbers a day is enough.</p>
+        <p>The sequences are many, the states only two. All the stories that reach rain on the evening of the fourth day have the same future, and their probabilities can be added at once. A table with two numbers a day is enough.</p>
         {{figura:traliccio}}
         <p>Every number is obtained from the two before it. Each is multiplied by the probability of the passage, the two are added, and the sum is multiplied by the probability of the mark that was read.</p>
         <div class="formula-box"><div class="eq"><button type="button" data-term="Probability of the marks read up to day t together with the state j on that day.">aₜ(j)</button> = <button type="button" data-term="Probability of the mark of day t, if the state is j.">P(oₜ ∣ j)</button> Σᵢ aₜ₋₁(i) <button type="button" data-term="Probability of passing from state i to state j.">P(j ∣ i)</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
@@ -90,7 +90,7 @@
       </section>
       <section id="cammino">
         <h2>The most probable story</h2>
-        <p>The director wanted a diary, that is, a single succession of ten days. The clerk proposed to write for each day the most probable state. The result was rain from the third day to the seventh. Then he sought among the 1,024 stories the most probable one, and found ten dry days.</p>
+        <p>The director wanted a diary, that is, a single sequence of ten days. The clerk proposed to write for each day the most probable state. The result was rain from the third day to the seventh. Then he sought among the 1,024 stories the most probable one, and found ten dry days.</p>
         {{figura:storie}}
         <p>Both calculations were right. The dry story has a probability of 5.6%, and no other equals it. The stories with some days of rain are however very many and differ by little, one beginning on the second day, another on the third, another ending on the seventh. Each is worth less than the first, and together they are worth more than 94%. On average the days of rain are 5.2.</p>
         {{figura:conteggio}}

@@ -39,7 +39,7 @@ Nor can a rule predict everything. The altered digits out of one hundred fluctua
 ### The loss decides what is predicted
 
 :::teorema{#media-condizionata} The target of squares
-Among all functions $f$, the one that makes $\mathbb{E}\left[(y - f(x))^2\right]$ smallest is the conditional mean $m(x) = \mathbb{E}[y ∣ x]$, and for every other
+If the response has finite second moment, among all square-integrable predictors $f$, the one that makes $\mathbb{E}\left[(y - f(x))^2\right]$ smallest is the conditional mean $m(x) = \mathbb{E}[y ∣ x]$, and for every other
 
 $$\mathbb{E}\left[(y - f(x))^2\right] = \mathbb{E}\left[(y - m(x))^2\right] + \mathbb{E}\left[(m(x) - f(x))^2\right].$$ {#rumore-errore}
 :::
@@ -51,14 +51,14 @@ Write $y - f = (y - m) + (m - f)$ and expand the square. With $x$ fixed, the sec
 The first term of (@rumore-errore) is the fluctuation of the measurements around their mean, and no rule that reads only $x$ can reduce it. The second measures how far the rule departs from the best one, and is the only part on which training can act.
 
 :::proposizione{#quantile-perdita} Different penalties in the two directions
-If a prediction that is too low costs $a$ for every unit of deviation and one that is too high $b$, the best prediction is the value exceeded with probability $b/(a + b)$.
+Suppose underprediction costs $a > 0$ per unit and overprediction costs $b > 0$. If the response $y$ has finite absolute first moment, any forecast $c$ satisfying $P(y < c) \le a/(a+b) \le P(y \le c)$ is optimal.
 :::
 
 :::dimostrazione
-When the prediction $c$ is increased a little the cost decreases by $a$ when the true value is greater, increases by $b$ when it is smaller. The mean effect is zero when $a\, P(y > c) = b\, P(y < c)$, that is $P(y > c) = b/(a + b)$.
+The expected loss is convex. Its left derivative at $c$ is $(a+b)P(y < c)-a$ and its right derivative is $(a+b)P(y \le c)-a$. The difference comes from exact predictions. At a minimum the left derivative is nonpositive and the right derivative nonnegative, giving the two inequalities.
 :::
 
-With $a = b$ one has the absolute value of the deviation, and the best prediction is the median. For a siren, if silence costs nine times as much as sounding in vain, the threshold must be exceeded one time in ten.
+With $a = b$ we obtain the median. If the response has no mass at $c$, the probability of exceeding the forecast is $b/(a+b)$. When underprediction costs nine times as much as overprediction, that probability is one tenth ([Murphy II, § 14.3.2.1]({{fonte:murphy2}})).
 
 :::esempio{#scarti-presi-senza} The deviations taken without a sign
 For the four evenings the sum of the absolute values is $|2w - 6| + |4w - 8| + |3w - 5| + |w - 3|$, a broken line with its minimum at $w = 2$, where it is 4. If on the fourth evening a clerk transcribes 30 in place of 3, with the absolute values the best weight remains 2. With the squares it passes from 2.067 to 2.967, because a deviation ten times as great weighs a hundred times as much. Legendre knew the danger and advised removing the equations whose error appeared too great.
@@ -111,10 +111,10 @@ and the loss decreases for every $0 < \eta < 2/M$, as long as the gradient is no
 :::
 
 :::dimostrazione
-Along the displacement $d = -\eta \nabla L(w)$ the loss varies by the integral of $\nabla L(w + s d) \cdot d$ for $s$ from zero to one. The integrand differs from $\nabla L(w) \cdot d$ by at most $M s |d|^2$, hence the variation does not exceed $\nabla L(w) \cdot d + M |d|^2/2$. On substituting $d$ one has (@diminuzione-passo).
+Along the displacement $d = -\eta \nabla L(w)$ the loss varies by the integral of $\nabla L(w + s d) \cdot d$ for $s$ from zero to one. The integrand differs from $\nabla L(w) \cdot d$ by at most $M s |d|^2$, hence the variation does not exceed $\nabla L(w) \cdot d + M |d|^2/2$. Substituting $d$ gives (@diminuzione-passo).
 :::
 
-The best guarantee is had with $\eta = 1/M$, when the loss decreases by at least $|\nabla L|^2/(2M)$. The theorem does not require the loss to be convex, and holds for the networks of the following chapters, where however $M$ is unknown and the rate is found by trial ([Murphy I, § 8.2.2]({{fonte:murphy1}})).
+The strongest guarantee comes from $\eta = 1/M$, when the loss decreases by at least $|\nabla L|^2/(2M)$. The theorem does not require the loss to be convex, and holds for the networks of the following chapters, where however $M$ is unknown and the rate is found by trial ([Murphy I, § 8.2.2]({{fonte:murphy1}})).
 
 :::esempio{#lunghezza-passo} The length of the step
 For a single evening the loss is a parabola with $M = x^2$, and the calculation can be done in full. Substituting the new weight in the prediction one finds $w' x - y = (1 - \eta x^2)(w x - y)$. The deviation decreases if $0 < \eta < 2/x^2$. With wind of force 4 the limit is 0.125. A rate of 0.2, harmless on evenings of force 1, would multiply by $-2.2$ the deviation of an evening of force 4.
@@ -178,7 +178,7 @@ A poor family is always mistaken in the same way, a rich one chases the data and
 
 ### Cross-validation
 
-When the measurements are few one can exclude one at a time, estimate the parameters with the others and add up the squares of the errors on the excluded ones ([Murphy I, § 4.5.5]({{fonte:murphy1}})). For the four evenings one obtains 8.84 with one parameter, 9.43 with two and 142.2 with three. With four parameters three evenings are not enough to determine the curve. The trial does not confirm the advantage of the second line, which on the evenings used seemed clear, and condemns the curves without hesitation. The fifth and sixth evening on the other hand proved the line with two parameters right. Four measurements are too few to decide between the first two rules, and whoever has information of another origin, like the lookout who knew the calm evenings, does well to use it.
+Set one evening aside, fit the parameters on the other three and measure the error on the evening left out. Repeat for each evening and add the squared errors. The totals are 8.84 with one parameter, 9.43 with two and 142.2 with three ([Murphy I, § 4.5.5]({{fonte:murphy1}})). Three evenings cannot determine a curve with four parameters. The curve with three parameters fares poorly on this test. The choice between the two lines remains uncertain. The first has a slight advantage in cross-validation, while the second predicts the fifth and sixth evenings better. Knowing how the line behaves on calm evenings would help us choose.
 
 :::esempio{#oscilla-sera} How much an evening fluctuates
 For one hundred independent digits with probability $p$ of inversion the typical deviation of the count is $\sqrt{100\, p (1 - p)}$. With $p = 0.055$ it is about 2.28 digits. By [@scarto-atteso] the line with two parameters suggests $\sigma^2 \approx 3.2/2 = 1.6$, that is 1.26 digits. Four fortunate evenings may give the impression of a rule more precise than the line allows. To halve the relative fluctuation one must send four hundred zeros in place of one hundred.
@@ -216,7 +216,7 @@ $$\frac{dL}{dz} = \frac{q - p}{\ln 2}, \quad \frac{d^2 L}{dz^2} = \frac{q (1 - q
 From (@costo-previsione) the derivative with respect to $q$ is $(q - p)/(q (1 - q) \ln 2)$, and the derivative of the sigmoid is $q (1 - q)$. The product simplifies. Differentiating again with respect to $z$ one obtains the second formula.
 :::
 
-The second derivative is positive, hence the cost is a convex function of $z$, and the descent leads to the only minimum. It does not exceed $1/(4 \ln 2) \approx 0.361$, and by [@discesa-garantita] every rate smaller than $8 \ln 2 \approx 5.55$ reduces the cost at every step. Starting from $z = 0$ the gradient for $p = 0.8$ is about $-0.433$, and with the step of 1.7 used in the laboratory one arrives at $z \approx 0.736$, that is, at a confidence of 67.6%.
+The second derivative is positive for every finite value of $z$. If $0 < p < 1$ there is a unique minimum, at $q = p$. If all the cards survived or all were lost, the cost approaches zero as the score goes further and further in one direction or the other. The second derivative never exceeds $1/(4 \ln 2) \approx 0.361$. By [@discesa-garantita], a positive learning rate below $8 \ln 2 \approx 5.55$ reduces the cost at every step as long as the gradient is nonzero. Starting at $z = 0$ with $p = 0.8$, we find a gradient of about $-0.433$. The laboratory step of 1.7 takes us to $z \approx 0.736$, a confidence of 67.6%.
 
 The simplification depends on having coupled the sigmoid with the logarithmic cost. If the square of the deviation were used, the derivative with respect to $z$ would contain the factor $q (1 - q)$, and whoever declared 99.9% and was wrong would receive an almost zero correction. With (@derivate-fiducia) the correction is greatest precisely when the error is great.
 
@@ -273,7 +273,7 @@ $$f(e) = \frac{1}{\sigma \sqrt{2\pi}}\, e^{-e^2/(2\sigma^2)}.$$ {#campana-gauss}
 :::
 
 :::dimostrazione
-Let $\psi$ be the derivative of $\ln f$. The most probable value $m$ satisfies $\sum_i \psi(x_i - m) = 0$, and by hypothesis this occurs every time that $\sum_i (x_i - m) = 0$. By symmetry $\psi$ is odd. With three observations of deviations $u$, $v$ and $-(u + v)$ one has $\psi(u) + \psi(v) = \psi(u + v)$ for every $u$ and $v$. A continuous function with this property is proportional to its argument, $\psi(e) = -e/\sigma^2$, where the sign is negative so that $f$ may have a finite integral. On integrating one finds (@campana-gauss).
+Let $\psi$ be the derivative of $\ln f$. The most probable value $m$ satisfies $\sum_i \psi(x_i - m) = 0$, and by hypothesis this occurs every time that $\sum_i (x_i - m) = 0$. By symmetry $\psi$ is odd. With three observations of deviations $u$, $v$ and $-(u + v)$ we have $\psi(u) + \psi(v) = \psi(u + v)$ for every $u$ and $v$. A continuous function with this property is proportional to its argument, $\psi(e) = -e/\sigma^2$, where the sign is negative so that $f$ may have a finite integral. On integrating one finds (@campana-gauss).
 :::
 
 Gauss’s argument starts from what astronomers already did and derives from it the hypothesis on the errors that justifies it. The connection with squares is immediate.

@@ -15,6 +15,9 @@ export const links = Object.freeze({
   good1953: 'https://www.ling.upenn.edu/courses/cogs502/GoodTuring1953.pdf',
   goodturing2021: 'https://publications.mfo.de/handle/mfo/3875',
   rosenblatt1958: 'https://homepages.math.uic.edu/~lreyzin/papers/rosenblatt58.pdf',
+  spoglio:
+    'https://github.com/marzione00/Ars_Inferendi/tree/45b62e8922dc036a3f2434cae545b5ecdc624ca6/content/chapters',
+  stanza2012: 'https://doi.org/10.3389/fpsyg.2012.00130',
   markone1960: 'https://apps.dtic.mil/sti/tr/pdf/AD0236965.pdf',
   oeisSoglie: 'https://oeis.org/A000609',
   pearson1894: 'https://archive.org/details/philtrans02543681',

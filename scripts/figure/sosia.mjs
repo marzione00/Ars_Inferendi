@@ -61,7 +61,7 @@ function doubles() {
     label(549, 40, 'il cane del vicino…', green, 16) +
     arrow(256, 112, 466, 112, ice, 3) +
     label(360, 98, '01101001110', ice, 18) +
-    label(360, 142, '11 bit', paper, 18)
+    label(360, 142, t('11 bit', '11 bits'), paper, 18)
   );
 }
 const copperless = dim;

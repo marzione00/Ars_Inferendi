@@ -4,7 +4,7 @@
       <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; <a href="../#quaderni">Notebooks</a> &nbsp; / &nbsp; 04</p>
       <h1>Learning<br><em>to generate</em></h1>
       <p class="ask">Notebooks of Mneme · The cards never written</p>
-      <p class="lead">To train the new clerks credible cards were needed that no station had ever sent. The clerk wrote a few, and the oldest keeper recognised them all.</p>
+      <p class="lead">The new clerks were to practise on cards that looked as though a station had sent them, though no station ever had. The clerk wrote a few. The oldest keeper spotted every one.</p>
       <div class="tools"><a class="button primary" href="#lettura">Start reading</a><a class="button" href="#gan">Open the lab</a></div>
     </div>
     <figure class="clima">
@@ -109,14 +109,14 @@
         <h2>The price of a code</h2>
         <p>How wide must the bell be? A narrow one rebuilds better and departs further from the reference. The clerk took the simplest case, in which the rebuilding is a multiplication followed by a little noise, and did the calculation for a single card.</p>
         {{figura:larghezza}}
-        <p>The sum of the two costs is least when the variance of the code is 0.1, the same as that of the noise. At that point stating the code of the card costs 2.47 bits, and 1.66 on average over all the cards. It is the quantity of information that passes through the bottleneck. Whoever wanted sharper reconstructions would have to pay more for them.</p>
+        <p>In the clerk’s Gaussian model the two costs add up to a minimum at a code variance of 0.1. The divergence from the reference Gaussian is 2.47 bits for the card in the figure and 1.66 bits on average. Here the average equals mutual information because averaging the conditional code distributions over cards drawn from the model recovers the reference distribution.</p>
         <details data-depth="2" open><summary>The average cost</summary>
-          <p>The cards have variance one, and x = √0.9 z + noise of variance 0.1. The best code has centre √0.9 x and variance 0.1. On average μ² is 0.9, and</p>
+          <p>Draw z and the noise independently from zero-mean Gaussians with variances one and 0.1 respectively. Then x = √0.9 z + noise has unit variance. Given x, the code has mean μ = √0.9 x and variance 0.1. The average of μ² is 0.9, giving</p>
           <div class="eq">[0.9 + 0.1 − 1 − ln 0.1] / (2 ln 2) = ½ log₂ 10 ≈ 1.661</div>
           <p>It is the <a href="../comunicazione/#capacita">mutual information</a> between card and code, the same formula met with the <a href="../proiezioni/#cifre">tides</a>.</p>
         </details>
         <details data-depth="3"><summary>The lower bound</summary>
-          <p>The model gives the card the probability p(x) = ∑ p(z) p(x ∣ z), summed over all the codes and usually impossible to calculate. For any bell q(z ∣ x) one has</p>
+          <p>With the continuous code used here, integrating over all codes gives the density of the card, p(x) = ∫ p(z) p(x ∣ z) dz. For discrete codes the integral becomes a sum. In more complex models this calculation is often intractable. For a Gaussian density q(z ∣ x), taking expectations under this density gives</p>
           <div class="eq">−log₂ p(x) = E[−log₂ p(x ∣ z)] + KL(q(z ∣ x) ∥ p(z)) − KL(q(z ∣ x) ∥ p(z ∣ x))</div>
           <p>The last term is subtracted and is positive or zero. The first two are therefore an upper bound on the cost of the card, and by making it smallest the two parts are trained together. With the sign changed the sum is known as the ELBO. MacKay presents the same principle as variational free energy (<a href="{{fonte:mackay}}">MacKay, § 33.1</a>). If the second part of the network is so able that it can do without the code, the minimum is reached with all the bells equal to the reference, and the code no longer says anything (<a href="{{fonte:murphy2}}">Murphy, II, § 21.4</a>).</p>
         </details>

@@ -13,10 +13,10 @@ Let there exist a vector $\mathbf{u}$ of length one and a number $\gamma > 0$ su
 :::
 
 :::dimostrazione
-After $k$ corrections one has $\mathbf{w} \cdot \mathbf{u} \ge k\gamma$, because every correction increases the product by $y\, \mathbf{x} \cdot \mathbf{u} \ge \gamma$. On the other hand $|\mathbf{w} + y\mathbf{x}|^2 = |\mathbf{w}|^2 + 2y\, \mathbf{w} \cdot \mathbf{x} + |\mathbf{x}|^2$, and the middle term is not positive, since the answer was wrong. The square of the length therefore increases by at most $R^2$ each time, and after $k$ corrections $|\mathbf{w}| \le R\sqrt{k}$. The scalar product with a vector of length one does not exceed the length, so that $k\gamma \le R\sqrt{k}$, that is $k \le R^2/\gamma^2$.
+After $k$ corrections we have $\mathbf{w} \cdot \mathbf{u} \ge k\gamma$, because every correction increases the product by $y\, \mathbf{x} \cdot \mathbf{u} \ge \gamma$. On the other hand $|\mathbf{w} + y\mathbf{x}|^2 = |\mathbf{w}|^2 + 2y\, \mathbf{w} \cdot \mathbf{x} + |\mathbf{x}|^2$, and the middle term is not positive, since the answer was wrong. The square of the length therefore increases by at most $R^2$ each time, and after $k$ corrections $|\mathbf{w}| \le R\sqrt{k}$. The scalar product with a vector of length one does not exceed the length, so that $k\gamma \le R\sqrt{k}$, that is $k \le R^2/\gamma^2$.
 :::
 
-For the rule “at least one high measurement” one has $R^2 = 3$ and the best margin is $\gamma = 1/3$, obtained with $\mathbf{u} = (2, 2, -1)/3$. The theorem ensures that the corrections do not exceed 27, and the workshop counted five. If the cards are not separable the hypothesis fails, and with it the conclusion: the rule (@regola-percettrone) goes on correcting for ever, passing again and again through a finite number of settings, as happened with the rule of Nereide-7. The difference between the two behaviours does not however allow the second case to be recognised in advance, because 27 corrections and a million are both compatible with a very small margin ([Murphy I, § 10.2.5]({{fonte:murphy1}})).
+For the rule “at least one high measurement” we have $R^2 = 3$ and the best margin is $\gamma = 1/3$, obtained with $\mathbf{u} = (2, 2, -1)/3$. The theorem ensures that the corrections do not exceed 27, and the workshop counted five. If the cards are not separable the hypothesis fails, and with it the conclusion: the rule (@regola-percettrone) goes on correcting for ever, passing again and again through a finite number of settings, as happened with the rule of Nereide-7. The difference between the two behaviours does not however allow the second case to be recognised in advance, because 27 corrections and a million are both compatible with a very small margin ([Murphy I, § 10.2.5]({{fonte:murphy1}})).
 
 # laboratorio
 
@@ -29,7 +29,7 @@ $$\frac{L(w + \varepsilon) - L(w - \varepsilon)}{2\varepsilon} = L'(w) + \frac{\
 :::
 
 :::dimostrazione
-Expand $L(w \pm \varepsilon)$ by Taylor’s formula. In the difference the terms with even powers of $\varepsilon$ cancel, those with odd powers double. Dividing by $2\varepsilon$ one has the thesis.
+Expand $L(w \pm \varepsilon)$ by Taylor’s formula. In the difference the terms with even powers of $\varepsilon$ cancel, those with odd powers double. Dividing by $2\varepsilon$ gives the result.
 :::
 
 For a parabola the third derivative is zero, and (@sviluppo-centrato) is exact at every distance. In general it is convenient to bring the two readings close together, but the numbers of a machine are rounded with a relative error $\nu$, and the difference of two almost equal values is increasingly affected by it. The overall error is of the order of $\varepsilon^2 |L'''|/6 + \nu |L|/\varepsilon$, smallest for $\varepsilon$ proportional to the cube root of $\nu$. With the usual numbers of sixteen decimal digits the best distance is around one hundred-thousandth, and the slope is obtained with about ten exact digits.
@@ -47,10 +47,10 @@ No choice of $a$, $b$ and $c$ makes the score $s(x, y) = ax + by + c$ non-negati
 :::
 
 :::dimostrazione
-One has $s(1, 0) + s(0, 1) = a + b + 2c = s(0, 0) + s(1, 1)$. The first sum ought to be non-negative, the second negative.
+We have $s(1, 0) + s(0, 1) = a + b + 2c = s(0, 0) + s(1, 1)$. The first sum ought to be non-negative, the second negative.
 :::
 
-The case of the four cards is the first of a succession that can be computed in full. Consider $N$ cards described by $K$ numbers, arranged in general position, that is, in such a way that every group of $K$ is formed of independent vectors, and count the tables of answers that a neuron with $K$ weights can produce.
+The case of the four cards is the first of a sequence that can be computed in full. Consider $N$ cards described by $K$ numbers, arranged in general position, that is, in such a way that every group of $K$ is formed of independent vectors, and count the tables of answers that a neuron with $K$ weights can produce.
 
 :::teorema{#schede-ricordare-retta} Tables that a neuron can produce
 The number of tables that can be produced on $N$ points in general position with $K$ weights is
@@ -66,12 +66,12 @@ $$T(N, K) = T(N - 1, K) + T(N - 1, K - 1).$$
 With $T(1, K) = 2$ and $T(N, 1) = 2$ the formula (@conteggio-cover) satisfies the same conditions, by the rule of Pascal’s triangle, and coincides with the solution.
 :::
 
-The argument is that of [MacKay (§ 40.3)]({{fonte:mackay}}). With two measurements and the constant one has $K = 3$, and (@conteggio-cover) becomes $2[1 + (N - 1) + (N - 1)(N - 2)/2]$.
+The argument is that of [MacKay (§ 40.3)]({{fonte:mackay}}). With two measurements and the constant we have $K = 3$, and (@conteggio-cover) becomes $2[1 + (N - 1) + (N - 1)(N - 2)/2]$.
 
 <div class="sheet"><table><thead><tr><th scope="col">Cards</th><th scope="col">Tables obtainable</th><th scope="col">All tables</th><th scope="col">Share</th></tr></thead><tbody><tr><th scope="row">3</th><td>8</td><td>8</td><td>1</td></tr><tr><th scope="row">4</th><td>14</td><td>16</td><td>0.875</td></tr><tr><th scope="row">5</th><td>22</td><td>32</td><td>0.6875</td></tr><tr><th scope="row">6</th><td>32</td><td>64</td><td>0.5</td></tr></tbody></table></div>
 
 :::proposizione{#capacita-neurone} Two cards per weight
-One has $T(N, K) = 2^N$ for $N \le K$, and $T(2K, K) = 2^{2K}/2$.
+We have $T(N, K) = 2^N$ for $N \le K$, and $T(2K, K) = 2^{2K}/2$.
 :::
 
 :::dimostrazione
@@ -85,11 +85,11 @@ A neuron remembers any table up to $K$ cards, and remembers half of them when th
 ### What a layer adds
 
 :::proposizione{#aggiungere-stadi-senza} Composition of affine transformations
-If $\mathbf{h} = \mathbf{x} A + \mathbf{b}$ and $\mathbf{z} = \mathbf{h} B + \mathbf{d}$, one has $\mathbf{z} = \mathbf{x}(AB) + (\mathbf{b}B + \mathbf{d})$, which is again an affine transformation.
+If $\mathbf{h} = \mathbf{x} A + \mathbf{b}$ and $\mathbf{z} = \mathbf{h} B + \mathbf{d}$, we have $\mathbf{z} = \mathbf{x}(AB) + (\mathbf{b}B + \mathbf{d})$, which is again an affine transformation.
 :::
 
 :::dimostrazione
-Substituting the first expression in the second one has $(\mathbf{x} A + \mathbf{b}) B + \mathbf{d}$. The product of tables is distributive with respect to addition and associative, and the terms that do not contain $\mathbf{x}$ are gathered into a single vector.
+Substituting the first expression in the second we have $(\mathbf{x} A + \mathbf{b}) B + \mathbf{d}$. The product of tables is distributive with respect to addition and associative, and the terms that do not contain $\mathbf{x}$ are gathered into a single vector.
 :::
 
 To obtain something new one must interpose an operation that is not affine. With the ReLU, or with the threshold of the lamp, a single intermediate layer is enough to produce every table.
@@ -146,7 +146,7 @@ The saving has a price. Seventy-five numbers cannot describe an arbitrary choice
 
 ### The noise of a sample
 
-Let the loss be a mean over many examples, and let its gradient be estimated by that of a group of $B$ examples drawn at random. The estimate is correct on average, and its variance is inversely proportional to $B$. Doubling the group doubles the work and halves the variance, and the typical error is reduced only by a factor $\sqrt{2}$. It is therefore convenient to take many imprecise steps, as long as the noise does not become the dominant factor. The following proposition says when this happens.
+Let the loss be a mean over many examples, and let its gradient be estimated by that of a group of $B$ examples sampled independently with replacement. The estimate is correct on average, and its variance is inversely proportional to $B$. Doubling the group doubles the work and halves the variance, and the typical error is reduced only by a factor $\sqrt{2}$. It is therefore convenient to take many imprecise steps, as long as the noise does not become the dominant factor. The following proposition says when this happens.
 
 :::proposizione{#regime-sgd} Descent with noise
 Let $\frac{1}{2} h (w - w^{*})^2$ be minimised with steps $w \leftarrow w - \eta\,(h (w - w^{*}) + \xi)$, where $\xi$ is at every step an independent noise with zero mean and variance $s^2/B$. If $0 < \eta h < 2$, the mean value of $(w - w^{*})^2$ tends to
@@ -155,7 +155,7 @@ $$\frac{\eta\, s^2}{B\, h\, (2 - \eta h)}.$$ {#rumore-residuo}
 :::
 
 :::dimostrazione
-Setting $e = w - w^{*}$, the step is $e \leftarrow (1 - \eta h) e - \eta \xi$. The noise is independent of $e$ and has zero mean, and the mean square $m$ follows the law $m \leftarrow (1 - \eta h)^2 m + \eta^2 s^2/B$. Since $|1 - \eta h| < 1$ the succession converges to the point at which $m\,(1 - (1 - \eta h)^2) = \eta^2 s^2/B$, that is $m\, \eta h (2 - \eta h) = \eta^2 s^2 / B$.
+Setting $e = w - w^{*}$, the step is $e \leftarrow (1 - \eta h) e - \eta \xi$. The noise is independent of $e$ and has zero mean, and the mean square $m$ follows the law $m \leftarrow (1 - \eta h)^2 m + \eta^2 s^2/B$. Since $|1 - \eta h| < 1$ the sequence converges to the point at which $m\,(1 - (1 - \eta h)^2) = \eta^2 s^2/B$, that is $m\, \eta h (2 - \eta h) = \eta^2 s^2 / B$.
 :::
 
 With a fixed rate the machine does not stop at the minimum and oscillates around it, with an amplitude that by (@rumore-residuo) is roughly proportional to the ratio $\eta/B$. From this come the two most common practices, reducing the rate in the course of training or enlarging the group. The rate must decrease enough to extinguish the noise, and slowly enough for the sum of the steps to remain unlimited and the minimum to be reachable from any starting point ([Murphy I, § 8.4.3]({{fonte:murphy1}})).

@@ -4,7 +4,7 @@
       <p class="eyebrow"><a href="../#libro">Ars Inferendi</a> &nbsp; / &nbsp; <a href="../#quaderni">Notebooks</a> &nbsp; / &nbsp; 01</p>
       <h1>Margins, forests<br><em>and corrections</em></h1>
       <p class="ask">Notebooks of Mneme · The two disputed cards</p>
-      <p class="lead">The tree with three questions had not misjudged a single card of the first bundle, and in the second had misjudged two. The clerk wished to know whether a rule could be made more prudent.</p>
+      <p class="lead">With three questions the tree had judged every card in the first bundle correctly. In the second it had made two mistakes. The clerk wanted to know whether a rule could be made more cautious.</p>
       <div class="tools"><a class="button primary" href="#lettura">Start reading</a><a class="button" href="#svm">Open the lab</a></div>
     </div>
     <figure class="clima">
@@ -80,7 +80,7 @@
         <h2>One more measure</h2>
         <p>On some cards the keepers had also marked the temperature. With two measures every card is a point on the sheet, the threshold becomes a line and the margin an empty strip on either side. For fourteen cards three were enough to fix it.</p>
         {{figura:strada}}
-        <p>In 1992 Bernhard Boser, Isabelle Guyon and Vladimir Vapnik drew from it a method for recognising handwritten digits, some of them taken from real mail. The answer was written as a sum over the supporting images alone. Among those with the largest weight were the ambiguous or meaningless characters, and when these were removed the error decreased (<a href="{{fonte:boser1992}}">Boser, Guyon and Vapnik, 1992</a>).</p>
+        <p>In 1992 Bernhard Boser, Isabelle Guyon and Vladimir Vapnik tried the method on handwritten digits, some taken from the mail. Only the supporting images entered the sum that gave the answer. The authors took the images that helped distinguish a two from the other digits and ranked them by their weight in the decision. Among the first were marks even a human reader would have struggled to recognise. Once the ambiguous and meaningless marks had been removed from the sample, the linear classifier made fewer errors (<a href="{{fonte:boser1992}}">Boser, Guyon and Vapnik, figure 3 and § 4</a>).</p>
         <p>There was a second reason for interest. The clerk had seven cards and wished to know which humidity preserved them. Those kept at 1, 2, 10 and 11 notches had been spoilt, by dryness or by mould. Those kept at 5, 6 and 7 were legible. No threshold separates the middle from the extremes. If beside the humidity one writes the square of its distance from six, the legible ones end up below and the spoilt ones above, and a line divides them.</p>
         {{figura:arco}}
         <details data-depth="3"><summary>Adding measures without writing them</summary>
@@ -150,7 +150,7 @@
         <p>On the whole bundle every tree has a single question, and each of the two groups receives the mean of its own residuals. For fifteen corrections the questions fall at six or at eight notches, never at seven. The two disputed cards always receive the same score, and their probability stays close to one half. The cost falls from 1 to 0.339 bits per card, and since the two bundles are indistinguishable to that rule it holds for both.</p>
         {{figura:arresto}}
         <p>At the sixteenth correction the question falls at seven notches. The two cards are separated and the first bundle no longer contains errors. In the second both become wrong. After sixty corrections the cost has fallen to 0.177 bits on the first and risen to 0.505 on the second. It is once more the tree with three questions, rebuilt in small steps.</p>
-        <p>The forest reduces the variability of its judges, this method the rigidity of trees that are too simple (<a href="{{fonte:murphy1}}">Murphy, § 18.5</a>). To add trees to a forest does no harm. The corrections need a stop, decided with cards that have taken no part in the corrections.</p>
+        <p>A forest averages predictions across trees to reduce variability. An extra vote can still change a close decision for the worse. As more trees are added, the average stabilises. In boosting, each tree tries to correct the shortcomings of its predecessors. The cost on held-out cards can guide the choice of when to stop (<a href="{{fonte:murphy1}}">Murphy, §§ 18.4 and 18.5</a>).</p>
       </section>
       <section id="regole">
         <h2>Six rules and two bundles</h2>

@@ -266,9 +266,11 @@ Per una sorgente senza memoria le successioni tipiche hanno complessivamente pro
 La sorpresa di una successione è la somma delle sorprese dei simboli, e la prima affermazione è il [@fluttuazioni-media-osservata]. Ogni successione tipica ha probabilità almeno $2^{-n (H + \varepsilon)}$. La somma delle loro probabilità non supera uno, e ciò ne limita il numero. Dell’ultimo insieme si considerino a parte le successioni non tipiche, la cui probabilità tende a zero. Le tipiche hanno ciascuna probabilità al più $2^{-n (H - \varepsilon)}$, e tutte insieme al più $2^{-n \varepsilon}$.
 :::
 
-Su $2^n$ diari possibili soltanto $2^{nH}$, all’incirca, si incontrano davvero, e hanno quasi la stessa probabilità ([MacKay, §§ 4.4–4.5]({{fonte:mackay}})). L’entropia misura quanti sono. Nei mille giorni di Helion-9, con $\varepsilon = 0{,}04$, sono tipici i diari che contengono da quattro a sedici piogge. Raccolgono il 96,4% della probabilità e sono circa $2^{115}$ su $2^{1000}$. Il diario interamente sereno, che è il più probabile di tutti con $0{,}99^{1000}$, circa una probabilità su ventitremila, non è tipico. La sua sorpresa è di 14,5 bit, contro gli 80,8 di un diario con dieci piogge, ma i diari con dieci piogge sono circa $2^{77{,}8}$.
+Fra i $2^n$ diari binari quasi tutta la probabilità si concentra, al crescere della durata, in un insieme tipico. La stima $2^{nH}$ ne indica la scala esponenziale ([MacKay, §§ 4.4–4.5]({{fonte:mackay}})). Nei diari tipici la sorpresa per giorno è vicina all’entropia entro la tolleranza scelta. Le probabilità dei singoli diari possono differire di molti ordini di grandezza. Nei mille giorni di Helion-9, con $\varepsilon = 0{,}04$, sono tipici i diari che contengono da quattro a sedici piogge. Raccolgono il 96,4% della probabilità e sono circa $2^{115}$ su $2^{1000}$. Il diario interamente sereno, che è il più probabile di tutti con $0{,}99^{1000}$, circa una probabilità su ventitremila, non è tipico. La sua sorpresa è di 14,5 bit, contro gli 80,8 di un diario con dieci piogge, ma i diari con dieci piogge sono circa $2^{77{,}8}$.
 
 ### Il limite della lunghezza media
+
+Per passare dal diario al nastro ci occorrerà un risultato sui codici a prefisso. Lo adoperiamo qui per fare il conto. Nel terzo capitolo, disponendo le parole dei mesi sull’albero dei codici, ne daremo la dimostrazione.
 
 :::teorema{#limite-lunghezza-media} Un limite per la lunghezza media
 Se $L_n$ è la minima lunghezza media di un codice binario a prefisso per blocchi di $n$ simboli di una sorgente senza memoria,
@@ -380,7 +382,7 @@ e il costo di una sequenza è la somma dei costi dei suoi simboli, ciascuno valu
 Per due simboli la (@catena) è la definizione di probabilità condizionata, e si procede aggiungendone uno alla volta. Il logaritmo trasforma il prodotto in somma. Mediando i costi quando $Q$ è la distribuzione vera si ottengono le entropie.
 :::
 
-La relazione non richiede alcuna ipotesi sulle dipendenze, e riduce la previsione di un testo a una successione di previsioni di un solo simbolo. Per una sorgente con memoria i termini decrescono, perché [conoscere di più non aumenta l’incertezza media](#informazione-mutua-capacita). Nella serie che alterna sole e pioggia il primo costa un bit e gli altri nulla, nella moneta equa costano tutti un bit. Le due serie hanno le stesse frequenze per ogni singolo giorno, e soltanto l’entropia condizionata le distingue.
+La regola vale comunque dipendano fra loro i simboli. Per prevedere un testo basta prevederne, di volta in volta, il simbolo seguente. Se la sorgente è stazionaria, ossia se spostando il calendario non cambia la legge di un tratto di diario, i termini della somma non crescono. Infatti, a parità di giorni noti, spostare il tratto di un giorno lascia invariato il costo medio e [conoscere un giorno in più non lo aumenta](#informazione-mutua-capacita). Si scelga con una moneta equa il tempo del primo giorno. Se poi sole e pioggia si alternano, il primo bollettino costa un bit e gli altri nulla. Se si rilancia la moneta ogni mattina, ciascun bollettino costa un bit. Preso da solo, un giorno qualunque dà la stessa distribuzione nei due diari.
 
 :::definizione{#def-perplessita} Perplessità
 Se un modello ha costo medio $b$ bit per simbolo su un testo, la sua perplessità è $2^b$, il numero di alternative ugualmente probabili che darebbero lo stesso costo.
@@ -399,7 +401,7 @@ Un procedimento ponga domande con due risposte, ciascuna scelta in base alle pre
 :::
 
 :::dimostrazione
-Le successioni di risposte con cui il procedimento può terminare formano un codice a prefisso, perché dopo una di esse non si pone altra domanda. Per il [teorema sulla lunghezza media](../compressione/#lunghezza-energia) la loro lunghezza media è almeno l’entropia della successione finale $Z$. Poiché $A$ è funzione di $Z$, la (@raggruppamento) dà $H(Z) \ge H(A)$.
+Le successioni di risposte con cui il procedimento può terminare formano un codice a prefisso, perché dopo una di esse non si pone altra domanda. Per lo stesso [limite sulla lunghezza media](../compressione/#lunghezza-energia) anticipato per il diario, la loro lunghezza media è almeno l’entropia della successione finale $Z$. Poiché $A$ è funzione di $Z$, la (@raggruppamento) dà $H(Z) \ge H(A)$.
 :::
 
 Leggendo il nastro da sinistra la risposta è decisa dopo una cifra se questa è uno, dopo due se le prime sono 00, dopo tre negli altri casi. Le date corrispondenti sono 14, 8 e 8. In media si leggono $(14 + 2 \cdot 8 + 3 \cdot 8)/30 = 1{,}8$ cifre, quasi il doppio del limite, e il segretario si trovò nel caso più lungo. Con le prime tre aveva acquistato $\log_2 (30/4) \approx 2{,}907$ bit sulla data, più di quanti ne occorressero, e gliene mancavano ancora due per conoscerla.

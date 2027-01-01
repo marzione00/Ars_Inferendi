@@ -69,7 +69,7 @@ In un modello a finestra le parole uscite dalla finestra non hanno alcuna influe
 Nel caso di un’unità sola e di ingressi nulli la regola si riduce a $h_t = \tanh(w\, h_{t-1})$, e il comportamento cambia quando $w$ supera uno.
 
 :::proposizione{#punti-fermi} Uno o due ricordi
-Se $0 < w \le 1$ lo stato tende a zero da qualunque valore iniziale, e $|h_t| \le w^t |h_0|$. Se $w > 1$ esistono un valore $h^{*} > 0$ e il suo opposto che la regola lascia fermi, e lo stato tende a quello dei due che ha il segno di $h_0$.
+Se $0 < w \le 1$ lo stato tende a zero da qualunque valore iniziale, e $|h_t| \le w^t |h_0|$. Per $w > 1$ lo zero resta un punto fisso. Da ogni stato iniziale diverso da zero la successione tende al punto fisso dello stesso segno, $h^{*} > 0$ o il suo opposto.
 :::
 
 :::dimostrazione
@@ -141,7 +141,7 @@ La direzione non cambia, e lo spostamento resta una discesa, più breve ([Murphy
 Si potrebbe pensare di scegliere $w > 1$, che protegge il ricordo dal rumore. La proposizione seguente mostra che il segnale di ritorno non ne riceve alcun beneficio.
 
 :::proposizione{#dilemma-memoria} Conservare e imparare
-Nella rete a un’unità con $w > 1$ e ingressi nulli il fattore del segnale di ritorno nel punto fermo $h^{*}$ è
+Nella rete a un’unità con $w > 1$ e ingressi nulli il fattore del segnale di ritorno nel punto fermo positivo $h^{*}$ è
 
 $$w\,(1 - h^{*2}) < 1.$$ {#fattore-fermo}
 :::

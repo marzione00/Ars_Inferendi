@@ -384,7 +384,7 @@ function reread() {
           })
           .join('') +
         label(x + 150, 34, title, dim, 16) +
-        label(x + 150, 212, decimal(cost) + ' bit', paper, 19)
+        label(x + 150, 212, decimal(cost) + t(' bit', ' bits'), paper, 19)
       );
     };
   return (

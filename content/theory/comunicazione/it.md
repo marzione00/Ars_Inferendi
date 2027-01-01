@@ -135,10 +135,10 @@ Il massimo, $1 - H_2(p)$, si ha per $u = 1/2$.
 :::
 
 :::dimostrazione
-Si scriva $I(X; Y) = H(Y) - H(Y ∣ X)$. Dato l’ingresso, l’uscita è incerta come l’inversione, e $H(Y ∣ X) = H_2(p)$. L’entropia dell’uscita non supera un bit, valore raggiunto quando $v = 1/2$, cioè $u = 1/2$.
+Si scriva $I(X; Y) = H(Y) - H(Y ∣ X)$. Noto l’ingresso, resta da sapere se la cifra sia stata invertita, dunque $H(Y ∣ X) = H_2(p)$. L’entropia dell’uscita raggiunge un bit per $v = 1/2$. Basta scegliere $u = 1/2$. Se $p = 1/2$ qualunque scelta di $u$ dà lo stesso risultato, e della cifra spedita non si apprende nulla.
 :::
 
-Con il motore acceso per metà del tempo e il 10% di inversioni si ha $1 - 0{,}469 \approx 0{,}531$ bit. La (@informazione-canale) non cambia sostituendo $1 - p$ a $p$, e la spia con i fili scambiati vale quanto una perfetta. Per una pompa di emergenza, quasi sempre ferma, $v$ è vicino a $p$ e il guadagno è piccolo, comunque sia fatta la spia.
+Con il motore acceso per metà del tempo e il 10% di inversioni si ha $1 - 0{,}469 \approx 0{,}531$ bit. Scambiando i fili della spia si sostituisce $1 - p$ a $p$ e la (@informazione-canale) rimane la stessa. Al limite, una spia che sbaglia sempre vale quanto una che non sbaglia mai, purché si sappia come leggerla. Per una pompa di emergenza, quasi sempre ferma, $v$ è vicino a $p$ e il guadagno medio è piccolo.
 
 L’incertezza residua impone a sua volta un limite alla qualità di qualunque decisione.
 
@@ -201,7 +201,7 @@ ed entrambi i termini tendono a zero. Almeno uno dei codici ha un errore non mag
 L’argomento è quello di [MacKay (§§ 10.1–10.5)]({{fonte:mackay}}) e di [Polyanskiy e Wu (§§ 18–19)]({{fonte:polyanskiyWu}}), qui ridotto al caso binario. Esso mostra che quasi tutti i codici estratti a caso sono buoni, e nulla dice su come decodificarli. Confrontare la parola ricevuta con $2^{nR}$ altre è impossibile già per $n$ di poche centinaia, e la costruzione di codici con una struttura che permetta una decodifica rapida ha occupato mezzo secolo. Con il bel tempo, al ritmo di Hamming e con $n = 100$, la (@errore-casuale) garantisce, scegliendo bene $\lambda$ e contando esattamente le parole, un errore di circa lo 0,14% al più. Il codice di Hamming sbaglia lo 0,52% delle schede di undici cifre, e nove di esse in fila sarebbero tutte esatte nel 95,4% dei casi.
 
 :::esempio{#prezzo-rimescolamento} Il prezzo del rimescolamento
-L’interlacciamento rinuncia a una notizia utile, perché le inversioni prodotte da una scarica stanno vicine. Si divida la trasmissione in blocchi di cento cifre, uno su cinque dei quali sia colpito, e nei blocchi colpiti ogni cifra arrivi invertita con probabilità un mezzo. Chi rimescola tratta le inversioni come indipendenti, e dispone di $1 - H_2(0{,}1) \approx 0{,}531$. Chi conserva l’ordine considera perdute le cifre dei blocchi colpiti e deve inoltre stabilire quali siano, con un’incertezza di $H_2(0{,}2)$ bit per blocco. Il ritmo possibile è $1 - 0{,}2 - H_2(0{,}2)/100 \approx 0{,}793$, una volta e mezzo il primo. L’esempio è proposto da [MacKay (esercizio 11.4)]({{fonte:mackay}}).
+L’interlacciamento rinuncia a una notizia utile, perché le inversioni prodotte da una scarica stanno vicine. Si divida la trasmissione in blocchi di cento cifre, uno su cinque dei quali sia colpito, e nei blocchi colpiti ogni cifra arrivi invertita con probabilità un mezzo. Chi rimescola tratta le inversioni come indipendenti, e dispone di $1 - H_2(0{,}1) \approx 0{,}531$. Chi conserva l’ordine considera perdute le cifre dei blocchi colpiti e deve inoltre stabilire quali siano, con un’incertezza di $H_2(0{,}2)$ bit per blocco. Per blocchi indipendenti questa stima conta separatamente il guasto e le inversioni. Anche in un blocco colpito può capitare che nessuna cifra cambi. Trascurando questa eventualità si ottiene per difetto il ritmo $1 - 0{,}2 - H_2(0{,}2)/100 \approx 0{,}793$, una volta e mezzo il primo. L’esempio è proposto da [MacKay (esercizio 11.4)]({{fonte:mackay}}).
 :::
 
 # fruscio

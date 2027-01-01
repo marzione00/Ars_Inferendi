@@ -84,7 +84,11 @@ $$a_{ij} = \frac{e^{s_{ij}}}{\sum_{l=1}^{n} e^{s_{il}}}, \quad \mathbf{o}_i = \s
 In forma matriciale $O = \softmax(Q K^\top / \sqrt{d})\, V$, con la softmax applicata a ciascuna riga.
 :::
 
-I pesi sono positivi e hanno somma uno, sicché l’uscita è una combinazione convessa dei valori. Ne derivano due limiti. Ogni coordinata dell’uscita è compresa fra la minima e la massima delle coordinate corrispondenti dei valori, e una testa può quindi scegliere e mescolare contenuti già presenti sui fogli, senza poterne produrre di nuovi. Una media è inoltre insensibile al numero delle copie, poiché dieci fogli identici danno la stessa uscita di uno solo, e per contare le occorrenze di una parola serve un altro dispositivo.
+I pesi sono positivi e hanno somma uno. Ciascuna coordinata della media cade perciò fra il minimo e il massimo delle coordinate corrispondenti. Se si ricopia l’intero mazzo, ogni foglio divide il proprio peso con la copia e la media resta la stessa. Ricopiando soltanto un foglio si può invece spostare la media verso il valore che vi è scritto.
+
+# pendenze
+
+### Come si distribuiscono i pesi
 
 La scelta dell’esponenziale ammette una giustificazione che riprende il [principio di Jaynes](../informazione/#distribuzione-canonica-principio).
 
@@ -104,7 +108,7 @@ $$F(a) = \ln Z - \sum_j a_j \ln \frac{a_j}{p_j}.$$
 L’ultima somma è la divergenza di Kullback e Leibler fra $a$ e $p$. Per la [disuguaglianza di Gibbs](../informazione/#disuguaglianza-gibbs-limite) essa è positiva quando $a$ differisce da $p$ e si annulla quando le due distribuzioni coincidono.
 :::
 
-Il risultato è quello che in fisica statistica caratterizza l’equilibrio come minimo dell’energia libera, con i punteggi cambiati di segno al posto delle energie ([MacKay, § 33.1]({{fonte:mackay}})), ed è un caso particolare della formula variazionale di Donsker e Varadhan ([Polyanskiy e Wu, § 4.3]({{fonte:polyanskiyWu}})). Il primo termine della (@compromesso) cresce se il peso si raccoglie sui fogli di punteggio più alto, il secondo se si distribuisce fra tutti. Moltiplicare i punteggi per una costante $\beta$ equivale a dividere per $\beta$ l’importanza dell’entropia: al crescere di $\beta$ la media tende alla scelta del solo foglio migliore, e per $\beta = 0$ tutti i fogli ricevono lo stesso peso. Il divisore $\sqrt{d}$ interviene su questo rapporto.
+Il risultato è quello che in fisica statistica caratterizza l’equilibrio come minimo dell’energia libera, con i punteggi cambiati di segno al posto delle energie ([MacKay, § 33.1]({{fonte:mackay}})), ed è un caso particolare della formula variazionale di Donsker e Varadhan ([Polyanskiy e Wu, § 4.3]({{fonte:polyanskiyWu}})). Il primo termine della (@compromesso) cresce se il peso si raccoglie sui fogli di punteggio più alto, il secondo se si distribuisce fra tutti. Moltiplicare i punteggi per una costante positiva $\beta$ equivale, per la scelta dei pesi, a dividere per $\beta$ il termine di entropia. Al crescere di $\beta$ il peso si raccoglie sui fogli di punteggio massimo, in parti uguali se sono più d’uno. Per $\beta = 0$ tutti i fogli ricevono lo stesso peso. Il divisore $\sqrt{d}$ regola questo equilibrio.
 
 :::esempio{#conto-vicino} La riga di «vicino»
 La query è $(1, -1)$ e si ha $d = 2$. I prodotti con le quattro chiavi si dividono per $\sqrt{2}$, e la softmax dà i pesi della quarta colonna.
@@ -328,7 +332,7 @@ Un modello causale fornisce i fattori della (@catena-testo), e il loro prodotto 
 
 $$\ell = -\frac{1}{|M|} \sum_{i \in M} \log_2 Q(w_i ∣ w_{\setminus M}).$$ {#mascherato}
 
-La somma prende il nome di pseudo-verosimiglianza ([Murphy I, § 15.7.1.3]({{fonte:murphy1}})). Ogni addendo si giova del testo da entrambi i lati, e per la [disuguaglianza sull’entropia condizionata](../informazione/#informazione-mutua-capacita) il costo minimo raggiungibile non supera quello di chi conosca soltanto il passato. Occorre stabilire se dalle probabilità della (@mascherato) si possa ricavare una distribuzione sulle frasi intere.
+La (@mascherato) misura la perdita logaritmica media sulle posizioni nascoste ([Murphy I, § 15.7.1.3]({{fonte:murphy1}})). Se si cancella una sola parola, il modello vede tutto il passato e anche il seguito. Per la [disuguaglianza sull’entropia condizionata](../informazione/#informazione-mutua-capacita), il costo medio ottimo per quella parola non supera allora quello ottenuto dal solo passato. Con più cancellazioni il confronto cambia. Si scriva due volte la stessa cifra estratta a sorte con una moneta equa. Chi vede la prima conosce la seconda. Chi trova entrambe coperte spende un bit per prevedere la seconda. Resta da stabilire se le condizionate apprese siano compatibili con una distribuzione sulle frasi intere.
 
 :::proposizione{#compatibilita} Condizionate incompatibili
 Esistono distribuzioni condizionate $Q(a ∣ b)$ e $Q(b ∣ a)$, tutte positive, che non provengono da alcuna distribuzione congiunta.

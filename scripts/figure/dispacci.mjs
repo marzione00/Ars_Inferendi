@@ -366,7 +366,7 @@ function copies() {
       label(
         x + 102,
         204,
-        '1/' + n + ' · ' + decimal(bits.toFixed(3)) + ' bit',
+        '1/' + n + ' · ' + decimal(bits.toFixed(3)) + t(' bit', ' bits'),
         own ? green : ice,
         20,
       )
