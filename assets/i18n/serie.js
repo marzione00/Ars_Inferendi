@@ -18,20 +18,20 @@ export const copy = {
   ieriTitle: localize('Il peso di ieri', 'The weight of yesterday'),
   ieriControl: localize('Parte dello scarto che resta', 'Share of the deviation that is left'),
   ieriIntro: localize(
-    'Ogni notte la valvola corregge una parte dello scarto della cisterna. I prelievi del giorno ne aggiungono uno nuovo, di un centimetro.',
-    'Every night the valve corrects part of the deviation of the cistern. The withdrawals of the day add a new one, of one centimetre.',
+    'Ogni notte la valvola corregge una parte dello scarto della cisterna. I prelievi del giorno ne aggiungono uno nuovo, di scarto tipico un centimetro.',
+    'Every night the valve corrects part of the deviation of the cistern. The day’s withdrawals add a new deviation with a standard deviation of one centimetre.',
   ),
   ieriQuestion: localize(
     'Quanto dice la lettura di ieri di quella di oggi?',
     'How much does yesterday’s reading say about today’s?',
   ),
   ieriInstructions: localize(
-    'Porta la parte che resta da 60% a 0%, poi a 90%.',
+    'Porta la parte che resta dal 60% allo 0%, poi al 90%.',
     'Bring the share that is left from 60% to 0%, then to 90%.',
   ),
   ieriMath: localize(
-    'I prelievi e sono indipendenti, con media zero e varianza 1. Le quaranta mattine usano sempre gli stessi prelievi.',
-    'The withdrawals e are independent, with mean zero and variance 1. The forty mornings always use the same withdrawals.',
+    'Gli scarti eₜ dovuti ai prelievi sono indipendenti e gaussiani, con media zero e varianza 1. Il disegno usa sempre gli stessi quaranta scarti arrotondati, i conti si riferiscono al modello a regime.',
+    'The disturbances eₜ due to withdrawals are independent and Gaussian with mean zero and variance 1. The plot uses the same forty rounded disturbances each time. The calculations refer to the stationary model.',
   ),
   ieriPrompt: localize(
     'Con φ = 0,6, se si conosce già lo scarto di ieri, quanti bit aggiunge quello dell’altro ieri?',
@@ -39,19 +39,19 @@ export const copy = {
   ),
   ieriAnswers: localize(['0,322', '0,100', 'Nessuno'], ['0.322', '0.100', 'None']),
   ieriExplanation: localize(
-    'La correlazione a due giorni è 0,36, ma passa tutta per ieri. Noto ieri, resta soltanto il prelievo di oggi.',
-    'The correlation at two days is 0.36, but all of it passes through yesterday. Once yesterday is known, only today’s withdrawal is left.',
+    'La correlazione a due giorni è 0,36, ma passa tutta per ieri. Noto il livello di ieri, resta incerto soltanto lo scarto dovuto ai prelievi di oggi.',
+    'The correlation at two days is 0.36, but all of it passes through yesterday. Given yesterday’s level, only the effect of today’s withdrawals is uncertain.',
   ),
   fortyMornings: localize('Quaranta mattine', 'Forty mornings'),
   fortyMorningsBody: localize(
     'Con una parte piccola il livello oscilla attorno al segno. Con una grande se ne allontana a lungo e torna adagio.',
     'With a small share the level swings about the mark. With a large one it strays for long and comes back slowly.',
   ),
-  kept: localize('Resta ogni notte il ', 'Left every night '),
+  kept: localize('Quota che resta ogni notte ', 'Left every night '),
   compareTwoMornings: localize('Confronta due mattine', 'Compare two mornings'),
   compareTwoMorningsBody: localize(
-    'La correlazione con ieri è la parte che resta. Ogni giorno in più la moltiplica per lo stesso numero.',
-    'The correlation with yesterday is the share that is left. Every further day multiplies it by the same number.',
+    'A regime la correlazione con ieri è la parte che resta. Ogni giorno in più la moltiplica per lo stesso numero.',
+    'In the stationary model the correlation with yesterday is the share that is left. Every further day multiplies it by the same number.',
   ),
   lag: localize(
     ['Ieri', '2 giorni fa', '3 giorni fa', '4 giorni fa'],
@@ -60,15 +60,15 @@ export const copy = {
   correlationWithToday: localize('Correlazione con oggi', 'Correlation with today'),
   measureTheSpread: localize('Misura l’ampiezza', 'Measure the spread'),
   measureTheSpreadBody: localize(
-    'I prelievi hanno varianza 1. Il livello, che ne conserva la traccia, varia di più.',
-    'The withdrawals have variance 1. The level, which keeps a trace of them, varies more.',
+    'Lo scarto giornaliero dovuto ai prelievi ha varianza 1. Se la valvola ne conserva una parte, la varianza del livello è maggiore.',
+    'The daily disturbance due to withdrawals has variance 1. If the valve retains part of each disturbance, the variance of the level is greater.',
   ),
-  withdrawals: localize('Prelievi', 'Withdrawals'),
+  withdrawals: localize('Scarti eₜ', 'Disturbances eₜ'),
   varianceTitle: localize('Varianza in centimetri quadrati', 'Variance in square centimetres'),
   countTheBits: localize('Conta i bit', 'Count the bits'),
   countTheBitsBody: localize(
-    'Una lettura fatta alcuni giorni prima riduce ancora l’incertezza, ma sempre meno.',
-    'A reading made some days earlier still reduces the uncertainty, but less and less.',
+    'Quanto più è lontana la lettura, tanto meno si risparmia. Se ogni notte lo scarto si annulla, il risparmio è nullo.',
+    'The older the reading, the less it saves. If the deviation is fully corrected each night, there is no saving.',
   ),
   after: localize(
     ['1 giorno', '2 giorni', '3 giorni', '4 giorni'],
@@ -102,8 +102,8 @@ export const copy = {
     ['About 5 in a hundred', 'About 40 in a hundred', 'About 95 in a hundred'],
   ),
   estraneeExplanation: localize(
-    'Un livello che non torna al segno resta a lungo dalla stessa parte. Due livelli così finiscono spesso per salire insieme o per opporsi, senza alcun legame.',
-    'A level that does not return to the mark stays for long on the same side. Two such levels often end up rising together or in opposition, with no link at all.',
+    'Senza una valvola che lo richiami al segno, il livello può restare a lungo dalla stessa parte. Due livelli così finiscono spesso per salire insieme o per opporsi, senza alcun legame.',
+    'Without a valve to bring it back, the level may stay on one side of the mark for a long time. Two such levels often end up rising together or in opposition, with no link at all.',
   ),
   helion: 'Helion-9',
   vesper: 'Vesper-3',
@@ -122,21 +122,21 @@ export const copy = {
   real: localize('Correlazione delle variazioni ', 'Correlation of the changes '),
   compareTheCorrelations: localize('Confronta le correlazioni', 'Compare the correlations'),
   compareTheCorrelationsBody: localize(
-    'La prima può essere forte per caso. La seconda, su novantanove passi, resta vicina a zero.',
-    'The first may be strong by chance. The second, over ninety-nine steps, stays close to zero.',
+    'La prima può essere forte per caso. La seconda, su novantanove variazioni, è di solito vicina a zero.',
+    'The first may be strong by chance. The second, over ninety-nine changes, is usually close to zero.',
   ),
   levels: localize('Livelli', 'Levels'),
   changes: localize('Variazioni', 'Changes'),
   manyPairs: localize(
-    'Oltre 0,5 · livelli 40%, variazioni 0%',
-    'Beyond 0.5 · levels 40%, changes 0%',
+    '|r| > 0,5 · livelli 40%, variazioni 0%',
+    '|r| > 0.5 · levels 40%, changes 0%',
   ),
 
   frazioneTitle: localize('Una differenza a metà', 'Half a difference'),
   frazioneControl: localize('Ordine d della differenza', 'Order d of the difference'),
   frazioneIntro: localize(
-    'Fra non sottrarre nulla e sottrarre tutto il giorno prima vi sono le differenze di ordine frazionario.',
-    'Between subtracting nothing and subtracting the whole of the day before lie the differences of fractional order.',
+    'Fra non sottrarre nulla e sottrarre per intero la lettura di ieri vi sono le differenze di ordine frazionario.',
+    'Between subtracting nothing and subtracting yesterday’s entire reading lie differences of fractional order.',
   ),
   frazioneQuestion: localize(
     'Quanto resta, dopo cento passi, di una misura?',
@@ -159,13 +159,13 @@ export const copy = {
     ['About 0.27', 'About 0.03', 'Zero'],
   ),
   frazioneExplanation: localize(
-    'La correlazione scende come una potenza della distanza, k elevato a 2d − 1. Una valvola con la stessa correlazione a un passo non lascerebbe più nulla.',
-    'The correlation falls as a power of the distance, k raised to 2d − 1. A valve with the same correlation at one step would leave nothing.',
+    'La correlazione scende come una potenza della distanza, k elevato a 2d − 1. Con una valvola che avesse la stessa correlazione a un passo, dopo cento passi ne resterebbe meno di un miliardesimo.',
+    'The correlation falls as a power of the distance, k raised to 2d − 1. With a valve giving the same correlation at one step, less than a billionth of it would remain after a hundred steps.',
   ),
   weighThePast: localize('Pesa il passato', 'Weigh the past'),
   weighThePastBody: localize(
-    'Una differenza intera toglie il giorno prima e si ferma. Quella frazionaria ne toglie una parte e continua all’indietro, con pesi sempre più piccoli.',
-    'A whole difference takes away the day before and stops. A fractional one takes away a part and goes on backwards, with ever smaller weights.',
+    'La differenza del primo ordine sottrae la lettura di ieri e si ferma. Quella frazionaria ne toglie una parte e continua all’indietro, con pesi sempre più piccoli.',
+    'A first difference subtracts yesterday’s reading and stops. A fractional one takes away a part and goes on backwards, with ever smaller weights.',
   ),
   weightsOfDifference: localize('Pesi della differenza', 'Weights of the difference'),
   followTheEcho: localize('Segui la correlazione', 'Follow the correlation'),
@@ -187,8 +187,8 @@ export const copy = {
   valveWouldLeave: localize('valvola ', 'valve '),
   weighTheMean: localize('Pesa la media', 'Weigh the mean'),
   weighTheMeanBody: localize(
-    'Valori così legati ripetono in parte la stessa notizia. La media di cento è incerta quanto quella di pochi valori indipendenti.',
-    'Values so closely bound repeat in part the same news. The mean of a hundred is as uncertain as that of a few independent values.',
+    'Valori così legati ripetono in parte la stessa notizia. Per ottenere una media altrettanto precisa bastano meno di cento valori indipendenti con la stessa varianza.',
+    'Values so closely bound repeat in part the same news. Fewer than a hundred independent values with the same variance suffice for an equally precise mean.',
   ),
   collected: localize('Raccolti', 'Collected'),
   equivalent: localize('Equivalenti', 'Equivalent'),
@@ -202,8 +202,8 @@ export const copy = {
     'Today the cistern stands four centimetres above the mark. The level of the following days is to be predicted.',
   ),
   orizzonteQuestion: localize(
-    'Dopo quanti giorni la lettura di oggi smette di servire?',
-    'After how many days does today’s reading cease to be of use?',
+    'Quanto conta la lettura di oggi dopo dodici giorni?',
+    'How much does today’s reading tell us twelve days ahead?',
   ),
   orizzonteInstructions: localize(
     'Passa da 1 a 3 giorni, poi a 12. Confronta i due errori.',
@@ -235,14 +235,14 @@ export const copy = {
   levelAfter: localize('Livello previsto, giorno ', 'Predicted level, day '),
   expectedError: localize('Prevedi l’errore', 'Predict the error'),
   expectedErrorBody: localize(
-    'Con la valvola funzionante l’errore si ferma a 1,25 centimetri. Con quella bloccata cresce come la radice dei giorni.',
-    'With the working valve the error stops at 1.25 centimetres. With the stuck one it grows as the square root of the days.',
+    'Con la valvola funzionante l’errore tipico tende a 1,25 centimetri. Con quella bloccata cresce come la radice dei giorni.',
+    'With the working valve the typical error approaches 1.25 centimetres. With the stuck one it grows as the square root of the days.',
   ),
   typicalError: localize('Errore tipico in centimetri', 'Typical error in centimetres'),
   workingFan: localize('La valvola funziona', 'The valve works'),
   workingFanBody: localize(
-    'Dopo pochi giorni la previsione coincide con il segno e la fascia non si allarga più.',
-    'After a few days the prediction coincides with the mark and the band widens no more.',
+    'In pochi giorni la previsione si avvicina al segno e la fascia smette quasi di allargarsi.',
+    'Within a few days the prediction is close to the mark and the band hardly widens any further.',
   ),
   twelveDays: localize('Dodici giorni, in centimetri', 'Twelve days, in centimetres'),
   now: localize('Oggi', 'Today'),

@@ -3,20 +3,20 @@
 ### Lloyd’s problem
 
 :::definizione{#def-quantizzatore} Quantiser
-A quantiser with $K$ levels assigns to every value $x$ one of $K$ numbers $c_1, \ldots, c_K$. If $X$ is the signal and $q(X)$ the level chosen, the noise is $\mathbb{E}\left[(X - q(X))^2\right]$.
+A quantiser with $K$ levels assigns to every value $x$ one of $K$ numbers $c_1, \ldots, c_K$. If $X$ is the signal and $q(X)$ the level chosen, the noise power is $\mathbb{E}\left[(X - q(X))^2\right]$.
 :::
 
 The regions in which each level is used, and the levels themselves, can be chosen freely. Lloyd’s two conditions say what must hold in an optimal choice.
 
 :::teorema{#condizioni-lloyd} The two conditions
-If a quantiser makes the noise smallest, then
+If $\mathbb{E}[X^2]$ is finite and a quantiser minimises noise power, then
 
-- every value is assigned to the nearest level;
+- with probability one the value is assigned to one of the nearest levels;
 - every level in use is the mean of the values assigned to it, $c_k = \mathbb{E}[X ∣ q(X) = c_k]$.
 :::
 
 :::dimostrazione
-With the levels fixed, the noise is the mean of $(x - q(x))^2$, and every value gives the smallest contribution when it is assigned to the nearest level. With the regions fixed, the contribution of region $k$ is the mean of $(X - c)^2$ over it. For every variable
+With the levels fixed, the noise is the mean of $(x - q(x))^2$, and every value gives the smallest contribution when it is assigned to the nearest level. With the regions fixed, the contribution of region $k$ is its probability times the mean of $(X - c)^2$ over it. For every variable with finite second moment
 
 $$\mathbb{E}\left[(X - c)^2\right] = \Var X + (\mathbb{E}[X] - c)^2,$$ {#spostamento-media}
 
@@ -54,7 +54,7 @@ Let $Y$ be the name of a card taken at random from the bundle and $R$ the answer
 :::
 
 :::teorema{#guadagno-positivo} No question does harm
-We have $0 \le G \le H(Y)$. The gain is zero if and only if all the groups have the same proportions of names, and is greatest if and only if every group contains a single name.
+We have $0 \le G \le H(Y)$. The gain is zero if and only if all nonempty groups have the same proportions of names, and it reaches $H(Y)$ if and only if each nonempty group contains a single name.
 :::
 
 :::dimostrazione
@@ -65,21 +65,23 @@ The gain is the [mutual information](../informazione/#informazione-mutua-capacit
 With the threshold at six the low group has zero entropy. In the other the cards of Helion-9 are one in five and the entropy is 0.722 bits. Five cards out of eight fall in it, and $G(6) = 1 - \frac{5}{8} \cdot 0.722 \approx 0.549$. With the threshold at seven the two groups have mirrored proportions, three to one and one to three, and the same entropy of 0.811 bits, hence $G(7) \approx 0.189$.
 :::
 
-The Gini index, $1 - \sum_y p_y^2$, has the same properties. What counts in the proof is that the uncertainty is a strictly concave function of the proportions, so that the mean of the uncertainties of the groups is smaller than the uncertainty of the mean. The frequency of the errors, $1 - \max_y p_y$, is concave without being strictly so, and may remain equal after a useful question. For this reason trees are built with the entropy or with the Gini index ([Murphy I, § 18.1.2]({{fonte:murphy1}})).
+The Gini index, $1 - \sum_y p_y^2$, has the same properties. What counts in the proof is that the uncertainty is a strictly concave function of the proportions, so that when the proportions differ the weighted mean of the group uncertainties is smaller than the uncertainty of the weighted mean. The frequency of the errors, $1 - \max_y p_y$, is concave without being strictly so, and may remain equal after a useful question. For this reason trees are built with the entropy or with the Gini index ([Murphy I, § 18.1.2]({{fonte:murphy1}})).
 
 # laboratorio
 
 ### The proportions in a leaf
+
+Drawn on paper, a question with its consequences looks like a tree turned upside down. The first question is its root, the answers are its branches. Where the questions stop there is a leaf, and the prediction is written there.
 
 :::proposizione{#guadagno-risparmio-bit} The gain as a saving in bits
 Let a leaf declare a probability for every name. The mean cost of its cards is smallest when the probabilities are the frequencies of the names in the leaf, and is then the entropy of those frequencies. The gain of a question is the mean saving per card compared with whoever knows only the frequencies of the bundle.
 :::
 
 :::dimostrazione
-If the leaf contains the names with frequencies $f_y$ and declares $q_y$, the mean cost is $-\sum_y f_y \log_2 q_y$. By [Gibbs’ inequality](../informazione/#disuguaglianza-gibbs-limite) it is not smaller than $H(f)$, with equality for $q = f$. The mean of the costs over the leaves is $H(Y ∣ R)$, the cost without the question is $H(Y)$, and the difference is the gain.
+If the leaf contains the names with frequencies $f_y$ and declares $q_y$, the mean cost is $-\sum_y f_y \log_2 q_y$. By [Gibbs’ inequality](../informazione/#disuguaglianza-gibbs-limite) it is not smaller than $H(f)$, with equality for $q = f$. The mean of the minimum costs over the leaves, weighted by their frequencies, is $H(Y ∣ R)$, the cost without the question is $H(Y)$, and the difference is the gain.
 :::
 
-The calculation holds for the cards used in the choice. A leaf that contained only Helion-9 would give zero probability to Nereide-7, and a new card of that station would have infinite cost. By adding to every name a fraction of a count $a$ the leaf declares
+The calculation holds for the cards used in the choice. A leaf that contained only Helion-9 would give zero probability to Nereide-7, and a new card of that station would have infinite cost. By adding to every name a count $a > 0$ the leaf declares
 
 $$q_y = \frac{n_y + a}{\sum_z (n_z + a)},$$
 
@@ -101,17 +103,17 @@ A question put in branch $r$ alone contributes its own gain multiplied by the fr
 Add and subtract $H(Y ∣ R_1)$ in the difference $H(Y) - H(Y ∣ R_1, R_2)$. The second term is a mean over the branches, weighted by their frequencies, and a branch that receives no other question contributes zero.
 :::
 
-For the first bundle (@guadagno-sommato) gives $0.549 + \frac{5}{8} \cdot 0.322 + \frac{2}{8} \cdot 1 = 1$ bit, that is, the whole of the initial uncertainty. Choosing each time the question that is best at the moment does not always lead to the best tree. The search for the latter is a problem for which no quick procedure is known, and belongs to the class of those called NP-complete ([Murphy I, § 18.1.2]({{fonte:murphy1}})).
+For the first bundle (@guadagno-sommato) gives $0.549 + \frac{5}{8} \cdot 0.322 + \frac{2}{8} \cdot 1 \approx 1$ bit, that is, the whole of the initial uncertainty. Choosing each time the question that is best at the moment does not always lead to the best tree. The search for the latter is difficult. The decision problem of whether there is an exact tree with at most a given number of nodes is NP-complete ([Murphy I, § 18.1.2]({{fonte:murphy1}})).
 
 :::esempio{#due-domande-sole} Two questions that are silent on their own
-Four cards have two measurements, each low or high. Those in which the two measurements agree are from Helion-9, the others from Nereide-7. Each measurement, taken alone, leaves in either group one card per station, hence $I(Y; R_1) = I(Y; R_2) = 0$. The two together are worth one bit, and in (@guadagno-sommato) the second term contains everything. Whoever chooses each question for the immediate advantage stops before beginning. The arrangement will return in the chapter on [layers](../strati/#xor).
+Four cards have two measurements, each low or high. Each of the four combinations occurs once. Those in which the two measurements agree are from Helion-9, the others from Nereide-7. Each measurement, taken alone, leaves in either group one card per station, hence $I(Y; R_1) = I(Y; R_2) = 0$. The two together are worth one bit, and in (@guadagno-sommato) the second term contains everything. A rule that insists on a strictly positive gain for its first question stops before beginning. The arrangement will return in the chapter on [layers](../strati/#xor).
 :::
 
 {{figura:coppie}}
 
 ### The price of the search
 
-The maximum of many gains is positive even when no question concerns the name.
+The largest of many gains can be positive even when no question bears on the name.
 
 :::proposizione{#prezzo-ricerca} Many questions tried
 If for each of $M$ questions unrelated to the name the probability of a gain of at least $g$ is at most $p$, the probability that the best one reaches $g$ is at most $M p$.
@@ -127,7 +129,7 @@ Shuffle the names of the eight cards leaving the humidities where they are. The 
 
 {{figura:caso}}
 
-The length of the description offers a criterion for stopping. To indicate which threshold has been chosen among seven costs $\log_2 7 \approx 2.81$ bits, and the first question saves $8 \cdot 0.549 \approx 4.39$ of them. The second, chosen among four thresholds, costs two bits and saves $5 \cdot 0.322 \approx 1.61$. The first repays itself and the second does not, in agreement with the outcome of the second bundle. The calculation neglects the cost of the proportions in the leaves, which would make the criterion even more severe. The programs in use adopt equivalent remedies, a minimum number of cards per group or pruning, by which one removes the branches that do not reduce the error on cards kept aside ([Murphy I, § 18.1.3]({{fonte:murphy1}})).
+The length of the description offers a criterion for stopping. To indicate which threshold has been chosen among seven costs $\log_2 7 \approx 2.81$ bits, and the first question saves $8 \cdot 0.549 \approx 4.39$ of them. The second, chosen among four thresholds, costs two bits and saves $5 \cdot 0.322 \approx 1.61$. The first repays itself and the second does not, in agreement with the outcome of the test on the cards from the harbour. The calculation neglects the cost of the proportions in the leaves, which would make the criterion even more severe. The programs in use adopt equivalent remedies, a minimum number of cards per group or pruning, by which one removes the branches that do not reduce the error on cards kept aside ([Murphy I, § 18.1.3]({{fonte:murphy1}})).
 
 # gruppi
 
@@ -186,11 +188,11 @@ To the group of mean 8.33 let a card of 11 degrees be added. With $n = 4$ the ce
 The conditions of [@condizioni-lloyd] are necessary. An arrangement that satisfies them resists every modification of the centres alone and every modification of the assignments alone, and may be improved by changing both together. With a single measurement the minimum can nevertheless be found with certainty.
 
 :::proposizione{#cinque-divisioni-possibili} The possible divisions in one dimension
-With a single measurement the optimal groups are formed of consecutive points. The divisions of $n$ distinct points into $K$ non-empty consecutive groups are $\binom{n-1}{K-1}$, and the minimum is computed by the recurrence
+With a single measurement one can always choose an optimal partition into groups of consecutive points. The divisions of $n$ distinct points into $K$ non-empty consecutive groups are $\binom{n-1}{K-1}$, and the minimum is computed by the recurrence
 
 $$S_K(j) = \min_{i < j} \left[S_{K-1}(i) + s(i + 1, j)\right],$$ {#ricorrenza-gruppi}
 
-where $S_K(j)$ is the minimum for the first $j$ points and $s(a, b)$ the internal dispersion of the points from $a$ to $b$.
+where $S_K(j)$ is the minimum for the first $j$ points and $s(a, b)$ the internal dispersion of the points from $a$ to $b$. Start from $S_1(j) = s(1,j)$ and for $2 \le K \le j$ consider only indices $i \ge K-1$.
 :::
 
 :::dimostrazione
@@ -199,24 +201,24 @@ By Lloyd’s first condition every point goes to the nearest centre, and the bou
 
 <div class="sheet"><table><thead><tr><th scope="col">Cards in the cold group</th><th scope="col">Sum of the squares</th></tr></thead><tbody><tr><th scope="row">1</th><td>50</td></tr><tr><th scope="row">2</th><td>30.5</td></tr><tr><th scope="row">3</th><td>10.67</td></tr><tr><th scope="row">4</th><td>14.5</td></tr><tr><th scope="row">5</th><td>42.8</td></tr></tbody></table></div>
 
-The divisions are five, and 10.67 is the minimum. If two of the six cards are taken as initial centres, nine pairs out of fifteen lead to the minimum and six to 14.5. Repeating the calculation from several starts, and keeping the best result, rapidly reduces the risk. With more measurements there is no natural order of the points, and in the worst case the problem is as difficult as the NP-complete ones ([Polyanskiy and Wu, § 24.1.3]({{fonte:polyanskiyWu}})).
+The divisions are five, and 10.67 is the minimum. If two of the six cards are taken as initial centres, breaking ties to the left, nine pairs out of fifteen lead to the minimum and six to 14.5. Repeating the calculation from several starts, and keeping the best result, rapidly reduces the risk. With more measurements there is no natural order of the points, and in the worst case the problem is as difficult as the NP-complete ones ([Polyanskiy and Wu, § 24.1.3]({{fonte:polyanskiyWu}})).
 
 # quanti
 
 ### Digits and fidelity
 
 :::proposizione{#livelli-uno-bit} A single bit for a bell
-For a Gaussian signal of variance one the two best levels are $\pm\sqrt{2/\pi} \approx \pm 0.798$, and the noise is $1 - 2/\pi \approx 0.363$.
+For a Gaussian signal with mean zero and variance one the two best levels are $\pm\sqrt{2/\pi} \approx \pm 0.798$, and the noise is $1 - 2/\pi \approx 0.363$.
 :::
 
 :::dimostrazione
-The Gaussian density has only one quantiser that satisfies the two conditions, and by symmetry the boundary is zero. The positive level is the mean of $|X|$, which is $2 \int_0^{\infty} x\, e^{-x^2/2}\, dx/\sqrt{2\pi} = \sqrt{2/\pi}$. By (@spostamento-media) the noise is the variance of $|X|$, that is $1 - 2/\pi$.
+For a Gaussian density the optimal two-level quantiser is unique up to the order of the levels and the choice at the boundary ([Polyanskiy and Wu, § 24.1.3]({{fonte:polyanskiyWu}})). By symmetry the boundary is zero. The positive level is the mean of $|X|$, which is $2 \int_0^{\infty} x\, e^{-x^2/2}\, dx/\sqrt{2\pi} = \sqrt{2/\pi}$. By (@spostamento-media) the noise is the variance of $|X|$, that is $1 - 2/\pi$.
 :::
 
-With more levels there is no formula, and the two conditions are alternated as Lloyd did. When the levels are many one can reason on their density.
+With more levels it is convenient to alternate the two conditions as Lloyd did. When the levels are many one can reason on their density.
 
 :::teorema{#molti-livelli} Many levels
-For large $K$ the smallest noise of a signal with density $p$ is about
+For large $K$ and a continuous density $p$ with a finite absolute moment of order greater than two, the minimum noise power is approximately
 
 $$\frac{1}{12 K^2} \left(\int p(x)^{1/3}\, dx\right)^3,$$ {#panter-dite}
 
@@ -224,13 +226,13 @@ and the density of the levels is proportional to $p(x)^{1/3}$.
 :::
 
 :::dimostrazione
-Near $x$ let the levels be $\Delta(x) = 1/(K \lambda(x))$ apart, where $\lambda$ is their density, of integral one. Within so short an interval $p$ is almost constant, the error is uniform and its mean square is $\Delta^2/12$. The noise is therefore $\frac{1}{12 K^2} \int p\, \lambda^{-2}\, dx$. By Hölder’s inequality $\int p^{1/3}\, dx = \int (p \lambda^{-2})^{1/3} \lambda^{2/3}\, dx \le \left(\int p \lambda^{-2}\, dx\right)^{1/3}$, with equality when $\lambda$ is proportional to $p^{1/3}$.
+Near $x$ let the levels be $\Delta(x) = 1/(K \lambda(x))$ apart, where $\lambda$ is their density, of integral one. Within so short an interval $p$ is almost constant, the error is approximately uniform and its mean square is $\Delta^2/12$. The noise is therefore $\frac{1}{12 K^2} \int p\, \lambda^{-2}\, dx$. By Hölder’s inequality $\int p^{1/3}\, dx = \int (p \lambda^{-2})^{1/3} \lambda^{2/3}\, dx \le \left(\int p \lambda^{-2}\, dx\right)^{1/3}$, with equality when $\lambda$ is proportional to $p^{1/3}$.
 :::
 
 It is a result of Panter and Dite ([Polyanskiy and Wu, § 24.1.4]({{fonte:polyanskiyWu}})). When $K$ is doubled, that is, when one digit is added, the noise of (@panter-dite) is divided by four, and the quality grows by 6.02 decibels. For the bell the constant is $\pi \sqrt{3}/2 \approx 2.72$.
 
 :::esempio{#livelli-campana} The levels for a bell
-The table gives the levels computed by Lloyd for a power equal to one. The last column is the theoretical limit $2^{-2R}$, the noise below which no code with $R$ bits per value can go, not even by encoding many values together ([Polyanskiy and Wu, § 26.1.2]({{fonte:polyanskiyWu}})).
+The table gives the levels computed by Lloyd for independent Gaussian samples of mean zero and variance one. The last column is the theoretical limit $2^{-2R}$, the noise below which no code with $R$ bits per value can go, not even by encoding many values together ([Polyanskiy and Wu, § 26.1.2]({{fonte:polyanskiyWu}})).
 
 <div class="sheet"><table><thead><tr><th scope="col">Digits</th><th scope="col">Positive levels</th><th scope="col">Noise</th><th scope="col">Limit</th></tr></thead><tbody><tr><th scope="row">1</th><td>0.798</td><td>0.3634</td><td>0.25</td></tr><tr><th scope="row">2</th><td>0.453 and 1.510</td><td>0.1175</td><td>0.0625</td></tr><tr><th scope="row">3</th><td>0.245, 0.756, 1.344 and 2.152</td><td>0.0345</td><td>0.0156</td></tr></tbody></table></div>
 :::
@@ -250,13 +252,13 @@ Membership becomes a probability, which Bayes’ rule derives from the measureme
 $$r_k(x) = \frac{\pi_k\, N(x; \mu_k, \sigma^2)}{\sum_j \pi_j\, N(x; \mu_j, \sigma^2)}.$$ {#responsabilita}
 
 :::esempio{#appartenenza-misurata-bit} A membership measured in bits
-With centres 2 and 8.33, $\sigma^2 = 1.78$ and equally frequent groups, the weight of the testimony of the card of 6 degrees in favour of the mild group is $\left[(6 - 2)^2 - (6 - 8.33)^2\right]/(2\sigma^2 \ln 2) \approx 4.28$ bits, equal to a probability of 95.1%. For the card of 3 degrees the weight is 11.14 bits in the opposite direction.
+With centres $2$ and $25/3$, variance $\sigma^2 = 16/9$ and equally frequent groups, the card at 6 degrees gives $\left[(6 - 2)^2 - (6 - 25/3)^2\right]/(2\sigma^2 \ln 2) \approx 4.28$ bits of evidence in favour of the warmer group, corresponding to a probability of 95.1%. The card at 3 degrees gives 11.14 bits in the other direction.
 :::
 
-To estimate the parameters one must make greatest the probability of the cards, which contains the logarithm of a sum. The following procedure avoids it, and holds for any model with hidden variables.
+To estimate the parameters we seek the maximum of the log likelihood. Each card contributes the logarithm of a sum. The following procedure avoids maximising it directly.
 
 :::teorema{#em-monotono} Expectation–maximisation
-Let $P(x, z ∣ \theta)$ be a model with observed variables $x$ and hidden ones $z$. Given $\theta$, compute the distribution $P(z ∣ x, \theta)$ and choose $\theta'$ so as to make greatest
+Let $P(x, z ∣ \theta)$ be a model with observed variables $x$ and hidden ones $z$. Assume the joint probabilities are positive on the same support and that the following expectations are finite. Given $\theta$, compute the distribution $P(z ∣ x, \theta)$ and choose $\theta'$ so as to make greatest
 
 $$Q(\theta') = \sum_z P(z ∣ x, \theta)\, \log P(x, z ∣ \theta').$$ {#attesa-completa}
 
@@ -271,10 +273,10 @@ $$\log \frac{P(x ∣ \theta')}{P(x ∣ \theta)} &= Q(\theta') - Q(\theta) \\ &\q
 The difference between the values of $Q$ is not negative by the choice of $\theta'$, and the divergence never is.
 :::
 
-The procedure is called EM, from the initials of its two steps ([Murphy II, § 6.5.3]({{fonte:murphy2}})). For the mixture (@attesa-completa) is a sum of weighted squares, and the second step has an immediate solution, $\mu_k = \sum_i r_k(x_i)\, x_i / \sum_i r_k(x_i)$. Every centre is the mean of all the cards, each according to its own degree of membership. Starting from 2 and 8.33 the centres become 2.06 and 8.37, and the cost of the six cards falls from 20.700 to 20.692 bits.
+The procedure is called EM, from the initials of its two steps ([Murphy II, § 6.5.3]({{fonte:murphy2}})). For the mixture with fixed variance and proportions, maximising (@attesa-completa) amounts to minimising a sum of weighted squares. The second step therefore has an immediate solution, $\mu_k = \sum_i r_k(x_i)\, x_i / \sum_i r_k(x_i)$. Every centre is the mean of all the cards, each according to its own degree of membership. Starting from $2$ and $25/3$ the centres become 2.06 and 8.37, and the cost of the six cards falls from 20.700 to 20.692 bits.
 
 :::proposizione{#limite-assegnazioni} The return to sharp assignments
-When $\sigma^2$ tends to zero, (@responsabilita) tends to one for the nearest centre and to zero for the others, and the two steps become those of K-means.
+Keep the positive group proportions fixed and suppose that each card has a unique nearest centre and every centre receives at least one card. As $\sigma^2$ tends to zero, (@responsabilita) tends to one for the nearest centre and to zero for the others, and the two steps become those of K-means.
 :::
 
 :::dimostrazione

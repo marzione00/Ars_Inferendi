@@ -58,7 +58,7 @@
         <h2>Un appunto che si riscrive</h2>
         <p>Il quadro richiamava ciò che gli era stato insegnato. Per il dispaccio serviva una memoria che si formasse durante la lettura. L’officina prese la macchina delle manopole e ne riportò l’uscita all’ingresso. A ogni parola lo stadio di mezzo riceveva la parola nuova e il valore che esso stesso aveva prodotto alla parola precedente. Una rete così fatta si dice ricorrente, in sigla <strong>RNN</strong>, e l’appunto che trasporta si chiama <strong>stato nascosto</strong>. Un riassunto del genere avevano già tenuto la guardiana di <a href="../catena/#avanti">Vesper-3</a> e chi seguiva la <a href="../rotta/#navetta">navetta</a>. Là il significato di ogni numero era stato deciso prima, qui lo stabilisce l’addestramento.</p>
         {{figura:appunto}}
-        <p>Nel caso più semplice l’appunto è un numero solo, <i>h</i>. Vale +1 dopo «cani» e −1 dopo «cane». Le parole che seguono siano per ora indifferenti, cioè portino un ingresso nullo. La macchina moltiplica l’appunto per 0,8 e lo fa passare per la tangente iperbolica, una curva a esse che tiene il risultato fra −1 e 1.</p>
+        <p>Nel caso più semplice l’appunto è un numero solo, <i>h</i>. All’inizio vale +1 dopo «cani» e −1 dopo «cane». Le parole che seguono siano per ora indifferenti, cioè portino un ingresso nullo. La macchina moltiplica l’appunto per 0,8 e lo fa passare per la tangente iperbolica, una curva a esse che tiene il risultato fra −1 e 1.</p>
         <div class="formula-box"><div class="eq"><button type="button" data-term="L’appunto dopo la parola t.">hₜ</button> = tanh ( <button type="button" data-term="Quanto arriva dall’appunto precedente.">0,8 hₜ₋₁</button> + <button type="button" data-term="Segnale della parola nuova. Vale zero per le parole indifferenti.">xₜ</button> )</div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
         {{trattazione:laboratorio}}
         <p class="prompt">Prima di avviare, stabilisci se un appunto positivo possa diventare negativo leggendo soltanto parole indifferenti. Allunga poi la frase e confronta le tre curve.</p>
@@ -68,9 +68,9 @@
           <figcaption>Dopo quattro parole l’appunto è 0,288 e il plurale costa 0,507 bit. Dopo dodici è 0,046 e il costo è 0,904. <a href="../#rnn">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:rnn}}
-        <p>L’aritmetica esatta è un lusso che gli strumenti non hanno. Il contabile suppose che a ogni copiatura si aggiungesse un disturbo casuale di ampiezza 0,2, e domandò quanti bit sul soggetto rimanessero nell’appunto. Dopo quattro parole ne resta mezzo, dopo otto un ventesimo. Ogni parola è un <a href="../comunicazione/#capacita">canale disturbato</a>, e l’appunto li attraversa tutti in fila.</p>
+        <p>L’aritmetica esatta è un lusso che gli strumenti non hanno. Il contabile suppose che a ogni copiatura, prima della tangente iperbolica, si aggiungesse un disturbo gaussiano indipendente, di media zero e scarto tipo 0,2, e domandò quanti bit sul soggetto rimanessero nell’appunto. Dopo quattro parole ne resta mezzo, dopo otto un ventesimo. Ogni parola è un <a href="../comunicazione/#capacita">canale disturbato</a>, e l’appunto li attraversa tutti in fila.</p>
         {{figura:eco}}
-        <p>Con un peso di 1,5 le cose vanno diversamente. La curva possiede allora due posizioni di riposo, 0,86 e −0,86, e l’appunto disturbato vi ritorna da solo. Dopo quaranta parole conserva 0,993 bit. È la stabilità del quadro delle lampade, ridotta a due ricordi. Lo stesso appunto, però, si lascerebbe difficilmente correggere quando comincia un’altra frase. Conservare e aggiornare chiedono pesi diversi.</p>
+        <p>Con un peso di 1,5 le cose vanno diversamente. La curva possiede allora due posizioni di riposo stabili, 0,86 e −0,86, e dopo un piccolo disturbo l’appunto vi ritorna da solo. Dopo quaranta parole conserva 0,993 bit. È la stabilità del quadro delle lampade, ridotta a due ricordi. Lo stesso appunto, però, si lascerebbe difficilmente correggere quando comincia un’altra frase. Conservare e aggiornare chiedono pesi diversi.</p>
       </section>
       <section id="ritorno">
         <h2>Il segnale che risale</h2>
@@ -88,7 +88,7 @@
       </section>
       <section id="lstm">
         <h2>Una memoria con tre porte</h2>
-        <p>Il guardiano aveva un’abitudine che risolse la difficoltà. Scriveva le notizie da conservare su un foglio che non copiava mai, e su un altro i calcoli del momento. L’officina diede alla macchina lo stesso ordinamento. Una <strong>memoria</strong> <i>c</i> attraversa la frase quasi inalterata, e tre <strong>porte</strong>, valori fra zero e uno, decidono quanto conservarne, quanto aggiungervi e quanto mostrarne. Sepp Hochreiter e Jürgen Schmidhuber avevano proposto nel 1997 una cella di questo genere, la <strong>LSTM</strong> (<a href="{{fonte:murphy1}}">Murphy, § 15.2.7.2</a>).</p>
+        <p>Il guardiano aveva un’abitudine che risolse la difficoltà. Scriveva le notizie da conservare su un foglio che non copiava mai, e su un altro i calcoli del momento. L’officina diede alla macchina lo stesso ordinamento. Una <strong>memoria</strong> <i>c</i> può attraversare la frase quasi inalterata, e tre <strong>porte</strong>, valori fra zero e uno, decidono quanto conservarne, quanto aggiungervi e quanto mostrarne. È la forma a tre porte della <strong>LSTM</strong>, una cella che Sepp Hochreiter e Jürgen Schmidhuber avevano proposto nel 1997 con due sole porte (<a href="{{fonte:murphy1}}">Murphy, § 15.2.7.2</a>).</p>
         <div class="formula-box"><div class="eq"><button type="button" data-term="La memoria aggiornata.">cₜ</button> = <button type="button" data-term="Parte conservata della memoria precedente.">fₜ cₜ₋₁</button> + <button type="button" data-term="Parte della proposta nuova che viene scritta.">iₜ gₜ</button> <br> <button type="button" data-term="L’appunto mostrato al resto della macchina.">hₜ</button> = <button type="button" data-term="La porta di uscita regola la lettura della memoria.">oₜ tanh(cₜ)</button></div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
         {{figura:celle}}
         {{trattazione:lstm}}
@@ -96,11 +96,11 @@
         <figure class="panel lab" data-lesson="lstm">
           <div class="strip">Le tre porte <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>Conservando il 95% a ogni parola, dopo quattro parole il plurale costa 0,218 bit, contro 0,507 della rete semplice. Con l’uscita chiusa costa un bit, benché la memoria sia intatta. <a href="../#lstm">Apri il laboratorio separato</a></figcaption>
+          <figcaption>Conservando il 95% a ogni parola, dopo quattro parole il plurale costa 0,218 bit, contro 0,507 della rete semplice. Con l’uscita chiusa costa un bit, benché nella memoria resti ancora più dell’80% del ricordo. <a href="../#lstm">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:lstm}}
         <p>Nel laboratorio le porte sono ferme. In una rete addestrata le decide la rete stessa, parola per parola. Elman aveva mostrato che una rete ricorrente semplice, con un lessico di 23 voci, poteva imparare a far concordare il verbo con il primo nome attraverso una proposizione interposta (<a href="{{fonte:elman1991}}">Elman, Machine Learning</a>). Abbiamo proposto a piccole reti di quattro unità un compito affine. Leggono un soggetto, poi altri nomi di numero casuale, e devono dire se il primo era plurale.</p>
-        <p>Con otto nomi intermedi imparano tutte. Con sedici riescono 85 reti semplici su cento e soltanto 63 LSTM. Il risultato sorprende finché non si guarda la porta che conserva. All’inizio dell’addestramento è aperta a metà, e la memoria si dimezza a ogni parola. Partendo con la porta più aperta riescono tutte e cento. Con trentadue nomi le prove riuscite sono 38, 1 e 56.</p>
+        <p>Con otto nomi intermedi imparano tutte. Con sedici riescono 85 reti semplici su cento e soltanto 63 LSTM. Il risultato sorprende finché non si guarda la porta che conserva. All’inizio dell’addestramento è aperta all’incirca a metà, e a ogni parola del vecchio ricordo resta circa la metà. Partendo con la porta più aperta riescono tutte e cento. Con trentadue nomi le prove riuscite sono 38, 1 e 56.</p>
         {{figura:lontananza}}
       </section>
       <section id="gru">
@@ -118,7 +118,7 @@
       </section>
       <section id="riassunto">
         <h2>Il cane nero e il cane bianco</h2>
-        <p>Fra i dispacci ve n’era uno da tradurre per una nave straniera. Vi si parlava di un cane nero. L’italiano mette il colore dopo il nome, l’inglese prima, e la traduzione non può cominciare finché non si è letta l’ultima parola. L’officina collegò due macchine. La prima, l’<strong>encoder</strong>, legge tutta la frase e consegna l’appunto finale. La seconda, il <strong>decoder</strong>, lo riceve e scrive la traduzione.</p>
+        <p>Fra i dispacci ve n’era uno da tradurre per una nave straniera. Vi si parlava di un cane nero. In «cane nero» il colore viene dopo il nome, in «black dog» prima, e la macchina non sa da quale colore cominciare finché non si è letta l’ultima parola. L’officina collegò due macchine. La prima, l’<strong>encoder</strong>, legge tutta la frase e consegna l’appunto finale. La seconda, il <strong>decoder</strong>, lo riceve e scrive la traduzione.</p>
         {{trattazione:riassunto}}
         <p class="prompt">Prova «cane nero» e «cane bianco», con e senza la traccia del colore. Individua il passaggio in cui le due frasi diventano indistinguibili.</p>
         <figure class="panel lab" data-lesson="encoder">
@@ -128,11 +128,11 @@
         </figure>
         {{nota:encoder}}
         {{figura:valigia}}
-        <p>Due frasi che lasciano lo stesso appunto ricevono la stessa traduzione. Allungando la frase l’appunto resta della medesima grandezza, e prima o poi qualcosa ne resta fuori. Nel settembre del 2014 Dzmitry Bahdanau, Kyunghyun Cho e Yoshua Bengio indicarono in questa strettoia il limite delle macchine per tradurre di allora (<a href="{{fonte:arxiv1409_0473}}">Bahdanau, Cho e Bengio</a>).</p>
+        <p>Per due frasi che lasciano lo stesso appunto la macchina assegna le stesse probabilità alle traduzioni possibili. Allungando la frase l’appunto resta della medesima grandezza. A precisione finita, se i particolari da tradurre continuano ad aumentare, prima o poi qualcosa ne resta fuori. Nel settembre del 2014 Dzmitry Bahdanau, Kyunghyun Cho e Yoshua Bengio indicarono in questa strettoia il limite delle macchine per tradurre di allora (<a href="{{fonte:arxiv1409_0473}}">Bahdanau, Cho e Bengio</a>).</p>
       </section>
       <section id="attenzione">
         <h2>Rileggere gli appunti</h2>
-        <p>Il rimedio era semplice da enunciare. La prima macchina lascia sul tavolo tutti i propri appunti, uno per parola, e la seconda li consulta prima di scrivere. A ciascuno assegna un punteggio secondo ciò che le occorre in quel momento, trasforma i punteggi in pesi con la <a href="../strati/#softmax">softmax</a> e legge la media pesata degli appunti. L’operazione si chiama <strong>attenzione</strong>. In questa forma, detta additiva, il punteggio si ottiene sommando un segnale che viene dalla richiesta e uno che viene dall’appunto.</p>
+        <p>Il rimedio era semplice da enunciare. La prima macchina lascia sul tavolo tutti i propri appunti, uno per parola, e la seconda li consulta prima di scrivere. A ciascuno assegna un punteggio secondo ciò che le occorre in quel momento, trasforma i punteggi in pesi con la <a href="../strati/#softmax">softmax</a> e legge la media pesata degli appunti. L’operazione si chiama <strong>attenzione</strong>. In questa forma, detta additiva, si sommano un segnale che viene dalla richiesta e uno che viene dall’appunto. Dalla somma, per mezzo della tangente iperbolica e di una somma pesata, si ricava il punteggio.</p>
         {{trattazione:attenzione}}
         <p class="prompt">Torna ai cani del vicino. Il primo appunto indica il plurale, il terzo il singolare. Togli il primo e osserva i pesi degli altri due.</p>
         <figure class="panel lab" data-lesson="additiva">
@@ -163,10 +163,10 @@
         </div>
         <div class="quiz" data-hint="Cerca la porta che compare soltanto nella formula di h.">
           <h3>III. Il ricordo nascosto</h3>
-          <p>Quale porta si può chiudere senza alterare la memoria già scritta?</p>
+          <p>Quale porta si può chiudere per nascondere l’appunto senza alterare la memoria scritta a quel passo?</p>
           <div class="tools js"><button data-ok>Quella di uscita</button><button>Quella che conserva</button><button>Entrambe</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Soluzione ragionata</summary><p>Con l’uscita chiusa <i>h</i> è zero e <i>c</i> resta com’era. Si può controllare nel <a href="#lstm">laboratorio</a>.</p></details>
+          <details><summary>Soluzione ragionata</summary><p>Con l’uscita chiusa <i>h</i> è zero e il calcolo di <i>c</i> a quel passo resta lo stesso. Si può controllare nel <a href="#lstm">laboratorio</a>.</p></details>
         </div>
         <div class="quiz" data-hint="La somma dei pesi rimasti deve tornare a uno.">
           <h3>IV. Un appunto in meno</h3>

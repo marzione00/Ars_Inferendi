@@ -2,11 +2,11 @@
 
 ### Two kinds of memory
 
-The memory required by a language model is divided into a fixed part, which contains the weights, and a part proportional to the conversations open. If the model has $N$ weights each written with $b$ binary digits, and if every position read leaves $m$ bytes in store, $c$ conversations of length $n$ need
+To answer, the machine keeps the weights and, for each open conversation, the keys and values of the positions already read. With $N$ weights of $b$ binary digits each and $m$ bytes stored per position, $c$ conversations of length $n$ require
 
 $$S = \frac{N b}{8} + c\, n\, m$$ {#memoria-totale}
 
-bytes. The chapter examines one after another the factors of (@memoria-totale) and the means of reducing them. The number $N$ is fixed by the shape of the network, $m$ by the way in which keys and values are kept, $b$ by the precision with which the numbers are written.
+bytes, excluding scales and working memory. Each factor in (@memoria-totale) has its own origin. The number $N$ is fixed by the shape of the network, $m$ by the way in which keys and values are kept, $b$ by the precision with which the numbers are written.
 
 ### How many distinct models
 
@@ -20,18 +20,18 @@ Let $\mathcal{H}$ be a finite set of rules that answer yes or no, and let $M$ ex
 For a fixed rule Hoeffding’s inequality bounds the probability of a gap greater than $\varepsilon$ by $2 e^{-2M\varepsilon^2}$. The event that the gap occurs for at least one rule is the union of $|\mathcal{H}|$ events, and the probability of a union does not exceed the sum of the probabilities ([Murphy I, § 5.4.4.1]({{fonte:murphy1}})).
 :::
 
-Setting $|\mathcal{H}| = 2^{Nb}$ one finds that, to keep the gap within $\varepsilon$ with probability at least $1 - \delta$, it is enough to have
+Using $|\mathcal{H}| \le 2^{Nb}$ one finds that, to keep the gap within $\varepsilon$ with probability at least $1 - \delta$, it is enough to have
 
 $$M = \frac{N b \ln 2 + \ln(2/\delta)}{2 \varepsilon^2}$$ {#esempi-necessari}
 
-examples. The number grows in proportion to the memory occupied by the weights. For the little GPT, with 18,560 weights of sixteen digits, $\varepsilon = 0.1$ and $\delta = 0.05$, the formula (@esempi-necessari) requires about 10.3 million of them, while the machine learnt from twenty-eight sentences. The theorem supplies a sufficient condition, which holds for every distribution and for the worst rule, and a particular machine can succeed with much less if the structure of the network agrees with that of the data. The inequality explains, however, why reducing the digits of a weight, the operation with which the chapter ends, has a favourable effect on the confidence in the predictions as well.
+examples, rounding up. Ask the little GPT for a yes or no answer, for instance whether the most likely verb is “abbaia”. With 18,560 weights of sixteen digits each, scales fixed in advance, $\varepsilon = 0.1$ and $\delta = 0.05$, the formula (@esempi-necessari) gives about 10.3 million examples. This sufficient condition holds for all the rules at once. Fewer digits per weight lower the bound but may worsen the answers of a particular machine. The cost in bits can grow without limit and differs from the binary error of the theorem.
 
 # laboratorio
 
 ### The number of the weights
 
 :::proposizione{#conto-pesi} Weights of a causal model
-A model with a vocabulary of $V$ entries, vectors of $d$ coordinates, $L$ blocks and inner networks that widen the vector $r$ times has, neglecting the normalisations and the constant terms,
+A model with a vocabulary of $V$ entries, vectors of $d$ coordinates, $L$ blocks and inner networks that widen the vector $r$ times has, with ordinary attention and no position table, neglecting normalisations and constant terms,
 
 $$N = V d + L\,(4 + 2r)\, d^2$$ {#pesi-modello}
 
@@ -42,7 +42,7 @@ weights, if the table of the words also serves for the output.
 The table has $V$ rows and $d$ columns. In every block the tables of queries, keys, values and output of the attention have $d^2$ elements each, whatever the [number of heads](../transformer/#def-teste). The inner network has a matrix of $d$ rows and $rd$ columns and one with the dimensions exchanged, for a total of $2r d^2$ elements.
 :::
 
-With $r = 4$, the most common value, the coefficient in (@pesi-modello) is 12. The second term prevails over the first when $V < 12 L d$: for the same number of weights one can double the width by reducing the number of blocks to a quarter. Two thirds of the weights of every block belong to the inner network.
+With $r = 4$ the coefficient in (@pesi-modello) is 12. The second term exceeds the first when $V < 12 L d$. Doubling the width and cutting the number of blocks to a quarter leaves the weight count in the blocks unchanged but doubles that of the word table. Two thirds of the weights in each block belong to the inner network.
 
 ### The number of operations
 
@@ -58,18 +58,18 @@ For the model of the estimate and a hundred million tokens the operations are ab
 
 $$12\, L\, n\, d$$ {#confronti-token}
 
-operations. Comparing (@confronti-token) with the term of the blocks, $6 \cdot 12 L d^2$, one sees that the comparisons equal the rest of the work when $n = 6d$. For the model of the estimate this happens at 1,536 positions; with longer texts the expense is dominated by the number of pairs. The causal mask halves the useful comparisons and doubles the length at which the two are equal, if the program avoids computing those that will be discarded.
+operations. Comparing (@confronti-token) with the term for the blocks, $6 \cdot 12 L d^2$, gives a balance at $n = 6d$, or 1,536 positions in our estimate. Including the word table brings the balance to $6d + V/(2L)$, or 1,792 positions. With a causal mask, skipping the forbidden comparisons leaves about half the pairs and nearly doubles both lengths.
 
 ### How to divide the expense
 
-A larger model predicts better, and so does one trained on more text. Since the total expense for $T$ tokens is $C = 6NT$, an increase in $N$ is paid for with a decrease in $T$. The same authors observed that the loss decreases according to power laws, and [Hoffmann and others (2022)]({{fonte:arxiv2203_15556}}) described it by the formula
+In the trials of Kaplan and colleagues, prediction improved with model size or with the amount of text. If we estimate the cost of $T$ tokens by $C = 6NT$, an increase in $N$ is paid for with a decrease in $T$. The same authors observed that the loss decreases according to power laws, and [Hoffmann and others (2022)]({{fonte:arxiv2203_15556}}) described it by the formula
 
 $$\ell(N, T) = E + \frac{A}{N^{\alpha}} + \frac{B}{T^{\beta}},$$ {#legge-scala}
 
 in which $E$ represents the uncertainty of the text itself and the other two terms what is lost because the model and the register are finite.
 
 :::proposizione{#ripartizione} Division of the expense
-If the loss follows (@legge-scala) and the expense $C = 6NT$ is fixed, the loss is smallest when
+If the loss follows (@legge-scala) with $A,B,\alpha,\beta>0$ and the expense $C = 6NT$ is fixed, the loss is smallest when
 
 $$\frac{\alpha A}{N^{\alpha}} = \frac{\beta B}{T^{\beta}},$$ {#equilibrio-spesa}
 
@@ -105,7 +105,7 @@ If $U_i = R^i$ with $R$ orthogonal, we have $U_i^\top U_j = R^{-i} R^{j} = R^{j 
 In a suitable basis, a real orthogonal matrix acts by rotations in independent planes and possible sign changes on individual axes. A reflection in the plane, for example, satisfies the theorem and reverses orientation. Su and colleagues use the case in which all coordinates can be paired and each pair rotates at its own rate.
 
 :::proposizione{#conto-distanza} The score with rotations
-Let $\theta_1, \ldots, \theta_{d/2}$ be the speeds of the $d/2$ pairs. If $\rho_t$ and $\varphi_t$ denote the product of the lengths and the angle between the components of $\mathbf{q}$ and $\mathbf{k}$ in pair $t$, the score between positions $i$ and $j$ is
+Let $\theta_1, \ldots, \theta_{d/2}$ be the speeds of the $d/2$ pairs. If $\rho_t$ and $\varphi_t$ denote the product of the lengths and the directed angle from the component of $\mathbf{q}$ to that of $\mathbf{k}$ in pair $t$, the score between positions $i$ and $j$ is
 
 $$\sum_{t=1}^{d/2} \rho_t \cos\left(\varphi_t + (j - i)\theta_t\right).$$ {#somma-coseni}
 :::
@@ -120,7 +120,7 @@ With a single speed of 30 degrees the sum (@somma-coseni) takes the same value a
 
 ### Why the store is enough
 
-The procedure rests on the [causality of the stack of layers](../transformer/#protezione-vale-tutti). When a token is added at the end the vectors of the preceding positions remain unchanged in every layer, and with them their keys and their values. The new position needs its own query, which is computed, and all the keys and values, which are in store. The result coincides with that of a complete reading.
+The procedure rests on the [causality of the stack of layers](../transformer/#protezione-vale-tutti). When a token is added at the end the vectors of the preceding positions remain unchanged in every layer, and with them their keys and their values. For the new position we compute the query, key and value. The new pair joins the ones in store. The result coincides with that of a complete reading.
 
 :::proposizione{#pareggio-cache} Memory of a conversation
 A model with $L$ blocks and vectors of $d$ coordinates, which writes numbers with $\beta$ bytes, stores $m = 2 L d \beta$ bytes per position. If the weights, written with the same precision, are counted by (@pesi-modello) with $r = 4$, a conversation occupies as much as the weights at the length
@@ -132,7 +132,7 @@ $$n^{*} = \frac{V}{2L} + 6d.$$ {#lunghezza-pareggio}
 Every block stores a key and a value, and the coordinates of the heads added together are $d$ for each of the two. Equating $2 L d \beta\, n$ to $\beta (V d + 12 L d^2)$ and dividing by $2 L d \beta$ gives the result.
 :::
 
-For the model of the estimate the formula (@lunghezza-pareggio) gives $4096/16 + 6 \cdot 256 = 1792$ positions. The term that prevails is $6d$, the same value at which the comparisons between positions equal the rest of the calculation: beyond a few thousand positions, both the time and the space of a model of this width are spent on the past of the conversation.
+For the model in our estimate (@lunghezza-pareggio) gives $4096/16 + 6 \cdot 256 = 1792$ positions. At that length, counting all pairs, the comparisons also cost as much as the products with all the weight tables.
 
 ### The price of a fixed memory
 
@@ -150,7 +150,7 @@ which are updated by one addition at every new token.
 The numerator of the output is $\sum_{j \le i} (\phi(\mathbf{q}_i) \cdot \phi(\mathbf{k}_j))\, \mathbf{v}_j = \phi(\mathbf{q}_i)\, G_i$, and the denominator is $\phi(\mathbf{q}_i) \cdot \mathbf{g}_i$. Both depend on the past through the two sums.
 :::
 
-The state (@stato-lineare) has a size independent of the length of the text, and the loss that follows from it is inevitable.
+The number of coordinates in the state (@stato-lineare) is independent of the length of the text. If each is written with a fixed number of digits, sufficiently long texts will eventually be confused.
 
 :::proposizione{#memoria-finita} Capacity of a state
 A procedure that summarises every text of $n$ tokens in a state of $B$ binary digits can return the text exactly only if $B \ge n \log_2 V$.
@@ -160,7 +160,7 @@ A procedure that summarises every text of $n$ tokens in a state of $B$ binary di
 The possible texts are $V^n$ and the states at most $2^B$. If $2^B < V^n$ two different texts have the same state, and no rule can return both.
 :::
 
-The store of keys and values, which grows in proportion to $n$, is therefore the condition for every word of the past to be recalled exactly. The bound of [@memoria-finita] is however much lower than what the machine occupies: in the model of the estimate a token is worth twelve binary digits, and its store contains 65,536. The gap measures how much space could be saved, and justifies the attempts described in the next section.
+Exact recall of every text therefore requires memory that grows at least in proportion to $n$. In our estimate twelve binary digits would suffice to store the index of a token, while its keys and values take up 65,536. Storing only the indices would attain the bound in [@memoria-finita], but to answer we would have to repeat the calculations that the store saves us.
 
 :::esempio{#byte-posizione} The bytes of a position
 Every position leaves a key and a value in each head of each block. With 16 coordinates, two heads, two blocks and two bytes per number the result is $2 \cdot 16 \cdot 2 \cdot 2 \cdot 2 = 256$ bytes. For the model of the estimate they are $2 \cdot 256 \cdot 8 \cdot 2 = 8192$, that is 8 KiB per position. After 1,792 positions the conversation takes up as much as the weights.
@@ -195,27 +195,27 @@ In language models the mixture (@mescolanza) is applied to the outputs of the in
 
 $$\mathbf{y} = \sum_{k \in S(\mathbf{x})} \frac{g_k(\mathbf{x})}{\sum_{l \in S(\mathbf{x})} g_l(\mathbf{x})}\, E_k(\mathbf{x}).$$ {#esperti-scelti}
 
-If the common parts have $N_0$ weights and every expert has $N_1$, the space occupied is proportional to $N_0 + K N_1$ and the work per token to $N_0 + m N_1$. The advantage lies in being able to increase $K$ without increasing the work.
+If the common parts have $N_0$ weights and every expert has $N_1$, the space occupied is proportional to $N_0 + K N_1$ and the work per token to $N_0 + m N_1$. This count omits the work of the router and the transfer of data. At fixed $m$ one can increase $K$ without increasing the work of the experts.
 
 ### The balance of the shifts
 
 The derivative of (@esperti-scelti) with respect to the weights of an excluded expert is zero, and an expert seldom called receives few corrections, improves less and is called even less. Imbalances therefore tend to grow, if training does not oppose them. Their effect on time is easily computed when the experts work in parallel.
 
 :::proposizione{#turni} Cost of an imbalance
-If $n$ tokens require $m$ experts each and expert $k$ receives $c_k$ calls, with the experts in parallel the time is proportional to $\max_k c_k$, which is not less than $nm/K$. Equality holds only if all receive the same number of calls.
+If $n$ tokens require $m$ experts each and expert $k$ receives $c_k$ calls, with the experts in parallel and the same time per call, the total time is proportional to $\max_k c_k$, which is not less than $nm/K$. Equality holds only if all receive the same number of calls.
 :::
 
 :::dimostrazione
 The sum of the $c_k$ is $nm$, and the maximum of $K$ numbers is not less than their mean, with equality only when the numbers are equal.
 :::
 
-In the six tokens of the laboratory the calls are 4, 1 and 1. The time is that of four calls, twice the two that a uniform division would have required. The entropy of the distribution of the calls, 1.252 bits against the $\log_2 3 \approx 1.585$ of the uniform division, sums up the imbalance in a single number, and it is a quantity that can be added to the loss in order to correct it.
+In the six tokens of the laboratory the calls are 4, 1 and 1. The time is that of four calls, twice the two that a uniform division would have required. The entropy of the distribution of the calls, 1.252 bits against the $\log_2 3 \approx 1.585$ of the uniform division, sums up the imbalance in a single number, and a higher entropy favours balance. One can subtract from the loss a positive multiple of the entropy of the mean shares assigned by the router before selection.
 
 # precisione
 
 ### The rounding error
 
-Suppose that numbers between $-w$ and $w$ are to be written with $b$ binary digits. With a symmetrical scale one has the integers from $-(2^{b-1} - 1)$ to $2^{b-1} - 1$, and the distance between two marks is
+Suppose that numbers between $-w$ and $w$, with $w>0$, are to be written with $b \ge 2$ binary digits. With a symmetrical scale one has the integers from $-(2^{b-1} - 1)$ to $2^{b-1} - 1$, and the distance between two marks is
 
 $$\Delta = \frac{w}{2^{b-1} - 1}.$$ {#passo-scala}
 
@@ -243,7 +243,7 @@ Let $z = \mathbf{h} \cdot \mathbf{u}$ be a score, and let the rounding errors of
 The error is $\sum_t h_t \epsilon_t$. By independence its variance is $\sum_t h_t^2\, \Delta^2/12$.
 :::
 
-The vector $\mathbf{h}$ comes out of a [normalisation](../transformer/#def-layernorm), and its length is exactly $\sqrt{32}$. With four digits the standard deviation of a score is 0.118, and it alters a probability by a factor close to 1.12. With two digits it rises to 0.823, and the typical factor is 2.28. The loss remains almost unchanged as long as the error on the scores is small with respect to their differences, and grows abruptly when it becomes of the same order: from 1.578 bits per token one passes to 1.585 with four digits and to 2.003 with two.
+After [normalisation](../transformer/#def-layernorm) the length of $\mathbf{h}$ is close to $\sqrt{32}$. With four digits the estimated standard deviation of the error on a score is 0.118. Raising the score by that amount multiplies its exponential by $e^{0.118} \approx 1.12$. With two digits the deviation rises to 0.823 and the factor to 2.28. To find the change in probability we must also recompute the denominator of the softmax. Rounding the output table alone brings the cost on the four test sentences from 1.578 bits per token to 1.585 with four digits and to 2.003 with two.
 
 ### Unequal marks
 
@@ -255,10 +255,10 @@ The bits of memory and those of prediction have the same unit and different mean
 
 $$N b + T\, \ell(b)$$ {#descrizione-totale}
 
-digits, where $\ell(b)$ is the loss with weights of $b$ digits. It is the criterion of the shortest description, and the best precision is the one that minimises (@descrizione-totale) ([MacKay, § 28.3]({{fonte:mackay}})).
+digits, where $\ell(b)$ is the loss in bits per token with weights of $b$ digits. We count the ideal cost of the text and omit the space for the scales if it is common to the precisions compared. It is the criterion of the shortest description, and the best precision is the one that minimises (@descrizione-totale) ([MacKay, § 28.3]({{fonte:mackay}})).
 
 :::proposizione{#precisione-ottima} Optimal precision
-If as an effect of rounding the loss increases by $\kappa\, 4^{-b}$, the total (@descrizione-totale) is smallest for
+If we treat $b$ as a real variable and suppose that rounding increases the loss by $\kappa\, 4^{-b}$, the total (@descrizione-totale) is smallest for
 
 $$b^{*} = \frac{1}{2} \log_2 \frac{2 \kappa \ln 2 \cdot T}{N}.$$ {#cifre-ottime}
 :::
@@ -267,7 +267,7 @@ $$b^{*} = \frac{1}{2} \log_2 \frac{2 \kappa \ln 2 \cdot T}{N}.$$ {#cifre-ottime}
 The derivative of $Nb + T\kappa\, 4^{-b}$ with respect to $b$ is $N - T \kappa \ln 4 \cdot 4^{-b}$. Setting it to zero gives $4^{b} = 2\kappa \ln 2 \cdot T/N$. The second derivative is positive, and the point is a minimum.
 :::
 
-The hypothesis on the loss follows from the preceding propositions: near a minimum the loss grows with the square of the errors on the weights, and these have variance proportional to $4^{-b}$. According to (@cifre-ottime) every time the use of the model quadruples it is convenient to add one digit to all the weights. For the output table alone the comparison can be made directly. Passing from four to two digits one saves 208 bytes, that is 1,664 bits, and loses 0.418 bits per token: the coarser table is convenient for texts that do not exceed 3,984 tokens.
+The assumption is an approximation for small errors, when the loss near the minimum is nearly quadratic and the variance of the errors is proportional to $4^{-b}$. By (@cifre-ottime), quadrupling the use of the model raises the optimum precision by one digit. Among available precisions we compare those on either side of the minimum. For the output table alone, going from four digits to two saves 1,664 bits and costs about 0.41767 extra bits per token on the four sentences. At that rate the saving would run out after about 3,984 tokens.
 
 :::esempio{#griglia-quattro-cifre} A grid with four digits
 With four binary digits the fifteen whole numbers from −7 to 7 are used. If the largest weight is 0.7, the marks are $0.7/7 = 0.1$ apart, and the weight 0.23 becomes the whole number 2. A hundred weights take up 400 bits, plus the 32 of the scale. A single very large weight widens the marks for all. For this reason many scales are preferred, one for each group of weights, and the space to write them is paid for.

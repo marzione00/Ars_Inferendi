@@ -307,12 +307,12 @@ export const language = {
   smoothing: {
     steps: [
       [
-        'Senza tacche i quattro verbi letti ricevono un quarto ciascuno, «corre» nulla.',
-        'Without tallies the four verbs read receive a quarter each, “corre” nothing.',
+        'Senza tacche aggiunte i quattro verbi letti ricevono un quarto ciascuno, «corre» nulla.',
+        'Without extra tallies each of the four observed verbs gets a quarter and “corre” gets nothing.',
       ],
       [
         'Con una tacca per voce i primi scendono a 2/9 e «corre» sale a 1/9.',
-        'With one tally per entry the first fall to 2/9 and “corre” rises to 1/9.',
+        'With one tally added per entry the first four drop to 2/9 each and “corre” rises to 1/9.',
       ],
     ],
     art: (k) =>
@@ -350,23 +350,23 @@ export const language = {
             );
           })
           .join('') +
-        tag(354, 48, t('Due parole, tre token', 'Two words, three tokens'), green)
+        tag(354, 48, t('Due parole, tre tipi', 'Two words, three types'), green)
       );
     },
   },
   bpe: {
     steps: [
       [
-        '«cane cani cane» lettera per lettera, dodici segni.',
-        '“cane cani cane” letter by letter, twelve signs.',
+        '«cane cani cane» lettera per lettera, dodici segni senza contare gli spazi.',
+        '“cane cani cane” letter by letter, twelve signs with spaces left out.',
       ],
       [
-        'La coppia più frequente, «c a», diventa un segno solo.',
-        'The most frequent pair, “c a”, becomes a single sign.',
+        '«c a» e «a n» compaiono tre volte ciascuna. Si fonde «c a», la prima che si incontra.',
+        '“c a” and “a n” occur three times each. The first pair encountered, “c a”, is merged.',
       ],
       [
         'Poi si fondono «ca» e «n». I segni sono sei.',
-        'Then “ca” and “n” merge. The signs are six.',
+        'Then “ca” and “n” merge, leaving six signs.',
       ],
     ],
     art: (k) => {

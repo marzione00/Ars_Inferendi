@@ -206,8 +206,8 @@ export const generators = {
   temperatura: {
     steps: [
       [
-        'Con T = 0,65 le voci probabili si rafforzano.',
-        'With T = 0.65 the probable entries grow stronger.',
+        'Con T = 0,65 cresce il vantaggio della voce più probabile.',
+        'With T = 0.65 the most likely entry extends its lead.',
       ],
       [
         'Con T = 1 restano le probabilità della macchina dopo «il cane».',
@@ -238,8 +238,8 @@ export const generators = {
         'The five most probable entries after “il cane”.',
       ],
       [
-        'Top-k con k = 3 conserva le prime tre e ridistribuisce il resto.',
-        'Top-k with k = 3 keeps the first three and redistributes the rest.',
+        'Top-k con k = 3 conserva le prime tre e ne riporta a uno la somma delle probabilità.',
+        'Top-k with k = 3 keeps the first three and rescales their probabilities to sum to one.',
       ],
       [
         'Top-p con p = 90% ne conserva quante bastano per raggiungere nove decimi, qui sei. Le prime cinque sono nella figura.',
@@ -272,8 +272,8 @@ export const generators = {
       ],
       ['Ai posti 1 e 4 l’angolo è lo stesso.', 'At positions 1 and 4 the angle is the same.'],
       [
-        'Ai posti 5 e 8 anche. Il prodotto dipende soltanto dalla distanza.',
-        'At positions 5 and 8 too. The product depends only on the distance.',
+        'Ai posti 5 e 8 anche. Spostando insieme le due parole, il prodotto resta lo stesso.',
+        'At positions 5 and 8 too. Shifting both words together leaves the product unchanged.',
       ],
     ],
     art: (k) => {

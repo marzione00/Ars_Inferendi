@@ -2,7 +2,7 @@ import { localize } from './locale.js';
 
 export const copy = {
   activateASingleIndex: localize('Accendi un solo indice', 'Activate a single index'),
-  addTheRow: localize('Aggiungi la riga ', 'Add the row '),
+  addTheRow: localize('Aggiungi la riga ', 'Add row '),
   addToEach: localize('Aggiungi α a tutti', 'Add α to each'),
   afterTheNearEachVerbObserved: localize(
     'Dopo «del vicino» ciascun verbo osservato compare una volta. «Corre» manca.',
@@ -15,8 +15,8 @@ export const copy = {
   bitsForTheVerb: localize(' bit per il verbo', ' bits for the verb'),
   bpeAnswers: ['an', 'ne', 'ca'],
   bpeExplanation: localize(
-    'Le coppie «ca» e «an» compaiono tre volte. «Ca» è la prima incontrata. Una lista più corta può richiedere più bit per ogni identificativo.',
-    'The pairs “ca” and “an” appear three times. “Ca” is the first met. A shorter list may need more bits for each identifier.',
+    'Le coppie «ca» e «an» compaiono tre volte. La prima che si incontra è «ca». Una lista più corta può richiedere più bit per ogni identificativo.',
+    'The pairs “ca” and “an” each occur three times. “ca” comes first. A shorter list may need more bits for each identifier.',
   ),
   bpeFormula: localize('(a, b) diventa ab', '(a, b) becomes ab'),
   bpeInstructions: localize(
@@ -32,7 +32,7 @@ export const copy = {
     'The merges are learnt on the training texts and applied to new texts in the same order.',
   ),
   bpePrompt: localize(
-    'Prima fusione, a parità da sinistra?',
+    'A parità di frequenza si sceglie la coppia più a sinistra. Quale si fonde per prima?',
     'Which pair merges first if ties go to the leftmost pair?',
   ),
   bpeQuestion: localize('Quanto si accorcia la lista?', 'How much shorter does the list get?'),
@@ -246,12 +246,12 @@ export const copy = {
   trigram: localize('Trigramma', 'Trigram'),
   unigram: localize('Unigramma', 'Unigram'),
   useOnlyWhatPrecedesThisPosition: localize(
-    'Si usa solo ciò che precede questa posizione. Il modello è stimato sui quattro dispacci, compreso questo.',
-    'Only what comes before this position is used. The model is estimated on the four dispatches, this one included.',
+    'I conteggi provengono dai quattro dispacci, compreso questo. A ogni voce si aggiunge una tacca. Il trigramma parte senza contesto, poi usa una parola e infine due.',
+    'The counts come from all four dispatches, including this one. Add one tally per entry. The trigram starts without context, then uses one word and finally two.',
   ),
   useTheSameTextAndBoundaries: localize(
-    'Si usano lo stesso testo e gli stessi confini. Il token finale non è contato. Un carattere accentato può occupare più byte.',
-    'The same text and the same boundaries are used. The final token is not counted. An accented character may take up more than one byte.',
+    'Si contano cinque parole e, per la misura in byte, anche i quattro spazi. Non si aggiunge alcun segno di fine frase. Una lettera accentata può occupare più byte.',
+    'Count five words and, for the byte count, the four spaces too. No end-of-sentence sign is added. An accented letter may take up more than one byte.',
   ),
   value3Words: localize('3 parole · ', '3 words · '),
   value5Words: localize('5 parole · ', '5 words · '),

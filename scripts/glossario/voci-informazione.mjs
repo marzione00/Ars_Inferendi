@@ -8,8 +8,8 @@ export const measures = [
     'informazione#mneme informazione#entropia',
     'entropia tipica markov',
     [
-      'Una sorgente è un modello che assegna probabilità alle successioni di simboli. A Helion-9 i simboli sono due, pioggia e sole. Il registro conserva una delle successioni possibili. Se conoscere il passato non cambia le probabilità del prossimo simbolo, la sorgente si dice senza memoria.',
-      'A source is a model that assigns probabilities to strings of symbols. At Helion-9 the two symbols stand for rain and sunshine. The register records one possible string. If knowing the past leaves the probabilities of the next symbol unchanged, the source is memoryless.',
+      'Una sorgente assegna probabilità alle successioni di simboli. A Helion-9 i simboli sono due, pioggia e sole. Il registro conserva una delle successioni possibili. Nella sorgente senza memoria del libro i simboli sono indipendenti e la loro legge resta la stessa da un giorno all’altro.',
+      'A source assigns probabilities to strings of symbols. At Helion-9 the two symbols stand for rain and sunshine. The register records one possible string. In the memoryless source of this book the symbols are independent and their distribution stays the same from day to day.',
     ],
     [
       'La sorgente emette una cifra al giorno. L’uno segna la pioggia.',
@@ -23,8 +23,8 @@ export const measures = [
     'informazione#bit informazione#sorpresa',
     'sorpresa entropia deciban',
     [
-      'Quantità di informazione fornita dalla risposta a una domanda i cui due esiti sono ugualmente probabili. Per individuare un caso fra N equiprobabili ne occorrono log₂ N.',
-      'The amount of information given by the answer to a question whose two outcomes are equally probable. Finding one case among N equiprobable ones takes log₂ N of them.',
+      'Quantità d’informazione fornita dalla risposta a una domanda i cui due esiti sono ugualmente probabili. Fra N casi equiprobabili, sapere quale si è verificato vale log₂ N bit.',
+      'The information supplied by the answer to a question with two equally likely outcomes. To learn which of N equally likely cases has occurred is worth log₂ N bits.',
     ],
   ],
   [
@@ -49,8 +49,8 @@ export const measures = [
     'informazione#entropia informazione#lettura generazione#ritmo',
     'sorpresa sorgente entropia-condizionata entropia-fisica',
     [
-      'Media delle sorprese, ciascuna contata secondo la propria probabilità. È il minor numero di cifre binarie per simbolo con cui si possa trascrivere in media una sorgente senza perderne nulla.',
-      'The mean of the surprises, each counted by its own probability. It is the smallest number of binary digits per symbol with which a source can on average be written down without loss.',
+      'Media delle sorprese, ciascuna contata secondo la propria probabilità. Per una sorgente senza memoria, codificando blocchi sempre più lunghi, si può avvicinare quanto si vuole a questa media il numero di cifre per simbolo, senza perdere nulla.',
+      'The mean of the surprises, each weighted by its probability. For a memoryless source, by coding longer and longer blocks we can bring the mean number of digits per symbol as close as we please to the entropy without losing anything.',
     ],
     [
       'Ogni colonna è p per −log₂ p. I quattro esiti con probabilità 1/2, 1/4, 1/8 e 1/8 danno in tutto 1,75 bit.',
@@ -79,8 +79,8 @@ export const measures = [
     'informazione#equilibrio inferenza#equilibrio',
     'microstato entropia energia-libera',
     [
-      'Misura fisica di quanti microstati rimangano possibili quando si conosce il solo macrostato. Differisce dall’entropia di Shannon per la costante di Boltzmann e per la base del logaritmo.',
-      'A physical measure of how many microstates remain possible when only the macrostate is known. It differs from Shannon entropy by Boltzmann’s constant and by the base of the logarithm.',
+      'Se a un macrostato corrispondono Ω microstati, la sua entropia di Boltzmann è k ln Ω. Gibbs tiene conto della probabilità di ciascun microstato. Quando i microstati sono equiprobabili i due conti coincidono.',
+      'If a macrostate admits Ω microstates, its Boltzmann entropy is k ln Ω. Gibbs takes account of the probability of each microstate. When the microstates are equally probable the two reckonings agree.',
     ],
     [
       'Quattro magneti, secondo il numero di quelli che puntano in alto. La lettura centrale ha sei microstati.',
@@ -94,12 +94,12 @@ export const measures = [
     'informazione#compressione',
     'sorgente entropia prefisso',
     [
-      'Sequenza lunga nella quale gli esiti compaiono con frequenze vicine alle loro probabilità. Le sequenze tipiche di N simboli sono circa 2 elevato a N H, e quasi tutta la probabilità si raccoglie su di esse.',
-      'A long sequence in which the outcomes appear with frequencies close to their probabilities. The typical sequences of N symbols number about 2 to the power N H, and almost all the probability gathers on them.',
+      'Sequenza la cui sorpresa per simbolo si discosta dall’entropia meno di una tolleranza assegnata. Per una sorgente senza memoria, al crescere di N quasi tutta la probabilità si raccoglie su queste sequenze. Con una piccola tolleranza, il logaritmo in base due del loro numero è vicino a N H.',
+      'A sequence whose surprise per symbol differs from the entropy by less than a chosen tolerance. For a memoryless source, as N grows almost all the probability gathers on such sequences. For a small tolerance the logarithm to base two of their number is close to N H.',
     ],
     [
-      'Cento giorni di Helion-9 con una sola pioggia. La sequenza costa 8,08 bit, contro i cento di una trascrizione cifra per cifra.',
-      'A hundred days of Helion-9 with a single rain. The sequence costs 8.08 bits, against the hundred of a digit-by-digit record.',
+      'Cento giorni di Helion-9 con una sola giornata piovosa. La sorpresa è di 8,08 bit, contro le cento cifre di una trascrizione integrale.',
+      'A hundred days on Helion-9 with one rainy day. The surprise is 8.08 bits, against the hundred digits of a full transcript.',
     ],
   ],
   [
@@ -139,12 +139,12 @@ export const measures = [
     'informazione#modelli apprendimento#colore testo#costo',
     'kl sorpresa perplessita massima',
     [
-      'Sorpresa media di chi prevede con Q mentre gli esiti seguono P. Si stima facendo la media di −log₂ Q su dati di prova, ed è il costo con cui si addestrano quasi tutti i modelli del libro.',
-      'The mean surprise of whoever predicts with Q while the outcomes follow P. It is estimated by averaging −log₂ Q over test data, and it is the cost with which almost all the models of the book are trained.',
+      'Sorpresa media di chi prevede con Q mentre gli esiti seguono P. Se ne ottiene una stima facendo la media di −log₂ Q sugli esiti osservati. È il costo usato nel libro per addestrare il piccolo GPT.',
+      'The mean surprise when we predict with Q and the outcomes follow P. We estimate it by averaging −log₂ Q over the observed outcomes. This is the cost used in the book to train the tiny GPT.',
     ],
     [
-      'P = (3/4, 1/4), Q uniforme. All’entropia di P si aggiunge la distanza, e insieme fanno un bit.',
-      'P = (3/4, 1/4), Q uniform. The distance is added to the entropy of P, and together they make one bit.',
+      'P = (3/4, 1/4), Q uniforme. L’entropia di P e la divergenza da Q fanno insieme un bit.',
+      'P = (3/4, 1/4), Q uniform. The entropy of P and the divergence from Q together make one bit.',
     ],
   ],
   [
@@ -158,8 +158,8 @@ export const measures = [
       'The mean cost added when a source that follows P is predicted with Q. It is zero only if the two distributions coincide. Exchanging P and Q in general changes the value.',
     ],
     [
-      'P = (1/2, 1/4, 1/8, 1/8) davanti a Q uniforme. La distanza vale un quarto di bit.',
-      'P = (1/2, 1/4, 1/8, 1/8) in front of a uniform Q. The distance is a quarter of a bit.',
+      'P = (1/2, 1/4, 1/8, 1/8) e Q uniforme. La divergenza vale un quarto di bit.',
+      'P = (1/2, 1/4, 1/8, 1/8) and Q uniform. The divergence is a quarter of a bit.',
     ],
   ],
 ];
@@ -171,8 +171,8 @@ export const beliefs = [
     'inferenza#condizione',
     'prob bayes indipendenza',
     [
-      'Probabilità di A fra i soli casi nei quali B si è verificato. Si ottiene dividendo la probabilità di A e B insieme per quella di B.',
-      'The probability of A among only those cases in which B has occurred. It is obtained by dividing the probability of A and B together by that of B.',
+      'Probabilità di A fra i soli casi nei quali B si è verificato. Se B ha probabilità positiva, si divide la probabilità di A e B insieme per quella di B.',
+      'The probability of A among the cases in which B has occurred. When B has positive probability, divide the probability of A and B together by that of B.',
     ],
     [
       'Cento collaudi. Nelle venti prove bagnate il relè scatta sei volte, nelle ottanta asciutte otto.',
@@ -201,8 +201,8 @@ export const beliefs = [
     'inferenza#regola inferenza#limiti',
     'posteriore massima deciban',
     [
-      'Probabilità che un’ipotesi assegnava all’osservazione raccolta, considerata al variare dell’ipotesi. I valori relativi a ipotesi diverse possono non avere somma uno.',
-      'The probability that a hypothesis gave to the observation collected, considered as the hypothesis varies. The values for different hypotheses need not sum to one.',
+      'Si tiene ferma l’osservazione raccolta e si fa variare l’ipotesi. La verosimiglianza è la probabilità che ciascuna ipotesi assegna all’osservazione, o la densità nel caso continuo. I valori ottenuti non hanno in generale somma uno.',
+      'Keep the observation fixed and vary the hypothesis. The likelihood is the probability each hypothesis assigns to the observation, or the density in the continuous case. The values obtained need not sum to one.',
     ],
     [
       'Lo scatto R aveva probabilità 0,1 con il tempo asciutto e 0,3 con la pioggia.',
@@ -227,8 +227,8 @@ export const beliefs = [
     'inferenza#regola inferenza#lettura',
     'condizionata posteriore prior marginale kalman',
     [
-      'Relazione fra le due letture di una probabilità congiunta. Permette di risalire dall’effetto osservato alle cause che avrebbero potuto produrlo.',
-      'The relation between the two readings of a joint probability. It lets one go back from the observed effect to the causes that could have produced it.',
+      'Per un’osservazione di probabilità positiva, la regola ricava dal peso iniziale di ciascuna ipotesi e dalla sua verosimiglianza il peso che le spetta dopo l’osservazione.',
+      'For an observation of positive probability, the rule takes the initial weight of each hypothesis and its likelihood and gives the weight of the hypothesis after the observation.',
     ],
     [
       'Cento prove divise prima per tempo e poi per segnale. Degli scatti, otto vengono dall’asciutto e sei dalla pioggia.',
@@ -238,12 +238,12 @@ export const beliefs = [
   [
     'deciban',
     ['Peso dell’evidenza', 'Weight of evidence'],
-    'log₂ P(O ∣ H) / P(O ∣ K)',
+    'log₂ [P(O ∣ H) / P(O ∣ K)]',
     'inferenza#bit',
     'verosimiglianza bit posteriore',
     [
-      'Logaritmo del rapporto fra le probabilità che due ipotesi assegnavano alla medesima osservazione. I pesi di osservazioni indipendenti si sommano. Turing e i suoi colleghi li misuravano in deciban, decimi di un’unità in base dieci.',
-      'The logarithm of the ratio between the probabilities that two hypotheses gave to the same observation. The weights of independent observations add. Turing and his colleagues measured them in decibans, tenths of a unit in base ten.',
+      'Logaritmo del rapporto fra le probabilità che due ipotesi assegnano alla stessa osservazione. I pesi di più osservazioni si sommano se queste sono indipendenti sotto ciascuna ipotesi. Turing e i suoi colleghi li misuravano in deciban, decimi di un’unità in base dieci.',
+      'The logarithm of the ratio of the probabilities two hypotheses assign to the same observation. The weights of several observations add if the observations are independent under each hypothesis. Turing and his colleagues measured them in decibans, tenths of a unit in base ten.',
     ],
     [
       'Lo scatto era tre volte più probabile con la pioggia, e pesa 1,585 bit a suo favore.',
@@ -267,7 +267,7 @@ export const beliefs = [
   ],
   [
     'marginale',
-    ['Marginalizzazione', 'Marginalization'],
+    ['Marginalizzazione', 'Marginalisation'],
     'P(O) = ∑ P(X, O)',
     'inferenza#grafo inferenza#regola',
     'posteriore condizionata prob',
@@ -291,8 +291,8 @@ export const beliefs = [
       'A criterion that chooses the parameter under which the data collected would have been most probable. It is equivalent to making the mean surprise on those data as small as possible.',
     ],
     [
-      'Verosimiglianza di p⁶(1 − p)¹⁴. Il massimo cade su 6/20.',
-      'The likelihood p⁶(1 − p)¹⁴. The maximum falls on 6/20.',
+      'Per sei scatti e quattordici silenzi in un dato ordine la verosimiglianza è p⁶(1 − p)¹⁴. Il massimo cade su 6/20.',
+      'For six signals and fourteen silences in a given order the likelihood is p⁶(1 − p)¹⁴. Its maximum occurs at 6/20.',
     ],
   ],
   [
@@ -302,12 +302,12 @@ export const beliefs = [
     'inferenza#fisher-rao',
     'fisher-rao massima',
     [
-      'Misura di quanto una distribuzione cambi al variare minimo di un parametro. Dove è grande, bastano poche osservazioni per distinguere due valori vicini.',
-      'A measure of how much a distribution changes when a parameter varies slightly. Where it is large, few observations are enough to tell two close values apart.',
+      'Misura della sensibilità di una distribuzione a una piccola variazione del parametro. A parità di variazione, dove l’informazione di Fisher è maggiore si distinguono più facilmente due tarature vicine.',
+      'A measure of the sensitivity of a distribution to a small change in its parameter. For a given small change, the greater the Fisher information, the easier it is to distinguish the two settings.',
     ],
     [
-      'Per una probabilità p vale 1/[p(1 − p)]. È minima al centro e cresce senza limite verso gli estremi.',
-      'For a probability p it is 1/[p(1 − p)]. It is smallest at the centre and grows without limit towards the ends.',
+      'Per una prova con due esiti di probabilità p e 1 − p vale 1/[p(1 − p)]. È minima al centro e cresce senza limite verso gli estremi.',
+      'For one trial with two outcomes of probabilities p and 1 − p it is 1/[p(1 − p)]. It is smallest in the middle and grows without limit towards the ends.',
     ],
   ],
   [
@@ -317,8 +317,8 @@ export const beliefs = [
     'inferenza#fisher-rao',
     'fisher kl',
     [
-      'Lunghezza del cammino più breve fra due distribuzioni, misurata con l’informazione di Fisher. Per una probabilità p si legge come il doppio di un angolo su un quarto di circonferenza.',
-      'The length of the shortest path between two distributions, measured with Fisher information. For a probability p it can be read as twice an angle on a quarter of a circle.',
+      'Lunghezza del cammino più breve fra due distribuzioni, misurata con l’informazione di Fisher. Sul quadrante del relè è il doppio dell’angolo compreso fra i raggi delle due tarature.',
+      'The length of the shortest path between two distributions, measured with Fisher information. On the relay dial it is twice the angle between the radii of the two settings.',
     ],
     [
       'Cinque punti percentuali presso l’estremo distano quasi tre volte più di cinque punti presso il centro.',
@@ -338,8 +338,8 @@ export const codes = [
       'A code in which no word is the beginning of another. It can be read one digit at a time without separators. The possible lengths satisfy Kraft’s inequality.',
     ],
     [
-      'Ogni parola sta in fondo a un ramo. L’altezza dei blocchi segue la probabilità 2 elevato a −l.',
-      'Each word stands at the end of a branch. The height of the blocks follows the probability 2 to the power −l.',
+      'Ogni parola sta in fondo a un ramo. L’altezza del blocco è proporzionale al peso di Kraft, 2 elevato a −l.',
+      'Each word lies at the end of a branch. The height of its block is proportional to the Kraft weight, 2 to the power −l.',
     ],
   ],
   [
@@ -379,8 +379,8 @@ export const codes = [
     'compressione#intervallo gpt#gemello',
     'huffman prefisso markov',
     [
-      'Codifica che rappresenta un’intera sequenza con un punto di un intervallo. Ogni simbolo ne conserva una parte proporzionale alla propria probabilità. Il costo complessivo supera di due cifre al più la sorpresa della sequenza.',
-      'A coding that represents a whole sequence by a point of an interval. Each symbol keeps a part of it proportional to its own probability. The overall cost exceeds the surprise of the sequence by two digits at most.',
+      'Ogni simbolo restringe un intervallo in proporzione alla probabilità che gli si assegna, noti i precedenti. Si spediscono le cifre di un intervallo binario tutto compreso in quello finale. Con la regola del libro il costo supera la sorpresa di meno di due cifre, o la eguaglia.',
+      'Each symbol narrows an interval in proportion to its probability given the preceding symbols. We send the digits of a binary interval lying wholly within the final one. With the rule in the book the cost equals the surprise or exceeds it by less than two digits.',
     ],
   ],
   [
@@ -405,8 +405,8 @@ export const codes = [
     'compressione#lettura compressione#memoria generazione#contesto',
     'entropia-condizionata ngramma stato indipendenza hmm',
     [
-      'Successione nella quale la probabilità del passo seguente dipende soltanto dallo stato presente. Una tabella con una riga per stato la descrive per intero.',
-      'A sequence in which the probability of the next step depends only on the present state. A table with one row per state describes it in full.',
+      'Successione nella quale, dato lo stato presente, il passato non aggiunge nulla alla previsione del passo seguente. Se le probabilità di passaggio restano costanti, bastano la distribuzione iniziale e una tabella con una riga per stato.',
+      'A sequence in which, given the present state, the past adds nothing to the prediction of the next step. If the transition probabilities stay constant, the initial distribution and a table with one row per state suffice.',
     ],
     [
       'Due stati con le probabilità di passare all’altro o di restare. La somma delle frecce uscenti è uno.',
@@ -437,8 +437,8 @@ export const lines = [
     'comunicazione#copie comunicazione#laboratorio',
     'controllo interlacciamento capacita distanza-hamming',
     [
-      'Ogni cifra si invia più volte e si decide a maggioranza. Con tre copie si corregge un errore, al prezzo di una linea tre volte più lenta.',
-      'Each digit is sent several times and the majority decides. With three copies one error is corrected, at the price of a line three times slower.',
+      'Ogni cifra si invia più volte e si decide a maggioranza. Tre copie correggono una sola inversione e riducono a un terzo il ritmo delle cifre utili. La formula del rischio suppone inversioni indipendenti.',
+      'Each digit is sent several times and the majority decides. Three copies correct a single flip and cut the rate of useful digits to one third. The formula for the risk assumes independent flips.',
     ],
   ],
   [
@@ -463,8 +463,8 @@ export const lines = [
     'comunicazione#posizione comunicazione#controllo',
     'distanza-hamming ripetizione xor',
     [
-      'Codice che aggiunge alcune cifre di controllo, ciascuna uguale alla parità di un gruppo di posizioni. I controlli falliti, letti insieme, compongono il numero della posizione errata.',
-      'A code that adds some check digits, each equal to the parity of a group of positions. The failed checks, read together, make up the number of the wrong position.',
+      'Codice che aggiunge cifre di controllo, ciascuna scelta per rendere pari il numero degli uni in un gruppo di posizioni. Con una sola inversione la somma dei numeri dei controlli falliti indica la posizione da correggere.',
+      'A code that adds check digits, each chosen to make the number of ones even in a group of positions. For a single flip the sum of the numbers of the failed checks gives the position to correct.',
     ],
   ],
   [
@@ -485,8 +485,8 @@ export const lines = [
     'comunicazione#capacita',
     'mutua canale rumore',
     [
-      'Massima informazione mutua per simbolo che un canale possa trasportare. Al di sotto di questo ritmo esistono codici lunghi con errore piccolo quanto si vuole. Al di sopra non ne esistono.',
-      'The largest mutual information per symbol that a channel can carry. Below this rate there exist long codes with as small an error as one likes. Above it there are none.',
+      'Per un canale senza memoria è il massimo dell’informazione mutua per uso al variare delle probabilità d’ingresso. Sotto questo ritmo si può rendere l’errore piccolo quanto si vuole con codici abbastanza lunghi. Sopra, nessun codice lo consente.',
+      'For a memoryless channel this is the greatest mutual information per use as the input probabilities vary. Below this rate sufficiently long codes can make the error as small as we please. Above it no code can do so.',
     ],
     [
       'La capacità del canale simmetrico è uno agli estremi e zero quando p vale un mezzo.',
@@ -500,12 +500,12 @@ export const lines = [
     'comunicazione#fruscio',
     'capacita canale densita',
     [
-      'Agitazione elettrica che ogni conduttore produce per il solo fatto di essere caldo. La formula di Shannon ne ricava le cifre al secondo che una linea può trasportare, secondo la banda W e il rapporto fra segnale e rumore.',
-      'The electrical agitation that every conductor produces merely by being warm. From it Shannon’s formula derives the digits per second a line can carry, according to the band W and the ratio of signal to noise.',
+      'Le cariche in agitazione termica producono ai capi di un conduttore una tensione variabile. Per rumore gaussiano bianco di potenza N, indipendente dal segnale di potenza P, la formula dà la capacità della linea di banda W in bit al secondo.',
+      'Charges in thermal motion give rise to a fluctuating voltage across a conductor. For white Gaussian noise of power N independent of a signal of power P, the formula gives the capacity in bits per second of a line of bandwidth W.',
     ],
     [
-      'A ogni bit in più corrisponde quasi un raddoppio della potenza.',
-      'Each further bit takes almost a doubling of the power.',
+      'Per guadagnare un bit al secondo per hertz di banda occorre raddoppiare 1 + P/N.',
+      'To gain one bit per second per hertz of bandwidth we must double 1 + P/N.',
     ],
   ],
 ];
@@ -517,12 +517,12 @@ export const lessons = [
     'apprendimento#lettura apprendimento#unita',
     'perdita densita grad',
     [
-      'Metodo che sceglie i parametri per i quali è minima la somma dei quadrati degli scarti. Se gli scarti seguono una campana di Gauss coincide con la massima verosimiglianza.',
-      'A method that chooses the parameters for which the sum of the squared residuals is least. If the residuals follow a Gaussian bell it coincides with maximum likelihood.',
+      'Metodo che sceglie i parametri per i quali è minima la somma dei quadrati degli scarti. Con errori indipendenti, gaussiani, di media nulla e uguale varianza, dà le stime di massima verosimiglianza.',
+      'A method that chooses the parameters that minimise the sum of the squared residuals. With independent Gaussian errors of zero mean and equal variance it gives the maximum likelihood estimates.',
     ],
     [
-      'Quattro sere e la retta migliore. Ogni quadrato ha per lato lo scarto della propria sera.',
-      'Four evenings and the best line. Each square has the residual of its own evening as its side.',
+      'Quattro sere e la retta migliore. Ogni quadrato ha per lato il valore assoluto dello scarto della propria sera.',
+      'Four evenings and the best line. The side of each square is the absolute value of that evening’s residual.',
     ],
   ],
   [
@@ -547,8 +547,8 @@ export const lessons = [
     'apprendimento#pendenza strati#laboratorio mathematica#gradiente',
     'derivata tasso backprop sgd',
     [
-      'Lista delle derivate della perdita rispetto a ciascun peso. Indica la direzione nella quale la perdita cresce più in fretta, e per ridurla ci si muove in quella opposta.',
-      'The list of the derivatives of the loss with respect to each weight. It points in the direction in which the loss grows fastest, and to reduce the loss one moves the opposite way.',
+      'Vettore delle derivate parziali della perdita rispetto ai pesi. Quando è diverso da zero indica la direzione di massima crescita. Un passo abbastanza piccolo in verso opposto riduce la perdita.',
+      'The vector of partial derivatives of the loss with respect to the weights. When non-zero it points in the direction of steepest ascent. A sufficiently small step the other way reduces the loss.',
     ],
     [
       'In w = 1 la pendenza vale −8. La correzione porta il peso verso il fondo.',
@@ -663,8 +663,8 @@ export const lessons = [
     'mathematica#gradiente apprendimento#pendenza',
     'grad backprop jacobiana',
     [
-      'Rapporto fra la variazione di una grandezza e quella, piccolissima, della variabile da cui dipende. È la pendenza della retta tangente.',
-      'The ratio between the change in a quantity and the very small change in the variable on which it depends. It is the slope of the tangent line.',
+      'Limite, quando l’incremento della variabile tende a zero, del rapporto fra la variazione della funzione e quell’incremento. È la pendenza della retta tangente.',
+      'The limit of the ratio of the change in a function to the increment of its variable as the increment tends to zero. It is the slope of the tangent line.',
     ],
     [
       'La parabola L(w) = (w − 3)²/2 e la sua tangente in w = 2.',
@@ -682,8 +682,8 @@ export const lessons = [
       'The mean of the squared differences between true values and values returned. It weighs large errors heavily and small ones lightly.',
     ],
     [
-      'Sei temperature sostituite da due centri, 2 e 8,33. La somma dei quadrati è 10,67.',
-      'Six temperatures replaced by two centres, 2 and 8.33. The sum of the squares is 10.67.',
+      'Sei temperature sostituite da due centri, 2 e 8,33. La somma dei quadrati è 10,67, la media 1,78.',
+      'Six temperatures replaced by two centres, 2 and 8.33. The sum of squares is 10.67 and the mean 1.78.',
     ],
   ],
 ];

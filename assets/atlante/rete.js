@@ -68,8 +68,8 @@ const phases = [
     t('Ritorno', 'Back'),
     t('Risalire ai sei pesi', 'Trace the error back to six weights'),
     t(
-      'La derivata rispetto a z si divide fra i rami. Ogni ramo la moltiplica per il proprio peso in uscita e per la pendenza della sigmoide. Leggi i sei gradienti nel registro.',
-      'The derivative with respect to z travels down both branches. Each branch multiplies it by its output weight and the slope of its sigmoid. Inspect all six gradients in the register.',
+      'La derivata rispetto a z risale entrambi i rami. Ogni ramo la moltiplica per il proprio peso in uscita e per la pendenza della sigmoide. Leggi le sei derivate nel registro.',
+      'The derivative with respect to z travels down both branches. Each branch multiplies it by its output weight and the slope of its sigmoid. Inspect all six derivatives in the register.',
     ),
   ],
   [

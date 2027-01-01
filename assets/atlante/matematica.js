@@ -76,7 +76,7 @@ export const maths = {
           t('Punto', 'Point'),
           t(
             'Leggi prima la coordinata orizzontale, poi la verticale. La scala verticale è compressa.',
-            'Read across first, then up. The vertical scale is compressed.',
+            'Read the horizontal coordinate first, then the vertical one. The vertical scale is compressed.',
           ),
           plot(2, b, 'x = (2, ' + fmt(b) + ')'),
           'x₁ = 2 · x₂ = ' + fmt(b),
@@ -85,8 +85,8 @@ export const maths = {
           'network',
           t('Matrice', 'Matrix'),
           t(
-            'Una riga somma, l’altra sottrae. Con b negativo, la seconda coordinata cresce.',
-            'One row adds, the other subtracts. A negative b increases the second coordinate.',
+            'Una riga somma, l’altra sottrae. Con b negativo, la seconda coordinata supera 2.',
+            'One row adds, the other subtracts. When b is negative, the second coordinate exceeds 2.',
           ),
           plot(u, v, 'Ax = (' + fmt(u) + ', ' + fmt(v) + ')'),
           'Ax = (2 + b, 2 − b) = (' + fmt(u) + ', ' + fmt(v) + ')',
@@ -143,7 +143,7 @@ export const maths = {
             'Compare heights at both ends of the segment. Try a step size greater than two.',
           ),
           bowl(1, false, next),
-          'w′ = ' + fmt(next) + ' · L′ = ' + fmt(loss(next)),
+          'w′ = ' + fmt(next) + ' · L(w′) = ' + fmt(loss(next)),
           [next, loss(next)],
         ),
       ];
@@ -170,7 +170,7 @@ export const maths = {
         const plot =
           grid +
           text(384, 75, 'p = 1 / ' + count, G) +
-          text(384, 118, t('Rimasti ', 'Left ') + n, C) +
+          text(384, 118, t('Cassetti ', 'Drawers ') + n, C) +
           text(384, 159, 'k = ' + i + ' / ' + k);
         return step(
           i ? 'choice' : 'drawers',
@@ -185,7 +185,7 @@ export const maths = {
                 'Each dot marks one possible drawer. No halving has taken place yet.',
               ),
           plot,
-          '−log₂(1/' + count + ') = ' + k + ' bit · ' + t('rimasti ', 'remaining ') + n,
+          '−log₂(1/' + count + ') = ' + k + ' bit · ' + t('cassetti rimasti ', 'drawers left ') + n,
           { p, n },
         );
       });

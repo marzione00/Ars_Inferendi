@@ -2,13 +2,13 @@
 
 ### Il cammino dell’informazione
 
-Fino al 2014 la traduzione automatica fondata sulle reti neurali impiegava due reti ricorrenti, la prima incaricata di riassumere la frase in un vettore, la seconda di ricavarne la traduzione. Dzmitry Bahdanau, Kyunghyun Cho e Yoshua Bengio osservarono che un vettore di lunghezza fissa costringe a comprimere in uno spazio costante una quantità d’informazione che cresce con la frase, e permisero alla seconda rete di consultare, a ogni parola prodotta, tutti gli stati della prima. L’articolo del 2017 conserva la consultazione e sopprime la ricorrenza. Per valutare che cosa si guadagni occorre confrontare il cammino che l’informazione percorre nelle due architetture.
+Nel [traduttore di Bahdanau e dei suoi colleghi](../memoria/#attenzione) la seconda rete poteva consultare tutti gli stati della prima. L’articolo del 2017 conserva la consultazione e sopprime la ricorrenza. Per valutare che cosa si guadagni occorre confrontare il cammino dell’informazione nelle due architetture.
 
-Si consideri una sequenza di $n$ token e si rappresenti quello di posto $i$ con un vettore riga $\mathbf{x}_i$ di $D$ coordinate. Una rete ricorrente calcola gli stati $\mathbf{h}_i = f(\mathbf{h}_{i-1}, \mathbf{x}_i)$ uno dopo l’altro. Il contributo del token $j$ allo stato $i$ attraversa $i - j$ applicazioni della medesima funzione, e per la regola della catena la derivata corrispondente è un prodotto di altrettante matrici:
+Si consideri una sequenza di $n$ token e si rappresenti quello di posto $i$ con un vettore riga $\mathbf{x}_i$ di $D$ coordinate. Una rete ricorrente calcola gli stati $\mathbf{h}_i = f(\mathbf{h}_{i-1}, \mathbf{x}_i)$ uno dopo l’altro. Il contributo dello stato $j$ allo stato $i$ attraversa $i - j$ applicazioni della medesima funzione, e per la regola della catena la derivata corrispondente è un prodotto di altrettante matrici, con gli indici maggiori a sinistra:
 
 $$\frac{\partial \mathbf{h}_i}{\partial \mathbf{h}_j} = \prod_{l=j+1}^{i} \frac{\partial \mathbf{h}_l}{\partial \mathbf{h}_{l-1}}.$$ {#catena}
 
-Il [capitolo precedente](../memoria/#attenuazione-esplosione-limite) ha mostrato che un simile prodotto tende ad annullarsi o a crescere senza limite all’aumentare dei fattori, e che l’addestramento ne riceve correzioni quasi nulle proprio per le dipendenze più lontane. L’attenzione stabilisce un collegamento diretto fra ogni coppia di posizioni, cosicché il cammino ha lunghezza uno qualunque sia la distanza fra le due parole e il prodotto (@catena) si riduce a un solo fattore.
+Come si è visto nel [capitolo precedente](../memoria/#attenuazione-esplosione-limite), allungando il prodotto (@catena) il segnale di ritorno può attenuarsi fino a scomparire o crescere senza limite. Quando una posizione è autorizzata a leggerne un’altra, l’attenzione le collega invece in un passo solo, qualunque sia la distanza fra le due parole.
 
 ### Il costo del collegamento diretto
 
@@ -16,9 +16,9 @@ Il prezzo del cammino più breve si misura contando le coppie. Se ogni posizione
 
 $$\sum_{i=1}^{n} i = \frac{n(n+1)}{2}.$$ {#coppie}
 
-Per i quattro scrivani la somma vale dieci e per mille parole 500.500. Ogni confronto è un prodotto scalare fra vettori di $d$ coordinate, e il lavoro di uno strato cresce perciò come $n^2 d$. Una rete ricorrente moltiplica a ogni passo uno stato di $d$ coordinate per una matrice di ordine $d$, e il suo lavoro cresce come $n d^2$. Una rete convoluzionale, che combina $k$ posizioni contigue per volta, ne richiede una quantità proporzionale a $k n d^2$, e deve sovrapporre strati finché due parole lontane cadano nella stessa finestra ([Murphy I, § 15.5.5]({{fonte:murphy1}}), che riprende la tabella 1 di [Vaswani e altri]({{fonte:arxiv1706_03762}})). Trascurando le costanti, il rapporto fra il lavoro dell’attenzione e quello della rete ricorrente è $n/d$: l’attenzione richiede meno operazioni finché la sequenza è più corta della dimensione dei vettori, e ne richiede di più oltre quel limite. Con $d = 512$, la dimensione adottata nell’articolo, il pareggio cade a 512 token.
+Per i quattro scrivani la somma vale dieci e per mille parole 500.500. Ogni confronto è un prodotto scalare fra vettori di $d$ coordinate, e il lavoro dei confronti cresce perciò come $n^2 d$. Una rete ricorrente moltiplica a ogni passo uno stato di $d$ coordinate per una matrice di ordine $d$, e il suo lavoro cresce come $n d^2$. Una rete convoluzionale, che combina $k$ posizioni contigue per volta, ne richiede una quantità proporzionale a $k n d^2$, e deve sovrapporre strati finché due parole lontane cadano nella stessa finestra ([Murphy I, § 15.5.5]({{fonte:murphy1}}), che riprende la tabella 1 di [Vaswani e altri]({{fonte:arxiv1706_03762}})). A parità di larghezza il rapporto fra il lavoro dei confronti e quello della rete ricorrente cresce dunque come $n/d$. Quando $n$ è dell’ordine di $d$ i due termini sono confrontabili. Per stabilire il pareggio occorrerebbe tener conto anche delle costanti e delle proiezioni che preparano il confronto.
 
-La differenza più rilevante in pratica riguarda l’ordine delle operazioni. In una rete ricorrente lo stato $i$ si può calcolare soltanto quando è noto lo stato $i - 1$, e occorrono $n$ passi successivi anche disponendo di un numero illimitato di processori. I prodotti contati dalla (@coppie) sono indipendenti l’uno dall’altro e si eseguono insieme, sicché il numero dei passi successivi di uno strato di attenzione è lo stesso per una frase di quattro parole e per una di mille.
+La differenza più rilevante in pratica riguarda l’ordine delle operazioni. In una rete ricorrente lo stato $i$ si può calcolare soltanto quando è noto lo stato $i - 1$, e occorrono $n$ passi successivi anche disponendo di un numero illimitato di processori. Se la frase è già tutta sul tavolo, i prodotti contati dalla (@coppie) sono indipendenti l’uno dall’altro. Si possono avviare insieme tutti e dieci, o tutti e 500.500, se si dispone di tanti esecutori.
 
 # laboratorio
 
@@ -56,17 +56,17 @@ $$0 \le |\mathbf{q}_i - \mathbf{q}_j|^2 = |\mathbf{q}_i|^2 + |\mathbf{q}_j|^2 - 
 cioè $s_{ij} \le (s_{ii} + s_{jj})/2$. La media di due numeri non supera il maggiore di essi, e la disuguaglianza è provata.
 :::
 
-Per la (@diagonale) almeno una delle due posizioni assegna a sé stessa un punteggio non minore di quello che riserva all’altra, qualunque sia il testo e qualunque siano i pesi appresi. Un rapporto grammaticale è di regola asimmetrico, poiché il verbo deve cercare il soggetto mentre il soggetto può ignorare il verbo, e due tabelle distinte permettono di rappresentarlo. Nel laboratorio che segue la query di «vicino» è $(1, -1)$ e la sua chiave è $(-1, 1)$. Il loro prodotto vale $-2$, un segno che con due tabelle uguali sarebbe impossibile, giacché sulla diagonale comparirebbe il quadrato di una lunghezza.
+Per la (@diagonale) almeno una delle due posizioni assegna a sé stessa un punteggio non minore di quello che riserva all’altra, qualunque sia il testo e quali che siano i pesi appresi. Un rapporto grammaticale è di regola asimmetrico, poiché il verbo deve cercare il soggetto mentre il soggetto può ignorare il verbo, e due tabelle distinte permettono di rappresentarlo. Nel laboratorio che segue la query di «vicino» è $(1, -1)$ e la sua chiave è $(-1, 1)$. Il loro prodotto vale $-2$, un segno che con due tabelle uguali sarebbe impossibile, giacché sulla diagonale comparirebbe il quadrato di una lunghezza.
 
 ### Quali grandezze hanno un significato
 
-Sia $R$ una matrice invertibile di ordine $d$. Sostituendo $W_Q$ con $W_Q R$ e $W_K$ con $W_K (R^{-1})^\top$ il prodotto $B$ resta invariato, e con esso restano invariati tutti i punteggi (@bilineare). Infinite coppie di tabelle descrivono dunque la medesima testa, e l’addestramento ne raggiunge una che dipende dai pesi iniziali. Se ne conclude che la singola coordinata di una query è priva di un significato proprio, il quale appartiene ai punteggi e alle grandezze che ne dipendono. Chi voglia interpretare ciò che una testa ha appreso esamina perciò la matrice $B$, secondo l’impostazione di [Elhage e altri (2021)]({{fonte:circuiti2021}}).
+Sia $R$ una matrice invertibile di ordine $d$. Sostituendo $W_Q$ con $W_Q R$ e $W_K$ con $W_K (R^{-1})^\top$ il prodotto $B$ resta invariato, e con esso restano invariati tutti i punteggi (@bilineare). Infinite coppie di tabelle descrivono dunque la medesima lettura, e l’addestramento ne raggiunge una che dipende dai pesi iniziali. Se ne conclude che la singola coordinata di una query è priva di un significato proprio, il quale appartiene ai punteggi e alle grandezze che ne dipendono. Chi voglia interpretare il criterio di confronto appreso esamina perciò la matrice $B$, secondo l’impostazione di [Elhage e altri (2021)]({{fonte:circuiti2021}}).
 
 # riga
 
 ### Un dizionario consultato per gradi
 
-Un dizionario associa a ogni chiave un valore, e si consulta cercando la chiave uguale alla propria domanda. L’operazione non è derivabile, perché una piccola variazione della domanda lascia immutata la risposta oppure la cambia di colpo, e non offre alcuna pendenza lungo la quale correggere i pesi. L’attenzione ne è la versione graduale: la domanda è confrontata con tutte le chiavi, e la risposta è la media dei valori, con un peso che cresce con la somiglianza ([Murphy I, § 15.4.1]({{fonte:murphy1}})). La ricerca esatta si ritrova come caso limite, quando un punteggio supera di molto tutti gli altri.
+Un dizionario associa a ogni chiave un valore, e si consulta cercando la chiave uguale alla propria domanda. Una piccola variazione della domanda lascia immutata la risposta oppure la cambia di colpo. Nel primo caso la pendenza è nulla, nel punto del salto manca, e in nessuno dei due casi aiuta a correggere i pesi. L’attenzione ne è la versione graduale: la domanda è confrontata con tutte le chiavi, e la risposta è la media dei valori, con un peso che cresce con la somiglianza ([Murphy I, § 15.4.1]({{fonte:murphy1}})). La ricerca esatta si ritrova come caso limite, quando un punteggio supera di molto tutti gli altri.
 
 La somiglianza si può misurare in più modi. L’attenzione additiva, che nel [capitolo precedente](../memoria/#attenzione) serviva a rileggere gli appunti, calcola con una piccola rete il punteggio
 
@@ -93,7 +93,7 @@ I pesi sono positivi e hanno somma uno. Ciascuna coordinata della media cade per
 La scelta dell’esponenziale ammette una giustificazione che riprende il [principio di Jaynes](../informazione/#distribuzione-canonica-principio).
 
 :::proposizione{#variazionale} La softmax come soluzione di un problema di massimo
-Fra tutte le distribuzioni $a$ su $n$ fogli, la softmax dei punteggi $s_1, \ldots, s_n$ è la sola che renda massima la somma del punteggio medio e dell’entropia,
+Fra tutte le distribuzioni $a$ su $n$ fogli, la softmax dei punteggi $s_1, \ldots, s_n$ è la sola che renda massima la somma del punteggio medio e dell’entropia in unità naturali,
 
 $$F(a) = \sum_{j} a_j s_j - \sum_{j} a_j \ln a_j,$$ {#compromesso}
 
@@ -132,11 +132,11 @@ Se le chiavi hanno tutte la stessa lunghezza, lo stimatore (@nadaraya) con $\tau
 Si ha $|\mathbf{q} - \mathbf{k}_j|^2 = |\mathbf{q}|^2 + |\mathbf{k}_j|^2 - 2\,\mathbf{q} \cdot \mathbf{k}_j$. Per ipotesi i primi due addendi sono uguali per ogni $j$, e il fattore che ne deriva si semplifica fra numeratore e denominatore. Rimane $e^{\mathbf{q} \cdot \mathbf{k}_j / \tau}$, che per $\tau = \sqrt{d}$ è l’esponenziale del punteggio.
 :::
 
-L’ipotesi sulle lunghezze è necessaria. Se le chiavi hanno lunghezze diverse, il punteggio che riproduce la regressione contiene il termine aggiuntivo $-|\mathbf{k}_j|^2 / 2\tau$, e il semplice prodotto scalare favorisce le chiavi più lunghe. La differenza sostanziale fra i due procedimenti sta nell’origine dello spazio in cui si misurano le distanze, che nella statistica è assegnato con i dati e nel Transformer è costruito dall’addestramento attraverso $W_Q$ e $W_K$ ([Murphy I, § 15.4.2]({{fonte:murphy1}}), e [Murphy II, § 16.2.7]({{fonte:murphy2}})). Il parametro $\tau$ regola la larghezza della campana: se è troppo piccolo la regressione riproduce ogni osservazione con il suo rumore, se è troppo grande le confonde tutte.
+L’ipotesi sulle lunghezze è necessaria per l’uguaglianza dei pesi. Se le chiavi hanno lunghezze diverse, il punteggio che riproduce la regressione contiene il termine aggiuntivo $-|\mathbf{k}_j|^2 / 2\tau$, e il semplice prodotto scalare favorisce le chiavi più lunghe. La differenza sostanziale fra i due procedimenti sta nell’origine dello spazio in cui si misurano le distanze, che nella statistica è assegnato con i dati e nel Transformer è costruito dall’addestramento attraverso $W_Q$ e $W_K$ ([Murphy I, § 15.4.2]({{fonte:murphy1}}), e [Murphy II, § 16.2.7]({{fonte:murphy2}})). Il parametro $\tau$ regola la larghezza della campana: se è troppo piccolo la regressione riproduce ogni osservazione con il suo rumore, se è troppo grande le confonde tutte.
 
 ### La pendenza dei pesi
 
-L’addestramento agisce sui punteggi attraverso le derivate dei pesi. Si fissi una riga e si ometta l’indice $i$. Derivando la (@attenzione-riga), e indicando con $\delta_{jl}$ il numero che vale uno se $j = l$ e zero altrimenti, si trova
+Si riprenda il [conto del capitolo precedente](../memoria/#derivata-attenzione), distinguendo ora la variazione dei pesi da quella della media. Si fissi una riga e si ometta l’indice $i$. Derivando la (@attenzione-riga), e indicando con $\delta_{jl}$ il numero che vale uno se $j = l$ e zero altrimenti, si trova
 
 $$\frac{\partial a_j}{\partial s_l} &= a_j(\delta_{jl} - a_l) \\
 \frac{\partial \mathbf{o}}{\partial s_l} &= \sum_j a_j(\delta_{jl} - a_l)\,\mathbf{v}_j = a_l(\mathbf{v}_l - \mathbf{o})$$ {#pendenza}
@@ -166,9 +166,9 @@ Lo scarto tipico dei prodotti cresce come $\sqrt{d}$, e la divisione lo riporta 
 
 $$\sum_j \left|\frac{\partial a_j}{\partial s_l}\right| = 2 a_l (1 - a_l) \le 2(1 - m),$$ {#saturazione}
 
-perché se $a_l = m$ il fattore $a_l$ non supera uno, e se $a_l$ è un altro peso esso non supera $1 - m$. Una riga nella quale un solo foglio raccoglie quasi tutto il peso ha pendenze quasi nulle rispetto a ogni punteggio. Con query e chiavi casuali di 256 coordinate e dieci fogli il peso maggiore vale in media 0,93 in assenza del divisore, e il valore medio del limite (@saturazione) è 0,14. Con il divisore il peso maggiore si mantiene intorno a 0,32 a ogni dimensione.
+perché se $a_l = m$ il fattore $a_l$ non supera uno, e se $a_l$ è un altro peso esso non supera $1 - m$. Una riga nella quale un solo foglio raccoglie quasi tutto il peso ha pendenze quasi nulle rispetto a ogni punteggio. Nella prova dell’officina con 256 coordinate, senza il divisore, il peso maggiore vale in media 0,93. Il limite (@saturazione) vale dunque in media appena 0,14.
 
-L’indipendenza delle coordinate è un’ipotesi ragionevole all’inizio dell’addestramento, quando i pesi sono estratti a caso, e viene meno in seguito, poiché le tabelle apprese introducono correlazioni e possono ampliare i punteggi quanto occorre. La [@radice-varianza] assicura pertanto un punto di partenza favorevole e nulla afferma sul modello addestrato. Gli stessi autori dell’articolo del 2017 presentano la spiegazione come un sospetto, confermato dal comportamento osservato; il calcolo della varianza è ripreso in [Murphy I, § 15.4.3]({{fonte:murphy1}}).
+L’indipendenza delle coordinate è una schematizzazione delle condizioni iniziali, quando i pesi sono estratti a caso. Le tabelle apprese possono introdurre correlazioni e ampliare i punteggi. La [@radice-varianza] suggerisce dunque da quale scala partire e nulla afferma sul modello addestrato. Gli stessi autori dell’articolo del 2017 presentano la spiegazione come un sospetto, confermato dal comportamento osservato; il calcolo della varianza è ripreso in [Murphy I, § 15.4.3]({{fonte:murphy1}}).
 
 # ordine
 
@@ -205,9 +205,9 @@ La sorpresa di un testo si scompone con la [regola della catena](../informazione
 $$-\log_2 &P(w_1, \ldots, w_n) = \\
 &-\sum_{i=1}^{n} \log_2 P(w_i ∣ w_1, \ldots, w_{i-1})$$ {#catena-testo}
 
-Per il [@protezione-vale-tutti] un solo passaggio attraverso la rete fornisce tutti gli addendi, giacché l’uscita di ogni posizione ha letto soltanto le parole che precedono quella da prevedere. Una frase di $n$ parole offre in questo modo $n$ esercizi di previsione eseguiti insieme.
+Si dia in ingresso il segno d’inizio seguito dalle prime $n-1$ parole. Per il [@protezione-vale-tutti] un solo passaggio attraverso la rete fornisce tutti gli addendi, giacché l’uscita di ogni posizione ha letto soltanto le parole che precedono quella da prevedere. Una frase di $n$ parole offre in questo modo $n$ esercizi di previsione eseguiti insieme.
 
-Quando la maschera manca, l’uscita che deve prevedere $w_i$ può dipendere da $w_i$, e il costo misurato durante le lezioni perde il significato che ha nella (@catena-testo). La funzione che copia il foglio seguente rende minima la perdita, e la discesa del gradiente vi si avvicina. Il costo di 0,032 bit rilevato in archivio e quello di 3,689 rilevato la sera appartengono dunque a due problemi differenti. Il secondo è inferiore di un solo bit a $\log_2 26 \approx 4{,}700$, il costo di chi assegni la stessa probabilità a tutte le 26 voci del registro. Con la maschera le due misure coincidono per costruzione, a 1,578 bit.
+Quando la maschera manca, l’uscita che deve prevedere $w_i$ può dipendere da $w_i$, e il costo misurato durante le lezioni perde il significato che ha nella (@catena-testo). Basta copiare il foglio seguente per rispondere esattamente, e in questa prova la discesa del gradiente si avvicina a tale soluzione. Il costo di 0,032 bit rilevato in archivio e quello di 3,689 rilevato la sera appartengono dunque a due problemi differenti. Il secondo è inferiore di circa un bit a $\log_2 26 \approx 4{,}700$, il costo di chi assegni la stessa probabilità a tutte le 26 voci del registro. Con la maschera le due misure coincidono per costruzione, a 1,578 bit.
 
 ### L’ordine delle parole
 
@@ -221,9 +221,9 @@ Sostituendo $X$ con $PX$, le matrici $Q$, $K$ e $V$ diventano $PQ$, $PK$ e $PV$,
 $$f(PX) = P A P^\top P V = P A V = P f(X).$$
 :::
 
-Le funzioni applicate a ciascuna posizione possiedono la stessa proprietà, che si estende così all’intera rete. Riordinando le parole si riordinano le uscite senza modificarne alcuna, e «il cane del vicino» e «il vicino del cane» producono i medesimi quattro vettori. La maschera causale rompe la simmetria in modo parziale. Con un solo strato l’ultima posizione resta indifferente all’ordine delle precedenti; dal secondo in poi non lo è più, perché le righe intermedie dipendono già da quali parole ciascuna ha potuto leggere. [Haviv e altri (2022)]({{fonte:arxiv2203_16634}}) hanno osservato che i modelli causali addestrati senza alcuna indicazione di posto ne ricavano ugualmente una nozione implicita.
+Applicando la stessa funzione a ciascuna posizione si conserva la proprietà, che si estende così all’intera rete priva di maschera e d’indicazioni sul posto. Riordinando le parole si riordinano le uscite senza modificarne alcuna, e «il cane del vicino» e «il vicino del cane» producono i medesimi quattro vettori. La maschera causale rompe la simmetria in modo parziale. Con un solo strato l’ultima posizione resta indifferente all’ordine delle precedenti; dal secondo in poi può distinguerlo, perché le righe intermedie dipendono già da quali parole ciascuna ha potuto leggere. [Haviv e altri (2022)]({{fonte:arxiv2203_16634}}) hanno osservato che i modelli causali addestrati senza alcuna indicazione di posto ne ricavano ugualmente una nozione implicita.
 
-Il rimedio più semplice consiste nel sommare al vettore di ogni parola un vettore che dipende dal posto, ponendo $\mathbf{x}_i = \mathbf{e}(w_i) + \mathbf{p}_i$. Si potrebbe scrivere il numero $i$ in base due e usarne le cifre come coordinate: l’ultima cambia a ogni posto, la penultima ogni due, quella che la precede ogni quattro ([Murphy I, § 15.5.3]({{fonte:murphy1}})). L’articolo del 2017 sostituisce le cifre, che saltano da zero a uno, con funzioni che oscillano in modo regolare, più rapide nelle prime coordinate e più lente nelle ultime. A ogni coppia di coordinate corrisponde una frequenza:
+Il rimedio più semplice consiste nel sommare al vettore di ogni parola un vettore che dipende dal posto, ponendo $\mathbf{x}_i = \mathbf{e}(w_i) + \mathbf{p}_i$. Si potrebbe scrivere il numero $i$ in base due e usarne le cifre come coordinate: l’ultima cambia a ogni posto, la penultima ogni due, quella che la precede ogni quattro ([Murphy I, § 15.5.3]({{fonte:murphy1}})). L’articolo del 2017 sostituisce le cifre, che saltano da zero a uno, con funzioni che oscillano in modo regolare, più rapide nelle prime coordinate e più lente nelle ultime. Con $D$ pari, a ogni coppia di coordinate, numerata da $k = 0$ a $D/2 - 1$, corrisponde una frequenza:
 
 $$p_{i,2k} &= \sin \omega_k i \\
 p_{i,2k+1} &= \cos \omega_k i \\
@@ -233,9 +233,9 @@ La scelta è motivata dalle formule di addizione, per le quali lo spostamento di
 
 $$\pmatrix{\sin \omega(i + m) \\ \cos \omega(i + m)} = \pmatrix{\cos \omega m & \sin \omega m \\ -\sin \omega m & \cos \omega m} \pmatrix{\sin \omega i \\ \cos \omega i}.$$ {#rotazione}
 
-La matrice della (@rotazione) dipende da $m$ ed è indipendente da $i$, sicché un’applicazione lineare, quali sono $W_Q$ e $W_K$, può rappresentare la relazione «$m$ posti prima» nello stesso modo in ogni punto della frase. Gli autori riferiscono che i vettori (@seni) e quelli appresi insieme agli altri pesi danno risultati quasi identici. Il modello di questo libro adotta la seconda soluzione, con una tabella di sedici posti; la rotazione ritorna, applicata direttamente a query e chiavi, nel [capitolo sulla scala](../scala/#posizione).
+La matrice della (@rotazione) dipende da $m$ ed è indipendente da $i$, sicché le applicazioni lineari $W_Q$ e $W_K$ possono rappresentare la relazione «$m$ posti prima» nello stesso modo in ogni punto della frase. Gli autori riferiscono che i vettori (@seni) e quelli appresi insieme agli altri pesi danno risultati quasi identici. Il modello di questo libro adotta la seconda soluzione, con una tabella di sedici posti; la rotazione ritorna, applicata direttamente a query e chiavi, nel [capitolo sulla scala](../scala/#posizione).
 
-Con l’aggiunta delle posizioni la limitazione posta dal [@equivarianza] scompare del tutto. [Yun e altri (2020)]({{fonte:arxiv1912_10077}}) hanno dimostrato che i Transformer approssimano ogni funzione continua fra sequenze su un insieme compatto, e che senza le posizioni approssimano tutte quelle equivarianti per permutazioni. Il teorema garantisce che esistano pesi adatti e lascia aperta la questione di quanti esempi occorrano per trovarli.
+Con l’aggiunta delle posizioni cade il vincolo del [@equivarianza]. Per sequenze di lunghezza fissata [Yun e altri (2020)]({{fonte:arxiv1912_10077}}) hanno dimostrato che i Transformer senza maschera possono approssimare su un compatto ogni funzione continua fra sequenze, nel senso della norma $L^p$ con $1 \le p < \infty$. Senza le posizioni il risultato vale per le funzioni equivarianti per permutazioni. Il teorema garantisce che esistano pesi adatti e lascia aperta la questione di quanti esempi occorrano per trovarli.
 
 # teste
 
@@ -244,7 +244,7 @@ Con l’aggiunta delle posizioni la limitazione posta dal [@equivarianza] scompa
 Se una matrice di attenzione è una misura di somiglianza fra parole, è naturale volerne più d’una, poiché due parole possono essere vicine per la grammatica e lontane per l’argomento ([Murphy I, § 15.5.2]({{fonte:murphy1}})). In una testa sola i pesi $a_{ij}$ sono comuni a tutte le coordinate del valore. Una posizione che debba raccogliere il numero del soggetto da un foglio e l’identità dell’ultima parola da un altro è costretta a dividere fra i due un’unica distribuzione, e riceve i due contenuti attenuati e sommati nel medesimo spazio. Con più teste a ogni ricerca corrisponde una distribuzione propria.
 
 :::definizione{#def-teste} Attenzione a più teste
-Per $h = 1, \ldots, H$ sia $O^{(h)} = A^{(h)} X W_V^{(h)}$ l’uscita di una testa provvista di tabelle proprie, con $n$ righe e $d$ colonne. L’uscita dello strato è la matrice $[O^{(1)}, \ldots, O^{(H)}]\, W_O$, nella quale $W_O$ ha $Hd$ righe e $D$ colonne.
+Si prenda $d_v = d$. Per $h = 1, \ldots, H$ sia $O^{(h)} = A^{(h)} X W_V^{(h)}$ l’uscita di una testa provvista di tabelle proprie, con $n$ righe e $d$ colonne. L’uscita dello strato è la matrice $[O^{(1)}, \ldots, O^{(H)}]\, W_O$, nella quale $W_O$ ha $Hd$ righe e $D$ colonne.
 :::
 
 Dividendo $W_O$ in $H$ blocchi di $d$ righe, indicati con $W_O^{(h)}$, il prodotto diventa una somma:
@@ -252,18 +252,18 @@ Dividendo $W_O$ in $H$ blocchi di $d$ righe, indicati con $W_O^{(h)}$, il prodot
 $$[O^{(1)}, \ldots, &O^{(H)}]\, W_O \\
 &= \sum_{h=1}^{H} A^{(h)}\, X\, W_V^{(h)} W_O^{(h)}$$ {#somma-teste}
 
-Le teste contribuiscono dunque separatamente, e ciascuna è descritta da due matrici di rango non superiore a $d$: $W_Q W_K^\top$ stabilisce quali fogli leggere, $W_V W_O$ che cosa trasferirne. Ponendo $d = D/H$, come è consuetudine, il numero dei parametri è $3HDd + HdD = 4D^2$ per qualunque numero di teste. Aumentarle lascia invariato il conto, che per $D = 32$ è di 4.096 pesi, e restringe il rango di ognuna.
+Le teste contribuiscono dunque separatamente, e ciascuna è descritta da due matrici di rango non superiore a $d$: $W_Q^{(h)} (W_K^{(h)})^\top$ stabilisce quali fogli leggere, $W_V^{(h)} W_O^{(h)}$ che cosa trasferirne. Ponendo $d = D/H$, come è consuetudine, il numero dei parametri è $3HDd + HdD = 4D^2$ per qualunque numero di teste. Aumentarle lascia invariato il conto, che per $D = 32$ è di 4.096 pesi, e abbassa il limite sul rango di ognuna.
 
 ### Peso e contributo
 
-Il contributo della parola $j$ alla posizione $i$ attraverso la testa $h$ è il vettore $a_{ij}^{(h)} \mathbf{x}_j W_V^{(h)} W_O^{(h)}$. Il peso ne è soltanto un fattore, e una parola molto letta può contribuire poco se il suo valore è quasi nullo nelle direzioni di cui si servono gli strati successivi. Il 96% assegnato da «vicino» a «cane» stabilisce che cosa la testa legga; per conoscere l’effetto sulla previsione si toglie dalla (@somma-teste) l’addendo corrispondente e si ripete la misura.
+Il contributo della parola $j$ alla posizione $i$ attraverso la testa $h$ è il vettore $a_{ij}^{(h)} \mathbf{x}_j W_V^{(h)} W_O^{(h)}$. Il peso ne è soltanto un fattore, e una parola molto letta può contribuire poco se il suo valore è quasi nullo nelle direzioni di cui si servono gli strati successivi. Il 96% assegnato da «vicino» a «cane» stabilisce che cosa la testa legga; per misurare l’effetto dell’intera testa sulla previsione si toglie dalla (@somma-teste) il suo addendo e si ripete la misura.
 
 Sia $P$ la distribuzione dei testi, $Q$ quella del modello intero e $Q_h$ quella del modello privo della testa $h$. Aggiungendo e togliendo $\log_2 P$ nella variazione media del costo si ottiene
 
 $$\Delta L &= \sum_w P(w) \log_2 \frac{Q(w)}{Q_h(w)} \\
 &= \KL(P \,\|\, Q_h) - \KL(P \,\|\, Q)$$ {#spegnimento}
 
-La differenza di due quantità non negative può avere qualunque segno. Se la soppressione avvicina il modello alla distribuzione dei testi il costo diminuisce, come accade nel laboratorio quando resta accesa la sola prima testa. Che molte teste si possano togliere da un modello addestrato con poca perdita è un fatto osservato anche nei modelli grandi ([Murphy II, § 16.2.7]({{fonte:murphy2}})). La (@spegnimento) richiede una media su tutti i testi, mentre la misura ne impiega quattro, e una variazione di 0,041 bit è troppo piccola perché si possa escludere un effetto del campione. Va inoltre considerato che il resto della rete è stato addestrato in presenza della testa soppressa, e che la prova nulla dice di un modello che ne fosse stato privo fin dall’inizio.
+La differenza di due quantità non negative può avere qualunque segno. Se la soppressione avvicina il modello alla distribuzione dei testi il costo diminuisce. Nel laboratorio si spengono insieme le due teste che portano lo stesso numero, una per blocco. Il costo di prova diminuisce quando si spengono le seconde. Che molte teste si possano togliere da un modello addestrato con poca perdita è un fatto osservato anche nei modelli grandi ([Murphy II, § 16.2.7]({{fonte:murphy2}})). La (@spegnimento) richiede una media su tutti i testi, mentre la misura ne impiega quattro, e una variazione di 0,041 bit è troppo piccola perché si possa escludere un effetto del campione. Va inoltre considerato che il resto della rete è stato addestrato in presenza della testa soppressa, e che la prova nulla dice di un modello che ne fosse stato privo fin dall’inizio.
 
 :::esempio{#differenza-bit} La differenza in bit
 Se la parola osservata aveva probabilità 0,80 con la macchina intera e 0,25 dopo l’intervento, il suo costo sale da 0,322 a 2 bit. La differenza, 1,678 bit, riguarda quella parola e quel modello. La media su molte frasi nuove può essere molto diversa, e anche di segno opposto.
@@ -286,10 +286,10 @@ La coordinata $i$ di $A\mathbf{z}$ si scrive
 
 $$\sum_j a_{ij} z_j = \varepsilon \sum_j z_j + \sum_j (a_{ij} - \varepsilon)\, z_j.$$
 
-Il primo addendo è comune a tutte le righe. Nel secondo i coefficienti sono non negativi e hanno somma $1 - n\varepsilon$, perciò il suo valore è compreso fra $1 - n\varepsilon$ volte la coordinata minore di $\mathbf{z}$ e $1 - n\varepsilon$ volte la maggiore. Due righe differiscono quindi al più per $1 - n\varepsilon$ volte la loro differenza.
+Il primo addendo è comune a tutte le righe. Nel secondo i coefficienti sono non negativi e hanno somma $1 - n\varepsilon$, perciò il suo valore è compreso fra $1 - n\varepsilon$ volte la coordinata minore di $\mathbf{z}$ e $1 - n\varepsilon$ volte la maggiore. La differenza fra due medie è dunque al più $1 - n\varepsilon$ volte la differenza fra la maggiore e la minore coordinata di $\mathbf{z}$.
 :::
 
-Applicando la (@oscillazione) a $L$ medie successive le differenze si riducono almeno del fattore $(1 - n\varepsilon)^L$. Con quattro posizioni e pesi non inferiori a 0,05 il fattore è 0,8, e dopo ventiquattro strati le differenze sono scese sotto lo 0,5% del valore iniziale. Tutte le posizioni tendono allo stesso vettore e le parole diventano indistinguibili. Per le reti formate di sola attenzione, comprese le tabelle apprese, [Dong, Cordonnier e Loukas (2021)]({{fonte:arxiv2103_03404}}) hanno dimostrato una convergenza ancora più rapida, doppiamente esponenziale nella profondità, e hanno mostrato che la connessione residua e la rete interna la impediscono. La teoria dell’informazione conosce questo effetto da tempo: per un canale qualsiasi il coefficiente di contrazione della distanza in variazione è la massima distanza fra due righe della sua matrice ([Polyanskiy e Wu, teorema 33.4]({{fonte:polyanskiyWu}})), e la [@contrazione] ne dà una stima elementare. L’ipotesi $\varepsilon > 0$ esclude la maschera causale, con la quale la prima posizione legge soltanto sé stessa e resta fissa mentre le altre le si avvicinano.
+Applicando la (@oscillazione) a $L$ medie successive l’oscillazione finale non supera quella iniziale moltiplicata per $(1 - n\varepsilon)^L$. Con quattro posizioni e pesi non inferiori a 0,05 il fattore è 0,8, e dopo ventiquattro strati le differenze sono scese sotto lo 0,5% del valore iniziale. Tutte le posizioni tendono allo stesso vettore e le parole diventano indistinguibili. Per le reti formate di sola attenzione, comprese le tabelle apprese, [Dong, Cordonnier e Loukas (2021)]({{fonte:arxiv2103_03404}}) hanno dimostrato, sotto opportune ipotesi sui pesi, una convergenza ancora più rapida, doppiamente esponenziale nella profondità. La connessione residua e la rete interna possono contrastarla. La teoria dell’informazione conosce questo effetto da tempo: per un canale qualsiasi il coefficiente di contrazione della distanza in variazione è la massima distanza fra due righe della sua matrice ([Polyanskiy e Wu, teorema 33.4]({{fonte:polyanskiyWu}})), e la [@contrazione] ne dà una stima elementare. L’ipotesi $\varepsilon > 0$ esclude la maschera causale, che assegna peso zero alle parole future.
 
 ### La somma con l’ingresso
 
@@ -301,19 +301,19 @@ Indicando con $J_l$ la matrice delle derivate di $F_l$ e con $I$ l’identità, 
 
 $$\frac{\partial X_L}{\partial X_0} = (I + J_{L-1}) \cdots (I + J_1)(I + J_0).$$ {#cammini}
 
-Sviluppando il prodotto si hanno $2^L$ addendi, uno per ogni insieme di rami attraversati, e uno di essi è l’identità. La derivata della perdita raggiunge quindi il primo strato anche quando tutte le matrici $J_l$ sono piccole, qualunque sia la profondità ([Murphy I, § 13.4.4]({{fonte:murphy1}})). In una sola dimensione, con $J_l = 0{,}1$ e ventiquattro rami, il prodotto (@cammini) vale circa 9,85, mentre senza la somma si avrebbe $10^{-24}$. Il primo dei due numeri avverte anche del pericolo contrario, poiché le grandezze sommate crescono con la profondità, e introduce la seconda operazione del blocco.
+Sviluppando il prodotto si hanno $2^L$ addendi, uno per ogni insieme di rami attraversati, e uno di essi è l’identità. La derivata della perdita ha dunque una via diretta fino al primo strato, anche quando tutte le matrici $J_l$ sono piccole ([Murphy I, § 13.4.4]({{fonte:murphy1}})). In una sola dimensione, con $J_l = 0{,}1$ e ventiquattro rami, il prodotto (@cammini) vale circa 9,85, mentre senza la somma si avrebbe $10^{-24}$. Con $J_l = -0{,}1$ si scende invece a $0{,}9^{24} \approx 0{,}080$. Gli altri addendi possono dunque rinforzare la via diretta o compensarla.
 
 ### La normalizzazione
 
 :::definizione{#def-layernorm} LayerNorm
-Sia $\mathbf{x}$ un vettore di $D$ coordinate, e siano $\mu$ e $\sigma$ la media e lo scarto tipico delle sue coordinate. Si pone
+Sia $\mathbf{x}$ un vettore di $D$ coordinate, e siano $\mu$ e $\sigma$ la media e lo scarto tipico delle sue coordinate. Per $\sigma > 0$ si pone
 
 $$\LN(\mathbf{x}) = \mathbf{g} \odot \frac{\mathbf{x} - \mu}{\sigma} + \mathbf{b},$$ {#layernorm}
 
 dove il segno $\odot$ indica il prodotto coordinata per coordinata e i vettori $\mathbf{g}$ e $\mathbf{b}$ sono parametri. Nel modello di questo libro le coordinate di $\mathbf{g}$ valgono uno e quelle di $\mathbf{b}$ zero.
 :::
 
-Per ogni $\alpha > 0$ e ogni $\beta$ si ha $\LN(\alpha\mathbf{x} + \beta) = \LN(\mathbf{x})$, perché la media diventa $\alpha\mu + \beta$ e lo scarto tipico $\alpha\sigma$. L’operazione che segue una normalizzazione è pertanto insensibile all’ampiezza complessiva del vettore, che le somme (@residua) tendono ad accrescere, e riceve coordinate di media nulla e varianza uno, prossime alle ipotesi della [@radice-varianza]. Le grandezze $\mu$ e $\sigma$ si calcolano sulle coordinate di una sola posizione, e la (@layernorm) rispetta di conseguenza le condizioni del [@protezione-vale-tutti]. Nel blocco qui descritto la normalizzazione precede ciascuna operazione ed è interna al ramo, in modo che il cammino diretto della (@cammini) ne resti libero; l’articolo del 2017 la collocava dopo la somma ([Murphy I, §§ 14.2.4.2 e 15.5.4]({{fonte:murphy1}})).
+Per ogni $\alpha > 0$ e ogni $\beta$ si ha $\LN(\alpha\mathbf{x} + \beta) = \LN(\mathbf{x})$, perché la media diventa $\alpha\mu + \beta$ e lo scarto tipico $\alpha\sigma$. Con i valori di $\mathbf{g}$ e $\mathbf{b}$ appena indicati la media delle coordinate è zero e la loro varianza è uno. È una proprietà del singolo vettore, diversa dalle ipotesi probabilistiche della [@radice-varianza]. Per evitare la divisione per zero il calcolatore usa al denominatore $\sqrt{\sigma^2 + 10^{-5}}$. La varianza diventa $\sigma^2/(\sigma^2 + 10^{-5})$ e l’invarianza al cambiamento di scala è soltanto approssimata. Le grandezze $\mu$ e $\sigma$ si calcolano sulle coordinate di una sola posizione, e la (@layernorm) rispetta di conseguenza le condizioni del [@protezione-vale-tutti]. Nel blocco qui descritto la normalizzazione precede ciascuna operazione ed è interna al ramo, in modo che il cammino diretto della (@cammini) ne resti libero. L’articolo del 2017 la collocava dopo la somma (@residua) ([Murphy I, §§ 14.2.4.2 e 15.5.4]({{fonte:murphy1}})).
 
 ### La rete interna
 
@@ -322,13 +322,13 @@ Fissati i pesi, l’uscita dell’attenzione è una funzione lineare dei valori.
 $$\text{FFN}(\mathbf{x}) &= \GELU(\mathbf{x} W_1)\, W_2 \\
 \GELU(t) &= t\, \Phi(t)$$ {#ffn}
 
-La funzione $\Phi$ è la probabilità che una variabile di Gauss, di media nulla e varianza uno, sia minore di $t$. Per valori molto positivi $\Phi$ è prossima a uno e la GELU lascia passare il numero, per valori molto negativi lo annulla, e nel mezzo raccorda i due comportamenti; si ha $\GELU(1) \approx 0{,}841$ e $\GELU(-1) \approx -0{,}159$. Le due matrici della (@ffn) hanno $32 \cdot 64$ elementi ciascuna. Sommandole ai 4.096 pesi delle quattro tabelle dell’attenzione si trovano gli 8.192 parametri di un blocco, divisi in parti uguali fra la lettura degli altri fogli e l’elaborazione del proprio.
+La funzione $\Phi$ è la probabilità che una variabile di Gauss, di media nulla e varianza uno, sia minore di $t$. Per valori molto positivi $\Phi$ è prossima a uno e la GELU lascia passare il numero, per valori molto negativi dà un risultato prossimo a zero, e nel mezzo raccorda i due comportamenti; si ha $\GELU(1) \approx 0{,}841$ e $\GELU(-1) \approx -0{,}159$. Nel calcolo del piccolo modello si usa un’approssimazione della GELU mediante la tangente iperbolica. Le due matrici della (@ffn) hanno $32 \cdot 64$ elementi ciascuna. Sommandole ai 4.096 pesi delle quattro tabelle dell’attenzione si trovano gli 8.192 parametri di un blocco, divisi in parti uguali fra la lettura degli altri fogli e l’elaborazione del proprio.
 
 # famiglie
 
 ### Due modi di scomporre una frase
 
-Un modello causale fornisce i fattori della (@catena-testo), e il loro prodotto è una distribuzione di probabilità sulle frasi. Con esso si può calcolare il costo di un testo oppure generarne uno, estraendo una parola alla volta. Un modello che completa le parole cancellate è addestrato con un’altra perdita. Se $M$ è l’insieme delle posizioni nascoste e $w_{\setminus M}$ il testo rimasto, essa è
+Un modello causale fornisce i fattori della (@catena-testo), e il loro prodotto è una distribuzione di probabilità sulle frasi di lunghezza $n$. Con esso si può calcolare il costo di un testo oppure generarne uno, estraendo una parola alla volta. Un modello che completa le parole cancellate è addestrato con un’altra perdita. Se $M$ è l’insieme delle posizioni nascoste e $w_{\setminus M}$ il testo rimasto, essa è
 
 $$\ell = -\frac{1}{|M|} \sum_{i \in M} \log_2 Q(w_i ∣ w_{\setminus M}).$$ {#mascherato}
 
@@ -346,7 +346,7 @@ $$\rho = \frac{P(1,1)\,P(0,0)}{P(0,1)\,P(1,0)}$$
 si potrebbe calcolare da ciascuna delle due famiglie, perché le probabilità marginali compaiono sia al numeratore sia al denominatore e si semplificano. Si scelga $Q(a = 1 ∣ b = 1) = 0{,}8$ e $Q(a = 1 ∣ b = 0) = 0{,}2$, da cui $\rho = 16$. Si scelga poi $Q(b = 1 ∣ a = 1) = 0{,}6$ e $Q(b = 1 ∣ a = 0) = 0{,}4$, da cui $\rho = 2{,}25$. I due valori dovrebbero coincidere, e la distribuzione $P$ non esiste.
 :::
 
-Una rete addestrata sulla (@mascherato) è libera di apprendere condizionate incompatibili, e nessun vincolo della sua struttura lo impedisce. Essa è adatta a restaurare una parola o a fornire vettori per un’analisi successiva, compiti nei quali l’intero testo è disponibile, mentre per assegnare una probabilità a una frase o per continuarla si ricorre al modello causale.
+La sola perdita (@mascherato) non impone alla rete di apprendere condizionate compatibili. La rete è adatta a restaurare una parola o a fornire vettori per un’analisi successiva, compiti nei quali l’intero testo è disponibile, mentre per assegnare una probabilità a una frase o per continuarla si ricorre al modello causale.
 
 ### La lettura incrociata
 

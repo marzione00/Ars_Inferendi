@@ -60,7 +60,7 @@ export const cisternWords = {
       ],
       [
         'Le stesse portate mescolate. La media e l’ampiezza non cambiano, la discesa è scomparsa.',
-        'The same flows shuffled. The mean and the spread do not change, the descent has vanished.',
+        'The same flows shuffled. The mean and the range are unchanged, but the drop has vanished.',
       ],
     ],
     art: (k) => {
@@ -145,8 +145,8 @@ export const cisternWords = {
         'The level of a cistern with its valve stuck. Every day it goes up or down by one.',
       ],
       [
-        'Le differenze, con d = 1. Non ricordano nulla e si prevedono con la sola media.',
-        'The differences, with d = 1. They remember nothing and are predicted by the mean alone.',
+        'Le differenze, con d = 1. Se i passi sono indipendenti ed equiprobabili, la migliore previsione del prossimo passo in errore quadratico è zero.',
+        'The differences, with d = 1. If the steps are independent and equally likely in either direction, zero minimises the expected squared error for the next step.',
       ],
     ],
     art: (k) =>
@@ -318,16 +318,16 @@ export const chainWords = {
   'baum-welch': {
     steps: [
       [
-        'Le portate del Nilo e due livelli scelti a caso, 1.000 e 700.',
-        'The flows of the Nile and two levels chosen at random, 1,000 and 700.',
+        'Le portate del Nilo e i due livelli di partenza, 1.000 e 700.',
+        'The flows of the Nile and the two starting levels, 1,000 and 700.',
       ],
       [
-        'Dopo tre giri i livelli sono 1.061 e 829. Ogni anno pesa secondo la probabilità di appartenervi.',
-        'After three rounds the levels are 1,061 and 829. Every year weighs by the probability of belonging to them.',
+        'Dopo tre giri i livelli sono 1.061 e 829. Nel calcolo di ciascun livello ogni anno pesa secondo la probabilità di appartenervi.',
+        'After three rounds the levels are 1,061 and 829. In estimating each level, each year is weighted by the probability that it belongs to that level.',
       ],
       [
-        'Dopo dodici giri si fermano a 1.097 e 851.',
-        'After twelve rounds they stop at 1,097 and 851.',
+        'Dopo dodici giri i due livelli sono 1.097 e 851.',
+        'After twelve rounds the two levels are 1,097 and 851.',
       ],
     ],
     art: (k) => {

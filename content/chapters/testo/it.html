@@ -75,14 +75,14 @@
         <div class="formula-box"><div class="eq"><button type="button" data-term="Probabilità complessiva che la prossima parola non sia mai stata vista.">P₀</button> ≈ <button type="button" data-term="Numero delle voci comparse una volta sola.">n₁</button> / <button type="button" data-term="Numero delle parole del registro, ripetizioni comprese.">N</button></div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
         <p>Nei quattro dispacci le voci uniche sono i quattro verbi. La riserva è di 4 parole su 20, un quinto. Per i giornali di Good era di 2.976 su 43.989, circa il 6,8%.</p>
         {{figura:riserva}}
-        <p>Per provare la regola abbiamo aperto il registro di una vecchia edizione italiana di questo libro. Ai primi sei capitoli abbiamo aggiunto quello sulla lampada del faro. Vi si contano 33.900 parole e 4.435 voci diverse. Di queste, 2.132 compaiono una volta sola. Mescolate le parole e presa la prima metà, la regola annuncia in media il 9,7% di parole nuove. Nell’altra metà se ne trova proprio il 9,7%. Sono medie di duecento mescolamenti. In una singola prova le due cifre differiscono di circa 0,3 punti percentuali.</p>
+        <p>Per provare la regola abbiamo aperto il registro di una vecchia edizione italiana di questo libro. Ai primi sei capitoli abbiamo aggiunto quello sulla lampada del faro. Vi si contano 33.900 parole e 4.435 voci diverse. Di queste, 2.132 compaiono una volta sola. Mescolate le parole e presa la prima metà, la regola annuncia in media il 9,7% di parole nuove. Nell’altra metà il 9,7% delle parole appartiene a voci assenti dalla prima. Sono medie di duecento mescolamenti. In una singola prova le due cifre differiscono di circa 0,3 punti percentuali.</p>
         {{figura:crescita}}
         <p>Rispettando l’ordine dei capitoli il risultato peggiora. I primi sei annunciano il 6,8% di parole nuove, l’ultimo dei sette ne contiene l’8,5%. La regola suppone che il registro e il seguito siano estratti dalla medesima urna, e un capitolo sulla lampada del faro ne apre un’altra. Anche il primo dispaccio della stagione delle tempeste avrebbe colto la macchina impreparata.</p>
         {{trattazione:riserva}}
       </section>
       <section id="ignoto">
         <h2>Una tacca per ciascuno</h2>
-        <p>La riserva indica quanto accantonare. Rimane da stabilire a chi destinarlo e a quali righe toglierlo. Il contabile provò dapprima il metodo dei taccuini. Fissò un elenco di cinque verbi, i quattro già letti e «corre», e diede a ciascuno la stessa quantità α in anticipo. In inglese l’operazione si chiama <strong>smoothing</strong>.</p>
+        <p>La riserva indica quanto accantonare. Rimane da stabilire a chi destinarlo e a quali righe toglierlo. Il contabile provò dapprima il metodo dei taccuini, che decide per conto suo anche quanto accantonare. Fissò un elenco di cinque verbi, i quattro già letti e «corre», e diede a ciascuno la stessa quantità α in anticipo. In inglese l’operazione si chiama <strong>smoothing</strong>.</p>
         <div class="formula-box"><div class="eq"><button type="button" data-term="Probabilità assegnata alla parola w dopo il contesto c.">Q(w ∣ c)</button> = [<button type="button" data-term="Quante volte w è comparsa dopo c.">N(c,w)</button> + α] / [<button type="button" data-term="Quante parole sono state lette dopo c.">N(c)</button> + α<button type="button" data-term="Numero delle voci ammesse. Qui sono cinque.">V</button>]</div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
         {{trattazione:ignoto}}
         <p class="prompt">Parti senza tacche iniziali, poi aggiungine una per voce. Controlla che il guadagno di «corre» compensi esattamente ciò che perdono le altre quattro.</p>
@@ -93,12 +93,12 @@
         </figure>
         {{nota:smoothing}}
         {{figura:quote}}
-        <p>Il metodo tratta allo stesso modo tutti i contesti, e questo è il suo difetto. Dopo «del» si è letto quattro volte «vicino», e null’altro. Dopo «del vicino» si sono lette quattro parole diverse in quattro sere, e ogni sera ha portato una novità. Una riserva ragionevole dovrebbe essere piccola nel primo caso e grande nel secondo. Con una tacca per ognuna delle dieci voci del vocabolario accade il contrario. Alle voci mai viste in quel punto toccano 9/14 dopo «del» e 6/14 dopo «del vicino».</p>
+        <p>Il metodo aggiunge le stesse tacche dopo qualunque contesto. Qui si vede il suo difetto. Dopo «del» si è letto quattro volte «vicino», e null’altro. Dopo «del vicino» si sono lette quattro parole diverse in quattro sere, e ogni sera ha portato una novità. Una riserva ragionevole dovrebbe essere piccola nel primo caso e grande nel secondo. Con una tacca per ognuna delle dieci voci del vocabolario accade il contrario. Alle voci mai viste in quel punto toccano 9/14 dopo «del» e 6/14 dopo «del vicino».</p>
       </section>
       <section id="token">
         <h2>I caratteri di piombo</h2>
-        <p>La riserva annuncia che sta per arrivare una parola nuova. Quale sia, bisogna ancora dirlo. Il contabile fece comporre «corre» lettera per lettera, con un segno di chiusura. Con 26 lettere e uno spazio, tutti equiprobabili, ogni segno costa log₂ 27, circa 4,755 bit. L’annuncio ne costa 2,322 e i sei segni 28,529. In tutto fanno 30,851 bit per una parola di cinque lettere.</p>
-        <p>Le parole note pagano la loro parte. La loro probabilità si riduce ai quattro quinti, e ciascuna costa 0,322 bit in più.</p>
+        <p>Il contabile tornò al registro delle venti parole. Mise da parte il quinto suggerito dalla regola di Turing per annunciare l’arrivo di una voce nuova. Quale fosse, bisognava ancora dirlo. Il contabile fece comporre «corre» lettera per lettera, con un segno di chiusura. Con 26 lettere e uno spazio, tutti equiprobabili, ogni segno costa log₂ 27, circa 4,755 bit. L’annuncio ne costa 2,322 e i sei segni 28,529. In tutto fanno 30,851 bit per una parola di cinque lettere.</p>
+        <p>Le parole note pagano la loro parte. La loro probabilità si riduce ai quattro quinti del valore di prima, e ciascuna costa 0,322 bit in più.</p>
         {{figura:annuncio}}
         <p>Le parole nuove, però, lo sono di rado per intero. Chi abbia letto «cane» riconosce buona parte di «cani». La tipografia dell’archivio teneva già fusi in un solo blocco i gruppi di lettere più frequenti, e il contabile ne adottò il metodo. Le unità consegnate al modello, lettere, frammenti o parole intere, si chiamano <strong>token</strong>. Un procedimento per sceglierle, ideato da Philip Gage nel 1994 per comprimere i dati, fonde a ogni passo la coppia di segni vicini più frequente. Porta il nome di BPE, dall’inglese <i>byte pair encoding</i> (<a href="{{fonte:murphy1}}">Murphy, § 1.5.4.4</a>). Rico Sennrich e i suoi colleghi lo adattarono in seguito alla traduzione delle parole rare (<a href="{{fonte:arxiv1508_07909}}">Sennrich, Haddow e Birch</a>).</p>
         {{trattazione:token}}
@@ -159,7 +159,7 @@
       {{teoria}}
       <section id="verifica">
         <h2>Esercizi sul registro</h2>
-        <div class="quiz" data-hint="Conta le parole fra il soggetto e il verbo, poi aggiungi quella da prevedere.">
+        <div class="quiz" data-hint="Conta il soggetto e tutte le parole che lo seguono fino al verbo compreso.">
           <h3>I. Fino al soggetto</h3>
           <p>Qual è il più piccolo ordine di n-gramma che include «cani» quando si prevede il verbo dopo «i cani del vicino»?</p>
           <div class="tools js"><button>2</button><button>3</button><button data-ok>4</button></div>

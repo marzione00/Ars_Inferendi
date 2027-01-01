@@ -2,10 +2,10 @@
 
 ### Il criterio e lo scopo
 
-L’episodio di Thompson, che [Floreano e Mattiussi (§ 1.19.3)]({{fonte:floreano}}) riportano fra gli esempi di elettronica evolutiva, appartiene a una classe di problemi comune a tutte le procedure di selezione. Chi progetta possiede uno scopo e ne misura un indizio. Finché la selezione è debole l’indizio e lo scopo procedono insieme; quando diventa intensa si sceglie soprattutto ciò che nell’indizio è estraneo allo scopo. Il fenomeno si può misurare in un caso semplice.
+L’episodio di Thompson, che [Floreano e Mattiussi (§ 1.19.3)]({{fonte:floreano}}) riportano fra gli esempi di elettronica evolutiva, appartiene a una classe di problemi comune a tutte le procedure di selezione. Chi progetta ha uno scopo e ne misura un indizio. Se la misura è imperfetta, scegliendo chi ha ottenuto un punteggio alto si rischia di favorire anche chi ha avuto fortuna nella misura. Il fenomeno si può misurare in un caso semplice.
 
 :::proposizione{#criterio-scopo} Quanto vale un successo misurato
-Sia $u$ il merito reale di un candidato e $r = u + e$ quello misurato, dove $u$ ed $e$ sono variabili di Gauss indipendenti, di media nulla e varianze $\sigma_u^2$ e $\sigma_e^2$. Il merito reale medio dei candidati con punteggio misurato $r$ è
+Sia $u$ il merito reale di un candidato e $r = u + e$ quello misurato, dove $u$ ed $e$ sono variabili di Gauss indipendenti, di media nulla e varianze positive $\sigma_u^2$ e $\sigma_e^2$. Il merito reale medio dei candidati con punteggio misurato $r$ è
 
 $$\mathbb{E}[u ∣ r] = \frac{\sigma_u^2}{\sigma_u^2 + \sigma_e^2}\; r.$$ {#merito-reale}
 :::
@@ -14,7 +14,7 @@ $$\mathbb{E}[u ∣ r] = \frac{\sigma_u^2}{\sigma_u^2 + \sigma_e^2}\; r.$$ {#meri
 La densità di $u$ dato $r$ è proporzionale al prodotto della densità di $u$ e di quella di $e = r - u$, cioè all’esponenziale di $-u^2/2\sigma_u^2 - (r - u)^2/2\sigma_e^2$. L’esponente è una funzione quadratica di $u$, e la densità è quindi una campana di Gauss con la media nel punto di massimo. Annullando la derivata si ha $-u/\sigma_u^2 + (r - u)/\sigma_e^2 = 0$, da cui la tesi.
 :::
 
-È il calcolo che in [MacKay (§ 36.1)]({{fonte:mackay}}) serve a correggere la stima di un giacimento con il risultato di un sondaggio. Se i due scarti tipici sono uguali, metà del vantaggio misurato è illusorio, e la (@merito-reale) mostra che la parte illusoria cresce in proporzione al punteggio raggiunto. L’errore $e$ comprende tutto ciò che la prova premia senza volerlo: la temperatura della stanza nel caso del circuito, la probabilità delle continuazioni in quello della macchina di Mneme.
+È il calcolo che in [MacKay (§ 36.1)]({{fonte:mackay}}) serve a correggere la stima di un giacimento con il risultato di un sondaggio. Se i due scarti tipici sono uguali, in media metà del vantaggio misurato è illusorio. Al crescere del punteggio cresce anche la parte illusoria, ma la sua quota resta la stessa e il merito reale medio continua a crescere. È una regressione verso la media.
 
 # laboratorio
 
@@ -50,16 +50,16 @@ Sia $W$ una tabella di $m$ righe e $n$ colonne. Una correzione di rango $r$ la s
 
 I numeri da addestrare sono $r(m + n)$ in luogo di $mn$. All’inizio si pone $B = 0$, in modo che la macchina corretta coincida con quella di partenza. La restrizione è utile se la correzione che si vorrebbe apportare è ben approssimata da una matrice di rango basso, e il teorema seguente dice quale sia l’errore inevitabile.
 
-Ogni matrice $M$ si scrive come somma $\sum_k \sigma_k \mathbf{u}_k \mathbf{v}_k^\top$, nella quale i vettori $\mathbf{u}_k$ sono ortogonali fra loro e di lunghezza uno, così come i $\mathbf{v}_k$, e i numeri $\sigma_1 \ge \sigma_2 \ge \ldots \ge 0$ si dicono valori singolari. La distanza fra due matrici si misura con la somma dei quadrati delle differenze fra gli elementi, indicata con $\|\cdot\|^2$.
+Ogni matrice $M$ si scrive come somma $\sum_k \sigma_k \mathbf{u}_k \mathbf{v}_k^\top$, nella quale i vettori $\mathbf{u}_k$ sono ortogonali fra loro e di lunghezza uno, così come i $\mathbf{v}_k$, e i numeri $\sigma_1 \ge \sigma_2 \ge \ldots \ge 0$ si dicono valori singolari. La distanza di Frobenius fra due matrici è la radice della somma dei quadrati delle differenze fra gli elementi corrispondenti. Con $\|M-N\|^2$ si indica il quadrato della distanza.
 
 :::teorema{#migliore-rango} Migliore approssimazione di rango $r$
-Fra le matrici di rango non superiore a $r$ la più vicina a $M$ si ottiene conservando i primi $r$ termini della somma, e il quadrato della distanza è
+Fra le matrici di rango non superiore a $r$ una delle più vicine a $M$ si ottiene conservando i primi $r$ termini della somma, e il quadrato della distanza è
 
 $$\sum_{k > r} \sigma_k^2.$$ {#errore-rango}
 :::
 
 :::dimostrazione
-Sia $N$ una matrice di rango al più $r$. Lo spazio generato dalle sue righe ha dimensione al più $r$, e si indichi con $\Pi$ la proiezione ortogonale su di esso. Poiché $N = N \Pi$, la distanza $\|M - N\|^2$ non è inferiore a quella che si trova considerando soltanto le componenti delle righe ortogonali a quello spazio, cioè $\|M(I - \Pi)\|^2 = \sum_k \sigma_k^2 (1 - c_k)$, dove $c_k = |\Pi \mathbf{v}_k|^2$. I numeri $c_k$ sono compresi fra zero e uno e la loro somma non supera $r$. L’espressione è minima quando i $c_k$ relativi ai valori singolari maggiori valgono uno e gli altri zero, e il minimo è la (@errore-rango). I primi $r$ termini della somma lo raggiungono.
+Sia $N$ una matrice di rango al più $r$. Lo spazio generato dalle sue righe ha dimensione al più $r$, e si indichi con $\Pi$ la proiezione ortogonale su di esso. Poiché $N = N \Pi$, il quadrato della distanza $\|M - N\|^2$ non è inferiore al valore che si trova considerando soltanto le componenti delle righe ortogonali a quello spazio, cioè $\|M(I - \Pi)\|^2 = \sum_k \sigma_k^2 (1 - c_k)$, dove $c_k = |\Pi \mathbf{v}_k|^2$. I numeri $c_k$ sono compresi fra zero e uno e la loro somma non supera $r$. L’espressione è minima quando i $c_k$ relativi ai valori singolari maggiori valgono uno e gli altri zero, e il minimo è la (@errore-rango). I primi $r$ termini della somma lo raggiungono.
 :::
 
 L’enunciato si trova in [Murphy I (§ 7.5.5)]({{fonte:murphy1}}), dove serve a comprimere un’immagine. Se la (@errore-rango) è piccola già per $r$ modesto, le due strisce rappresentano quasi per intero la correzione voluta; se i valori singolari diminuiscono lentamente, nessuna scelta di $A$ e $B$ può supplire. [Hu e altri (2021)]({{fonte:arxiv2106_09685}}) adottarono il metodo nell’ipotesi che l’adattamento a un compito sia una modifica di questo genere, e ne trovarono conferma nelle prove. Nell’esempio dell’avviso la correzione ideale ha un solo valore singolare diverso da zero, $\sqrt{2}$, e il rango uno la rappresenta senza errore.
@@ -100,7 +100,7 @@ Dalla (@ottimo-premio) si ricava $r_i = \beta \ln(\pi^{*}_i/\rho_i) + \beta \ln 
 
 La dimostrazione è quella della [softmax come soluzione di un problema di massimo](../transformer/#variazionale), con la distribuzione di riferimento al posto di quella uniforme, e l’enunciato è la formula di Donsker e Varadhan ([Polyanskiy e Wu, § 4.3]({{fonte:polyanskiyWu}})) letta come regola di comportamento. Nella pratica le risposte sono troppe perché si possa calcolare $Z$, e si procede per correzioni successive, limitando a ogni passo la distanza dalla macchina precedente ([Murphy II, § 35.3.4]({{fonte:murphy2}})).
 
-Nel caso delle due risposte equiprobabili con un vantaggio di $\ln 3$, con $\beta = 4$ la probabilità di «9» è 0,568 e la distanza dal riferimento 0,013 bit; con $\beta = 1$ si hanno 0,750 e 0,189; con $\beta = 0{,}25$ si arriva a 0,988 e 0,905, vicino al bit intero che costa la certezza.
+Nel caso delle due risposte equiprobabili con un vantaggio di $\ln 3$, con $\beta = 4$ la probabilità di «9» è 0,568 e la divergenza dal riferimento 0,013 bit. Con $\beta = 1$ si hanno 0,750 e 0,189. Con $\beta = 0{,}25$ si arriva a 0,988 e 0,905 bit. All’altra risposta rimane una probabilità di appena 0,012. La divergenza si avvicina al bit intero che costa la certezza.
 
 ### Quando il premio allontana dallo scopo
 
@@ -116,7 +116,7 @@ $$\frac{d}{d\eta}\, \mathbb{E}_{\pi^{*}}[u] = \Cov_{\pi^{*}}(u, r).$$ {#pendenza
 Con $\pi^{*}_i = \rho_i e^{\eta r_i}/Z$ la derivata del logaritmo è $d \ln \pi^{*}_i/d\eta = r_i - \mathbb{E}[r]$, giacché $d \ln Z/d\eta = \mathbb{E}[r]$. Dunque la derivata di $\sum_i \pi^{*}_i u_i$ è $\sum_i \pi^{*}_i u_i (r_i - \mathbb{E}[r])$, cioè la covarianza.
 :::
 
-Ponendo $u = r$ si trova che il premio medio cresce sempre, con pendenza uguale alla varianza. L’utilità cresce finché è correlata al premio nella distribuzione corrente, e per la (@pendenza-utilita) comincia a diminuire quando la correlazione cambia segno. Il martedì premio e verità sono d’accordo, e aumentare l’intensità migliora la risposta. La domenica la frase onesta ha utilità uno e premio inferiore, la covarianza è negativa a ogni intensità, e la probabilità di quella frase scende da 0,5 a 0,25 con $\beta = 1$ e a 0,012 con $\beta = 0{,}25$. Il medesimo comando produce i due effetti, e nessun valore di $\beta$ li separa: il rimedio deve riguardare i giudizi raccolti.
+Ponendo $u=r$ si trova che il premio medio non diminuisce mai, poiché la sua pendenza è la varianza. L’utilità cresce invece se la covarianza è positiva, diminuisce se è negativa. Il martedì premio e verità sono d’accordo, e aumentare l’intensità migliora la risposta. Se i visitatori preferissero una risposta falsa, il medesimo comando renderebbe meno probabile quella vera. Per la (@pendenza-utilita) occorrerebbe allora rivedere i giudizi raccolti.
 
 # dpo
 
@@ -129,18 +129,18 @@ $$r_i - r_j = \beta \left( \ln \frac{\pi^{*}_i}{\rho_i} - \ln \frac{\pi^{*}_j}{\
 Ogni distribuzione $\pi$ con probabilità positive è quindi ottima per certi premi, individuati a meno di una costante. Invece di stimare i premi e poi cercare la distribuzione migliore si può cercare direttamente la distribuzione, giudicandola con i premi che essa sottintende.
 
 :::proposizione{#rapporto-preferenza} Correzione diretta sulle coppie
-Si sostituisca la (@premio-implicito) nella (@confronto-coppie), e si renda minimo il costo medio delle preferenze osservate,
+Si sostituisca la (@premio-implicito) nella (@confronto-coppie). Se nella coppia si è preferita la risposta $i$ alla risposta $j$, si assegni alla preferenza osservata il costo
 
 $$\ell(\pi) = -\log_2 \sigma(\beta u), \quad u = \ln \frac{\pi_i}{\rho_i} - \ln \frac{\pi_j}{\rho_j}.$$ {#perdita-coppie}
 
-Se le preferenze sono generate dalla (@confronto-coppie) con premi $r$, e ogni coppia è confrontata infinite volte, il minimo è raggiunto dalla distribuzione ottima (@ottimo-premio).
+Se ogni coppia ha probabilità positiva di essere presentata e le preferenze seguono la (@confronto-coppie) con premi $r$, il costo atteso è minimo per la distribuzione (@ottimo-premio).
 :::
 
 :::dimostrazione
 Per ogni coppia il costo medio è un’entropia incrociata fra la probabilità vera di preferenza, $\sigma(r_i - r_j)$, e quella attribuita dal modello, $\sigma(\beta u)$. Essa è minima quando le due coincidono, e poiché $\sigma$ è crescente ciò richiede $\beta u = r_i - r_j$ per ogni coppia. La (@premio-implicito) mostra che $\pi^{*}$ soddisfa la condizione. Un’altra distribuzione con gli stessi rapporti $\pi_i/\pi_j$ coincide con essa, perché le probabilità hanno somma uno.
 :::
 
-Nel laboratorio, con $\beta = 1$ e riferimento uniforme, la probabilità 0,75 dà $u = \ln 3$ e un costo di 0,415 bit. L’ipotesi delle infinite osservazioni è rilevante. Se in tutte le coppie raccolte la prima risposta prevale sempre, la perdita (@perdita-coppie) diminuisce senza raggiungere un minimo mentre $u$ cresce, e la macchina si allontana indefinitamente dal riferimento. Nel procedimento con il giudice lo stesso difetto si manifesta come una differenza di premi infinita. In entrambi i casi occorre fermarsi in anticipo o aggiungere un termine che limiti i premi.
+Nel laboratorio, con $\beta=1$ e riferimento uniforme, la probabilità 0,75 dà $u=\ln 3$ e un costo di 0,415 bit quando vince la prima risposta. Se prevale tre volte su quattro, il costo medio è $3\cdot 0{,}415/4+2/4\approx 0{,}811$ bit. Su un campione finito la stessa risposta può vincere sempre. In tal caso la perdita (@perdita-coppie) scende verso zero al crescere di $u$, senza raggiungere il minimo per $u$ finito. Il vantaggio può crescere senza limite, mentre la divergenza dal riferimento uniforme su due risposte non supera un bit. Anche per il giudice la differenza fra i premi tenderebbe all’infinito. Si può fermare prima l’addestramento o limitare i premi.
 
 # fonti
 
@@ -190,7 +190,7 @@ I quattro giudizi separati hanno una seconda funzione. Un voto complessivo è un
 
 ### Un voto per le probabilità
 
-Quando la macchina dichiara una probabilità, oltre alla risposta, il voto deve incoraggiarla a dichiarare quella che ritiene vera. Il costo $-\log_2 q(y)$ possiede questa proprietà, perché per la disuguaglianza di Gibbs il suo valore medio è minimo quando $q$ coincide con la distribuzione secondo cui la risposta si presenta. Una regola di questo tipo si dice **propria** ([Murphy I, § 5.1.6]({{fonte:murphy1}})). Il conteggio delle risposte esatte ne è privo: premia allo stesso modo chi dichiara 0,51 e chi dichiara 0,99.
+Quando la macchina dichiara una probabilità, oltre alla risposta, il voto deve incoraggiarla a dichiarare quella che ritiene vera. Il costo $-\log_2 q(y)$ possiede questa proprietà, perché per la disuguaglianza di Gibbs il suo valore medio è minimo quando $q$ coincide con la distribuzione secondo cui la risposta si presenta. Se il minimo si raggiunge solo in questo caso, la regola si dice **strettamente propria** ([Murphy I, § 5.1.6]({{fonte:murphy1}})). Il conteggio delle risposte esatte ne è privo: premia allo stesso modo chi dichiara 0,51 e chi dichiara 0,99.
 
 # soglia
 
@@ -236,7 +236,7 @@ La si verifica raccogliendo in classi le probabilità dichiarate e confrontando 
 
 ### Il limite di una ricerca
 
-L’ultimo episodio mostra una macchina che rifiuta di rispondere e indica dove cercare. Si può dimostrare che il rifiuto era giustificato, qualunque fosse la sua abilità.
+Quando disponeva del solo sommario, l’assistente indicò ai delegati dove cercare. Quanto avrebbe rischiato se avesse invece azzardato una data?
 
 :::proposizione{#fano} Quanto si sbaglia con poca informazione
 Sia $X$ una variabile con $M$ valori equiprobabili, e sia $\hat{X}$ una stima ricavata da un’osservazione $Y$. La probabilità di errore $P_e = P(\hat{X} \ne X)$ soddisfa

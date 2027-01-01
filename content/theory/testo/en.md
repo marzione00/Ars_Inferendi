@@ -36,13 +36,13 @@ $$P(w_1, \ldots, w_T) = \prod_{t=1}^{T} P(w_t ∣ w_{t-n+1}, \ldots, w_{t-1}),$$
 where the positions before the first are filled with a sign for the beginning.
 :::
 
-It is a [Markov chain](../compressione/#memoria) with a memory of $n - 1$ words. If $N(c, w)$ counts how many times the word $w$ follows the context $c$ and $N(c)$ how many times the context appears, the logarithm of the probability of the register is $\sum_{c,w} N(c,w) \ln P(w ∣ c)$. For each context the sum is greatest, by [Gibbs’ inequality](../informazione/#disuguaglianza-gibbs-limite), when
+It is a [Markov chain](../compressione/#memoria) with a memory of $n - 1$ words. If $N(c, w)$ counts how many times the word $w$ follows the context $c$ and $N(c)$ how many times the context is followed by a word, the logarithm of the probability of the register is $\sum_{c,w} N(c,w) \ln P(w ∣ c)$. For each context the sum is greatest, by [Gibbs’ inequality](../informazione/#disuguaglianza-gibbs-limite), when
 
 $$\hat{P}(w ∣ c) = \frac{N(c, w)}{N(c)}.$$ {#frequenze}
 
 The maximum likelihood estimate therefore coincides with the frequency observed.
 
-If the context is lengthened the cost on the register cannot increase, because (@frequenze) with a longer context includes as a particular case the one with a shorter context. In the four dispatches, counting the beginning of the sentence too, the mean cost per word is 3.122 bits without context, 0.600 with one word, 0.600 with two and 0.400 with three. How much is owed to the subject alone is told by the mutual information between subject $S$ and verb $Y$. In the four lines, drawn with equal probability, $H(Y) = 2$ and $H(Y ∣ S) = 1$, and the mean saving is one bit. A single word of context can also make the one that follows more surprising; the mean, computed with the true probabilities, is never negative. The price of the gain is the number of contexts. With a vocabulary of $V$ entries they are $V^{n-1}$, and for each one $V - 1$ free probabilities must be estimated. Ten entries and two words of context already involve 900 numbers, to be obtained in this case from twenty words. Almost all the rows of the table remain empty, and (@frequenze) is not even defined when $N(c) = 0$.
+Lengthening the context cannot increase the minimum cost on the register. One can always copy the old predictions into all the rows that end alike. In the four dispatches, counting the beginning of the sentence too, the mean cost per word is 3.122 bits without context, 0.600 with one word, 0.600 with two and 0.400 with three. How much is owed to the subject alone is told by the mutual information between subject $S$ and verb $Y$. In the four lines, drawn with equal probability, $H(Y) = 2$ and $H(Y ∣ S) = 1$, and the mean saving is one bit. A single word of context can also make the one that follows more surprising; the mean saving, computed with the true probabilities, is never negative. The price of the gain is the number of contexts. Leaving aside contexts that contain the start sign, a vocabulary of $V$ entries gives $V^{n-1}$ contexts, and for each one $V - 1$ free probabilities must be estimated. Ten entries and two words of context already involve 900 numbers, to be obtained in this case from twenty words. Almost all the rows of the table remain empty, and (@frequenze) is not even defined when $N(c) = 0$.
 
 :::esempio{#parola-vale-bit} A word worth one bit
 <div class="sheet"><table><thead><tr><th scope="col">Visible words</th><th scope="col">Probability</th><th scope="col">Bits</th></tr></thead><tbody><tr><th scope="row">None</th><td>1/20</td><td>4.322</td></tr><tr><th scope="row">vicino</th><td>1/4</td><td>2</td></tr><tr><th scope="row">del vicino</th><td>1/4</td><td>2</td></tr><tr><th scope="row">cane del vicino</th><td>1/2</td><td>1</td></tr></tbody></table></div>
@@ -54,7 +54,7 @@ The third word saves one bit. The second bit remains to be paid. Knowing that th
 
 ### Turing’s rule as a theorem
 
-The test of removing a word and looking for its entry in the rest leads to an exact result on mean values, which holds without any hypothesis on the distribution of the entries.
+In a fixed register it is enough to count the entries seen just once to know how many words, removed one at a time, would seem new. To pass from this count to the probability of a new word in the last position we need an assumption about order.
 
 :::teorema{#good-turing} Mass of the entries seen r times
 Let the words $w_1, \ldots, w_N$ be drawn in such a way that every reordering of them has the same probability. Let $n_r$ be the number of entries that appear exactly $r$ times among the $N$ words. The probability that the last word belongs to an entry that appeared exactly $r$ times among the first $N - 1$ is
@@ -66,9 +66,9 @@ $$\frac{(r + 1)\, \mathbb{E}[n_{r+1}]}{N}.$$ {#massa-r}
 Let the word in place $i$ be called of type $r$ if its entry appears exactly $r$ times in the other $N - 1$ positions, that is, $r + 1$ times in all. The words of type $r$ are $(r + 1)\, n_{r+1}$, because every entry that appears $r + 1$ times occupies as many positions. By hypothesis all positions have the same probability of being of type $r$, and this is therefore the mean of $(r + 1)\, n_{r+1}$ divided by $N$. In particular it is so for the last.
 :::
 
-For $r = 0$, (@massa-r) gives Turing’s rule. The probability of a new entry after $N - 1$ words is the expected number of entries occurring just once in all $N$ words, divided by $N$. In practice we use the count in the register in place of its expectation and neglect the difference between $N - 1$ and $N$.
+For $r = 0$, (@massa-r) gives Turing’s rule. The probability, before seeing the register, of a new entry after $N - 1$ words is the expected number of entries occurring just once in all $N$ words, divided by $N$. In practice we use the count in the register in place of its expectation and neglect the difference between $N - 1$ and $N$.
 
-The theorem requires that rearranging the words leave the probability of the sequence unchanged. This property is called exchangeability. Independent draws from the same urn with replacement have it. So do draws without replacement, although each draw then depends on the earlier ones. In the book the order matters. Once the words are shuffled, the prediction of 9.7% is borne out. Read in its proper place after the first six chapters, the seventh changes the subject and brings in 8.5% new words against the predicted 6.8%.
+The theorem requires that rearranging the words leave the probability of the sequence unchanged. This property is called exchangeability. Independent draws from the same urn with replacement have it. So do draws without replacement, although each draw then depends on the earlier ones. In the book the order matters. Once the words are shuffled, the prediction of 9.7% is borne out. Read after the first six chapters, the one on the lamp changes the subject and brings in 8.5% new words against the predicted 6.8%.
 
 Dividing the mass (@massa-r) among the $n_r$ entries seen $r$ times one obtains the probability to be attributed to each, which amounts to replacing the count $r$ with a corrected count. The replacement of expected values with those observed is much less safe here, since for large $r$ the $n_r$ are small and irregular.
 
@@ -77,7 +77,7 @@ The corrected count is $r^{*} = (r + 1)\, n_{r+1}/n_r$. In the seven chapters fr
 
 <div class="sheet"><table><thead><tr><th scope="col">Times</th><th scope="col">Entries</th><th scope="col">Corrected count</th></tr></thead><tbody><tr><th scope="row">1</th><td>2,132</td><td>0.66</td></tr><tr><th scope="row">2</th><td>703</td><td>1.50</td></tr><tr><th scope="row">3</th><td>352</td><td>2.57</td></tr><tr><th scope="row">4</th><td>226</td><td>3.65</td></tr></tbody></table></div>
 
-Every rare entry gives up part of its own count, and this is how the reserve is built up. In the four dispatches the formula fails. The entries seen once and those seen twice are four and four, and the corrected count of the former would rise to 2. Good recommended smoothing the sequence of counts before making use of it ([§ 3]({{fonte:good1953}})).
+In this table every rare entry gives up part of its own count, and this is how the reserve is built up. In the four dispatches the formula fails. The entries seen once and those seen twice are four and four, and the corrected count of the former would rise to 2. Good recommended smoothing the sequence of counts before making use of it ([§ 3]({{fonte:good1953}})).
 :::
 
 # ignoto
@@ -87,16 +87,16 @@ Every rare entry gives up part of its own count, and this is how the reserve is 
 The addition of a fixed quantity to every count, which the clerk introduced as an expedient, is the exact answer to a Bayesian problem. The probabilities $\theta_1, \ldots, \theta_V$ of the continuations of a context are unknown. One can describe what is known of them at the start by a density proportional to $\prod_w \theta_w^{\alpha_w - 1}$, called a Dirichlet density, whose parameters $\alpha_w > 0$ are interpreted as imaginary counts that precede the data.
 
 :::proposizione{#dirichlet} Prediction with imaginary counts
-If the initial density is a Dirichlet density with parameters $\alpha_1, \ldots, \alpha_V$ and the counts $N_1, \ldots, N_V$ are observed, the probability that the next word is $w$ is
+Suppose that, given the probabilities $\theta_v$, the continuations are independent draws with these probabilities. If the initial density is a Dirichlet density with parameters $\alpha_1, \ldots, \alpha_V$ and the counts $N_1, \ldots, N_V$ are observed, the probability that the next word is $w$ is
 
 $$P(w ∣ \text{data}) = \frac{N_w + \alpha_w}{N + A}, \quad N = \sum_v N_v, \quad A = \sum_v \alpha_v.$$ {#previsione-dirichlet}
 :::
 
 :::dimostrazione
-The likelihood is $\prod_v \theta_v^{N_v}$, and by Bayes’s rule the final density is again a Dirichlet density, with parameters $N_v + \alpha_v$. The prediction is the mean of $\theta_w$ with respect to this density. The integral of $\prod_v \theta_v^{a_v - 1}$ over probability distributions is $\prod_v \Gamma(a_v) / \Gamma(\sum_v a_v)$. The mean of $\theta_w$ is the ratio between the integral with $a_w$ increased by one and the original one, and since $\Gamma(a + 1) = a\, \Gamma(a)$ it is $a_w / \sum_v a_v$. Substituting $a_v = N_v + \alpha_v$ gives the result.
+The likelihood of the counts is proportional to $\prod_v \theta_v^{N_v}$, and by Bayes’s rule the final density is again a Dirichlet density, with parameters $N_v + \alpha_v$. The prediction is the mean of $\theta_w$ with respect to this density. The integral of $\prod_v \theta_v^{a_v - 1}$ over probability distributions is $\prod_v \Gamma(a_v) / \Gamma(\sum_v a_v)$. The mean of $\theta_w$ is the ratio between the integral with $a_w$ increased by one and the original one, and since $\Gamma(a + 1) = a\, \Gamma(a)$ it is $a_w / \sum_v a_v$. Substituting $a_v = N_v + \alpha_v$ gives the result.
 :::
 
-With parameters all equal to $\alpha$ one recovers the formula of the laboratory, and with only two entries and $\alpha = 1$ [Laplace’s rule](../inferenza/#limiti). Setting $\alpha_w = A\, m_w$, where $m$ is a starting distribution, the prediction (@previsione-dirichlet) can be rewritten as a mixture,
+With parameters all equal to $\alpha$ one recovers the formula of the laboratory, and with only two entries and $\alpha = 1$ [Laplace’s rule](../inferenza/#limiti). For $N = \sum_v N_v > 0$, setting $\alpha_w = A\, m_w$ with $A > 0$ and $m$ a strictly positive starting distribution, the prediction (@previsione-dirichlet) can be rewritten as a mixture,
 
 $$P(w ∣ \text{data}) = (1 - \lambda)\, \frac{N_w}{N} + \lambda\, m_w, \quad \lambda = \frac{A}{N + A}.$$ {#miscela-dirichlet}
 
@@ -104,9 +104,9 @@ The prediction combines the frequency observed with the one supposed, and the we
 
 ### Which starting distribution
 
-Distributing the imaginary counts in equal parts amounts to considering all entries equally plausible after any context. A better choice for $m$ is the frequency of the entries in the whole register. With $\lambda = 1/5$ fixed in advance, after “del vicino” the word “abbaia” receives $0.8 \cdot 1/4 + 0.2 \cdot 1/20 = 0.21$ and costs 2.252 bits; after “del” the word “vicino” receives $0.8 \cdot 1 + 0.2 \cdot 1/5 = 0.84$ and costs 0.252 bits. The known entries thus support one another from one context to the next. The Bayesian version (@miscela-dirichlet) has the further merit of making $\lambda$ depend on the context, smaller where much has been observed.
+Distributing the imaginary counts in equal parts amounts to considering all entries equally plausible after any context. Another choice for $m$ is the frequency of the entries in the whole register. With $\lambda = 1/5$ fixed in advance, after “del vicino” the word “abbaia” receives $0.8 \cdot 1/4 + 0.2 \cdot 1/20 = 0.21$ and costs 2.252 bits; after “del” the word “vicino” receives $0.8 \cdot 1 + 0.2 \cdot 1/5 = 0.84$ and costs 0.252 bits. The known entries thus support one another from one context to the next. The Bayesian version (@miscela-dirichlet) has the further merit of making $\lambda$ depend on the context, smaller where much has been observed.
 
-When $m$ is in its turn derived from the data, the calculation leads to a less obvious indication: the weight of an entry must be proportional to the number of different contexts in which it has appeared, rather than to the number of occurrences ([Murphy II, § 3.7.3]({{fonte:murphy2}})). A very frequent word that is tied to a single companion, as the second half of a compound name may be, is a bad candidate in every other place. In none of these forms does the mixture provide for the entries absent from the register, for which $m_w = 0$. Their share is fixed by Turing’s rule.
+Another rule assigns a weight proportional to the number of different contexts in which an entry has appeared, counting each context only once ([Murphy II, § 3.7.3]({{fonte:murphy2}})). A very frequent word that is tied to a single companion, as the second half of a compound name may be, is a bad candidate in every other place. If $m$ comes solely from counts in the register, absent entries have $m_w = 0$. The resulting mixture falls outside the assumption of positive Dirichlet parameters. A separate reserve for these entries can be estimated by Turing’s rule.
 
 # token
 
@@ -169,7 +169,7 @@ A vector of three numbers, multiplied by a table of three rows and two columns, 
 ### What a copy is worth
 
 :::proposizione{#copia-registro} Effect of a copy in the register
-Let the word $w$ be predicted after a context with counts $N_w$ and $N$, a vocabulary of $V$ entries and a quantity $\alpha$ added to each. If the register also contains $k$ copies of the document under examination, the cost decreases by
+Let the word $w$ be predicted after a context with counts $N_w$ and $N$, a vocabulary of $V$ entries and a quantity $\alpha > 0$ added to each. Suppose that the context occurs just once in the document under examination and is followed by $w$. If $k$ copies of the document are added to the register, the cost decreases by
 
 $$\log_2 \left( \frac{N_w + k + \alpha}{N_w + \alpha} \cdot \frac{N + \alpha V}{N + k + \alpha V} \right)$$ {#guadagno-copia}
 
@@ -180,17 +180,17 @@ bits.
 Without copies the probability is $(N_w + \alpha)/(N + \alpha V)$. With $k$ copies the two counts increase by $k$, and the difference between the costs is the logarithm of the ratio between the two probabilities.
 :::
 
-In the laboratory $N_w = 0$, $N = 3$, $V = 10$, $\alpha = 1$ and $k = 1$, and (@guadagno-copia) gives $\log_2(13/7) \approx 0.893$ bits. The gain is the greater the rarer the word, and grows without limit when $\alpha$ tends to zero: a machine that merely remembers draws the greatest advantage from copies, and a contaminated examination makes it appear the best. The same effect is produced, in an attenuated form, every time the data of the test have contributed to the choices of the model.
+In the laboratory $N_w = 0$, $N = 3$, $V = 10$, $\alpha = 1$ and $k = 1$, and (@guadagno-copia) gives $\log_2(13/7) \approx 0.893$ bits. For fixed $N$, $V$, $k$ and $\alpha$ the rarer the word the greater the gain. In this trial it grows without bound as $\alpha$ tends to zero, because without the copy nobody had seen “abbaia” after “del vicino”. The calculation changes if the word had already been seen.
 
 # costo
 
 ### The entropy of a language
 
-The mean cost per word of a long text tends to a value that depends on the language and on the model. For a stationary source the number
+For a stationary source on a finite alphabet the limit
 
 $$h = \lim_{n \to \infty} \frac{1}{n} H(w_1, \ldots, w_n)$$ {#tasso-entropia}
 
-exists, and is called the entropy rate. A theorem of Shannon’s, extended by McMillan, states that for a stationary and ergodic source, in which the means along a single text coincide with those over all texts, the quantity $-\frac{1}{n} \log_2 P(w_1, \ldots, w_n)$ tends to $h$ with probability one ([Polyanskiy and Wu, theorem 12.1]({{fonte:polyanskiyWu}})). A single text, provided it is long, is therefore enough to measure the cost. If a model $Q$ with finite memory is used in place of $P$, the limit is $h$ increased by the mean divergence per word, and the cost measured is an overestimate of (@tasso-entropia).
+exists, and is called the entropy rate. The Shannon–McMillan–Breiman theorem states that for a stationary and ergodic source, in which the means along a single text converge almost surely to those over all texts, the quantity $-\frac{1}{n} \log_2 P(w_1, \ldots, w_n)$ tends to $h$ with probability one ([Polyanskiy and Wu, theorem 12.1]({{fonte:polyanskiyWu}})). If we use a fixed model $Q$ with finite memory that gives every word positive probability in every context, the limit is $h$ plus the divergence rate from $P$ to $Q$. It is this limit that cannot fall below (@tasso-entropia). A single text of finite length may cost less.
 
 ### The unit of measurement
 
@@ -207,5 +207,5 @@ Perplexity, which is $2^{C/T}$, is useful for comparing models with the same voc
 :::esempio{#token-byte} Tokens and bytes
 <div class="sheet"><table><thead><tr><th scope="col">Measure</th><th scope="col">Unigram</th><th scope="col">Trigram</th></tr></thead><tbody><tr><th scope="row">Total bits</th><td>15.721</td><td>12.129</td></tr><tr><th scope="row">Bits per token</th><td>3.144</td><td>2.426</td></tr><tr><th scope="row">Perplexity</th><td>8.84</td><td>5.37</td></tr><tr><th scope="row">Bits per byte</th><td>0.629</td><td>0.485</td></tr></tbody></table></div>
 
-The line takes up 25 bytes, spaces included. The number of words is taken as known and the vocabulary as already shared. Whoever receives a compressed file must be able to reconstruct these as well.
+The clerk added one tally for each of the ten entries. This time he dispensed with the start sign. For the first word even the trigram consults the whole register, for the second it uses the first, then the last two. The five probabilities are $3/30$, $3/12$, $3/12$, $3/12$ and $2/14$. The line takes up 25 bytes, spaces included. The number of words is taken as known and the vocabulary as already shared. Whoever receives a compressed file must be able to reconstruct these as well.
 :::

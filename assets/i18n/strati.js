@@ -30,8 +30,8 @@ export const copy = {
     'Change the distance between the two measurements and check the slope.',
   ),
   derivataIntro: localize(
-    'Una manopola regola l’olio di una lampada. Si parte da w = 1 e ne occorrono 3 grammi al minuto.',
-    'A knob sets the oil of a lamp. It starts from w = 1 and 3 grams a minute are needed.',
+    'Una manopola regola l’afflusso d’olio a una lampada. Si parte da w = 1 grammo al minuto e ne occorrono 3.',
+    'A knob regulates the flow of oil to a lamp. The initial setting is w = 1 gram a minute and the lamp needs 3.',
   ),
   derivataMath: localize(
     'Le due misure distano 2ε, perché stanno ai lati opposti del valore iniziale.',
@@ -66,8 +66,8 @@ export const copy = {
     'The negative values pass unchanged.',
   ),
   itDerivesFromTheLogitThe: localize(
-    'La pendenza è lo scarto fra annuncio e risposta. Il divisore ln 2 la esprime in bit.',
-    'The slope is the difference between announcement and answer. The divisor ln 2 expresses it in bits.',
+    'Per il costo in bit si divide per ln 2 lo scarto fra la probabilità annunciata e la media delle risposte usate per la correzione.',
+    'For a cost in bits, subtract the mean of the answers used for the update from the predicted probability and divide by ln 2.',
   ),
   itTurnsEachNumberIntoA: localize(
     'Ogni punteggio diventa un peso maggiore di zero.',
@@ -84,8 +84,8 @@ export const copy = {
     ['Always 0', 'Always 1', 'Depends on x'],
   ),
   mlpExplanation: localize(
-    'Le due differenze sono opposte e si annullano. Le ReLU conservano quella positiva.',
-    'The two differences are opposite and cancel. The ReLUs keep the positive one.',
+    'Le due differenze sono opposte e si annullano. Le ReLU lasciano passare soltanto la parte positiva di ciascuna.',
+    'The two differences are opposites and cancel. The ReLUs pass only the positive part of each.',
   ),
   mlpInstructions: localize(
     'Ripeti la stessa scheda nei due modi.',
@@ -104,8 +104,8 @@ export const copy = {
   mlpTitle: localize('Dentro lo strato nascosto', 'Inside the hidden layer'),
   nearestNeighbour: localize(' · più vicino a ', ' · nearest to '),
   onTheFirstStepAdamUses: localize(
-    'Al primo passo Adam divide la pendenza per il suo valore assoluto. Lo spostamento è pari al tasso.',
-    'At the first step Adam divides the slope by its absolute value. The displacement equals the rate.',
+    'Al primo passo Adam divide la pendenza per il suo valore assoluto più 10⁻⁸. Qui la lunghezza del passo è quasi uguale al tasso.',
+    'At the first step Adam divides the slope by its absolute value plus 10⁻⁸. Here the step length is almost equal to the learning rate.',
   ),
   ottimizzatoriAnswers: localize(['1', '0,5', '0,75'], ['1', '0.5', '0.75']),
   ottimizzatoriExplanation: localize(
@@ -241,12 +241,12 @@ export const copy = {
     'Every noun has to predict its own verb. The initial rows are arbitrary.',
   ),
   vettoriMath: localize(
-    'A ogni passo si corregge con la pendenza media delle tre coppie e tasso 0,75. Il costo è in bit.',
-    'At every step the correction uses the mean slope of the three pairs and rate 0.75. The cost is in bits.',
+    'Ogni correzione usa la pendenza media sulle tre coppie, calcolata con il logaritmo naturale, e un tasso di 0,75. Per la lettura il costo si converte in bit.',
+    'Each update uses the mean slope over all three pairs, computed with natural logarithms, and a learning rate of 0.75. The displayed cost is converted to bits.',
   ),
   vettoriPrompt: localize(
-    'Che cosa viene corretto dopo ogni previsione?',
-    'What is corrected after each prediction?',
+    'Che cosa si corregge dopo le tre previsioni?',
+    'What is adjusted after all three predictions?',
   ),
   vettoriQuestion: localize('Quali voci si avvicinano?', 'Which entries move closer?'),
   vettoriTitle: localize('Le righe trovate dalla macchina', 'The rows found by the machine'),
@@ -254,7 +254,7 @@ export const copy = {
   weights: localize('Pesi', 'Weights'),
   withoutRelu: localize(' senza ReLU', ' without ReLU'),
   withRelu: localize(' con ReLU', ' with ReLU'),
-  xorAnswers: ['0 e 1', '1 e 1', '1 e 0'],
+  xorAnswers: localize(['0 e 1', '1 e 1', '1 e 0'], ['0 and 1', '1 and 1', '1 and 0']),
   xorExplanation: localize(
     'Le due differenze positive danno il valore assoluto della differenza. Una sola retta non separa le due diagonali.',
     'The two positive differences give the absolute value of the difference. A single line does not separate the two diagonals.',

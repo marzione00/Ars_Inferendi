@@ -24,20 +24,20 @@ La dimostrazione impiega una sola ipotesi, l’identità dei due predittori, che
 
 ### Che cosa va perduto nel lessico
 
-La trasformazione del testo in indici è una funzione $\tau$ definita sulle sequenze di parole, con valori nelle sequenze di numeri fra zero e $V - 1$. Sulle parole del lessico essa è invertibile. Tutte le altre sono portate nell’indice 1, e la funzione cessa di essere iniettiva: «il lupo del vicino» e «il topo del vicino» hanno la medesima immagine.
+La trasformazione del testo in indici è una funzione $\tau$ definita sulle sequenze di parole, con valori nelle sequenze di numeri fra zero e $V - 1$. Sulle sequenze di parole del lessico già ridotte in minuscolo essa è invertibile. Tutte le altre sono portate nell’indice 1, e la funzione cessa di essere iniettiva: «il lupo del vicino» e «il topo del vicino» hanno la medesima immagine.
 
 Se $x$ è un testo e $t = \tau(x)$, la regola della catena dà
 
 $$-\log_2 P(x) = -\log_2 P(t) - \log_2 P(x ∣ t).$$ {#costo-lessico}
 
-Il modello assegna un costo al primo addendo e ignora il secondo, che è nullo soltanto se tutte le parole sono note. Due modelli con lessici differenti attribuiscono quindi costi a oggetti differenti, e quello che confina più parole nell’indice comune ottiene un costo apparentemente minore. Il confronto è lecito a parità di lessico, oppure dopo avere aggiunto a ciascuno il secondo termine della (@costo-lessico). I [caratteri di piombo](../testo/#token) del capitolo sul testo eliminano la difficoltà, poiché ogni parola si può comporre con pezzi noti.
+Il modello si occupa del primo addendo e ignora il secondo, che è nullo quando gli indici determinano il testo con certezza. Due modelli con lessici differenti attribuiscono quindi costi a oggetti differenti, e quello che confina più parole nell’indice comune può ottenere un costo apparentemente minore. Il confronto è lecito a parità di lessico, oppure dopo avere aggiunto a ciascuno il secondo termine della (@costo-lessico). I [caratteri di piombo](../testo/#token) del capitolo sul testo eliminano la difficoltà, poiché ogni parola si può comporre con pezzi noti.
 
 ### Il costo minimo del registro
 
 Il registro contiene quattro soggetti e nove complementi, e il verbo è fissato dal soggetto. Le frasi possibili sono $4 \cdot 9 = 36$, e la macchina ne ha lette ventotto. Conviene stabilire quale costo si possa sperare di raggiungere.
 
 :::proposizione{#costo-uniforme} Costo minimo di un insieme di frasi
-Sia $S$ un insieme di $M$ frasi e sia $Q$ una distribuzione di probabilità sulle frasi. Se una frase è estratta da $S$ con probabilità uniforme, il costo medio soddisfa
+Sia $S$ un insieme di $M$ frasi e sia $Q$ una distribuzione di probabilità sulle frasi con $Q(S)>0$. Se una frase è estratta da $S$ con probabilità uniforme, il costo medio soddisfa
 
 $$-\frac{1}{M} \sum_{x \in S} &\log_2 Q(x) = \log_2 M \\
 &- \log_2 Q(S) + \KL(U \,\|\, Q_S),$$ {#scomposizione-costo}
@@ -156,18 +156,18 @@ Se i punteggi $z_1, \ldots, z_V$ sono variabili casuali con la stessa media, il 
 Sia $\mu$ la media comune. Il costo medio in unità naturali è $\mathbb{E}[\ln \sum_v e^{z_v}] - \mu$. La funzione $\ln \sum_v e^{z_v}$ è convessa, e per la disuguaglianza di Jensen la sua media non è inferiore al valore che assume quando ogni punteggio è sostituito da $\mu$, cioè a $\mu + \ln V$.
 :::
 
-Una macchina non istruita paga dunque le proprie preferenze arbitrarie, e il costo iniziale fornisce un controllo elementare dell’apparecchio. Un valore molto superiore a $\log_2 V$ segnala pesi iniziali troppo ampi, un valore inferiore è indizio di una risposta visibile prima del tempo.
+Una macchina non istruita paga dunque le proprie preferenze arbitrarie, e il costo iniziale fornisce un controllo elementare dell’apparecchio. Un valore molto superiore a $\log_2 V$ può segnalare pesi iniziali troppo ampi. Un valore inferiore è possibile per caso in una singola prova. Se si ripete con regolarità, conviene controllare che la risposta non sia visibile prima del tempo.
 
 ### Quando interrompere
 
-Ogni correzione usa otto frasi estratte a caso. La media dei loro gradienti ha per valore atteso il gradiente dell’intera perdita, e la direzione seguita è quindi corretta in media anche quando il singolo passo la manca. Il costo sulle frasi lette continua a diminuire verso il minimo della [@minimo-perdita], mentre quello sulle frasi di controllo diminuisce finché le due serie hanno in comune la regolarità appresa e risale quando la macchina comincia a distinguere le frasi una per una. Nel nostro caso il minimo, 1,258, cade al passo cento. Fermarsi in quel punto è una forma di regolarizzazione, poiché limita la distanza che i pesi percorrono dai valori iniziali ([Murphy I, § 4.5.6]({{fonte:murphy1}})).
+Ogni correzione usa otto frasi estratte a caso. Per ciascuna si calcola il costo medio per token e degli otto gradienti si fa la media. Se le frasi sono equiprobabili, il valore atteso è il gradiente della media dei ventotto costi per frase. Nella (@perdita-gpt), usata per le curve, una frase lunga pesa invece in proporzione al numero dei suoi token. Nel nostro caso il costo sulle frasi lette continua a scendere, mentre su quelle di controllo tocca il minimo di 1,258 al passo cento e poi risale. Fermarsi in quel punto è una forma di regolarizzazione ([Murphy I, § 4.5.6]({{fonte:murphy1}})).
 
 Scegliere il passo per il quale il costo di controllo è minimo introduce un errore sistematico. Se $L_1, \ldots, L_m$ sono stime del costo di $m$ versioni del modello, ciascuna corretta in media, si ha
 
 $$\mathbb{E}[&\min(L_1, \ldots, L_m)] \\
 &\le \min(\mathbb{E}[L_1], \ldots, \mathbb{E}[L_m]),$$ {#ottimismo}
 
-perché il minimo non supera alcuno dei suoi argomenti. Il valore osservato nel punto prescelto è quindi ottimista, e per la (@ottimismo) il giudizio finale spetta a frasi che non abbiano avuto parte né nelle correzioni né nella scelta. È la ragione per cui il registro è diviso in tre parti, e per cui il numero dei passi è stato fissato in anticipo.
+perché il minimo non supera alcuno dei suoi argomenti. La stima ottenuta scegliendo il minimo può quindi essere ottimista, e per la (@ottimismo) il giudizio finale spetta a frasi che non abbiano avuto parte né nelle correzioni né nella scelta. È la ragione per cui il registro è diviso in tre parti, e per cui il numero dei passi è stato fissato in anticipo.
 
 # gemello
 
@@ -180,7 +180,7 @@ $$F(w ∣ c) = \sum_{v < w} Q(v ∣ c).$$ {#cumulata}
 Se il segmento corrente comincia in $a$ e ha lunghezza $\lambda$, la parola $w$ lo sostituisce con quello che comincia in $a + \lambda F(w ∣ c)$ e ha lunghezza $\lambda\, Q(w ∣ c)$. Partendo da zero e uno, dopo l’ultima parola la lunghezza è il prodotto delle probabilità condizionate, cioè la probabilità $Q(x)$ dell’intero testo. Testi diversi hanno segmenti disgiunti, purché nessuno sia l’inizio di un altro, condizione che il punto finale assicura.
 
 :::teorema{#lunghezza-aritmetica} Lunghezza del codice dell’intervallo
-A ogni testo $x$ si può assegnare una sequenza di
+A ogni testo $x$ con $Q(x)>0$ si può assegnare una sequenza di
 
 $$k(x) = \left\lceil \log_2 \frac{1}{Q(x)} \right\rceil + 1$$ {#cifre-intervallo}
 
@@ -195,7 +195,7 @@ $$(m + 1)\, 2^{-k} < a + 2 \cdot 2^{-k} \le a + Q(x),$$
 e il segmento individuato dalle $k$ cifre di $m$ è contenuto per intero in quello di $x$. I segmenti di testi diversi sono disgiunti, e tali sono quindi anche quelli delle rispettive sequenze. Se una sequenza fosse l’inizio di un’altra, il segmento della seconda sarebbe contenuto in quello della prima.
 :::
 
-La prima frase di prova costa 9,929 bit e richiede 11 cifre. Le altre tre costano 10,866, 9,318 e 7,749 bit e ne richiedono 12, 11 e 9, per un totale di 43.
+La prima frase di prova costa 9,929 bit e richiede 11 cifre. Le altre tre costano 10,866, 9,318 e 7,749 bit e ne richiedono 12, 11 e 9, per un totale di 43. Se si concorda di codificare insieme le quattro frasi ripartendo a ogni punto dallo stesso modello, si arrotonda una sola volta. Per 37,862 bit bastano allora 39 cifre.
 
 ### Il confronto con il limite
 
@@ -206,10 +206,10 @@ $$H(P) + \KL(P \,\|\, Q) &\le \mathbb{E}[k(x)] \\
 
 È il risultato che MacKay propone come esercizio 6.1. Nessun codice privo di ambiguità scende in media sotto $H(P)$. L’eccesso si compone di un prezzo per l’imperfezione del modello e di meno di due cifre per l’arrotondamento, che si pagano una sola volta per l’intero messaggio. Il codice di Huffman, che assegna un numero intero di cifre a ogni simbolo, può perderne quasi una per parola.
 
-Vale anche il viceversa. Un codice le cui sequenze abbiano lunghezze $k(x)$ e nessuna sia l’inizio di un’altra soddisfa la [disuguaglianza di Kraft](../compressione/#spazio-occupato-parola), $\sum_x 2^{-k(x)} \le 1$, e definisce perciò un modello che assegna al testo $x$ una probabilità proporzionale a $2^{-k(x)}$. Comprimere e prevedere sono in questo senso il medesimo problema, e per la (@limite-codice) una diminuzione della perdita si traduce, cifra per cifra, in un messaggio più breve. Se anche il modello deve essere trasmesso, alla lunghezza del messaggio si aggiunge quella dei pesi, e la scelta fra due modelli diventa il confronto fra due lunghezze complessive ([MacKay, § 28.3]({{fonte:mackay}})).
+Vale anche il viceversa. Un codice le cui sequenze abbiano lunghezze $k(x)$ e nessuna sia l’inizio di un’altra soddisfa la [disuguaglianza di Kraft](../compressione/#spazio-occupato-parola), $\sum_x 2^{-k(x)} \le 1$, e definisce perciò un modello che assegna al testo $x$ una probabilità proporzionale a $2^{-k(x)}$. Comprimere e prevedere sono in questo senso il medesimo problema, e per la (@limite-codice) la perdita determina la lunghezza media del messaggio a meno di due cifre. Se anche il modello deve essere trasmesso, alla lunghezza del messaggio si aggiunge quella dei pesi, e la scelta fra due modelli diventa il confronto fra due lunghezze complessive ([MacKay, § 28.3]({{fonte:mackay}})).
 
 :::esempio{#prezzo-macchina} Il prezzo della macchina
-Il gemello va spedito anch’esso. A 16 cifre per peso le tabelle ne occupano 296.960, mentre le ventotto frasi del registro, scritte con cifre uguali per tutte le voci, ne occuperebbero 766. Sulle frasi di prova la macchina risparmia in media 3,122 bit per parola rispetto a quella scrittura, e il costo delle tabelle si recupera dopo circa 95.100 parole. È il criterio della [descrizione più breve](../compressione/#def-mdl). Per un registro di poche frasi conviene spedire il registro.
+Il gemello va spedito anch’esso. A 16 cifre per peso le tabelle ne occuperebbero 296.960. I pesi del libro sono scritti a 32 cifre e ne occupano 593.920. Le ventotto frasi di addestramento hanno 163 token, punti compresi, e a cinque cifre per token ne occuperebbero 815. Sulle quattro frasi di prova si risparmiano $120-43=77$ cifre ogni 24 token. A quel ritmo il costo dei pesi si recupererebbe dopo circa 185.100 token. È il criterio della [descrizione più breve](../compressione/#def-mdl). Per un registro di poche frasi conviene spedire il registro.
 :::
 
 # scelta
@@ -270,7 +270,7 @@ Se due modelli assegnano le stesse probabilità in tutti i contesti che hanno pr
 Con probabilità uno un campione estratto da $P$ contiene soltanto contesti di probabilità positiva, nei quali i due modelli coincidono. I due costi sono quindi somme di addendi uguali.
 :::
 
-Nelle ventotto frasi il verbo segue sempre il complemento e cade sempre entro la sesta posizione. La regola «dopo il complemento viene il verbo» e la regola «oltre la sesta posizione viene il punto» sono d’accordo in tutti i contesti del registro e delle frasi di prova, estratte dallo stesso insieme. Per la [@indistinguibili] nessuna misura del costo su quelle frasi poteva separarle, e aumentare il numero delle frasi dello stesso tipo sarebbe stato inutile.
+Nelle ventotto frasi il verbo segue il soggetto, con o senza un complemento, e cade sempre entro la sesta posizione. Si prendano due regole uguali in tutto, salvo che la seconda impone un punto alla settima posizione, qualunque cosa preceda. Se la prima vi mette un punto dopo il verbo, le due regole concordano su tutte le frasi del registro. Per la [@indistinguibili] nessuna misura del costo su quelle frasi poteva separarle.
 
 La prova dell’officina ha una natura diversa. Assegnare all’ultima parola della frase lunga la riga di un altro posto, lasciando inalterato il resto, produce un ingresso che nessuna frase reale possiede e nel quale le due regole danno risposte opposte. È un intervento, e distingue le spiegazioni proprio perché rompe la dipendenza fra lunghezza e contenuto che il registro conteneva.
 
@@ -286,4 +286,4 @@ $$\varepsilon \le 1 - \alpha^{1/n} \le \frac{\ln(1/\alpha)}{n}.$$ {#limite-error
 La probabilità di $n$ successi è $(1 - \varepsilon)^n$, e la prima disuguaglianza si ottiene estraendo la radice. Per la seconda si scriva $\alpha^{1/n} = e^{-\ln(1/\alpha)/n}$ e si usi $e^{-t} \ge 1 - t$.
 :::
 
-Con quattro successi su quattro e $\alpha = 0{,}05$ la (@limite-errore) consente un tasso di errore fino al 52,7%. Cento successi consecutivi lo porterebbero sotto il 3%. Chi preferisca una sola cifra può partire da una distribuzione uniforme su $\varepsilon$ e aggiornarla con la regola di Bayes: dopo $n$ successi la probabilità di sbagliare la prova seguente è $1/(n + 2)$, secondo la regola di Laplace ([MacKay, § 3.2]({{fonte:mackay}}); [Murphy I, § 4.6.2.9]({{fonte:murphy1}})), e con quattro successi vale un sesto. L’enunciato riguarda in ogni caso frasi estratte dalla stessa distribuzione delle prove, ipotesi violata dalla quinta frase, che ha due complementi. Un esame ampio restringe l’incertezza del campione, e lascia intera quella che riguarda le situazioni che l’esame non contiene.
+Se le prove fossero indipendenti e tutte con lo stesso rischio di errore, con quattro successi su quattro e $\alpha = 0{,}05$ la (@limite-errore) consente un tasso di errore fino al 52,7%. Cento successi consecutivi lo porterebbero sotto il 3%. Chi preferisca una sola cifra può partire da una distribuzione uniforme su $\varepsilon$ e aggiornarla con la regola di Bayes: dopo $n$ successi la probabilità di sbagliare la prova seguente è $1/(n + 2)$, secondo la regola di Laplace ([MacKay, § 3.2]({{fonte:mackay}}); [Murphy I, § 4.6.2.9]({{fonte:murphy1}})), e con quattro successi vale un sesto. Le quattro frasi del registro sono state scelte di proposito, e i numeri illustrano il conto sotto le ipotesi dell’enunciato. La quinta frase, con due complementi, esce perfino dall’insieme da cui si sono scelte le altre. Un esame ampio restringe l’incertezza del campione, e lascia intera quella che riguarda le situazioni che l’esame non contiene.

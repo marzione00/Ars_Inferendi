@@ -39,10 +39,10 @@
 
       <section id="lettura">
         <h2>Quattro banchi e nessuna staffetta</h2>
-        <p>Nel giugno del 2017 otto ricercatori, quasi tutti di Google, pubblicarono un articolo sulla traduzione automatica dal titolo insolito, <i>Attention Is All You Need</i>. Vi si proponeva di abbandonare la lettura parola per parola. La consultazione degli appunti, che <a href="../memoria/#attenzione">Bahdanau e i suoi colleghi</a> avevano aggiunto a una rete ricorrente, diventava l’intera macchina (<a href="{{fonte:arxiv1706_03762}}">Vaswani e altri, 2017</a>).</p>
+        <p>Nel giugno del 2017 otto ricercatori, quasi tutti di Google, pubblicarono un articolo sulla traduzione automatica dal titolo insolito, <i>Attention Is All You Need</i>. Vi si proponeva di abbandonare la lettura parola per parola. La consultazione degli appunti, che <a href="../memoria/#attenzione">Bahdanau e i suoi colleghi</a> avevano aggiunto a una rete ricorrente, prendeva il posto della ricorrenza (<a href="{{fonte:arxiv1706_03762}}">Vaswani e altri, 2017</a>).</p>
         <p>Il direttore volle vedere l’idea messa in pratica prima di concedere altri fili. Fece sedere quattro scrivani in una sala, diede a ciascuno un foglietto con una parola del dispaccio, «il», «cane», «del», «vicino», e li autorizzò a consultarsi. Dopo un segnale ognuno riscriveva il proprio foglietto tenendo conto di ciò che aveva letto sugli altri. L’ultimo doveva proporre la parola seguente.</p>
         {{figura:staffetta}}
-        <p>Passato di mano in mano, l’appunto sul soggetto doveva fare un passo per ogni banco che lo separava dal verbo. Allo scrivano del verbo bastava ora una sola lettura. Il tempo guadagnato si pagava in confronti. Quattro scrivani, ciascuno autorizzato a leggere il proprio foglio e i precedenti, ne facevano dieci. Per mille parole ne occorrevano 500.500. Gli scrivani, però, potevano lavorare tutti insieme.</p>
+        <p>Passato di mano in mano, l’appunto sul soggetto doveva fare un passo per ogni banco che lo separava dal verbo. Allo scrivano incaricato di proporre il verbo bastava ora una sola lettura. Il tempo guadagnato si pagava in confronti. Quattro scrivani, ciascuno autorizzato a leggere il proprio foglio e i precedenti, ne facevano dieci. Per mille parole ne occorrevano 500.500. Gli scrivani, però, potevano lavorare tutti insieme.</p>
         {{trattazione:lettura}}
       </section>
       <section id="laboratorio">
@@ -50,7 +50,7 @@
         <p>Per consultarsi senza parlare gli scrivani adottarono tre foglietti in luogo di uno. Sul primo scrivevano che cosa cercavano, sul secondo un’intestazione con cui farsi trovare, sul terzo il contenuto da consegnare a chi ne avesse bisogno. Nella macchina i tre foglietti sono liste di numeri, ricavate dal medesimo vettore con tre tabelle di pesi. Si chiamano <strong>query</strong>, <strong>chiave</strong> e <strong>valore</strong>, e le tabelle sono le stesse per tutte le parole.</p>
         <div class="formula-box"><div class="eq"><button type="button" data-term="Ciò che la posizione cerca.">q</button> = x W<sub>Q</sub><br><button type="button" data-term="L’intestazione con cui la posizione si fa trovare.">k</button> = x W<sub>K</sub><br><button type="button" data-term="Il contenuto che la posizione consegna.">v</button> = x W<sub>V</sub></div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
         {{figura:banchi}}
-        <p>Le parole «cercare» e «trovare» descrivono l’impiego dei numeri. Nessuno scrive nelle tabelle che «vicino» debba cercare il soggetto. Se l’addestramento lo rende conveniente, i pesi vi giungono da soli.</p>
+        <p>Le parole «cercare» e «trovare» descrivono l’impiego dei numeri. Nessuno scrive nelle tabelle che «vicino» debba cercare il soggetto. Se il soggetto aiuta a prevedere il verbo, l’addestramento può dare alla sua chiave un punteggio alto.</p>
         {{trattazione:laboratorio}}
         <p class="prompt">Parti da «vicino» e segui le tre liste. Calcola il prodotto fra la sua query e la chiave di «cane» prima che compaia.</p>
         <figure class="panel lab" data-lesson="qkv">
@@ -95,16 +95,16 @@
         </figure>
         {{nota:causalita}}
         {{figura:scambio}}
-        <p>Lo scambio rivela anche un’altra mancanza. Una media non dipende dall’ordine degli addendi, e per questi scrivani «il cane del vicino» e «il vicino del cane» sono lo stesso mucchio di foglietti. Occorre scrivere su ciascuno anche il suo posto. Il modo più semplice consiste nel sommare al vettore della parola un vettore che dipende dal numero d’ordine. Un altro, che ruota query e chiavi, si vedrà nel <a href="../scala/#posizione">capitolo sulla scala</a>.</p>
+        <p>Lo scambio lasciava dunque in pace anche lo scrivano che sbirciava. Gli restavano davanti gli stessi foglietti e nessuno gli aveva detto in quale ordine leggerli. L’officina aggiunse al vettore di ogni parola quello del suo posto. Un altro modo di tener conto dell’ordine, che ruota query e chiavi, si vedrà nel <a href="../scala/#posizione">capitolo sulla scala</a>.</p>
       </section>
       <section id="teste">
         <h2>Due letture in parallelo</h2>
         <p>Uno scrivano può avere più di una ragione per consultare i colleghi. La macchina fa eseguire a ogni posizione due letture indipendenti, ciascuna con le proprie tabelle. Ogni lettura si chiama <strong>testa</strong>. Le uscite si scrivono una di seguito all’altra, e una nuova tabella le ricombina.</p>
-        <p>Finita l’istruzione, l’officina aprì la macchina mascherata e lesse i pesi della prima testa alla posizione di «vicino». Il 96% andava a «cane». Nel dispaccio al plurale l’84% andava a «cani». Era il collegamento che il direttore aveva sperato fin dal <a href="../testo/#laboratorio">primo registro</a>, e nessuno lo aveva scritto.</p>
+        <p>Finita l’istruzione, l’officina aprì la macchina mascherata e lesse i pesi della prima testa del primo blocco alla posizione di «vicino». Il 96% andava a «cane». Nel dispaccio al plurale l’84% andava a «cani». Era il collegamento che il direttore aveva sperato fin dal <a href="../testo/#laboratorio">primo registro</a>, e nessuno lo aveva scritto.</p>
         {{figura:testine}}
         <p>Un peso alto dice che un foglio è stato letto. Quanto quella lettura serva alla previsione è un’altra questione, e per rispondere si spegne la testa e si misura il costo.</p>
         {{trattazione:teste}}
-        <p class="prompt">Spegni una testa alla volta. Prima dell’ultimo passaggio prevedi quale delle due serva di più sulle frasi di prova.</p>
+        <p class="prompt">La macchina ripete la coppia di letture in due blocchi successivi. Spegni la prima testa in entrambi i blocchi, poi riaccendila e spegni la seconda in entrambi. Prima dell’ultimo passaggio prevedi quale delle due serva di più sulle frasi di prova.</p>
         <figure class="panel lab" data-lesson="teste">
           <div class="strip">Spegnere una testa <span class="position"></span></div>
           <div class="playground js"></div>
@@ -115,7 +115,7 @@
           <div class="strip">Un verbo e quattro dispacci</div>
           <p>Il primo numero è il costo di «abbaia» dopo «il cane del vicino», quando si può scegliere soltanto fra «abbaia» e «abbaiano». La barra riporta la variazione del costo medio su tutte le parole dei quattro dispacci di prova. Lo zero è al centro.</p>
           {{confronto:teste}}
-          <figcaption>La testa che legge il soggetto è quella di cui non si può fare a meno. Con essa sola il verbo costa un poco di più e l’insieme un poco di meno. Quattro dispacci non bastano per decidere di togliere l’altra.</figcaption>
+          <figcaption>Lasciando in ciascun blocco la sola prima testa si spende un poco di più per il verbo e un poco di meno per l’insieme. Quattro dispacci non bastano per decidere di togliere la seconda.</figcaption>
         </figure>
       </section>
       <section id="blocco">
@@ -145,7 +145,7 @@
         </figure>
         {{nota:famiglie}}
         {{figura:permessi}}
-        <p>Per il telegrafo del faro serviva la lettura causale di GPT. L’officina ne aveva ormai un esemplare funzionante, con due blocchi e due teste. Il contabile, che da anni pagava le linee, si accorse di poterne fare un uso al quale nessuno aveva pensato.</p>
+        <p>Per il telegrafo del faro serviva la lettura causale di GPT. L’officina ne aveva ormai un esemplare funzionante, con due blocchi e due teste per blocco. Il contabile, che da anni pagava le linee, si accorse di poterne fare un uso al quale nessuno aveva pensato.</p>
       </section>
       {{misure}}
       {{teoria}}
@@ -185,8 +185,8 @@
         <h2>Un problema e le fonti</h2>
         <div class="bridge">
           <h3>Sei parole in ogni ordine</h3>
-          <p>Una testa senza informazione di posizione e senza maschera legge sei foglietti diversi. In quanti ordini si possono disporre senza che l’uscita alla posizione di una data parola cambi? Quanti ne restano indistinguibili, per l’ultima posizione, con la maschera causale?</p>
-          <details><summary>Confronta il ragionamento</summary><p>Senza maschera tutti i 6! = 720 ordini danno a quella parola la stessa media. Con la maschera l’ultima posizione legge ancora tutti e sei i foglietti, e l’ordine dei cinque precedenti rimane indifferente, cioè 5! = 120 disposizioni. Per distinguere l’ordine del passato occorre scrivere il posto sui foglietti.</p></details>
+          <p>Una testa senza informazione di posizione e senza maschera legge sei foglietti diversi. In quanti ordini si possono disporre senza che l’uscita alla posizione di una data parola cambi? Con la maschera causale, tenendo ferma l’ultima parola, quanti ordini restano indistinguibili per lo scrivano che la legge?</p>
+          <details><summary>Confronta il ragionamento</summary><p>Senza maschera tutti i 6! = 720 ordini danno a quella parola la stessa media. Con la maschera l’ultima posizione legge ancora tutti e sei i foglietti, e l’ordine dei cinque precedenti rimane indifferente, cioè 5! = 120 disposizioni. Si è fatta una sola lettura. A una seconda, i cinque foglietti potrebbero aver già raccolto notizie diverse dai rispettivi vicini.</p></details>
           <p><a href="../glossario/#attenzione">Termine nel glossario</a> · <a href="../gpt/#banco">La macchina al lavoro</a></p>
         </div>
         <h3>Note storiche e letture</h3>

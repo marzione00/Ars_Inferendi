@@ -15,7 +15,7 @@ lungo un cammino reversibile che li unisca, dove $\delta Q$ è il calore assorbi
 Che la somma non dipenda dal cammino scelto è un risultato della termodinamica, e permette di attribuire un valore dell’entropia a ciascuno stato. Il cammino serve soltanto al calcolo. La trasformazione avvenuta davvero può essere irreversibile.
 
 :::proposizione{#bilancio-piccolo-scambio} Il bilancio di un piccolo scambio di calore
-Se una piccola quantità di calore $Q$ passa da un corpo grande a temperatura $T_1$ a uno a temperatura $T_2$, l’entropia complessiva varia di
+Se una quantità di calore $Q$ passa fra due corpi mantenuti rispettivamente alle temperature $T_1$ e $T_2$, dal primo al secondo, l’entropia complessiva varia di
 
 $$\Delta S = Q \left(\frac{1}{T_2} - \frac{1}{T_1}\right),$$ {#scambio-calore}
 
@@ -23,13 +23,13 @@ ed è positiva se e soltanto se $T_1 > T_2$.
 :::
 
 :::dimostrazione
-I due corpi conservano praticamente la propria temperatura. Per la (@clausius) il primo varia di $-Q/T_1$ e il secondo di $Q/T_2$.
+Per i due recipienti d’acqua il conto vale con buona approssimazione in un intervallo tanto breve che le temperature varino appena. Per la (@clausius) l’entropia del primo varia di $-Q/T_1$ e quella del secondo di $Q/T_2$.
 :::
 
 Se 12 joule passano da 400 a 300 kelvin, il corpo caldo perde 0,03 joule per kelvin e il freddo ne acquista 0,04. La differenza è 0,01. Il verso delle trasformazioni spontanee, che il bilancio dell’energia non distingue, è quello in cui l’entropia di un sistema isolato cresce.
 
 :::proposizione{#rendimento-carnot} Quanto lavoro si può ricavare
-Una macchina che assorba il calore $Q$ da un corpo a temperatura $T_1$, ceda calore a uno a temperatura $T_2$ e torni periodicamente allo stesso stato, compie un lavoro $W \le Q (1 - T_2/T_1)$.
+Una macchina che assorba il calore $Q$ da un corpo mantenuto a temperatura $T_1$, ceda calore a un secondo mantenuto a $T_2 < T_1$ e torni periodicamente allo stesso stato, compie a ogni ciclo un lavoro $W \le Q (1 - T_2/T_1)$.
 :::
 
 :::dimostrazione
@@ -48,7 +48,7 @@ Una sorgente discreta è una successione di grandezze casuali $X_1, X_2, \ldots$
 $$P(x_1, \ldots, x_n) = P(x_1)\, P(x_2) \cdots P(x_n).$$ {#senza-memoria}
 :::
 
-Una sorgente è un modello del messaggio e non il messaggio. Il significato delle voci non vi compare, e lo stesso modello descrive un bollettino, il lancio di una moneta truccata e l’orientamento di un magnete. Le probabilità della (@senza-memoria) riguardano ciò che la stazione può trasmettere. Appena il bollettino è letto l’incertezza sul suo contenuto cessa, e la misura che cerchiamo si riferisce al momento precedente ([MacKay, § 2.1]({{fonte:mackay}})).
+La sorgente descrive la legge secondo la quale si formano i messaggi. Il significato delle voci non vi compare, e lo stesso modello descrive un bollettino, il lancio di una moneta truccata e l’orientamento di un magnete. Le probabilità della (@senza-memoria) riguardano ciò che la stazione può trasmettere. Appena il bollettino è letto l’incertezza sul suo contenuto cessa, e la misura che cerchiamo si riferisce al momento precedente ([MacKay, § 2.1]({{fonte:mackay}})).
 
 # bit
 
@@ -63,10 +63,10 @@ $$k + \frac{2m}{M}.$$ {#media-domande}
 :::
 
 :::dimostrazione
-Un procedimento senza domande inutili si rappresenta con un albero nel quale ogni domanda ha due rami e ogni caso è una foglia. Si supponga che due foglie si trovino a profondità $a$ e $b$, con $b \ge a + 2$, dove $b$ è la massima. La foglia più profonda ha una sorella. Togliendole entrambe si forma una foglia a profondità $b - 1$, e dividendo in due la foglia a profondità $a$ si ripristina il numero dei casi. Il totale delle profondità varia di $a + 2 - (b + 1) < 0$, e l’albero non era il migliore. Nel migliore tutte le foglie hanno perciò profondità $k$ o $k + 1$. Dei $2^k$ nodi a profondità $k$ se ne dividono $m$, che danno $2m$ foglie, e gli altri $2^k - m$ sono foglie. In tutto sono $M$, e la media delle profondità è la (@media-domande).
+Un procedimento senza domande inutili si rappresenta con un albero nel quale ogni domanda ha due rami e ogni caso è una foglia. Si supponga che due foglie si trovino a profondità $a$ e $b$, con $b \ge a + 2$, dove $b$ è la massima. La foglia più profonda ha una sorella. Togliendole entrambe si forma una foglia a profondità $b - 1$, e dividendo in due la foglia a profondità $a$ si ripristina il numero dei casi. Il totale delle profondità varia di $a + 2 - (b + 1) < 0$, e l’albero non era il migliore. Nel migliore, detta $d$ la profondità minima, le foglie stanno tutte a profondità $d$ o $d+1$. I $2^d$ nodi del meno profondo dei due livelli sono tutti presenti e almeno uno è una foglia. Dunque $2^d \le M < 2^{d+1}$ e $d=k$. Dei $2^k$ nodi a profondità $k$ se ne dividono $m$, che danno $2m$ foglie, e gli altri $2^k - m$ sono foglie. In tutto sono $M$, e la media delle profondità è la (@media-domande).
 :::
 
-Per sei cassetti $k = 2$ e $m = 2$, e la media è $16/6 \approx 2{,}667$ risposte, contro $\log_2 6 \approx 2{,}585$. L’eccedenza dipende dall’impossibilità di dividere sei cassetti in parti uguali a ogni passo. Se si cercano insieme più chiavi, in schedari diversi, le combinazioni sono $6^n$ e il numero medio di risposte per chiave si avvicina a $\log_2 6$, perché l’eccedenza complessiva resta minore di uno.
+Per sei cassetti $k = 2$ e $m = 2$, e la media è $16/6 \approx 2{,}667$ risposte, contro $\log_2 6 \approx 2{,}585$. L’eccedenza dipende dall’impossibilità di dividere sei cassetti in parti uguali a ogni passo. Se si cercano insieme più chiavi, collocate indipendentemente e a caso in schedari diversi, le combinazioni sono $6^n$ e il numero medio di risposte per chiave si avvicina a $\log_2 6$, perché l’eccedenza complessiva resta minore di uno.
 
 # sorpresa
 
@@ -79,14 +79,14 @@ La sorpresa di un esito $x$ di probabilità $P(x) > 0$ è $I(x) = -\log_2 P(x)$,
 Non è mai negativa, è nulla soltanto per un esito certo e cresce al diminuire della probabilità.
 
 :::proposizione{#addizione-sorprese} L’addizione delle sorprese
-Per due esiti $A$ e $B$ si ha $I(A \cap B) = I(A) + I(B ∣ A)$, dove $I(B ∣ A) = -\log_2 P(B ∣ A)$. Se sono indipendenti, $I(A \cap B) = I(A) + I(B)$.
+Per due esiti $A$ e $B$ con $P(A \cap B)>0$ si ha $I(A \cap B) = I(A) + I(B ∣ A)$, dove $I(B ∣ A) = -\log_2 P(B ∣ A)$. Se sono indipendenti, $I(A \cap B) = I(A) + I(B)$.
 :::
 
 :::dimostrazione
 Si prenda il logaritmo di $P(A \cap B) = P(A)\, P(B ∣ A)$. Per esiti indipendenti $P(B ∣ A) = P(B)$.
 :::
 
-La notizia che piove sia a Nereide-7 sia a Helion-9 ha probabilità 1/200 e sorpresa $1 + 6{,}644 = 7{,}644$ bit, purché le due città siano indipendenti. Una perturbazione comune imporrebbe di usare la probabilità condizionata.
+La notizia che piove sia a Nereide-7 sia a Helion-9 ha probabilità 1/200 e sorpresa $1 + 6{,}644 = 7{,}644$ bit, purché le piogge nelle due città siano indipendenti. Una perturbazione comune imporrebbe di usare la probabilità condizionata.
 
 L’additività, che qui è una conseguenza, basta a determinare la formula.
 
@@ -98,7 +98,7 @@ Sia $f(p)$ continua per $0 < p \le 1$, con $f(pq) = f(p) + f(q)$ e $f(1/2) = 1$.
 Si ponga $g(t) = f(2^{-t})$ per $t \ge 0$. Allora $g(s + t) = g(s) + g(t)$ e $g(1) = 1$. Sommando $m$ volte si trova $g(m) = m$, e poiché $n\, g(m/n) = g(m)$ si ha $g(m/n) = m/n$. Per continuità $g(t) = t$ per ogni $t \ge 0$. Basta porre $t = -\log_2 p$.
 :::
 
-Chi voglia una misura che dipenda soltanto dalla probabilità, che si sommi per notizie indipendenti e che non faccia salti, non ha dunque alcuna scelta oltre a quella dell’unità. Il nome di informazione si presta però a un equivoco. Una successione di cifre estratte a sorte ha la massima sorpresa e nessuna utilità ([MacKay, § 4.1]({{fonte:mackay}})).
+Chi voglia una misura che dipenda soltanto dalla probabilità, che si sommi per notizie indipendenti e che non faccia salti, non ha dunque alcuna scelta oltre a quella dell’unità. Il nome di informazione si presta però a un equivoco. Il risultato del lancio di una moneta equa vale un bit intero. Se la moneta è indipendente dal tempo, quel bit non aiuterà il pescatore di Nereide-7 a decidere se ritirare le reti ([MacKay, § 4.1]({{fonte:mackay}})).
 
 # entropia
 
@@ -165,7 +165,7 @@ Si cerchi una misura $H(p_1, \ldots, p_m)$ dell’incertezza di una scelta che s
 :::
 
 :::dimostrazione
-Sia $A(n)$ la misura per $n$ casi ugualmente probabili. Scegliere fra $nm$ casi equivale a scegliere fra $n$ gruppi e poi fra $m$ casi, e $A(nm) = A(n) + A(m)$. Dato un intero $k$ sia $2^r \le n^k < 2^{r+1}$. Poiché $A$ cresce, $r \le k A(n) < r + 1$, e la stessa cosa vale per $\log_2 n$. Le due quantità differiscono dunque per meno di $1/k$, con $k$ arbitrario, e $A(n) = \log_2 n$. Siano ora $p_i = n_i/N$ frazioni. Scegliere fra $N$ casi ugualmente probabili equivale a scegliere un gruppo con probabilità $p_i$ e poi uno dei suoi $n_i$ casi. Quindi $\log_2 N = H(p) + \sum_i p_i \log_2 n_i$, da cui $H(p) = -\sum_i p_i \log_2 (n_i/N)$. La continuità estende il risultato a tutte le probabilità.
+Sia $A(n)$ la misura per $n$ casi ugualmente probabili. Scegliere fra $nm$ casi equivale a scegliere fra $n$ gruppi e poi fra $m$ casi, e $A(nm) = A(n) + A(m)$. Dato un intero positivo $k$ sia $2^r \le n^k < 2^{r+1}$. Poiché $A$ cresce, $r \le k A(n) < r + 1$, e la stessa cosa vale per $k\log_2 n$. Le due quantità differiscono dunque per meno di $1/k$, con $k$ arbitrario, e $A(n) = \log_2 n$. Siano ora $p_i = n_i/N$ frazioni. Scegliere fra $N$ casi ugualmente probabili equivale a scegliere un gruppo con probabilità $p_i$ e poi uno dei suoi $n_i$ casi. Quindi $\log_2 N = H(p) + \sum_i p_i \log_2 n_i$, da cui $H(p) = -\sum_i p_i \log_2 (n_i/N)$. La continuità estende il risultato a tutte le probabilità.
 :::
 
 Altri elenchi di condizioni portano alla stessa formula ([Polyanskiy e Wu, § 1.2]({{fonte:polyanskiyWu}})). Più degli assiomi conta però che l’entropia risolva problemi posti senza nominarla, come quello delle [pagine necessarie a un diario](#compressione).
@@ -196,14 +196,14 @@ Per ogni $\varepsilon > 0$ la probabilità che la frazione delle frecce in alto 
 Una freccia, contata uno o zero, ha varianza 1/4. La frazione $F$ di $N$ frecce indipendenti ha media un mezzo e varianza $1/(4N)$. Poiché $(F - 1/2)^2 \ge \varepsilon^2$ in tutti i casi contati, la varianza è almeno $\varepsilon^2$ moltiplicato per la loro probabilità.
 :::
 
-Con $\varepsilon = 0{,}1$ e cento magneti il limite è il 25%, e il conteggio esatto dà il 5,7%. La disuguaglianza è grossolana, ma mostra senza calcoli che gli scarti si riducono come $1/\sqrt{N}$. Per un corpo ordinario, con $10^{22}$ componenti, una lettura visibilmente diversa dalla media non si osserva mai.
+Con $\varepsilon = 0{,}1$ e cento magneti il limite è il 25%. Il conto esatto dà il 5,7%, perché uno scarto di almeno dieci comprende anche le letture 40 e 60. Escludendo i due estremi resterebbe il 3,5%. Pur così larga, la disuguaglianza mostra che per mantenere la stessa garanzia si può ridurre la tolleranza in proporzione a $1/\sqrt{N}$. Con $10^{22}$ magneti uno scarto visibile è inverosimile.
 
 ### La distribuzione canonica
 
 Un magnete a contatto con un bagno termico non ha energia fissata. Se ne conosce, attraverso la temperatura, il valore medio.
 
 :::teorema{#distribuzione-canonica-principio} La distribuzione canonica e il principio di Jaynes
-Fra le distribuzioni sui microstati con energie $E_i$ e media assegnata $U$, compresa fra la minima e la massima energia, quella di massima entropia è
+Fra le distribuzioni sui microstati con energie $E_i$ e media assegnata $U$, strettamente compresa fra la minima e la massima energia, quella di massima entropia è
 
 $$p_i = \frac{e^{-\beta E_i}}{Z}, \quad Z = \sum_j e^{-\beta E_j},$$ {#canonica}
 
@@ -215,19 +215,19 @@ Dalla (@canonica) $-\ln p_i = \beta E_i + \ln Z$, e mediando si ha $S$. Sia $q$ 
 
 $$S - \left(-\sum_i q_i \ln q_i\right) = \sum_i q_i \ln \frac{q_i}{p_i} \ge 0.$$
 
-L’ultima quantità è una divergenza, non negativa per la [disuguaglianza di Gibbs](#disuguaglianza-gibbs-limite) e nulla soltanto se $q = p$. Al variare di $\beta$ la media di $E$ percorre con continuità tutti i valori compresi fra gli estremi.
+L’ultima quantità è una divergenza, non negativa per la [disuguaglianza di Gibbs](#disuguaglianza-gibbs-limite) e nulla soltanto se $q = p$. Derivando la media rispetto a $\beta$ si trova l’opposto della varianza di $E$. La media decresce dunque con continuità e, per $\beta$ che va da $-\infty$ a $+\infty$, passa nel limite dall’energia massima alla minima. A un estremo si ripartisce il peso in parti uguali fra i soli stati di quell’energia.
 :::
 
-Jaynes propose nel 1957 di leggere il risultato come una regola d’inferenza, che impone di non supporre nulla oltre a ciò che è noto. La somma $Z$ si chiama funzione di partizione. Per i due livelli con $\beta \varepsilon = \ln 3$ si ha $Z = 4/3$, e la freccia si trova in alto con probabilità 1/4. La stessa forma ricomparirà nella [softmax](../transformer/#variazionale), che trasforma i punteggi di una rete in probabilità.
+Jaynes propose nel 1957 di leggere il risultato come una regola d’inferenza, che impone di non supporre nulla oltre a ciò che è noto. La somma $Z$ si chiama funzione di partizione. Per i due livelli di energia zero ed $\varepsilon$ con $\beta \varepsilon = \ln 3$ si ha $Z = 4/3$, e la freccia si trova in alto con probabilità 1/4. La stessa forma ricomparirà nella [softmax](../transformer/#variazionale), che trasforma i punteggi di una rete in probabilità.
 
 Il parametro $\beta$ era finora un numero introdotto per soddisfare un vincolo. Due corpi a contatto ne rivelano il significato.
 
 :::teorema{#temperatura-entropia} La temperatura
-Se l’energia media di un sistema canonico varia di $dU$, a livelli fissati, l’entropia varia di $dS = \beta\, dU$. Per due corpi che possano soltanto scambiarsi energia l’entropia complessiva è massima quando i due valori di $\beta$ sono uguali, e cresce se l’energia passa dal corpo con $\beta$ minore a quello con $\beta$ maggiore.
+Se l’energia media di un sistema canonico varia di $dU$, a livelli fissati, l’entropia varia di $dS = \beta\, dU$. Per due corpi che possano soltanto scambiarsi energia l’entropia complessiva è massima quando i due valori di $\beta$ sono uguali, e cresce se una quantità infinitesima di energia passa dal corpo con $\beta$ minore a quello con $\beta$ maggiore.
 :::
 
 :::dimostrazione
-Si differenzi $S = \beta U + \ln Z$. La derivata di $\ln Z$ rispetto a $\beta$ è $-U$, e $dS = \beta\, dU + U\, d\beta - U\, d\beta$. Se il primo corpo cede l’energia $\delta$ al secondo, l’entropia totale varia di $(\beta_2 - \beta_1)\, \delta$. È positiva se $\beta_2 > \beta_1$. Poiché $\beta$ diminuisce quando l’energia media cresce, continuando lo scambio i due valori si avvicinano, e l’entropia è massima quando coincidono.
+Si differenzi $S = \beta U + \ln Z$. La derivata di $\ln Z$ rispetto a $\beta$ è $-U$, e $dS = \beta\, dU + U\, d\beta - U\, d\beta$. Se il primo corpo cede l’energia infinitesima $\delta$ al secondo, l’entropia totale varia di $(\beta_2 - \beta_1)\, \delta$. È positiva se $\beta_2 > \beta_1$. Poiché $\beta$ diminuisce quando l’energia media cresce, continuando lo scambio i due valori si avvicinano, e l’entropia è massima quando coincidono.
 :::
 
 Confrontando $dS = \beta\, dU$ con la (@clausius), e riportando l’entropia in unità fisiche, si trova $\beta = 1/(k_B T)$. La (@scambio-calore) e il teorema dicono la stessa cosa. Il calore passa dal caldo al freddo perché in quel verso cresce il numero delle disposizioni compatibili con ciò che si osserva ([Polyanskiy e Wu, esercizio III.16]({{fonte:polyanskiyWu}})). Rimane fuori dal teorema il modo in cui il massimo viene raggiunto, che richiede una descrizione del moto.
@@ -246,7 +246,7 @@ Per una sorgente senza memoria sia $v$ la varianza della sorpresa di un simbolo.
 Le sorprese dei singoli giorni sono indipendenti, con media $H(X)$ e varianza $v$. La loro media ha varianza $v/n$, e si ragiona come per il [@letture-stabili].
 :::
 
-Se piove con probabilità $p$ la sorpresa ha due valori, distanti $\log_2 \left((1 - p)/p\right)$, e la varianza è $v = p (1 - p) \log_2^2 \left((1 - p)/p\right)$. A Nereide-7 è zero, perché i due esiti costano lo stesso. A Helion-9 è 0,435, e dopo cento giorni lo scarto tipico della media è 0,066 bit, quasi quanto l’entropia che si vorrebbe misurare. Dopo cento anni è 0,0035.
+Se piove con probabilità $0<p<1$, la sorpresa della pioggia meno quella del sole vale $\log_2 \left((1 - p)/p\right)$, e la varianza è $v = p (1 - p) \log_2^2 \left((1 - p)/p\right)$. A Nereide-7 è zero, perché i due esiti costano lo stesso. A Helion-9 è 0,435, e dopo cento giorni lo scarto tipico della media è 0,066 bit, quasi quanto l’entropia che si vorrebbe misurare. Dopo cento anni è 0,0035.
 
 Con probabilità uno la media di un diario indefinitamente lungo tende a $H(X)$. Il risultato, più forte del precedente, è la legge forte dei grandi numeri. Nessuno dei due promette che lo scarto diminuisca a ogni passo, o che un periodo di piogge venga compensato da uno di sole. Le piogge in eccesso restano nel conto, e perdono importanza perché il divisore cresce.
 
@@ -282,7 +282,7 @@ $$H(X) \le \frac{L_n}{n} < H(X) + \frac{1}{n}.$$ {#limite-codice}
 Un blocco ha entropia $n H(X)$, somma di quelle dei simboli. Il [teorema sulla lunghezza media](../compressione/#lunghezza-energia), applicato ai blocchi, dà $n H(X) \le L_n < n H(X) + 1$.
 :::
 
-Le successioni tipiche spiegano perché il limite si possa raggiungere. Basta numerarle, con $n (H + \varepsilon)$ cifre, e trascrivere per esteso le altre, che sono rare. La (@limite-codice) è più precisa e vale anche per blocchi brevi. Per un mese di Helion-9 l’entropia è 2,424 bit, mentre la regola dello zero in apertura ne spende in media 8,809.
+Le successioni tipiche spiegano perché il limite si possa raggiungere. Per i nostri diari binari si scriva uno zero seguito dal numero del diario in $\lceil n(H+\varepsilon)\rceil$ cifre se il diario è tipico, un uno seguito dalle $n$ cifre originali negli altri casi. Chi riceve sa dalla prima cifra quante ancora ne debba leggere. Se $a_n$ è la probabilità di un diario atipico, il costo medio per giorno non supera $H+\varepsilon+2/n+a_n$. Gli ultimi due termini tendono a zero e $\varepsilon$ si può scegliere piccolo quanto si vuole. La (@limite-codice) è più precisa e vale anche per blocchi brevi. Per un mese di Helion-9 l’entropia è 2,424 bit, mentre la regola dello zero in apertura ne spende in media 8,809.
 
 # canale
 
@@ -295,7 +295,7 @@ L’entropia di $X$ dato $Y$ è la media $H(X ∣ Y) = \sum_y P(y)\, H(X ∣ Y =
 :::teorema{#informazione-mutua-capacita} Proprietà dell’informazione mutua
 Si ha
 
-$$I(X; Y) = \sum_{x,y} P(x, y) \log_2 \frac{P(x, y)}{P(x)\, P(y)} \ge 0,$$ {#mutua}
+$$I(X; Y) = \sum_{P(x,y)>0} P(x, y) \log_2 \frac{P(x, y)}{P(x)\, P(y)} \ge 0,$$ {#mutua}
 
 con uguaglianza soltanto se $X$ e $Y$ sono indipendenti. In particolare $I(X; Y) = I(Y; X)$ e $H(X ∣ Y) \le H(X)$.
 :::
@@ -304,9 +304,9 @@ con uguaglianza soltanto se $X$ e $Y$ sono indipendenti. In particolare $I(X; Y)
 La differenza fra le due entropie è la media di $\log_2 \left(P(x ∣ y)/P(x)\right)$, e $P(x ∣ y) = P(x, y)/P(y)$. L’espressione ottenuta è simmetrica nelle due grandezze. È la divergenza fra la distribuzione congiunta e il prodotto delle due marginali, non negativa per la [disuguaglianza di Gibbs](#disuguaglianza-gibbs-limite) e nulla soltanto se le due coincidono.
 :::
 
-La disuguaglianza riguarda la media. Una lettura particolare può accrescere l’incertezza, come si vedrà nel [prossimo capitolo](../inferenza/#bit), ma non tutte insieme. La (@mutua) non distingue la causa dall’effetto, e misura quanto il registro di partenza e quello di arrivo dipendano l’uno dall’altro. Il ricevitore che inverte tutte le cifre ha informazione mutua uguale a quella di uno perfetto, e quello che le inverte a caso una volta su due non ne ha.
+La disuguaglianza riguarda la media. Una lettura particolare può accrescere l’incertezza, come si vedrà nel [prossimo capitolo](../inferenza/#bit). Scambiando fra loro il registro di partenza e quello di arrivo si ottiene ancora la stessa (@mutua). Dal loro accordo non si saprebbe dunque dire a quale capo del filo fosse seduta la telegrafista.
 
-Il massimo di $I(X; Y)$ al variare delle frequenze d’ingresso è la [capacità](../comunicazione/#def-capacita) del canale. Per una linea che inverta il 10% delle cifre è $1 - H_2(0{,}1) \approx 0{,}531$ bit per uso, e si raggiunge con ingressi equiprobabili come quelli di Nereide-7. Con le frequenze di Helion-9 la stessa linea trasporta appena $H_2(0{,}108) - H_2(0{,}1) \approx 0{,}025$ bit.
+Il massimo di $I(X; Y)$ al variare delle frequenze d’ingresso è la [capacità](../comunicazione/#def-capacita) del canale. Per una linea che inverta il 10% delle cifre è $1 - H_2(0{,}1) \approx 0{,}531$ bit per uso, e si raggiunge con ingressi equiprobabili come quelli di Nereide-7. Con le frequenze di Helion-9 il ricevitore legge «pioggia» con probabilità $0{,}01\cdot0{,}9 + 0{,}99\cdot0{,}1 = 0{,}108$. La stessa linea trasporta appena $H_2(0{,}108) - H_2(0{,}1) \approx 0{,}025$ bit.
 
 # modelli
 
@@ -332,20 +332,20 @@ L’uguaglianza richiede $u = 1$ per tutti questi esiti.
 
 Ne segue che la previsione sincera è anche la più conveniente. Chi ritenga che la distribuzione sia $P$, e debba pagare la sorpresa degli esiti, rende minimo il costo che si attende dichiarando esattamente $P$. Un punteggio che contasse soltanto quante volte l’esito più probabile si avvera non avrebbe questa proprietà, e premierebbe allo stesso modo Kade e chiunque prevedesse sole con il 51%.
 
-La divergenza non è una distanza, perché la (@divergenza) cambia scambiando le distribuzioni. Usare il modello di Nereide-7 a Helion-9 costa 0,919 bit al giorno, usare quello di Helion-9 a Nereide-7 ne costa 2,329. L’errore più grave è attribuire una probabilità troppo piccola a ciò che accade spesso. In un singolo giorno la differenza dei costi può avere segno opposto, come nel primo giorno di Kade, e il teorema riguarda la media.
+La divergenza non è una distanza, perché la (@divergenza) può cambiare scambiando le distribuzioni. Usare il modello di Nereide-7 a Helion-9 costa in media 0,919 bit al giorno in più del modello giusto. Facendo il viaggio inverso il soprapprezzo sale a 2,329 bit. L’errore più grave è attribuire una probabilità troppo piccola a ciò che accade spesso. In un singolo giorno la differenza dei costi può avere segno opposto, come nel primo giorno di Kade, e il teorema riguarda la media.
 
 # macchina
 
 ### Imparare minimizzando il costo
 
-Un registro di $n$ giorni con $k$ piogge non contiene la probabilità vera. Offre una frequenza $r = k/n$, e su questa la macchina regola la propria previsione $q$.
+Supponiamo che la macchina tratti i giorni come indipendenti e assegni a tutti la stessa probabilità di pioggia. Un registro di $n>0$ giorni con $k$ piogge non contiene la probabilità vera. Offre una frequenza $r = k/n$, e su questa la macchina regola la propria previsione $q$.
 
 :::teorema{#criterio-apprendimento} Il criterio di apprendimento
 Il costo medio del registro è
 
 $$L(q) = -r \log_2 q - (1 - r) \log_2 (1 - q) = H_2(r) + D(r \,\|\, q),$$ {#costo-registro}
 
-dove la divergenza è quella fra le sorgenti binarie di probabilità $r$ e $q$. Il suo minimo si ha per $q = r$, ed è anche il valore che rende massima la probabilità del registro.
+dove la divergenza è quella fra le sorgenti binarie di probabilità $r$ e $q$. La scelta $q = r$ annulla la divergenza e rende massima la probabilità del registro.
 :::
 
 :::dimostrazione
@@ -362,16 +362,16 @@ $$\frac{dL}{dw} = \frac{q - r}{\ln 2}.$$ {#derivata-peso}
 Si ha $\frac{dL}{dq} = \frac{q - r}{q (1 - q) \ln 2}$ e $\frac{dq}{dw} = q (1 - q)$. Il loro prodotto è la (@derivata-peso).
 :::
 
-La funzione che lega $q$ a $w$ è la distribuzione canonica di un sistema a due livelli, con $w = -\beta \varepsilon$. La correzione è proporzionale all’errore della previsione. Per $r = 1/4$ e $w = 0$ la derivata vale 0,361, e un passo unitario porta il peso a −0,361 e la previsione dal 50% al 41,08%. Se il registro contiene soltanto sole la previsione si avvicina a zero senza raggiungerlo con un peso finito.
+Nella distribuzione canonica di un sistema a due livelli $q$ è la probabilità del livello superiore, con $w = -\beta \varepsilon$. La correzione è proporzionale all’errore della previsione. Per $r = 1/4$ e $w = 0$ la derivata vale 0,361, e un passo unitario porta il peso a −0,361 e la previsione dal 50% al 41,08%. Se il registro contiene soltanto sole la previsione si avvicina a zero senza raggiungerlo con un peso finito.
 
-Il minimo del costo sul registro non è il minimo del costo futuro. Quest’ultimo è $H_2(p) + D(p \,\|\, q)$, con la probabilità vera $p$ al posto di $r$. Nei dieci giorni di Helion-9 con una pioggia, a partire dalla previsione esatta dell’1%, il primo passo porta $q$ all’1,14%. Il costo sul registro scende da 0,677 a 0,661 bit, quello atteso sui giorni a venire sale da 0,08079 a 0,08092. Proseguendo fino al minimo del registro, $q = 0{,}1$, esso arriverebbe a 0,184. Quanto ci si possa fidare di un registro breve è l’argomento del [capitolo sull’apprendimento](../apprendimento/#lettura).
+Chi rende minimo il costo sul registro può allontanarsi dal minimo del costo atteso per il futuro. Quest’ultimo è $H_2(p) + D(p \,\|\, q)$, con la probabilità vera $p$ al posto di $r$. Nei dieci giorni di Helion-9 con una pioggia, a partire dalla previsione esatta dell’1%, il primo passo porta $q$ all’1,14%. Il costo sul registro scende da 0,677 a 0,661 bit, quello atteso sui giorni a venire sale da 0,08079 a 0,08092. Proseguendo fino al minimo del registro, $q = 0{,}1$, il costo atteso salirebbe a 0,184 bit. Quanto ci si possa fidare di un registro breve è l’argomento del [capitolo sull’apprendimento](../apprendimento/#lettura).
 
 # parole
 
 ### Scomporre una sequenza
 
 :::teorema{#regola-catena} La regola della catena
-Per ogni distribuzione $Q$ su sequenze
+Per ogni distribuzione $Q$ su sequenze, per ogni sequenza i cui prefissi hanno probabilità positiva,
 
 $$Q(x_1, \ldots, x_n) = \prod_{t=1}^{n} Q(x_t ∣ x_1, \ldots, x_{t-1}),$$ {#catena}
 
@@ -388,22 +388,22 @@ La regola vale comunque dipendano fra loro i simboli. Per prevedere un testo bas
 Se un modello ha costo medio $b$ bit per simbolo su un testo, la sua perplessità è $2^b$, il numero di alternative ugualmente probabili che darebbero lo stesso costo.
 :::
 
-La sorpresa di un singolo esito e la qualità del modello sono grandezze diverse. Il piccolo GPT attribuisce ad «abbaia» il 97,08%, e se la parola compare la sorpresa è di 0,04 bit. Il modello merita fiducia soltanto se, fra tutte le parole alle quali assegna una probabilità vicina al 97%, compare circa quella frazione. Lo si verifica su testi che non abbia già visto, misurati con le stesse unità.
+Il piccolo GPT assegna ad «abbaia» il 97,08%. Se la parola compare, la sorpresa è di 0,04 bit. Per giudicare la taratura della previsione occorrono molte occasioni. Su testi nuovi si segnino i punti in cui il modello assegna a una parola circa il 97%. In quale frazione di quei punti compare davvero la parola indicata? Con una buona taratura ci si attende circa il 97%.
 
 # nastro
 
 ### Quanta informazione serve per decidere
 
-Le cinque cifre del nastro individuano la data, che ha entropia $\log_2 30 \approx 4{,}907$ bit. Al Consiglio occorreva soltanto sapere se la pioggia fosse caduta entro il giorno dodici. Questa risposta è una funzione $A$ della data, con probabilità $12/30$, e la sua entropia è $H_2(0{,}4) \approx 0{,}971$ bit.
+Supponiamo ancora che le giornate siano indipendenti, con la medesima probabilità di pioggia, e che nel mese abbia piovuto una volta sola. Le trenta date sono allora equiprobabili. Le cinque cifre del nastro individuano la data, che ha entropia $\log_2 30 \approx 4{,}907$ bit. Al Consiglio occorreva soltanto sapere se la pioggia fosse caduta entro il giorno dodici. Questa risposta è una funzione $A$ della data, con probabilità $12/30$ di un sì, e la sua entropia è $H_2(0{,}4) \approx 0{,}971$ bit.
 
 :::teorema{#domande-decisione} Domande e decisioni
-Un procedimento ponga domande con due risposte, ciascuna scelta in base alle precedenti, finché la grandezza $A$ non sia determinata. Il numero medio delle domande è almeno $H(A)$.
+Un procedimento ponga una domanda alla volta, con due risposte possibili, scegliendo ogni domanda in base alle risposte precedenti, finché la grandezza $A$ non sia determinata. Il numero medio delle domande è almeno $H(A)$.
 :::
 
 :::dimostrazione
 Le successioni di risposte con cui il procedimento può terminare formano un codice a prefisso, perché dopo una di esse non si pone altra domanda. Per lo stesso [limite sulla lunghezza media](../compressione/#lunghezza-energia) anticipato per il diario, la loro lunghezza media è almeno l’entropia della successione finale $Z$. Poiché $A$ è funzione di $Z$, la (@raggruppamento) dà $H(Z) \ge H(A)$.
 :::
 
-Leggendo il nastro da sinistra la risposta è decisa dopo una cifra se questa è uno, dopo due se le prime sono 00, dopo tre negli altri casi. Le date corrispondenti sono 14, 8 e 8. In media si leggono $(14 + 2 \cdot 8 + 3 \cdot 8)/30 = 1{,}8$ cifre, quasi il doppio del limite, e il segretario si trovò nel caso più lungo. Con le prime tre aveva acquistato $\log_2 (30/4) \approx 2{,}907$ bit sulla data, più di quanti ne occorressero, e gliene mancavano ancora due per conoscerla.
+Leggendo il nastro da sinistra la risposta è decisa dopo una cifra se questa è uno, dopo due se le prime sono 00, dopo tre se si comincia con 01. I tre gruppi comprendono rispettivamente 14, 8 e 8 date. In media si leggono $(14 + 2 \cdot 8 + 3 \cdot 8)/30 = 1{,}8$ cifre, quasi il doppio del limite, e il segretario si trovò nel caso più lungo. Con le prime tre aveva acquistato $\log_2 (30/4) \approx 2{,}907$ bit sulla data, più di quanti ne occorressero, e gliene mancavano ancora due per conoscerla.
 
-Il conto presuppone che il nastro dica il vero. L’informazione di un segno si riferisce sempre a un modello che lega il segno al fatto, e quando lo strumento può sbagliare occorre un’altra regola per risalire dall’uno all’altro.
+Se a Vesper-3 avessero conosciuto in anticipo la domanda del Consiglio, avrebbero potuto rispondervi con una cifra sola. Volendo conservare anche la data, avrebbero però incontrato una difficoltà. Dopo un «no» restavano diciotto date possibili e le altre quattro cifre del nastro ne distinguevano appena sedici.

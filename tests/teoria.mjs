@@ -23,6 +23,7 @@ import { w } from '../assets/percorso/modello.js';
 import { quantize } from '../assets/percorso/scala.js';
 import { sum, range as list } from '../assets/common/numeri.js';
 import { nile } from '../assets/common/annali.js';
+import { orders } from '../assets/percorso/serie.js';
 import { tuned } from '../assets/percorso/catena.js';
 
 const range = (n) => list(n, (i) => i);
@@ -549,8 +550,8 @@ const near = (a, b, tolerance = 1e-9) => assert.ok(Math.abs(a - b) <= tolerance,
   q(dv, 4);
   q(dw, 4);
   near((loss(1, -0.99) - loss(1, -1.01)) / 0.02, dv, 1e-4);
-  q(loss(1, -0.99), 4);
-  q(loss(1, -1.01), 4);
+  q(loss(1, -0.99), 6);
+  q(loss(1, -1.01), 6);
   q(loss(1, -1), 3);
   q(loss(1, -1) - 0.8 * (dw ** 2 + dv ** 2), 3);
   q(loss(1 - 0.8 * dw, -1 - 0.8 * dv), 3);
@@ -571,11 +572,19 @@ const near = (a, b, tolerance = 1e-9) => assert.ok(Math.abs(a - b) <= tolerance,
   q(rate, 3);
   q(1000 * rate, 0);
   q(1000 * entropy(0.01), 0);
-  // Una e due cifre di memoria sulle strisce riunite.
+  // Una e due cifre di memoria sulle stesse venti posizioni delle due strisce.
   const cost = [1, 2].map((size) => {
     const table = {};
     for (const strip of ['010101010101', '000000111111'])
-      for (let i = size; i < 12; i++) (table[strip.slice(i - size, i)] ??= []).push(+strip[i]);
+      for (let i = 2; i < 12; i++) (table[strip.slice(i - size, i)] ??= []).push(+strip[i]);
+    if (size === 2) {
+      for (const context of ['00', '01', '10', '11']) {
+        const ones = sum(table[context]);
+        const pair = '(' + (table[context].length - ones) + ', ' + ones + ')';
+        assert.ok(text.generazione[0].includes(pair + ' dopo ' + context));
+        assert.ok(text.generazione[1].includes(pair + ' after ' + context));
+      }
+    }
     const rows = Object.values(table);
     return (
       sum(rows.map((row) => row.length * entropy(sum(row) / row.length))) /
@@ -603,7 +612,11 @@ const near = (a, b, tolerance = 1e-9) => assert.ok(Math.abs(a - b) <= tolerance,
   q(a * first + b, 3);
   q(Math.sqrt(-b), 3);
   q((2 * Math.PI) / Math.acos(a / 2 / Math.sqrt(-b)), 2);
-  q(half(176), 2);
+  // Il confronto riserva i primi cinque anni ai ritardi, qualunque sia l’ordine.
+  const observations = orders[0].errors.length;
+  assert.equal(observations, 176 - 5);
+  assert.ok(orders.every(({ errors }) => errors.length === observations));
+  q(half(observations), 2);
   // La differenza frazionaria: covarianze dalla risposta all'impulso, esponente e misure equivalenti.
   const d = 0.4,
     echo = [1];
@@ -1033,7 +1046,10 @@ const near = (a, b, tolerance = 1e-9) => assert.ok(Math.abs(a - b) <= tolerance,
     starts = [dry, one, 1 - dry - one],
     length = dry + 7 * one + 32 * starts[2],
     least = 30 * H(0.01);
-  for (const x of [length, least, length - least, -Math.log2(63 / 64), -Math.log2(dry)]) q(x, 3);
+  // I 31 mesi con al più una pioggia hanno già una parola propria.
+  const kraft = 2 ** -1 + 30 * 2 ** -7 + (2 ** 30 - 31) * 2 ** -32;
+  near(kraft, 63 / 64 - 31 * 2 ** -32, 1e-12);
+  for (const x of [length, least, length - least, -Math.log2(kraft), -Math.log2(dry)]) q(x, 3);
   q(-sum(starts.map((p) => p * Math.log2(p))), 3);
   const huffman = (list) => {
     const heap = [...list];
@@ -1067,6 +1083,7 @@ const near = (a, b, tolerance = 1e-9) => assert.ok(Math.abs(a - b) <= tolerance,
   };
   const tide = '01'.repeat(6);
   q(cost(tide, 1), 3);
+  q(cost('000000111111', 1), 3);
   q(cost('001101100011', 1), 3);
   q(cost(tide, 0.5), 3);
   q(cost('001101100011', 0.5), 3);
@@ -1127,6 +1144,24 @@ const near = (a, b, tolerance = 1e-9) => assert.ok(Math.abs(a - b) <= tolerance,
     1e-9,
   );
   q((100 * 3384) / 6300, 2);
+  // I delegati chiedono la data esatta. Il Consiglio chiedeva se fosse già piovuto.
+  near(seen[11], 1998);
+  const remaining = (weights, total) =>
+    -sum(weights.map((x) => (x / total) * Math.log2(x / total)));
+  for (const lang of ['it', 'en']) {
+    const readChapter = (path) => readFileSync(`content/chapters/${path}/${lang}.html`, 'utf8');
+    const printed = (n, k) =>
+      n.toLocaleString(lang, {
+        useGrouping: 'always',
+        minimumFractionDigits: k,
+        maximumFractionDigits: k,
+      });
+    const dates = readChapter('assistente');
+    for (const x of [seen[11], both]) assert.ok(dates.includes(printed(x, 0)));
+    const account = readChapter('curiosita');
+    for (const x of [remaining(days, all), remaining(seen, both)])
+      assert.ok(account.includes(printed(x, 3)));
+  }
   // Conteggio uniforme sul tavolo e densità della taratura.
   const choose = (n, k) => factorial(n) / factorial(k) / factorial(n - k);
   const area = (k, n) => (factorial(k) * factorial(n - k)) / factorial(n + 1);
@@ -1161,6 +1196,8 @@ const near = (a, b, tolerance = 1e-9) => assert.ok(Math.abs(a - b) <= tolerance,
   ]) {
     q(arc(p, r), 3);
     q(D(p, r), digits);
+    // Le due approssimazioni concordano solo al secondo ordine.
+    q((r - p) ** 2 / (2 * p * (1 - p) * Math.LN2), digits);
     q(arc(p, r) ** 2 / (2 * Math.LN2), digits);
   }
   // Prova sequenziale: errore sotto un diciannovesimo.

@@ -124,7 +124,7 @@
       <section id="entropia">
         <h2>The entropy of a source</h2>
         <p>If we kept only the pages that record rain in the Helion-9 diary, every page would contain remarkable news. From such a collection we might conclude that Helion-9 generally sends very informative reports. To assess the operator’s work we must restore the missing pages. On average, ninety-nine of every hundred reports announce sunshine, and the small cost of each has to enter the account just as often.</p>
-        <p>In a record of a hundred days with a single shower, the ninety-nine sunny days add about 1.435 bits to the 6.644 bits for the shower. Dividing the total of 8.079 bits by a hundred gives 0.08079 bits per report. At Nereide-7 the cost is always one bit a day, whatever the weather.</p>
+        <p>In a record of a hundred days with one rainy day, the ninety-nine sunny days add about 1.435 bits to the 6.644 bits for the rainy day. Dividing the total of 8.079 bits by a hundred gives 0.08079 bits per report. This is the mean cost. On the day the news of rain reaches us, it still costs 6.644 bits. At Nereide-7 the cost is always one bit a day, whatever the weather.</p>
         {{figura:contributi}}
         <p>We chose a diary whose frequencies reproduce the climate probabilities exactly. To compute the expected average before the diary is written, we weight the surprise of each outcome by its probability. This expectation is the <strong>Shannon entropy</strong>. The capital letter <i>X</i> denotes the random variable “today’s weather” and the lower-case <i>x</i> one of its possible values.</p>
         <div class="formula-box">
@@ -324,7 +324,7 @@
             <div class="contestant"><span>Kade · 1% rain</span><b id="bill-b">6.644 bits</b></div>
             <div class="balance"><i id="bar-b"></i></div>
             <div class="js">
-              <label for="horizon">How many days do you compare?</label>
+              <label for="horizon">Days to compare</label>
               <input id="horizon" type="range" min="1" max="100" step="1" value="1">
               <div class="tools"><button data-days="1">Today</button><button data-days="7">One week</button><button data-days="100">100 days</button></div>
             </div>
@@ -388,11 +388,11 @@
             <div class="tools js"><button id="fit-step" class="primary">Apply</button><button id="fit">Train</button><button id="fit-undo">Undo step</button><span>Updates <b id="pass-count">0</b></span></div>
             <p id="fit-note" class="js"></p>
           </div>
-          <figcaption>Each cost is in bits per day. The bars use the same scale. The first uses the diary. In the second, blue shows the uncertainty of the climate and green the extra cost of the prediction.</figcaption>
+          <figcaption>Each cost is in bits per day. The bars use the same scale. The first uses the diary. In the second, blue shows the uncertainty of the climate and green the extra cost of the prediction. You can see the climate for comparison. Only the counts in the diary guide the correction. Use “Rain” and “Sunshine” to inspect two pages of the same diary without changing the counts.</figcaption>
         </figure>
         <h3>The risk of learning too much from ten days</h3>
-        <p>In the short Helion-9 diary with one rainy day in ten, rain is ten times as frequent as its underlying probability. Start the model at precisely 1%, the correct forecast. Its first update raises the estimate. The cost on the diary falls while the expected cost on new days from the same climate rises.</p>
-        <p class="js transfer"><button id="anomaly">Set up this test</button> <span>Helion-9 · One storm in 10 days · Initial estimate 1%</span></p>
+        <p>Take the diary from Helion-9 with one rainy day in ten and give the machine the correct forecast of 1% to begin with. Which of the two bars will grow longer at the first turn? The machine finds rain ten times as often in the diary as it expected. In correcting itself it shortens the first bar at the expense of the second.</p>
+        <p class="js transfer"><button id="anomaly">Set up this test</button> <span>Helion-9 · One rainy day in 10 days · Initial estimate 1%</span></p>
         <p>The advantage of an artificial climate is that we can calculate both averages directly. With real records we reserve independent observations to assess <strong>generalisation</strong> and keep the final test separate from the data used to choose the model settings.</p>
       </section>
       <section id="parole">
@@ -417,14 +417,14 @@
             <div class="token-row"><span>Other 24</span><div><i id="others"></i></div><b id="rest-value"></b></div>
             <div role="status"><p id="token-explain"></p><div id="token-math">−log₂ Q(observed token ∣ context)</div></div>
           </div>
-          <figcaption>The bars show the tiny GPT’s probabilities before sampling. The model was trained on 28 sentences written for this course. Inspect its weights and sentences in the <a href="../gpt/#banco">bench of the tiny GPT</a>.</figcaption>
+          <figcaption>The bars show the tiny GPT’s probabilities before sampling. The model was trained on 28 sentences written for this course. Inspect its weights and sentences at the <a href="../gpt/#banco">tiny GPT workbench</a>.</figcaption>
         </figure>
         <p>When the intervening phrase is extended to “il cane dei vicini del vicino”, the subject remains singular. Yet the model now gives the highest probability to a full stop. The apparent confidence of its first forecast must be understood in relation to a particular family of sentences resembling those in its small training corpus.</p>
         <p>The weather offices of Eidra had a much smaller vocabulary. Yet even here there was a distinction that the designers of Mneme came to appreciate too late. One could forecast the average cost of a century of observations with great precision and have lost the means of saying what had happened on a particular day of that century.</p>
       </section>
       <section id="nastro">
         <h2>The sluice register</h2>
-        <p>The Council’s first useful lead came from a note in the margin of Nyx’s report. In drawing up the accounts for the trial she had charged the office at Vesper-3 for the supply of tapes to the date recorders at the sluices. That office had been responsible for servicing the instruments since before home rule. Once a year it collected the used tapes to check the running of the clocks. At Vesper-3 a weather report could be discarded, but a calibration tape had to be kept for the life of the supply contract. The Council learnt with some surprise that the contract was still in force.</p>
+        <p>It was a note in the margin of Nyx’s report that put the secretary of the Council on the track of the missing date. In drawing up the accounts for the trial she had charged the office at Vesper-3 for the supply of tapes to the date recorders at the sluices. That office had been responsible for servicing the instruments since the days of the Inner Worlds. Once a year it collected the used tapes to check the running of the clocks. At Vesper-3 a weather report could be discarded, but a calibration tape had to be kept for the life of the supply contract. The Council learnt with some surprise that the contract was still in force.</p>
         <p>At the first rain of each month the instrument at Helion-9 stamped a number on its tape. It gave the count of whole days since the beginning of the month. It recorded zero on the first day and twenty-nine on the last. Five binary digits were reserved for each date, enough to distinguish thirty-two possibilities. Two numbers, thirty and thirty-one, went unused.</p>
         <p>Of the thirty dates consistent with the summary, twelve would support the reservoir delegates’ account. If it had rained on any day from the first to the twelfth, the keeper would have been entitled to open the gate on the morning of the thirteenth under the rain clause. Reading from left to right, the five positions have weights 16, 8, 4, 2 and 1. Each time a one appears, add the weight of its position to the count of elapsed days.</p>
         <figure class="panel" id="datario">
@@ -440,10 +440,10 @@
           </div>
           <figcaption>Dates still possible remain highlighted. The double rule after day 12 marks the distinction the Council cares about. Reading can stop as soon as every remaining date gives the same answer.</figcaption>
         </figure>
-        <p>The first two digits, 01, left the dates from the ninth to the sixteenth open. When the third lamp stayed dark, the eight days dwindled to four, from the ninth to the twelfth. The clerk could now draw up the minutes, although two digits had yet to be read and the uncertainty about the date still amounted to log₂ 4 = 2 bits.</p>
+        <p>The first two digits, 01, left the dates from the ninth to the sixteenth open. When the third lamp stayed dark, the eight days dwindled to four, from the ninth to the twelfth. The secretary could now draw up the minutes, although two digits had yet to be read and the uncertainty about the date still amounted to log₂ 4 = 2 bits.</p>
         {{figura:nastro}}
         <p>The tape read 01011. Adding 8 + 2 + 1 gave eleven whole days elapsed. It had rained at Helion-9 on the twelfth day and the keeper had raised the gate the following morning. The original opening complied with the compact. To obtain water on a fixed date the glasshouse delegates would have to negotiate a new clause.</p>
-        <p>The minutes for that year give the dispatch in full. The clerk, who could have managed with the first three digits, took care to enter the last two as well. A plan of the canal accompanies the copy sent to the schools of the glasshouse district. It marks the spot where the children used to launch their paper boats.</p>
+        <p>The minutes for that year give the dispatch in full. The secretary, who could have managed with the first three digits, took care to enter the last two as well. A plan of the canal accompanies the copy sent to the schools of the glasshouse district. It marks the spot where the children used to launch their paper boats.</p>
         <p>The Council’s conclusion rests on the assumption that the recorder worked properly. Had condensation occasionally closed the contact, even a faultless reading of the tape would leave some doubt about the rain. Reasoning from an instrument reading back to the event that might have produced it is the problem of <a href="../inferenza/">inference</a> that we shall take up in the next chapter.</p>
         {{trattazione:nastro}}
       </section>

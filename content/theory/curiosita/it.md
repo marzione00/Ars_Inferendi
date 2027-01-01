@@ -2,14 +2,14 @@
 
 ### Il valore di un primo passo
 
-Si può isolare il ragionamento della civetta in un caso che si calcola per intero. Il campo è diviso in $N$ riquadri e il topo si trova in uno di essi, con uguale probabilità. Vi è tempo per due voli. Con un volo la civetta può scendere su un riquadro, oppure salire e vedere dove si trova il topo.
+Si può isolare il ragionamento della civetta in un caso che si calcola per intero. Il campo è diviso in $N \ge 2$ riquadri e il topo si trova in uno di essi, con uguale probabilità. Vi è tempo per due voli. Con un volo la civetta può scendere su un riquadro, oppure salire e vedere dove si trova il topo.
 
 :::proposizione{#salire-conviene} Quando conviene salire
 Scendendo due volte la civetta trova il topo con probabilità $2/N$, salendo e poi scendendo lo trova con certezza. Salire è preferibile se $N > 2$.
 :::
 
 :::dimostrazione
-Due discese esaminano due riquadri. Dopo la salita il riquadro è noto, e basta una discesa.
+Due discese su riquadri distinti esaminano due dei $N$ riquadri. Dopo la salita il riquadro è noto, e basta una discesa.
 :::
 
 Il primo volo, giudicato per ciò che rende da solo, vale zero in un caso e $1/N$ nell’altro. Chi scegliesse un passo alla volta non salirebbe mai. Occorre dunque valutare insieme tutta la strada, oppure attribuire un valore anche al cambiamento che un passo produce nelle credenze. L’inferenza attiva segue la seconda via, e a questo scopo richiede che si dichiari in anticipo un modello.
@@ -83,7 +83,7 @@ Il secondo termine a sinistra è nullo per ipotesi, l’ultimo a destra non è n
 Il quaderno, scritto guardando soltanto l’igrometro, non può sapere dell’aria più dell’igrometro. Il risultato vale per qualunque elaborazione della lettura, comunque ingegnosa.
 
 :::esempio{#due-errori-dieci} Due errori del dieci per cento
-Il quaderno è in disaccordo con l’aria quando uno solo dei due passaggi ha sbagliato. È il caso di un [numero dispari di inversioni](../comunicazione/#numero-dispari), con probabilità $2 \cdot 0{,}1 \cdot 0{,}9 = 0{,}18$. L’aria vale un bit. L’igrometro ne trasmette $1 - H_2(0{,}1) \approx 0{,}531$, il quaderno $1 - H_2(0{,}18) \approx 0{,}320$.
+Si suppongano i due errori indipendenti fra loro e dallo stato dell’aria. Il quaderno è in disaccordo con l’aria quando uno solo dei due passaggi ha sbagliato. È il caso di un [numero dispari di inversioni](../comunicazione/#numero-dispari), con probabilità $2 \cdot 0{,}1 \cdot 0{,}9 = 0{,}18$. L’aria vale un bit. L’igrometro ne trasmette $1 - H_2(0{,}1) \approx 0{,}531$, il quaderno $1 - H_2(0{,}18) \approx 0{,}320$.
 :::
 
 ### La coperta di Markov
@@ -93,7 +93,7 @@ In un insieme di grandezze, la coperta di $M$ è un gruppo di altre grandezze ch
 :::
 
 :::teorema{#coperta-grafo} La coperta in un grafo
-In un modello descritto da un grafo orientato, le origini di $M$, le grandezze che dipendono direttamente da $M$ e le altre origini di queste ultime formano una coperta di $M$.
+Se la distribuzione congiunta si fattorizza secondo un grafo orientato aciclico, le origini di $M$, le grandezze che dipendono direttamente da $M$ e le altre origini di queste ultime formano una coperta di $M$.
 :::
 
 :::dimostrazione
@@ -109,22 +109,22 @@ Il teorema parte da un grafo già tracciato. Aggiungendo una grandezza prima tra
 ### Il regime di una stanza
 
 :::proposizione{#notte-sette-mattina} Da una notte su sette a una mattina su otto
-Una stanza asciutta diventi umida, da una mattina alla seguente, con probabilità $g$, e una umida torni asciutta con probabilità $r$. La frequenza delle mattine umide tende a
+Una stanza asciutta diventi umida, da una mattina alla seguente, con probabilità $g$, e una umida torni asciutta con probabilità $r$. Se $0 < g+r < 2$, la probabilità di trovare la stanza umida tende a
 
 $$u = \frac{g}{g + r},$$ {#regime}
 
-e la distanza da questo valore si moltiplica ogni notte per $1 - g - r$.
+e lo scarto con segno da questo valore si moltiplica ogni notte per $1 - g - r$.
 :::
 
 :::dimostrazione
-Se un mattino la probabilità dell’umido è $v$, il seguente è $v (1 - r) + (1 - v) g$. Il valore $u$ resta invariato, e sottraendolo si trova $(v - u)(1 - g - r)$.
+Se un mattino la probabilità dell’umido è $v$, il seguente è $v (1 - r) + (1 - v) g$. Il valore $u$ resta invariato, e sottraendolo si trova $(v - u)(1 - g - r)$. Il moltiplicatore ha valore assoluto minore di uno per ipotesi.
 :::
 
-Con $g = 1/7$ e senza stufa, $r = 1/7$, la (@regime) dà 1/2, e il fattore è 5/7. Partendo da una stanza asciutta, dopo due settimane mancano meno di cinque millesimi al regime. Con la stufa sempre accesa $r = 1$ e la frequenza è 1/8.
+Con $g = 1/7$ e senza stufa, $r = 1/7$, la (@regime) dà 1/2, e il fattore è 5/7. Partendo da una stanza asciutta, dopo due settimane mancano meno di cinque millesimi al regime. Se nelle mattine umide si accende la stufa una volta su due si ha $r=1/2+(1/2)(1/7)=4/7$. Se la si accende a ogni mattina umida, $r=1$ e la frequenza è 1/8.
 
 La sorpresa media di chi osservi con frequenze $\pi$ e preveda con probabilità $P$ è un’[entropia incrociata](../informazione/#costo-risparmiare), $H(\pi) + D(\pi \,\|\, P)$. Per una previsione di 1/8 si ha
 
-<div class="sheet"><table><thead><tr><th scope="col">Stufa</th><th scope="col">Mattine umide</th><th scope="col">Entropia</th><th scope="col">Distanza</th><th scope="col">Somma</th></tr></thead><tbody><tr><th scope="row">Spenta</th><td>1/2</td><td>1</td><td>0,596</td><td>1,596</td></tr><tr><th scope="row">4 volte su 7</th><td>1/5</td><td>0,722</td><td>0,032</td><td>0,754</td></tr><tr><th scope="row">Sempre</th><td>1/8</td><td>0,544</td><td>0</td><td>0,544</td></tr></tbody></table></div>
+<div class="sheet"><table><thead><tr><th scope="col">Stufa</th><th scope="col">Mattine umide</th><th scope="col">Entropia</th><th scope="col">Distanza</th><th scope="col">Somma</th></tr></thead><tbody><tr><th scope="row">Spenta</th><td>1/2</td><td>1</td><td>0,596</td><td>1,596</td></tr><tr><th scope="row">Una volta su due</th><td>1/5</td><td>0,722</td><td>0,032</td><td>0,754</td></tr><tr><th scope="row">Sempre</th><td>1/8</td><td>0,544</td><td>0</td><td>0,544</td></tr></tbody></table></div>
 
 :::esempio{#quiete-paga} Una quiete che si paga
 Le letture della guardiana hanno meno entropia di quelle di una stanza abbandonata. Il secondo principio non è violato, perché la legna bruciata cede calore all’esterno, e l’entropia prodotta fuori compensa largamente quella che manca dentro. Un sistema del genere vive di uno scambio continuo, lontano dall’equilibrio, e il giorno in cui la legna finisce torna a metà mattine umide.
@@ -156,7 +156,7 @@ La costante non conta quando si confrontano strade con lo stesso numero di tappe
 
 Le scale di utilità dell’economia hanno un’unità arbitraria. Qui l’unità è il bit, la stessa dell’informazione, e ciò rende possibile sommare le due quantità. L’arbitrio non scompare. Si trasferisce nella scelta delle probabilità, poiché raddoppiare tutte le preferenze equivale a dimezzare il peso dell’informazione.
 
-Nell’articolo del 2016 la strada non è scelta con certezza. Se $V(a)$ è il valore di una strada, la sua probabilità è proporzionale a $2^{V(a)}$, secondo la forma della [softmax](../transformer/#variazionale) ([Friston e altri, § 2]({{fonte:friston2016}})). Con i valori 4, 1 e 1 della prossima sezione il registro verrebbe scelto otto volte su dieci. Nel racconto la messaggera prende sempre la strada migliore, che è il caso limite in cui tutti i valori siano moltiplicati per un numero molto grande.
+Nell’articolo del 2016 la strada non è scelta con certezza. Nel nostro esempio, con strade equiprobabili in partenza e precisione unitaria, si può assegnare alla strada di valore $V(a)$ una probabilità proporzionale a $2^{V(a)}$, secondo la forma della [softmax](../transformer/#variazionale) ([Friston e altri, § 2]({{fonte:friston2016}})). Con i valori 4, 1 e 1 della prossima sezione il registro verrebbe scelto otto volte su dieci. Nel racconto la messaggera prende sempre la strada migliore, che è il caso limite in cui tutti i valori siano moltiplicati per un numero molto grande.
 
 # indizio
 
@@ -192,7 +192,7 @@ Valga $c > 0$ bit una pagina copiata, $-c$ una tappa perduta e zero la casa del 
 Andando a levante le due tappe sono entrambe buone o entrambe perdute, e in media rendono $2c (2b - 1)$. Il registro assicura una pagina alla seconda tappa e rende $c$. Le due strade insegnano entrambe $H_2(b)$, che si toglie dai due lati. Resta $2 (2b - 1) < 1$.
 :::
 
-Con $b = 1/2$ e $c = 3$ il registro vale 4 e il levante 1. L’informazione è scomparsa dal confronto. In questo problema una messaggera indifferente ai bit, purché valuti la giornata intera, si comporta allo stesso modo.
+Sul confine $b=3/4$ il registro e il levante sono alla pari. Se il deposito più probabile è quello di ponente, il medesimo conto si fa con $1-b$. Il registro è dunque fra le scelte migliori per $1/4 \le b \le 3/4$. Con $b = 1/2$ e $c = 3$ il registro vale 4 e il levante 1. L’informazione è scomparsa dal confronto. In questo problema una messaggera indifferente ai bit, purché valuti la giornata intera, si comporta allo stesso modo.
 
 :::teorema{#piani-decisi-partenza} I piani decisi alla partenza
 Il miglior piano che scelga la seconda tappa dopo aver letto la notizia rende, in preferenze attese, almeno quanto la migliore sequenza fissata in anticipo.
@@ -230,7 +230,7 @@ Con $b = 1/2$, un almanacco che riveli uno fra $N$ casi ugualmente probabili ed 
 Dopo l’almanacco la messaggera entra in un deposito alla cieca. Impara in tutto $\log_2 N + 1$ bit e la sua preferenza media è zero. Con il registro impara un bit e copia una pagina, e il valore è $1 + c$.
 :::
 
-Per trenta giorni e $c = 3$ i valori sono 5,907 e 4. Chi guardi alla sola preferenza confronta 0 con $c$, e sceglie il registro per ogni $c > 0$. Le due regole concordano quando l’unica notizia disponibile serve alla scelta, e divergono appena se ne offra una estranea.
+Per trenta giorni e $c = 3$ i valori sono 5,907 e 4. Chi guardi alla sola preferenza confronta 0 con $c$, e sceglie il registro per ogni $c > 0$. La presenza di una notizia estranea basta a separare le due regole soltanto se quella notizia vale più della pagina. A parità di valore la messaggera curiosa è indifferente.
 
 Per una domanda già posta la regola giusta è la seconda. Il valore di un documento si misura dal [costo che permette di evitare](../assistente/#valore-informazione), ed è zero se nessun suo contenuto cambierebbe la decisione ([MacKay, § 36.1]({{fonte:mackay}})). La prima regola ha una giustificazione diversa, che riguarda le domande future. Chi non sa quali decisioni lo attendano può attribuire ai bit un prezzo, come si tiene una riserva senza conoscerne l’impiego. Il prezzo è un’ipotesi sul futuro, e nessun teorema lo determina.
 
@@ -251,24 +251,24 @@ Con $h = 1$ è la [regola di successione](../inferenza/#regola-successione), che
 :::
 
 :::teorema{#tre-mattine-viaggio} Tre mattine per un viaggio
-Dopo $n$ mattine a levante il registro torna a convenire quando i nastri trovati a ponente sono almeno $(n - 2h)/3$.
+Dopo $n$ mattine a levante, se i nastri passano a ponente e a parità si sceglie il registro, il numero di viaggi a vuoto prima del ritorno al registro è $\max(0,\lceil(n-2h)/3\rceil)$.
 :::
 
 :::dimostrazione
-Il registro conviene quando la (@fiducia) non supera 3/4. Si ha allora $4 (h + n) \le 3 (2h + n + k)$, da cui $k \ge (n - 2h)/3$.
+Al primo ritorno al registro la fiducia nel levante deve scendere a 3/4 o meno. Per la (@fiducia) ciò avviene quando $4(h+n) \le 3(2h+n+k)$, ossia $k \ge (n-2h)/3$. Il primo intero non negativo che soddisfa la disuguaglianza non supera $n$, e dunque a quel punto la fiducia nel levante è ancora almeno 1/2.
 :::
 
 Con $h = 8$ e $n = 32$ si trova $k \ge 5{,}33$, e i viaggi a vuoto sono sei. Il ritardo cresce in proporzione alla durata dell’esperienza, e dopo cento anni di nastri a levante servirebbero decenni di smentite. Il difetto non sta nel calcolo. Il modello suppone che la probabilità sia sempre la stessa, e sotto questa ipotesi ogni osservazione, vecchia o recente, ha lo stesso valore.
 
 :::teorema{#dimenticare} Una memoria che si accorcia
-Si moltiplichino ogni sera i conteggi per $\lambda < 1$ prima di aggiungere quello del giorno. Dopo una serie lunghissima di mattine a levante bastano $\ln (4/3)/\ln (1/\lambda)$ nastri a ponente perché il registro torni a convenire. Se la frequenza vera è costante, la stima oscilla come quella ricavata da $(1 + \lambda)/(1 - \lambda)$ osservazioni.
+Si moltiplichino ogni sera i conteggi per $0 < \lambda < 1$ prima di aggiungere quello del giorno. Dopo una serie a levante portata a regime, la fiducia nel levante scende a 3/4 o meno dopo $\lceil\ln (4/3)/\ln(1/\lambda)\rceil$ nastri a ponente. Per osservazioni indipendenti a probabilità costante la varianza a regime è quella della media di $(1+\lambda)/(1-\lambda)$ osservazioni.
 :::
 
 :::dimostrazione
-A regime il conteggio del levante è $1 + \lambda + \lambda^2 + \cdots = 1/(1 - \lambda)$. Dopo $k$ mattine contrarie è moltiplicato per $\lambda^k$, mentre la somma dei due conteggi resta la stessa. La fiducia è $\lambda^k$, e si chiede che non superi 3/4. Per la seconda parte, la stima è una media con pesi $(1 - \lambda) \lambda^i$, la cui somma è uno. La varianza di una media di $m$ osservazioni è quella di una sola divisa per $m$, e qui il divisore è il reciproco della somma dei quadrati dei pesi, $(1 - \lambda)^2/(1 - \lambda^2) = (1 - \lambda)/(1 + \lambda)$.
+A regime il conteggio del levante è $1+\lambda+\lambda^2+\cdots=1/(1-\lambda)$. Dopo $k$ mattine contrarie è moltiplicato per $\lambda^k$, mentre la somma dei due conteggi resta la stessa. La fiducia è $\lambda^k$, e si chiede che non superi 3/4. Per la seconda parte la stima è una media con pesi $(1-\lambda)\lambda^i$. Per l’indipendenza, la varianza di una singola osservazione va moltiplicata per la somma dei quadrati dei pesi, $(1-\lambda)^2/(1-\lambda^2)=(1-\lambda)/(1+\lambda)$. Il reciproco di questo fattore dà il numero equivalente di osservazioni.
 :::
 
-Con $\lambda = 0{,}9$ bastano tre viaggi, comunque lunga sia stata l’abitudine. Il prezzo è una stima mai più precisa di quella che darebbero 19 mattine. Una terza possibilità consiste nel dichiarare nel modello che il deposito può cambiare, con una probabilità da stimare. Si ottiene una [catena di Markov nascosta](../catena/#def-catena-nascosta), nella quale quanto dimenticare non è deciso in anticipo.
+Con $\lambda = 0{,}9$ bastano tre viaggi, comunque lunga sia stata l’abitudine. Il prezzo è una varianza a regime pari a quella di una media su 19 mattine. Per $\lambda<1/4$ basta invece una sola smentita per passare direttamente al ponente senza tornare al registro. Una terza possibilità consiste nel dichiarare nel modello che il deposito può cambiare, con una probabilità da stimare. Si ottiene una [catena di Markov nascosta](../catena/#def-catena-nascosta), nella quale quanto dimenticare non è deciso in anticipo.
 
 ### Quanto insegna ancora una mattina
 
@@ -289,11 +289,11 @@ La prima mattina insegna 0,044 bit sul modo in cui i nastri sono distribuiti, la
 ### Una teoria che descrive ogni condotta
 
 :::teorema{#ogni-condotta} Ogni condotta è ottima per qualche preferenza
-Per qualunque regola che a ogni storia passata assegni un’azione esistono preferenze per le quali essa è la migliore.
+In un problema con un numero finito di stati, azioni, osservazioni e tappe, si ammetta che le preferenze riguardino l’intera storia, comprese le azioni. Per ogni regola deterministica che assegni un’azione a ogni storia passata esistono preferenze che la rendono ottima fra le regole deterministiche.
 :::
 
 :::dimostrazione
-Si comprendano fra le osservazioni anche le azioni compiute. Si attribuisca valore zero alle storie nelle quali tutte le azioni sono quelle prescritte dalla regola, e $-K$ alle altre. Si chiami $I$ la massima informazione che si può acquistare in tutta la giornata. Chi si discosti dalla regola con probabilità $\varepsilon$ può imparare di più soltanto dopo essersene discostato, e guadagna al più $\varepsilon I$, mentre perde $\varepsilon K$. Se $K > I$ nessun’altra strada ha un valore maggiore.
+Si attribuisca valore zero alle storie che seguono la regola e $-K$ alle altre. Una regola che non se ne discosta mai con probabilità positiva produce la stessa legge delle storie. Fra le altre regole, in numero finito, sia $p>0$ la più piccola probabilità di discostarsi almeno una volta. Si chiami $I$ la massima informazione acquistabile nell’intera giornata. Il guadagno d’informazione rispetto alla regola prescritta non supera $I$, mentre la perdita media di preferenza è almeno $pK$. Basta scegliere $K>I/p$. Se nessuna regola si discosta con probabilità positiva, tutte si equivalgono.
 :::
 
 È una versione elementare del teorema richiamato in [Friston e altri (§ 6)]({{fonte:friston2016}}). Per il copista basta molto meno. Se una tappa in casa vale $v$ bit, restarvi tutta la giornata ne vale $2v$, il registro 4, e la sua condotta è ottima quando $v > 2$.

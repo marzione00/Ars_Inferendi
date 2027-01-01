@@ -21,10 +21,10 @@ $$\gamma_k = \sigma^2 \sum_{j \ge 0} \psi_j\, \psi_{j+k}.$$ {#covarianze-lineari
 :::
 
 :::dimostrazione
-In the product $x_t\, x_{t+k}$ there appear terms $\psi_i \psi_j\, e_{t-i}\, e_{t+k-j}$. Their mean is zero when the two shocks are different, and is $\sigma^2 \psi_i \psi_j$ when they coincide, that is, for $j = i + k$. The sum converges because each product does not exceed half the sum of the squares, and does not depend on $t$.
+In the product $x_t\, x_{t+k}$ there appear terms $\psi_i \psi_j\, e_{t-i}\, e_{t+k-j}$. Their mean is zero when the two shocks have different time indices, and is $\sigma^2 \psi_i \psi_j$ when they coincide, that is, for $j = i + k$. The sum converges because the absolute value of each product does not exceed half the sum of the squares, and does not depend on $t$.
 :::
 
-The weights $\psi_j$ are called the impulse response, and say what remains of a unit blow after $j$ instants. All the models of the chapter are distinguished by the way in which these weights decrease: exponentially for the valve, until they break off for the delay, as a power for long memory, not at all in the jammed cistern. An error of reading adds to the series a second white noise, which increases $\gamma_0$ and leaves the other covariances unaltered.
+The weights $\psi_j$ are called the impulse response, and say what remains of a unit blow after $j$ instants. For the valve these weights decay exponentially, for the delay they break off and for long memory they fall as a power. In the jammed cistern all the weights remain equal to one and the sum of squares diverges. If the reading error is white noise independent of the series, it increases $\gamma_0$ and leaves the other covariances unaltered.
 
 # cisterna
 
@@ -37,11 +37,11 @@ $$\gamma_0 = \frac{\sigma^2}{1 - \varphi^2}, \quad \rho_k = \varphi^k.$$ {#ar-un
 :::
 
 :::dimostrazione
-Substituting the rule into itself $k$ times we have $x_t = \varphi^k x_{t-k} + \sum_{j<k} \varphi^j e_{t-j}$. If the variance of $x_{t-k}$ is bounded, the first term tends to zero and the series indicated remains. The weights are $\psi_j = \varphi^j$, and (@covarianze-lineari) gives $\gamma_k = \sigma^2 \varphi^k \sum_j \varphi^{2j}$, which is (@ar-uno).
+Substituting the rule into itself $k$ times we have $x_t = \varphi^k x_{t-k} + \sum_{j<k} \varphi^j e_{t-j}$. If the series is stationary the second moment of $x_{t-k}$ is constant, the first term tends to zero in mean square and the stated series remains. The weights are $\psi_j = \varphi^j$, and (@covarianze-lineari) gives $\gamma_k = \sigma^2 \varphi^k \sum_j \varphi^{2j}$, which is (@ar-uno).
 :::
 
 :::esempio{#divisore-1-5625} Where 1.5625 comes from
-For the variance $v$ a shorter argument is enough. Yesterday’s deviation and today’s withdrawals are independent, and the variances add up. If the series has been going on for some time $v$ no longer changes, hence $v = 0.36\, v + 1$ and $v = 1/0.64 = 1.5625$.
+For the variance $v$ a shorter argument is enough. Yesterday’s deviation and the disturbance due to today’s withdrawals are independent, and their variances add. In the steady state $v$ is constant, hence $v = 0.36\, v + 1$ and $v = 1/0.64 = 1.5625$.
 :::
 
 ### What the past is worth
@@ -49,7 +49,7 @@ For the variance $v$ a shorter argument is enough. Yesterday’s deviation and t
 If the shocks are Gaussian, the mean cost of a measurement with a prediction error of variance $s^2$, written with a fixed precision, is $\frac{1}{2} \log_2 (2\pi e\, s^2)$ plus a constant that depends on the precision alone. The differences between two ways of predicting therefore depend only on the ratio of the variances.
 
 :::proposizione{#valore-ieri} The information of yesterday
-For a first-order Gaussian autoregression
+For a stationary first-order Gaussian autoregression with positive variance
 
 $$I(x_t; x_{t-1}) = \frac{1}{2} \log_2 \frac{1}{1 - \varphi^2}, \quad I(x_t; x_{t-2}, x_{t-3}, \ldots ∣ x_{t-1}) = 0.$$ {#risparmio-ieri}
 :::
@@ -58,9 +58,9 @@ $$I(x_t; x_{t-1}) = \frac{1}{2} \log_2 \frac{1}{1 - \varphi^2}, \quad I(x_t; x_{
 Without the past the variance is $\sigma^2/(1 - \varphi^2)$, with yesterday’s measurement it is $\sigma^2$, and half the logarithm of the ratio is the first formula. Given $x_{t-1}$, the value $x_t$ is $\varphi x_{t-1}$ plus a shock independent of all that precedes, and the earlier measurements do not alter its distribution.
 :::
 
-For $\varphi = 0.6$ the saving is $\log_2 1.25 \approx 0.322$ bits. The second of (@risparmio-ieri) is the Markov property. The correlation between today and the day before yesterday is 0.36 and is not zero, but it vanishes when yesterday’s level is fixed. A correlation signals a dependence and does not say through which passages it is transmitted.
+For $\varphi = 0.6$ the saving is $\log_2 1.25 \approx 0.322$ bits. The second of (@risparmio-ieri) is the Markov property. The correlation between today and the day before yesterday is 0.36 but vanishes when yesterday’s level is fixed. A correlation signals a dependence and does not say through which passages it is transmitted.
 
-For any Gaussian series the saving allowed by the entire past is $\frac{1}{2} \log_2 (\gamma_0/s^2)$, where $s^2$ is the smallest variance of the one-step prediction error. [Polyanskiy and Wu (§ 6.7)]({{fonte:polyanskiyWu}}) show how to derive this variance from the covariances alone, by a theorem of Szegő on the determinant of their matrices.
+For a stationary Gaussian series the saving allowed by the entire past is $\frac{1}{2} \log_2 (\gamma_0/s^2)$, where $s^2$ is the smallest variance of the one-step prediction error. [Polyanskiy and Wu (§ 6.7)]({{fonte:polyanskiyWu}}) show how to derive this variance from the covariances alone, by a theorem of Szegő on the determinant of their matrices.
 
 # registro
 
@@ -71,7 +71,7 @@ For $x_t = e_t + \theta\, e_{t-1}$ we have $\gamma_0 = \sigma^2 (1 + \theta^2)$ 
 
 $$\rho_1 = \frac{\theta}{1 + \theta^2}, \quad \rho_k = 0 \text{ for } k > 1.$$ {#ma-uno}
 
-The correlation $\rho_1$ does not exceed 1/2 in absolute value, and is the same for $\theta$ and for $1/\theta$.
+The correlation $\rho_1$ does not exceed 1/2 in absolute value, and for $\theta \ne 0$ it is the same for $\theta$ and for $1/\theta$.
 :::
 
 :::dimostrazione
@@ -81,7 +81,7 @@ In (@covarianze-lineari) the only non-zero weights are $\psi_0 = 1$ and $\psi_1 
 The limitation has a practical use. A correlation of 0.6 at one day excludes that the series is a first-order moving average, whatever the weight. The register of the withdrawals, with $\theta = 0.5$, has $\rho_1 = 0.4$, and a moving average with $\theta = 2$ would have the same correlogram.
 
 :::proposizione{#ritrovare-prelievi} Recovering the shocks
-If $|\theta| < 1$ the shocks are derived from the past measurements,
+If $|\theta| < 1$ the shocks can be recovered from current and past measurements,
 
 $$e_t = \sum_{j \ge 0} (-\theta)^j\, x_{t-j}.$$ {#inversione}
 :::
@@ -90,7 +90,7 @@ $$e_t = \sum_{j \ge 0} (-\theta)^j\, x_{t-j}.$$ {#inversione}
 From the definition $e_t = x_t - \theta e_{t-1}$. Iterating $k$ times one obtains the first $k$ terms of (@inversione) and a remainder $(-\theta)^k e_{t-k}$, which tends to zero.
 :::
 
-For the register the weights are 1, $-0.5$, 0.25, $-0.125$, and a register begun late is enough. With $\theta = 2$ they would be 1, $-2$, 4, $-8$, and any initial ignorance would grow without limit. For this reason, of the two forms with the same correlogram one chooses that with $|\theta| < 1$, which is called invertible. The formula (@inversione) shows moreover that a moving average is equivalent to an autoregression with infinitely many terms, just as (@ar-uno) comes from a moving average with infinitely many terms. A model that brings the two forms together describes with few weights what either of them, alone, would describe with many.
+For the register the weights are 1, $-0.5$, 0.25, $-0.125$, and a register begun late is enough. With $\theta = 2$ they would be 1, $-2$, 4, $-8$, and any initial ignorance would grow without limit. For this reason, of the two forms with the same correlogram one chooses that with $|\theta| < 1$, which is called invertible. The formula (@inversione) shows moreover that an invertible moving average is equivalent to an autoregression with infinitely many terms, just as (@ar-uno) comes from a moving average with infinitely many terms. A model that brings the two forms together describes with few weights what either of them, alone, would describe with many.
 
 # bloccata
 
@@ -108,7 +108,7 @@ $$\frac{n^2 - 1}{6 n}\, \sigma^2.$$ {#varianza-finestra}
 The variance of $n$ numbers with respect to their mean is $\frac{1}{2 n^2} \sum_{s,t} (x_s - x_t)^2$. The mean value of $(x_s - x_t)^2$ is $|s - t|\, \sigma^2$, because between the two instants as many independent shocks are added. The sum of $|s - t|$ over all the pairs is $n(n^2 - 1)/3$.
 :::
 
-The apparent variance thus grows with the duration, and for one hundred days it is 16.665. From this arises the danger of correlations between levels. When two independent walks are compared one divides a covariance that grows with $n$ by two typical deviations whose product grows in the same way. The ratio keeps the same dispersion at every duration, and a longer register does not bring it closer to zero.
+The apparent variance thus grows with the duration, and for one hundred days it is 16.665. From this arises the danger of correlations between levels. For two independent walks the sample covariance has mean zero, but its fluctuations grow with $n$ at the same rate as the product of the two standard deviations. The correlation can therefore remain far from zero even over a very long record.
 
 ### The integrated model
 
@@ -118,10 +118,10 @@ Let $B$ be the operator that replaces a measurement with the preceding one, $B x
 $$&(1 - \varphi_1 B - \ldots - \varphi_p B^p)\, (1 - B)^d\, x_t \\ &\quad = (1 + \theta_1 B + \ldots + \theta_q B^q)\, e_t.$$ {#arima}
 :::
 
-The factor $(1 - B)^d$ subtracts the preceding measurement $d$ times and makes the series stationary, the others describe what is left. Differencing eliminates a level that wanders. When it is applied without need, it adds a disturbance.
+The factor $(1 - B)^d$ applies the differencing operation $d$ times in succession. The resulting series is assumed stationary, and the other factors describe its dependence. Differencing eliminates a level that wanders. When it is applied without need, it adds a disturbance.
 
 :::teorema{#costa-differenza-troppo} The price of a difference
-Let a first-order autoregression with $0 \le \varphi < 1$ be predicted. Whoever always uses the mean spends, compared with whoever knows the model, $\frac{1}{2} \log_2 \frac{1}{1 - \varphi^2}$ bits more per measurement. Whoever always uses the preceding measurement spends
+Consider a stationary first-order Gaussian autoregression with $0 \le \varphi < 1$. Each predictor uses the actual variance of its own error. Whoever always uses the mean spends, compared with whoever knows the model, $\frac{1}{2} \log_2 \frac{1}{1 - \varphi^2}$ bits more per measurement. Whoever always uses the preceding measurement spends
 
 $$\frac{1}{2} \log_2 \frac{2}{1 + \varphi}$$ {#spesa-differenza}
 
@@ -134,7 +134,7 @@ In the first case the error has variance $\gamma_0 = \sigma^2/(1 - \varphi^2)$. 
 
 <div class="sheet"><table><thead><tr><th scope="col">Cistern</th><th scope="col">With the mean</th><th scope="col">With the difference</th></tr></thead><tbody><tr><th scope="row">Prompt, φ = 0.2</th><td>0.029</td><td>0.368</td></tr><tr><th scope="row">Slow, φ = 0.6</th><td>0.322</td><td>0.161</td></tr><tr><th scope="row">Jammed, one hundred days</th><td>2.029</td><td>0</td></tr></tbody></table></div>
 
-The last row uses (@varianza-finestra) with $n = 100$. The first expense grows without limit when $\varphi$ approaches one, the expense (@spesa-differenza) never exceeds half a bit. In case of doubt differencing is the less costly error, and the correlogram of the residuals, which for one difference too many shows a negative correlation at one step, allows it to be noticed. For $\varphi = 0$ that correlation is $-1/2$, as in (@ma-uno) with $\theta = -1$.
+The theorem does not apply to the jammed cistern. For comparison the last row replaces the stationary variance by the expected apparent variance over a hundred days from (@varianza-finestra). As $\varphi$ approaches one the first expense grows without limit, while (@spesa-differenza) never exceeds half a bit. Here one difference too many shows up as a negative one-step correlation of the residuals. For $\varphi = 0$ that correlation is $-1/2$, as in (@ma-uno) with $\theta = -1$.
 
 # ordine
 
@@ -143,7 +143,7 @@ The last row uses (@varianza-finestra) with $n = 100$. The first expense grows w
 An autoregression with $p$ terms has correlations that are derived from the weights without passing through the impulse response.
 
 :::proposizione{#equazioni-yule} Yule–Walker equations
-If $x_t = \varphi_1 x_{t-1} + \ldots + \varphi_p x_{t-p} + e_t$ is stationary, for every $k \ge 1$
+If $x_t = \varphi_1 x_{t-1} + \ldots + \varphi_p x_{t-p} + e_t$ is stationary with positive variance and $e_t$ is independent of the earlier measurements, for every $k \ge 1$
 
 $$\rho_k = \varphi_1 \rho_{k-1} + \ldots + \varphi_p \rho_{k-p}, \quad \rho_{-j} = \rho_j.$$ {#yule-walker}
 :::
@@ -171,7 +171,7 @@ For the sunspots the factor is 0.806 and the period $2\pi/\omega$ is 10.57 years
 When a term is added the error on the data used for the estimate cannot increase. The criterion of the shortest description requires that the weights be paid for as well, and the price is derived from the precision with which it is convenient to write them ([MacKay, § 28.3]({{fonte:mackay}})).
 
 :::proposizione{#prezzo-peso} The price of a weight
-Near the best value let the expense for the data increase by $n h (w - \hat{w})^2/(2 \ln 2)$ bits, where $n$ is the number of the measurements. If $w$ is rounded to steps of width $\delta$, the overall expense is smallest for $\delta = \sqrt{12/(n h)}$, and the part that grows with $n$ is $\frac{1}{2} \log_2 n$.
+Near the best value let the expense for the data increase by $n h (w - \hat{w})^2/(2 \ln 2)$ bits, where $n$ is the number of the measurements. Assume $h > 0$ constant and the rounding error uniform over an interval centred on zero. If $w$ is rounded to steps of width $\delta$, the overall expense is smallest for $\delta = \sqrt{12/(n h)}$, and the part that grows with $n$ is $\frac{1}{2} \log_2 n$.
 :::
 
 :::dimostrazione
@@ -182,7 +182,7 @@ For $k$ weights and an error of variance $s_k^2$ the length to be compared is th
 
 $$\frac{n}{2} \log_2 s_k^2 + \frac{k}{2} \log_2 n,$$ {#lunghezza-ordine}
 
-which up to a factor is the criterion called BIC ([Murphy I, § 5.2.5.1]({{fonte:murphy1}})). With Yule’s 176 years every weight costs 3.73 bits. The second term amply repays its own price, the third does not. The criterion estimates how much the model would save on other data of the same nature. If the nature changes, as the Sun did in the twentieth century, the trial on the following years may give a different verdict.
+which up to a factor is the criterion called BIC ([Murphy I, § 5.2.5.1]({{fonte:murphy1}})). Of the 176 years in Yule’s record, 171 enter the comparison, since the first five supply the lags. Each weight therefore costs ½ log₂ 171 ≈ 3.71 bits. The second term amply repays its price, the third does not. The criterion compares descriptions of the record. A trial on later years may give a different verdict.
 
 :::definizione{#conto-stagioni} Seasonal difference
 When the strongest link is with the same period of the preceding cycle, one subtracts the measurement a whole cycle away, $(1 - B^S)\, x_t = x_t - x_{t-S}$, with $S = 12$ for monthly data. The seasonal ARIMA model multiplies the ordinary factors of (@arima) by analogous factors in the variable $B^S$.
@@ -197,7 +197,7 @@ An alternative way, preferred by [Murphy II (§ 29.12)]({{fonte:murphy2}}), cons
 A reservoir accumulates, and its capacity depends on the sums of the flows. The theorem that follows establishes how widely the sums of a series with short memory may be dispersed.
 
 :::teorema{#somme-memoria-breve} Sums of a series with short memory
-If $\sum_k |\gamma_k|$ is finite and $S_n = x_1 + \ldots + x_n$, then
+For a stationary series, if $\sum_k |\gamma_k|$ is finite and $S_n = x_1 + \ldots + x_n$, then
 
 $$\frac{\Var S_n}{n} \to \gamma_0 + 2 \sum_{k \ge 1} \gamma_k.$$ {#varianza-lunga}
 :::
@@ -206,9 +206,9 @@ $$\frac{\Var S_n}{n} \to \gamma_0 + 2 \sum_{k \ge 1} \gamma_k.$$ {#varianza-lung
 In the variance of $S_n$ the covariance $\gamma_k$ appears for $n - |k|$ ordered pairs, hence $\Var S_n / n = \sum_{|k|<n} (1 - |k|/n)\, \gamma_k$. Every term tends to $\gamma_k$ and does not exceed it in absolute value. Since the sum of the bounds is finite, the limit can be carried out term by term.
 :::
 
-The dispersion of the sums therefore grows as $\sqrt{n}$, the same power as for independent measurements, and memory changes only its coefficient. For the first-order autoregression the limit is $\gamma_0 (1 + \varphi)/(1 - \varphi)$. With $\varphi = 0.6$ the factor is 4, and the mean of one hundred measurements has the precision of that of twenty-five independent measurements. A reservoir fed by such a series would have to be larger, and the exponent observed over long periods would remain 0.5.
+If the limit is positive, the standard deviation of the sums therefore grows as $\sqrt{n}$, the same power as for independent measurements. A zero limit implies slower growth. For the first-order autoregression the limit is $\gamma_0 (1 + \varphi)/(1 - \varphi)$. With $\varphi = 0.6$ the factor is 4, and the mean of one hundred measurements has about the precision of that of twenty-five independent measurements. A reservoir fed by such a series would have to be larger, and the exponent observed over long periods would remain 0.5.
 
-Hurst’s rule with exponent 0.72 requires that the hypothesis of (@varianza-lunga) be false, that is, that the correlations decrease so slowly as to have an infinite sum. If $\gamma_k$ is proportional to $k^{-\beta}$ with $0 < \beta < 1$, the sum of the first $n$ terms grows as $n^{1 - \beta}$ and the variance of $S_n$ as $n^{2 - \beta}$. The typical deviation of the sum then grows as $n^{H}$ with $H = 1 - \beta/2$, which is greater than one half. This is the precise meaning of long memory.
+For the standard deviation of the sums to grow with exponent 0.72 in the long run, the covariances cannot be absolutely summable, by (@varianza-lunga). The exponent measured by Hurst on finite records does not by itself establish this. If $\gamma_k$ is proportional to $k^{-\beta}$ with $0 < \beta < 1$, the sum of the first $n$ terms grows as $n^{1 - \beta}$ and the variance of $S_n$ as $n^{2 - \beta}$. The typical deviation of the sum then grows as $n^{H}$ with $H = 1 - \beta/2$, which is greater than one half. This is the precise meaning of long memory.
 
 # frazione
 
@@ -229,7 +229,7 @@ The binomial coefficient is $w_k = (-1)^k \binom{d}{k}$, and the ratio between t
 With $d = 1$ the weight $w_1$ is $-1$ and all the following ones are zero. With $d = 0.4$ the weights are 1, $-0.4$, $-0.12$, $-0.064$, and never come to an end.
 
 :::teorema{#memoria-lunga} Long memory
-For $0 < d < 1/2$ the series $x_t = (1 - B)^{-d} e_t$ is stationary, the weights $\psi_k$ decrease as $k^{d-1}$ and the correlations as $k^{2d-1}$. For $d \ge 1/2$ its variance is infinite.
+For $0 < d < 1/2$ the series $x_t = (1 - B)^{-d} e_t$ is stationary, the weights $\psi_k$ decrease as $k^{d-1}$ and the correlations as $k^{2d-1}$. For $d \ge 1/2$ the sum of squared weights diverges and this construction yields no stationary series of finite variance.
 :::
 
 :::dimostrazione
@@ -239,7 +239,7 @@ From (@pesi-frazionari), with $-d$ in place of $d$, $\ln \psi_k = \sum_{j \le k}
 The exponent $\beta$ of the preceding section is $1 - 2d$, and Hurst’s rule holds with $H = d + 1/2$. For the exact values Hosking found an equally simple formula, $\rho_k = \rho_{k-1}\, (k - 1 + d)/(k - d)$ ([Hosking, 1981]({{fonte:hosking1981}})). With $d = 0.4$ the correlation is 0.667 after one step and 0.267 after one hundred.
 
 :::proposizione{#misure-equivalenti} How many independent measurements
-The mean of $n$ measurements of a stationary series has the variance of the mean of
+For a stationary series of positive variance, if the mean of $n$ measurements has nonzero variance, this equals the variance of the mean of
 
 $$n^{*} = \frac{n}{1 + 2 \sum_{k=1}^{n-1} (1 - k/n)\, \rho_k}$$ {#numero-efficace}
 
@@ -257,7 +257,7 @@ With $d = 0.4$ and $n = 100$ the formula (@numero-efficace) gives 2.7. For large
 ### Prediction several steps ahead
 
 :::teorema{#previsione-passi} Prediction of a linear process
-Let $x_t = \sum_{j \ge 0} \psi_j e_{t-j}$ with independent shocks that can be derived from the past measurements. The prediction of $x_{t+h}$ with the smallest mean square error is $\sum_{j \ge h} \psi_j e_{t+h-j}$, and the variance of its error is
+Let $x_t = \sum_{j \ge 0} \psi_j e_{t-j}$ with independent shocks of mean zero and variance $\sigma^2$ recoverable from the measurements up to and including their own time, and with $\sum_j \psi_j^2$ finite. The prediction of $x_{t+h}$ with the smallest mean square error is $\sum_{j \ge h} \psi_j e_{t+h-j}$, and the variance of its error is
 
 $$s_h^2 = \sigma^2 \sum_{j=0}^{h-1} \psi_j^2.$$ {#errore-passi}
 :::
@@ -291,7 +291,7 @@ With $\varphi = 0.6$ the variance is $1/1.36 \approx 0.735$, the typical error 0
 ### A step that imitates a memory
 
 :::teorema{#gradino-correlazioni} Correlations produced by a change of level
-Let a stationary series of covariances $\gamma_k$ have mean $\mu_1$ for a fraction $p$ of the duration and $\mu_2$ for the rest. If the change is ignored, when the duration is great compared with $k$ the covariance computed at distance $k$ tends to
+To a stationary series of mean zero and covariances $\gamma_k$ add a level $\mu_1$ for a fraction $p$ of the record and $\mu_2$ for the rest. Suppose in each part the time averages of the deviations and of their products at lag $k$ converge to the corresponding population means. Ignoring the change, at fixed $k$ and with increasing duration the sample covariance tends to
 
 $$\gamma_k + p\,(1 - p)\,(\mu_1 - \mu_2)^2.$$ {#covarianza-gradino}
 :::
@@ -300,7 +300,7 @@ $$\gamma_k + p\,(1 - p)\,(\mu_1 - \mu_2)^2.$$ {#covarianza-gradino}
 The overall mean is $p \mu_1 + (1 - p)\mu_2$. The deviation of the first level from it is $(1 - p)(\mu_1 - \mu_2)$, that of the second $-p(\mu_1 - \mu_2)$. Except for the $k$ pairs astride the jump, a negligible part, the two values belong to the same period, and the square of the deviation is added to the covariance. The mean of the two squares is $p(1 - p)^2 + (1 - p)p^2 = p(1 - p)$ times $(\mu_1 - \mu_2)^2$.
 :::
 
-The expression (@covarianza-gradino) does not tend to zero as $k$ grows. A single change produces correlations that seem never to end, and a model with long memory interprets them as such. For the Nile $p = 0.28$, the means are 1,098 and 850, and the step accounts for 44% of the variance. From the correlations of the two separate periods, 0.16, $-0.01$ and $-0.07$, one derives for the whole series 0.53, 0.43 and 0.40. The observed ones are 0.50, 0.38 and 0.33, and the difference is due to the shortness of the register.
+If $\gamma_k$ tends to zero as $k$ grows, the contribution of the step remains in (@covarianza-gradino). A single change produces correlations that seem never to end, and a model with long memory interprets them as such. For the Nile $p = 0.28$, the means are 1,098 and 850, and the step accounts for 44% of the variance. From the correlations of the two separate periods, 0.16, $-0.01$ and $-0.07$, one derives for the whole series 0.53, 0.43 and 0.40. The observed ones are 0.50, 0.38 and 0.33, and the difference is due to the shortness of the register.
 
 :::esempio{#gradino-bit} The step in bits
 The hundred flows cost 918.9 bits to the FARIMA model and 902.9 to whoever knows the step. Both have three numbers, which by (@lunghezza-ordine) cost about 10 bits together, and the step requires the date in addition, $\log_2 99 \approx 6.6$. The totals are 928.9 and 919.5. The step remains the shortest explanation, provided it has been seen.
@@ -312,7 +312,7 @@ Between the level that does not change and the one that changes only once there 
 
 $$y_t = \mu_t + r_t, \quad \mu_t = \mu_{t-1} + u_t,$$ {#livello-locale}
 
-with $r_t$ and $u_t$ independent noises of variances $\sigma_r^2$ and $\sigma_u^2$.
+with $r_t$ and $u_t$ independent white noises of variances $\sigma_r^2$ and $\sigma_u^2$.
 
 :::proposizione{#livello-arima} Covariances of the differences in the local level model
 The variations $y_t - y_{t-1}$ have correlation $-\sigma_r^2/(\sigma_u^2 + 2\sigma_r^2)$ at one step and zero at greater distances, like a first-order moving average. At least one of the two variances must be positive.
@@ -322,6 +322,6 @@ The variations $y_t - y_{t-1}$ have correlation $-\sigma_r^2/(\sigma_u^2 + 2\sig
 From (@livello-locale) we have $y_t - y_{t-1} = u_t + r_t - r_{t-1}$, of variance $\sigma_u^2 + 2\sigma_r^2$. Two consecutive variations have only $r_t$ in common, with opposite signs, and the covariance is $-\sigma_r^2$. At a greater distance they have nothing in common.
 :::
 
-The same series can thus be described by (@arima) of orders 0, 1, 1, which speaks only of measurements, or by a state that nobody observes. The second description says what one would like to know, the level, and asks how to estimate it. The [next chapter](../catena/#lettura) faces the problem when the state takes few values, the [one after](../rotta/#lettura) when it is any number.
+In terms of covariances the same series can thus be described by (@arima) of orders 0, 1, 1, which speaks only of measurements, or by a state that nobody observes. The second description says what one would like to know, the level, and asks how to estimate it. The [next chapter](../catena/#lettura) faces the problem when the state takes few values, the [one after](../rotta/#lettura) when it is any number.
 
 The covariances have told us the form of the moving average. To find its coefficient we shall follow the [shuttle](../rotta/#muth) and watch how the filter adjusts its estimate at each new reading.

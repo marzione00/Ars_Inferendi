@@ -44,8 +44,8 @@
         <p>In 2016 Karl Friston and five colleagues published a study of action and learning. Among its first examples is an owl looking for a field mouse. If it knew where the mouse was, it would only have to fly at it. Since it does not, it does better to climb first and look (<a href="{{fonte:friston2016}}">Friston and others, 2016</a>, § 1).</p>
         {{figura:civetta}}
         <p>By climbing the owl moves away from the mouse. Anyone who counted only the prey would say that this stretch of flight yields nothing. Yet it changes what the owl knows, and on this the next stretch depends.</p>
-        <p>In Mneme the director went back to the delegates’ account. The <a href="../assistente/#letture">calculation in the previous chapter</a> put the value of knowing exactly when it rained at one hour at most. The tape from Vesper-3 told them exactly when the relay tripped. What was that clue worth?</p>
-        <p>There is a theory that answers yes. It is called <strong>active inference</strong>, and it begins from the quantity with which the <a href="../informazione/">first chapter</a> opened, surprise.</p>
+        <p>In Mneme the director went back to the delegates’ account. The <a href="../assistente/#letture">calculation in the previous chapter</a> put the value of knowing exactly when it rained at one hour at most. The tape kept at Vesper-3 told them exactly when the relay tripped. What was that clue worth?</p>
+        <p>One theory tries to put a value both on the owl’s first flight and on the clue in the tape. It is called <strong>active inference</strong>, and it begins from the quantity with which the <a href="../informazione/">first chapter</a> opened, surprise.</p>
         {{trattazione:lettura}}
       </section>
       <section id="umido">
@@ -54,7 +54,7 @@
         <p>One day she found it lit. She expected to see it so one time in two, and the surprise was worth one bit. The rule of Bayes brings the probability of damp to three quarters. If the keeper stops instead at another probability <i>q</i>, out of haste or stubbornness, she pays two costs.</p>
         <div class="formula-box"><div class="eq">F = <button type="button" data-term="Surprise of the observation o, here the lamp being lit. It does not depend on the belief.">−log₂ P(o)</button> + <button type="button" data-term="Distance between the belief adopted, Q, and that of Bayes. It is zero when they coincide.">KL(Q ∥ P(s ∣ o))</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
         {{figura:conca}}
-        <p>The sum F is called <strong>variational free energy</strong>. The distance is never negative, and so F does not fall below the surprise (<a href="{{fonte:parr2022}}">Parr, Pezzulo and Friston, § 2.6</a>). With <i>q</i> equal to one half the keeper pays 1.208 bits, with full certainty 1.415. The same inequality served to <a href="../sintesi/#prezzo">train a code</a>.</p>
+        <p>The sum F is called <strong>variational free energy</strong>. The distance is never negative, and so F does not fall below the surprise (<a href="{{fonte:parr2022}}">Parr, Pezzulo and Friston, § 2.6</a>). The keeper pays 1.208 bits if she sets <i>q</i> to one half and 1.415 if she declares herself certain of damp. The same inequality served to <a href="../sintesi/#prezzo">train a code</a>.</p>
         {{trattazione:umido}}
         <p class="prompt">Look for the belief that costs least. Identify which of the two costs remains.</p>
         <figure class="panel lab" data-lesson="credenza">
@@ -63,7 +63,7 @@
           <figcaption>The slider is the probability the keeper gives to damp. The last step shows the effect of the stove, the same for every belief. <a href="../#credenza">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:credenza}}
-        <p>A change of belief brings the cost down to the surprise. To go lower one must change what is observed. The keeper lit the stove.</p>
+        <p>No change of belief could take even a hundredth of a bit off the surprise of the lit lamp. The keeper had another way of getting a different reading the next morning. She lit the stove.</p>
         {{figura:stufa}}
         <p>Her task was to keep the room dry, and dry she expected to find it seven times out of eight. To read “damp” on the hygrometer cost her 3 bits, to read “dry” 0.193. The stove saved her 2.807. In active inference a preference is a prediction that one holds to. Perceiving corrects the belief, acting corrects the world, and the two movements reduce the same sum (§ 2.5).</p>
         {{trattazione:stufa}}
@@ -72,7 +72,7 @@
         <h2>Between the air and the notebook</h2>
         <p>The keeper seldom went out. Of the air she knew what the hygrometer told her, and over the air she had power only through the stove. Every morning she wrote “damp” or “dry” in a notebook. The director wished to know how much of that air had reached the paper.</p>
         {{figura:parete}}
-        <p>The hygrometer was wrong once in ten, and once in ten the keeper was wrong in copying it. If the air is damp on half the days, the reading reveals 0.531 bits of it and the notebook 0.320. At every transcription something can be lost, and nothing is added.</p>
+        <p>In damp air as in dry, the hygrometer was wrong one time in ten. Independently of this error, the keeper reversed the reading one time in ten when copying it. If the air is damp on half the days, the reading reveals 0.531 bits of it and the notebook 0.320. At every transcription something can be lost, and nothing is added.</p>
         <p>Consider now only the mornings on which the hygrometer showed “damp”. In nine out of ten the notebook records “damp”, whether the air was really so or not. Once the reading is known, the air says nothing more about the notebook, nor the notebook about the air.</p>
         <div class="formula-box"><div class="eq">I(<button type="button" data-term="The external states, here the air of the room.">X</button>; <button type="button" data-term="The internal states, here what the keeper has written in the notebook.">M</button> ∣ <button type="button" data-term="The blanket. The sensory state S is the reading of the hygrometer, the active state A is the stove, lit or unlit.">S, A</button>) = 0</div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
         <p>The hygrometer and the stove form the <strong>Markov blanket</strong> of the keeper. The term comes from the studies of Judea Pearl and denotes the variables that, once known, make everything beyond them superfluous. Active inference distinguishes in it the sensory states, through which the world acts on the observer, and the active states, through which the observer acts on the world. A system able to maintain itself must be in some measure separate from what surrounds it, and the blanket expresses that separation in terms of probability (<a href="{{fonte:parr2022}}">Parr, Pezzulo and Friston, § 3.2</a>).</p>
@@ -88,7 +88,7 @@
       </section>
       <section id="omeostasi">
         <h2>The room that stays dry</h2>
-        <p>A dry room does not remain so by itself. In the depot the damp came in one night in seven, and without a stove it left just as slowly. After some weeks the damp mornings were one half.</p>
+        <p>A dry room does not remain so by itself. In the depot the damp came in one night in seven, and without a stove it left just as slowly. After a few weeks the probability of finding the room damp was close to one half.</p>
         <p>The keeper, who now had an exact hygrometer, lit the stove at every reading of “damp”, and the next morning the room was dry. With this rule the damp mornings fall to one in eight. It is the frequency she expected.</p>
         {{figura:veglia}}
         <p>Let π be the frequency of the readings and P the prediction. The mean surprise of a morning is divided into two parts.</p>
@@ -97,15 +97,15 @@
         {{figura:regimi}}
         <p>To keep within narrow limits what one depends on is called <strong>homeostasis</strong>. For the theory an organism lasts as long as its observations remain among those proper to it, and the most common example is the temperature of the body. The prediction is written in what that organism is, and action confirms it every day (§§ 3.3 and 10.10). When a system preserves by itself an order of this kind, one speaks of <strong>self-organisation</strong>.</p>
         {{trattazione:omeostasi}}
-        <p class="prompt">Compare the stove unlit, lit four times in seven and always lit. Read which of the two parts vanishes.</p>
+        <p class="prompt">Compare three rules for damp mornings. Leave the stove unlit, light it half the time, light it every time. Read which of the two parts vanishes.</p>
         <figure class="panel lab" data-lesson="omeostasi">
           <div class="strip">Damp mornings and dry mornings <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>The damp always comes in one night in seven. What changes is how promptly it is driven out. <a href="../#omeostasi">Open the standalone lab</a></figcaption>
+          <figcaption>When the room is dry, damp enters one night in seven. What changes is how promptly it is driven out. <a href="../#omeostasi">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:omeostasi}}
         <p>Someone proposed bricking up the room. If it stayed dry, the reading would cost just 0.193 bits each morning. The reckoning had left out the keeper. Anyone expecting to find the papers in their places, read them and put them back on the shelves would be surprised every morning by a bricked-up door. This is the <a href="{{fonte:stanza2012}}">dark-room problem</a>. To say how surprising the darkness is, we must know what we expected to see.</p>
-        <p>Whoever lights the stove when the hygrometer shows “damp” corrects. Whoever lights it before the rain prevents, and to do so must weigh readings not yet made. In physiology one then speaks of allostasis. In the port of Nereide-7 that kind of reckoning fell every morning to a messenger.</p>
+        <p>When the keeper lights the stove at a reading of “damp”, she remedies what has happened. If she lights it before the rain she prevents the damp, and to do so must weigh readings she has yet to take. In physiology one then speaks of allostasis. In the port of Nereide-7 that kind of reckoning fell every morning to a messenger.</p>
       </section>
       <section id="depositi">
         <h2>Two depots and a register</h2>
@@ -113,7 +113,7 @@
         {{figura:moli}}
         <p>The day allowed two stages. Whoever entered a depot stayed there until evening, because the boat did not come by again. With the tape at hand one page was copied per stage. In the wrong depot every stage was lost, and had to be accounted for.</p>
         <p>It is the T-shaped maze of the 2016 study. In one of two arms there is food, at the foot of the third a signal shows which. The animal can make two moves, and there is no leaving the arms with the food (§ 4.1). In the article the signal always tells the truth and the food is in its right place 98 times out of 100. Our tapes are never missing.</p>
-        <p>If a preference is a prediction, it can be measured in bits. The messenger expects to copy a page eight times more than a neutral stage, spent in the custodian’s house, and the latter eight times more than a lost stage. The page is therefore worth 3 bits, the custodian’s house zero, the lost stage −3.</p>
+        <p>If a preference is a prediction, it can be measured in bits. In the messenger’s preferences a page copied is eight times as likely as a neutral stage at the custodian’s house, which in turn is eight times as likely as a lost stage. Taking the neutral stage as zero, a page is worth 3 bits and a lost stage −3.</p>
         {{trattazione:depositi}}
       </section>
       <section id="indizio">
@@ -132,7 +132,7 @@
         </figure>
         {{nota:indizio}}
         {{figura:trequarti}}
-        <p>The change comes at three quarters. Below it is better to inquire, above to go. The number is the same as the <a href="../assistente/#soglia">threshold for keeping silent</a>, and the coincidence depends on the costs chosen in the two cases.</p>
+        <p>The change comes at three quarters. As long as neither depot reaches that probability it pays to ask. Once one exceeds it, it pays to go straight there. The number is the same as the <a href="../assistente/#soglia">threshold for keeping silent</a>, and the coincidence depends on the costs chosen in the two cases.</p>
         <p>The clerk noticed what had vanished. The depot and the register teach the same amount, the information cancels out and the preference decides. A messenger without curiosity, provided she thought of the second stage, would have made the same choice every morning. The maze proves that it is useful to inquire. Whether bits are worth anything in themselves it does not say.</p>
       </section>
       <section id="almanacco">
@@ -140,7 +140,7 @@
         <p>To tell the two messengers apart a stage was needed that taught something useless. In the custodian’s house, beside the register, there were a die and an old almanac.</p>
         <p>The die is unpredictable. Its throw has an entropy of 2.585 bits, and of these none is learned, because the outcome depends on nothing that the messenger wishes to know or can know. The uncertainty left about the observation when the state is already known is called <strong>ambiguity</strong>, and in the account of the information it is subtracted.</p>
         {{figura:dado}}
-        <p>The almanac recorded on which of the thirty days of another distant month it had rained at Helion-9. To read it removed log₂ 30 ≈ 4.907 bits of real doubt, which were of no use to the tape of the morning. It cost a stage, as much as the register.</p>
+        <p>The almanac recorded on which of the thirty days of another distant month it had rained at Helion-9. The thirty dates were equally likely and independent of the location of the tape. Reading it removed log₂ 30 ≈ 4.907 bits of real doubt, which did nothing to locate that morning’s tape. It cost a stage, as much as the register.</p>
         {{trattazione:almanacco}}
         <p class="prompt">Let the value of a page grow and observe when the two messengers choose the same stage again.</p>
         <figure class="panel lab" data-lesson="almanacco">
@@ -156,7 +156,7 @@
       <section id="abitudine">
         <h2>The eighteenth morning</h2>
         <p>For many weeks the tapes requested were all to the east, and the messenger took to counting them. She began as if she had already found eight on each side, the same start as in the article, and every evening added one to the count of the right depot. After <i>n</i> mornings her confidence was (8 + <i>n</i>)/(16 + <i>n</i>).</p>
-        <p>After sixteen mornings the count was 24 out of 32, exactly three quarters. On the eighteenth morning she passed the custodian’s house without stopping. In a simulation by Friston and colleagues the animal ceases to consult the signal after about sixteen trials (§ 5.1).</p>
+        <p>After sixteen mornings the count was 24 out of 32, exactly three quarters. At a tie she favoured the register. She therefore consulted it on the seventeenth morning and came away with a count of 25 out of 33. On the eighteenth morning she passed the custodian’s house without stopping. In a simulation by Friston and colleagues the animal ceases to consult the signal after about sixteen trials (§ 5.1).</p>
         {{figura:mattine}}
         <p>On the thirty-third day the tapes were transferred to the west. The messenger went east for six mornings in a row before returning to the register. Meanwhile she had found an empty depot every time, and every time had made a note of it.</p>
         {{trattazione:abitudine}}
@@ -168,12 +168,12 @@
         </figure>
         {{nota:abitudine}}
         {{figura:ritardo}}
-        <p>Every three mornings beyond the sixteenth cost a wasted journey. In the article, where the choice follows richer rules, after thirty-two equal trials the errors are four. The messenger was applying with exactness a count in which the past weighs as much as the present.</p>
+        <p>Each group of three mornings beyond the sixteenth, even an incomplete one, costs a wasted journey. In the article, where the choice follows richer rules, after thirty-two equal trials the errors are four. The messenger was applying with exactness a count in which the past weighs as much as the present.</p>
         <p>In the study there is also a habit of another nature. The animal learns the sequence it has seen itself perform, and ends by repeating it without assessing it. If the food loses value before the habit has formed, the animal changes its way at once. If it loses it afterwards, it goes on as before (§ 5.2). Repeating costs less than deciding, and the saving is paid for on the day when the decision would have been different.</p>
       </section>
       <section id="limiti">
         <h2>The copyist who did not go out</h2>
-        <p>A copyist of the archive received the same errand every morning, and stayed at home. The director accused him of being out of his mind. The clerk tried to describe his preferences. If a stage at home is worth more than two bits to him, staying there for two stages yields more than the register, and his conduct is optimal.</p>
+        <p>A copyist of the archive received the same errand every morning, and stayed at home. The director accused him of being out of his mind. The clerk tried to describe his preferences. He went back to the two equally likely depots and the register, leaving out the almanac. If a stage at home is worth more than two bits to the copyist, staying there for two stages yields more than the register, and his conduct is optimal.</p>
         {{figura:rovescio}}
         <p>The observation is general. For any conduct preferences can be found that make it the best possible, and the authors of the study recall the theorem that establishes this. To the question whether the theory predicts behaviour never yet observed they answer that it probably does not. They draw from this a different use, which consists in describing a person through the preferences that explain his or her choices (§ 6).</p>
         <p>The predictions that can be refuted concern the brain. An outcome a little unpleasant, which nevertheless reduces uncertainty, should provoke a positive response of dopamine. In 2016, as far as the authors knew, nobody had yet verified it.</p>
@@ -184,7 +184,7 @@
         <h2>An entry left blank</h2>
         <p>Surprise at a day of rain was measured in bits. To decide whether to send someone to Vesper-3, the clerk needed a measure in hours.</p>
         {{figura:impieghi}}
-        <p>He reopened the delegates’ account. An ideal recorder would have removed all 4.907 bits of uncertainty. With the relay from Vesper-3, about 4.829 bits remained after reading the tape. Even the likeliest date fell well below the <a href="../assistente/#soglia">threshold for answering</a>. Anyone asked for the date of the rain should still abstain. Anyone checking the recorder had found exactly what they needed.</p>
+        <p>He reopened the delegates’ account. An ideal recorder would have removed all 4.907 bits of uncertainty. With the calibration of the relay at Helion-9, reading the tape 01011 alone left about 4.829 bits. Even after opening the file on the walkway, 4.212 bits remained. Even the likeliest date fell well below the <a href="../assistente/#soglia">threshold for answering</a>. Anyone asked for the date of the rain should still abstain. Anyone checking the recorder had found exactly what they needed.</p>
         <p>The clerk wrote “for a certain answer” and beside it “at most one hour”. On the next line he wrote “for keeping the tape”. Whoever had set it aside could hardly have known what questions would come. The clerk left the amount blank.</p>
         {{trattazione:ritorno}}
       </section>

@@ -26,16 +26,16 @@ export const copy = {
     'Follow the ten days, then choose the tape with signals far apart.',
   ),
   avantiMath: localize(
-    'Dopo un giorno asciutto piove una volta su dieci, dopo uno di pioggia sette su dieci. Il relè scatta nel 30% dei giorni di pioggia e nel 10% di quelli asciutti.',
-    'After a dry day it rains one time in ten, after a day of rain seven in ten. The relay trips on 30% of days of rain and on 10% of dry ones.',
+    'Prima del primo segno la probabilità di pioggia è 1/4. Dopo un giorno asciutto piove una volta su dieci, dopo uno di pioggia sette su dieci. Il relè scatta nel 30% dei giorni di pioggia e nel 10% di quelli asciutti.',
+    'Before the first mark the probability of rain is 1/4. After a dry day it rains one time in ten, after a day of rain seven in ten. The relay trips on 30% of days of rain and on 10% of dry ones.',
   ),
   avantiPrompt: localize(
-    'Questa sera la pioggia ha probabilità 0,3. Quanta ne avrà domani, prima di leggere il relè?',
-    'This evening rain has probability 0.3. How much will it have tomorrow, before the relay is read?',
+    'Questa sera la probabilità di pioggia è 0,3. Quanto varrà domani, prima di leggere il relè?',
+    'This evening the probability of rain is 0.3. What will it be tomorrow, before the relay is read?',
   ),
   avantiExplanation: localize(
     'Si pesano i due passaggi, 0,3 · 0,7 + 0,7 · 0,1 = 0,28. Uno scatto la porterebbe poi a 0,538.',
-    'The two passages are weighed, 0.3 · 0.7 + 0.7 · 0.1 = 0.28. A signal would then bring it to 0.538.',
+    'Weighting the two possible transitions gives 0.3 · 0.7 + 0.7 · 0.1 = 0.28. A signal would then bring it to 0.538.',
   ),
   signal: localize(' · scatto', ' · signal'),
   silence: localize(' · silenzio', ' · silence'),
@@ -96,15 +96,15 @@ export const copy = {
   rainOnDay: localize('Pioggia nel giorno ', 'Rain on day '),
   whatCameLater: localize('Quel che venne dopo', 'What came later'),
   whatCameLaterBody: localize(
-    'I segni successivi sono più probabili partendo da uno dei due stati. Il rapporto dei due fattori è il peso del futuro.',
-    'The later marks are more probable starting from one of the two states. The ratio of the two factors is the weight of the future.',
+    'Il peso del futuro in bit è il logaritmo in base due del rapporto fra il fattore della pioggia e quello dell’asciutto.',
+    'The weight of the future in bits is the base-two logarithm of the ratio of the rain factor to the dry factor.',
   ),
   factorFromFuture: localize('Fattore che viene dal futuro', 'Factor from the future'),
   futureWeighs: localize('Il futuro pesa ', 'The future weighs '),
   joinTheTwo: localize('Unisci i due conti', 'Join the two counts'),
   joinTheTwoBody: localize(
-    'Il prodotto dei due fattori, diviso per la loro somma, usa tutti e dieci i segni.',
-    'The product of the two factors, divided by their sum, uses all ten marks.',
+    'Moltiplica i due fattori per ciascuno stato. Dividendo il prodotto della pioggia per la somma dei due prodotti si usano tutti e dieci i segni.',
+    'Multiply the two factors for each state. Dividing the product for rain by the sum of both products takes all ten marks into account.',
   ),
   allTheDays: localize('Tutti i giorni', 'All the days'),
   allTheDaysBody: localize(
@@ -127,8 +127,8 @@ export const copy = {
     'Compare the first tape with the last. Read how much the two stories cost.',
   ),
   camminoMath: localize(
-    'Ogni passaggio di stato e ogni segno hanno un costo in bit. Per ciascun giorno e ciascuno stato si conserva soltanto l’arrivo che costa meno.',
-    'Every change of state and every mark have a cost in bits. For each day and each state only the cheapest arrival is kept.',
+    'Lo stato iniziale, ogni passaggio e ogni segno hanno un costo in bit. Per ciascun giorno e ciascuno stato si conserva soltanto l’arrivo che costa meno.',
+    'The initial state, each transition and each mark have a cost in bits. For each day and each state only the cheapest arrival is kept.',
   ),
   camminoPrompt: localize(
     'Quante storie bisogna conservare a ogni giorno, con due stati?',
@@ -139,8 +139,8 @@ export const copy = {
     ['Two', 'As many as the days', 'All of them'],
   ),
   camminoExplanation: localize(
-    'Se due storie arrivano allo stesso stato nello stesso giorno, il loro seguito è identico. Quella più cara si può abbandonare.',
-    'If two stories reach the same state on the same day, what follows is identical. The dearer one can be dropped.',
+    'Se due storie arrivano allo stesso stato nello stesso giorno, ogni possibile seguito costa altrettanto per entrambe. Quella più cara si può abbandonare.',
+    'If two stories reach the same state on the same day, any given continuation costs the same for both. The dearer one can be dropped.',
   ),
   costOfEachEnd: localize('Un costo per ogni arrivo', 'A cost for each arrival'),
   costOfEachEndBody: localize(
@@ -184,8 +184,8 @@ export const copy = {
     'Start from 0 and go forward one round at a time. Watch the count in the last step.',
   ),
   regimiMath: localize(
-    'Si parte da due livelli sbagliati, 1.000 e 700. Ogni giro attribuisce gli anni con le probabilità in avanti e a ritroso, poi rifà le medie.',
-    'It starts from two wrong levels, 1,000 and 700. Each round assigns the years with the forward and backward probabilities, then takes the means again.',
+    'Si parte dai livelli 1.000 e 700. Ogni giro pesa gli anni con le probabilità in avanti e a ritroso, poi rifà le medie. Il denominatore conta in media i passaggi che partono da i.',
+    'The levels start at 1,000 and 700. Each round weights the years using the forward and backward probabilities, then recalculates the means. The denominator is the expected number of transitions out of i.',
   ),
   regimiPrompt: localize(
     'Che cosa accade al costo del registro da un giro al successivo?',
@@ -201,7 +201,7 @@ export const copy = {
   ),
   twoLevels: localize('I due livelli', 'The two levels'),
   twoLevelsBody: localize(
-    'La linea spezzata sono le portate annue. Le due orizzontali sono i livelli stimati fino a questo giro.',
+    'La linea spezzata mostra le portate annue. Le due orizzontali sono i livelli stimati fino a questo giro.',
     'The broken line shows the yearly flows. The two horizontal ones are the levels estimated up to this round.',
   ),
   flow: localize('Portata', 'Flow'),
@@ -216,8 +216,8 @@ export const copy = {
   probabilityOfHigh: localize('Probabilità del livello alto', 'Probability of the high level'),
   countTheMoves: localize('Conta i passaggi', 'Count the changes'),
   countTheMovesBody: localize(
-    'I passaggi si contano a frazioni, secondo la loro probabilità. Il ritorno verso l’alto finisce per scomparire.',
-    'The changes are counted in fractions, according to their probability. The return upwards ends by vanishing.',
+    'I passaggi si contano a frazioni, secondo la loro probabilità. La probabilità di tornare al livello alto scende quasi a zero.',
+    'The changes are counted in fractions, according to their probability. The probability of returning to the high level falls almost to zero.',
   ),
   highToLow: localize('Alto → basso', 'High → low'),
   lowToHigh: localize('Basso → alto', 'Low → high'),
@@ -225,7 +225,7 @@ export const copy = {
   typicalSpread: localize('Ampiezza attorno ai livelli ', 'Spread about the levels '),
   payTheBill: localize('Fai il conto', 'Do the count'),
   payTheBillBody: localize(
-    'Il costo delle cento portate scende a ogni giro, prima in fretta e poi quasi più.',
+    'Il costo delle cento portate scende a ogni giro, prima in fretta e poi sempre più lentamente.',
     'The cost of the hundred flows falls at every round, quickly at first and then hardly at all.',
   ),
   costOfRegister: localize('Costo del registro', 'Cost of the register'),

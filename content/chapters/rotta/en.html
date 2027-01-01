@@ -50,7 +50,7 @@
         <p>Every week a shuttle left Mneme to carry the tapes of the archive to the lighthouse. The flight table placed it, at a certain minute, 100 km away, and whoever had compiled it assigned it an uncertainty of 2 km. The antenna measured 103, with a typical error of 1.</p>
         <p>The clerk could have chosen the more precise source. He would have thrown away what the other knew. The <a href="../inferenza/#regola">rule of Bayes</a>, applied to two bells of Gauss, gives a third bell, which falls between the two and nearer the less uncertain.</p>
         <div class="formula-box"><div class="eq">estimate = x + <button type="button" data-term="The gain. The part of the deviation between reading and prediction that one decides to accept.">K</button> (<button type="button" data-term="Innovation. How far the reading y strays from the prediction x.">y − x</button>) &nbsp; &nbsp; K = <button type="button" data-term="Variance of the prediction, the square of its uncertainty. Here 4.">P</button> / (P + <button type="button" data-term="Variance of the reading. Here 1.">R</button>)</div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
-        <p>The fraction K is called the <strong>gain</strong>. It is the part of the discrepancy that is accepted, a number between zero and one, and it is not to be confused with the <a href="../strutture/#guadagno">information gain</a>, which is measured in bits. Here K is 4/5. The estimate is 100 + 0.8 · 3 = 102.4 km, and its variance 0.8, with an uncertainty of 0.894 km. Two imprecise witnesses make one that is better than both. The reading has brought ½ log₂ 5 ≈ 1.161 bits.</p>
+        <p>The fraction K is called the <strong>gain</strong>. It is the part of the discrepancy that is accepted, a number between zero and one, and it is not to be confused with the <a href="../strutture/#guadagno">information gain</a>, which is measured in bits. Here K is 4/5. The estimate is 100 + 0.8 · 3 = 102.4 km, and its variance 0.8, with an uncertainty of 0.894 km. Two imprecise witnesses make one that is better than both. The uncertainty has fallen by ½ log₂ 5 ≈ 1.161 bits.</p>
         {{figura:bilancia}}
         {{trattazione:fusione}}
         <p class="prompt">Make the reading less and less precise. Predict where the estimate ends up when the error is 4 km.</p>
@@ -60,32 +60,32 @@
           <figcaption>The prediction stays at 100 km, with an uncertainty of 2. The error of the antenna changes. <a href="../#fusione">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:fusione}}
-        <p>The deviation between the reading and the prediction is called the <strong>innovation</strong>, because it holds the only news that the reading adds to what was known. If the prediction was certain K is zero, and the reading is of no use. If there was no prediction K is one, and the estimate is the reading.</p>
+        <p>The deviation between the reading and the prediction is called the <strong>innovation</strong>, because it holds the only news that the reading adds to what was known. If the prediction was certain K is zero, and the reading is of no use. If the variance of the prediction grows without limit, K approaches one and the estimate approaches the reading.</p>
       </section>
       <section id="guadagno">
         <h2>Predicting and correcting</h2>
         <p>Correction makes the estimate surer, and time makes it less sure. Between one reading and the next what is observed may move. The clerk found again the two moves of the previous chapter. The prediction widens the uncertainty, the reading narrows it.</p>
         {{figura:cicli}}
-        <p>Take a quantity that at every step moves at random, with variance q, and that is read with an error of variance r. If the two numbers are equal, the uncertainty swings between two values ever closer to 1.618 and 0.618, and the gain settles at 0.618. It is the golden ratio, and it is reached from any initial ignorance.</p>
+        <p>Take a quantity that at every step moves at random, with variance q, and that is read with an error of variance r. If the two numbers are equal to one, the variances before and after the reading approach 1.618 and 0.618 respectively. The first is the golden ratio, the second its reciprocal. The gain too approaches the latter value, whatever the initial uncertainty.</p>
         {{figura:assestamento}}
-        <p>The gain does not depend on the values read. It can be calculated in advance and written in a table. It depends on the ratio between the drift and the noise. If the quantity moves little the gain is small, and the estimate quiet and slow. If it moves much the gain approaches one, and the estimate chases every reading.</p>
+        <p>The gain does not depend on the values read. It can be calculated in advance and written in a table. In the steady state it depends only on the ratio of the variance of the drift to that of the noise. If the quantity moves little the gain is small, and the estimate quiet and slow. If it moves much the gain approaches one, and the estimate chases every reading.</p>
         {{trattazione:guadagno}}
         <p class="prompt">Reduce the drift in relation to the noise. Count how many readings of the past still weigh.</p>
         <figure class="panel lab" data-lesson="guadagno">
           <div class="strip">A level that drifts <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>The ratio q / r is the only number that counts. <a href="../serie/#bloccata">The stuck cistern</a> would be read without error, with a gain equal to one. <a href="../#guadagno">Open the standalone lab</a></figcaption>
+          <figcaption>Only the ratio q / r matters for the steady gain. <a href="../serie/#bloccata">The stuck cistern</a> would be read without error, with a gain equal to one. <a href="../#guadagno">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:guadagno}}
-        <p>In the steady state every new estimate is the previous one plus a fixed part of the innovation. Those who kept warehouses already did this sum, under the name of <strong>exponential smoothing</strong>, choosing the part by eye. In 1960, the same year as Kalman, John Muth showed for what kind of quantity that rule was the best, a level that drifts at random and is read with an error (<a href="{{fonte:muth1960}}">Muth</a>). It is also the ARIMA (0, 1, 1) model of the <a href="../serie/#bloccata">seventh chapter</a>, written in another language. In the terms of the <a href="../catena/#indietro">previous chapter</a> it is, despite its name, a filter, because it uses only the readings that have already arrived.</p>
+        <p>In the steady state every new estimate is the previous one plus a fixed part of the innovation. Warehouse keepers already used this rule, under the name of <strong>exponential smoothing</strong>, choosing the part by eye. In 1960, the same year as Kalman, John Muth showed for what kind of quantity that rule was the best, a level that drifts at random and is read with an error (<a href="{{fonte:muth1960}}">Muth</a>). It is also the ARIMA (0, 1, 1) model of the <a href="../serie/#bloccata">seventh chapter</a>, written in another language. In the terms of the <a href="../catena/#indietro">previous chapter</a> it is, despite its name, a filter, because it uses only the readings that have already arrived.</p>
       </section>
       <section id="navetta">
         <h2>The shuttle without readings</h2>
-        <p>The shuttle moved on, and every minute the prediction had to move with it. The state therefore became a pair, distance and speed. The start was at 10 km a minute, with an uncertainty of 2. The antenna measured the distance with an error of 4 km. The speed was measured by no one.</p>
+        <p>The shuttle moved on, and every minute the prediction had to move with it. The state therefore became a pair, distance and speed. The start was at 10 km a minute, with an uncertainty of 2. The antenna measured the distance with a typical error of 4 km. The speed was measured by no one.</p>
         {{figura:volo}}
-        <p>The filter drew it out by itself. If the distance exceeds the prediction, the shuttle may be further on by chance, or because it is going faster than believed. The two errors are bound together, and every innovation corrects both numbers. After eight readings the distance was known with an uncertainty of 2.4 km, less than that of a single reading, and the speed with 0.63.</p>
+        <p>The filter drew it out by itself. If the distance exceeds the prediction, the shuttle may be further on by chance, or because it is going faster than believed. The two errors are bound together, and every innovation corrects both numbers. After eight readings the distance was known with an uncertainty of 2.4 km, less than that of a single reading, and the speed with 0.63 km a minute.</p>
         {{figura:legame}}
-        <p>From the ninth minute the readings were missing. The antenna served the tide bulletin as well, and for four minutes it was given over to it. The clerk went on calculating the prediction alone, at 9.5 km a minute. The uncertainty rose to 4.7 km. When the reading came back, it was 7.3 km short of what had been predicted, and the gain, which had fallen to a third, was 0.65. The estimate moved back by 4.7 km, and the speed went down by 0.66.</p>
+        <p>From the ninth minute the readings were missing. The antenna served the tide bulletin as well, and for four minutes it was given over to it. The clerk went on calculating the prediction alone, at 9.5 km a minute. The uncertainty rose to 4.7 km. When the reading came back, it was 7.3 km short of what had been predicted, and the gain, which had fallen to a third, was 0.65. The estimate moved back by 4.7 km, and the estimated speed went down by 0.66 km a minute.</p>
         {{trattazione:navetta}}
         <p class="prompt">Prolong the silence of the antenna. Predict how much weight the first reading afterwards will have.</p>
         <figure class="panel lab" data-lesson="navetta">
@@ -98,7 +98,7 @@
       </section>
       <section id="fiume">
         <h2>The level of the Nile</h2>
-        <p>For the third time the clerk took up the hundred flows of Aswan. He supposed that the Nile had a level, that this drifted a little every year and that every flow showed it with an error. The two typical deviations that make the register most probable are 38 for the drift and 123 for the error. The steady gain is 0.267, and the estimate remembers about four years.</p>
+        <p>For the third time the clerk took up the hundred flows of Aswan. He supposed that the Nile had a level, that this drifted a little every year and that every flow showed it with an error. The two typical deviations that make the register most probable are 38 for the drift and 123 for the error. The steady gain is 0.267, and each new flow carries a little over a quarter of the weight in the estimate.</p>
         {{figura:livello}}
         <p>The filter goes down after 1898, and it needs some years. At the end of 1899 it is still at 1,037, at the end of 1902 at 885. By going through the register backwards as well one obtains a softer line, which begins to fall before the change, at 1,000 already in 1898. The procedure for the return was published in 1965 by Herbert Rauch, Frank Tung and Charlotte Striebel (<a href="{{fonte:rauch1965}}">Rauch, Tung and Striebel</a>).</p>
         <p>James Durbin and Siem Jan Koopman have used this century as an example, erasing forty years of it in two blocks. The filter crosses the gaps holding the last level still while the uncertainty goes from 63 to 183. Backwards the gap is filled from both sides, and in the middle the uncertainty is about 100.</p>
@@ -112,24 +112,24 @@
         <h2>A filter that does not listen</h2>
         <p>The Ames group soon came to know a defect of the method. After many measurements the calculated uncertainty became very small, the gain fell almost to zero, and the filter ignored the new readings even when the true course was going elsewhere. It was called divergence.</p>
         {{figura:sordo}}
-        <p>The Nile offers a simple case. If it is declared that the level never changes, the filter calculates the mean of all the previous flows. In 1920 the gain is already one fiftieth, and the estimate 984, while the river runs at about 850. In 1970 the filter declares an uncertainty of 12, and for seventy-two years the flows have fallen on average 119 below its predictions.</p>
-        <p>The symptom is found in the innovations. In a well-tuned filter each is unpredictable, because if the earlier ones announced it something would be left to learn. A long run of deviations of the same sign reveals that the model is too sure of itself. The remedy adopted at Ames was to add at every step a little invented noise, just enough to keep the gain from dying out.</p>
+        <p>The Nile offers a simple case. If it is declared that the level never changes, the filter calculates the mean of all the flows read so far. In 1920 the gain is already one fiftieth, and the estimate 984, while the river runs at about 850. In 1970 the filter declares an uncertainty of 12, and for seventy-two years the flows have fallen on average 119 below its predictions.</p>
+        <p>The symptom is found in the innovations. In a well-tuned filter each is unpredictable, because if the earlier ones announced it something would be left to learn. A long run of deviations of the same sign suggests that the model may be too sure of itself. The remedy adopted at Ames was to add at every step a little invented noise, just enough to keep the gain from dying out.</p>
         {{trattazione:sordo}}
       </section>
       <section id="particelle">
         <h2>The two sides of the lighthouse</h2>
         <p>One foggy night the boat of Nereide-7 found itself near the lighthouse without knowing on which side. It sounded its horn and measured the delay of the echo. The distance was 3.4 km, with an error of 1.5. It might be to the east or to the west.</p>
         {{figura:rive}}
-        <p>The Kalman filter describes what it knows with a single bell. The bell that has the right mean and the right variance is centred on the lighthouse, where the boat almost certainly is not. It is found within a kilometre of the rocks with probability 4%.</p>
-        <p>The boat moved east by a kilometre between one echo and the next. The distances measured were 3.4, 3.6, 5.3 and 5.6 km. Had it started from the west it should have drawn nearer. The probability of the east side went from 50% to 52%, to 84% and to 97%.</p>
-        <p>To follow a shape that no formula describes, Neil Gordon, David Salmond and Adrian Smith proposed in 1993 to represent it with a crowd of possible positions (<a href="{{fonte:gordon1993}}">Gordon, Salmond and Smith</a>). Every position moves on according to the prediction. When the reading arrives it receives a weight, the greater the more probable it makes the reading. Then a new crowd is drawn according to the weights. The procedure is called a <strong>particle filter</strong>.</p>
+        <p>The Gaussian bell with the right mean and the right variance is centred on the lighthouse, where the boat almost certainly is not. If before the echo all positions within ten kilometres of the lighthouse were equally likely, after it the chance of finding the boat within a kilometre of the rocks is about 4%.</p>
+        <p>The boat moved east by a kilometre on average between one echo and the next, with a standard deviation of 300 metres. The distances measured were 3.4, 3.6, 5.3 and 5.6 km. Had it started from the west it should have drawn nearer. The probability of the east side went from 50% to 52%, to 84% and to 97%.</p>
+        <p>To follow a shape poorly described by a single bell, Neil Gordon, David Salmond and Adrian Smith proposed in 1993 to represent it with a crowd of possible positions (<a href="{{fonte:gordon1993}}">Gordon, Salmond and Smith</a>). Every position moves on according to the prediction. When the reading arrives it receives a weight, the greater the more probable it makes the reading. Then a new crowd is drawn according to the weights. The procedure is called a <strong>particle filter</strong>.</p>
         {{figura:folla}}
         {{trattazione:particelle}}
-        <p class="prompt">Follow the four echoes with fifty particles, then with five thousand. Compare the crowd with the exact calculation.</p>
+        <p class="prompt">Follow the four echoes with fifty particles, then with five thousand. Compare the crowd with the calculation on the grid.</p>
         <figure class="panel lab" data-lesson="particelle">
           <div class="strip">Four echoes in the fog <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>The second line is the exact calculation, carried out on a grid of positions a hundred metres apart. <a href="../#particelle">Open the standalone lab</a></figcaption>
+          <figcaption>The second line is obtained by calculating on a grid of positions a hundred metres apart. <a href="../#particelle">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:particelle}}
       </section>
@@ -152,7 +152,7 @@
         </div>
         <div class="quiz" data-hint="What happens to P when the correction is missing?">
           <h3>II. A silent antenna</h3>
-          <p>Three readings are missing. What gain will the first one that returns have, compared with the last received?</p>
+          <p>After the first eight readings of the shuttle, three are missing. How will the gain for distance on the first reading that comes back compare with that on the last one received?</p>
           <div class="tools js"><button>Equal</button><button>Smaller</button><button data-ok>Larger</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Worked solution</summary><p>Without corrections the <a href="#navetta">uncertainty</a> of the prediction grows, and with it the weight of the next reading.</p></details>
@@ -160,9 +160,9 @@
         <div class="quiz" data-hint="Look at the sign of the deviations.">
           <h3>III. Twelve positive deviations</h3>
           <p>The last twelve innovations of a filter are all positive. What is it best to think?</p>
-          <div class="tools js"><button data-ok>The model is too sure</button><button>The antenna is precise</button><button>The gain is too high</button></div>
+          <div class="tools js"><button data-ok>The model may be too sure of itself</button><button>The antenna is precise</button><button>The gain is too high</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Worked solution</summary><p>Unpredictable innovations would have signs alternating at random, and twelve of the same sign occur about once in two thousand. The <a href="#sordo">filter</a> does not follow the readings enough.</p></details>
+          <details><summary>Worked solution</summary><p>With independent Gaussian innovations centred on zero, a group of twelve has all its signs alike about once in two thousand. It is worth checking whether the <a href="#sordo">filter</a> gives the readings too little weight.</p></details>
         </div>
         <div class="quiz" data-hint="The two bells are separated by the lighthouse.">
           <h3>IV. A distance without a side</h3>
@@ -177,12 +177,12 @@
         <h2>A problem and the sources</h2>
         <div class="bridge">
           <h3>Two antennas or a better one</h3>
-          <p>The director may buy a second antenna like the first, or replace the first with one that has half the error. The prediction has variance P, the readings variance R. Which expense informs more?</p>
-          <details><summary>Compare your reasoning</summary><p>Two independent readings are worth one of variance R/2. With half the error the variance is R/4, so the better antenna is worth four of the old ones. The information is ½ log₂ (1 + P/R) with a single antenna, ½ log₂ (1 + 2P/R) with two and ½ log₂ (1 + 4P/R) with the new one. For P = 4 and R = 1 one has 1.161, 1.585 and 2.044 bits. The expression is that of the <a href="../comunicazione/#fruscio">capacity of a line</a> with a signal of power P and a noise of power R.</p></details>
+          <p>The director may buy a second antenna like the first, or replace the first with one that has half the standard deviation of the error. The prediction has variance P, the error of the first antenna variance R. The errors are Gaussian and independent. Which expense informs more?</p>
+          <details><summary>Compare your reasoning</summary><p>Two readings with independent errors are worth one of variance R/2. With half the error the variance is R/4, so the better antenna is worth four of the old ones. The information is ½ log₂ (1 + P/R) with a single antenna, ½ log₂ (1 + 2P/R) with two and ½ log₂ (1 + 4P/R) with the new one. For P = 4 and R = 1 one has 1.161, 1.585 and 2.044 bits. The expression is that of the <a href="../comunicazione/#fruscio">capacity of a line</a> with a signal of power P and a noise of power R.</p></details>
           <p><a href="../glossario/#kalman">Term in the glossary</a> · <a href="../curiosita/#indizio">When it is worth measuring</a> · <a href="../memoria/#laboratorio">A state that is learned</a></p>
         </div>
         <h3>Historical notes and further reading</h3>
-        <p>Of the flight studied at Ames we take up the optical measurements, the first trials and the remedies for divergence, according to the account of two of those involved. The shuttle, its twenty readings and the four echoes of the boat are simulations with fixed numbers. The two deviations of the Nile are recalculated on the data and coincide with those published for the same example. The comparison between the five models is ours. It assigns ½ log₂ 100 ≈ 3.32 bits to every number and leaves out the first year, equal for all.</p>
+        <p>Of the flight studied at Ames we take up the optical measurements, the first trials and the remedies for divergence, according to the account of two of those involved. The shuttle, its twenty readings and the four echoes of the boat are simulations with fixed numbers. The two deviations of the Nile are recalculated on the data and coincide with those published for the same example. The comparison between the five models is ours. It assigns ½ log₂ 100 ≈ 3.32 bits to every number and leaves out the first year in all five cases.</p>
         <ul class="sources">
           <li><a href="{{fonte:kalman1960}}">R. E. Kalman · <i>A New Approach to Linear Filtering and Prediction Problems</i> (1960)</a>.</li>
           <li><a href="{{fonte:mcgeeSchmidt}}">L. A. McGee, S. F. Schmidt · <i>Discovery of the Kalman Filter as a Practical Tool for Aerospace and Industry</i> (1985)</a>. The visit of 1960, the extended filter, divergence and Potter’s square root.</li>

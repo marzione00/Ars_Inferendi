@@ -7,8 +7,8 @@ export const series = [
     'serie#lettura serie#cisterna',
     'autocorrelazione arima passeggiata hmm',
     [
-      'Misure della stessa grandezza prese a intervalli regolari e tenute nel loro ordine. Quello che una misura dice della successiva si perde se le si mescola.',
-      'Measurements of the same quantity taken at regular intervals and kept in their order. What one measurement says about the next is lost if they are shuffled.',
+      'Misure della stessa grandezza tenute in ordine di tempo, qui a intervalli regolari. Quello che una misura dice della successiva si perde se le si mescola.',
+      'Measurements of the same quantity kept in time order, here at regular intervals. What one measurement says about the next is lost if they are shuffled.',
     ],
   ],
   [
@@ -18,8 +18,8 @@ export const series = [
     'serie#cisterna serie#registro',
     'media-mobile serie-temporale memoria-lunga markov autoregressiva',
     [
-      'Correlazione fra una serie e la stessa serie spostata di alcuni passi. In un modello autoregressivo stazionario del primo ordine ogni valore è una frazione del precedente più uno scarto nuovo, e la correlazione si riduce ogni volta nello stesso rapporto.',
-      'The correlation between a series and the same series shifted by some steps. In a stationary first-order autoregressive model each value is a fraction of the previous one plus a new deviation, and the correlation shrinks each time in the same ratio.',
+      'Correlazione fra una serie e la stessa serie spostata di alcuni passi. In un modello autoregressivo stazionario del primo ordine lo scarto dalla media è quello del passo precedente moltiplicato per φ, più uno scarto nuovo. A distanza k la correlazione vale φᵏ.',
+      'The correlation between a series and the same series shifted by some steps. In a stationary first-order autoregressive model the deviation from the mean is the previous deviation multiplied by φ, plus a new disturbance. At lag k the correlation is φᵏ.',
     ],
     [
       'La cisterna di Helion-9, dove resta ogni notte il 60% dello scarto. Le distanze vanno da uno a cinque giorni.',
@@ -33,12 +33,12 @@ export const series = [
     'serie#registro',
     'autocorrelazione arima',
     [
-      'Serie composta con lo scarto di oggi e una parte di quelli degli ultimi giorni. La correlazione si interrompe quando finisce il ritardo.',
-      'A series made of today’s deviation and a part of those of the last few days. The correlation breaks off when the delay ends.',
+      'Serie ottenuta sommando con pesi fissi lo scarto di oggi e alcuni dei precedenti. Se gli scarti sono rumore bianco, la correlazione è nulla oltre l’ultimo ritardo.',
+      'A series formed by adding today’s deviation and some earlier ones with fixed weights. If the deviations are white noise, the correlation vanishes beyond the last lag.',
     ],
     [
-      'Cinque giorni con θ = 0,5. Ogni riga contiene i prelievi del giorno e metà dei precedenti.',
-      'Five days with θ = 0.5. Every line holds the withdrawals of the day and half of the previous ones.',
+      'Cinque giorni con θ = 0,5. Ogni colonna somma lo scarto di oggi e metà di quello di ieri.',
+      'Five days with θ = 0.5. Each column adds today’s deviation to half of yesterday’s.',
     ],
   ],
   [
@@ -48,8 +48,8 @@ export const series = [
     'serie#bloccata',
     'arima illusoria esponenziale',
     [
-      'Serie nella quale ogni scarto resta per sempre. Non ha un livello al quale ritornare, e la sua varianza cresce in proporzione ai passi.',
-      'A series in which every deviation stays for ever. It has no level to return to, and its variance grows in proportion to the steps.',
+      'A ogni passo si aggiunge al livello uno scarto casuale. Gli scarti sono indipendenti e hanno la stessa legge. Se si parte da un livello fissato, la varianza cresce in proporzione al numero dei passi.',
+      'At each step a random deviation is added to the previous level. The deviations are independent and have the same distribution. From a fixed starting level the variance grows in proportion to the number of steps.',
     ],
     [
       'La cisterna bloccata del laboratorio, coppia 7. La linea tratteggiata è il segno di partenza.',
@@ -63,8 +63,8 @@ export const series = [
     'serie#bloccata serie#ordine',
     'autocorrelazione media-mobile passeggiata memoria-lunga mdl',
     [
-      'Modello che unisce p misure precedenti, d differenze e q scarti precedenti. Le differenze tolgono ciò che non torna a un livello, gli altri due numeri descrivono i legami rimasti.',
-      'A model that joins p earlier measurements, d differences and q earlier deviations. The differences remove what does not return to a level, the other two numbers describe the bonds that are left.',
+      'Si prendono le differenze d volte per ottenere una serie stazionaria. Il modello ne descrive ogni nuovo valore con i p valori precedenti, lo scarto di oggi e i q scarti precedenti.',
+      'Differences are taken d times to obtain a stationary series. The model describes each new value of that series using its p previous values, today’s deviation and the q previous deviations.',
     ],
   ],
   [
@@ -74,8 +74,8 @@ export const series = [
     'serie#bloccata',
     'passeggiata arima indipendenza',
     [
-      'Correlazione elevata fra due serie prive di legame. È frequente quando ciascuna conserva i propri scarti. Le differenze da un passo all’altro la fanno scomparire.',
-      'A high correlation between two series with no link. It is frequent when each keeps its own deviations. The differences from one step to the next make it vanish.',
+      'Correlazione elevata fra due serie prive di legame. È frequente quando ciascuna conserva i propri scarti. Confrontando le variazioni da un passo all’altro la si può veder diminuire.',
+      'A high correlation between two series with no link. It is frequent when each keeps its own deviations. It may be much smaller when the changes from one step to the next are compared.',
     ],
     [
       'Due cisterne indipendenti per cento giorni. I livelli hanno correlazione 0,71, le variazioni 0,07.',
@@ -89,12 +89,12 @@ export const series = [
     'serie#frazione serie#salto',
     'arima hurst autocorrelazione',
     [
-      'Dipendenza che diminuisce come una potenza della distanza e resta misurabile dopo centinaia di passi. Un modello FARIMA la descrive con una differenza di ordine d fra zero e un mezzo.',
-      'A dependence that decreases as a power of the distance and can still be measured after hundreds of steps. A FARIMA model describes it with a difference of order d between zero and one half.',
+      'Nel caso qui studiato la correlazione diminuisce come una potenza della distanza, tanto lentamente che la somma delle correlazioni diverge. Un modello FARIMA la descrive con una differenza di ordine d fra zero e un mezzo.',
+      'In the case studied here the correlation decreases as a power of the lag, so slowly that the sum of the correlations diverges. A FARIMA model describes it with a difference of order d between zero and one half.',
     ],
     [
-      'La correlazione fino a 40 passi. Le due serie partono dallo stesso valore, 0,667.',
-      'The correlation up to 40 steps. The two series start from the same value, 0.667.',
+      'La correlazione da 1 a 40 passi. Dopo un passo vale 0,667 per entrambe le serie.',
+      'The correlation at lags from 1 to 40 steps. At one step it is 0.667 for both series.',
     ],
   ],
   [
@@ -104,8 +104,8 @@ export const series = [
     'serie#serbatoio serie#salto',
     'memoria-lunga serie-temporale',
     [
-      'Misura quanto cresce, con la durata, il serbatoio necessario a rendere costante una portata. Vale un mezzo per valori indipendenti. Un esponente maggiore può venire da una memoria lunga oppure da un livello che è cambiato.',
-      'Measures how much the reservoir needed to make a flow constant grows with the duration. It is one half for independent values. A larger exponent may come from a long memory or from a level that has changed.',
+      'Misura come cresce con la durata la capienza del serbatoio, espressa in scarti tipici della portata. Per valori indipendenti con la stessa legge e varianza finita e positiva ci si attende un mezzo. Un esponente maggiore può venire da una memoria lunga oppure da un livello che è cambiato.',
+      'Measures how the required reservoir capacity, in standard deviations of the flow, grows with time. For independent values with the same distribution and finite positive variance one expects one half. A larger exponent may come from long memory or from a level that has changed.',
     ],
     [
       'Il serbatoio per un secolo del Nilo, 4.995 unità da cento milioni di metri cubi. L’esponente è 0,87.',
@@ -121,12 +121,12 @@ export const hidden = [
     'catena#lettura catena#nastro',
     'markov avanti-indietro viterbi baum-welch stato',
     [
-      'Catena di stati che non si osservano, ciascuno dei quali lascia un segno. Dai segni si ricavano la probabilità del nastro, gli stati e, se occorre, le probabilità stesse.',
-      'A chain of states that are not observed, each of which leaves a mark. From the marks one obtains the probability of the tape, the states and, if need be, the probabilities themselves.',
+      'Catena di Markov di cui si osservano soltanto i segni lasciati dagli stati. Si può calcolare la probabilità del nastro, risalire alle probabilità degli stati e stimare i parametri del modello.',
+      'A Markov chain in which only the marks left by the states are observed. One can calculate the probability of the tape, infer the probabilities of the states and estimate the model parameters.',
     ],
     [
       'Cinque giorni a Vesper-3. Dietro il tempo, davanti i segni del relè. A sta per asciutto, P per pioggia.',
-      'Five days at Vesper-3. Behind, the weather; in front, the marks of the relay. D stands for dry, R for rain.',
+      'Five days at Vesper-3. The weather is shown at the back and the relay marks at the front. D stands for dry, R for rain.',
     ],
   ],
   [
@@ -136,8 +136,8 @@ export const hidden = [
     'catena#avanti catena#indietro',
     'hmm viterbi kalman posteriore',
     [
-      'Due tabelle, una riempita in avanti e una a ritroso. La prima da sola dà la probabilità dello stato secondo i segni già arrivati, e si chiama filtro. Il prodotto delle due usa anche i segni successivi, e si chiama lisciamento.',
-      'Two tables, one filled forwards and one backwards. The first alone gives the probability of the state according to the marks already received, and is called the filter. The product of the two uses the later marks as well, and is called smoothing.',
+      'Due tabelle, una riempita in avanti e una a ritroso. Il filtro normalizza la riga della prima tabella e dà le probabilità degli stati secondo i segni già arrivati. Il lisciamento moltiplica le due righe stato per stato e normalizza il risultato, tenendo conto anche dei segni successivi.',
+      'Two tables, one filled forwards and one backwards. Filtering normalises a row of the first table to give state probabilities based on the marks already received. Smoothing multiplies the two rows state by state and normalises the result, taking later marks into account too.',
     ],
   ],
   [
@@ -158,12 +158,12 @@ export const hidden = [
   [
     'baum-welch',
     ['Algoritmo di Baum e Welch', 'Baum–Welch algorithm'],
-    'E[n(i → j)] / E[n(i)]',
+    'E[n(i → j)] / E[n(i → ·)]',
     'catena#taratura catena#fiume',
     'em hmm avanti-indietro kmeans',
     [
-      'Regola le probabilità di un modello nascosto senza conoscere gli stati. Conta i passaggi secondo la loro probabilità, rifà le stime e ricomincia. È il procedimento EM applicato a una catena.',
-      'Tunes the probabilities of a hidden model without knowing the states. It counts the passages according to their probability, makes the estimates again and begins anew. It is the EM procedure applied to a chain.',
+      'Stima i parametri di un modello di Markov nascosto. Per aggiornare la probabilità di passare da i a j divide il numero atteso di tali passaggi per quello di tutti i passaggi da i, se positivo. È il procedimento EM applicato a una catena.',
+      'Estimates the parameters of a hidden Markov model. To update the probability of moving from i to j, it divides the expected number of those transitions by the expected number of all transitions from i, provided the latter is positive. It is the EM procedure applied to a chain.',
     ],
   ],
 ];
@@ -175,8 +175,8 @@ export const filters = [
     'rotta#lettura rotta#fusione rotta#navetta',
     'guadagno-kalman innovazione avanti-indietro particelle bayes',
     [
-      'Stima una grandezza che si muove e viene letta con un errore. A ogni passo prevede, allargando l’incertezza, e corregge, restringendola. Conserva soltanto l’ultima stima e la sua varianza.',
-      'Estimates a quantity that moves and is read with an error. At every step it predicts, widening the uncertainty, and corrects, narrowing it. It keeps only the last estimate and its variance.',
+      'Stima da letture incerte una grandezza che varia nel tempo secondo un modello lineare. A ogni passo prevede e poi corregge secondo la lettura. Per proseguire bastano l’ultima stima e la sua varianza.',
+      'Estimates from noisy readings a quantity that changes over time according to a linear model. At each step it predicts, then corrects the prediction using the reading. Only the latest estimate and its variance need be kept.',
     ],
   ],
   [
@@ -186,8 +186,8 @@ export const filters = [
     'rotta#fusione rotta#guadagno',
     'kalman innovazione varianza guadagno',
     [
-      'Peso della lettura nella nuova stima. È la parte della varianza totale che spetta alla previsione. Non dipende dai valori letti, e con il tempo si ferma.',
-      'The weight of the reading in the new estimate. It is the part of the total variance that belongs to the prediction. It does not depend on the values read, and in time it settles.',
+      'Peso della lettura nella nuova stima. Per una misura diretta con errore indipendente è il rapporto fra la varianza P della previsione e quella P + R dell’innovazione. Nel modello a livello locale tende a un valore costante.',
+      'The weight of the reading in the new estimate. For a direct measurement with independent error it is the ratio of the prediction variance P to the innovation variance P + R. In the local level model it tends to a constant.',
     ],
     [
       'Previsione con varianza 4, lettura con varianza 1. La lettura riceve quattro quinti del peso.',
@@ -201,8 +201,8 @@ export const filters = [
     'rotta#fusione rotta#sordo',
     'kalman sorpresa guadagno-kalman',
     [
-      'Scarto fra una lettura e la sua previsione. In un filtro ben regolato le innovazioni sono imprevedibili. Se hanno a lungo lo stesso segno, il modello è troppo sicuro.',
-      'The deviation between a reading and its prediction. In a well-tuned filter the innovations are unpredictable. If they keep the same sign for long, the model is too sure.',
+      'Scarto fra una lettura e la sua previsione. In un filtro ben regolato le innovazioni sono imprevedibili. Se hanno a lungo lo stesso segno, il modello potrebbe fidarsi troppo della previsione.',
+      'The deviation between a reading and its prediction. In a well-tuned filter the innovations are unpredictable. A long run of the same sign may mean the model puts too much trust in the prediction.',
     ],
     [
       'Le prime 8 innovazioni della navetta, positive o negative senza un ordine apparente.',
@@ -217,11 +217,11 @@ export const filters = [
     'kalman passeggiata arima adam',
     [
       'Media di tutte le letture con pesi che si riducono ogni volta nello stesso rapporto. È il filtro di Kalman a regime per un livello che si sposta a caso.',
-      'A mean of all the readings with weights that shrink each time in the same ratio. It is the steady Kalman filter for a level that drifts at random.',
+      'A mean of the readings with weights that decrease by a constant factor for each step back in time. It is the steady-state Kalman filter for a level that drifts at random.',
     ],
     [
       'I pesi delle portate del Nilo, da quella dell’anno in corso a 5 anni prima. Il guadagno è 0,267.',
-      'The weights of the flows of the Nile, from the current year’s to that of 5 years before. The gain is 0.267.',
+      'Weights assigned to the flows of the Nile from the current year back to 5 years earlier. The gain is 0.267.',
     ],
   ],
   [
@@ -231,8 +231,8 @@ export const filters = [
     'rotta#particelle',
     'kalman campionamento posteriore',
     [
-      'Rappresenta ciò che si sa con una folla di stati possibili. Ciascuno avanza secondo la previsione, riceve un peso dalla lettura e viene estratto di nuovo in proporzione. Può seguire forme che una sola campana non descrive.',
-      'Represents what is known with a crowd of possible states. Each moves on according to the prediction, receives a weight from the reading and is drawn again in proportion. It can follow shapes that a single bell does not describe.',
+      'Rappresenta ciò che si sa con una folla di stati possibili. Qui ciascuno avanza secondo la previsione e riceve un peso dalla lettura. Si estrae una nuova folla con probabilità proporzionali ai pesi. Può seguire forme che una sola campana non descrive.',
+      'Represents what is known with a crowd of possible states. Here each moves according to the prediction and receives a weight from the reading. A new crowd is drawn with probabilities proportional to those weights. It can follow shapes that a single bell does not describe.',
     ],
   ],
 ];

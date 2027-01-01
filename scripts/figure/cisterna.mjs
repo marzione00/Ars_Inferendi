@@ -550,8 +550,8 @@ export const cisterns = {
       'Two curves on a logarithmic scale that start together. One falls in a straight line, the other plunges.',
     ),
     t(
-      'La correlazione fra due misure secondo la distanza, in scala logaritmica. A cento giorni la valvola non lascia nulla e la differenza frazionaria lascia 0,267.',
-      'The correlation between two measurements by distance, on a logarithmic scale. At a hundred days the valve leaves nothing and the fractional difference leaves 0.267.',
+      'La correlazione fra due misure secondo la distanza, in scala logaritmica. A cento giorni la valvola lascia una correlazione trascurabile e la differenza frazionaria lascia 0,267.',
+      'The correlation between two measurements by distance, on a logarithmic scale. At a hundred days the valve leaves a negligible correlation and the fractional difference leaves 0.267.',
     ),
     decay,
   ),

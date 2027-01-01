@@ -259,7 +259,7 @@ lab({
         copy.theFirstSentenceIsTheTest,
         row(['Test', 'Doc. 2', 'Doc. 3', 'Doc. 4'], 0, 66) +
           row(['Doc. 1', 'Doc. 2', 'Doc. 3', 'Doc. 4'], i ? [0, 1, 2, 3] : [1, 2, 3], 158, G),
-        'Training · ' + docs.length + copy.documents,
+        copy.training + ' · ' + docs.length + copy.documents,
       ),
       f(
         copy.countContinuations,

@@ -29,7 +29,7 @@ By (@due-mosse), the current state distribution can replace the entire record. A
 ### The product of two bells
 
 :::teorema{#fusione-campane} Fusion of two pieces of Gaussian information
-Let the state have an initial Gaussian distribution of mean $m$ and variance $P$, and let the measurement $y$ be the state plus a Gaussian error of variance $R$. After the measurement the state is Gaussian with
+Let the state have an initial Gaussian distribution of mean $m$ and variance $P > 0$, and let the measurement $y$ be the state plus an independent Gaussian error of mean zero and variance $R > 0$. After the measurement the state is Gaussian with
 
 $$m' = m + K (y - m), \quad P' = (1 - K)\, P, \quad K = \frac{P}{P + R}.$$ {#guadagno-uno}
 
@@ -40,14 +40,14 @@ The inverse of the variance, called the precision, adds up, $1/P' = 1/P + 1/R$.
 The logarithm of the final distribution is, up to a constant, $-\frac{1}{2}\left[(x - m)^2/P + (y - x)^2/R\right]$. It is a trinomial of second degree in $x$, hence the distribution is Gaussian. The coefficient of $x^2$ gives the precision $1/P + 1/R$, that is $P' = PR/(P + R) = (1 - K) P$. The coefficient of $x$ gives the mean, $P'(m/P + y/R)$, which is $(1 - K) m + K y$.
 :::
 
-The precisions add up as if every source brought a quantity of certainty, and the order in which the measurements arrive is indifferent. The information obtained is the difference between the entropies of the two bells,
+For measurements of the same quantity with independent errors the precisions add up as if every source brought a quantity of certainty, and the order in which the measurements arrive is indifferent. The information obtained is the difference between the entropies of the two bells,
 
 $$I(x; y) = \frac{1}{2} \log_2 \frac{P}{P'} = \frac{1}{2} \log_2 \left(1 + \frac{P}{R}\right).$$ {#informazione-misura}
 
-With $P = 4$ and $R = 1$ the formulas (@guadagno-uno) give $K = 0.8$, the estimate 102.4 and the variance 0.8, and (@informazione-misura) 1.161 bits. The information does not depend on the value read. A surprising measurement moves the estimate more, and does not make it more uncertain. It is a property of Gaussian bells, which does not extend to other distributions.
+With $P = 4$ and $R = 1$ the formulas (@guadagno-uno) give $K = 0.8$, the estimate 102.4 and the variance 0.8, and (@informazione-misura) 1.161 bits. The fall in entropy does not depend on the value read. A surprising measurement moves the estimate more, and does not make it more uncertain. It is a property of Gaussian bells, which need not hold for other distributions.
 
 :::proposizione{#conto-peso} Why that weight in particular
-Let $m$ and $y$ be two estimates of the same quantity with uncorrelated errors, of zero mean and variances $P$ and $R$, whatever their distribution. Among the combinations $(1 - K) m + K y$ the one with the smallest mean square error has the weight $K = P/(P + R)$.
+Let $m$ and $y$ be two estimates of the same quantity with uncorrelated errors, of zero mean and variances $P$ and $R$, with $P + R > 0$, whatever their distribution. Among the combinations $(1 - K) m + K y$ the one with the smallest mean square error has the weight $K = P/(P + R)$.
 :::
 
 :::dimostrazione
@@ -60,7 +60,7 @@ With $P = 4$ and $R = 1$ the variance is 4 for $K = 0$, 1 for $K = 1$, 1.25 for 
 
 ### The steady state
 
-Consider a level that moves at random, $x_t = x_{t-1} + u_t$ with variance $q$, read with an error of variance $r$. From (@guadagno-uno), if $P_t$ is the variance before the reading, that before the next reading is
+Consider a level that moves at random, $x_t = x_{t-1} + u_t$ with $u_t$ of variance $q$, read with an error of variance $r > 0$. From (@guadagno-uno), if $P_t$ is the variance before the reading, that before the next reading is
 
 $$P_{t+1} = \frac{P_t\, r}{P_t + r} + q.$$ {#ricorrenza-varianza}
 
@@ -75,25 +75,25 @@ and near the limit the deviation is reduced at every step by the factor $(1 - K)
 :::
 
 :::dimostrazione
-A fixed point satisfies $P^2 - q P - q r = 0$, which has a single positive root. The difference between two sequences that follow the same rule is multiplied at every step by $r^2/((P + r)(\tilde{P} + r))$, where $P$ and $\tilde{P}$ are the two present values. After the first step both are at least $q$, and the factor does not exceed $r^2/(q + r)^2 < 1$. Take the second sequence to be constant at the fixed point. The bound forces the first sequence to converge to it. Near the limit the factor is $(r/(P + r))^2 = (1 - K)^2$.
+A fixed point satisfies $P^2 - q P - q r = 0$, which has a single positive root. The difference between two sequences that follow the same rule is multiplied at every step by $r^2/((P + r)(\tilde{P} + r))$, where $P$ and $\tilde{P}$ are the two present values. After the first step both are at least $q$, and the factor does not exceed $r^2/(q + r)^2 < 1$. Take the second sequence to be constant at the fixed point. The bound forces the first sequence to converge to it. The factor tends to $(r/(P + r))^2 = (1 - K)^2$.
 :::
 
-With $q = r = 1$ one finds $P = (1 + \sqrt{5})/2 \approx 1.618$ and $K \approx 0.618$. The initial deviation is reduced each time to less than a sixth, and after a few readings the ignorance of the start no longer has any effect. The hypothesis $q > 0$ is essential. With $q = 0$ the variance tends to zero, and with it the gain, with the consequences that will be seen.
+With $q = r = 1$ one finds $P = (1 + \sqrt{5})/2 \approx 1.618$ and $K \approx 0.618$. Near the limit the deviation is reduced each time to less than a sixth, and after a few readings the initial uncertainty matters very little. For a positive limit the hypothesis $q > 0$ is essential. With $q = 0$ the variance tends to zero, and with it the gain, with the consequences that will be seen.
 
 ### Exponential smoothing
 
-In the steady state the estimate after the reading is $m_t = m_{t-1} + K (y_t - m_{t-1})$. By iteration,
+In the steady state the estimate after the reading is $m_t = m_{t-1} + K (y_t - m_{t-1})$. By iteration, in the limit of an indefinitely long past,
 
 $$m_t = \sum_{j \ge 0} K (1 - K)^j\, y_{t-j},$$ {#pesi-esponenziali}
 
-that is, a mean of the past readings with weights that decrease in geometric progression and have sum one. The mean age of a reading is $(1 - K)/K$, and a gain of 0.267 corresponds to a little less than four effective readings, $1/K \approx 3.7$.
+that is, a mean of the past readings with weights that decrease in geometric progression and have sum one. The mean age of a reading is $(1 - K)/K$, and with a gain of 0.267 today’s reading carries the weight of one in $1/K \approx 3.7$ in an equally weighted mean.
 
 :::proposizione{#muth} From the filter gain to the moving average coefficient
 In the steady state the differences of the readings are a first-order moving average,
 
 $$y_t - y_{t-1} = e_t - (1 - K)\, e_{t-1},$$ {#differenze-innovazioni}
 
-where $e_t = y_t - m_{t-1}$ is the innovation.
+where $e_t = y_t - m_{t-1}$ is the innovation. In the Gaussian model the innovations in the steady state are independent and all have variance $P + r$.
 :::
 
 :::dimostrazione
@@ -109,7 +109,7 @@ It is the model that in the [seventh chapter](../serie/#livello-arima) had been 
 When the state is a vector, the errors of its components may be linked, and the variance becomes a matrix. The decisive step is a property of bells in several dimensions.
 
 :::proposizione{#condizionamento-gaussiano} Conditioning of a bell
-Let $x$ and $y$ be jointly Gaussian, with means $m$ and $\hat{y}$, variances $P$ and $S$ and covariance $C$ between $x$ and $y$. Given $y$, the vector $x$ is Gaussian with mean $m + C S^{-1} (y - \hat{y})$ and variance $P - C S^{-1} C^{\top}$.
+Let $x$ and $y$ be jointly Gaussian, with means $m$ and $\hat{y}$, variances $P$ and $S$ and covariance $C$ between $x$ and $y$. Let $S$ be invertible. Given $y$, the vector $x$ is Gaussian with mean $m + C S^{-1} (y - \hat{y})$ and variance $P - C S^{-1} C^{\top}$.
 :::
 
 :::dimostrazione
@@ -121,7 +121,7 @@ For the model (@modello-lineare) the distribution of the state is Gaussian at ev
 
 $$m' = F m, \quad P' = F P F^{\top} + Q,$$ {#previsione-matrici}
 
-and the correction, with $S = H P' H^{\top} + R$ and $K = P' H^{\top} S^{-1}$,
+and the correction, with $S = H P' H^{\top} + R$ invertible and $K = P' H^{\top} S^{-1}$,
 
 $$m = m' + K (y - H m'), \quad P = (I - K H)\, P'.$$ {#correzione-matrici}
 :::
@@ -139,23 +139,23 @@ The speed is not measured, and its correction is proportional to the link $c$ be
 If $H$ extracted only the speed, the initial distance would remain unknown for ever, since no reading would bear any trace of it. The condition for the state to be derivable from the measurements is called observability, and requires that the successive readings $H x$, $H F x$, $H F^2 x$ and so on, in the absence of noise, determine $x$. With two readings of the distance one minute apart the speed is their difference, and the condition is satisfied.
 
 :::proposizione{#minuti-silenzio} The cost of silence
-If a reading is missing the correction is skipped. After $k$ minutes without readings, with random accelerations of variance $q$ constant within each minute, the variance of the distance is
+If a reading is missing the correction is skipped. Let $p$, $v$ and $c$ now be the two variances and the covariance after the last reading. Let the accelerations, constant within each minute and of variance $q$, be independent of one another and of the initial state. After $k$ minutes without readings the variance of the distance is
 
 $$p + 2 k c + k^2 v + q\, \frac{k (4 k^2 - 1)}{12}.$$ {#varianza-silenzio}
 :::
 
 :::dimostrazione
-The distance after $k$ minutes is the initial one, plus $k$ times the initial speed, plus the effects of the accelerations. The acceleration that acts when $j$ minutes are left to the end moves the shuttle by $j + 1/2$ times its own value, for $j$ from 0 to $k - 1$. The variances add up, and the sum of the squares of $j + 1/2$ is $k(4k^2 - 1)/12$.
+The distance after $k$ minutes is the initial one, plus $k$ times the initial speed, plus the effects of the accelerations. The acceleration during the minute after which $j$ whole minutes remain moves the shuttle by $j + 1/2$ times its own value, for $j$ from 0 to $k - 1$. The variances add up, and the sum of the squares of $j + 1/2$ is $k(4k^2 - 1)/12$.
 :::
 
-After the eighth reading $p = 5.602$, $c = 1.025$ and $v = 0.402$, with $q = 0.09$. After four minutes (@varianza-silenzio) gives 22.13, that is, an uncertainty of 4.7 km. The greater part comes from the uncertainty about the speed, which is multiplied by the square of the time. When the reading returns the gains of (@due-guadagni) are 0.649 and 0.091, and the innovation of $-7.3$ km corrects the distance and the speed by $-4.7$ km and $-0.66$ km a minute.
+After the eighth reading $p = 5.602$, $c = 1.025$ and $v = 0.402$, with $q = 0.09$. After four minutes (@varianza-silenzio) gives 22.13, that is, an uncertainty of 4.7 km. The term $k^2 v$ due to speed is about 6.4. The term $2 k c$ due to the link between the two errors is larger still, 8.2. When the reading returns the gains of (@due-guadagni) are 0.649 and 0.091, and the innovation of $-7.3$ km corrects the distance and the speed by $-4.7$ km and $-0.66$ km a minute.
 
 # fiume
 
 ### Rereading with what followed
 
 :::teorema{#ritorno-rts} The backward path
-Let $m_t$, $P_t$ be the mean and the variance of the filter for a level that moves with variance $q$. The estimate that uses the entire register is obtained from the last instant towards the first with
+Let $m_t$, $P_t$ be the mean and variance after the reading for a level that moves with variance $q > 0$. At the last instant $T$ set $\tilde{m}_T = m_T$ and $\tilde{P}_T = P_T$. The estimate that uses the entire register is obtained by working back towards the first instant with
 
 $$\tilde{m}_t &= m_t + J_t (\tilde{m}_{t+1} - m_t), \\ \tilde{P}_t &= P_t + J_t^2 (\tilde{P}_{t+1} - P_t - q),$$ {#ritroso-formule}
 
@@ -168,26 +168,26 @@ Given $x_{t+1}$, the measurements after $t$ add nothing about $x_t$. The state $
 
 The parameter $J_t$ says how much tomorrow informs about today, and approaches one when the level moves little. No final estimate is more uncertain than that of the filter, because $\tilde{P}_{t+1}$ does not exceed $P_t + q$.
 
-In a gap of the register the two readings at the margins meet. After a long gap the filter has accumulated the variance $P + n q$, while the complete path fuses what comes from the past with what comes from the future. At distance $k$ from the last preceding reading and $l$ from the first following one the variance is
+In a gap of $n$ readings the news from the two margins meets. Suppose the steady state has been reached in both directions, with variance $P$ after the reading at either margin. At the end of the gap the filter has accumulated the variance $P + n q$. At distance $k$ from the last preceding reading and $l$ from the first following one the precisions of the two predictions add up, and the variance is
 
 $$\frac{(P + k q)(P + l q)}{2 P + (k + l) q}.$$ {#varianza-vuoto}
 
-For the Nile $q = 38.3^2$ and in the steady state the uncertainty of the filter is 63.5. At the end of a gap of twenty years it is 183, and at the centre (@varianza-vuoto), with $k = 10$ and $l = 11$, gives 98.6.
+For the Nile $q = 1469 \approx 38.3^2$ and in the steady state the uncertainty of the filter is 63.5. At the end of a gap of twenty years it is 183, and at the centre (@varianza-vuoto), with $k = 10$ and $l = 11$, gives 98.6.
 
-The two typical deviations, 38 for the displacement and 123 for the error, are derived from the register itself. The cost is the sum of the costs of the innovations, each Gaussian with variance $S_t = P_t + r$, and one looks for the values that make it smallest. The same sum, with the price of the parameters added, allows the comparison with the models of the preceding chapters.
+The two standard deviations, 38 for the drift and 123 for the error, are derived from the register itself. We start from the reading of 1871 with variance $r$. From the second year we add the costs of the innovations, each Gaussian with variance $S_t = P_{t-1} + q + r$, and seek the values that make the sum smallest. For the other models too we leave out the cost of the first year and add the price of the parameters, following the convention of the preceding chapter for the two hidden levels.
 
 # sordo
 
 ### A filter too sure of itself
 
 :::proposizione{#guadagno-evanescente} The gain that dies out
-If $q = 0$ is declared and one starts without information, after $t$ readings the filter computes their mean, the gain is $1/t$ and the declared variance $r/t$. If the true level is $\mu_1$ for the first $n$ readings and $\mu_2$ for the $m$ that follow, the estimate differs on average from $\mu_2$ by
+If $q = 0$ is declared and one starts without information, after $t$ readings the filter computes their mean, the gain is $1/t$ and the declared variance $r/t$. If the true level is $\mu_1$ for the first $n$ readings and $\mu_2$ for the $m$ that follow, the mean of the estimate minus $\mu_2$ is
 
 $$\frac{n}{n + m}\, (\mu_1 - \mu_2).$$ {#ritardo-stima}
 :::
 
 :::dimostrazione
-The precisions add up, and after $t$ readings the precision is $t/r$. The gain $P/(P + r)$ with $P = r/(t - 1)$ is $1/t$, and the rule $m_t = m_{t-1} + (y_t - m_{t-1})/t$ is that of the mean. The mean of $n$ readings of level $\mu_1$ and $m$ of level $\mu_2$ is $(n \mu_1 + m \mu_2)/(n + m)$, whence (@ritardo-stima).
+The precisions add up, and after $t$ readings the precision is $t/r$. After the first reading, for $t > 1$, the gain $P/(P + r)$ with $P = r/(t - 1)$ is $1/t$, and the rule $m_t = m_{t-1} + (y_t - m_{t-1})/t$ is that of the mean. The mean of $n$ readings of level $\mu_1$ and $m$ of level $\mu_2$ is $(n \mu_1 + m \mu_2)/(n + m)$, whence (@ritardo-stima).
 :::
 
 The distance is reduced in inverse proportion to the time, while the declared variance is already small. For the Nile, with twenty-eight years at the first level and seventy-two at the second, in 1970 the estimate is still 69 units above the present level, and the filter declares an uncertainty of 12. The steady-state gain of (@varianza-regime) would have absorbed the same jump in a few years.
@@ -202,7 +202,7 @@ If the model is exact, the innovations $e_t = y_t - \mathbb{E}[y_t ∣ y_{<t}]$ 
 Given the past values, the mean of $e_t$ is zero by definition, hence so is the overall mean. For $s < t$ the innovation $e_s$ is a function of the values up to $s$, and $\mathbb{E}[e_t e_s] = \mathbb{E}\left[e_s\, \mathbb{E}[e_t ∣ y_{<t}]\right] = 0$.
 :::
 
-The test is carried out without knowing the true state. For Gaussian innovations, which are independent if uncorrelated, twelve equal signs in a row have probability $2 \cdot 2^{-12} = 1/2048$. Positive correlations between neighbouring innovations indicate a gain that is too low, negative correlations a gain that is too high. The check reveals that the model is wrong and does not say which is the right one. Increasing $q$ is a remedy that acknowledges the ignorance and leaves the filter the possibility of correcting itself.
+The test is carried out without knowing the true state. For jointly Gaussian and uncorrelated innovations, hence independent ones, the probability of all the signs being alike in a group of twelve is $2 \cdot 2^{-12} = 1/2048$. In the drifting level model, positive correlations between neighbouring innovations suggest too low a gain, negative correlations too high a gain. The check suggests where to look for the error. Increasing $q$ is a remedy that acknowledges the ignorance and leaves the filter the possibility of correcting itself.
 
 :::proposizione{#decimali-finiscono} When the decimals run out
 For any value of $K$, even a rounded one, the expression
@@ -216,7 +216,7 @@ is not negative. If $K$ differs from the optimal one by an amount $\varepsilon$,
 The expression (@forma-stabile) is a sum of non-negative terms, and is a parabola in $K$ with its minimum at the optimal gain and second-degree coefficient $P + R$. The second expression is linear in $K$.
 :::
 
-With few digits the shorter form may therefore fall below zero, above all when $R$ is very small compared with $P$ and $K$ is close to one. James Potter proposed keeping the root of the variance, which when squared cannot be negative, and the on-board computer of Apollo adopted his form. Present-day programs still follow the same idea ([Murphy II, § 8.2.2.6]({{fonte:murphy2}})).
+With few digits the shorter form may therefore lose precision or even fall below zero if the calculation gives $K > 1$. Care is needed above all when $R$ is very small compared with $P$ and $K$ is close to one. James Potter proposed keeping the root of the variance, which when squared cannot be negative, and the on-board computer of Apollo adopted his form. Present-day programs still follow the same idea ([Murphy II, § 8.2.2.6]({{fonte:murphy2}})).
 
 # particelle
 
@@ -225,11 +225,11 @@ With few digits the shorter form may therefore fall below zero, above all when $
 The measurement of the distance from the lighthouse is not a linear function of the position, and the distribution that results from it has two maxima. A bell can all the same be chosen in the best way, in a precise sense.
 
 :::proposizione{#migliore-campana} The nearest bell
-Among all the Gaussian bells $q$, the one that makes smallest the divergence $D(p \,\|\, q)$ from a distribution $p$ has the mean and the variance of $p$.
+Let $p$ be a density with finite entropy and finite positive variance. Among all the Gaussian bells $q$, the one that makes smallest the divergence $D(p \,\|\, q)$ from $p$ has the mean and the variance of $p$.
 :::
 
 :::dimostrazione
-We have $D(p \,\|\, q) = \mathbb{E}_p[\ln p] - \mathbb{E}_p[\ln q]$, and only the second term depends on $q$. For a bell of mean $m$ and variance $s^2$ it is $\frac{1}{2} \ln (2 \pi s^2) + \mathbb{E}_p[(x - m)^2]/(2 s^2)$. The minimum in $m$ is at the mean of $p$, and on differentiating with respect to $s^2$ one finds that $s^2$ is the variance.
+We have $D(p \,\|\, q) = \mathbb{E}_p[\ln p] - \mathbb{E}_p[\ln q]$, and only the second term depends on $q$. For a bell of mean $m$ and variance $s^2$ the term $-\mathbb{E}_p[\ln q]$ is $\frac{1}{2} \ln (2 \pi s^2) + \mathbb{E}_p[(x - m)^2]/(2 s^2)$. The minimum in $m$ is at the mean of $p$, and on differentiating with respect to $s^2$ one finds that $s^2$ is the variance.
 :::
 
 For the boat the best bell is centred on the lighthouse, with a typical deviation of 3.74 km. It assigns 21% to the strip within one kilometre of the rocks, where the true distribution has 4%. The criterion guarantees only that no other bell is better.
@@ -237,25 +237,25 @@ For the boat the best bell is centred on the lighthouse, with a typical deviatio
 ### A crowd in place of a formula
 
 :::teorema{#pesi-importanza} Sampling with weights
-Let $x_1, \ldots, x_n$ be drawn from the predicted distribution $P(x)$ and set $w_i = P(y ∣ x_i)/\sum_j P(y ∣ x_j)$. For every function $g$ of finite variance
+Let $x_1, \ldots, x_n$ be drawn independently from the predicted distribution $P(x)$. For the reading $y$ let the density $P(y ∣ x)$ be positive and bounded as $x$ varies. Set $w_i = P(y ∣ x_i)/\sum_j P(y ∣ x_j)$. For every function $g$ of finite variance under $P(x)$ we have, almost surely,
 
 $$\sum_i w_i\, g(x_i) \to \mathbb{E}[g(x) ∣ y], \quad n \to \infty.$$ {#media-pesata-folla}
 :::
 
 :::dimostrazione
-Divide the numerator and the denominator by $n$. By the law of large numbers the first tends to $\int g(x)\, P(y ∣ x)\, P(x)\, dx$, the second to $\int P(y ∣ x)\, P(x)\, dx = P(y)$. The ratio is the mean according to Bayes’ rule.
+Divide both numerator and denominator by $n$. By the law of large numbers the first tends to $\int g(x)\, P(y ∣ x)\, P(x)\, dx$, the second to $\int P(y ∣ x)\, P(x)\, dx = P(y)$. The ratio is the mean according to Bayes’ rule.
 :::
 
-The particle filter carries out in this way the correction of (@due-mosse), and obtains the prediction by moving every particle with the law of motion. The error decreases as $1/\sqrt{n}$, and at no point has it been required that the laws be linear or Gaussian ([Murphy II, § 13.2]({{fonte:murphy2}})).
+The particle filter carries out in this way the correction of (@due-mosse), and obtains the prediction by moving every particle with the law of motion. In a single correction with independent draws, under the preceding assumptions, the typical error decreases as $1/\sqrt{n}$, and at no point has it been required that the laws be linear or Gaussian ([Murphy II, § 13.2]({{fonte:murphy2}})).
 
-If the weights were multiplied from step to step, a single particle would end up by collecting almost all of them. The new drawing according to the weights replaces the useless particles with copies of the good ones. A measure of the need for it is the effective number
+If the weights were multiplied from step to step, a single particle might end up collecting almost all of them. The new drawing according to the weights replaces the useless particles with copies of the good ones. A measure of the need for it is the effective number
 
 $$n^{*} = \frac{1}{\sum_i w_i^2},$$ {#numero-efficace-folla}
 
-equal to $n$ when the weights are equal and to one when only one is different from zero. The copies are not however new information, and by dint of drawing the crowd may be reduced to the descendants of a few positions. The number needed grows rapidly with the dimension of the state. If in each of $d$ independent components the measurement reduces (@numero-efficace-folla) by a factor $c$, in all it reduces it by $c^d$, and with $c = 1/3$ and ten components one particle in every 59,049 remains.
+equal to $n$ when the weights are equal and to one when only one is different from zero. The copies are not however new information, and by dint of drawing the crowd may be reduced to the descendants of a few positions. The number needed grows rapidly with the dimension of the state. If the weights are products of $d$ independent factors, for large crowds the ratio of (@numero-efficace-folla) to $n$ tends to the product of the ratios for the individual components. To see this, divide the sum of the raw weights and the sum of their squares by $n$ and apply the law of large numbers. If each component leaves a fraction $c$, the fraction left in all is $c^d$, and with $c = 1/3$ and ten components one particle in every 59,049 remains.
 
 :::esempio{#campana-folla} Between the bell and the crowd
-The astronauts’ measurements were not proportional to the position. The extended filter replaces at every step the curved law $h(x)$ with the straight line tangent at the current estimate, $h(m) + h'(m)(x - m)$, and applies (@correzione-matrici) with $H = h'(m)$ ([Murphy II, § 8.3.2]({{fonte:murphy2}})). The filter called unscented passes through the curved law $2d + 1$ points chosen around the mean and makes the bell again on the results (§ 8.4). Both cost little, and require that the curvature be small within the present uncertainty and that one bell be enough. For the echo of the lighthouse the tangent at $m = 0$ does not exist, and a single bell would describe the result badly in any case.
+The astronauts’ measurements were not proportional to the position. The extended filter replaces at every step the curved law $h(x)$ with the straight line tangent at the current estimate, $h(m) + h'(m)(x - m)$, and applies (@correzione-matrici) with $H = h'(m)$ and innovation $y - h(m)$ ([Murphy II, § 8.3.2]({{fonte:murphy2}})). The filter called unscented passes through the curved law $2d + 1$ points chosen around the mean and makes the bell again on the results (§ 8.4). Both cost little, and require that the curvature be small within the present uncertainty and that one bell be enough. For the echo of the lighthouse the tangent at $m = 0$ does not exist, and a single bell would describe the result badly in any case.
 :::
 
 # stato

@@ -280,7 +280,7 @@ lab({
     return [
       f(
         copy.readTheAnswer,
-        copy.checkOpeningHoursFor + day.toLowerCase() + copy.inTheLibraryRegisterBeforeJudging,
+        copy.checkOpeningHoursFor + day + copy.inTheLibraryRegisterBeforeJudging,
         text(260, 55, day, G, 24) + text(260, 118, s, T, 23) + text(260, 179, source, C),
         copy.documentForThisDay + (retrieve(day) >= 0 ? copy.present : copy.absent),
       ),

@@ -22,8 +22,8 @@ export const structures = [
     'strutture#guadagno',
     'albero mutua entropia-condizionata guadagno-kalman',
     [
-      'Riduzione media dell’entropia delle classi dopo la risposta a una domanda. Un albero sceglie a ogni nodo la domanda per la quale è maggiore.',
-      'The mean reduction of the entropy of the classes after the answer to a question. A tree chooses at each node the question for which it is greatest.',
+      'Riduzione media dell’entropia delle classi dopo la risposta a una domanda. Un albero che usa questo criterio sceglie a ogni nodo la domanda che dà il maggior guadagno.',
+      'The mean reduction of the entropy of the classes after the answer to a question. A tree that uses this criterion chooses the question with the greatest gain at each node.',
     ],
     [
       'Otto schede fra due stazioni, un bit di dubbio. La domanda «sei tacche o più?» ne toglie 0,549.',
@@ -52,8 +52,8 @@ export const structures = [
     'strutture#centri strutture#arresto strutture#quanti',
     'mse miscela em supervisionato',
     [
-      'Procedimento che divide i dati in k gruppi, ripetendo due operazioni. Ogni dato va al centro più vicino, poi ogni centro si porta nella media dei propri dati. Il punto d’arresto dipende dai centri di partenza.',
-      'A procedure that divides the data into k groups by repeating two operations. Each datum goes to the nearest centre, then each centre moves to the mean of its own data. The point where it stops depends on the initial centres.',
+      'Procedimento che divide i dati in k gruppi, ripetendo due operazioni. Ogni dato va al centro più vicino, poi ogni centro si porta nella media dei propri dati. Il punto d’arresto può dipendere dai centri di partenza.',
+      'A procedure that divides the data into k groups by repeating two operations. Each datum goes to the nearest centre, then each centre moves to the mean of its own data. Where it stops may depend on the initial centres.',
     ],
   ],
 ];
@@ -77,8 +77,8 @@ export const nets = [
     'strati#strati generazione#lettura strati#xor',
     'neurone relu xor autoencoder embedding',
     [
-      'Uno strato è nascosto quando nessun dato ne prescrive i valori. I numeri che vi si formano sono la rappresentazione dell’ingresso, cioè la forma in cui la rete lo ha riscritto per rispondere.',
-      'A layer is hidden when no datum prescribes its values. The numbers that form there are the representation of the input, that is, the form in which the network has rewritten it in order to answer.',
+      'Strato intermedio fra gli ingressi e le uscite. Di regola gli esempi non ne prescrivono i valori. I numeri che vi si formano sono la rappresentazione dell’ingresso, cioè la forma in cui la rete lo ha riscritto per rispondere.',
+      'A layer between the inputs and the outputs. The examples generally leave its values unspecified. The numbers that form there are the representation of the input, that is, the form in which the network has rewritten it in order to answer.',
     ],
     [
       'Due ingressi, due domande intermedie, una risposta.',
@@ -92,8 +92,8 @@ export const nets = [
     'generazione#errore generazione#laboratorio memoria#ritorno',
     'derivata grad jacobiana svanito',
     [
-      'Calcolo ordinato delle derivate della perdita rispetto a tutti i pesi. Si parte dall’uscita e a ogni passaggio si moltiplica per la derivata locale, riutilizzando i conti già fatti.',
-      'An ordered calculation of the derivatives of the loss with respect to all the weights. It starts from the output and at each passage multiplies by the local derivative, reusing the sums already done.',
+      'Calcolo ordinato delle derivate della perdita rispetto a tutti i pesi. Si parte dall’uscita e a ogni passaggio si moltiplica per la derivata locale. Dove si riuniscono più vie se ne sommano i contributi.',
+      'An ordered calculation of the derivatives of the loss with respect to all the weights. It starts from the output and multiplies by the local derivative at each step. Where several paths meet, their contributions are added.',
     ],
   ],
   [
@@ -103,8 +103,8 @@ export const nets = [
     'generazione#ritmo gpt#scelta',
     'autoregressiva temperatura nucleo particelle',
     [
-      'Scelta di un esito a sorte, con le probabilità stabilite da un modello. Un numero fra zero e uno cade in uno dei tratti in cui il segmento è stato diviso.',
-      'The choice of an outcome at random, with the probabilities set by a model. A number between zero and one falls in one of the stretches into which the segment has been divided.',
+      'Scelta di un esito a sorte, con le probabilità stabilite da un modello. A ogni esito si assegna un tratto di lunghezza pari alla sua probabilità. Un numero estratto uniformemente fra zero e uno sceglie il tratto.',
+      'The choice of an outcome at random, with the probabilities set by a model. Each outcome is given a segment equal in length to its probability. A number drawn uniformly between zero and one selects the segment.',
     ],
     [
       'Lo zero occupa un ottavo del segmento. La ruota indica 0,42, e si scrive uno.',
@@ -118,8 +118,8 @@ export const nets = [
     'generazione#ritmo gpt#bersaglio',
     'campionamento markov gpt ngramma autocorrelazione',
     [
-      'Generazione nella quale ogni elemento prodotto rientra fra gli ingressi del passo seguente. Un errore resta scritto e influisce su tutto ciò che viene dopo.',
-      'Generation in which each element produced goes back among the inputs of the next step. An error stays on record and affects all that follows.',
+      'Generazione nella quale ogni elemento prodotto rientra fra gli ingressi del passo seguente. Un errore resta scritto e può influire su ciò che viene dopo.',
+      'Generation in which each element produced goes back among the inputs of the next step. An error stays on record and may affect what follows.',
     ],
   ],
 ];
@@ -157,8 +157,8 @@ export const language = [
     'testo#lettura testo#riserva',
     'smoothing ngramma',
     [
-      'Stima della probabilità complessiva di ciò che non si è ancora incontrato. È la frequenza delle osservazioni comparse una volta sola.',
-      'An estimate of the overall probability of what has not yet been met. It is the frequency of the observations that appeared once only.',
+      'Stima della probabilità complessiva di ciò che non si è ancora incontrato. Si divide il numero delle specie comparse una sola volta per il numero totale delle osservazioni.',
+      'An estimate of the overall probability of what has not yet been met. Divide the number of species seen just once by the total number of observations.',
     ],
     [
       'Venti parole nei quattro dispacci. I quattro verbi vi compaiono una volta sola.',
@@ -173,11 +173,11 @@ export const language = [
     'bpe onehot embedding',
     [
       'Unità in cui un testo viene diviso prima di essere consegnato al modello. Può essere una parola, una sua parte o un segno. L’insieme dei token ammessi si chiama vocabolario.',
-      'The unit into which a text is divided before it is handed to the model. It can be a word, a part of one or a mark. The set of the admitted tokens is called the vocabulary.',
+      'The unit into which a text is divided before it is handed to the model. It can be a word, a part of one or a mark. The set of allowed tokens is called the vocabulary.',
     ],
     [
-      'Le parole «cane» e «cani» composte con tre caratteri di piombo.',
-      'The words “cane” and “cani” composed with three pieces of type.',
+      'Le parole «cane» e «cani» composte con tre caratteri di piombo diversi, «can», «e» e «i».',
+      'The words “cane” and “cani” set with three distinct sorts of type, “can”, “e” and “i”.',
     ],
   ],
   [
@@ -187,8 +187,8 @@ export const language = [
     'testo#token',
     'token ngramma onehot',
     [
-      'Da byte pair encoding. Procedimento che costruisce il vocabolario fondendo ogni volta la coppia di segni vicini più frequente. Le parole comuni finiscono in un solo token, quelle rare restano divise.',
-      'From byte pair encoding. A procedure that builds the vocabulary by merging each time the most frequent pair of adjacent signs. Common words end up in a single token, rare ones stay divided.',
+      'Da byte pair encoding. Procedimento che costruisce il vocabolario fondendo ogni volta una delle coppie di segni vicini più frequenti. Una parola comune può finire in un solo token, mentre una rara resta spesso divisa.',
+      'From byte pair encoding. A procedure that builds the vocabulary by merging one of the most frequent pairs of adjacent signs at each step. A common word may become a single token, while a rare one often stays divided.',
     ],
   ],
   [
@@ -213,8 +213,8 @@ export const language = [
     'testo#tabella mathematica#vettori',
     'embedding jacobiana onehot attenzione',
     [
-      'Lista ordinata di numeri. Si può sommare a un’altra di uguale lunghezza e moltiplicare per un numero, e si rappresenta con una freccia. Il prodotto scalare misura quanto due frecce concordino.',
-      'An ordered list of numbers. It can be added to another of equal length and multiplied by a number, and it is drawn as an arrow. The dot product measures how far two arrows agree.',
+      'Lista ordinata di numeri. Si può sommare a un’altra di uguale lunghezza e moltiplicare per un numero, e si rappresenta con una freccia. Il prodotto scalare dipende dalle lunghezze delle due frecce e dall’angolo che formano.',
+      'An ordered list of numbers. It can be added to another of equal length and multiplied by a number, and it is drawn as an arrow. The dot product depends on the lengths of the two arrows and the angle between them.',
     ],
     [
       'Tre passi lungo un asse e due lungo l’altro.',
@@ -228,8 +228,8 @@ export const language = [
     'testo#costo',
     'incrociata sorpresa gpt',
     [
-      'Due elevato al costo medio per token. È il numero di alternative equiprobabili fra le quali si avrebbe la medesima incertezza.',
-      'Two to the power of the mean cost per token. It is the number of equiprobable alternatives among which one would have the same uncertainty.',
+      'Due elevato al costo medio in bit per token. Indica quante alternative equiprobabili darebbero lo stesso costo.',
+      'Two raised to the mean cost in bits per token. It tells how many equally likely alternatives would give the same cost.',
     ],
     [
       'Due bit per token equivalgono a quattro alternative di uguale probabilità.',
@@ -245,8 +245,8 @@ export const layers = [
     'strati#lettura',
     'neurone xor svm',
     [
-      'Macchina di Frank Rosenblatt che riconosceva figure regolando i propri pesi dopo ogni errore. Se una retta separa le due classi, in un numero finito di correzioni la trova.',
-      'Frank Rosenblatt’s machine, which recognised figures by adjusting its own weights after each error. If a line separates the two classes, it finds one in a finite number of corrections.',
+      'Macchina di Frank Rosenblatt che riconosceva figure regolando i propri pesi dopo ogni errore. Ripassando tutte le schede trova in un numero finito di correzioni una retta che separi nettamente le due classi, se ne esiste una.',
+      'Frank Rosenblatt’s machine, which recognised figures by adjusting its own weights after each error. If a line strictly separates the cards of the two classes, repeated passes over the cards find one in a finite number of corrections.',
     ],
     [
       'Fotocellule, manopole mosse da motori e una lampada per la risposta.',
@@ -260,8 +260,8 @@ export const layers = [
     'strati#xor strati#strati',
     'percettrone nascosto relu controllo',
     [
-      'Operazione che vale uno quando i due ingressi sono diversi. Nessuna retta separa i due casi, e un solo neurone non può calcolarla. Con uno strato nascosto diventa possibile.',
-      'An operation that is one when the two inputs differ. No line separates the two cases, and a single neuron cannot compute it. With a hidden layer it becomes possible.',
+      'Operazione su due bit che vale uno se sono diversi, zero se sono uguali. Nessuna retta separa gli uni dagli zeri, e un solo neurone a soglia non può calcolarla. Con uno strato nascosto diventa possibile.',
+      'An operation on two bits that gives one when they differ and zero when they agree. No line separates the ones from the zeros, so a single threshold neuron cannot compute it. With a hidden layer it becomes possible.',
     ],
     [
       'Le due caselle alte stanno su una diagonale, le basse sull’altra.',
@@ -275,8 +275,8 @@ export const layers = [
     'strati#strati',
     'nascosto neurone sigmoide',
     [
-      'Da rectified linear unit. Funzione che lascia passare i numeri positivi e annulla i negativi. La sua derivata vale zero o uno, e attraverso le unità accese l’errore risale senza ridursi.',
-      'From rectified linear unit. A function that lets positive numbers through and sets negative ones to zero. Its derivative is zero or one, and through the units that are on the error climbs back undiminished.',
+      'Da rectified linear unit. Funzione che lascia passare i numeri positivi e annulla i negativi. La derivata vale zero a sinistra dell’origine e uno a destra. Nel punto di piega non esiste e per il calcolo si sceglie di solito zero.',
+      'From rectified linear unit. A function that lets positive numbers through and sets negative ones to zero. Its derivative is zero to the left of the origin and one to the right. At the bend the derivative does not exist. In calculations it is customary to use zero there.',
     ],
     [
       'Piatta a sinistra dello zero, di pendenza uno a destra.',
@@ -290,8 +290,8 @@ export const layers = [
     'strati#softmax',
     'softmax sigmoide temperatura',
     [
-      'Punteggio reale che precede la trasformazione in probabilità. Contano le differenze fra i punteggi, e aggiungere a tutti la stessa quantità non cambia nulla.',
-      'A real score that comes before the transformation into a probability. What matters is the differences between the scores, and adding the same amount to them all changes nothing.',
+      'Punteggio reale che precede la trasformazione in probabilità. Nella softmax contano le differenze fra i punteggi, e aggiungere a tutti la stessa quantità non cambia le probabilità.',
+      'A real score that comes before the transformation into a probability. In the softmax only the differences between scores matter. Adding the same amount to all of them leaves the probabilities unchanged.',
     ],
     [
       'Quattro punteggi, due sopra lo zero e due sotto.',
@@ -316,8 +316,8 @@ export const layers = [
     'strati#ottimizzatore gpt#allenamento',
     'grad tasso adam',
     [
-      'Discesa del gradiente nella quale ogni correzione usa soltanto alcuni esempi, il batch. La direzione è un poco incerta e in media è quella giusta. Il risparmio di calcolo permette molte più correzioni.',
-      'Gradient descent in which each correction uses only a few examples, the batch. The direction is a little uncertain and on average is the right one. The saving in computation allows many more corrections.',
+      'Discesa del gradiente nella quale ogni correzione usa soltanto alcuni esempi, il batch. Se i gruppi di pari grandezza sono tutti equiprobabili, la media dei loro gradienti dà quello dell’intero insieme. Il risparmio di calcolo permette molte più correzioni.',
+      'Gradient descent in which each correction uses only a few examples, the batch. If all batches of a given size are equally likely, the mean of their gradients equals the gradient over all the examples. The saving in computation allows many more corrections.',
     ],
     [
       'Quattro dispacci e uno solo estratto per la correzione.',
@@ -327,12 +327,12 @@ export const layers = [
   [
     'adam',
     ['Adam', 'Adam'],
-    'm̂ / √v̂',
+    '−η m̂ / (√ŝ + ε)',
     'strati#ottimizzatore gpt#allenamento',
     'sgd tasso grad esponenziale',
     [
-      'Metodo che tiene per ogni peso un lisciamento esponenziale del gradiente e uno del suo quadrato, e divide il primo per la radice del secondo. Pesi con gradienti molto diversi compiono così passi di grandezza simile.',
-      'A method that keeps for each weight an exponential smoothing of the gradient and one of its square, and divides the first by the root of the second. Weights with very different gradients thus take steps of similar size.',
+      'Metodo che tiene per ogni peso due medie esponenziali, della pendenza e del suo quadrato. Corretto l’avvio da zero, divide la prima per la radice della seconda, aumentata di un piccolo ε per evitare di dividere per zero.',
+      'A method that keeps two exponential averages for each weight, one of the slope and one of its square. After correcting for the start at zero it divides the first by the square root of the second plus a small ε to avoid division by zero.',
     ],
     [
       'Due gradienti di grandezza assai diversa e i passi che ne ricavano i due metodi.',
@@ -346,8 +346,8 @@ export const layers = [
     'strati#vettori gpt#calcolo',
     'vettore onehot token nascosto',
     [
-      'Vettore imparato che rappresenta una parola. Parole usate in contesti simili ricevono vettori vicini, senza che alcuno abbia indicato la somiglianza.',
-      'A learned vector that represents a word. Words used in similar contexts receive vectors close to one another, although no one has pointed out the likeness.',
+      'Vettore appreso che rappresenta un token. Parole usate in contesti simili possono ricevere vettori vicini, senza che alcuno abbia indicato la somiglianza.',
+      'A learned vector that represents a token. Words used in similar contexts may receive vectors close to one another, although no one has pointed out the likeness.',
     ],
     [
       'Tre parole su una mappa disegnata per esempio. «Cane» e «cucciolo» hanno ricevuto vettori vicini.',
@@ -361,8 +361,8 @@ export const layers = [
     'mathematica#gradiente visione#resnet',
     'derivata backprop vettore',
     [
-      'Tabella delle derivate di ogni uscita rispetto a ogni ingresso. La jacobiana di due passaggi successivi è il prodotto delle due tabelle.',
-      'The table of the derivatives of each output with respect to each input. The Jacobian of two successive passages is the product of the two tables.',
+      'Tabella delle derivate di ogni uscita rispetto a ogni ingresso. La jacobiana di due passaggi successivi è il prodotto delle due tabelle, quella del secondo passaggio a sinistra.',
+      'The table of the derivatives of each output with respect to each input. The Jacobian of two successive steps is the product of the two tables, with that of the second step on the left.',
     ],
     [
       'Le uscite x + 2y e x + y hanno per jacobiana questa tabella.',
@@ -378,8 +378,8 @@ export const memories = [
     'memoria#lettura memoria#ricordi',
     'oja stato energia-libera',
     [
-      'Rete nella quale ogni unità è collegata a tutte le altre con pesi simmetrici. I ricordi sono stati stabili, e da un frammento la rete può ritornare al ricordo intero.',
-      'A network in which each unit is connected to all the others with symmetric weights. The memories are stable states, and from a fragment the network can go back to the whole memory.',
+      'Rete nella quale ogni unità è collegata a tutte le altre con pesi simmetrici. Quando un ricordo è uno stato stabile, alla rete può bastare un frammento per ritrovarlo.',
+      'A network in which each unit is connected to all the others with symmetric weights. When a memory is a stable state, a fragment may be enough for the network to recover it.',
     ],
   ],
   [
@@ -419,8 +419,8 @@ export const memories = [
     'memoria#ritorno visione#resnet',
     'backprop rnn lstm residua',
     [
-      'Effetto delle molte moltiplicazioni che un errore subisce risalendo una rete profonda o una lunga sequenza. Con fattori minori di uno il segnale si estingue, con fattori maggiori diventa ingovernabile.',
-      'The effect of the many multiplications that an error undergoes in climbing back through a deep network or a long sequence. With factors below one the signal dies out, with larger factors it becomes unmanageable.',
+      'Effetto delle molte moltiplicazioni che il segnale d’errore subisce risalendo una rete profonda o una lunga sequenza. Con un fattore costante di modulo minore di uno il segnale si estingue, con uno di modulo maggiore di uno cresce senza limite.',
+      'The effect of the many multiplications that the error signal undergoes on its way back through a deep network or a long sequence. With a constant factor of magnitude less than one the signal dies out. With one of magnitude greater than one it grows without bound.',
     ],
   ],
   [
@@ -430,8 +430,8 @@ export const memories = [
     'memoria#lstm',
     'gru svanito stato rnn',
     [
-      'Da long short-term memory. Cella ricorrente che conserva una memoria separata dallo stato. Tre porte stabiliscono quanto dimenticare, quanto scrivere e quanto mostrare.',
-      'From long short-term memory. A recurrent cell that keeps a memory separate from the state. Three gates decide how much to forget, how much to write and how much to show.',
+      'Da long short-term memory. Cella ricorrente che conserva una memoria separata dall’uscita. Tre porte stabiliscono quanto dimenticare, quanto scrivere e quanto mostrare.',
+      'From long short-term memory. A recurrent cell that keeps a memory separate from the output. Three gates decide how much to forget, how much to write and how much to show.',
     ],
     [
       'La memoria attraversa la cella sotto le tre porte.',
@@ -441,7 +441,7 @@ export const memories = [
   [
     'gru',
     ['GRU', 'GRU'],
-    'hₜ = z hₜ₋₁ + (1 − z) gₜ',
+    'hₜ = zₜ hₜ₋₁ + (1 − zₜ) gₜ',
     'memoria#gru',
     'lstm rnn stato',
     [
@@ -460,8 +460,8 @@ export const memories = [
     'memoria#riassunto transformer#famiglie',
     'attenzione autoencoder transformer',
     [
-      'La prima parte trasforma l’ingresso in una rappresentazione, la seconda ne ricava l’uscita un elemento alla volta. Se fra le due passa un solo vettore, una frase lunga vi entra a fatica.',
-      'The first part turns the input into a representation, the second draws the output from it one element at a time. If a single vector passes between the two, a long sentence hardly fits into it.',
+      'La prima parte trasforma l’ingresso in una rappresentazione, la seconda ne ricava l’uscita, nella traduzione una parola alla volta. Se fra le due passa un solo vettore, una frase lunga vi entra a fatica.',
+      'The first part turns the input into a representation, the second derives the output from it, one word at a time in translation. If a single vector passes between the two, a long sentence hardly fits into it.',
     ],
     [
       'Tutto ciò che il decoder riceve passa per h.',

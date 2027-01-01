@@ -532,8 +532,8 @@ export const backward = {
   ),
   pesi: figure(
     t(
-      'I sei pesi di due unità nascoste, opposti ai due lati del centro e opposti fra le due unità.',
-      'The six weights of two hidden units, opposite on the two sides of the centre and opposite between the two units.',
+      'I sei pesi di ciascuna delle due unità nascoste, opposti ai due lati del centro e opposti fra le due unità.',
+      'The six weights of each of the two hidden units, opposite on the two sides of the centre and opposite between the two units.',
     ),
     t(
       'I pesi trovati in una delle prove riuscite. Le grandezze quasi raddoppiano da una coppia all’altra. L’ordine delle coppie cambia da prova a prova.',
@@ -580,8 +580,8 @@ export const backward = {
       'With ten digits of memory there are 1,024 notebooks, and a small network has 25 knobs.',
     ),
     t(
-      'I taccuini necessari al crescere della memoria e le manopole di una rete con due stadi nascosti. La scala verticale raddoppia a ogni tratto uguale. Fino a tre cifre la tabella è la più piccola.',
-      'The notebooks required as memory grows, and the knobs of a network with two hidden stages. The vertical scale doubles over equal stretches. Up to three digits the table is the smaller of the two.',
+      'I taccuini necessari al crescere della memoria e le manopole di una rete con due unità nascoste. La scala verticale raddoppia a ogni tratto uguale. Fino a tre cifre la tabella è la più piccola.',
+      'The notebooks required as memory grows, and the knobs of a network with two hidden units. The vertical scale doubles over equal stretches. Up to three digits the table is the smaller of the two.',
     ),
     contexts,
   ),

@@ -9,7 +9,7 @@ The vector $w$ makes $|y - X w|^2$ smallest if and only if the residuals are ort
 
 $$X^{\top} (X w - y) = 0.$$ {#equazioni-normali}
 
-The minimum is unique when no column is a combination of the others.
+The coefficient vector is unique if and only if no column is a combination of the others.
 :::
 
 :::dimostrazione
@@ -20,7 +20,7 @@ $$|y - X(w + d)|^2 = |y - X w|^2 + |X d|^2 + 2\, d^{\top} X^{\top} (X w - y),$$
 and the last term is zero. The sum therefore cannot decrease, and remains equal only if $X d = 0$, that is $d = 0$ when the columns are independent. Conversely, if $g = X^{\top} (X w - y)$ is not zero, a displacement $d = -\varepsilon g$ with $\varepsilon$ small and positive decreases the sum by about $2 \varepsilon |g|^2$.
 :::
 
-The equations are as many as the unknowns, as Legendre had noted. Geometrically $X w$ runs over a plane as $w$ varies, and (@equazioni-normali) identifies the foot of the perpendicular drawn from $y$ to the plane ([Murphy I, § 11.2.2]({{fonte:murphy1}})). When the table has a single column of ones, the only equation is $\sum_i (w - y_i) = 0$, and the solution is the mean.
+The equations are as many as the unknowns, as Legendre had noted. Geometrically $X w$ ranges over the subspace spanned by the columns of $X$, and (@equazioni-normali) identifies the orthogonal projection of $y$ onto that subspace ([Murphy I, § 11.2.2]({{fonte:murphy1}})). When the table has a single column of ones, the only equation is $\sum_i (w - y_i) = 0$, and the solution is the mean.
 
 # registro
 
@@ -96,14 +96,14 @@ If $L$ is convex, a point at which the gradient is zero makes $L$ smallest over 
 For fixed $v$ divide by $s$ the inequality $L(v + s(u - v)) - L(v) \le s (L(u) - L(v))$ and let $s$ tend to zero. One obtains $\nabla L(v) \cdot (u - v) \le L(u) - L(v)$, and if the gradient at $v$ is zero $L(u) \ge L(v)$ for every $u$. The other two properties follow by adding the inequalities, or by substituting the affine function in the definition.
 :::
 
-For a rule that is linear in the parameters the quadratic loss is therefore convex, whatever the data, and descending leads to the minimum from any starting point. With an intermediate layer the guarantee [fails](../generazione/#due-apparecchi-indistinguibili).
+For a rule that is linear in the parameters the quadratic loss is therefore convex, whatever the data. With a sufficiently small positive constant step size, gradient descent on the total loss leads to a minimum from any starting point. With an intermediate layer the guarantee [fails](../generazione/#due-apparecchi-indistinguibili).
 
 # laboratorio
 
 ### How long a step can be
 
 :::teorema{#discesa-garantita} A step that reduces the loss
-Let the slope of $L$ change by no more than $M$ times the displacement, $|\nabla L(u) - \nabla L(v)| \le M |u - v|$. Then
+Take $M > 0$. Let the slope of $L$ change by no more than $M$ times the displacement, $|\nabla L(u) - \nabla L(v)| \le M |u - v|$. Then
 
 $$L(w - \eta\, \nabla L(w)) \le L(w) - \eta \left(1 - \frac{\eta M}{2}\right) |\nabla L(w)|^2,$$ {#diminuzione-passo}
 
@@ -114,24 +114,24 @@ and the loss decreases for every $0 < \eta < 2/M$, as long as the gradient is no
 Along the displacement $d = -\eta \nabla L(w)$ the loss varies by the integral of $\nabla L(w + s d) \cdot d$ for $s$ from zero to one. The integrand differs from $\nabla L(w) \cdot d$ by at most $M s |d|^2$, hence the variation does not exceed $\nabla L(w) \cdot d + M |d|^2/2$. Substituting $d$ gives (@diminuzione-passo).
 :::
 
-The strongest guarantee comes from $\eta = 1/M$, when the loss decreases by at least $|\nabla L|^2/(2M)$. The theorem does not require the loss to be convex, and holds for the networks of the following chapters, where however $M$ is unknown and the rate is found by trial ([Murphy I, § 8.2.2]({{fonte:murphy1}})).
+The strongest guarantee comes from $\eta = 1/M$, when the loss decreases by at least $|\nabla L|^2/(2M)$. The theorem does not require the loss to be convex, but it does require the bound on changes in the gradient. For the networks in later chapters such a bound may fail to exist or be unknown, and the rate is often found by trial ([Murphy I, § 8.2.2]({{fonte:murphy1}})).
 
 :::esempio{#lunghezza-passo} The length of the step
-For a single evening the loss is a parabola with $M = x^2$, and the calculation can be done in full. Substituting the new weight in the prediction one finds $w' x - y = (1 - \eta x^2)(w x - y)$. The deviation decreases if $0 < \eta < 2/x^2$. With wind of force 4 the limit is 0.125. A rate of 0.2, harmless on evenings of force 1, would multiply by $-2.2$ the deviation of an evening of force 4.
+For a single evening with $x \ne 0$ the loss is a parabola with $M = x^2$, and the calculation can be done in full. Substituting the new weight in the prediction one finds $w' x - y = (1 - \eta x^2)(w x - y)$. A nonzero deviation decreases in absolute value if $0 < \eta < 2/x^2$. With wind of force 4 the limit is 0.125. A rate of 0.2, harmless on evenings of force 1, would multiply by $-2.2$ the deviation of an evening of force 4.
 :::
 
 :::esempio{#quattro-sere-equazione} The four evenings in a single equation
 If the measurements are already all available (@equazioni-normali) is solved at once. With a single column $2(2w - 6) + 4(4w - 8) + 3(3w - 5) + (w - 3) = 0$, that is $30 w = 62$ and $w \approx 2.067$. The sum of the squares of the deviations is 5.867. With the weight of 2.2, which balanced the signs, it was 6.4. After the four evening corrections, with the weight at 1.8408, it is still 7.397.
 :::
 
-The evening correction uses the gradient of one evening at a time. Every step reduces the loss of that evening and may increase that of the others, so that with a constant rate the weight oscillates and does not come to rest. The advantage is that the measurements need not be kept and that a line which changes in time can be followed. The same rule was applied by Bernard Widrow and Marcian Hoff in 1960 to the weights of an artificial neuron ([Floreano and Mattiussi, § 3.8]({{fonte:floreano}})), and the steady-state behaviour of descent with noise is computed [further on](../strati/#regime-sgd).
+The evening correction uses the gradient of one evening at a time. At a rate of 0.1 each step reduces that evening’s loss if the residual is nonzero and may increase that of the other evenings. Repeating the four evenings in the same order keeps the weight oscillating. The advantage is that the measurements need not be kept and that a line which changes in time can be followed. The same rule was applied by Bernard Widrow and Marcian Hoff in 1960 to the weights of an artificial neuron ([Floreano and Mattiussi, § 3.8]({{fonte:floreano}})), and the steady-state behaviour of descent with noise is computed [further on](../strati/#regime-sgd).
 
 # calma
 
 ### The line with two parameters
 
 :::proposizione{#due-incognite-due} Two unknowns and two equations
-For the rule $\hat{y} = a + b x$ the condition (@equazioni-normali) is equivalent to
+For the rule $\hat{y} = a + b x$, provided the wind strengths are not all equal, condition (@equazioni-normali) is equivalent to
 
 $$b = \frac{\sum_i (x_i - \bar{x})(y_i - \bar{y})}{\sum_i (x_i - \bar{x})^2}, \quad a = \bar{y} - b \bar{x}.$$ {#retta-centrata}
 :::
@@ -144,7 +144,7 @@ For the four evenings $\bar{x} = 2.5$ and $\bar{y} = 5.5$, whence $b = 7/5 = 1.4
 
 ### A narrow valley
 
-With two parameters the loss is a valley in two dimensions, and its curvature depends on the direction. In the direction of curvature $\lambda$ the deviation from the bottom is multiplied at every step by $1 - \eta \lambda$. The rate must be smaller than $2/\lambda_{\max}$, and the least curved direction then proceeds with a factor no better than $1 - 2 \lambda_{\min}/\lambda_{\max}$.
+With two parameters half the sum of squares is a valley in two dimensions, and its curvature depends on the direction. In the direction of curvature $\lambda$ the deviation from the bottom is multiplied at every step by $1 - \eta \lambda$. The rate must be smaller than $2/\lambda_{\max}$, and the least curved direction then proceeds with a factor no better than $1 - 2 \lambda_{\min}/\lambda_{\max}$.
 
 For the four evenings the table $X^{\top} X$ has the rows 4, 10 and 10, 30, and its curvatures are 33.40 and 0.599. The ratio is 55.8, and the descent moves in zigzags in a narrow valley. If the wind is measured from its mean, 2.5, the table becomes diagonal with 4 and 5 and the ratio falls to 1.25. The predictions attainable are the same, and the bottom is reached in a few steps. Subtracting the mean from the inputs, and bringing them to comparable sizes, is one of the simplest and most effective devices of training.
 
@@ -153,11 +153,11 @@ For the four evenings the table $X^{\top} X$ has the rows 4, 10 and 10, 30, and 
 ### Why the error on the data used is deceptive
 
 :::teorema{#scarto-atteso} Deviations on the data used and on new data
-Let the measurements be $y = X w^{*} + e$, with independent errors of zero mean and variance $\sigma^2$, and let $w$ be estimated by least squares on $n$ measurements with $p$ parameters. The mean sum of the squares of the deviations on the measurements used is $(n - p)\, \sigma^2$. On new measurements, taken at the same points, it is $(n + p)\, \sigma^2$.
+Let $X$ be fixed with $p$ linearly independent columns. Let the measurements be $y = X w^{*} + e$, with independent errors of zero mean and variance $\sigma^2$, and let $w$ be estimated by least squares on $n$ measurements with $p$ parameters. The mean sum of the squares of the deviations on the measurements used is $(n - p)\, \sigma^2$. On new measurements, taken at the same points, it is $(n + p)\, \sigma^2$.
 :::
 
 :::dimostrazione
-The predictions $X w$ are the projection of $y$ on the plane generated by the columns, which has dimension $p$. In a system of axes with the first $p$ in the plane, the errors have variance $\sigma^2$ in every direction. The deviations are the part of $e$ perpendicular to the plane, which has $n - p$ components. The error of the predictions with respect to $X w^{*}$ is the part contained in the plane, with $p$ components, and on new measurements it is added to their $n$ errors, which are independent of it.
+The predictions $X w$ are the orthogonal projection of $y$ onto the $p$-dimensional subspace spanned by the columns. Choose orthonormal axes, the first $p$ in that subspace. The errors have variance $\sigma^2$ in every direction. The residuals $X w - y$ are the negative of the component of $e$ perpendicular to the subspace, with $n-p$ coordinates. The prediction error relative to $X w^{*}$ is the projection of $e$ onto the subspace, with $p$ coordinates. On fresh measurements their $n$ errors are subtracted from this projection. They are independent of the earlier errors and have zero mean, so the variances add.
 :::
 
 The mean difference is $2 p\, \sigma^2$. Every parameter takes a part of the noise away from the deviations and adds as much to the future predictions. With $p = n = 4$ the deviations are zero whatever may have happened, and the error on new evenings is twice the unavoidable one, even at the points already visited. Outside their interval the third-degree curve is far more mistaken, as was seen at zero wind.
@@ -165,7 +165,7 @@ The mean difference is $2 p\, \sigma^2$. Every parameter takes a part of the noi
 The theorem supposes that the true law belongs to the family. When it does not the mean error has a further part.
 
 :::proposizione{#distorsione-varianza} Bias and variance
-Let $\hat{f}$ be the rule derived from a random set of data, $\bar{f}$ its mean over all the possible sets and $m$ the conditional mean. At every point
+Let $\hat{f}$ be the rule derived from a random set of data, $\bar{f}$ its mean over all the possible sets and $m$ the conditional mean. At every point where the prediction has finite second moment
 
 $$\mathbb{E}\left[(\hat{f} - m)^2\right] = (\bar{f} - m)^2 + \mathbb{E}\left[(\hat{f} - \bar{f})^2\right].$$ {#distorsione-formula}
 :::
@@ -178,7 +178,7 @@ A poor family is always mistaken in the same way, a rich one chases the data and
 
 ### Cross-validation
 
-Set one evening aside, fit the parameters on the other three and measure the error on the evening left out. Repeat for each evening and add the squared errors. The totals are 8.84 with one parameter, 9.43 with two and 142.2 with three ([Murphy I, § 4.5.5]({{fonte:murphy1}})). Three evenings cannot determine a curve with four parameters. The curve with three parameters fares poorly on this test. The choice between the two lines remains uncertain. The first has a slight advantage in cross-validation, while the second predicts the fifth and sixth evenings better. Knowing how the line behaves on calm evenings would help us choose.
+Set one evening aside, fit the parameters on the other three and measure the error on the evening left out. Repeat for each evening and add the squared errors. The totals are 8.84 with one parameter, 9.43 with two and 142.2 with a three-parameter parabola ([Murphy I, § 4.5.5]({{fonte:murphy1}})). Three evenings cannot determine a curve with four parameters. The curve with three parameters fares poorly on this test. The choice between the two lines remains uncertain. The first has a slight advantage in cross-validation, while the second predicts the fifth and sixth evenings better. Knowing how the line behaves on calm evenings would help us choose.
 
 :::esempio{#oscilla-sera} How much an evening fluctuates
 For one hundred independent digits with probability $p$ of inversion the typical deviation of the count is $\sqrt{100\, p (1 - p)}$. With $p = 0.055$ it is about 2.28 digits. By [@scarto-atteso] the line with two parameters suggests $\sigma^2 \approx 3.2/2 = 1.6$, that is 1.26 digits. Four fortunate evenings may give the impression of a rule more precise than the line allows. To halve the relative fluctuation one must send four hundred zeros in place of one hundred.
@@ -193,14 +193,14 @@ Let an event occur with probability $p$ and the prediction declared be $q$. The 
 
 $$L(q) = -p \log_2 q - (1 - p) \log_2 (1 - q) = H_2(p) + D(p \,\|\, q),$$ {#costo-previsione}
 
-where $D$ is the divergence between the two distributions. It is smallest only for $q = p$.
+where $D$ is the divergence between the two distributions. It is smallest only for $q = p$. Outcomes impossible under $p$ contribute nothing to the mean. If $q$ rules out a possible outcome, the mean cost is infinite.
 :::
 
 :::dimostrazione
 Add and subtract $H_2(p) = -p \log_2 p - (1 - p) \log_2 (1 - p)$. The difference is $p \log_2 (p/q) + (1 - p) \log_2 ((1 - p)/(1 - q))$, which by [Gibbs’ inequality](../informazione/#disuguaglianza-gibbs-limite) is positive if $q \ne p$.
 :::
 
-With $p = 0.8$ the minimum is 0.722 bits. The excess is 0.132 bits for whoever declares 60% and 0.618 for whoever declares 99%. A criterion whose minimum is obtained by declaring the probability one holds to be true is called proper. The number of right answers is not so, because it remains equal for any confidence above one half, and does not distinguish the two clerks. The square of the deviation between $q$ and the outcome is also a proper criterion, as follows from [@media-condizionata], but it punishes a wrong certainty with a finite penalty. The logarithm punishes it without limit, and is the only one of the two that can be read as the length of a message.
+With $p = 0.8$ the minimum is 0.722 bits. The excess is 0.132 bits for whoever declares 60% and 0.618 for whoever declares 99%. A criterion that rewards reporting the true probability on average is called proper, and strictly proper if that report alone minimises the expected cost. The number of right answers cannot distinguish the two clerks, since it is the same for any confidence above one half. The square of the deviation between $q$ and the outcome is also a proper criterion, as follows from [@media-condizionata], but it punishes a wrong certainty with a finite penalty. The logarithm punishes it without limit, and is the only one of the two that can be read as the length of a message.
 
 # fiducia
 
@@ -238,58 +238,58 @@ For each card one applies (@derivate-fiducia) with $p = t$ and without the facto
 
 The gradient has the form $(\text{prediction} - \text{outcome})\, x$ already found for the line with (@gradiente-sera), as [MacKay (§ 39.3)]({{fonte:mackay}}) and [Murphy I (§ 10.2)]({{fonte:murphy1}}) observe. The equality of the sums can be checked on the eighty cards: the probabilities 0.973, 0.945, 0.890 and 0.792, multiplied by twenty, add up to 72, which is the number of the cards saved.
 
-The minimum may also not exist. If all the cards saved come from evenings calmer than all those of the cards lost, on multiplying $a$ and $b$ by an increasing factor the confidence tends to the certainty of the observed outcome and the cost to zero, without ever reaching it. The parameters then grow without limit, and the rule becomes a sharp threshold derived from a few cases.
+The minimum may also not exist. If all the cards saved come from evenings calmer than all those of the cards lost, choose $a$ and $b$ so that the score is positive for the former and negative for the latter. Multiplying both by a growing factor sends confidence in the observed outcome towards one and cost towards zero, without ever reaching it. The parameters then grow without limit, and the rule becomes a sharp threshold derived from a few cases.
 
 :::proposizione{#pesi-preferiti} An initial opinion on the weights
-If before the data the weights are held to be distributed like a bell of zero mean and variance $s^2$, the most probable weights after the data make smallest the cost, in natural logarithms, increased by
+If the weights are independent under a Gaussian prior with mean zero and variance $s^2 > 0$, the posterior density is greatest for the weights that minimise the cost in natural logarithms increased by
 
 $$\frac{1}{2 s^2} \sum_j w_j^2.$$ {#penalita-pesi}
 :::
 
 :::dimostrazione
-By Bayes’ rule the logarithm of the final probability is the sum of that of the likelihood, which is the cost with its sign changed, and of that of the initial distribution, which up to constants is (@penalita-pesi) with its sign changed.
+By Bayes’s rule the log posterior density is, up to constants, the sum of the log likelihood, which is the negative cost, and the log prior density, which is the negative of (@penalita-pesi).
 :::
 
 With this addition the minimum always exists and is unique. [MacKay (§ 41.1)]({{fonte:mackay}}) interprets training in this way as an inference, in which the penalty expresses a declared hypothesis. From his point of view a single vector of weights is in any case a poor summary, since many others explain the outcomes almost as well.
 
 :::proposizione{#incertezza-pesi} How uncertain the parameters are
-Near the minimum the cost is approximately a parabola, with the table of curvatures $\sum_i q_i (1 - q_i)\, x_i x_i^{\top}$. The inverse of this table is the variance of the bell that approximates the distribution of the parameters after the data.
+Near the minimum the cost in natural logarithms is approximated by a quadratic. Writing $x_i$ for the input vector including the one for the constant term, the curvature matrix is $\sum_i q_i (1 - q_i)\, x_i x_i^{\top}$. With penalty (@penalita-pesi) one adds $I/s^2$. If the resulting matrix is positive definite, its inverse is the covariance of the bell that approximates the posterior distribution of the weights.
 :::
 
 :::dimostrazione
-The table is the second derivative of the cost, which is derived from the second of (@derivate-fiducia) as in the preceding theorem. The exponential of a parabola with its sign changed is a bell, whose precision is the curvature.
+The matrix without the penalty is the second derivative of the cost, which is derived from the second of (@derivate-fiducia) as in the preceding theorem. The exponential of a parabola with its sign changed is a bell, whose precision is the curvature.
 :::
 
-For the eighty cards the uncertainty about $b \approx -0.754$ is 0.402, more than half of its value. For an evening of force 5, never observed, the score $a + 5b$ is 0.581 with an uncertainty of 0.826, and the confidence of 64.1% is to be understood as a value lying roughly between 44% and 80%. The 74.0% obtained in the other way falls within the interval.
+For the eighty cards without a penalty the uncertainty about $b \approx -0.754$ is 0.402, more than half its absolute value. For wind of force 5, absent from these eighty cards, the score $a + 5b$ is 0.581 with an uncertainty of 0.826, and the confidence of 64.1% is to be understood as a value lying roughly between 44% and 80%. The 74.0% obtained in the other way falls within the interval.
 
 # unita
 
 ### The law that makes the mean true
 
 :::teorema{#gauss-media} Gauss’s theorem
-Let the density of the errors $f$ be positive, continuously differentiable and symmetric. If for every set of independent observations the most probable value of the quantity is the arithmetic mean, then
+Let the density of the errors $f$ be positive, continuously differentiable and symmetric. If for every set of independent observations the arithmetic mean maximises the likelihood of the location parameter, then
 
 $$f(e) = \frac{1}{\sigma \sqrt{2\pi}}\, e^{-e^2/(2\sigma^2)}.$$ {#campana-gauss}
 :::
 
 :::dimostrazione
-Let $\psi$ be the derivative of $\ln f$. The most probable value $m$ satisfies $\sum_i \psi(x_i - m) = 0$, and by hypothesis this occurs every time that $\sum_i (x_i - m) = 0$. By symmetry $\psi$ is odd. With three observations of deviations $u$, $v$ and $-(u + v)$ we have $\psi(u) + \psi(v) = \psi(u + v)$ for every $u$ and $v$. A continuous function with this property is proportional to its argument, $\psi(e) = -e/\sigma^2$, where the sign is negative so that $f$ may have a finite integral. On integrating one finds (@campana-gauss).
+Let $\psi$ be the derivative of $\ln f$. The maximum likelihood estimate $m$ satisfies $\sum_i \psi(x_i - m) = 0$, and by hypothesis this occurs every time that $\sum_i (x_i - m) = 0$. By symmetry $\psi$ is odd. With three observations of deviations $u$, $v$ and $-(u + v)$ we have $\psi(u) + \psi(v) = \psi(u + v)$ for every $u$ and $v$. A continuous function with this property is proportional to its argument, $\psi(e) = -e/\sigma^2$, where the sign is negative so that $f$ may have a finite integral. On integrating one finds (@campana-gauss).
 :::
 
 Gauss’s argument starts from what astronomers already did and derives from it the hypothesis on the errors that justifies it. The connection with squares is immediate.
 
 :::proposizione{#densita-costo-lettura} The density and the cost of a reading
-With Gaussian noise of constant width $\sigma$
+With independent Gaussian errors of mean zero and common width $\sigma > 0$
 
 $$-\log_2 f(y ∣ x) = \frac{(y - \hat{y})^2}{2 \sigma^2 \ln 2} + \log_2 (\sigma \sqrt{2\pi}).$$ {#costo-lettura}
 
-The parameters that make the measurements most probable are those of least squares, and the most probable width has for its square the mean of the squares of the deviations.
+At fixed width the maximum likelihood parameters are those of least squares. If the sum of squares is positive, the maximum likelihood estimate of $\sigma^2$ is the mean squared residual.
 :::
 
 :::dimostrazione
-The formula (@costo-lettura) is the logarithm of (@campana-gauss). On summing over the measurements, the second term does not depend on the parameters of the rule. For the width, if $S$ is the sum of the squares, one differentiates $S/(2\sigma^2) + n \ln \sigma$ and finds $\sigma^2 = S/n$.
+Formula (@costo-lettura) is the negative base-two logarithm of (@campana-gauss). On summing over the measurements, the second term does not depend on the parameters of the rule. For the width, if $S$ is the sum of the squares, one differentiates $S/(2\sigma^2) + n \ln \sigma$ and finds $\sigma^2 = S/n$.
 :::
 
-A count admits only whole numbers, and its probability is obtained by integrating the density over an interval of width $\Delta$. If $\Delta$ is small compared with $\sigma$ the result is about $f \Delta$, and $-\log_2 \Delta$ also appears in the cost. The addition is the same for all the rules. With the most probable width the mean cost of an evening differs between the two lines by $\frac{1}{2} \log_2 (5.867/3.2) \approx 0.437$ bits, and in four evenings the second parameter saves 1.749 bits, which hardly repay the expense of communicating it. The verdict coincides with that of cross-validation.
+If a continuous measurement is rounded to intervals of width $\Delta$, the probability of a reading is found by integrating the density over the corresponding interval. If $\Delta$ is small compared with $\sigma$ the result is about $f \Delta$, and $-\log_2 \Delta$ also appears in the cost. The addition is the same for all the rules. Using this approximation with the width fitted separately for each line the mean cost of an evening differs between the two lines by $\frac{1}{2} \log_2 (5.867/3.2) \approx 0.437$ bits, and in four evenings the second parameter saves 1.749 bits, which hardly repay the expense of communicating it. As in cross-validation, the choice between the two lines remains uncertain.
 
 The formula (@costo-lettura) also shows what changes with other hypotheses. If the errors follow the law $e^{-|e|/s}/(2s)$, which has wider tails, the cost grows with the absolute value, and the most probable estimate is the one that follows the median. To choose a loss is therefore equivalent to declaring what kind of errors one expects.

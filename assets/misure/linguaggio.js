@@ -224,7 +224,7 @@ function score(i, { history = 2, temperature = 1, token = 5 } = {}) {
       'tokens',
       t('Copri la parola da prevedere', 'Cover the word to predict'),
       t(
-        'La frase del test è fissata in anticipo. In alto la storia intera, in basso quella visibile. Dopo ogni taglio rimettiamo il simbolo di inizio e rinumeriamo le posizioni.',
+        'La frase di prova è fissata in anticipo. In alto la storia intera, in basso quella visibile. Dopo ogni taglio rimettiamo il simbolo di inizio e rinumeriamo le posizioni.',
         'The test sentence is fixed in advance. Full history above, visible history below. Each cut restores the start symbol and resets positions.',
       ),
       text(260, 26, t('Riferimento', 'Reference')) +
@@ -239,8 +239,8 @@ function score(i, { history = 2, temperature = 1, token = 5 } = {}) {
       'bars',
       t('Prima di aprire la busta', 'Before opening the envelope'),
       t(
-        'Dividiamo i logit per la temperatura e normalizziamo. Qui vedi i quattro candidati principali. L’entropia usa tutte le probabilità, anche quelle piccolissime.',
-        'Divide logits by temperature and normalise. The four leading candidates are shown here. Entropy uses every probability, including the very small ones.',
+        'Dividiamo i logit per la temperatura, poi applichiamo la softmax. Qui vedi i quattro candidati principali. L’entropia usa tutte le probabilità, anche quelle piccolissime.',
+        'Divide the logits by the temperature, then apply softmax. The four leading candidates are shown here. Entropy uses every probability, including the very small ones.',
       ),
       bars(
         names(top.slice(0, 4)),
@@ -263,7 +263,7 @@ function score(i, { history = 2, temperature = 1, token = 5 } = {}) {
         names(top),
         top.map((k) => p[k]),
         top.indexOf(current.token),
-        'P(' + openingQuote + target + closingQuote + ')',
+        'Q(' + openingQuote + target + closingQuote + ')',
         probability,
       ),
       '−log₂ Q = ' + bit(current.surprise) + ' · H(Q) = ' + bit(current.expected),
@@ -301,7 +301,7 @@ function score(i, { history = 2, temperature = 1, token = 5 } = {}) {
   ];
 }
 export const context = {
-  control: [t('Frase di test', 'Test sentence'), test, 0],
+  control: [t('Frase di prova', 'Test sentence'), test, 0],
   params: [
     param('token', t('Token osservato', 'Observed token'), 6, 5, 1),
     param('history', t('Token precedenti visibili', 'Visible preceding tokens'), 5, 2),

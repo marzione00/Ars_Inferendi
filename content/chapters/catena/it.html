@@ -39,7 +39,7 @@
 
       <section id="lettura">
         <h2>Il genio e le urne</h2>
-        <p>Dietro una tenda vi sono alcune urne piene di sfere colorate. Un genio ne sceglie una secondo una regola casuale, estrae una sfera e ne annuncia il colore. Rimette poi la sfera al suo posto, sceglie un’altra urna in base a quella appena usata, e ricomincia. Chi sta davanti alla tenda conosce i colori. Quale sia l’urna, non lo saprà mai.</p>
+        <p>Dietro una tenda vi sono alcune urne piene di sfere colorate. Un genio ne sceglie una secondo una regola casuale, estrae una sfera e ne annuncia il colore. Rimette poi la sfera al suo posto, sceglie di nuovo in base all’urna appena usata, che può anche riprendere, e ricomincia. Chi sta davanti alla tenda conosce i colori. Quale sia l’urna, non lo saprà mai.</p>
         {{figura:genio}}
         <p>L’esempio si trova in un articolo di Lawrence Rabiner del 1989, che lo attribuisce alle lezioni di Jack Ferguson (<a href="{{fonte:rabiner1989}}">Rabiner</a>, p. 260). Descrive un <strong>modello di Markov nascosto</strong>. Una catena passa da uno stato all’altro come le lettere di <a href="../compressione/#memoria">Markov</a>, e lascia a ogni passo un segno che dipende dallo stato. Si conservano i segni e si cerca la catena.</p>
         <p>La stessa forma aveva il problema del Nilo. Un fiume in un regime sconosciuto lascia ogni anno una portata. Prima di tornare a quel secolo, il contabile volle provare con un registro più breve, del quale conosceva tutte le probabilità.</p>
@@ -55,12 +55,12 @@
       </section>
       <section id="avanti">
         <h2>La tabella in avanti</h2>
-        <p>Le successioni sono molte, gli stati due soltanto. Tutte le storie che la sera del quarto giorno arrivano alla pioggia hanno lo stesso futuro, e le loro probabilità si possono sommare subito. Basta una tabella con due numeri per giorno.</p>
+        <p>Le successioni sono molte, gli stati due soltanto. Tutte le storie che la sera del quarto giorno arrivano alla pioggia danno le stesse probabilità ai seguiti possibili, e le loro probabilità si possono sommare subito. Basta una tabella con due numeri per giorno.</p>
         {{figura:traliccio}}
-        <p>Ogni numero si ottiene dai due precedenti. Si moltiplica ciascuno per la probabilità del passaggio, si somma, e si moltiplica per la probabilità del segno letto.</p>
+        <p>Il primo giorno si moltiplicano le probabilità di asciutto e di pioggia per quelle del segno osservato nei due casi. Dal secondo giorno ogni numero si ottiene dai due precedenti. Si moltiplica ciascuno per la probabilità del passaggio, si somma, e si moltiplica per la probabilità del segno letto.</p>
         <div class="formula-box"><div class="eq"><button type="button" data-term="Probabilità dei segni letti fino al giorno t insieme con lo stato j in quel giorno.">aₜ(j)</button> = <button type="button" data-term="Probabilità del segno del giorno t, se lo stato è j.">P(oₜ ∣ j)</button> Σᵢ aₜ₋₁(i) <button type="button" data-term="Probabilità di passare dallo stato i allo stato j.">P(j ∣ i)</button></div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
-        <p>Per dieci giorni si tratta di una quarantina di prodotti in luogo di circa ventimila. L’aumento è proporzionale alla durata, e questo rende praticabile il procedimento anche su nastri lunghissimi.</p>
-        <p>Divisi per la loro somma, i due numeri dicono quanto sia probabile la pioggia quella sera. Prima della prima lettura è un quarto. Il silenzio del primo giorno la porta al 20,6%. Durante la notte la catena può cambiare stato, e la probabilità diventa 0,206 · 0,7 + 0,794 · 0,1 ≈ 22,4%. Al mattino si legge un altro segno. Ogni giorno comprende dunque una previsione e una correzione.</p>
+        <p>Per dieci giorni si tratta di 56 prodotti in luogo di circa ventimila. L’aumento è proporzionale alla durata, e questo rende praticabile il procedimento anche su nastri lunghissimi.</p>
+        <p>Ogni sera si dividano i due numeri per la loro somma e si riparta il giorno dopo dai numeri così ottenuti. Il secondo dà la probabilità di pioggia. Prima di leggere il nastro vale un quarto. Il silenzio del primo giorno la porta al 20,6%. Durante la notte la catena può cambiare stato, e la probabilità diventa 0,206 · 0,7 + 0,794 · 0,1 ≈ 22,4%. Al mattino si legge un altro segno. Ogni giorno comprende dunque una previsione e una correzione.</p>
         {{figura:credenze}}
         {{trattazione:avanti}}
         <p class="prompt">Segui il nastro giorno per giorno. Prevedi in quale sera la pioggia supera per la prima volta la metà.</p>
@@ -70,7 +70,7 @@
           <figcaption>I nastri sono quattro. Dopo i dieci giorni l’ultimo passo ne fa il conto in bit. <a href="../#avanti">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:avanti}}
-        <p>Il prodotto delle somme è la probabilità del nastro. In bit vale 11,832. Se i giorni fossero stati indipendenti, con uno scatto nel 15% dei casi, il nastro sarebbe costato 12,355. I tre scatti consecutivi diventano meno sorprendenti quando si ammette che il tempo duri.</p>
+        <p>Il prodotto delle somme per le quali si è diviso dà la probabilità del nastro. Il suo costo è di 11,832 bit. Se i giorni fossero stati indipendenti, con uno scatto nel 15% dei casi, il nastro sarebbe costato 12,355. I tre scatti consecutivi diventano meno sorprendenti quando si ammette che il tempo duri.</p>
       </section>
       <section id="indietro">
         <h2>Il futuro corregge il passato</h2>
@@ -78,7 +78,7 @@
         {{figura:ripensamento}}
         <p>Il conto si fa con una seconda tabella, riempita dall’ultimo giorno verso il primo. Essa dice quanto siano probabili i segni successivi a partire da ciascuno stato. Per il quarto giorno il peso del futuro è di 1,811 bit a favore della pioggia, più del silenzio di quella giornata. La probabilità sale al 61,2%.</p>
         <div class="formula-box"><div class="eq">P(sₜ ∣ tutto il nastro) ∝ <button type="button" data-term="Tabella in avanti. Raccoglie i segni fino al giorno t.">aₜ(s)</button> · <button type="button" data-term="Tabella a ritroso. Raccoglie i segni dopo il giorno t. L’ultimo giorno vale uno per tutti gli stati.">bₜ(s)</button></div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
-        <p>Usare i soli segni già arrivati si chiama filtrare. Usare il nastro intero si dice <strong>lisciamento</strong>, perché la curva che ne risulta è più regolare. La guardiana che deve decidere la sera stessa può soltanto filtrare. L’archivista, che legge anni dopo, dispone di entrambi i conti.</p>
+        <p>Usare i soli segni già arrivati si chiama filtrare. Usare il nastro intero si dice <strong>lisciamento</strong>, e spesso la curva che ne risulta è più regolare. La guardiana che deve decidere la sera stessa può soltanto filtrare. L’archivista, che legge anni dopo, dispone di entrambi i conti.</p>
         {{trattazione:indietro}}
         <p class="prompt">Scegli il quarto giorno, poi il decimo. Spiega perché il secondo non cambia.</p>
         <figure class="panel lab" data-lesson="indietro">
@@ -92,9 +92,9 @@
         <h2>La storia più probabile</h2>
         <p>La direttrice voleva un diario, cioè una successione sola di dieci giorni. Il contabile propose di scrivere per ogni giorno lo stato più probabile. Ne risultava una pioggia dal terzo al settimo. Poi cercò fra le 1.024 storie quella più probabile, e trovò dieci giorni asciutti.</p>
         {{figura:storie}}
-        <p>I due conti erano giusti. La storia asciutta ha una probabilità del 5,6%, e nessun’altra la raggiunge. Le storie con qualche giorno di pioggia sono però moltissime e differiscono di poco, chi comincia il secondo giorno, chi il terzo, chi finisce il settimo. Ciascuna vale meno della prima, e insieme valgono più del 94%. In media i giorni di pioggia sono 5,2.</p>
+        <p>I due conti erano giusti. La storia asciutta ha una probabilità del 5,6%, e nessun’altra la raggiunge. Di storie con qualche giorno di pioggia ve ne sono però moltissime. In una la pioggia comincia il secondo giorno, in un’altra il terzo, in un’altra ancora finisce il settimo. Ciascuna vale meno della prima, e insieme valgono più del 94%. In media i giorni di pioggia sono 5,2.</p>
         {{figura:conteggio}}
-        <p>Per trovare la storia migliore non occorre esaminarle tutte. Se due storie arrivano allo stesso stato nella stessa sera, il loro seguito è identico, e quella più cara si può abbandonare. Resta una storia per stato. Il procedimento porta il nome di Andrew <strong>Viterbi</strong>, che lo pubblicò nel 1967 per decodificare messaggi trasmessi su un <a href="../comunicazione/#capacita">canale disturbato</a>.</p>
+        <p>Per trovare la storia migliore non occorre esaminarle tutte. Se due storie arrivano allo stesso stato nella stessa sera, ogni seguito costa altrettanto per entrambe, e quella più cara si può abbandonare. Resta una storia per stato. Il procedimento porta il nome di Andrew <strong>Viterbi</strong>, che lo pubblicò nel 1967 per decodificare messaggi trasmessi su un <a href="../comunicazione/#capacita">canale disturbato</a>.</p>
         <p>Viterbi lo presentò come uno strumento per una dimostrazione, e nell’articolo lo riteneva inferiore al meglio. David Forney mostrò in seguito che quel meglio lo raggiungeva, e disegnò il reticolo che si usa ancora per spiegarlo (<a href="{{fonte:forney2005}}">Forney</a>).</p>
         {{trattazione:cammino}}
         <p class="prompt">Scegli il nastro 1001001001 e confronta i due diari. Trova quello che la catena non avrebbe quasi mai prodotto.</p>
@@ -108,18 +108,18 @@
       </section>
       <section id="taratura">
         <h2>Regolare senza vedere</h2>
-        <p>Restava la terza domanda. Con un diario completo le probabilità si ricavano contando i passaggi. Senza diario non vi è nulla da contare, e senza probabilità non si può ricostruire il diario.</p>
-        <p>Leonard Baum e i suoi colleghi, alla fine degli anni Sessanta, uscirono dal circolo percorrendolo più volte (<a href="{{fonte:baum1970}}">Baum e altri, 1970</a>). Si parte da probabilità qualunque. Con le due tabelle si calcola quanto ogni passaggio sia credibile in ciascun giorno, e lo si conta per quella frazione. I conteggi frazionari danno nuove probabilità, con le quali si ricomincia.</p>
-        <div class="formula-box"><div class="eq">P(j ∣ i) ← <button type="button" data-term="Numero atteso di passaggi da i a j. È una somma di probabilità, una per ogni giorno.">E[n(i → j)]</button> / <button type="button" data-term="Numero atteso di giorni trascorsi nello stato i, escluso l’ultimo.">E[n(i)]</button></div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
+        <p>Restava la terza domanda. Con un diario completo si contano i passaggi e i segni in ciascuno stato. Senza diario non si sa a quale stato attribuire un segno, e senza probabilità non si può ricostruire il diario.</p>
+        <p>Leonard Baum e i suoi colleghi, alla fine degli anni Sessanta, uscirono dal circolo percorrendolo più volte (<a href="{{fonte:baum1970}}">Baum e altri, 1970</a>). Si parte da probabilità positive. Con le due tabelle si calcola quanto ogni passaggio sia credibile in ciascun giorno, e lo si conta per quella frazione. I conteggi frazionari danno nuove probabilità, con le quali si ricomincia.</p>
+        <div class="formula-box"><div class="eq">P(j ∣ i) ← <button type="button" data-term="Numero atteso di passaggi da i a j. È una somma di probabilità, una per ogni coppia di giorni consecutivi.">E[n(i → j)]</button> / <button type="button" data-term="Numero atteso di giorni trascorsi nello stato i, escluso l’ultimo.">E[n(i)]</button></div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
         <p>È lo stesso metodo con il quale si dividono i <a href="../proiezioni/#granchi">granchi di Pearson</a> fra due campane, applicato a misure disposte nel tempo. A ogni giro il registro costa meno o altrettanto. Il punto d’arrivo dipende dalla partenza, come accadeva ai centri di <a href="../strutture/#arresto">Lloyd</a>.</p>
-        <p>Il contabile lo provò sulle cento portate del Nilo. Suppose due livelli, della stessa ampiezza, e per non aiutare il calcolo li fissò a 1.000 e a 700, entrambi sbagliati.</p>
+        <p>Il contabile lo provò sulle cento portate del Nilo. Suppose due livelli, della stessa ampiezza, e per non aiutare il calcolo li fece partire da 1.000 e da 700, entrambi sbagliati.</p>
         {{figura:riprese}}
         {{trattazione:taratura}}
         <p class="prompt">Avanza di un giro alla volta. Osserva quando la probabilità del livello alto diventa un gradino.</p>
         <figure class="panel lab" data-lesson="regimi">
           <div class="strip">Cento portate, due livelli <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>Al giro zero i livelli sono quelli scelti dal contabile. Dopo una decina di giri i numeri non cambiano più. <a href="../#regimi">Apri il laboratorio separato</a></figcaption>
+          <figcaption>Al giro zero i livelli sono quelli scelti dal contabile. Dopo una decina di giri i livelli cambiano appena. <a href="../#regimi">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:regimi}}
       </section>
@@ -127,15 +127,15 @@
         <h2>I due livelli del Nilo</h2>
         <p>Dopo una decina di giri i livelli erano 1.097 e 851, a un’unità dalle medie calcolate conoscendo la data del cambiamento. Quella data nessuno l’aveva fornita. Il modello attribuiva al livello alto il 1898 con probabilità dell’83%, il 1899 con probabilità del 4%.</p>
         {{figura:secolo}}
-        <p>Chi avesse seguito il fiume anno per anno avrebbe avuto bisogno di più tempo. Alla fine del 1899, dopo una portata di 774, le due ipotesi sarebbero state pari. Alla fine del 1900 il livello alto avrebbe avuto ancora l’11%, alla fine del 1901 il 2,5%. Un anno magro può capitare in ogni regime, e soltanto una serie di anni magri decide.</p>
+        <p>Gli stessi numeri, ricavati dal secolo intero, si possono dare al filtro e lasciargli leggere le portate una per volta. Per accorgersi del cambiamento gli occorre più tempo. Alla fine del 1899, dopo una portata di 774, le due ipotesi sarebbero state pari. Alla fine del 1900 il livello alto avrebbe avuto ancora l’11%, alla fine del 1901 il 2,5%. Un anno magro può capitare in ogni regime, e soltanto una serie di anni magri decide.</p>
         {{figura:attesa}}
-        <p>Il registro costa 908,8 bit, contro i 918,9 del modello con la memoria lunga. Aggiungendo la descrizione, cinque numeri in un caso e tre nell’altro, si arriva a 925,4 e 928,9. La differenza è di pochi bit su un secolo. Rende preferibile il gradino, e lascia posto al dubbio.</p>
-        <p>Un altro numero merita prudenza. La probabilità di ritornare al livello alto è scesa a zero, perché in settantadue anni non era accaduto. Il conto confonde un passaggio mai visto con uno impossibile, come i taccuini del contabile prima che vi si scrivesse <a href="../compressione/#conto">una tacca in anticipo</a>.</p>
+        <p>Il registro costa 908,8 bit, contro i 918,9 del modello con la memoria lunga. Contando nella descrizione cinque numeri per i livelli e i passaggi e tre per il modello precedente, si arriva a 925,4 e 928,9. La differenza è di pochi bit su un secolo. Rende preferibile il gradino, e lascia posto al dubbio.</p>
+        <p>Un altro numero merita prudenza. La probabilità di ritornare al livello alto è scesa quasi a zero. In settantadue anni non si vede un solo ritorno. Il conto rischia di confondere un passaggio mai visto con uno impossibile, come i taccuini del contabile prima che vi si scrivesse <a href="../compressione/#conto">una tacca in anticipo</a>.</p>
         {{trattazione:fiume}}
       </section>
       <section id="limiti">
         <h2>Quanto dura una pioggia</h2>
-        <p>La catena dimentica da quanto tempo si trova in uno stato. Una pioggia continua ogni notte con probabilità 0,7, sia cominciata ieri o da una settimana. Le durate brevi sono perciò sempre le più frequenti, e la più comune è di un giorno solo. In media sono 3,3.</p>
+        <p>La catena dimentica da quanto tempo si trova in uno stato. Una pioggia continua ogni notte con probabilità 0,7, che sia cominciata ieri o una settimana fa. Le durate brevi sono perciò sempre le più frequenti, e la più comune è di un giorno solo. Una pioggia dura in media 3,3 giorni.</p>
         {{figura:durate}}
         <p>Dove le durate hanno una misura propria, come nelle vocali di una parola, si preferiscono modelli nei quali lo stato porta con sé un tempo di permanenza. Rabiner ne discute nel suo articolo, scritto per chi si occupava di <strong>riconoscimento della voce</strong>. James Baker alla Carnegie Mellon e Frederick Jelinek all’IBM avevano adottato le catene nascoste negli anni Settanta, e per molto tempo quasi ogni macchina capace di trascrivere il parlato ne contenne una.</p>
         <p>Lo stato nascosto dà al modello qualcosa che un <a href="../testo/#lettura">conto delle ultime lettere</a> non possiede. La probabilità di un nuovo scatto dipende da tutti i segni precedenti. Vale 0,15 all’inizio, 0,18 dopo uno scatto, 0,20 dopo due, 0,21 dopo tre. Nessuna finestra di lunghezza fissa la riproduce esattamente, e tuttavia l’intero passato è riassunto in un solo numero, la probabilità di pioggia di quella sera.</p>
@@ -159,7 +159,7 @@
           <p>La guardiana deve decidere ogni sera se coprire il deposito. Quale conto le serve?</p>
           <div class="tools js"><button data-ok>Il filtro in avanti</button><button>Il lisciamento</button><button>La storia di Viterbi</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Soluzione ragionata</summary><p>I segni dei giorni <a href="#indietro">successivi</a> non sono ancora arrivati, e l’unico conto disponibile è quello in avanti.</p></details>
+          <details><summary>Soluzione ragionata</summary><p>I segni dei giorni <a href="#indietro">successivi</a> non sono ancora arrivati, e il filtro dice quanto è probabile la pioggia quella sera.</p></details>
         </div>
         <div class="quiz" data-hint="Applica la regola di Bayes partendo da 1/4.">
           <h3>III. Uno scatto al primo giorno</h3>
@@ -170,7 +170,7 @@
         </div>
         <div class="quiz" data-hint="Che cosa conta il procedimento, se il passaggio non si vede?">
           <h3>IV. Un passaggio incerto</h3>
-          <p>Il passaggio da asciutto a pioggia fra il secondo e il terzo giorno ha probabilità 0,2. Come lo conta il metodo di Baum?</p>
+          <p>Su un altro nastro, dopo averlo letto tutto, si assegna probabilità 0,2 al passaggio da asciutto a pioggia fra il secondo e il terzo giorno. Come lo conta il metodo di Baum?</p>
           <div class="tools js"><button>Uno</button><button>Zero</button><button data-ok>0,2</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Soluzione ragionata</summary><p>Ogni passaggio entra nel <a href="#taratura">conto</a> con la propria probabilità. La somma su tutti i giorni è il numero atteso.</p></details>
@@ -181,7 +181,7 @@
         <h2>Un problema e le fonti</h2>
         <div class="bridge">
           <h3>Un relè guasto</h3>
-          <p>L’undicesimo giorno il relè si guasta, e per molto tempo non segna più nulla. Quanto vale la probabilità di pioggia dopo uno, due e cinque giorni di guasto, partendo dal 25,3% dell’ultima sera? E se l’ultima sera fosse stata del 76,1%, come il settimo giorno?</p>
+          <p>L’undicesimo giorno il relè si guasta, e per molto tempo mancano le letture. Quanto vale la probabilità di pioggia dopo uno, due e cinque giorni di guasto, partendo dal 25,3% dell’ultima sera? E se l’ultima sera fosse stata del 76,1%, come il settimo giorno?</p>
           <details><summary>Confronta il ragionamento</summary><p>Senza segni resta la sola previsione. Lo scarto da un quarto si riduce ogni notte al 60%, perché 0,7 − 0,1 = 0,6. Da 25,3% si passa a 25,2%, 25,1% e poi a 25% quasi esatto. Da 76,1% si passa a 55,7%, 43,4% e, dopo cinque giorni, a 29,0%. È la stessa frazione della <a href="../serie/#cisterna">valvola di Helion-9</a>. Una catena a due stati dimentica come una serie autoregressiva.</p></details>
           <p><a href="../glossario/#hmm">Termine nel glossario</a> · <a href="../proiezioni/#granchi">Due campane senza etichetta</a> · <a href="../memoria/#laboratorio">Uno stato imparato</a></p>
         </div>

@@ -39,10 +39,10 @@
 
       <section id="lettura">
         <h2>Four desks and no relay</h2>
-        <p>In June 2017 eight researchers, almost all of them at Google, published an article on machine translation with an unusual title, <i>Attention Is All You Need</i>. It proposed to abandon reading word by word. The consultation of notes, which <a href="../memoria/#attenzione">Bahdanau and his colleagues</a> had added to a recurrent network, became the whole machine (<a href="{{fonte:arxiv1706_03762}}">Vaswani and others, 2017</a>).</p>
+        <p>In June 2017 eight researchers, almost all of them at Google, published an article on machine translation with an unusual title, <i>Attention Is All You Need</i>. It proposed to abandon reading word by word. The consultation of notes, which <a href="../memoria/#attenzione">Bahdanau and his colleagues</a> had added to a recurrent network, took the place of recurrence (<a href="{{fonte:arxiv1706_03762}}">Vaswani and others, 2017</a>).</p>
         <p>The director wished to see the idea put into practice before granting more wires. He had four scribes sit in a room, gave each a slip with one word of the dispatch, “il”, “cane”, “del”, “vicino”, the dog of the neighbour, and authorised them to consult one another. At a signal each rewrote his own slip taking account of what he had read on the others. The last had to propose the next word.</p>
         {{figura:staffetta}}
-        <p>Passed from hand to hand, the note about the subject had to travel one desk at a time until it reached the verb. Now the scribe at the verb could read it at a glance. The saving in time came at a price. Four scribes, each allowed to read the slips up to and including his own, made ten comparisons. A thousand words called for 500,500. The scribes, however, could all work at once.</p>
+        <p>Passed from hand to hand, the note about the subject had to travel one desk at a time until it reached the verb. Now the scribe charged with proposing the verb could read it at a glance. The saving in time came at a price. Four scribes, each allowed to read the slips up to and including his own, made ten comparisons. A thousand words called for 500,500. The scribes, however, could all work at once.</p>
         {{trattazione:lettura}}
       </section>
       <section id="laboratorio">
@@ -50,7 +50,7 @@
         <p>To consult one another without speaking the scribes adopted three slips in place of one. On the first they wrote what they were looking for, on the second a heading by which to be found, on the third the content to be handed to whoever needed it. In the machine the three slips are lists of numbers, obtained from the same vector with three tables of weights. They are called <strong>query</strong>, <strong>key</strong> and <strong>value</strong>, and the tables are the same for all the words.</p>
         <div class="formula-box"><div class="eq"><button type="button" data-term="What the position is looking for.">q</button> = x W<sub>Q</sub><br><button type="button" data-term="The heading by which the position is found.">k</button> = x W<sub>K</sub><br><button type="button" data-term="The content that the position hands over.">v</button> = x W<sub>V</sub></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
         {{figura:banchi}}
-        <p>The words “look for” and “find” describe the use made of the numbers. Nobody writes in the tables that “vicino” must look for the subject. If training makes it worth while, the weights arrive there by themselves.</p>
+        <p>The words “look for” and “find” describe the use made of the numbers. Nobody writes in the tables that “vicino” must look for the subject. If the subject helps predict the verb, training may give its key a high score.</p>
         {{trattazione:laboratorio}}
         <p class="prompt">Start from “vicino” and follow the three lists. Calculate the product of its query and the key of “cane” before it appears.</p>
         <figure class="panel lab" data-lesson="qkv">
@@ -95,16 +95,16 @@
         </figure>
         {{nota:causalita}}
         {{figura:scambio}}
-        <p>The exchange also reveals another lack. A mean does not depend on the order of its terms, and for these scribes “il cane del vicino” and “il vicino del cane” are the same heap of slips. The place of each must be written on it too. The simplest way is to add to the vector of the word a vector that depends on its number in the line. Another, which rotates queries and keys, will be seen in the <a href="../scala/#posizione">chapter on scale</a>.</p>
+        <p>The exchange thus left even the scribe who peeped undisturbed. He still had the same slips before him and nobody had told him in what order to read them. The workshop added to the vector of each word the vector of its place. Another way of keeping track of order, by rotating queries and keys, will be seen in the <a href="../scala/#posizione">chapter on scale</a>.</p>
       </section>
       <section id="teste">
         <h2>Two readings in parallel</h2>
         <p>A scribe may have more than one reason to consult his colleagues. The machine has every position carry out two independent readings, each with its own tables. Each reading is called a <strong>head</strong>. The outputs are written one after the other, and a new table recombines them.</p>
-        <p>When the instruction was over, the workshop opened the masked machine and read the weights of the first head at the position of “vicino”. 96% went to “cane”. In the dispatch in the plural 84% went to “cani”. It was the link the director had hoped for ever since the <a href="../testo/#laboratorio">first register</a>, and nobody had written it.</p>
+        <p>When the instruction was over, the workshop opened the masked machine and read the weights of the first head in the first block at the position of “vicino”. 96% went to “cane”. In the dispatch in the plural 84% went to “cani”. It was the link the director had hoped for ever since the <a href="../testo/#laboratorio">first register</a>, and nobody had written it.</p>
         {{figura:testine}}
         <p>A high weight says that a sheet has been read. How much that reading serves the prediction is another question, and to answer it the head is switched off and the cost measured.</p>
         {{trattazione:teste}}
-        <p class="prompt">Switch off one head at a time. Before the last step predict which of the two is more useful on the test sentences.</p>
+        <p class="prompt">The machine repeats the pair of readings in two successive blocks. Switch off the first head in both blocks, then turn it back on and switch off the second in both. Before the last step predict which of the two is more useful on the test sentences.</p>
         <figure class="panel lab" data-lesson="teste">
           <div class="strip">Switching off a head <span class="position"></span></div>
           <div class="playground js"></div>
@@ -115,7 +115,7 @@
           <div class="strip">One verb and four dispatches</div>
           <p>The first number is the cost of “abbaia” after “il cane del vicino”, when the choice is only between “abbaia” and “abbaiano”. The bar gives the change in the mean cost over all the words of the four test dispatches. Zero is in the middle.</p>
           {{confronto:teste}}
-          <figcaption>The head that reads the subject is the one that cannot be spared. With it alone the verb costs a little more and the whole a little less. Four dispatches are not enough to decide to remove the other.</figcaption>
+          <figcaption>Keeping only the first head in each block costs a little more for the verb and a little less overall. Four dispatches are not enough to decide whether to remove the second.</figcaption>
         </figure>
       </section>
       <section id="blocco">
@@ -145,7 +145,7 @@
         </figure>
         {{nota:famiglie}}
         {{figura:permessi}}
-        <p>The lighthouse telegraph needed the causal rule used by GPT. The workshop by now had a working specimen, with two blocks and two heads. The clerk, who had been paying for the lines for years, realised that it could be put to a use nobody had thought of.</p>
+        <p>The lighthouse telegraph needed the causal rule used by GPT. The workshop by now had a working specimen, with two blocks and two heads per block. The clerk, who had been paying for the lines for years, realised that it could be put to a use nobody had thought of.</p>
       </section>
       {{misure}}
       {{teoria}}
@@ -185,8 +185,8 @@
         <h2>A problem and the sources</h2>
         <div class="bridge">
           <h3>Six words in every order</h3>
-          <p>A head with no information about position and no mask reads six different slips. In how many orders can they be arranged without the output at the position of a given word changing? How many remain indistinguishable, for the last position, with the causal mask?</p>
-          <details><summary>Compare your reasoning</summary><p>Without a mask all the 6! = 720 orders give that word the same mean. With the mask the last position still reads all six slips, and the order of the five before it remains indifferent, that is 5! = 120 arrangements. To tell the order of the past, the place has to be written on the slips.</p></details>
+          <p>A head with no information about position and no mask reads six different slips. In how many orders can they be arranged without the output at the position of a given word changing? With the causal mask and the last word held fixed, how many orders are indistinguishable to the scribe who reads that word?</p>
+          <details><summary>Compare your reasoning</summary><p>Without a mask all the 6! = 720 orders give that word the same mean. With the mask the last position still reads all six slips, and the five before it can come in any order, giving 5! = 120 arrangements. This holds for a single reading. By a second reading the five slips may already carry different news from their respective neighbours.</p></details>
           <p><a href="../glossario/#attenzione">Glossary entry</a> · <a href="../gpt/#banco">The machine at work</a></p>
         </div>
         <h3>Historical notes and further reading</h3>

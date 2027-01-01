@@ -33,12 +33,12 @@ export const copy = {
     'Change the row and observe the columns excluded.',
   ),
   attenzioneIntro: localize(
-    'Ogni posizione distribuisce un peso uno fra i fogli che può leggere. La maschera copre quelli successivi.',
-    'Every position shares out a weight of one among the sheets it can read. The mask covers the later ones.',
+    'Ogni posizione ripartisce un peso totale di uno fra i fogli che può leggere. La maschera copre quelli successivi.',
+    'Each position distributes a total weight of one among the sheets it can read. The mask covers the later ones.',
   ),
   attenzioneMath: localize(
-    'Ogni uscita è una riga di AV. Sotto la maschera il peso è esattamente zero.',
-    'Every output is a row of AV. Under the mask the weight is exactly zero.',
+    'Le righe di V contengono i valori. Ogni uscita è una riga di AV. Nelle caselle coperte dalla maschera il peso è zero.',
+    'The rows of V contain the values. Each output is a row of AV. Entries covered by the mask have zero weight.',
   ),
   attenzionePrompt: localize(
     'Alla prima posizione, con la maschera, il peso della prima parola vale…',
@@ -60,16 +60,16 @@ export const copy = {
   bitsPerToken: localize('Bit per token', 'Bits per token'),
   bloccoAnswers: ['16', '32', '64'],
   bloccoExplanation: localize(
-    'Le due copie si sommano coordinata per coordinata, e devono averne lo stesso numero. L’ultima tabella del ramo lo riporta a 32.',
-    'The two copies are added coordinate by coordinate, and must have the same number of them. The last table of the branch brings it back to 32.',
+    'La copia e la correzione si sommano coordinata per coordinata. L’ultima tabella del ramo riporta a 32 il numero delle coordinate.',
+    'The copy and the correction are added coordinate by coordinate. The last table of the branch brings the number of coordinates back to 32.',
   ),
   bloccoInstructions: localize(
     'Segui i due rami e verifica le somme sulla prima coordinata.',
     'Follow the two branches and check the sums on the first coordinate.',
   ),
   bloccoIntro: localize(
-    'I numeri vengono dai pesi addestrati. Per due volte il vettore di partenza scavalca il ramo e vi si ricongiunge con una somma.',
-    'The numbers come from the trained weights. Twice the starting vector bypasses the branch and rejoins it with a sum.',
+    'I numeri vengono dai pesi addestrati. Ciascuno dei due rami aggiunge una correzione al vettore che riceve.',
+    'The numbers come from the trained weights. Each of the two branches adds a correction to the vector it receives.',
   ),
   bloccoMath: localize(
     'Il secondo ramo ripete lo schema del primo, normalizzazione, trasformazione e somma.',
@@ -77,7 +77,7 @@ export const copy = {
   ),
   bloccoPrompt: localize(
     'Quante coordinate deve avere ciò che si aggiunge a un vettore di 32?',
-    'How many coordinates must whatever is added to a vector of 32 have?',
+    'How many coordinates do you need to add a correction to a vector of 32 coordinates?',
   ),
   bloccoQuestion: localize(
     'Dove cambia il numero delle coordinate?',
@@ -92,8 +92,8 @@ export const copy = {
     ['Exchanging the last words', 'Replacing the last word'],
   ),
   causalitaExplanation: localize(
-    'Lo scambio lascia la media com’era anche quando i fogli sono scoperti. La sostituzione la cambia, se qualcuno li legge.',
-    'The exchange leaves the mean as it was even when the sheets are uncovered. The replacement changes it, if anyone is reading them.',
+    'Lo scambio lascia la media com’era anche quando i fogli sono scoperti. In questa prova la sostituzione la cambia soltanto con accesso libero.',
+    'The exchange leaves the mean as it was even when the sheets are uncovered. In this trial the replacement changes it only with full access.',
   ),
   causalitaFormula: localize('Scarto = norma della differenza', 'Difference = norm of the change'),
   causalitaInstructions: localize(
@@ -119,8 +119,8 @@ export const copy = {
   causalSwap: localize('Causale · scambia', 'Causal · swap'),
   causalWeights: localize('Pesi causali', 'Causal weights'),
   centreAndNormalizeThe32Coordinates: localize(
-    'Centra le 32 coordinate e dividile per il loro scarto tipico.',
-    'Centre the 32 coordinates and divide them by their standard deviation.',
+    'Centra le 32 coordinate e dividile per la radice della loro varianza aumentata di 10⁻⁵.',
+    'Centre the 32 coordinates, add 10⁻⁵ to their variance and divide the centred coordinates by the square root of that sum.',
   ),
   change: localize('Variazione ', 'Change '),
   changeTheFuture: localize('Modifica il futuro', 'Change the future'),
@@ -208,8 +208,8 @@ export const copy = {
   ),
   key: localize('Chiave', 'Key'),
   lastPositionOfBlock1We: localize(
-    'Ultima posizione del primo blocco, pesi dopo l’intervento. Una testa spenta manda un vettore nullo in entrambi i blocchi.',
-    'Last position of the first block, weights after the intervention. A head switched off sends a zero vector in both blocks.',
+    'Ultima posizione del primo blocco. Per la testa spenta si mostrano zeri perché il suo contributo viene annullato in entrambi i blocchi.',
+    'Last position of the first block. The head switched off is shown with zeros because its contribution is cancelled in both blocks.',
   ),
   lastPositionOfIlCaneDel: localize(
     ' Ultima posizione di «il cane del vicino». Azzurro positivo, verde negativo. L’intensità è relativa al massimo di ciascuna mappa.',
@@ -218,8 +218,8 @@ export const copy = {
   lookUpTheKeys: localize('Consulta le chiavi', 'Look up the keys'),
   measureOnTheTestSet: localize('Misura sul test', 'Measure on the test set'),
   multiplyTheChosenQueryForEach: localize(
-    'Moltiplica la query scelta per ciascuna chiave e somma i prodotti. I punteggi non sono ancora divisi per la radice.',
-    'Multiply the query chosen by each key and add up the products. The scores have not yet been divided by the square root.',
+    'Per ciascuna chiave moltiplica le coordinate corrispondenti della query e della chiave, poi somma i due prodotti. Manca ancora la divisione per √2.',
+    'For each key, multiply the matching coordinates of the query and the key, then add the two products. Division by √2 is still to come.',
   ),
   norm: localize('Norma ', 'Norm '),
   normalizeAgainExpandTo64Coordinates: localize(
@@ -228,13 +228,13 @@ export const copy = {
   ),
   onlyTheTwoVerbs: localize('Solo i due verbi', 'Only the two verbs'),
   output2: localize('Uscita 2 = ', 'Output 2 = '),
-  path: localize('Via', 'Path'),
+  path: localize('Via', 'Start'),
   position: localize('Posizione ', 'Position '),
   productDividedBy2: localize('Prodotto diviso per √2', 'Product divided by √2'),
-  qkvAnswers: ['Query', 'Key', 'Value'],
+  qkvAnswers: localize(['Query', 'Chiave', 'Valore'], ['Query', 'Key', 'Value']),
   qkvExplanation: localize(
-    'I prodotti fra query e chiavi danno i pesi. A essere mediati sono i valori.',
-    'The products of queries and keys give the weights. What is averaged is the values.',
+    'I prodotti fra query e chiavi, divisi per √2, danno i punteggi. La softmax li trasforma nei pesi con cui si fa la media dei valori.',
+    'The dot products of queries and keys, divided by √2, give the scores. Softmax turns them into the weights used to average the values.',
   ),
   qkvInstructions: localize(
     'Parti da «vicino» e confronta le tre liste.',
@@ -253,8 +253,8 @@ export const copy = {
     'Which of the three lists goes into the mean?',
   ),
   qkvQuestion: localize(
-    'Quanto vale il prodotto fra «vicino» e «cane»?',
-    'What is the product of “vicino” and “cane”?',
+    'Quanto vale il prodotto fra la query di «vicino» e la chiave di «cane»?',
+    'What is the dot product of the query of “vicino” and the key of “cane”?',
   ),
   qkvTitle: localize('Tre liste per ogni parola', 'Three lists for every word'),
   readAndEdit: localize('Lettura e modifica', 'Read and edit'),
@@ -274,8 +274,8 @@ export const copy = {
   ),
   testeFormula: localize('Uscita = [testa₁, testa₂] Wₒ', 'Output = [head₁, head₂] Wₒ'),
   testeInstructions: localize(
-    'Spegni una testa e confronta il costo del verbo con quello dell’insieme.',
-    'Switch off a head and compare the cost of the verb with that of the whole.',
+    'Spegni la testa dello stesso numero in entrambi i blocchi e confronta il costo del verbo con la variazione del costo medio.',
+    'Switch off the head with the same number in both blocks and compare the cost of the verb with the change in mean cost.',
   ),
   testeIntro: localize(
     'Le due teste leggono la stessa frase con tabelle diverse. I pesi sono quelli del modello del capitolo seguente.',

@@ -124,7 +124,7 @@
       <section id="entropia">
         <h2>L’entropia di una sorgente</h2>
         <p>Se conservassimo del diario di Helion-9 soltanto le pagine nelle quali è registrata la pioggia, ciascuna ci darebbe una notizia singolare e potremmo essere indotti a credere che da quella stazione giungano di solito notizie assai ricche d’informazione. Per giudicare il lavoro del telegrafista occorre tuttavia rimettere al loro posto anche le pagine che abbiamo tolto. Su cento bollettini egli ne trasmette, in media, novantanove che annunciano il sole, e il costo di ciascuno, per quanto piccolo, entra altrettante volte nel conto.</p>
-        <p>In cento giorni con una sola pioggia, ai 6,644 bit del temporale si aggiungono dunque circa 1,435 bit per le novantanove giornate serene. Ripartendo il totale di 8,079 bit fra i cento giorni si ottengono 0,08079 bit per bollettino. A Nereide-7 il conto dà sempre un bit al giorno, qualunque sia il tempo.</p>
+        <p>In cento giorni con una sola pioggia, ai 6,644 bit della giornata piovosa si aggiungono dunque circa 1,435 bit per le novantanove giornate serene. Ripartendo il totale di 8,079 bit fra i cento giorni si ottengono 0,08079 bit per bollettino. È il costo medio. La notizia che ha piovuto, il giorno in cui ci giunge, costa sempre 6,644 bit. A Nereide-7 il conto dà sempre un bit al giorno, qualunque sia il tempo.</p>
         {{figura:contributi}}
         <p>Abbiamo scelto un diario le cui frequenze riproducono esattamente le probabilità del clima. Per calcolare la media attesa prima che il diario sia scritto si attribuisce alla sorpresa di ciascun esito un peso pari alla sua probabilità. Questa media prende il nome di <strong>entropia di Shannon</strong>. Con <i>X</i> indichiamo la variabile casuale «tempo di oggi», con <i>x</i> uno dei valori che essa può assumere.</p>
         <div class="formula-box">
@@ -324,7 +324,7 @@
             <div class="contestant"><span>Kade · pioggia all’1%</span><b id="bill-b">6,644 bit</b></div>
             <div class="balance"><i id="bar-b"></i></div>
             <div class="js">
-              <label for="horizon">Quanti giorni confronti?</label>
+              <label for="horizon">Giorni da confrontare</label>
               <input id="horizon" type="range" min="1" max="100" step="1" value="1">
               <div class="tools"><button data-days="1">Oggi</button><button data-days="7">Una settimana</button><button data-days="100">100 giorni</button></div>
             </div>
@@ -391,8 +391,8 @@
           <figcaption>Ogni costo è in bit per giorno. Le barre hanno la stessa scala. La prima usa il diario. Nella seconda, l’azzurro indica l’incertezza del clima e il verde il costo aggiuntivo della previsione. Il clima è visibile a te per il confronto. Solo i conteggi del diario guidano la correzione. Con «Pioggia» e «Sole» esamini due pagine dello stesso diario senza alterare i conteggi.</figcaption>
         </figure>
         <h3>Il rischio di imparare troppo da dieci giorni</h3>
-        <p>Nel breve diario di Helion-9 che contiene una pioggia su dieci giorni, la frequenza della pioggia è dieci volte maggiore della probabilità che l’ha prodotta. Facciamo partire il modello proprio dall’1%, ossia dalla previsione esatta. Al primo aggiornamento la stima cresce. Il costo sul diario diminuisce, mentre aumenta il costo che ci attendiamo su nuove giornate dello stesso clima.</p>
-        <p class="js transfer"><button id="anomaly">Imposta questa prova</button> <span>Helion-9 · Un temporale in 10 giorni · Stima iniziale 1%</span></p>
+        <p>Si prenda il diario di Helion-9 con una giornata di pioggia su dieci e si dia alla macchina, in partenza, la previsione esatta dell’1%. Quale delle due barre si allungherà al primo giro? La macchina trova sul diario dieci volte la frequenza che si attendeva. Nel correggersi accorcia la prima barra a spese della seconda.</p>
+        <p class="js transfer"><button id="anomaly">Imposta questa prova</button> <span>Helion-9 · Una giornata di pioggia in 10 giorni · Stima iniziale 1%</span></p>
         <p>Il vantaggio di disporre di un clima artificiale è che possiamo calcolare direttamente entrambe le medie. Di fronte a registri veri si riservano osservazioni indipendenti per valutare la capacità di <strong>generalizzare</strong> e si tiene separata la prova finale dai dati sui quali si sono scelte le regolazioni del modello.</p>
       </section>
       <section id="parole">

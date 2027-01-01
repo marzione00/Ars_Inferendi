@@ -57,7 +57,7 @@
         <h2>Trentasei frasi</h2>
         <p>Il registro didattico combina quattro soggetti con nove complementi, compresa la loro assenza. Il verbo dipende soltanto dal soggetto. Ventotto frasi servono a correggere i pesi, quattro a sorvegliare i progressi e quattro si tengono da parte per l’esame finale. Tra queste ultime vi sono «il cane del vicino abbaia» e «i cani del vicino abbaiano».</p>
         {{figura:corpo}}
-        <p>Le parole della prova sono tutte note. Ne è nuova la combinazione. Un successo mostrerebbe che la macchina ha separato il soggetto dal complemento. Sulla lettura di un romanzo la prova tace.</p>
+        <p>Le parole della prova sono tutte note. Ne è nuova la combinazione. Un successo sarebbe un indizio che la macchina sa ritrovare il soggetto oltre il complemento. Sulla lettura di un romanzo la prova tace.</p>
         <p>Il testo si porta in minuscolo, si divide in parole e si stacca il punto. L’indice 0 segna l’inizio, l’indice 1 le parole sconosciute. Le altre voci si numerano nell’ordine in cui compaiono nelle ventotto frasi.</p>
         {{trattazione:laboratorio}}
         <p class="prompt">Segui le parole fino agli indici e poi all’indietro. Prova «lupo», che il lessico non contiene, e osserva che cosa ne resta.</p>
@@ -86,7 +86,7 @@
         <p>A ogni voce corrisponde una riga di 32 numeri, e un’altra a ciascuno dei sedici posti. La macchina somma la riga della parola e quella del posto, fa passare il risultato per i <a href="../transformer/#blocco">due blocchi</a>, lo normalizza e lo confronta con una colonna di 32 pesi per ogni voce. Ne escono 26 punteggi, e la softmax li converte in probabilità.</p>
         {{figura:tabelle}}
         {{trattazione:calcolo}}
-        <p class="prompt">Segui l’ultima posizione da un passaggio all’altro. Al settimo compaiono i 32 contributi alla voce più probabile.</p>
+        <p class="prompt">Segui l’ultima posizione da un passaggio all’altro. Al quinto compaiono i 32 contributi alla voce più probabile.</p>
         <figure class="panel lab" data-lesson="forward">
           <div class="strip">Il cammino dell’ultima posizione <span class="position"></span></div>
           <div class="playground js"></div>
@@ -96,7 +96,7 @@
       </section>
       <section id="allenamento">
         <h2>Centoventi correzioni</h2>
-        <p>All’inizio i pesi erano numeri casuali e la macchina spendeva 4,8 bit per parola, poco più che scegliendo a caso fra 26 voci. Per 120 volte si estrassero otto frasi fra le ventotto, si calcolò l’errore, lo si riportò a ritroso fino alle tabelle e si corressero i pesi con <a href="../strati/#ottimizzatore">Adam</a>.</p>
+        <p>All’inizio i pesi erano numeri casuali e la macchina spendeva 4,8 bit per token, poco più che assegnando la stessa probabilità a tutte le 26 voci. Per 120 volte si estrassero otto frasi fra le ventotto, si calcolò l’errore, lo si riportò a ritroso fino alle tabelle e si corressero i pesi con <a href="../strati/#ottimizzatore">Adam</a>.</p>
         {{figura:discesa}}
         <p>Il costo sulle frasi lette scende fino all’ultimo passo. Quello sulle frasi di controllo tocca il minimo, 1,258, dopo cento passi e poi risale a 1,285. Abbiamo conservato la macchina del passo 120, fissato in anticipo. È lo stesso segnale delle <a href="../apprendimento/#prova">curve troppo fedeli</a>.</p>
         {{trattazione:allenamento}}
@@ -120,9 +120,9 @@
         {{figura:classifica}}
         <p>La classifica trascura però le distanze. Un primo posto conquistato con il 97% vale quanto uno conquistato con il 30%. Il <a href="../compressione/#intervallo">codice dell’intervallo</a> adopera le probabilità intere. Si parte dal segmento fra zero e uno, lo si divide fra le 26 voci e si tiene la parte della parola osservata. Alla parola seguente si divide quella parte, e così fino al punto.</p>
         {{figura:intervallo}}
-        <p>La lunghezza dell’ultimo segmento è la probabilità dell’intera frase. Per indicarlo occorrono tante cifre binarie quanti sono i bit del suo costo, arrotondati, più una. La prima frase costa 9,929 bit e si spedisce con 11 cifre. Le quattro insieme ne richiedono 43. In caratteri da otto cifre ne occupavano 912, e 120 scrivendo cinque cifre per ognuna delle ventiquattro parole, punti compresi.</p>
+        <p>La lunghezza dell’ultimo segmento è la probabilità dell’intera frase. Per indicarlo basta arrotondare il costo in bit per eccesso e aggiungere una cifra binaria. La prima frase costa 9,929 bit e si spedisce con 11 cifre. Codificando le quattro frasi separatamente il contabile spese in tutto 43 cifre. A cinque cifre per token, punti compresi, ne avrebbe spese 120. A otto per carattere, contando lo spazio che nel registro precede ogni punto, ne avrebbe spese 912.</p>
         {{figura:bolletta}}
-        <p>Quanto meglio la macchina prevede, tanto meno si spedisce, e il conto della previsione è lo stesso della compressione. Abbassare di un bit il costo medio di una parola toglie una cifra dalla linea per ogni parola del dispaccio.</p>
+        <p>Quanto meglio la macchina prevede, tanto meno si spedisce, e il conto della previsione è lo stesso della compressione. A meno degli arrotondamenti, abbassare di un bit il costo medio per parola toglie una cifra dalla linea per ogni parola del dispaccio.</p>
         {{trattazione:gemello}}
       </section>
       <section id="scelta">
@@ -149,9 +149,9 @@
           <figcaption>Dopo la frase lunga «abbaia» ha probabilità 0,00359 e costa 8,122 bit, più dei 4,807 dei trigrammi. <a href="../#completa">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:completa}}
-        <p>Il contabile sospettò del posto. Nelle ventotto frasi il verbo non cadeva mai oltre la sesta posizione, e alla settima si era sempre veduto un punto. Per controllarlo occorreva cambiare il posto senza toccare le parole. L’officina diede all’ultima parola della frase lunga la riga del posto quattro, che è quello di «vicino» nella frase breve, e lasciò intatto tutto il resto. «Abbaia» risalì al 96,6%.</p>
+        <p>Il contabile sospettò del posto. Nelle ventotto frasi il verbo non cadeva mai oltre la sesta posizione, e le sole frasi con una settima posizione vi avevano un punto. Per controllarlo occorreva cambiare il posto senza toccare le parole. L’officina diede all’ultima parola della frase lunga la riga del posto quattro, che è quello di «vicino» nella frase breve, e lasciò intatto tutto il resto. «Abbaia» risalì al 96,6%.</p>
         {{figura:posto}}
-        <p>Anche la prova contraria riuscì. Assegnando alla frase breve i posti della lunga, il punto prendeva il 94,7%. La macchina sapeva dove cercare il soggetto e aveva imparato, insieme, che a una certa distanza le frasi finiscono. Nel registro le due regole non si erano mai contraddette, e nessun costo misurato su quelle frasi avrebbe potuto distinguerle.</p>
+        <p>Anche la prova contraria riuscì. Assegnando alla frase breve i posti della lunga, il punto prendeva il 94,7%. Nel prevedere la fine della frase la macchina dava dunque molto peso al posto. Nel registro le due regole non si erano mai contraddette, e nessun costo misurato su quelle frasi avrebbe potuto distinguerle.</p>
         <p>Il rimedio era un registro più vasto, con frasi di ogni lunghezza, e una macchina capace di impararlo. Il Consiglio chiese quanto spazio avrebbe occupato nei depositi dell’anello.</p>
       </section>
       {{misure}}
@@ -193,7 +193,7 @@
         <div class="bridge">
           <h3>Un gemello distratto</h3>
           <p>Due voci hanno probabilità 1/2 e 1/8 lungo il cammino di una frase. Quanti bit costano insieme? Che cosa accade se il gemello, per un errore di copiatura dei pesi, attribuisce alla seconda voce 1/16?</p>
-          <details><summary>Confronta il ragionamento</summary><p>La probabilità congiunta è 1/16 e il costo quattro bit. Con un peso diverso i tratti del righello del gemello non coincidono più con quelli del mittente. Lo stesso numero può cadere su un’altra voce, e da quel punto in poi le due macchine leggono frasi diverse. Il gemello deve essere identico fino all’ultima cifra.</p></details>
+          <details><summary>Confronta il ragionamento</summary><p>La probabilità congiunta è 1/16 e il costo quattro bit. Con un peso diverso i tratti del righello del gemello non coincidono più con quelli del mittente. Lo stesso numero può cadere su un’altra voce, e da quel punto in poi le due macchine leggono frasi diverse. Ai due apparecchi occorrono le stesse suddivisioni, fino all’ultima cifra usata dal codice.</p></details>
           <p><a href="../glossario/#token">Termine nel glossario</a> · <a href="../generazione/#ritmo">Generare un passo alla volta</a></p>
         </div>
         <h3>Note storiche e letture</h3>

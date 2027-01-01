@@ -4,8 +4,8 @@ export const lessons = {
   probabilita: {
     title: t('Probabilità e distribuzioni', 'Probability and distributions'),
     lead: t(
-      'Pensa a dieci palline ugualmente facili da pescare. Tre sono blu. Un singolo numero, 3/10, basta a descrivere la possibilità di pescare blu. Per contare i blu in due estrazioni ci servono invece tre probabilità, una per ciascun conteggio possibile. Insieme formano una distribuzione.',
-      'An urn holds ten balls, three of them blue. Each has the same chance of being drawn. A single number, 3/10, describes the chance of drawing blue. To describe the number of blues in two draws we need three probabilities, one for each possible count. Together they form a distribution.',
+      'Un’urna contiene tre palline blu e sette verdi, tutte ugualmente facili da pescare. La probabilità di pescare una pallina blu è p = 3/10. Rimetti la pallina nell’urna, mescola e pesca di nuovo. Per descrivere il numero X di palline blu estratte servono tre probabilità, una per ciascun conteggio possibile. Insieme formano una distribuzione.',
+      'An urn holds three blue balls and seven green ones, each equally likely to be drawn. The probability of drawing a blue ball is p = 3/10. Replace the ball, mix and draw again. To describe the number X of blue balls drawn we need three probabilities, one for each possible count. Together they form a distribution.',
     ),
     try: t(
       'Prima di avanzare, scegli il conteggio più probabile. Poi porta le palline blu a cinque.',
@@ -13,11 +13,11 @@ export const lessons = {
     ),
     eq: 'P(X = 1) = p(1 − p) + (1 − p)p',
     math: t(
-      'Con reinserimento e mescolamento, blu seguito da verde vale 0,3 × 0,7. Anche l’ordine inverso vale 0,21. I due casi si escludono, quindi sommiamo e otteniamo 0,42. Nessun blu vale 0,49 e due blu 0,09.',
-      'With replacement and mixing, blue followed by green has probability 0.3 × 0.7. The reverse order also gives 0.21. The cases are mutually exclusive, so we add them to get 0.42. No blues has probability 0.49 and two blues 0.09.',
+      'Con reinserimento e mescolamento, blu seguito da verde vale 0,3 × 0,7. Anche l’ordine inverso vale 0,21. I due casi si escludono, quindi sommiamo e otteniamo 0,42. La probabilità di non pescare mai una pallina blu è 0,49, quella di pescarne due è 0,09.',
+      'With replacement and mixing, blue followed by green has probability 0.3 × 0.7. The reverse order also gives 0.21. The cases are mutually exclusive, so we add them to get 0.42. The probability of drawing no blue balls is 0.49 and that of drawing two is 0.09.',
     ),
     limit: t(
-      'Senza reinserimento, dopo un blu ne restano due su nove. La probabilità di due blu si riduce a (3/10)(2/9). È la regola del prodotto con una probabilità condizionata. Anche prevedendo il prossimo token dobbiamo specificare che cosa sappiamo già.',
+      'Senza reinserimento, dopo aver pescato una pallina blu ne restano due su nove. La probabilità di due blu si riduce a (3/10)(2/9). È la regola del prodotto con una probabilità condizionata. Anche prevedendo il prossimo token dobbiamo specificare che cosa sappiamo già.',
       'Without replacement, after one blue there are two left out of nine. The probability of two blues drops to (3/10)(2/9). This is the product rule with a conditional probability. When predicting the next token we must also specify what we already know.',
     ),
   },
@@ -28,8 +28,8 @@ export const lessons = {
       'Two microphones pick up a voice. Adding their signals reinforces what arrives equally at both. Subtracting isolates what differs. Stack the two numbers in a column, a vector. Write the weights of each operation in a row of a matrix.',
     ),
     try: t(
-      'Fissa il primo microfono a 2. Quando scompare la differenza?',
-      'Keep the first microphone at 2. When does the difference vanish?',
+      'Il segnale del primo microfono vale 2. Per quale valore b del secondo scompare la differenza?',
+      'The first microphone gives a signal of 2. At what value b of the second signal does the difference vanish?',
     ),
     eq: 'A = [[1, 1], [1, −1]] · Ax = (2 + b, 2 − b)ᵀ',
     math: t(
@@ -44,8 +44,8 @@ export const lessons = {
   gradiente: {
     title: t('Derivate e gradienti', 'Derivatives and gradients'),
     lead: t(
-      'Il bersaglio è 3. Se il peso cresce di un centesimo, il costo aumenta o diminuisce? L’altezza della curva dà il costo, metà del quadrato dello scarto dal bersaglio. La pendenza indica da che parte conviene muoversi.',
-      'The target is 3. If the weight increases by a hundredth, will the cost rise or fall? The height of the curve gives the cost, half the squared distance from the target. The slope tells us which way to move.',
+      'Il bersaglio è 3 e il peso w parte da 1. Se il peso cresce di un centesimo, il costo aumenta o diminuisce? L’altezza della curva dà il costo, metà del quadrato dello scarto dal bersaglio. La pendenza indica da che parte conviene muoversi.',
+      'The target is 3 and the weight w starts at 1. If the weight increases by a hundredth, will the cost rise or fall? The height of the curve gives the cost, half the squared distance from the target. The slope tells us which way to move.',
     ),
     try: t(
       'Confronta 1 e 5. Hanno la stessa perdita. Osserva il verso della tangente.',
@@ -57,8 +57,8 @@ export const lessons = {
       'Expand the square and cancel matching terms. As ε approaches zero, w − 3 remains. At one the derivative is −2. At five it is +2. With several weights, collect the partial derivatives into a vector, the gradient.',
     ),
     limit: t(
-      'Se w influenza h e h influenza L, una piccola variazione attraversa due conversioni. Moltiplica dL/dh per dh/dw. Se ci sono più percorsi verso la stessa perdita, somma i contributi. È la regola della catena che userai nella rete.',
-      'If w affects h and h affects L, a small change goes through two conversions. Multiply dL/dh by dh/dw. If multiple paths lead to the same loss, add their contributions. This is the chain rule used in the network.',
+      'Se h dipende da w e L dipende da h, una piccola variazione di w si trasmette a L per il tramite di h. Per trovare dL/dw moltiplica dL/dh per dh/dw. Se ci sono più percorsi verso la stessa perdita, somma i contributi. È la regola della catena che userai nella rete.',
+      'If h depends on w and L depends on h, a small change in w affects L through h. To find dL/dw multiply dL/dh by dh/dw. If multiple paths lead to the same loss, add their contributions. This is the chain rule used in the network.',
     ),
   },
   ottimizzazione: {
@@ -73,19 +73,19 @@ export const lessons = {
     ),
     eq: 'w′ = w − η(w − 3) · L(w′) = (1 − η)² L(w)',
     math: t(
-      'Partendo da 1 con η = 1,5 ottieni 4. Superi il minimo ma il costo cala da 2 a 0,5. Il segno dello scarto si inverte e la sua grandezza si dimezza.',
-      'Starting at 1 with η = 1.5 gives 4. You overshoot the minimum but cost falls from 2 to 0.5. The error changes sign and its magnitude halves.',
+      'Partendo da 1 con η = 0,5 arrivi a 2. Con η = 1,5 arrivi a 4. Superi il minimo ma il costo cala da 2 a 0,5. Il segno dello scarto si inverte e la sua grandezza si dimezza.',
+      'Starting at 1 with η = 0.5 takes you to 2. With η = 1.5 you reach 4. You overshoot the minimum but cost falls from 2 to 0.5. The error changes sign and its magnitude halves.',
     ),
     limit: t(
-      'Sottrai 3 da entrambi i lati della regola. Lo scarto si moltiplica per 1 − η. Per questa parabola converge da ogni partenza se e solo se |1 − η| è minore di uno. Cambiando curvatura cambia anche l’intervallo utile.',
-      'Subtract 3 from both sides of the rule. The error is multiplied by 1 − η. For this parabola every starting point converges exactly when |1 − η| is less than one. Changing the curvature changes the useful range.',
+      'Sottrai 3 da entrambi i lati della regola. Lo scarto si moltiplica per 1 − η. Per questa parabola lo scarto tende a zero da qualunque punto di partenza se e solo se |1 − η| è minore di uno. Cambiando curvatura cambia anche l’intervallo utile.',
+      'Subtract 3 from both sides of the rule. The error is multiplied by 1 − η. For this parabola the error tends to zero from every starting point if and only if |1 − η| is less than one. Changing the curvature changes the useful range.',
     ),
   },
   logaritmi: {
     title: t('Logaritmi e quantità di informazione', 'Logarithms and information'),
     lead: t(
-      'Cerca una chiave tra otto cassetti equiprobabili. Ogni risposta dimezza il gruppo rimasto. Contare i dimezzamenti equivale a chiedere a quale esponente elevare due per ottenere otto.',
-      'Find a key among eight equally likely drawers. Each answer halves the remaining group. Counting halvings is the same as asking what power of two gives eight.',
+      'Cerca una chiave tra otto cassetti equiprobabili. Chiedi ogni volta se la chiave è nella prima metà dei cassetti rimasti. Contare i dimezzamenti equivale a chiedere a quale esponente elevare due per ottenere otto.',
+      'Find a key among eight equally likely drawers. Each time ask whether the key is in the first half of the remaining drawers. Counting halvings is the same as asking what power of two gives eight.',
     ),
     try: t(
       'Aggiungi una domanda. Di quanto aumenta il numero iniziale di cassetti?',
@@ -93,19 +93,19 @@ export const lessons = {
     ),
     eq: 'I(pq) = −log₂(pq) = I(p) + I(q)',
     math: t(
-      'Una prima scelta su otto costa tre bit. Una seconda scelta su quattro ne costa due. Per una coppia equiprobabile fra 32 servono cinque bit. Il logaritmo trasforma prodotti in somme.',
-      'Choosing one of eight costs three bits. A second choice among four costs two. One equiprobable pair among 32 costs five bits. The logarithm turns products into sums.',
+      'Una prima scelta su otto costa tre bit. Una seconda scelta su quattro ne costa due. Per individuare una delle 32 coppie equiprobabili servono cinque bit. Il logaritmo trasforma prodotti in somme.',
+      'Choosing one of eight costs three bits. A second choice among four costs two. Identifying one of the 32 equally likely pairs costs five bits. The logarithm turns products into sums.',
     ),
     limit: t(
-      'Con esiti dipendenti, q deve essere la probabilità del secondo esito dato il primo. Un costo ideale può essere frazionario. Per esempio log₂ 3 vale circa 1,585. Nessun singolo ramo di un codice binario usa una frazione di cifra.',
-      'For dependent outcomes, q must be the probability of the second given the first. An ideal cost may be fractional. For instance log₂ 3 is about 1.585. No single branch of a binary code uses part of a digit.',
+      'Con esiti dipendenti, q deve essere la probabilità del secondo esito dato il primo. Un costo ideale può essere frazionario. Per esempio log₂ 3 vale circa 1,585. La lunghezza di una singola parola di un codice binario è invece un numero intero di cifre.',
+      'For dependent outcomes, q must be the probability of the second given the first. An ideal cost may be fractional. For instance log₂ 3 is about 1.585. An individual codeword in a binary code takes a whole number of digits.',
     ),
   },
   statistica: {
     title: t('Dal campione alla previsione', 'From samples to predictions'),
     lead: t(
-      'Un diario di otto giorni registra sei piogge. La frazione 6/8 descrive il passato. Per predire domani ipotizziamo giorni indipendenti dato un unico parametro di pioggia sconosciuto. La nostra incertezza sul parametro conta.',
-      'An eight-day diary records six rainy days. The fraction 6/8 describes the past. To predict tomorrow we assume independent days given one unknown rain parameter. Our uncertainty about that parameter matters.',
+      'Un diario di otto giorni registra sei piogge. La frazione 6/8 descrive il passato. Per prevedere domani supponiamo che, fissata una probabilità di pioggia p comune a tutti i giorni, gli esiti siano indipendenti. Non conosciamo p e la nostra incertezza conta.',
+      'An eight-day diary records six rainy days. The fraction 6/8 describes the past. To predict tomorrow we assume the outcomes are independent given a common probability of rain p. We do not know p, and our uncertainty matters.',
     ),
     try: t(
       'Porta le piogge a zero e confronta le previsioni per una pioggia inattesa.',
@@ -113,11 +113,11 @@ export const lessons = {
     ),
     eq: '(p ∣ k) ∼ Beta(k + 1, 9 − k) · E[p ∣ k] = (k + 1)/10',
     math: t(
-      'Partiamo da una densità uniforme su [0, 1]. Con sei piogge, la densità a posteriori è proporzionale a p⁶(1 − p)². La sua media è 7/10. Una pioggia domani costerebbe circa 0,515 bit.',
-      'Start with a uniform density on [0, 1]. With six rainy days the posterior density is proportional to p⁶(1 − p)². Its mean is 7/10. Rain tomorrow would cost about 0.515 bits.',
+      'Indichiamo con k il numero dei giorni di pioggia e partiamo da una densità uniforme per p su [0, 1]. Con sei piogge, la densità a posteriori è proporzionale a p⁶(1 − p)². La sua media è 7/10. Una pioggia domani costerebbe circa 0,515 bit.',
+      'Let k count the rainy days and start with a uniform density for p on [0, 1]. With six rainy days the posterior density is proportional to p⁶(1 − p)². Its mean is 7/10. Rain tomorrow would cost about 0.515 bits.',
     ),
     limit: t(
-      'La probabilità predittiva è l’integrale di p pesato dalla densità a posteriori. Una prior Beta(a, b) darebbe (k + a)/(8 + a + b). Se cambia la stagione, il parametro comune può essere un’ipotesi peggiore di qualunque scelta fra queste prior.',
+      'La probabilità predittiva si ottiene integrando p con il peso della sua densità a posteriori. Una distribuzione a priori Beta(a, b) darebbe (k + a)/(8 + a + b). Se cambia la stagione, supporre costante la probabilità di pioggia può pesare sulla previsione più della scelta della distribuzione iniziale.',
       'The predictive probability integrates p against its posterior density. A Beta(a, b) prior gives (k + a)/(8 + a + b). When seasons change, a shared parameter can be a more consequential assumption than the choice among these priors.',
     ),
   },

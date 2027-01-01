@@ -62,8 +62,8 @@ function variational(noise, { decoder = 25 } = {}) {
       'compare',
       t('Quanto paghi in più?', 'How much extra do you pay?'),
       t(
-        'Generando da una moneta latente equa ottieni sempre una moneta equa. Il modello costa un bit per osservazione. Il costo variazionale supera quel bit quando l’encoder non coincide con il posteriore.',
-        'Generating from a fair latent coin always gives a fair coin. The model costs one bit per observation. The variational cost exceeds one when the encoder differs from the posterior.',
+        'Con questo decoder simmetrico una moneta latente equa genera sempre una moneta equa. Il modello costa un bit per osservazione. Il costo variazionale supera quel bit quando l’encoder non coincide con il posteriore.',
+        'With this symmetric decoder a fair latent coin always generates a fair coin. The model costs one bit per observation. The variational cost exceeds one when the encoder differs from the posterior.',
       ),
       bars(
         ['−log₂ p(x)', 'R + D', 'KL'],
@@ -200,8 +200,8 @@ function game(percent, { rate = 4 } = {}) {
             'At an endpoint the logit would be infinite. We show the limiting step, which vanishes. Return to 5% or 95% to restore motion.',
           )
         : t(
-            'Un passo di discesa sulla divergenza modifica il logit che regola i quadrati. Ricalcoliamo il giudice ideale. La prova riparte sempre dal valore scelto.',
-            'One descent step on the divergence changes the logit controlling squares. Recompute the ideal judge. Each trial starts from the selected value.',
+            'Applichiamo un passo di discesa al logit che regola i quadrati. A quote uguali il gradiente è nullo. Ricalcoliamo il giudice ideale. La prova riparte sempre dal valore scelto.',
+            'Take one descent step on the logit controlling the share of squares. At equal shares the gradient is zero. Recompute the ideal judge. Each trial starts from the selected value.',
           ),
       flow(
         ['Q(□)', 'Q′(□)', 'P(□)'],

@@ -336,8 +336,8 @@ export const first = {
       'Binary entropy for rain probabilities of 50, 10 and 1 per cent.',
     ),
     t(
-      'Contributi alla sorpresa media della pioggia, in azzurro, e del sole, in verde. A Helion-9 la rarità della pioggia ne riduce il peso nella media.',
-      'Rain contributes the blue portion of mean surprise and sunshine the green portion. Rare rainfall carries little weight in the average at Helion-9.',
+      'Contributi alla sorpresa media della pioggia, in azzurro, e del sole, in verde. A Helion-9 piove un giorno su cento, eppure alla pioggia si deve circa l’82% della sorpresa media.',
+      'Rain contributes the blue portion of mean surprise and sunshine the green portion. At Helion-9 it rains one day in a hundred, yet rain accounts for about 82% of the mean surprise.',
     ),
     balance,
   ),

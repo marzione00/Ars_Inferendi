@@ -2,14 +2,14 @@
 
 ### The value of a first step
 
-The owl’s reasoning can be isolated in a case that is calculated in full. The field is divided into $N$ squares and the mouse is in one of them, with equal probability. There is time for two flights. With one flight the owl can come down on a square, or else climb and see where the mouse is.
+The owl’s reasoning can be isolated in a case that is calculated in full. The field is divided into $N \ge 2$ squares and the mouse is in one of them, with equal probability. There is time for two flights. With one flight the owl can come down on a square, or else climb and see where the mouse is.
 
 :::proposizione{#salire-conviene} When it pays to climb
 Coming down twice the owl finds the mouse with probability $2/N$, climbing and then coming down it finds it with certainty. Climbing is preferable if $N > 2$.
 :::
 
 :::dimostrazione
-Two descents examine two squares. After the climb the square is known, and one descent suffices.
+Two descents on different squares examine two of the $N$ squares. After the climb the square is known, and one descent suffices.
 :::
 
 The first flight, judged by what it yields on its own, is worth zero in one case and $1/N$ in the other. Whoever chose one step at a time would never climb. It is thus necessary to assess the whole path together, or else to attribute a value also to the change that a step produces in beliefs. Active inference follows the second way, and for this purpose requires a model to be declared in advance.
@@ -83,7 +83,7 @@ The second term on the left is zero by assumption, the last on the right is not 
 The notebook, written by looking only at the hygrometer, cannot know more about the air than the hygrometer. The result holds for any processing of the reading, however ingenious.
 
 :::esempio{#due-errori-dieci} Two errors of ten per cent
-The notebook disagrees with the air when only one of the two passages has erred. It is the case of an [odd number of inversions](../comunicazione/#numero-dispari), with probability $2 \cdot 0.1 \cdot 0.9 = 0.18$. The air is worth one bit. The hygrometer transmits $1 - H_2(0.1) \approx 0.531$ of it, the notebook $1 - H_2(0.18) \approx 0.320$.
+Suppose the two errors are independent of each other and of the state of the air. The notebook disagrees with the air when only one of the two passages has erred. It is the case of an [odd number of inversions](../comunicazione/#numero-dispari), with probability $2 \cdot 0.1 \cdot 0.9 = 0.18$. The air is worth one bit. The hygrometer transmits $1 - H_2(0.1) \approx 0.531$ of it, the notebook $1 - H_2(0.18) \approx 0.320$.
 :::
 
 ### The Markov blanket
@@ -93,7 +93,7 @@ In a set of quantities, the blanket of $M$ is a group of other quantities that, 
 :::
 
 :::teorema{#coperta-grafo} The blanket in a graph
-In a model described by a directed graph, the origins of $M$, the quantities that depend directly on $M$ and the other origins of the latter form a blanket of $M$.
+If the joint distribution factorises according to a directed acyclic graph, the origins of $M$, the quantities that depend directly on $M$ and the other origins of the latter form a blanket of $M$.
 :::
 
 :::dimostrazione
@@ -109,22 +109,22 @@ The theorem starts from a graph already drawn. If a quantity previously neglecte
 ### The steady state of a room
 
 :::proposizione{#notte-sette-mattina} From one night in seven to one morning in eight
-Let a dry room become damp, from one morning to the next, with probability $g$, and a damp one return to dry with probability $r$. The frequency of damp mornings tends to
+Let a dry room become damp, from one morning to the next, with probability $g$, and a damp one return to dry with probability $r$. If $0 < g+r < 2$, the probability of finding the room damp tends to
 
 $$u = \frac{g}{g + r},$$ {#regime}
 
-and the distance from this value is multiplied every night by $1 - g - r$.
+and the signed difference from this value is multiplied every night by $1 - g - r$.
 :::
 
 :::dimostrazione
-If on one morning the probability of damp is $v$, on the next it is $v (1 - r) + (1 - v) g$. The value $u$ is left unchanged, and subtracting it one finds $(v - u)(1 - g - r)$.
+If on one morning the probability of damp is $v$, on the next it is $v (1 - r) + (1 - v) g$. The value $u$ is left unchanged, and subtracting it one finds $(v - u)(1 - g - r)$. By assumption the multiplier has absolute value less than one.
 :::
 
-With $g = 1/7$ and without the stove, $r = 1/7$, (@regime) gives 1/2, and the factor is 5/7. Starting from a dry room, after two weeks less than five thousandths separate it from the steady state. With the stove always lit $r = 1$ and the frequency is 1/8.
+With $g = 1/7$ and without the stove, $r = 1/7$, (@regime) gives 1/2, and the factor is 5/7. Starting from a dry room, after two weeks less than five thousandths separate it from the steady state. Lighting the stove on half the damp mornings gives $r=1/2+(1/2)(1/7)=4/7$. Lighting it every damp morning gives $r=1$ and the frequency is 1/8.
 
 The mean surprise of an observer who observes with frequencies $\pi$ and predicts with probabilities $P$ is a [cross-entropy](../informazione/#costo-risparmiare), $H(\pi) + D(\pi \,\|\, P)$. For a prediction of 1/8 one has
 
-<div class="sheet"><table><thead><tr><th scope="col">Stove</th><th scope="col">Damp mornings</th><th scope="col">Entropy</th><th scope="col">Distance</th><th scope="col">Sum</th></tr></thead><tbody><tr><th scope="row">Out</th><td>1/2</td><td>1</td><td>0.596</td><td>1.596</td></tr><tr><th scope="row">4 times in 7</th><td>1/5</td><td>0.722</td><td>0.032</td><td>0.754</td></tr><tr><th scope="row">Always</th><td>1/8</td><td>0.544</td><td>0</td><td>0.544</td></tr></tbody></table></div>
+<div class="sheet"><table><thead><tr><th scope="col">Stove</th><th scope="col">Damp mornings</th><th scope="col">Entropy</th><th scope="col">Distance</th><th scope="col">Sum</th></tr></thead><tbody><tr><th scope="row">Out</th><td>1/2</td><td>1</td><td>0.596</td><td>1.596</td></tr><tr><th scope="row">Half the time</th><td>1/5</td><td>0.722</td><td>0.032</td><td>0.754</td></tr><tr><th scope="row">Always</th><td>1/8</td><td>0.544</td><td>0</td><td>0.544</td></tr></tbody></table></div>
 
 :::esempio{#quiete-paga} A calm that has to be paid for
 The keeper’s readings have less entropy than those of an abandoned room. The second law is not violated, because the wood burnt gives up heat to the outside, and the entropy produced there more than makes up for what is missing within. A system of this kind lives on a continuous exchange, far from equilibrium, and on the day the wood runs out it returns to damp mornings half the time.
@@ -156,7 +156,7 @@ The constant does not matter when paths with the same number of stages are compa
 
 The utility scales of economics have an arbitrary unit. Here the unit is the bit, the same as that of information, and this makes it possible to add the two quantities. The arbitrariness does not disappear. It moves to the choice of the probabilities, since to double all the preferences is the same as to halve the weight of information.
 
-In the 2016 article the path is not chosen with certainty. If $V(a)$ is the value of a path, its probability is proportional to $2^{V(a)}$, in the form of the [softmax](../transformer/#variazionale) ([Friston and others, § 2]({{fonte:friston2016}})). With the values 4, 1 and 1 of the next section the register would be chosen eight times in ten. In the story the messenger always takes the best path, which is the limiting case in which all the values are multiplied by a very large number.
+In the 2016 article the path is not chosen with certainty. In our example, with equal prior probabilities and unit precision, a path of value $V(a)$ can be given probability proportional to $2^{V(a)}$, in the form of the [softmax](../transformer/#variazionale) ([Friston and others, § 2]({{fonte:friston2016}})). With the values 4, 1 and 1 of the next section the register would be chosen eight times in ten. In the story the messenger always takes the best path, which is the limiting case in which all the values are multiplied by a very large number.
 
 # indizio
 
@@ -192,7 +192,7 @@ Let a copied page be worth $c > 0$ bits, a lost stage $-c$ and the custodian’s
 Going east the two stages are both good or both lost, and on average they yield $2c (2b - 1)$. The register assures a page at the second stage and yields $c$. The two paths both teach $H_2(b)$, which is taken off both sides. What remains is $2 (2b - 1) < 1$.
 :::
 
-With $b = 1/2$ and $c = 3$ the register is worth 4 and the east 1. Information has disappeared from the comparison. In this problem a messenger indifferent to bits, provided that she assesses the whole day, behaves in the same way.
+At $b=3/4$ the register and the east are tied. If the west is more likely, the same calculation applies with $1-b$. Thus the register is among the best choices for $1/4 \le b \le 3/4$. With $b = 1/2$ and $c = 3$ the register is worth 4 and the east 1. Information has disappeared from the comparison. In this problem a messenger indifferent to bits, provided that she assesses the whole day, behaves in the same way.
 
 :::teorema{#piani-decisi-partenza} Plans decided at the start
 The best plan that chooses the second stage after having read the news yields, in expected preferences, at least as much as the best sequence fixed in advance.
@@ -230,7 +230,7 @@ With $b = 1/2$, an almanac that reveals one among $N$ equally probable cases unc
 After the almanac the messenger enters a depot blindly. She learns $\log_2 N + 1$ bits in all and her mean preference is zero. With the register she learns one bit and copies one page, and the value is $1 + c$.
 :::
 
-For thirty days and $c = 3$ the values are 5.907 and 4. Whoever looks only at the preference compares 0 with $c$, and chooses the register for every $c > 0$. The two rules agree when the only news available serves the choice, and diverge as soon as an unconnected piece of news is offered.
+For thirty days and $c = 3$ the values are 5.907 and 4. Whoever looks only at the preference compares 0 with $c$, and chooses the register for every $c > 0$. An unrelated piece of news separates the two rules only when it is worth more than the page. At equality the curious messenger is indifferent.
 
 For a question already asked the right rule is the second. The value of a document is measured by the [cost that it allows one to avoid](../assistente/#valore-informazione), and it is zero if none of its contents would change the decision ([MacKay, § 36.1]({{fonte:mackay}})). The first rule has a different justification, which concerns future questions. Whoever does not know what decisions lie ahead may attribute a price to bits, as one keeps a reserve without knowing its use. The price is an assumption about the future, and no theorem determines it.
 
@@ -251,24 +251,24 @@ With $h = 1$ it is the [rule of succession](../inferenza/#regola-successione), w
 :::
 
 :::teorema{#tre-mattine-viaggio} Three mornings for a journey
-After $n$ mornings in the east the register becomes preferable again when the tapes found in the west are at least $(n - 2h)/3$.
+After $n$ mornings in the east, if the tapes move west and ties favour the register, the number of wasted journeys before returning to the register is $\max(0,\lceil(n-2h)/3\rceil)$.
 :::
 
 :::dimostrazione
-The register is preferable when (@fiducia) does not exceed 3/4. Then $4 (h + n) \le 3 (2h + n + k)$, whence $k \ge (n - 2h)/3$.
+At the first return to the register confidence in the east must fall to 3/4 or less. By (@fiducia) this happens when $4(h+n) \le 3(2h+n+k)$, or $k \ge (n-2h)/3$. The first non-negative integer satisfying the inequality does not exceed $n$, so confidence in the east is still at least 1/2.
 :::
 
 With $h = 8$ and $n = 32$ one finds $k \ge 5.33$, and the wasted journeys are six. The delay grows in proportion to the length of the experience, and after a hundred years of tapes in the east decades of refutations would be needed. The fault does not lie in the calculation. The model assumes that the probability is always the same, and under this assumption every observation, old or recent, has the same value.
 
 :::teorema{#dimenticare} A memory that grows shorter
-Let the counts be multiplied every evening by $\lambda < 1$ before the day’s count is added. After a very long series of mornings in the east $\ln (4/3)/\ln (1/\lambda)$ tapes in the west are enough for the register to become preferable again. If the true frequency is constant, the estimate fluctuates like the one derived from $(1 + \lambda)/(1 - \lambda)$ observations.
+Multiply the counts each evening by $0 < \lambda < 1$ before adding the day’s observation. After an eastern run at steady state, confidence in the east falls to 3/4 or less after $\lceil\ln (4/3)/\ln(1/\lambda)\rceil$ tapes in the west. For independent observations with constant probability the steady-state variance is that of a mean of $(1+\lambda)/(1-\lambda)$ observations.
 :::
 
 :::dimostrazione
-In the steady state the count of the east is $1 + \lambda + \lambda^2 + \cdots = 1/(1 - \lambda)$. After $k$ contrary mornings it is multiplied by $\lambda^k$, while the sum of the two counts stays the same. The confidence is $\lambda^k$, and it is required not to exceed 3/4. For the second part, the estimate is a mean with weights $(1 - \lambda) \lambda^i$, whose sum is one. The variance of a mean of $m$ observations is that of a single one divided by $m$, and here the divisor is the reciprocal of the sum of the squares of the weights, $(1 - \lambda)^2/(1 - \lambda^2) = (1 - \lambda)/(1 + \lambda)$.
+In the steady state the eastern count is $1+\lambda+\lambda^2+\cdots=1/(1-\lambda)$. After $k$ contrary mornings it is multiplied by $\lambda^k$, while the sum of the two counts stays the same. Confidence is $\lambda^k$ and we require it not to exceed 3/4. For the second part the estimate is a mean with weights $(1-\lambda)\lambda^i$. By independence the variance of a single observation is multiplied by the sum of their squares, $(1-\lambda)^2/(1-\lambda^2)=(1-\lambda)/(1+\lambda)$. The reciprocal of this factor gives the equivalent number of observations.
 :::
 
-With $\lambda = 0.9$ three journeys are enough, however long the habit has been. The price is an estimate never more precise than the one that 19 mornings would give. A third possibility is to declare in the model that the depot may change, with a probability to be estimated. The result is a [hidden Markov chain](../catena/#def-catena-nascosta), in which how much to forget is not decided in advance.
+With $\lambda = 0.9$ three journeys are enough, however long the habit has been. The price is a steady-state variance equal to that of a mean over 19 mornings. For $\lambda<1/4$ a single contrary observation takes her straight to the west without returning to the register. A third possibility is to declare in the model that the depot may change, with a probability to be estimated. The result is a [hidden Markov chain](../catena/#def-catena-nascosta), in which how much to forget is not decided in advance.
 
 ### How much one more morning teaches
 
@@ -289,11 +289,11 @@ The first morning teaches 0.044 bits about the way in which the tapes are distri
 ### A theory that describes every conduct
 
 :::teorema{#ogni-condotta} Every conduct is optimal for some preference
-For any rule that assigns an action to every past history there are preferences for which it is the best.
+Consider a problem with finitely many states, actions, observations and stages. Allow preferences over whole histories, actions included. For any deterministic rule assigning an action to every past history there are preferences making it optimal among deterministic rules.
 :::
 
 :::dimostrazione
-Let the actions performed also be included among the observations. Attribute the value zero to the histories in which all the actions are those prescribed by the rule, and $-K$ to the others. Let $I$ be the greatest information that can be acquired in the whole day. Whoever departs from the rule with probability $\varepsilon$ can learn more only after having departed from it, and gains at most $\varepsilon I$, while losing $\varepsilon K$. If $K > I$ no other path has a greater value.
+Give value zero to histories that follow the rule and $-K$ to the others. A rule with zero probability of ever departing from it induces the same distribution of histories. Among the finitely many remaining rules let $p>0$ be the smallest probability of departing at least once. Let $I$ be the greatest information obtainable in the whole day. The gain in information over the prescribed rule cannot exceed $I$, while the mean loss of preference is at least $pK$. It suffices to choose $K>I/p$. If no rule departs with positive probability, all are equivalent.
 :::
 
 This is an elementary version of the theorem recalled in [Friston and others (§ 6)]({{fonte:friston2016}}). For the copyist much less is enough. If a stage at home is worth $v$ bits, staying there all day is worth $2v$, the register 4, and his conduct is optimal when $v > 2$.

@@ -128,8 +128,8 @@ function boosting(rate) {
       'bars',
       i ? '+' + i : t('Base', 'Base'),
       t(
-        'Una sola scheda di Nereide-7. Il residuo 1 − p è ciò che manca alla certezza, e il nuovo albero ne aggiunge una parte al punteggio.',
-        'A single card from Nereide-7. The residual 1 − p is what is missing from certainty, and the next tree adds a part of it to the score.',
+        'Una sola scheda di Nereide-7. Il residuo 1 − p è ciò che manca alla certezza, e il nuovo albero lo moltiplica per η e lo aggiunge al punteggio.',
+        'A single card from Nereide-7. The residual 1 − p is what is missing from certainty, and the next tree multiplies it by η and adds it to the score.',
       ),
       bars(['p', '1 − p', 'L (bit)'], [p, residual, bits(p)], 1, 'F = ' + fmt(F), decimal),
       'F = ' + fmt(F) + ' · p = ' + pct(p) + ' · L = ' + fmt(bits(p)) + ' bit',
@@ -239,12 +239,12 @@ function oja(mode) {
       k
         ? mode === 1
           ? t(
-              'Il peso cresce verso la marea, in proporzione alla risposta. Il cerchio tratteggiato ha raggio uno e la scala si restringe.',
-              'The weight grows towards the tide, in proportion to the response. The dashed circle has radius one and the scale shrinks.',
+              'Al vettore dei pesi si aggiunge il vettore della marea moltiplicato per il passo e per la risposta. Il cerchio tratteggiato ha raggio uno e la scala si restringe.',
+              'Add the tide vector multiplied by the step size and the response to the weight vector. The dashed circle has radius one and the scale shrinks.',
             )
           : t(
-              'Il peso si sposta verso la marea e perde una parte di sé, proporzionale al quadrato della risposta.',
-              'The weight moves towards the tide and loses a part of itself, proportional to the square of the response.',
+              'Al contributo della marea si accompagna il freno. Il vettore dei pesi perde una frazione di sé proporzionale al quadrato della risposta.',
+              'Along with the contribution of the tide comes the brake. The weight vector loses a fraction of itself proportional to the square of the response.',
             )
         : t(
             'Il neurone comincia da una direzione qualunque. Il cerchio tratteggiato ha raggio uno.',
@@ -327,8 +327,8 @@ function auto(b) {
         t('Due letture entrano insieme.', 'Two readings enter together.'),
         t('Invia solo la loro media.', 'Send only their mean.'),
         t(
-          'Copia la media su entrambe le letture. La differenza fra le due è persa.',
-          'Copy the mean to both readings. The difference between the two is lost.',
+          'Copia la media su entrambe le letture. Nella ricostruzione la loro differenza è sempre zero.',
+          'Copy the mean to both readings. In the reconstruction their difference is always zero.',
         ),
       ][i],
       flow(
@@ -348,8 +348,8 @@ function vae(mu) {
       'coins',
       'ε = ' + fmt(e),
       t(
-        'La linea verticale segue il codice estratto. Cambia la realizzazione del rumore. Il costo KL riguarda l’intera distribuzione e rimane identico nei tre casi.',
-        'The vertical line tracks the sampled code. Change the draw of the noise. The KL cost concerns the entire distribution and stays fixed in these three cases.',
+        'La linea verticale segue il codice estratto. Cambia il valore di ε. Il costo KL riguarda l’intera distribuzione e rimane identico nei tre casi.',
+        'The vertical line tracks the sampled code. Change the value of ε. The KL cost concerns the entire distribution and stays fixed in these three cases.',
       ),
       bells({
         means: [0, mu],
@@ -532,8 +532,8 @@ function herd(options) {
         age ? t('Generazione ', 'Generation ') + age : t('Partenza', 'Start'),
         age
           ? t(
-              'Ogni nastro ha avuto due figli, e ne è rimasta la metà con più posizioni giuste. In azzurro le posizioni giuste.',
-              'Every tape has had two children, and the half with more right positions has remained. The right positions are in blue.',
+              'Da 64 nastri sono nati 128 figli. Il controllore ha tenuto i 64 con più posizioni giuste, segnate in azzurro.',
+              'The 64 tapes have produced 128 children. The inspector has kept the 64 with the most correct positions, shown in blue.',
             )
           : t(
               'I nastri sono scritti a caso, e circa metà delle posizioni è giusta. Si vedono dodici nastri e ventidue posizioni.',
@@ -578,7 +578,7 @@ export const models = {
   policy: slider(policy, t('Vantaggio', 'Advantage'), -3, 3, 0.25, 2),
   popolazione: slider(
     (flips) => herd({ flips, generations: 120, every: 10 }),
-    t('Errori per nastro', 'Errors per tape'),
+    t('Errori medi per nastro', 'Mean errors per tape'),
     0,
     6,
     0.5,
@@ -591,7 +591,7 @@ export const models = {
       [
         t('Solo copie', 'Copies only'),
         t('Incrocio', 'Crossing'),
-        t('Incrocio e un errore', 'Crossing and one error'),
+        t('Incrocio e un errore in media', 'Crossing and one error on average'),
       ],
       1,
     ],

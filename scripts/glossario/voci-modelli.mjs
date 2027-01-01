@@ -37,8 +37,8 @@ export const transformers = [
     'transformer#ordine',
     'attenzione autoregressiva cache',
     [
-      'Regola che vieta a ogni posizione di leggere le successive. I punteggi vietati si pongono a meno infinito, e la softmax assegna loro peso zero. Senza di essa la macchina copierebbe la risposta durante l’addestramento.',
-      'A rule that forbids each position to read the later ones. The forbidden scores are set to minus infinity, and the softmax gives them weight zero. Without it the machine would copy the answer during training.',
+      'Regola che vieta a ogni posizione di leggere le successive. I punteggi vietati si pongono a meno infinito, e la softmax assegna loro peso zero. Senza di essa la macchina potrebbe copiare la risposta durante l’addestramento.',
+      'A rule that forbids each position to read the later ones. The forbidden scores are set to minus infinity, and the softmax gives them weight zero. Without it the machine could copy the answer during training.',
     ],
   ],
   [
@@ -48,8 +48,8 @@ export const transformers = [
     'transformer#teste',
     'attenzione qkv gqa',
     [
-      'Letture indipendenti eseguite in parallelo sulla stessa sequenza, ciascuna con le proprie tabelle. Le loro uscite si affiancano e un’ultima tabella le ricombina.',
-      'Independent readings carried out in parallel on the same sequence, each with its own tables. Their outputs are set side by side and a last table recombines them.',
+      'Letture eseguite in parallelo sulla stessa sequenza, ciascuna con le proprie query. Le loro uscite si affiancano e un’ultima tabella le ricombina.',
+      'Readings carried out in parallel on the same sequence, each with its own queries. Their outputs are set side by side and a last table recombines them.',
     ],
     [
       'I pesi delle due teste nel primo blocco della macchina del faro. In verde quelli superiori a un mezzo.',
@@ -64,7 +64,7 @@ export const transformers = [
     'svanito transformer lstm',
     [
       'Somma dell’ingresso di un blocco alla sua uscita. Il blocco impara soltanto la correzione, e l’errore che risale trova una strada con derivata uno.',
-      'The sum of the input of a block and its output. The block learns only the correction, and the error climbing back finds a road with derivative one.',
+      'The sum of the input of a block and its output. The block learns only the correction, and the error travelling back finds a path with derivative one.',
     ],
     [
       'L’arco celeste porta la copia oltre il ramo che calcola F.',
@@ -79,7 +79,7 @@ export const transformers = [
     'attenzione residua encoder gpt',
     [
       'Rete formata da blocchi uguali per struttura, nei quali un’attenzione fra le posizioni si alterna a una rete interna applicata a ciascuna posizione. Fu proposta nel 2017 per la traduzione.',
-      'A network made of blocks alike in structure, in which an attention among the positions alternates with an inner network applied to each position. It was proposed in 2017 for translation.',
+      'A network made of blocks alike in structure, in which attention across positions alternates with an inner network applied to each position. It was proposed in 2017 for translation.',
     ],
     [
       'Due blocchi sovrapposti. FFN indica la rete interna.',
@@ -110,8 +110,8 @@ export const generators = [
     'gpt#scelta',
     'softmax campionamento nucleo entropia-fisica',
     [
-      'Divisore dei punteggi prima della softmax. Sotto l’unità accentua le differenze fra le voci, sopra le attenua. L’ordine delle voci rimane lo stesso.',
-      'A divisor of the scores before the softmax. Below one it sharpens the differences between the entries, above it softens them. The order of the entries stays the same.',
+      'Numero positivo per cui si dividono i punteggi prima della softmax. Sotto l’unità accentua le differenze fra i punteggi, sopra le attenua. L’ordine delle voci rimane lo stesso.',
+      'A positive number by which the scores are divided before the softmax. Below one it widens the gaps between scores, above one it narrows them. The order of the entries stays the same.',
     ],
   ],
   [
@@ -132,8 +132,8 @@ export const generators = [
     'scala#posizione gpt#calcolo gpt#limiti',
     'attenzione embedding',
     [
-      'L’attenzione non distingue da sé l’ordine delle parole, e il posto va indicato. RoPE, da rotary position embedding, ruota query e chiavi di un angolo proporzionale al posto, sicché il loro prodotto dipende dalla distanza.',
-      'Attention does not tell the order of the words by itself, and the place has to be marked. RoPE, from rotary position embedding, turns queries and keys by an angle proportional to the place, so that their product depends on the distance.',
+      'Per indicare all’attenzione il posto delle parole, RoPE, da rotary position embedding, ruota query e chiavi di angoli proporzionali al posto. A parità di query e chiave, il prodotto scalare dipende soltanto dalla differenza fra i due posti.',
+      'RoPE, from rotary position embedding, marks word order for attention by rotating queries and keys through angles proportional to their positions. For a given query and key the dot product then depends only on the difference between the two positions.',
     ],
   ],
 ];
@@ -156,12 +156,12 @@ export const scaling = [
   [
     'cache',
     ['Cache KV', 'KV cache'],
-    'O(n) · O(n²)',
+    'O(n²) → O(n)',
     'scala#cache',
     'qkv gqa maschera autoregressiva',
     [
-      'Deposito delle chiavi e dei valori già calcolati. Poiché la maschera impedisce alle parole nuove di modificare le precedenti, a ogni passo si calcola soltanto l’ultima.',
-      'A store of the keys and values already computed. Since the mask prevents new words from altering the earlier ones, at each step only the last is computed.',
+      'Deposito delle chiavi e dei valori già calcolati. La maschera impedisce alle parole nuove di modificare le precedenti. Per n parole le coppie di chiavi e valori da calcolare scendono da 1 + … + n a n per testa e per blocco.',
+      'A store of the keys and values already computed. The mask prevents new words from changing earlier ones. For n words the number of key and value pairs to compute per head and per block falls from 1 + … + n to n.',
     ],
     [
       'Otto parole. Senza deposito occorrono 1 + 2 + … + 8 letture, con il deposito otto.',
@@ -190,8 +190,8 @@ export const scaling = [
     'scala#esperti',
     'transformer parametro miscela softmax',
     [
-      'Strato con più reti interne, delle quali un selettore, il router, sveglia una o due per ogni parola. Il calcolo per parola diminuisce, mentre tutti i pesi vanno comunque conservati.',
-      'A layer with several inner networks, of which a selector, the router, wakes one or two for each word. The computation per word falls, while all the weights must still be stored.',
+      'Strato con più reti interne. Nella versione sparsa un selettore, il router, ne sveglia solo alcune per ogni parola. Si risparmia il calcolo delle altre, mentre tutti i pesi vanno comunque conservati.',
+      'A layer with several inner networks. In a sparse mixture a selector, the router, wakes only a few for each word. This saves the work of the others, though all the weights must still be stored.',
     ],
     [
       'Punteggi 3, 1 e 0. Lavora il primo dei tre esperti.',
@@ -200,17 +200,17 @@ export const scaling = [
   ],
   [
     'quantizzazione',
-    ['Quantizzazione', 'Quantization'],
+    ['Quantizzazione', 'Quantisation'],
     'q = round(w / s)',
     'scala#precisione',
     'parametro mse capacita',
     [
-      'Sostituzione dei pesi con numeri interi di poche cifre, cioè con la tacca più vicina di una scala. Riduce lo spazio e introduce un errore, il cui effetto si misura sulle previsioni.',
-      'The replacement of the weights with whole numbers of few digits, that is, with the nearest notch of a scale. It reduces the space and brings in an error, whose effect is measured on the predictions.',
+      'Nella tabella del capitolo si conserva per ogni peso il numero intero della tacca più vicina e per l’intera tabella la scala. Si riduce lo spazio e si introduce un errore, il cui effetto si misura sulle previsioni.',
+      'In the chapter each weight is stored as the number of the nearest mark on a scale. The table shares a single scale. This saves space and introduces a rounding error whose effect is measured on the predictions.',
     ],
     [
       'Quattro pesi e la loro tacca, da −7 a 7, con quattro cifre binarie.',
-      'Four weights and their notch, from −7 to 7, with four binary digits.',
+      'Four weights and the nearest marks on a scale from −7 to 7, with four binary digits.',
     ],
   ],
 ];
@@ -222,8 +222,8 @@ export const assistants = [
     'assistente#laboratorio',
     'rlhf lora gpt incrociata',
     [
-      'In sigla SFT. Addestramento di un modello di lingua su coppie di domanda e risposta scritte da persone. Il costo si calcola sulla sola risposta.',
-      'SFT for short. The training of a language model on pairs of question and answer written by people. The cost is computed on the answer alone.',
+      'In sigla SFT. Adattamento di un modello già addestrato mediante esempi della risposta desiderata. Nel capitolo le coppie di domanda e risposta sono scritte da persone e il costo si calcola sulla sola risposta.',
+      'SFT for short. Adapting a trained model by giving it examples of the desired answer. In the chapter people write the questions and answers, and only the answer counts towards the cost.',
     ],
     [
       'La domanda fa da contesto. Il costo riguarda il blocco celeste.',
@@ -253,7 +253,7 @@ export const assistants = [
     'dpo sft kl policy',
     [
       'Da reinforcement learning from human feedback. Dalle preferenze di alcune persone si ricava un modello di ricompensa, e la macchina si corregge per ottenere punteggi alti senza allontanarsi troppo dal riferimento. β regola il prezzo della distanza.',
-      'From reinforcement learning from human feedback. From the preferences of some people a reward model is derived, and the machine is corrected to obtain high scores without straying too far from the reference. β sets the price of the distance.',
+      'From reinforcement learning from human feedback. A reward model is learnt from people’s preferences. The machine is then trained to score well without straying too far from the reference. β sets the price of the distance.',
     ],
     [
       'Probabilità della risposta preferita, partendo da un mezzo, per tre valori di β.',
@@ -267,8 +267,8 @@ export const assistants = [
     'assistente#dpo',
     'rlhf sigmoide logistica',
     [
-      'Da direct preference optimization. Correzione del generatore direttamente sulle coppie di risposte, senza un modello di ricompensa separato.',
-      'From direct preference optimization. The correction of the generator directly on the pairs of answers, without a separate reward model.',
+      'Da direct preference optimization. Il generatore impara direttamente dalle coppie di risposte, nelle quali è indicata la preferita. Si fa a meno di un modello di ricompensa separato.',
+      'From direct preference optimization. Training the generator directly on pairs of answers marked to show which is preferred, without a separate reward model.',
     ],
     [
       'Probabilità 0,75 e 0,25 dove il riferimento dava un mezzo ciascuna. Il vantaggio è ln 3.',
@@ -293,8 +293,8 @@ export const assistants = [
     'assistente#soglia assistente#delegati',
     'posteriore rag energia-attesa',
     [
-      'Probabilità al di sotto della quale conviene non rispondere. Dipende dal rapporto fra il costo a dell’astensione e il costo e di una risposta errata.',
-      'The probability below which it is better not to answer. It depends on the ratio between the cost a of abstaining and the cost e of a wrong answer.',
+      'Se la probabilità di rispondere bene scende sotto questa soglia conviene tacere. La soglia dipende dal rapporto fra il costo a dell’astensione e il costo e di una risposta errata.',
+      'If the probability of being right falls below this threshold, it is better to abstain. The threshold depends on the ratio between the cost a of abstaining and the cost e of a wrong answer.',
     ],
     [
       'Una risposta sbagliata costa quattro ore, l’astensione una. Le due rette si incontrano a tre quarti.',
@@ -306,12 +306,12 @@ export const messengers = [
   [
     'inferenza-attiva',
     ['Inferenza attiva', 'Active inference'],
-    'F · G',
+    'F, G',
     'curiosita#lettura curiosita#indizio curiosita#omeostasi',
     'energia-libera energia-attesa coperta-markov rinforzo',
     [
-      'Teoria secondo la quale percezione e azione riducono la stessa quantità. La prima adatta la credenza alle osservazioni, la seconda cambia il mondo perché le osservazioni somiglino a quelle attese.',
-      'A theory according to which perception and action reduce the same quantity. The first fits the belief to the observations, the second changes the world so that the observations come to resemble the expected ones.',
+      'Teoria che lega percezione e azione. Si corregge la credenza alla luce delle osservazioni riducendo l’energia libera F. Fra le azioni si cerca quella che rende minima l’energia libera attesa G.',
+      'A theory linking perception and action. One adjusts a belief in the light of observations by reducing free energy F. In choosing an action one seeks to minimise expected free energy G.',
     ],
     [
       'Dall’aria alla lettura S, alla credenza, all’azione A e di nuovo all’aria.',
@@ -325,8 +325,8 @@ export const messengers = [
     'curiosita#umido',
     'kl sorpresa posteriore vae inferenza-attiva',
     [
-      'Limite superiore della sorpresa di un’osservazione. Lo raggiunge soltanto chi crede ciò che la regola di Bayes prescrive. Ogni altra credenza aggiunge la propria distanza.',
-      'An upper bound on the surprise of an observation. It is reached only by whoever believes what Bayes’s rule prescribes. Every other belief adds its own distance.',
+      'Limite superiore della sorpresa di un’osservazione. Coincide con la sorpresa quando la credenza è quella prescritta dalla regola di Bayes. Ogni altra credenza aggiunge la propria distanza.',
+      'An upper bound on the surprise of an observation. It equals the surprise when the belief is the one prescribed by Bayes’s rule. Any other belief adds its distance from that one.',
     ],
     [
       'La lampada accesa sorprende di un bit. Il costo è minimo quando la credenza vale tre quarti.',
@@ -340,12 +340,12 @@ export const messengers = [
     'curiosita#parete',
     'indipendenza mutua inferenza-attiva',
     [
-      'Variabili che, una volta note, rendono indipendente un sistema da tutto ciò che sta oltre. Nel deposito di Vesper-3 sono l’igrometro e la stufa.',
-      'The variables that, once known, make a system independent of all that lies beyond. In the room at Vesper-3 they are the hygrometer and the stove.',
+      'Variabili che, una volta note, rendono indipendente un sistema da tutto ciò che sta oltre. Nel deposito di Vesper-3 sono la lettura dell’igrometro e lo stato della stufa.',
+      'The variables that, once known, make a system independent of all that lies beyond. In the room at Vesper-3 they are the reading of the hygrometer and the state of the stove.',
     ],
     [
       'Fra l’aria X e il quaderno M ogni via passa per la lettura S o per l’azione A.',
-      'Between the air X and the notebook M every way passes through the reading S or the action A.',
+      'Every path between the air X and the notebook M passes through the reading S or the action A.',
     ],
   ],
   [
@@ -370,12 +370,12 @@ export const messengers = [
     'curiosita#indizio',
     'inferenza-attiva mutua ambiguita esplorazione',
     [
-      'Quantità con cui l’inferenza attiva confronta le azioni prima di compierle. Somma quanto un’azione insegnerà e quanto le sue conseguenze corrispondano a ciò che si preferisce.',
-      'The quantity with which active inference compares actions before carrying them out. It adds how much an action will teach to how far its consequences match what is preferred.',
+      'Quantità con cui l’inferenza attiva confronta le azioni prima di compierle. Cambiata di segno, è la somma di quanto un’azione insegnerà in media e della preferenza media per le sue conseguenze.',
+      'The quantity with which active inference compares actions before carrying them out. Its negative is the sum of the expected information gain and the mean preference for the consequences of the action.',
     ],
     [
-      'Con le due direzioni ugualmente probabili, il registro vale 4 e il viaggio diretto 1.',
-      'With the two directions equally probable, the register is worth 4 and the direct journey 1.',
+      'Posta a zero la tappa neutra, con le due direzioni equiprobabili il registro vale 4 e il viaggio diretto 1.',
+      'With the neutral stage set to zero and the two directions equally likely, the register is worth 4 and the direct journey 1.',
     ],
   ],
   [
@@ -385,12 +385,12 @@ export const messengers = [
     'curiosita#almanacco',
     'energia-attesa entropia-condizionata mutua',
     [
-      'Incertezza che resta sull’osservazione quando lo stato è già noto. Un dado ha molta entropia e tutta ambigua, e lanciarlo non insegna nulla.',
-      'The uncertainty left about the observation when the state is already known. A die has much entropy, all of it ambiguous, and throwing it teaches nothing.',
+      'Incertezza che resta sull’osservazione quando lo stato è già noto. Se il lancio di un dado è indipendente dallo stato, tutta la sua entropia è ambiguità e il lancio non insegna nulla sullo stato.',
+      'The uncertainty left about the observation when the state is already known. If a throw of the die is independent of the state, all its entropy is ambiguity and the throw tells us nothing about the state.',
     ],
     [
-      'Entropia dell’esito e parte che se ne impara, per il dado, per il registro e per l’almanacco.',
-      'Entropy of the outcome and the part of it that is learnt, for the die, the register and the almanac.',
+      'Entropia dell’esito e parte che informa sullo stato, per il dado, per il registro e per l’almanacco.',
+      'Entropy of the outcome and the part that tells us about the state, for the die, the register and the almanac.',
     ],
   ],
 ];
@@ -417,8 +417,8 @@ export const notebooks = [
     'confini#svm confini#misure',
     'margine percettrone logistica',
     [
-      'In sigla SVM. Classificatore che sceglie il confine di margine massimo. Lo determinano soltanto gli esempi che toccano la striscia, detti vettori di supporto.',
-      'SVM for short. A classifier that chooses the boundary with the largest margin. It is determined only by the examples that touch the strip, called support vectors.',
+      'In sigla SVM. Nella versione a margine rigido cerca la striscia vuota più larga fra le due classi. Gli esempi che ne fissano i bordi si chiamano vettori di supporto. A margine morbido si pagano le intrusioni.',
+      'SVM for short. The hard-margin classifier seeks the widest empty strip between the two classes. The examples that determine its edges are called support vectors. A soft margin allows intrusions at a cost.',
     ],
     [
       'I due cilindri alti toccano la striscia e fissano la retta. Gli altri si potrebbero togliere.',
@@ -432,8 +432,8 @@ export const notebooks = [
     'confini#foresta confini#somiglianza',
     'albero boosting overfitting',
     [
-      'Voto di molti alberi, ciascuno cresciuto su un campione estratto con ripetizione dai dati e su poche misure scelte a sorte. Quanto più gli alberi sono diversi, tanto più la media riduce gli errori.',
-      'The vote of many trees, each grown on a sample drawn with replacement from the data and on a few measurements chosen at random. The more the trees differ, the more the average reduces the errors.',
+      'Voto di molti alberi, ciascuno cresciuto su un campione estratto con ripetizione. A ogni domanda si sorteggiano poche misure fra cui scegliere. A parità di varianza, meno le previsioni sono correlate, più la media ne riduce la variabilità.',
+      'A vote of many trees, each grown on a sample drawn with replacement. At each split a tree chooses from a few measurements drawn at random. For a given variance, the less the predictions are correlated, the more averaging reduces their variability.',
     ],
     [
       'Tre giudici con soglie 5, 6 e 8 davanti a una scheda da 7 tacche. Due votano per Nereide-7.',
@@ -454,12 +454,12 @@ export const notebooks = [
   [
     'pca',
     ['Componenti principali', 'Principal components'],
-    'max uᵀ Σ u',
+    'max uᵀ Σ u, ‖u‖ = 1',
     'proiezioni#pca',
     'varianza oja autoencoder',
     [
-      'In sigla PCA. Direzioni lungo le quali i dati variano di più, perpendicolari l’una all’altra. Conservando la proiezione sulle prime si riassumono molte misure con pochi numeri.',
-      'PCA for short. The directions along which the data vary most, perpendicular to one another. By keeping the projection on the first ones many measurements are summed up in a few numbers.',
+      'L’analisi delle componenti principali, in sigla PCA, cerca la direzione lungo la quale i dati variano di più, poi la migliore fra quelle perpendicolari alla prima, e così via. Conservando la proiezione sulle prime si riassumono molte misure con pochi numeri.',
+      'Principal component analysis, or PCA, finds the direction of greatest variance, then the best among those perpendicular to the first, and so on. The projection on the first few summarises many measurements in a few numbers.',
     ],
     [
       'Quattro maree. Della varianza totale 5, la diagonale ne conserva 4,5.',
@@ -473,8 +473,8 @@ export const notebooks = [
     'proiezioni#oja',
     'pca hopfield',
     [
-      'Regola di apprendimento per un neurone lineare. Il collegamento cresce quando ingresso e risposta sono forti insieme, e un freno proporzionale al quadrato della risposta ne limita la lunghezza. Il peso si dispone lungo la prima componente principale.',
-      'A learning rule for a linear neuron. The connection grows when input and response are strong together, and a brake proportional to the square of the response limits its length. The weight settles along the first principal component.',
+      'Regola di apprendimento per un neurone lineare. Al prodotto dell’ingresso per la risposta si oppone un freno proporzionale al quadrato della risposta. Con dati centrati e passi opportuni il vettore dei pesi tende ad allinearsi alla prima componente principale.',
+      'A learning rule for a linear neuron. A brake proportional to the square of the response opposes the product of input and response. With centred data and suitable steps the weight vector tends to align with the first principal component.',
     ],
   ],
   [
@@ -488,8 +488,8 @@ export const notebooks = [
       'The sum of several bells, each with its own share. Bayes’s rule says with what probability a datum comes from each, and this probability is called responsibility.',
     ],
     [
-      'Due campane larghe 2, centrate a 2 e a 8 gradi. A 7 gradi la seconda ha responsabilità 0,953.',
-      'Two bells of width 2, centred at 2 and 8 degrees. At 7 degrees the second has responsibility 0.953.',
+      'Due campane di uguale quota, con scarto tipico di 2 gradi e centri a 2 e a 8. A 7 gradi la seconda ha responsabilità 0,953.',
+      'Two bells with equal shares, standard deviation 2 degrees and centres at 2 and 8 degrees. At 7 degrees the second has responsibility 0.953.',
     ],
   ],
   [
@@ -499,8 +499,8 @@ export const notebooks = [
     'proiezioni#granchi',
     'miscela kmeans massima baum-welch',
     [
-      'Da expectation e maximization. Procedimento a turno per stimare una miscela. Prima si calcolano le responsabilità con le campane fissate, poi le campane con le responsabilità fissate. La verosimiglianza non diminuisce mai.',
-      'From expectation and maximization. A procedure by turns for estimating a mixture. First the responsibilities are computed with the bells fixed, then the bells with the responsibilities fixed. The likelihood never decreases.',
+      'Da expectation e maximization. Per stimare una miscela si alternano due passi. Fissate le campane e le quote si calcolano le responsabilità. Fissate le responsabilità si aggiornano campane e quote. La verosimiglianza non diminuisce mai.',
+      'From expectation and maximization. In fitting a mixture two steps alternate. Keeping the bells and their shares fixed, compute the responsibilities. Keeping the responsibilities fixed, update the bells and their shares. The likelihood never decreases.',
     ],
   ],
   [
@@ -526,7 +526,7 @@ export const notebooks = [
     'recettivo parametro residua',
     [
       'Applicazione dello stesso piccolo gruppo di pesi, detto filtro, a tutte le posizioni di un segnale o di un’immagine. Ciò che si impara in un punto vale per ogni altro. Le reti che la usano si chiamano convoluzionali, in sigla CNN.',
-      'The application of the same small group of weights, called a filter, to all the positions of a signal or an image. What is learnt at one point holds for every other. The networks that use it are called convolutional, CNN for short.',
+      'The application of the same small group of weights, called a filter, to all the positions of a signal or an image. What is learnt at one point holds for every other. Networks that use it are called convolutional neural networks, or CNNs.',
     ],
   ],
   [
@@ -551,8 +551,8 @@ export const notebooks = [
     'sintesi#gan',
     'vae diffusione posteriore',
     [
-      'In sigla GAN. Due reti addestrate l’una contro l’altra. Il generatore propone esempi falsi, il discriminatore cerca di riconoscerli, e ciascuno migliora con gli errori dell’altro.',
-      'GAN for short. Two networks trained against each other. The generator proposes false examples, the discriminator tries to recognise them, and each improves through the errors of the other.',
+      'In sigla GAN. Due reti addestrate l’una contro l’altra. Il generatore propone esempi falsi e il discriminatore cerca di riconoscerli. Il giudizio del secondo guida la correzione del primo.',
+      'GAN for short. Two networks trained against each other. The generator offers forgeries and the discriminator tries to spot them. The generator learns from the discriminator’s verdict.',
     ],
     [
       'G propone schede. Il giudizio di D gli indica come correggersi.',
@@ -566,8 +566,8 @@ export const notebooks = [
     'sintesi#vae sintesi#prezzo',
     'autoencoder energia-libera kl diffusione',
     [
-      'In sigla VAE. Autoencoder che assegna a ogni ingresso una campana di codici e tiene tutte le campane vicine a una distribuzione di riferimento. Per generare si estrae un codice da questa e lo si fa leggere al decoder.',
-      'VAE for short. An autoencoder that gives each input a bell of codes and keeps all the bells close to a reference distribution. To generate, a code is drawn from the latter and read by the decoder.',
+      'In sigla VAE. Nell’esempio l’autoencoder assegna a ogni ingresso una campana di codici e paga la distanza di ciascuna da una distribuzione di riferimento. Per generare si estrae un codice da questa e lo si fa leggere al decoder.',
+      'VAE for short. In the example the autoencoder gives each input a bell of codes and pays for the distance of each bell from a reference distribution. To generate, the decoder reads a code drawn from that distribution.',
     ],
     ['Il codice si estrae dalla campana attorno a μ.', 'The code is drawn from the bell around μ.'],
   ],
@@ -619,8 +619,8 @@ export const notebooks = [
     'azioni#qlearning azioni#corridoio',
     'qlearning policy rinforzo',
     [
-      'Somma dei premi futuri, ciascuno moltiplicato per una potenza del fattore γ. Con γ piccolo contano soltanto i premi vicini, con γ prossimo a uno anche quelli lontani.',
-      'The sum of the future rewards, each multiplied by a power of the factor γ. With a small γ only the near rewards count, with γ close to one the distant ones as well.',
+      'Somma dei premi futuri, ciascuno moltiplicato per una potenza del fattore γ. Con γ piccolo contano soprattutto i premi vicini, con γ prossimo a uno anche quelli lontani.',
+      'The sum of the future rewards, each multiplied by a power of the factor γ. When γ is small, rewards close at hand carry most of the weight. When γ is close to one, distant rewards matter too.',
     ],
     [
       'Valore presente di un premio unitario che arriva dopo k passi.',
@@ -634,8 +634,8 @@ export const notebooks = [
     'azioni#policy',
     'critico qlearning rinforzo rlhf',
     [
-      'La politica assegna una probabilità a ogni azione possibile. Il gradiente della politica rende più probabili le azioni che hanno dato più del previsto e meno probabili le altre.',
-      'The policy gives a probability to each possible action. The policy gradient makes more probable the actions that gave more than expected and less probable the others.',
+      'Per ogni stato la politica assegna una probabilità a ogni azione possibile. Il metodo del gradiente corregge i parametri della politica per aumentare il ritorno atteso, favorendo le scelte che hanno reso più del previsto.',
+      'In each state the policy assigns a probability to each available action. The policy gradient method adjusts the parameters to increase the expected return, favouring choices that yielded more than expected.',
     ],
     [
       'Una manopola θ divide la scelta fra due rotte.',
@@ -650,18 +650,18 @@ export const notebooks = [
     'policy qlearning sorpresa',
     [
       'L’attore sceglie, il critico stima il valore degli stati. L’errore di previsione δ corregge entrambi, e assomiglia alla risposta di alcune cellule dopaminergiche.',
-      'The actor chooses, the critic estimates the value of the states. The prediction error δ corrects both, and resembles the response of some dopamine cells.',
+      'The actor chooses and the critic estimates the value of each state. The prediction error δ corrects both, and resembles the response of some dopamine cells.',
     ],
   ],
   [
     'esplorazione',
     ['Esplorazione e sfruttamento', 'Exploration and exploitation'],
-    'ε · √(ln k / 2n)',
+    'ε, √(ln k / (2n))',
     'azioni#esplorare',
     'policy energia-attesa rinforzo',
     [
-      'Scegliere sempre ciò che pare migliore impedisce di scoprire alternative, provare a caso troppo spesso le sciupa. Un credito alle azioni poco provate tiene insieme le due esigenze.',
-      'Always choosing what seems best prevents the discovery of alternatives, trying at random too often wastes them. A credit given to actions seldom tried holds the two needs together.',
+      'Scegliere sempre ciò che pare migliore può impedire di scoprire un’alternativa. Si può esplorare sorteggiando l’azione con probabilità ε, oppure dando un credito alle azioni poco provate.',
+      'Always choosing what seems best may keep us from discovering an alternative. We can explore by choosing at random with probability ε, or by giving extra credit to actions seldom tried.',
     ],
     [
       'Quota di scelte migliori alla fine delle prove simulate, secondo la frequenza dei sorteggi.',
@@ -686,12 +686,12 @@ export const notebooks = [
   [
     'incrocio',
     ['Incrocio', 'Crossover'],
-    '½ · ½',
+    '½, ½',
     'selezione#incrocio',
     'merito mutazione',
     [
-      'Formazione di un individuo nuovo con parti prese da due genitori. La media del merito resta quella dei genitori, mentre la varietà dei figli offre alla selezione più materiale.',
-      'The making of a new individual from parts taken from two parents. The mean fitness stays that of the parents, while the variety of the children gives selection more material.',
+      'Formazione di un individuo nuovo con parti prese da due genitori. Nei nastri a meriti additivi, se a ogni posizione decide una moneta equa, il merito atteso del figlio è la media dei meriti dei genitori.',
+      'The making of a new individual from parts taken from two parents. When the contributions of the positions on a tape add up and a fair coin decides at each one, the child’s expected fitness is the mean of the parents’ fitnesses.',
     ],
   ],
   [

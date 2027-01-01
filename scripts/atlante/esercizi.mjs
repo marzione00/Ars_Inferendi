@@ -9,8 +9,8 @@ export const exercises = {
     quiz(
       1,
       t(
-        'Con p = 1/2, quanto costa osservare pioggia?',
-        'At p = 1/2, what does observing rain cost?',
+        'Con p = 1/2, quanti bit costa osservare pioggia?',
+        'At p = 1/2, how many bits does observing rain cost?',
       ),
       '0|1|2',
       t('Usa il logaritmo in base due.', 'Use a base-two logarithm.'),
@@ -23,26 +23,26 @@ export const exercises = {
       2,
       t(
         'La rete prevede pioggia con probabilità 3/4. Resta asciutto. Quanti bit paghi?',
-        'The network gives rain probability 3/4. It stays dry. How many bits do you pay?',
+        'The network gives rain a probability of 3/4. It stays dry. How many bits do you pay?',
       ),
       '0|1|2',
       t('Guarda il complemento.', 'Consider the complement.'),
       t(
-        'La probabilità osservata è 1/4. Il costo è −log₂(1/4) = 2.',
+        'L’esito osservato aveva probabilità 1/4. Il costo è −log₂(1/4) = 2.',
         'The observed outcome had probability 1/4. Its cost is −log₂(1/4) = 2.',
       ),
     ),
     quiz(
       0,
       t(
-        'Con x₁ nullo, quanto vale il gradiente di W₁₁?',
-        'When x₁ vanishes, what is the gradient of W₁₁?',
+        'Con x₁ nullo, quanto vale la derivata della perdita rispetto a W₁₁?',
+        'When x₁ is zero, what is the derivative of the loss with respect to W₁₁?',
       ),
       '0|1|−1',
       t('Considera il prodotto con x₁.', 'Consider the factor x₁.'),
       t(
         'L’ingresso moltiplica la derivata del nodo. Un ingresso nullo annulla questo contributo anche se la previsione è sbagliata.',
-        'The input multiplies the node derivative. A zero input kills this contribution even for a poor forecast.',
+        'The input multiplies the derivative at the node. A zero input cancels this contribution even for a poor forecast.',
       ),
     ),
     quiz(
@@ -54,8 +54,8 @@ export const exercises = {
       '1 / ln 2|ln 2|2',
       t('Scrivi log₂ p usando ln.', 'Express log₂ p using ln.'),
       t(
-        'Poiché L in bit equivale a L in nat diviso per ln 2, anche le derivate differiscono dello stesso fattore.',
-        'Loss in bits equals loss in nats divided by ln 2. Differentiating preserves that factor.',
+        'Per passare dai bit alle unità naturali si moltiplica la perdita per ln 2. La stessa costante moltiplica il gradiente.',
+        'To convert the loss from bits to nats, multiply by ln 2. The same factor multiplies its gradient.',
       ),
     ),
   ],
@@ -68,12 +68,15 @@ export const exercises = {
       ),
       '2|8|4',
       t('Dimezza fino a uno.', 'Halve until one remains.'),
-      t('16, 8, 4, 2, 1 richiede quattro risposte.', '16, 8, 4, 2, 1 takes four answers.'),
+      t(
+        'Quattro risposte dimezzano i casi da 16 a 8, poi a 4, a 2 e infine a 1.',
+        'Four answers halve the possibilities from 16 to 8, then to 4, 2 and finally 1.',
+      ),
     ),
     quiz(
       0,
       t(
-        'Quale prodotto ottieni da (2, −1) e (3, 4)?',
+        'Qual è il prodotto scalare di (2, −1) e (3, 4)?',
         'What is the dot product of (2, −1) and (3, 4)?',
       ),
       '2|6|10',
@@ -83,14 +86,14 @@ export const exercises = {
     quiz(
       1,
       t(
-        'Con due piogge su otto e prior uniforme, quale previsione ottieni?',
-        'Two rainy days in eight with a uniform prior. What do you predict?',
+        'Con due giorni di pioggia su otto e una distribuzione a priori uniforme, quale probabilità di pioggia prevedi per domani?',
+        'Given two rainy days in eight and a uniform prior, what probability of rain do you predict for tomorrow?',
       ),
       '2/8|3/10|3/9',
       t('Aggiungi un caso per esito.', 'Add one count per outcome.'),
       t(
-        'Tre piogge e sette giorni asciutti danno 3/10.',
-        'Three rainy and seven dry days give 3/10.',
+        'Aggiungendo un caso per esito si passa da due giorni di pioggia e sei asciutti a tre e sette. La previsione è 3/10.',
+        'Adding one count per outcome changes two rainy days and six dry ones to three and seven. The forecast is 3/10.',
       ),
     ),
     quiz(

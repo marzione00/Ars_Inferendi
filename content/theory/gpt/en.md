@@ -24,20 +24,20 @@ The proof employs a single hypothesis, the identity of the two predictors, which
 
 ### What is lost in the vocabulary
 
-The transformation of the text into indices is a function $\tau$ defined on sequences of words, with values in the sequences of numbers between zero and $V - 1$. On the words of the vocabulary it is invertible. All the others are taken to index 1, and the function ceases to be injective: “il lupo del vicino” and “il topo del vicino” have the same image.
+The transformation of the text into indices is a function $\tau$ defined on sequences of words, with values in the sequences of numbers between zero and $V - 1$. It is invertible on sequences of words in the vocabulary once they have been put into lower case. All the others are taken to index 1, and the function ceases to be injective: “il lupo del vicino” and “il topo del vicino” have the same image.
 
 If $x$ is a text and $t = \tau(x)$, the chain rule gives
 
 $$-\log_2 P(x) = -\log_2 P(t) - \log_2 P(x ∣ t).$$ {#costo-lessico}
 
-The model assigns a cost to the first term and ignores the second, which is zero only if all the words are known. Two models with different vocabularies therefore attribute costs to different objects, and the one that confines more words to the common index obtains a cost that is apparently lower. The comparison is legitimate with equal vocabularies, or after adding to each the second term of (@costo-lessico). The [lead type](../testo/#token) of the chapter on text removes the difficulty, since every word can be composed of known pieces.
+The model deals with the first term and ignores the second, which is zero when the indices determine the text with certainty. Two models with different vocabularies therefore attribute costs to different objects, and the one that confines more words to the common index may obtain a cost that is apparently lower. The comparison is legitimate with equal vocabularies, or after adding to each the second term of (@costo-lessico). The [lead type](../testo/#token) of the chapter on text removes the difficulty, since every word can be composed of known pieces.
 
 ### The minimum cost of the register
 
 The register contains four subjects and nine complements, and the verb is fixed by the subject. The possible sentences are $4 \cdot 9 = 36$, and the machine has read twenty-eight of them. It is worth establishing what cost one can hope to reach.
 
 :::proposizione{#costo-uniforme} Minimum cost of a set of sentences
-Let $S$ be a set of $M$ sentences and let $Q$ be a probability distribution over sentences. If a sentence is drawn from $S$ with uniform probability, the mean cost satisfies
+Let $S$ be a set of $M$ sentences and let $Q$ be a probability distribution over sentences with $Q(S)>0$. If a sentence is drawn from $S$ with uniform probability, the mean cost satisfies
 
 $$-\frac{1}{M} \sum_{x \in S} &\log_2 Q(x) = \log_2 M \\
 &- \log_2 Q(S) + \KL(U \,\|\, Q_S),$$ {#scomposizione-costo}
@@ -156,18 +156,18 @@ If the scores $z_1, \ldots, z_V$ are random variables with the same mean, the me
 Let $\mu$ be the common mean. The mean cost in natural units is $\mathbb{E}[\ln \sum_v e^{z_v}] - \mu$. The function $\ln \sum_v e^{z_v}$ is convex, and by Jensen’s inequality its mean is not less than the value it takes when every score is replaced by $\mu$, that is $\mu + \ln V$.
 :::
 
-An untrained machine therefore pays for its own arbitrary preferences, and the initial cost provides an elementary check of the device. A value much greater than $\log_2 V$ signals initial weights that are too large, a smaller value is a sign of an answer visible before its time.
+An untrained machine therefore pays for its own arbitrary preferences, and the initial cost provides an elementary check of the device. A value much greater than $\log_2 V$ may signal initial weights that are too large. A lower value is possible by chance in a single trial. If it recurs regularly, it is worth checking whether the answer is visible too soon.
 
 ### When to stop
 
-Each correction uses eight sentences drawn at random. The mean of their gradients has the gradient of the whole loss as its expected value, and the direction followed is therefore right on average even when the single step misses it. The cost on the sentences read goes on decreasing towards the minimum of [@minimo-perdita], while that on the validation sentences decreases as long as the two series share the regularity learnt and rises again when the machine begins to tell the sentences apart one by one. In our case the minimum, 1.258, falls at step one hundred. Stopping at that point is a form of regularisation, since it limits the distance that the weights travel from their initial values ([Murphy I, § 4.5.6]({{fonte:murphy1}})).
+Each update uses eight sentences drawn at random. For each we compute the mean cost per token and then average the eight gradients. If all sentences are equally likely, the expected gradient is that of the mean of the twenty-eight sentence costs. In (@perdita-gpt), used for the curves, each sentence instead carries weight in proportion to its number of tokens. In our trial the cost on the training sentences continues to fall, while on the validation sentences it reaches a minimum of 1.258 at step one hundred and then rises. Stopping at that point is a form of regularisation ([Murphy I, § 4.5.6]({{fonte:murphy1}})).
 
 Choosing the step for which the validation cost is smallest introduces a systematic error. If $L_1, \ldots, L_m$ are estimates of the cost of $m$ versions of the model, each correct on average, one has
 
 $$\mathbb{E}[&\min(L_1, \ldots, L_m)] \\
 &\le \min(\mathbb{E}[L_1], \ldots, \mathbb{E}[L_m]),$$ {#ottimismo}
 
-because the minimum does not exceed any of its arguments. The value observed at the chosen point is therefore optimistic, and by (@ottimismo) the final judgement belongs to sentences that have had no part either in the corrections or in the choice. This is the reason why the register is divided into three parts, and why the number of steps was fixed in advance.
+because the minimum does not exceed any of its arguments. The estimate obtained by choosing the minimum may therefore be optimistic, and by (@ottimismo) the final judgement belongs to sentences that have had no part either in the corrections or in the choice. This is the reason why the register is divided into three parts, and why the number of steps was fixed in advance.
 
 # gemello
 
@@ -180,7 +180,7 @@ $$F(w ∣ c) = \sum_{v < w} Q(v ∣ c).$$ {#cumulata}
 If the current segment begins at $a$ and has length $\lambda$, the word $w$ replaces it with the one that begins at $a + \lambda F(w ∣ c)$ and has length $\lambda\, Q(w ∣ c)$. Starting from zero and one, after the last word the length is the product of the conditional probabilities, that is, the probability $Q(x)$ of the whole text. Different texts have disjoint segments, provided that none is the beginning of another, a condition ensured by the final full stop.
 
 :::teorema{#lunghezza-aritmetica} Length of the interval code
-To every text $x$ one can assign a sequence of
+To every text $x$ with $Q(x)>0$ one can assign a sequence of
 
 $$k(x) = \left\lceil \log_2 \frac{1}{Q(x)} \right\rceil + 1$$ {#cifre-intervallo}
 
@@ -195,7 +195,7 @@ $$(m + 1)\, 2^{-k} < a + 2 \cdot 2^{-k} \le a + Q(x),$$
 and the segment identified by the $k$ digits of $m$ is contained entirely in that of $x$. The segments of different texts are disjoint, and so therefore are those of the respective sequences. If a sequence were the beginning of another, the segment of the second would be contained in that of the first.
 :::
 
-The first test sentence costs 9.929 bits and requires 11 digits. The other three cost 10.866, 9.318 and 7.749 bits and require 12, 11 and 9, for a total of 43.
+The first test sentence costs 9.929 bits and requires 11 digits. The other three cost 10.866, 9.318 and 7.749 bits and require 12, 11 and 9, for a total of 43. If we agree to encode the four sentences together, restarting the model at each full stop, we round only once. The 37.862 bits then take just 39 digits.
 
 ### Comparison with the bound
 
@@ -206,10 +206,10 @@ $$H(P) + \KL(P \,\|\, Q) &\le \mathbb{E}[k(x)] \\
 
 It is the result that MacKay proposes as exercise 6.1. No unambiguous code goes on average below $H(P)$. The excess is made up of a price for the imperfection of the model and of less than two digits for the rounding, which are paid only once for the whole message. Huffman’s code, which assigns a whole number of digits to every symbol, can lose almost one per word.
 
-The converse also holds. A code whose sequences have lengths $k(x)$, none of them being the beginning of another, satisfies [Kraft’s inequality](../compressione/#spazio-occupato-parola), $\sum_x 2^{-k(x)} \le 1$, and therefore defines a model that assigns to the text $x$ a probability proportional to $2^{-k(x)}$. Compressing and predicting are in this sense the same problem, and by (@limite-codice) a decrease in the loss is translated, digit by digit, into a shorter message. If the model too must be transmitted, the length of the weights is added to that of the message, and the choice between two models becomes the comparison between two total lengths ([MacKay, § 28.3]({{fonte:mackay}})).
+The converse also holds. A code whose sequences have lengths $k(x)$, none of them being the beginning of another, satisfies [Kraft’s inequality](../compressione/#spazio-occupato-parola), $\sum_x 2^{-k(x)} \le 1$, and therefore defines a model that assigns to the text $x$ a probability proportional to $2^{-k(x)}$. Compressing and predicting are in this sense the same problem, and by (@limite-codice) the loss determines the mean message length to within two digits. If the model too must be transmitted, the length of the weights is added to that of the message, and the choice between two models becomes the comparison between two total lengths ([MacKay, § 28.3]({{fonte:mackay}})).
 
 :::esempio{#prezzo-macchina} The price of the machine
-The twin has to be sent too. At 16 digits per weight the tables take up 296,960, while the twenty-eight sentences of the register, written with equal digits for all the entries, would take up 766. On the test sentences the machine saves on average 3.122 bits per word compared with that writing, and the cost of the tables is recovered after about 95,100 words. This is the criterion of the [shortest description](../compressione/#def-mdl). For a register of a few sentences it is better to send the register.
+The twin has to be sent too. At 16 digits per weight the tables would take up 296,960 digits. The weights in the book use 32 digits each, 593,920 in all. The twenty-eight training sentences have 163 tokens, full stops included, and would take 815 digits at five per token. On the four test sentences we save $120-43=77$ digits every 24 tokens. At that rate the weights would pay for themselves after about 185,100 tokens. This is the criterion of the [shortest description](../compressione/#def-mdl). For a register of a few sentences it is better to send the register.
 :::
 
 # scelta
@@ -270,7 +270,7 @@ If two models assign the same probabilities in all the contexts that have positi
 With probability one a sample drawn from $P$ contains only contexts of positive probability, in which the two models coincide. The two costs are therefore sums of equal terms.
 :::
 
-In the twenty-eight sentences the verb always follows the complement and always falls within the sixth position. The rule “after the complement comes the verb” and the rule “beyond the sixth position comes the full stop” agree in all the contexts of the register and of the test sentences, drawn from the same set. By [@indistinguibili] no measurement of the cost on those sentences could separate them, and increasing the number of sentences of the same type would have been useless.
+In the twenty-eight sentences the verb follows the subject, with or without a complement, and always falls within the first six positions. Consider two rules alike in every respect except that the second requires a full stop at the seventh position, whatever comes before it. If the first places a full stop there after the verb, the two agree on every sentence in the register. By [@indistinguibili] no measurement of the cost on those sentences could separate them.
 
 The workshop’s test is of a different nature. Assigning to the last word of the long sentence the row of another place, leaving the rest unaltered, produces an input that no real sentence possesses and in which the two rules give opposite answers. It is an intervention, and it distinguishes the explanations precisely because it breaks the dependence between length and content that the register contained.
 
@@ -286,4 +286,4 @@ $$\varepsilon \le 1 - \alpha^{1/n} \le \frac{\ln(1/\alpha)}{n}.$$ {#limite-error
 The probability of $n$ successes is $(1 - \varepsilon)^n$, and the first inequality is obtained by extracting the root. For the second, write $\alpha^{1/n} = e^{-\ln(1/\alpha)/n}$ and use $e^{-t} \ge 1 - t$.
 :::
 
-With four successes out of four and $\alpha = 0.05$ the bound (@limite-errore) allows an error rate of up to 52.7%. A hundred consecutive successes would bring it below 3%. Whoever prefers a single figure can start from a uniform distribution over $\varepsilon$ and update it with Bayes’s rule: after $n$ successes the probability of failing the next test is $1/(n + 2)$, according to Laplace’s rule ([MacKay, § 3.2]({{fonte:mackay}}); [Murphy I, § 4.6.2.9]({{fonte:murphy1}})), and with four successes it is one sixth. The statement concerns in any case sentences drawn from the same distribution as the tests, a hypothesis violated by the fifth sentence, which has two complements. An extensive examination narrows the uncertainty of the sample, and leaves whole the uncertainty that concerns the situations the examination does not contain.
+If the tests were independent and all had the same risk of error, with four successes out of four and $\alpha = 0.05$ the bound (@limite-errore) allows an error rate of up to 52.7%. A hundred consecutive successes would bring it below 3%. Whoever prefers a single figure can start from a uniform distribution over $\varepsilon$ and update it with Bayes’s rule: after $n$ successes the probability of failing the next test is $1/(n + 2)$, according to Laplace’s rule ([MacKay, § 3.2]({{fonte:mackay}}); [Murphy I, § 4.6.2.9]({{fonte:murphy1}})), and with four successes it is one sixth. The four sentences in the register were chosen deliberately, so these numbers illustrate the calculation under the stated assumptions. The fifth sentence, with two complements, lies outside even the set from which the others were chosen. An extensive examination narrows the uncertainty of the sample, and leaves whole the uncertainty that concerns the situations the examination does not contain.

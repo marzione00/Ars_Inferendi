@@ -23,8 +23,8 @@ export const copy = {
     'Bring the error from 1 to 2 km, then to 4. Watch where the third curve falls.',
   ),
   fusioneMath: localize(
-    'P e R sono le varianze della previsione e della lettura, cioè i quadrati delle incertezze.',
-    'P and R are the variances of the prediction and of the reading, that is, the squares of the uncertainties.',
+    'Supponiamo che gli errori siano indipendenti e gaussiani, con media nulla. P e R sono le varianze degli errori della previsione e della lettura.',
+    'Assume independent Gaussian errors with mean zero. P and R are the variances of the prediction and measurement errors.',
   ),
   fusionePrompt: localize(
     'Previsione e lettura hanno entrambe 2 km di incertezza. Quanta ne ha la stima?',
@@ -42,19 +42,19 @@ export const copy = {
   distanceFromMneme: localize('Distanza da Mneme', 'Distance from Mneme'),
   weighThem: localize('Assegna i pesi', 'Assign the weights'),
   weighThemBody: localize(
-    'Il peso della lettura è la parte dell’incertezza totale che spetta alla previsione. Si chiama guadagno.',
-    'The weight of the reading is the part of the total uncertainty that belongs to the prediction. It is called the gain.',
+    'Il peso della lettura è il rapporto fra la varianza della previsione e la somma delle due varianze. Si chiama guadagno.',
+    'The weight of the reading is the ratio of the prediction variance to the sum of the two variances. It is called the gain.',
   ),
   weightOfEach: localize('Peso di ciascuna fonte', 'Weight of each source'),
   joinThem: localize('Unisci le due campane', 'Join the two bells'),
   joinThemBody: localize(
-    'La stima cade fra i due valori, più vicina al meno incerto, ed è più stretta di entrambi.',
-    'The estimate falls between the two values, nearer the less uncertain, and is narrower than both.',
+    'La stima cade fra i due valori, a metà strada se le incertezze sono uguali. La nuova campana è più stretta di entrambe.',
+    'The estimate falls between the two values, halfway if their uncertainties are equal. The new bell is narrower than either of the others.',
   ),
   countTheGain: localize('Conta ciò che si è imparato', 'Count what has been learned'),
   countTheGainBody: localize(
-    'Il rapporto fra le varianze prima e dopo dà l’informazione portata dalla lettura.',
-    'The ratio of the variances before and after gives the information carried by the reading.',
+    'La metà del logaritmo in base due del rapporto fra le varianze prima e dopo dà l’informazione in bit portata dalla lettura.',
+    'Half the base-two logarithm of the ratio of the variances before and after gives the information in bits carried by the reading.',
   ),
   before: localize('Prima', 'Before'),
   afterwards: localize('Dopo', 'After'),
@@ -83,8 +83,8 @@ export const copy = {
     'If the drift and the error have the same variance, what gain is reached?',
   ),
   guadagnoExplanation: localize(
-    'Da q = r = 1 si ottiene P = (1 + √5)/2 = 1,618 e K = 1,618/2,618 = 0,618.',
-    'From q = r = 1 one obtains P = (1 + √5)/2 = 1.618 and K = 1.618/2.618 = 0.618.',
+    'Da q = r = 1 si ottiene P = (1 + √5)/2 ≈ 1,618 e K = P/(P + 1) ≈ 0,618.',
+    'From q = r = 1 one obtains P = (1 + √5)/2 ≈ 1.618 and K = P/(P + 1) ≈ 0.618.',
   ),
   noisyReadings: localize('Letture disturbate', 'Noisy readings'),
   noisyReadingsBody: localize(
@@ -95,16 +95,16 @@ export const copy = {
   fortySteps: localize('Quaranta passi', 'Forty steps'),
   gainSettles: localize('Il guadagno si assesta', 'The gain settles'),
   gainSettlesBody: localize(
-    'All’inizio ogni lettura conta molto. Dopo alcuni passi il guadagno non cambia più, e non dipende dai valori letti.',
-    'At first every reading counts for much. After some steps the gain changes no more, and it does not depend on the values read.',
+    'All’inizio ogni lettura conta molto. Il guadagno tende a un valore costante e non dipende dai valori letti.',
+    'At first every reading counts for much. The gain approaches a constant and does not depend on the values read.',
   ),
   gain: localize('Guadagno', 'Gain'),
   steadyGain: localize('A regime', 'Steady'),
   firstTwenty: localize('Primi venti passi', 'First twenty steps'),
   memoryOfTheFilter: localize('La memoria del filtro', 'The memory of the filter'),
   memoryOfTheFilterBody: localize(
-    'La stima è una media di tutte le letture, con pesi che si riducono ogni volta nello stesso rapporto.',
-    'The estimate is a mean of all the readings, with weights that shrink each time in the same ratio.',
+    'A regime la stima è una media delle letture, con pesi che si riducono ogni volta nello stesso rapporto.',
+    'In the steady state the estimate is a mean of the readings, with weights that shrink each time in the same ratio.',
   ),
   ago: localize(
     ['Ultima', '1 passo fa', '2 passi fa', '3 passi fa', '4 passi fa'],
@@ -121,8 +121,8 @@ export const copy = {
   navettaTitle: localize('La navetta senza misure', 'The shuttle without readings'),
   navettaControl: localize('Misure assenti dal minuto 9', 'Readings missing from minute 9'),
   navettaIntro: localize(
-    'Mneme misura ogni minuto la distanza della navetta, con 4 km di errore. La velocità non viene misurata.',
-    'Mneme measures the distance of the shuttle every minute, with an error of 4 km. The speed is not measured.',
+    'Mneme misura ogni minuto la distanza della navetta, con un errore tipico di 4 km. La velocità non viene misurata.',
+    'Mneme measures the distance of the shuttle every minute, with a typical error of 4 km. The speed is not measured.',
   ),
   navettaQuestion: localize(
     'Che cosa resta quando le misure mancano?',
@@ -133,8 +133,8 @@ export const copy = {
     'Bring the missing readings from 0 to 4, then to 8. Watch the uncertainty.',
   ),
   navettaMath: localize(
-    'La navetta parte a 10 km al minuto, con 2 di incertezza. Piccole accelerazioni casuali, di 0,3 km al minuto per minuto, ne cambiano la velocità.',
-    'The shuttle leaves at 10 km a minute, with an uncertainty of 2. Small random accelerations, of 0.3 km a minute per minute, change its speed.',
+    'La stima iniziale della velocità è di 10 km al minuto, con 2 km al minuto di incertezza. Le accelerazioni casuali hanno media nulla e scarto tipico di 0,3 km/min².',
+    'The initial speed estimate is 10 km per minute with an uncertainty of 2 km per minute. Random accelerations have mean zero and standard deviation 0.3 km/min².',
   ),
   navettaPrompt: localize(
     'Che cosa accade all’incertezza della posizione mentre le misure mancano?',
@@ -173,13 +173,13 @@ export const copy = {
   widest: localize('Massimo dal minuto 5 ', 'Largest from minute 5 '),
   distanceFromTruth: localize('La distanza dal vero', 'The distance from the truth'),
   distanceFromTruthBody: localize(
-    'La fascia è l’incertezza dichiarata dal filtro. I punti, le misure, se ne allontanano più della stima.',
-    'The band is the uncertainty declared by the filter. The points, the readings, stray from it more than the estimate.',
+    'La fascia indica l’incertezza dichiarata dal filtro. I punti mostrano gli scarti delle misure dalla distanza vera. Confrontali con quelli della stima.',
+    'The band shows the uncertainty reported by the filter. The points show how far the readings stray from the true distance. Compare them with the errors of the estimate.',
   ),
   errorInKm: localize('Scarto dalla distanza vera, km', 'Deviation from the true distance, km'),
   firstAfter: localize(
-    'Scarto della prima misura successiva ',
-    'Deviation of the first reading after ',
+    'Innovazione alla ripresa delle misure ',
+    'Innovation when readings resume ',
   ),
 
   particelleTitle: localize('Il battello nella nebbia', 'The boat in the fog'),
@@ -194,12 +194,12 @@ export const copy = {
     'Is the boat east or west of the lighthouse?',
   ),
   particelleInstructions: localize(
-    'Segui le quattro eco, poi passa da 50 a 5.000 particelle.',
+    'Segui i quattro echi, poi passa da 50 a 5.000 particelle.',
     'Follow the four echoes, then go from 50 to 5,000 particles.',
   ),
   particelleMath: localize(
-    'Ogni particella è una posizione possibile. Pesa quanto rende probabile l’eco ricevuta, e le particelle successive si estraggono secondo quei pesi. Errore dell’eco 1,5 km.',
-    'Each particle is a possible position. It weighs as much as it makes the received echo probable, and the next particles are drawn according to those weights. Error of the echo 1.5 km.',
+    'Ogni particella è una posizione possibile. Il suo peso è proporzionale alla verosimiglianza della misura. Con questi pesi si estraggono le nuove particelle. L’errore tipico è di 1,5 km.',
+    'Each particle is a possible position. Its weight is proportional to the likelihood of the reading. New particles are drawn according to those weights. The typical error is 1.5 km.',
   ),
   particellePrompt: localize(
     'Dopo la prima eco la posizione media è vicina al faro. Vi si troverà il battello?',
@@ -219,17 +219,17 @@ export const copy = {
       'Restano due gruppi, uno per lato, di numero simile.',
       'Il battello ha guadagnato un chilometro verso levante. Per ora entrambi i lati restano possibili.',
       'La distanza è cresciuta. Chi veniva da ponente avrebbe dovuto avvicinarsi al faro.',
-      'Quasi tutte le particelle si trovano a levante. Il conto esatto concorda.',
+      'Quasi tutte le particelle si trovano a levante. Il conto sulla griglia concorda.',
     ],
     [
       'Two groups are left, one on each side, of similar size.',
       'The boat has gained a kilometre towards the east. For now both sides are still possible.',
       'The distance has grown. A boat coming from the west should have drawn nearer to the lighthouse.',
-      'Almost all the particles are on the east side. The exact calculation agrees.',
+      'Almost all the particles are on the east side. The calculation on the grid agrees.',
     ],
   ),
   particles: localize('Particelle', 'Particles'),
-  exact: localize('Conto esatto', 'Exact'),
+  exact: localize('Griglia', 'Grid'),
   shareByPlace: localize('Quota per chilometro', 'Share per kilometre'),
   westEnd: localize('12 km a ponente', '12 km west'),
   eastEnd: localize('12 km a levante', '12 km east'),
@@ -237,8 +237,8 @@ export const copy = {
   meanPlace: localize('media ', 'mean '),
   compareTheSides: localize('Confronta i lati', 'Compare the sides'),
   compareTheSidesBody: localize(
-    'Una sola eco non distingue i lati. Il movimento, noto, rende utile la seconda e decisive le successive.',
-    'A single echo does not tell the sides apart. The movement, which is known, makes the second useful and the later ones decisive.',
+    'Una sola eco non distingue i lati. La direzione del moto rende utile la seconda e decisive le successive.',
+    'A single echo does not tell the sides apart. Knowing the direction of travel makes the second useful and the later ones decisive.',
   ),
   probabilityOfEast: localize('Probabilità del levante', 'Probability of the east side'),
 };

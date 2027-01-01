@@ -259,6 +259,7 @@ const rounded = [
   [4, 1.619],
   [5, 1.589],
   [6, 1.596],
+  [7, 1.577],
   [8, 1.578],
 ];
 function precisions() {
@@ -379,8 +380,8 @@ export const stores = {
   ),
   precisioni: figure(
     t(
-      'Da otto a tre bit per peso il costo resta fra 1,578 e 1,619 bit per token. A due bit sale a 2,511.',
-      'From eight to three bits per weight the cost stays between 1.578 and 1.619 bits per token. At two bits it rises to 2.511.',
+      'Da otto a tre bit per peso il costo resta fra 1,577 e 1,619 bit per token. A due bit sale a 2,511.',
+      'From eight to three bits per weight the cost stays between 1.577 and 1.619 bits per token. At two bits it rises to 2.511.',
     ),
     t(
       'Il costo delle quattro frasi di prova quando tutti i pesi del piccolo GPT sono arrotondati. In orizzontale i bit per peso. Fino a tre l’effetto è piccolo, a due la previsione si guasta.',

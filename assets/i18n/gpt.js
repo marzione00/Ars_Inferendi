@@ -5,7 +5,7 @@ export const copy = {
   activeEntries: localize('Voci attive ', 'Active entries '),
   addestramentoAnswers: localize(
     ['Quelle del gruppo', 'Quelle di controllo', 'Quelle di prova'],
-    ['Those of the batch', 'Those for checking', 'Those of the test'],
+    ['The batch', 'The validation sentences', 'The test sentences'],
   ),
   addestramentoExplanation: localize(
     'La distanza fra le due curve mostra quanto sia rischioso giudicare la macchina sulle frasi che ha già letto.',
@@ -20,12 +20,12 @@ export const copy = {
     'The browser calculates the slopes and corrects the tables. Every trial starts again from a copy of the weights.',
   ),
   addestramentoMath: localize(
-    'La correzione usa la media dei costi per frase. Le curve riportano il costo totale diviso per il numero delle parole da prevedere.',
-    'The correction uses the mean of the costs per sentence. The curves give the total cost divided by the number of words to be predicted.',
+    'Per la correzione si calcola il costo medio per token di ciascuna frase e si fa la media fra le frasi. Le curve dividono il costo totale per il numero di token da prevedere.',
+    'The update takes the mean cost per token for each sentence and averages these means. The curves give the total cost divided by the number of tokens to predict.',
   ),
   addestramentoPrompt: localize(
     'Quali frasi entrano nella correzione?',
-    'Which sentences enter into the correction?',
+    'Which sentences are used to update the weights?',
   ),
   addestramentoQuestion: localize(
     'Imparare queste frasi giova anche alle altre?',
@@ -41,8 +41,8 @@ export const copy = {
     'Add the row of the word to that of the place.',
   ),
   anUnknownIdentifierDoesNotRetain: localize(
-    'L’indice delle parole sconosciute non conserva la parola. La ricostruzione restituisce il testo in minuscolo.',
-    'The index of the unknown words does not keep the word. The reconstruction gives back the text in lower case.',
+    'Si ritrovano le parole in minuscolo. Di una parola sconosciuta resta soltanto il segno ‹?›.',
+    'The words come back in lower case. All that remains of an unknown word is the sign ‹?›.',
   ),
   applySoftmax: localize('Applica la softmax', 'Apply softmax'),
   aSecondPairOfHeadsRead: localize(
@@ -53,11 +53,11 @@ export const copy = {
   batch2: localize('Gruppo', 'Batch'),
   bersagliAnswers: localize(
     ['Il verbo', 'Il segno d’inizio', 'L’ultima parola'],
-    ['The verb', 'The starting sign', 'The last word'],
+    ['The verb', 'The start token', 'The last word'],
   ),
   bersagliExplanation: localize(
     'Il segno d’inizio permette di dare una probabilità anche alla prima parola.',
-    'The starting sign makes it possible to give a probability to the first word too.',
+    'The start token lets the machine assign a probability to the first word too.',
   ),
   bersagliFormula: localize(
     'Bersaglio alla posizione t = token alla posizione t + 1',
@@ -69,7 +69,7 @@ export const copy = {
   ),
   bersagliIntro: localize(
     'Il testo contiene le proprie risposte. A ogni posizione si chiede la parola che segue.',
-    'The text contains its own answers. At every position the word that follows is asked for.',
+    'The text contains its own answers. At each position the machine must predict the next word.',
   ),
   bersagliMath: localize(
     'La maschera impedisce di leggere a destra della posizione in esame.',
@@ -143,7 +143,7 @@ export const copy = {
   ),
   completaIntro: localize(
     'La macchina prevede una parola, la aggiunge e ricomincia. I trigrammi fanno da termine di paragone.',
-    'The machine predicts one word, adds it and begins again. The trigrams serve as a term of comparison.',
+    'The machine predicts one word, adds it and begins again. The trigrams provide a comparison.',
   ),
   completaMath: localize(
     'Il verbo atteso è fissato prima di guardare la risposta. La quinta frase non fa parte dell’esame.',
@@ -168,7 +168,7 @@ export const copy = {
   forwardAnswers: ['2', '32', '26'],
   forwardExplanation: localize(
     'L’ultima tabella ha una colonna per ognuna delle 26 voci, segni speciali compresi.',
-    'The last table has one column for each of the 26 entries, special signs included.',
+    'The last table has one column for each of the 26 entries, including the special tokens.',
   ),
   forwardInstructions: localize(
     'Confronta la frase al singolare con quella al plurale.',
@@ -176,7 +176,7 @@ export const copy = {
   ),
   forwardIntro: localize(
     'Si segue l’ultima posizione con i pesi veri della macchina. I numeri cambiano a ogni blocco.',
-    'The last position is followed with the true weights of the machine. The numbers change at every block.',
+    'Follow the last position through the machine using its actual weights. The numbers change at every block.',
   ),
   forwardMath: localize(
     'Ogni voce riceve la somma di 32 contributi, che si confronta con tutte le altre.',
@@ -196,17 +196,17 @@ export const copy = {
   initialWeightsBatch: localize('Pesi iniziali · gruppo', 'Initial weights · batch'),
   input: localize('Ingresso', 'Input'),
   intensityRelativeToTheMaximumOf: localize(
-    ' Intensità relativa al massimo della riga, verde per il segno negativo.',
-    ' Intensity relative to the maximum of the row, green for the negative sign.',
+    ' L’intensità dipende dal valore assoluto, in rapporto al maggiore dei 32. In verde i valori negativi.',
+    ' Intensity shows the magnitude relative to the largest of the 32. Green marks negative values.',
   ),
   itHitsTheCoordinatesAndDivides: localize(
-    'Centra le coordinate e dividile per la radice della varianza più ε.',
-    'Centre the coordinates and divide them by the square root of the variance plus ε.',
+    'Centra le coordinate e dividile per √(varianza + ε).',
+    'Centre the coordinates and divide them by √(variance + ε).',
   ),
   lastPosition: localize('Ultima posizione · ', 'Last position · '),
   lessicoAnswers: localize(
     ['Da quelle di prova', 'Da quelle di addestramento', 'Da tutte'],
-    ['From those of the test', 'From those of the training', 'From all'],
+    ['From the test sentences', 'From the training sentences', 'From all the sentences'],
   ),
   lessicoExplanation: localize(
     'Un lessico compilato anche sulle frasi di prova farebbe conoscere alla macchina parole che deve ancora incontrare.',
@@ -215,11 +215,11 @@ export const copy = {
   lessicoFormula: localize('parola → indice → riga di E', 'word → index → row of E'),
   lessicoInstructions: localize(
     'Confronta gli indici con la frase ricostruita.',
-    'Compare the indices with the sentence reconstructed.',
+    'Compare the indices with the reconstructed sentence.',
   ),
   lessicoIntro: localize(
-    'La macchina conosce 26 voci, raccolte dalle ventotto frasi di addestramento.',
-    'The machine knows 26 entries, gathered from the twenty-eight training sentences.',
+    'Ventiquattro voci vengono dalle ventotto frasi di addestramento. Con i due segni speciali fanno ventisei.',
+    'The twenty-eight training sentences supply twenty-four entries. Two special tokens bring the total to twenty-six.',
   ),
   lessicoMath: localize(
     'Tutte le parole sconosciute ricevono lo stesso indice.',
@@ -234,8 +234,8 @@ export const copy = {
   lookUpIndices: localize('Cerca gli indici', 'Look up indices'),
   normalisation: localize('Normalizzazione', 'Normalisation'),
   normalizationGoesToTheTinySpace: localize(
-    'Il testo si porta in minuscolo e si divide agli spazi. Il punto finale è una voce a sé.',
-    'The text is put into lower case and divided at the spaces. The full stop is an entry of its own.',
+    'Il testo si porta in minuscolo e si separano le parole dai segni di punteggiatura. Il punto finale è una voce a sé.',
+    'The text is put into lower case and words are separated from punctuation. The final full stop is an entry of its own.',
   ),
   oneLostWord: localize('Una parola persa · ', 'One lost word · '),
   predictTheWordBelow: localize('Prevedi la parola sotto', 'Predict the word below'),
@@ -269,11 +269,11 @@ export const copy = {
   ),
   theLexiconIsBuiltOnlyOn: localize(
     'Il lessico viene dalle sole frasi di addestramento. Si aggiungono il segno d’inizio e quello delle parole sconosciute.',
-    'The lexicon comes from the training sentences alone. The starting sign and that of the unknown words are added.',
+    'The lexicon comes from the training sentences alone. We add a start token and a token for unknown words.',
   ),
   theMaximumEliminatesEveryChoiceThe: localize(
-    'La regola del massimo non estrae nulla. La temperatura divide i punteggi, top-k conserva k voci e top-p le prime fino a una parte p. Le probabilità rimaste si riportano a somma uno.',
-    'The rule of the maximum draws nothing. Temperature divides the scores, top-k keeps k entries and top-p the first ones up to a share p. The probabilities left are brought back to a sum of one.',
+    'Il massimo lascia una sola voce. La temperatura divide i punteggi, top-k conserva k voci e top-p ne conserva quante bastano per raggiungere la quota p. Le probabilità rimaste si riportano a somma uno.',
+    'Taking the maximum leaves a single entry. Temperature divides the scores, top-k keeps k entries and top-p keeps just enough to reach the share p. The remaining probabilities are rescaled to sum to one.',
   ),
   theTrigramReceivesTheSameDocuments: localize(
     '». I trigrammi usano le stesse frasi, le stesse 26 voci e una tacca per ciascuna.',
@@ -291,8 +291,8 @@ export const copy = {
     'In alto la frase, in azzurro le parole leggibili. In basso, in verde, la parola da prevedere, un posto più avanti.',
     'Above, the sentence, with the readable words in blue. Below, in green, the word to be predicted, one place further on.',
   ),
-  validation: localize(' · controllo ', ' · checking '),
-  validation2: localize('Controllo', 'Checking'),
+  validation: localize(' · controllo ', ' · validation '),
+  validation2: localize('Controllo', 'Validation'),
   value32CoordinatesNorm: localize('32 coordinate · norma ', '32 coordinates · norm '),
   verbTest: localize('Prova sul verbo', 'Verb test'),
   voicesSpecialSignsIncluded: localize(
@@ -300,14 +300,14 @@ export const copy = {
     ' entries, including special tokens',
   ),
   walkTheEntriesInDescendingProbability: localize(
-    'Percorri le voci dalla più probabile fino a superare 0,42. Il costo usa la probabilità della macchina, senza ritocchi.',
-    'Go through the entries from the most probable until 0.42 is passed. The cost uses the probability of the machine, without retouching.',
+    'Somma le probabilità a partire dalla più alta fino a superare 0,42. Il costo usa la probabilità della macchina, senza ritocchi.',
+    'Add the probabilities from the largest down until the sum exceeds 0.42. The cost uses the machine’s original probability.',
   ),
   trainingCurves: localize(
     (count) =>
       `Si corregge una copia dei pesi. In verde il costo su ${count === 1 ? 'una frase' : count + ' frasi'} di addestramento, in azzurro quello sulle quattro frasi di controllo.`,
     (count) =>
-      `A copy of the weights is corrected. Green gives the cost on ${count === 1 ? 'one training sentence' : count + ' training sentences'}, blue that on the four sentences for checking.`,
+      `A copy of the weights is corrected. Green gives the cost on ${count === 1 ? 'one training sentence' : count + ' training sentences'}, blue the cost on the four validation sentences.`,
   ),
   withStartToken: localize('Con inizio · ', 'With start token · '),
   write: localize('Scrivi «', 'Write “'),

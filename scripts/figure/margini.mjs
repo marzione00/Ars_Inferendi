@@ -598,11 +598,11 @@ export const fences = {
   buoi: figure(
     t(
       'La curva dei centili di 787 stime. Quella di mezzo è 1207 libbre, il peso vero 1198.',
-      'The centile curve of 787 estimates. The middlemost is 1207 pounds, the true weight 1198.',
+      'The centile curve of 787 estimates. The median is 1207 pounds and the true weight 1198.',
     ),
     t(
       'Le stime della gara di Plymouth secondo la tavola di Galton. A ogni peso corrisponde la quota dei biglietti che non lo superano. Il tratteggio in verde è il peso della carcassa.',
-      'The estimates of the Plymouth competition from Galton’s table. To each weight corresponds the share of tickets that do not exceed it. The green dashes are the weight of the carcass.',
+      'The estimates in the Plymouth competition, from Galton’s table. For each weight the curve gives the share of estimates at or below it. The dashed green line marks the weight of the carcass.',
     ),
     ox,
   ),
@@ -612,19 +612,19 @@ export const fences = {
       'The probability of misjudging the most exposed card is 30.9% at threshold 6.5 and 6.7% at threshold 7.5.',
     ),
     t(
-      'La probabilità che un errore dell’igrometro porti dalla parte sbagliata la scheda più vicina alla soglia. L’errore segue una campana di Gauss con scarto tipico di una tacca.',
-      'The probability that an error of the hygrometer takes the card nearest to the threshold to the wrong side. The error follows a bell of Gauss with a standard deviation of one notch.',
+      'La probabilità che un errore dell’igrometro porti la scheda più vicina alla soglia dalla parte sbagliata. È minima a metà strada fra le sei e le nove tacche.',
+      'The probability that a measuring error puts the card nearest the threshold on the wrong side. It is smallest halfway between six and nine notches.',
     ),
     tremble,
   ),
   cerniera: figure(
     t(
-      'Tre costi in funzione del margine. L’errore è un gradino, la cerniera scende a zero in uno, la sorpresa resta positiva.',
-      'Three costs as functions of the margin. The error is a step, the hinge falls to zero at one, the surprise stays positive.',
+      'Tre costi in funzione del punteggio y f(x). L’errore è un gradino, la cerniera scende a zero in uno, la sorpresa resta positiva.',
+      'Three costs as functions of the score y f(x). The error is a step, the hinge falls to zero at one, the surprise stays positive.',
     ),
     t(
-      'Il costo di una scheda secondo la sua distanza dal confine, con il segno. A destra dello zero la risposta è giusta. La cerniera smette di farsi pagare oltre il bordo della fascia, la sorpresa mai.',
-      'The cost of a card by its signed distance from the boundary. To the right of zero the answer is right. The hinge stops charging beyond the edge of the band, the surprise never does.',
+      'Il costo di una scheda in funzione di y f(x). A destra dello zero la risposta è giusta. Da uno in poi la cerniera non costa più nulla, mentre la sorpresa resta positiva.',
+      'The cost of a card as a function of y f(x). To the right of zero the answer is correct. From one onwards the hinge costs nothing, while surprise remains positive.',
     ),
     prices,
   ),
@@ -667,8 +667,8 @@ export const fences = {
       'The share of votes for Nereide-7 rises from zero to one between four and eleven notches, and is almost one half at seven and eight.',
     ),
     t(
-      'Le barre sono le probabilità delle soglie su tutti i sacchetti possibili. I punti sono la quota di voti per Nereide-7 a ogni umidità. Sulle due schede contese la foresta resta divisa.',
-      'The bars are the probabilities of the thresholds over all possible sacks. The dots are the share of votes for Nereide-7 at each humidity. On the two disputed cards the forest stays divided.',
+      'Le barre sono le probabilità delle soglie fra i sacchetti in cui compaiono entrambe le stazioni. I punti sono la quota di voti per Nereide-7 a ogni umidità. Sulle due schede contese la foresta resta divisa.',
+      'The bars show the probabilities of the thresholds among sacks containing both stations. The dots are the share of votes for Nereide-7 at each humidity. On the two disputed cards the forest stays divided.',
     ),
     ballot,
   ),
@@ -696,8 +696,8 @@ export const fences = {
   ),
   arresto: figure(
     t(
-      'Il costo sul primo fascio scende sempre. Sul secondo è minimo dopo quindici correzioni e poi risale.',
-      'The cost on the first bundle keeps falling. On the second it is least after fifteen corrections and then rises.',
+      'Il costo sul primo fascio scende sempre. Sul secondo è minimo dopo quindici correzioni e poi risale, con oscillazioni.',
+      'The cost on the first bundle keeps falling. On the second it reaches its minimum after fifteen corrections and then rises unevenly.',
     ),
     t(
       'Il costo in bit per scheda, correzione dopo correzione. Le prime quindici non distinguono le schede con sette e otto tacche e valgono per entrambi i fasci. Dalla sedicesima si imparano i nomi del primo.',

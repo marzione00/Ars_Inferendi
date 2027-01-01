@@ -16,7 +16,7 @@ Esistano un vettore $\mathbf{u}$ di lunghezza uno e un numero $\gamma > 0$ tali 
 Dopo $k$ correzioni si ha $\mathbf{w} \cdot \mathbf{u} \ge k\gamma$, perché ogni correzione aumenta il prodotto di $y\, \mathbf{x} \cdot \mathbf{u} \ge \gamma$. D’altra parte $|\mathbf{w} + y\mathbf{x}|^2 = |\mathbf{w}|^2 + 2y\, \mathbf{w} \cdot \mathbf{x} + |\mathbf{x}|^2$, e il termine intermedio non è positivo, poiché la risposta era sbagliata. Il quadrato della lunghezza aumenta quindi al più di $R^2$ ogni volta, e dopo $k$ correzioni $|\mathbf{w}| \le R\sqrt{k}$. Il prodotto scalare con un vettore di lunghezza uno non supera la lunghezza, sicché $k\gamma \le R\sqrt{k}$, cioè $k \le R^2/\gamma^2$.
 :::
 
-Per la regola «almeno una misura alta» si ha $R^2 = 3$ e il margine migliore è $\gamma = 1/3$, ottenuto con $\mathbf{u} = (2, 2, -1)/3$. Il teorema assicura che le correzioni non superino 27, e l’officina ne contò cinque. Se le schede non sono separabili l’ipotesi cade, e con essa la conclusione: la (@regola-percettrone) continua a correggere all’infinito, ripassando per un numero finito di assetti, come avvenne con la regola di Nereide-7. La differenza fra i due comportamenti non permette tuttavia di riconoscere in anticipo il secondo caso, perché 27 correzioni e un milione sono entrambe compatibili con un margine molto piccolo ([Murphy I, § 10.2.5]({{fonte:murphy1}})).
+Per la regola «almeno una misura alta» si ha $R^2 = 3$ e un margine possibile è $\gamma = 1/3$, ottenuto con $\mathbf{u} = (2, 2, -1)/3$. Il teorema assicura che le correzioni non superino 27, e l’officina ne contò cinque. Se le schede non sono separabili e si torna a presentarle tutte a ogni giro, la (@regola-percettrone) continua a correggere all’infinito. Per la regola di Nereide-7 si ripete il ciclo di quattro assetti visto nella tabella. La differenza fra i due comportamenti non permette tuttavia di riconoscere in anticipo il secondo caso, perché 27 correzioni e un milione sono entrambe compatibili con un margine molto piccolo ([Murphy I, § 10.2.5]({{fonte:murphy1}})).
 
 # laboratorio
 
@@ -32,7 +32,7 @@ $$\frac{L(w + \varepsilon) - L(w - \varepsilon)}{2\varepsilon} = L'(w) + \frac{\
 Si sviluppi $L(w \pm \varepsilon)$ secondo la formula di Taylor. Nella differenza i termini con potenze pari di $\varepsilon$ si elidono, quelli con potenze dispari raddoppiano. Dividendo per $2\varepsilon$ si ha la tesi.
 :::
 
-Per una parabola la derivata terza è nulla, e la (@sviluppo-centrato) è esatta a ogni distanza. In generale conviene avvicinare le due letture. I numeri di una macchina sono però arrotondati con un errore relativo $\nu$, e la differenza di due valori quasi uguali ne risente in misura crescente. L’errore complessivo è dell’ordine di $\varepsilon^2 |L'''|/6 + \nu |L|/\varepsilon$, minimo per $\varepsilon$ proporzionale alla radice cubica di $\nu$. Con i numeri usuali a sedici cifre decimali la distanza migliore è intorno a un centomillesimo, e la pendenza si ottiene con una decina di cifre esatte.
+Per una parabola la derivata terza è nulla, e la (@sviluppo-centrato) è esatta a ogni distanza. In generale conviene avvicinare le due letture. I numeri di una macchina sono però arrotondati con un errore relativo $\nu$, e la differenza di due valori quasi uguali ne risente in misura crescente. L’errore complessivo è dell’ordine di $\varepsilon^2 |L'''|/6 + \nu |L|/\varepsilon$, minimo per $\varepsilon$ proporzionale alla radice cubica di $\nu$. Se la perdita e le sue prime tre derivate sono dell’ordine dell’unità, con sedici cifre significative la distanza migliore è intorno a un centomillesimo, e la pendenza si ottiene con una decina di cifre esatte.
 
 ### Perché scendere lungo il gradiente
 
@@ -50,7 +50,7 @@ Nessuna scelta di $a$, $b$ e $c$ rende il punteggio $s(x, y) = ax + by + c$ non 
 Si ha $s(1, 0) + s(0, 1) = a + b + 2c = s(0, 0) + s(1, 1)$. La prima somma dovrebbe essere non negativa, la seconda negativa.
 :::
 
-Il caso delle quattro schede è il primo di una successione che si può calcolare per intero. Si considerino $N$ schede descritte da $K$ numeri, disposte in posizione generale, cioè in modo che ogni gruppo di $K$ sia formato da vettori indipendenti, e si contino le tabelle di risposte che un neurone con $K$ pesi può realizzare.
+Il caso delle quattro schede è il primo di una successione che si può calcolare per intero. Si considerino $N$ schede descritte da $K$ numeri, disposte in posizione generale, cioè in modo che ogni gruppo di non più di $K$ sia formato da vettori indipendenti, e si contino le tabelle di risposte che un neurone con $K$ pesi può realizzare con punteggi tutti diversi da zero. Sulle schede con una coordinata costante non si perde nulla. Se qualche punteggio è nullo, basta aumentare la costante di meno del più piccolo valore assoluto fra i punteggi negativi, se ve ne sono.
 
 :::teorema{#schede-ricordare-retta} Tabelle realizzabili da un neurone
 Il numero delle tabelle realizzabili su $N$ punti in posizione generale con $K$ pesi è
@@ -78,7 +78,7 @@ Si ha $T(N, K) = 2^N$ per $N \le K$, e $T(2K, K) = 2^{2K}/2$.
 Per $N \le K$ la somma comprende tutti i coefficienti $\binom{N-1}{k}$ e vale $2^{N-1}$. Per $N = 2K$ essa comprende i primi $K$ dei $2K$ coefficienti $\binom{2K - 1}{k}$, che per simmetria sono la metà del totale $2^{2K-1}$.
 :::
 
-Un neurone ricorda qualunque tabella fino a $K$ schede, e ne ricorda la metà quando le schede sono $2K$. MacKay dimostra che per $K$ grande il passaggio da quasi tutte a quasi nessuna avviene in un intervallo sempre più stretto intorno a quel valore, e ne ricava una capacità di due bit per peso.
+Un neurone ricorda qualunque tabella fino a $K$ schede, e ne ricorda la metà quando le schede sono $2K$. MacKay dimostra che per $K$ grande il passaggio da quasi tutte a quasi nessuna avviene in un intervallo sempre più stretto intorno a quel valore nella scala del rapporto $N/K$, e ne ricava una capacità di due bit per peso.
 
 # strati
 
@@ -99,24 +99,24 @@ Per ogni funzione che a $K$ leve associa zero o uno esiste una rete con uno stra
 :::
 
 :::dimostrazione
-Sia $\mathbf{a}$ una di tali schede. Si dia peso $+1$ alle leve alzate in $\mathbf{a}$, peso $-1$ alle altre, e si ponga la soglia al numero delle leve alzate. La somma pesata raggiunge la soglia soltanto quando le leve sono esattamente quelle di $\mathbf{a}$. L’unità finale si accende se almeno una delle unità intermedie è accesa, regola che una somma con soglia realizza.
+Sia $\mathbf{a}$ una di tali schede. Si dia peso $+1$ alle leve alzate in $\mathbf{a}$, peso $-1$ alle altre, e si ponga la soglia al numero delle leve alzate. La somma pesata raggiunge la soglia soltanto quando le leve sono esattamente quelle di $\mathbf{a}$. L’unità finale si accende se almeno una delle unità intermedie è accesa, regola che una somma con soglia realizza. Per una ReLU si sottragga alla somma la soglia e si aggiunga uno. Sulla scheda prescelta si ottiene uno, su tutte le altre la ReLU dà zero. Se nessuna scheda deve accendere la spia, basta tenerla sempre spenta.
 :::
 
-La costruzione dimostra che la rete esiste ([Murphy I, § 13.2.1]({{fonte:murphy1}})) e ne rivela il prezzo: le unità possono essere tante quante la metà delle schede, cioè un numero che raddoppia a ogni leva aggiunta. È una memoria, e su una scheda mai vista nulla dice di sensato.
+La costruzione dimostra che la rete esiste ([Murphy I, § 13.2.1]({{fonte:murphy1}})) e ne rivela il prezzo. Se gli uni sono più degli zeri si possono riconoscere gli zeri e invertire la risposta finale. Anche così, nel caso peggiore si impiega un’unità ogni due schede, un numero che raddoppia a ogni leva aggiunta. È una memoria, e su una scheda mai vista nulla dice di sensato.
 
 ### Il vantaggio della profondità
 
 Con ingressi numerici una rete di ReLU calcola una funzione formata da tratti lineari, e il numero dei tratti misura la complessità di ciò che può rappresentare.
 
 :::teorema{#vantaggio-profondita} Pochi strati larghi e molti strati stretti
-Una rete con un ingresso, uno strato nascosto di $n$ ReLU e un’uscita ha al più $n + 1$ tratti lineari. Esiste una rete con $L$ strati di due ReLU ciascuno la cui uscita ha $2^L$ tratti fra zero e uno.
+Una rete con un ingresso, uno strato nascosto di $n$ ReLU e un’uscita affine ha al più $n + 1$ tratti lineari. Esiste una rete con $L$ strati di due ReLU ciascuno la cui uscita ha $2^L$ tratti fra zero e uno.
 :::
 
 :::dimostrazione
-Nel primo caso l’uscita è una somma di $n$ termini, ciascuno dei quali cambia pendenza in un solo punto, e $n$ punti dividono la retta in $n + 1$ parti. Per il secondo si consideri $g(x) = 2\,\ReLU(x) - 4\,\ReLU(x - 1/2)$, che sale da zero a uno nella prima metà dell’intervallo e torna a zero nella seconda. Applicandola di nuovo, ciascuno dei tratti percorre l’intero intervallo da zero a uno e viene a sua volta piegato in due. Dopo $L$ applicazioni i tratti sono $2^L$.
+Nel primo caso l’uscita è una somma di $n$ termini, ciascuno dei quali cambia pendenza al più in un punto, e $n$ punti dividono la retta in $n + 1$ parti. Per il secondo si consideri $g(x) = 2\,\ReLU(x) - 4\,\ReLU(x - 1/2)$, che sale da zero a uno nella prima metà dell’intervallo e torna a zero nella seconda. Applicandola di nuovo, ciascuno dei tratti percorre l’intero intervallo da zero a uno e viene a sua volta piegato in due. Dopo $L$ applicazioni i tratti sono $2^L$.
 :::
 
-Per riprodurre la seconda funzione con un solo strato servirebbero $2^L - 1$ unità. Con venti strati, e quaranta unità in tutto, i tratti sono più di un milione. L’esempio è costruito apposta, e mostra che cosa si possa guadagnare quando il problema ha una struttura a più livelli, nella quale ogni strato riutilizza ciò che i precedenti hanno calcolato ([Murphy I, § 13.2.5]({{fonte:murphy1}})). Che l’addestramento trovi tali soluzioni è una questione separata, alla quale nel nostro caso rispondono le mille partenze casuali.
+Per riprodurre la seconda funzione con un solo strato servirebbero almeno $2^L - 1$ unità. Con venti strati, e quaranta unità in tutto, i tratti sono più di un milione. L’esempio è costruito apposta, e mostra che cosa si possa guadagnare quando il problema ha una struttura a più livelli, nella quale ogni strato riutilizza ciò che i precedenti hanno calcolato ([Murphy I, § 13.2.5]({{fonte:murphy1}})). Che l’addestramento trovi tali soluzioni è una questione separata.
 
 # softmax
 
@@ -146,10 +146,10 @@ Il risparmio ha un prezzo. Settantacinque numeri non possono descrivere una qual
 
 ### Il rumore di un campione
 
-Sia la perdita una media su molti esempi, e si stimi il suo gradiente con quello di un gruppo di $B$ esempi estratti indipendentemente e con reinserimento. La stima è corretta in media, e la sua varianza è inversamente proporzionale a $B$. Raddoppiare il gruppo raddoppia il lavoro e dimezza la varianza, e l’errore tipico si riduce soltanto di un fattore $\sqrt{2}$. Conviene perciò compiere molti passi imprecisi, finché il rumore non diventa il fattore dominante. La proposizione seguente dice quando ciò accade.
+Sia la perdita una media su molti esempi, e si stimi il suo gradiente con quello di un gruppo di $B$ esempi estratti uniformemente, indipendentemente e con reinserimento. La stima è corretta in media, e la sua varianza è inversamente proporzionale a $B$. Raddoppiare il gruppo raddoppia il lavoro e dimezza la varianza, e l’errore tipico si riduce soltanto di un fattore $\sqrt{2}$. Conviene perciò compiere molti passi imprecisi, finché il rumore non diventa il fattore dominante. La proposizione seguente dice quando ciò accade.
 
 :::proposizione{#regime-sgd} Discesa con rumore
-Si minimizzi $\frac{1}{2} h (w - w^{*})^2$ con passi $w \leftarrow w - \eta\,(h (w - w^{*}) + \xi)$, dove $\xi$ è a ogni passo un rumore indipendente di media nulla e varianza $s^2/B$. Se $0 < \eta h < 2$, il valore medio di $(w - w^{*})^2$ tende a
+Si minimizzi $\frac{1}{2} h (w - w^{*})^2$ con $h > 0$ e passi $w \leftarrow w - \eta\,(h (w - w^{*}) + \xi)$, dove $\xi$ è a ogni passo un rumore indipendente di media nulla e varianza $s^2/B$. Se $0 < \eta h < 2$, il valore medio di $(w - w^{*})^2$ tende a
 
 $$\frac{\eta\, s^2}{B\, h\, (2 - \eta h)}.$$ {#rumore-residuo}
 :::
@@ -158,19 +158,19 @@ $$\frac{\eta\, s^2}{B\, h\, (2 - \eta h)}.$$ {#rumore-residuo}
 Posto $e = w - w^{*}$, il passo è $e \leftarrow (1 - \eta h) e - \eta \xi$. Il rumore è indipendente da $e$ e ha media nulla, e il quadrato medio $m$ segue la legge $m \leftarrow (1 - \eta h)^2 m + \eta^2 s^2/B$. Poiché $|1 - \eta h| < 1$ la successione converge al punto in cui $m\,(1 - (1 - \eta h)^2) = \eta^2 s^2/B$, cioè $m\, \eta h (2 - \eta h) = \eta^2 s^2 / B$.
 :::
 
-Con un tasso fisso la macchina non si ferma nel minimo e vi oscilla intorno, con un’ampiezza che per la (@rumore-residuo) è circa proporzionale al rapporto $\eta/B$. Ne derivano le due pratiche più comuni, ridurre il tasso nel corso dell’addestramento oppure aumentare il gruppo. Il tasso deve diminuire abbastanza da spegnere il rumore, e lentamente quanto basta perché la somma dei passi resti illimitata e il minimo sia raggiungibile da qualunque punto di partenza ([Murphy I, § 8.4.3]({{fonte:murphy1}})).
+Con un tasso fisso e rumore non nullo la macchina oscilla intorno al minimo. Per $\eta h$ piccolo la (@rumore-residuo) dà una media dei quadrati degli scarti circa proporzionale a $\eta/B$. L’ampiezza tipica, che ne è la radice, è quindi proporzionale a $\sqrt{\eta/B}$. Per dimezzarla occorre quadruplicare il gruppo o ridurre a un quarto il tasso. Di qui l’uso di ridurre il tasso nel corso dell’addestramento o di aumentare il gruppo ([Murphy I, § 8.4.3]({{fonte:murphy1}})).
 
 ### Un passo per ogni peso
 
 :::definizione{#correzione-adam} Adam
-Sia $g_t$ la pendenza di un peso al passo $t$. Con $\beta_1$, $\beta_2$ minori di uno si calcolano
+Sia $g_t$ la pendenza di un peso al passo $t$. Con $\beta_1$, $\beta_2$ non negativi e minori di uno si calcolano
 
 $$m_t = \beta_1 m_{t-1} + (1 - \beta_1) g_t, \quad s_t = \beta_2 s_{t-1} + (1 - \beta_2) g_t^2,$$ {#medie-adam}
 
 partendo da zero, e si sposta il peso di $-\eta\, \hat{m}_t / (\sqrt{\hat{s}_t} + \epsilon)$, dove $\hat{m}_t = m_t/(1 - \beta_1^t)$ e $\hat{s}_t = s_t/(1 - \beta_2^t)$.
 :::
 
-I divisori correggono l’avvio da zero. Se le pendenze fossero tutte uguali a $g$, la prima delle (@medie-adam) darebbe $m_t = (1 - \beta_1^t) g$, e la correzione restituisce $g$ ([Murphy I, § 8.4.6.3]({{fonte:murphy1}})). Trascurando $\epsilon$, lo spostamento non cambia se tutte le pendenze di un peso sono moltiplicate per una costante positiva, perché numeratore e denominatore ne risultano moltiplicati allo stesso modo. Al primo passo esso vale esattamente $\eta$, con il segno opposto a quello della pendenza. Il metodo adatta quindi la lunghezza del passo a ciascun peso, e rimane al programmatore la scelta di $\eta$.
+I divisori correggono l’avvio da zero. Se le pendenze fossero tutte uguali a $g$, la prima delle (@medie-adam) darebbe $m_t = (1 - \beta_1^t) g$, e la correzione restituisce $g$ ([Murphy I, § 8.4.6.3]({{fonte:murphy1}})). Trascurando $\epsilon$, lo spostamento non cambia se tutte le pendenze di un peso sono moltiplicate per una costante positiva, perché numeratore e denominatore ne risultano moltiplicati allo stesso modo. Con questa approssimazione, se la pendenza iniziale non è nulla, al primo passo lo spostamento ha modulo $\eta$, con il segno opposto a quello della pendenza. Il metodo adatta quindi la lunghezza del passo a ciascun peso, e rimane al programmatore la scelta di $\eta$.
 
 :::esempio{#numeri-tre-correzioni} I numeri delle tre correzioni
 Per una risposta $y$, zero o uno, la pendenza del costo in bit è $(q - y)/\ln 2$. Per il gruppo si sostituisce $y$ con la media delle risposte. Il tasso è 0,2.
@@ -188,25 +188,25 @@ Il modello skip-gram assegna a ogni nome $n$ una riga $\mathbf{v}_n$, a ogni ver
 
 $$\frac{\partial \ell_n}{\partial \mathbf{v}_n} = \sum_c \left(Q(c ∣ n) - P(c ∣ n)\right) \mathbf{u}_c.$$ {#gradiente-skipgram}
 
-La correzione avvicina la riga del nome a quelle dei verbi che lo seguono più di quanto il modello preveda, e la allontana dalle altre.
+Nella correzione la riga di ciascun verbo compare con un coefficiente positivo se quel verbo segue il nome più spesso di quanto il modello preveda, negativo nel caso opposto. È la somma di questi contributi a decidere lo spostamento.
 
 :::proposizione{#stessi-vicini} Nomi con gli stessi vicini
-Se due nomi hanno le stesse frequenze $P(c ∣ n)$, le loro righe hanno la stessa funzione di costo. Il minimo di ciascuna si raggiunge nei medesimi punti, e due righe uguali ricevono la stessa correzione.
+Fissate le righe dei verbi, se due nomi hanno le stesse frequenze $P(c ∣ n)$, le loro righe hanno la stessa funzione di costo. A parità di riga le due derivate coincidono.
 :::
 
 :::dimostrazione
 Il costo di un nome è $-\sum_c P(c ∣ n) \ln Q(c ∣ n)$, che dipende dal nome soltanto attraverso la sua riga e le frequenze. Se queste coincidono le due funzioni sono identiche, e identiche sono le derivate (@gradiente-skipgram) in uno stesso punto.
 :::
 
-Il costo di ciascun nome è una funzione convessa della sua riga, una volta fissate quelle dei verbi, e la discesa porta i due nomi verso lo stesso insieme di minimi. È ciò che avviene a «cane» e «cucciolo», che partono da punti diversi e finiscono vicini, mentre «gatto», con un verbo differente, si allontana. La vicinanza fra le righe esprime la somiglianza delle distribuzioni dei contesti, e nulla sa del significato se non ciò che i contesti ne rivelano.
+Il costo di ciascun nome è una funzione convessa della sua riga, una volta fissate quelle dei verbi. La convessità non assicura né che il minimo sia raggiunto né che due righe finiscano vicine. Nel laboratorio si muovono anche le righe dei verbi. A ogni correzione si usa la perdita media sulle tre coppie, in unità naturali, con tasso 0,75. Il costo che si legge è convertito in bit. In questa prova «cane» e «cucciolo» si avvicinano e «gatto», con un verbo differente, si allontana.
 
 ### La tabella nascosta nei prodotti
 
-Se le coordinate fossero tante quante le voci, il minimo del costo si avrebbe con $Q(c ∣ n) = P(c ∣ n)$, cioè
+Se le coordinate fossero tante quante le voci e tutte le frequenze fossero positive, il minimo si avrebbe con $Q(c ∣ n) = P(c ∣ n)$, cioè
 
 $$\mathbf{v}_n \cdot \mathbf{u}_c = \ln P(c ∣ n) + a_n,$$ {#fattorizzazione}
 
-dove $a_n$ è una costante arbitraria per ogni nome. Le righe apprese realizzano dunque una scomposizione della tabella dei logaritmi delle probabilità in un prodotto di due tabelle. Con poche coordinate la (@fattorizzazione) si può soddisfare soltanto in modo approssimato, e l’approssimazione è la fonte del credito fra parole: la tabella di rango basso non può riprodurre le irregolarità di ogni riga, e completa quelle povere di dati con la forma delle altre. Il legame con la scomposizione in valori singolari, e con l’informazione puntuale fra parola e contesto, è discusso in [Murphy I (§ 20.5.5)]({{fonte:murphy1}}).
+dove $a_n$ è una costante arbitraria per ogni nome. Quando una frequenza è nulla la softmax, con punteggi finiti, non può riprodurla esattamente. Con abbastanza coordinate ci si può avvicinare al limite inferiore del costo quanto si vuole facendo scendere i punteggi relativi di quelle voci. Con poche coordinate il rango del prodotto delle due tabelle può non bastare per la (@fattorizzazione). Di qui la possibilità del credito fra parole. Le righe più ricche di dati contribuiscono a dare forma alle altre. Il legame con la scomposizione in valori singolari, e con l’informazione puntuale fra parola e contesto, è discusso in [Murphy I (§ 20.5.5)]({{fonte:murphy1}}).
 
 ### Che cosa significa una coordinata
 
@@ -214,4 +214,4 @@ dove $a_n$ è una costante arbitraria per ogni nome. Le righe apprese realizzano
 Una codifica è locale quando a ogni voce spetta una casella propria, distribuita quando ogni voce occupa tutte le coordinate e ogni coordinata serve a tutte le voci.
 :::
 
-La distinzione si trova in [Floreano e Mattiussi (§ 3.5)]({{fonte:floreano}}). Nelle righe apprese sarebbe imprudente leggere nella prima coordinata «animale» e nella seconda «abbaia». Ruotando insieme le righe dei nomi e quelle dei verbi i prodotti restano uguali, e con essi tutte le previsioni. Il significato sta nelle posizioni reciproche, e queste dipendono dai dati e dal punto di partenza.
+La distinzione si trova in [Floreano e Mattiussi (§ 3.5)]({{fonte:floreano}}). Nelle righe apprese sarebbe imprudente leggere nella prima coordinata «animale» e nella seconda «abbaia». Ruotando insieme le righe dei nomi e quelle dei verbi i prodotti restano uguali, e con essi tutte le previsioni. Anzi, raddoppiando una coordinata di tutti i nomi e dimezzando la stessa coordinata dei verbi, i prodotti restano uguali ma le distanze fra i nomi possono cambiare.

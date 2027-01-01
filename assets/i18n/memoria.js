@@ -13,8 +13,8 @@ export const copy = {
     'Remove the subject and observe how much weight “vicino” receives.',
   ),
   additivaIntro: localize(
-    'La seconda macchina conserva un appunto per ogni parola e decide quanto usarne di ciascuno. Uno dei tre suggerisce il numero sbagliato.',
-    'The second machine keeps a note for every word and decides how much of each to use. One of the three suggests the wrong number.',
+    'La prima macchina lascia un appunto per ogni parola. La seconda decide quanto usare di ciascun appunto. Uno dei tre suggerisce il numero sbagliato.',
+    'The first machine leaves a note for each word. The second decides how much of each note to use. One of the three suggests the wrong number.',
   ),
   additivaMath: localize(
     'I tre pesi della formula valgono uno. La softmax normalizza i punteggi prima di mediare i valori.',
@@ -37,7 +37,7 @@ export const copy = {
   backpropagateThroughOne: localize('Ritorno di un passo', 'Backpropagate through one step'),
   baselineLstm: localize(' · LSTM di base ', ' · baseline LSTM '),
   blackDog: localize('Cane nero', 'Black dog'),
-  blackDogNoColour: localize('Cane nero · senza colore', 'Black dog · no colour'),
+  blackDogNoColour: localize('Cane nero · senza colore', 'Black dog · without colour'),
   bpttAnswers: localize(['60%', 'Circa 5%', '0%'], ['60%', 'About 5%', '0%']),
   bpttExplanation: localize(
     'Il prodotto vale 0,046656. Un limite posto ai gradienti grandi non restituisce quelli perduti.',
@@ -49,8 +49,8 @@ export const copy = {
     'Read the product after six factors, then the correction with the limit.',
   ),
   bpttIntro: localize(
-    'L’errore commesso sul verbo risale la catena fino alla prima parola. A ogni passaggio viene moltiplicato per lo stesso fattore.',
-    'The error made on the verb goes back up the chain to the first word. At every step it is multiplied by the same factor.',
+    'Il segnale d’errore risale la catena dal verbo alla prima parola. In questa prova la derivata locale è la stessa a ogni passaggio.',
+    'The error signal travels back from the verb to the first word. In this trial the local derivative is the same at every step.',
   ),
   bpttMath: localize(
     'Si segue la derivata rispetto allo stato iniziale. Il limite si applica alla fine.',
@@ -71,8 +71,8 @@ export const copy = {
   colourCost: localize('Costo del colore ', 'Colour cost '),
   comparison: localize('Confronto', 'Comparison'),
   costOfThePluralTheIdeal: localize(
-    'Costo del plurale. La finestra ricorda il soggetto per due posti, poi torna al 50%. La LSTM usa le porte dell’esperimento precedente. Con il singolare h cambia segno.',
-    'Cost of the plural. The window remembers the subject for two places, then goes back to 50%. The LSTM uses the gates of the preceding experiment. With the singular h changes sign.',
+    'Costo del plurale. La finestra ricorda il soggetto per due posti, poi torna al 50%. Nella LSTM si è posto f = 0,95, i = 0 e o = 0,9. Con il singolare h cambia segno.',
+    'Cost of the plural. The window remembers the subject for two places, then goes back to 50%. The LSTM uses f = 0.95, i = 0 and o = 0.9. With the singular h changes sign.',
   ),
   divideTheAvailableMassAmongThe: localize(
     'La massa si divide fra gli appunti rimasti. La somma dei pesi è uno.',
@@ -149,7 +149,7 @@ export const copy = {
   keepF: localize('Conserva f', 'Keep f'),
   keepingTheNameIsEnoughTo: localize(
     'Il nome, conservato, basta per scrivere «dog».',
-    'The noun, once kept, is enough to write “dog”.',
+    'The noun alone is enough to write “dog”.',
   ),
   localDerivative: localize('Derivata locale', 'Local derivative'),
   lstmAnswers: localize(
@@ -157,8 +157,8 @@ export const copy = {
     ['It stays the same', 'It halves', 'It disappears'],
   ),
   lstmExplanation: localize(
-    'Con f = 1 il valore attraversa intatto molti passaggi. Una porta di uscita chiusa ne impedisce comunque la lettura.',
-    'With f = 1 the value goes through many steps intact. A closed output gate still prevents it from being read.',
+    'Con f = 1 e i = 0 il valore attraversa intatto molti passaggi. Una porta di uscita chiusa ne impedisce comunque la lettura.',
+    'With f = 1 and i = 0 the value goes through many steps unchanged. A closed output gate still prevents it from being read.',
   ),
   lstmInstructions: localize(
     'Confronta c e h nelle diverse impostazioni.',
@@ -181,8 +181,8 @@ export const copy = {
   meanOfValues: localize('Media dei valori', 'Mean of values'),
   memory: localize('Memoria', 'Memory'),
   memoryMultipliedByFReceivesThe: localize(
-    'Alla memoria moltiplicata per f si aggiunge i × g. «Vicino» propone −1 soltanto al secondo passaggio.',
-    'To the memory multiplied by f is added i × g. “Vicino” proposes −1 only at the second step.',
+    'Alla memoria moltiplicata per f si aggiunge i × g. Nella prova con l’indizio opposto, «vicino» sottrae uno al secondo passaggio.',
+    'Multiply the memory by f and add i × g. In the trial with the opposite clue, “vicino” subtracts one at the second step.',
   ),
   mixAtStep: localize('Mescola al passo ', 'Mix at step '),
   normalisation: localize('Normalizzazione', 'Normalisation'),
@@ -203,7 +203,10 @@ export const copy = {
   reading: localize('Lettura', 'Reading'),
   readTheNoun: localize('Leggi il nome', 'Read the noun'),
   retrieveTheNoun: localize('Recupera il nome', 'Retrieve the noun'),
-  rnnAnswers: localize(['Il primo', 'L’ultimo', 'Nessuno'], ['First', 'Last', 'Neither']),
+  rnnAnswers: localize(
+    ['Quello di h', 'Quello di x', 'Nessuno'],
+    ['The weight of h', 'The weight of x', 'Neither'],
+  ),
   rnnExplanation: localize(
     'I pesi sono gli stessi a ogni parola. Cambia soltanto lo stato.',
     'The weights are the same at every word. Only the state changes.',
@@ -214,16 +217,16 @@ export const copy = {
     'Lengthen the stretch between subject and verb and compare the three curves.',
   ),
   rnnIntro: localize(
-    'Ogni parola modifica l’appunto. «Cani» vale +1, e le parole seguenti portano zero.',
-    'Every word alters the note. “Cani” is +1, and the words after it bring zero.',
+    'Dopo «cani» l’appunto iniziale è h = +1. Per ogni parola seguente si pone x = 0 e si aggiorna h.',
+    'After “cani” the initial note is h = +1. For each word that follows, set x = 0 and update h.',
   ),
   rnnMath: localize(
-    'La curva riporta il costo di un verbo al plurale, al crescere della distanza dal soggetto.',
-    'The curve gives the cost of a verb in the plural, as the distance from the subject grows.',
+    'La probabilità del plurale è σ(3h). Le curve ne riportano il costo in bit al crescere della distanza dal soggetto.',
+    'The probability of the plural is σ(3h). The curves show its cost in bits as the distance from the subject grows.',
   ),
   rnnPrompt: localize(
-    'Con più parole intermedie quale dei due pesi cambia?',
-    'With more words in between, which of the two weights changes?',
+    'Aggiungendo parole intermedie quale peso della RNN cambia?',
+    'Which RNN weight changes when more words come in between?',
   ),
   rnnQuestion: localize('Che cosa resta del soggetto?', 'What is left of the subject?'),
   rnnTitle: localize('L’appunto passa di parola in parola', 'The note passes from word to word'),
@@ -235,7 +238,7 @@ export const copy = {
   stepsAfterTheSubject: localize('Passi dopo il soggetto', 'Steps after the subject'),
   subjectIsPluralDistinguishMemoryC: localize(
     'Il soggetto è plurale. Distingui la memoria c dal valore h che si lascia leggere.',
-    'The subject is plural. Distinguish the memory c from the value h that is let out to be read.',
+    'The subject is plural. Distinguish the memory c from the value h available to the reader.',
   ),
   theDecoderReadsTheColourFirst: localize(
     'La seconda macchina legge prima il colore. Se manca, le due alternative sono equiprobabili.',
@@ -257,8 +260,8 @@ export const copy = {
   weight: localize('Peso', 'Weight'),
   weightValue: localize('Peso × valore', 'Weight × value'),
   weUseAMinimumDictionaryThe: localize(
-    'Il dizionario ha due nomi e due colori. Il primo numero indica il cane.',
-    'The dictionary has two nouns and two colours. The first number indicates the dog.',
+    'Le due espressioni hanno lo stesso nome. Il primo numero indica il cane.',
+    'The two phrases share a noun. The first number stands for the dog.',
   ),
   whiteDog: localize('Cane bianco', 'White dog'),
   whiteDogWithoutColour: localize('Cane bianco · senza colore', 'White dog · without colour'),

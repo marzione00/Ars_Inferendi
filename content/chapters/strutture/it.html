@@ -82,26 +82,26 @@
           <figcaption>Le soglie di 6 e di 8 tacche danno entrambe circa 0,549 bit. Se ogni gruppo prende il nome più frequente, la prima sbaglia la scheda con 8 tacche e la seconda quella con 7. <a href="../#alberi">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:alberi}}
-        <p>Il disegno di una domanda con le sue conseguenze somiglia a un albero rovesciato. La prima domanda ne è la <strong>radice</strong>, le risposte sono i rami. Dove si smette di domandare si trova una <strong>foglia</strong>, e lì si scrive la previsione. Oltre al nome più frequente conviene annotarvi le proporzioni. Una foglia con quattro schede su cinque di Nereide-7 dichiara una fiducia dell’80%, come facevano gli impiegati con le <a href="../apprendimento/#colore">schede salve</a>.</p>
+        <p>Oltre al nome più frequente conviene annotare nella foglia le proporzioni. Una foglia con quattro schede su cinque di Nereide-7 dichiara una fiducia dell’80%, la stessa frequenza che il contabile aveva trovato per le <a href="../apprendimento/#colore">schede salve</a>.</p>
       </section>
       <section id="ramo">
         <h2>Le domande successive</h2>
         <p>Nulla vieta di interrogare di nuovo uno dei gruppi. Oltre le sei tacche rimangono cinque schede, una di Helion-9 e quattro di Nereide-7. Per questo ramo la soglia migliore è otto, con un guadagno di 0,322 bit. Tre schede di Nereide-7 restano da sole, e insieme rimangono quelle con sette e con otto tacche. Una terza domanda, a sette tacche, separa anche queste. Tutte e otto le schede si trovano ora sotto il proprio nome.</p>
         {{figura:albero}}
         <p>Ogni domanda è stata scelta per il vantaggio immediato, senza esaminare quelle che l’avrebbero seguita. Una ricerca dell’albero migliore fra tutti diventa presto impraticabile, e i programmi più usati si contentano di questo modo di procedere (<a href="{{fonte:murphy1}}">Murphy, § 18.1.2</a>).</p>
-        <p>Alcune settimane dopo un guardiano del porto riconobbe un secondo fascio di otto schede, con le stesse letture da quattro a undici tacche. Questa volta la scheda con sette tacche era di Helion-9 e quella con otto di Nereide-7. L’albero con tre domande le sbagliò entrambe. La sola soglia di sette tacche, che nel primo fascio commetteva due errori, nel secondo non ne commise alcuno.</p>
+        <p>Alcune settimane dopo un guardiano del porto si presentò in archivio con un altro fascio di otto schede d’umidità. Ne aveva riconosciuto la scrittura. Vi si trovavano le stesse letture da quattro a undici tacche. Questa volta la scheda con sette tacche era di Helion-9 e quella con otto di Nereide-7. L’albero con tre domande le sbagliò entrambe. La sola soglia di sette tacche, che nel primo fascio commetteva due errori, in quello del porto non ne commise alcuno.</p>
         <figure class="panel compare" data-demo="strutture">
-          <div class="strip">Il secondo fascio riconosciuto</div>
+          <div class="strip">Il fascio del porto</div>
           <div class="interactive js"></div>
-          <figcaption>Scegli una soglia sul primo fascio e leggi gli errori sul secondo. Le due schede centrali si scambiano la stazione. Le altre sei restano dove erano.</figcaption>
+          <figcaption>Scegli una soglia sul primo fascio e leggi gli errori su quello del porto. Le due schede centrali si scambiano la stazione. Le altre sei restano dove erano.</figcaption>
         </figure>
-        <p>Era lo stesso inconveniente della <a href="../apprendimento/#prova">curva di terzo grado</a>. Le ultime due domande descrivevano due schede particolari. Vi si rimedia smettendo di domandare quando un gruppo è troppo piccolo, oppure lasciando crescere l’albero e potandone poi i rami che non reggono alla prova di schede tenute da parte (<a href="{{fonte:murphy1}}">Murphy, § 18.1.3</a>). Anche il secondo fascio, del resto, contava otto schede, e il giudizio che se ne trae è altrettanto provvisorio.</p>
+        <p>Era lo stesso inconveniente della <a href="../apprendimento/#prova">curva di terzo grado</a>. Le ultime due domande descrivevano due schede particolari. Vi si rimedia smettendo di domandare quando un gruppo è troppo piccolo, oppure lasciando crescere l’albero e potandone poi i rami che non reggono alla prova di schede tenute da parte (<a href="{{fonte:murphy1}}">Murphy, § 18.1.3</a>). Anche il fascio del porto, del resto, contava otto schede, e il giudizio che se ne trae è altrettanto provvisorio.</p>
         {{trattazione:ramo}}
       </section>
       <section id="gruppi">
         <h2>Una cifra per temperatura</h2>
-        <p>Rimaneva il fascio senza nomi, del quale nessuno aveva riconosciuto la scrittura. Vi erano segnate le temperature dell’alba. Il direttore voleva che una copia fosse conservata al faro, ma la linea era occupata per quasi tutta la notte dalle schede protette. Concesse una sola cifra per temperatura.</p>
-        <p>Con una cifra si può scegliere fra due valori concordati in anticipo. Chi riceve zero scrive il primo, chi riceve uno il secondo. Ogni copia sarà sbagliata di qualche grado, ed è il problema di Lloyd. Il contabile cominciò da sei schede, con 1, 2, 3, 6, 9 e 10 gradi. Cercava i due valori per i quali la somma dei quadrati degli scarti fosse la più piccola.</p>
+        <p>Dei due fasci trovati dietro lo scaffale rimaneva quello senza nomi, del quale nessuno aveva riconosciuto la scrittura. Vi erano segnate le temperature dell’alba. Il direttore voleva che una copia fosse conservata al faro, ma la linea era occupata per quasi tutta la notte dalle schede protette. Concesse una sola cifra per temperatura.</p>
+        <p>Con una cifra si può scegliere fra due valori concordati in anticipo. Chi riceve zero scrive il primo, chi riceve uno il secondo. La copia può differire dall’originale di qualche grado, ed è il problema di Lloyd. Il contabile cominciò da sei schede, con 1, 2, 3, 6, 9 e 10 gradi. Cercava i due valori per i quali la somma dei quadrati degli scarti fosse la più piccola.</p>
         <p>I valori di riferimento si chiamano <strong>centri</strong>, e le schede che adoperano il medesimo centro formano un gruppo. Nessun nome guida la divisione. In questo caso si parla di <strong>apprendimento non supervisionato</strong>, e tutto dipende dalla misura con cui si confrontano due temperature. Il quadrato dello scarto è una scelta. Con i valori assoluti il centro migliore sarebbe la mediana. Se contasse soltanto l’errore più grande, converrebbe il punto medio fra gli estremi.</p>
         {{figura:baricentro}}
         {{trattazione:gruppi}}
@@ -145,9 +145,9 @@
           <tr><th scope="row">5</th><td>1 · 2 · 3 · 6 · 9 10</td><td>0,5</td><td>2,252</td></tr>
           <tr><th scope="row">6</th><td>Una per ciascuna</td><td>0</td><td>2,585</td></tr>
           </tbody></table></div>
-        <p>Le cifre dell’ultima colonna sono l’entropia dei gruppi. Un codice adatto alle loro frequenze vi si avvicina quanto si vuole, purché le schede siano spedite <a href="../compressione/#mesi">a blocchi</a>. La somma dei quadrati diminuisce a ogni centro aggiunto e si annulla quando ciascuna temperatura possiede il proprio.</p>
+        <p>Le cifre dell’ultima colonna sono l’entropia dei gruppi. Per schede indipendenti con queste frequenze il costo medio di un <a href="../compressione/#mesi">codice a blocchi</a> può avvicinarsi all’entropia quanto si vuole. La somma dei quadrati diminuisce a ogni centro aggiunto e si annulla quando ciascuna temperatura possiede il proprio.</p>
         {{figura:scala}}
-        <p>Tenere da parte alcune schede, rimedio efficace contro l’albero troppo cresciuto, qui aiuta poco. Più i centri sono fitti, più è facile che una temperatura nuova ne trovi uno vicino, e di solito l’errore scende anche sulle schede mai viste (<a href="{{fonte:murphy1}}">Murphy, § 21.3.7.1</a>). Il numero dei centri va stabilito con un’altra considerazione. Per la copia del faro la forniva la linea. Passando da due a tre valori si spendono 0,459 cifre in più per scheda, e la somma scende a meno di un quarto. Il direttore accettò il terzo valore e rifiutò il quarto.</p>
+        <p>Tenere da parte alcune schede, rimedio efficace contro l’albero troppo cresciuto, qui aiuta poco. Più i centri sono fitti, più è facile che una temperatura nuova ne trovi uno vicino, e di solito l’errore scende anche sulle schede mai viste (<a href="{{fonte:murphy1}}">Murphy, § 21.3.7.1</a>). Il numero dei centri va stabilito con un’altra considerazione. Per la copia del faro la forniva la linea. Passando da due a tre valori l’entropia cresce di 0,459 bit per scheda, e la somma scende a meno di un quarto. Il direttore concesse un poco più di tempo sulla linea. Accettò il terzo valore e rifiutò il quarto.</p>
         {{trattazione:quanti}}
       </section>
       <section id="confronto">
@@ -155,7 +155,7 @@
         <p>Per spedire le temperature era bastato chiamare i gruppi primo e secondo. Il contabile fu tentato di andare oltre. Le notti di Helion-9 sono fredde e quelle di Nereide-7 temperate dal mare, e i due centri sembravano aspettare i nomi delle due stazioni. Nel calcolo però nulla lo autorizzava. I centri erano stati scelti per ridurre uno scarto, e se ne sarebbero trovati due anche in sei temperature della stessa stazione.</p>
         <p>Qualche giorno più tardi un guardiano di Vesper-3, di passaggio in archivio, riconobbe nella scheda da 6 gradi la propria mano. Con tre centri quella scheda formava in effetti un gruppo a sé. Ma la divisione in quattro aveva una somma ancora minore, e separava due schede scritte con ogni probabilità dalla stessa persona. La somma dei quadrati non avrebbe saputo indicare quale delle due corrispondesse alla storia delle schede.</p>
         <p>Un gruppo può servire a prevedere, a spedire oppure a scoprire una provenienza, e la stessa divisione è di rado buona per tutti e tre gli scopi. Per la spedizione il giudizio è netto. Chi riceve la cifra del primo centro scrive 2 anche per la scheda da 3 gradi. Per restituirle il valore esatto occorre inviare lo scarto, +1. I centri sono una tabella condivisa fra chi scrive e chi legge, e chi spedisce soltanto l’indice accetta di perdere il resto.</p>
-        <p>L’albero aveva avuto un nome per ogni scheda, i centri nessuno. Gli uni e l’altro avrebbero dato lo stesso risultato se il mazzo fosse stato mescolato. Riponendo le schede il contabile si accorse che una parte di ciò che dicevano stava nel loro ordine. La temperatura di un giorno somiglia a quella del giorno prima, e chi le raccoglie in gruppi non lo saprà mai. Di misure che si succedono si occupa il <a href="../serie/">prossimo capitolo</a>.</p>
+        <p>L’albero aveva avuto un nome per ogni scheda, i centri nessuno. A parità di soglie e di centri iniziali, mescolare il mazzo non avrebbe cambiato né l’uno né gli altri. Riponendo le schede il contabile si accorse che una parte di ciò che dicevano stava nel loro ordine. La temperatura di un giorno somiglia a quella del giorno prima, e chi le raccoglie in gruppi non lo saprà mai. Di misure che si succedono si occupa il <a href="../serie/">prossimo capitolo</a>.</p>
         {{trattazione:confronto}}
       </section>
       {{teoria}}
@@ -168,9 +168,9 @@
           <p class="feedback" role="status"></p>
           <details><summary>Soluzione ragionata</summary><p>La media è (2 · 0 + 6 · 0,650)/8 = 0,4875 bit. Il valore 0,325 si otterrebbe dando ai due gruppi lo stesso peso, come se ricevessero lo stesso numero di schede.</p></details>
         </div>
-        <div class="quiz" data-hint="Confronta le due soglie sul secondo fascio.">
+        <div class="quiz" data-hint="Confronta le due soglie sul fascio del porto.">
           <h3>II. La soglia di otto tacche</h3>
-          <p>Nel secondo fascio le schede fino a 7 tacche sono di Helion-9 e le altre di Nereide-7. Quanti errori vi commette la soglia di 8 tacche?</p>
+          <p>Nel fascio del porto le schede fino a 7 tacche sono di Helion-9 e le altre di Nereide-7. Quanti errori vi commette la soglia di 8 tacche?</p>
           <div class="tools js"><button>Nessuno</button><button data-ok>Uno</button><button>Due</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Soluzione ragionata</summary><p>La scheda con 8 tacche è di Nereide-7 e viene attribuita a Helion-9. Anche sul primo fascio la stessa soglia sbagliava una scheda, quella con 7. Si può verificare con il <a href="#ramo">cursore</a>.</p></details>
@@ -187,7 +187,7 @@
           <p>Passando da due a tre centri la somma scende da 10,67 a 2,5. Che cosa se ne può concludere?</p>
           <div class="tools js"><button>Le stazioni erano tre</button><button data-ok>La copia con tre valori è più fedele</button><button>Tre è il numero migliore</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Soluzione ragionata</summary><p>La somma misura la fedeltà della copia, e scende a ogni centro aggiunto. Che le stazioni fossero tre si è saputo da un <a href="#confronto">guardiano</a>. Il numero conveniente dipende dal prezzo delle cifre.</p></details>
+          <details><summary>Soluzione ragionata</summary><p>La somma misura la fedeltà della copia. Il <a href="#confronto">guardiano</a> ha riconosciuto una scheda di Vesper-3, ma nulla ci dice da quante stazioni provengano le altre. Il numero conveniente dipende dal prezzo delle cifre.</p></details>
         </div>
         <div class="row js"><output id="score">0 di 4 risolti</output><button id="retry">Ripeti gli esercizi</button></div>
       </section>
@@ -200,7 +200,7 @@
           <p><a href="../glossario/#mutua">Termine nel glossario</a> · <a href="../confini/">Foreste e boosting</a></p>
         </div>
         <h3>Note storiche e letture</h3>
-        <p>Il manoscritto di Lloyd porta nei registri del laboratorio la data del 31 luglio 1957 e fu stampato quasi senza modifiche nel 1982. Per i rapporti con i lavori di Steinhaus, Forgy e MacQueen si è seguita la ricostruzione di Hans-Hermann Bock. L’idea era già stata avanzata da Hugo Steinhaus nel 1956, per dividere un corpo solido in parti. I due fasci di schede, i guardiani e le letture sono costruzioni di Eidra, con numeri scelti per rendere agevoli i conti.</p>
+        <p>Il manoscritto di Lloyd porta nei registri del laboratorio la data del 31 luglio 1957 e fu stampato quasi senza modifiche nel 1982. Per i rapporti con i lavori di Steinhaus, Forgy e MacQueen si è seguita la ricostruzione di Hans-Hermann Bock. L’idea era già stata avanzata da Hugo Steinhaus nel 1956, per dividere un corpo solido in parti. I fasci di schede, i guardiani e le letture sono costruzioni di Eidra, con numeri scelti per rendere agevoli i conti.</p>
         <ul class="sources">
           <li><a href="{{fonte:lloyd1982}}">S. P. Lloyd · <i>Least Squares Quantization in PCM</i> (1957, stampato nel 1982)</a>. Sezioni IV, V e VI per le due condizioni e i metodi, appendice B per le disposizioni stabili e non ottime.</li>
           <li><a href="{{fonte:quinlan1986}}">J. R. Quinlan · <i>Induction of Decision Trees</i> (1986)</a>. Sezione 4 per il guadagno di informazione, sezione 5 per il rumore.</li>

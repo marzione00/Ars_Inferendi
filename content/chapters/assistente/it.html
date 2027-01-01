@@ -49,7 +49,7 @@
       </section>
       <section id="laboratorio">
         <h2>La risposta giusta del martedì</h2>
-        <p>Il primo rimedio fu quello delle scuole. Si scrissero domande con accanto la risposta voluta, e si continuò l’addestramento su quei fogli. La procedura si chiama adattamento supervisionato, o <strong>SFT</strong>, dall’inglese <i>supervised fine-tuning</i>. La macchina legge la domanda intera, e l’errore si misura soltanto sulle parole della risposta.</p>
+        <p>Il primo rimedio fu quello delle scuole. Si scrissero domande con accanto la risposta voluta, e si continuò l’addestramento su quei fogli. La procedura si chiama messa a punto supervisionata, o <strong>SFT</strong>, dall’inglese <i>supervised fine-tuning</i>. La macchina legge la domanda intera, e l’errore si misura soltanto sulle parole della risposta.</p>
         <div class="formula-box"><div class="eq">L = −∑ᵢ <button type="button" data-term="Peso del costo. Vale zero sulle parole della domanda e uno su quelle della risposta.">mᵢ</button> · log₂ <button type="button" data-term="Probabilità data alla parola osservata dopo aver letto le precedenti.">Q(tᵢ ∣ prefisso)</button></div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
         {{figura:coperta}}
         <p>Questa maschera decide quali errori contino. Quella <a href="../transformer/#ordine">causale</a> decide quali fogli si possano leggere. Una parola della domanda pesa sulla risposta anche se nessuno controlla come era stata prevista.</p>
@@ -62,7 +62,7 @@
         </figure>
         {{nota:sft}}
         {{figura:tiro}}
-        <p>Cinque correzioni sul martedì portano il costo di quella risposta da 1 a 0,351 bit. Nello stesso tempo la risposta giusta del mercoledì sale a 2,212. Con un solo peso, ciò che si concede a un giorno si toglie all’altro. Per imparare tutti e due gli orari la correzione deve dipendere dalla domanda.</p>
+        <p>Cinque correzioni sul martedì portano il costo di quella risposta da 1 a 0,351 bit. Nello stesso tempo il costo della risposta giusta del mercoledì sale a 2,212. Con un solo peso, ciò che si concede a un giorno si toglie all’altro. Per imparare tutti e due gli orari la correzione deve dipendere dalla domanda.</p>
       </section>
       <section id="lora">
         <h2>Due strisce sottili</h2>
@@ -81,7 +81,7 @@
       </section>
       <section id="preferenze">
         <h2>Il giudizio dei visitatori</h2>
-        <p>Scrivere risposte perfette costava tempo, e il direttore ne propose un uso più economico. Ai visitatori si mostravano due risposte alla stessa domanda, e quelli indicavano la migliore. Dalle scelte si ricava un punteggio, il <strong>modello di ricompensa</strong>, e la macchina si corregge in modo da ottenerlo alto. Il procedimento è noto con la sigla <strong>RLHF</strong> (<a href="{{fonte:rl}}">Ouyang e altri, 2022</a>).</p>
+        <p>Scrivere risposte perfette costava tempo, e il direttore ne propose un uso più economico. Ai visitatori si mostravano due risposte alla stessa domanda, e quelli indicavano la migliore. Sulle loro scelte si addestra un giudice, il <strong>modello di ricompensa</strong>. Il giudice assegna un punteggio a ogni risposta e la macchina si corregge per ottenerne uno alto. Il procedimento è noto con la sigla <strong>RLHF</strong> (<a href="{{fonte:rl}}">Ouyang e altri, 2022</a>).</p>
         <p>Alla domanda sul martedì tre visitatori su quattro preferirono «9». Il giudice ne trasse un vantaggio di ln 3. Per impedire che la macchina rincorresse il punteggio fino a dimenticare la lingua, si mise in conto anche la distanza dalle probabilità di partenza, con un peso β.</p>
         {{trattazione:preferenze}}
         <p class="prompt">Confronta β = 4 con β = 0,25. Prevedi quale dei due lasci la macchina più vicina al riferimento.</p>
@@ -148,7 +148,7 @@
         <p>Restava da decidere quando tacere. La vedetta del faro impiegava quattro ore ad andare e tornare da Mneme. Mandarla a una porta chiusa costava quattro ore. Rispondere «non lo so, chieda al custode» ne costava una, il tempo di trovare il custode.</p>
         <div class="formula-box"><div class="eq"><button type="button" data-term="Costo medio della risposta, in ore, se è giusta con probabilità p.">4 (1 − p)</button> &lt; <button type="button" data-term="Costo dell’astensione, in ore.">1</button> ⇔ p &gt; 3/4</div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
         {{figura:rifiuto}}
-        <p>Con l’avviso del martedì <i>p</i> vale 7/8 e la risposta costa in media mezz’ora. Senza avviso <i>p</i> vale un mezzo e ne costa due. Conviene rispondere nel primo caso e tacere nel secondo. La soglia dipende dai due costi, e cambia con chi domanda (<a href="{{fonte:murphy1}}">Murphy, § 5.1</a>).</p>
+        <p>Se le probabilità della macchina sono attendibili, con l’avviso del martedì <i>p</i> vale 7/8 e la risposta costa in media mezz’ora. Senza avviso <i>p</i> vale un mezzo e ne costa due. Conviene rispondere nel primo caso e tacere nel secondo. A tre quarti i costi si equivalgono. La soglia dipende dai due costi, e cambia con chi domanda (<a href="{{fonte:murphy1}}">Murphy, § 5.1</a>).</p>
         {{trattazione:soglia}}
       </section>
       <section id="delegati">
@@ -157,7 +157,7 @@
         <p>Il sommario mensile registrava un solo giorno di pioggia. Se le trenta date sono equiprobabili, l’incertezza è di log₂ 30 ≈ 4,907 bit. L’assistente indicò ai delegati l’ufficio di Vesper-3, dove si conservavano i nastri dei datari.</p>
         {{figura:delegati}}
         <p>«Sul nastro leggo 01011», rispose l’assistente. «Erano trascorsi undici giorni interi quando è scattato il relè. Posso darvi la data dello scatto. Per quella della pioggia occorre anche il <a href="../inferenza/#silenzi">registro dei collaudi</a>».</p>
-        <p>Il segretario ritrovò nel verbale la correzione della direttrice. Tenuto conto degli undici silenzi e delle tarature, al dodicesimo giorno spettavano 27 possibilità su 266. Era la data più probabile, eppure il Consiglio avrebbe avuto quasi nove probabilità su dieci di sbagliare se l’avesse scritta come certa.</p>
+        <p>Il segretario ritrovò nel verbale la correzione della direttrice. Con il solo nastro e i dati dei collaudi, al dodicesimo giorno spettavano 27 possibilità su 266. A questo punto era giunta la direttrice prima di aprire il <a href="../inferenza/#inchiesta">fascicolo della passerella</a>. Era la data più probabile, eppure chi l’avesse scelta avrebbe avuto quasi nove probabilità su dieci di sbagliare. Anche aggiungendo la testimonianza dell’ombrello si arrivava appena a 1.998 su 6.300. Il Consiglio aveva domandato se a quella data fosse già piovuto. I delegati volevano sapere quando.</p>
         {{trattazione:delegati}}
       </section>
       {{teoria}}

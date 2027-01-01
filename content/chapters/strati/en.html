@@ -67,7 +67,7 @@
           <figcaption>In this case the slope measured is −2 for any distance. With other losses two distant measurements would give a value different from the local one. <a href="../#derivata">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:derivata}}
-        <p>The slope is −2, and the knob must be raised. When it is corrected each time by half the slope it passes from 1 to 2, then to 2.5 and 2.75, and the difference is halved at every step. The motor worked. When there are many knobs the slope of each is measured while the others are held still, and the ordered list of the results is called the <strong>gradient</strong>. The <a href="../generazione/#errore">backward calculation</a> supplies it without repeating the measurements.</p>
+        <p>The slope is −2, and the knob must be raised. Subtracting half the slope each time takes it from 1 to 2, then to 2.5 and 2.75, and the difference is halved at every step. The motor worked. When there are many knobs the slope of each is measured while the others are held still, and the ordered list of the results is called the <strong>gradient</strong>. The <a href="../generazione/#errore">backward calculation</a> supplies it without repeating the measurements.</p>
         <p>A light, which is either on or off, offers no slope. A small turn of the knob almost always leaves everything as it was. For this reason Rosenblatt corrected by a fixed quantity, and for the same reason the final stage of the lighthouse lamp announces a probability (<a href="{{fonte:murphy1}}">Murphy, §§ 10.2.5 and 13.2.2</a>).</p>
         {{trattazione:laboratorio}}
       </section>
@@ -99,7 +99,7 @@
         <figure class="panel lab" data-lesson="xor">
           <div class="strip">One line or two comparisons <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>The two rules with one line get one card wrong each. The two comparisons of the next section get none wrong. <a href="../#xor">Open the standalone lab</a></figcaption>
+          <figcaption>The rule “at least one” gets one card wrong, “both” gets three wrong. The two comparisons of the next section get none wrong. <a href="../#xor">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:xor}}
         <p>Fourteen tables out of sixteen seem a good result. With three levers the cards become eight, the tables 256, and a weighted sum produces 104 of them. With four levers it produces 1,882 out of 65,536, less than 3%. Anyone reading only the answers of the machine could tell apart fourteen settings of the knobs, which are worth log₂ 14, about 3.807 bits. An arbitrary table of four cards needs four (<a href="{{fonte:mackay}}">MacKay, §§ 40.2–40.3</a>).</p>
@@ -169,7 +169,7 @@
         {{nota:vettori}}
         {{figura:mappa}}
         <p>The initial rows were arbitrary, and “cucciolo” lay 0.361 from “gatto” and 0.400 from “cane”. After ten corrections the distances are 1.818 and 0.284. Nobody had told the machine that a puppy may be a dog. The two entries had to predict the same verb and received corrections in the same direction.</p>
-        <p>The director asked what was gained by it. Suppose that the register contains “cane” four times with “abbaia” and four with “corre”, runs, “gatto” four times with “miagola” and four with “salta”, jumps, and “cucciolo” only twice, always with “abbaia”. If every noun has its own scores, separate from those of the others, the verbs never read after “cucciolo” remain equal. With rows of two coordinates, after twenty-five corrections “corre” receives 34.5% on average and “salta” 6.5%. The dog has given credit to the puppy.</p>
+        <p>The director asked what was gained by it. Suppose that the register contains “cane” four times with “abbaia” and four with “corre”, runs, “gatto” four times with “miagola” and four with “salta”, jumps, and “cucciolo” only twice, always with “abbaia”. If every noun has its own scores, separate from those of the others and initially equal, the verbs never read after “cucciolo” remain equal. With rows of two coordinates, after twenty-five corrections “corre” receives 34.5% on average and “salta” 6.5%. The dog has given credit to the puppy.</p>
         {{figura:prestito}}
         <p>The credit has an expiry date. By continuing on the same eighteen pairs the machine learns that in the register the puppy barks and nothing else. After two hundred corrections “corre” is at 0.7%. As with the <a href="../apprendimento/#prova">curves that were too faithful</a>, it is the evenings kept aside that say when to stop.</p>
         <p>By now the machine read the last two words of every dispatch, with rows it had found by itself. One evening the keeper wrote “i cani del vicino in fondo alla strada”, the neighbour’s dogs at the end of the street, and the telegraph broke off. In the window there remained “alla” and “strada”. Of the subject, which would have decided the verb, no trace was left. Widening the window meant adding knobs for every further word. The director asked whether the machine could not keep a note instead while it read.</p>

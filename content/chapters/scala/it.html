@@ -40,7 +40,7 @@
       <section id="lettura">
         <h2>Quattromila parole</h2>
         <p>Nel giugno del 1946 Arthur Burks, Herman Goldstine e John von Neumann dovettero stabilire quanta memoria assegnare a una macchina calcolatrice che non esisteva ancora. Fecero il conto dei problemi che intendevano affidarle e giunsero a circa quattromila numeri di quaranta cifre binarie. Avrebbero voluto molto di più. Poiché una memoria grande e insieme rapida non si sapeva costruire, proposero di affiancare alla prima una seconda, più capace e più lenta, e una terza dietro a quella (<a href="{{fonte:burks1946}}">Burks, Goldstine, von Neumann, 1946</a>).</p>
-        <p>Quattromilanovantasei parole di quaranta cifre fanno 20.480 byte. Il <a href="../gpt/">lettore del faro</a>, che sa scrivere soltanto di cani e di gatti, ha 18.560 pesi. Con due byte per peso ne occupa 37.180, compresa una scala per ciascuna delle sue quindici tabelle, e in quella memoria non sarebbe entrato.</p>
+        <p>Quattromilanovantasei parole di quaranta cifre fanno 20.480 byte. Il <a href="../gpt/">lettore del faro</a>, che sa scrivere soltanto di cani e di gatti, ha 18.560 pesi. Riducendo a due i quattro byte di ciascun peso e riservandone altri quattro alla scala di ciascuna delle quindici tabelle, se ne contano ancora 37.180. In quella memoria non sarebbe entrato.</p>
         {{figura:quaranta}}
         <p>A Mneme il problema si presentò rovesciato. La macchina esisteva e il Consiglio ne voleva una assai più grande, capace di leggere tutti i registri dell’anello. Il contabile domandò quanti scaffali occorressero. Il capo officina gli rispose con due cifre, una per la macchina e una per ogni persona che l’avrebbe interrogata.</p>
         {{figura:memoria}}
@@ -63,7 +63,7 @@
       </section>
       <section id="posizione">
         <h2>Due lancette</h2>
-        <p>Restava il difetto scoperto alla fine del <a href="../gpt/#limiti">capitolo precedente</a>. La macchina aveva imparato a memoria i numeri dei posti e al settimo metteva un punto. Un orologiaio dell’officina propose di scrivere il posto con una lancetta. La query e la chiave di ogni parola ruotano di un angolo proporzionale al loro numero d’ordine, e il prodotto fra due frecce dipende soltanto dall’angolo che le separa.</p>
+        <p>Restava il difetto scoperto alla fine del <a href="../gpt/#limiti">capitolo precedente</a>. La macchina aveva imparato a memoria i numeri dei posti e al settimo metteva un punto. Un orologiaio dell’officina propose di scrivere il posto con una lancetta. La query e la chiave di ogni parola ruotano di un angolo proporzionale al loro numero d’ordine, e, a parità di lunghezze, il prodotto scalare fra due frecce dipende soltanto dall’angolo che le separa.</p>
         {{figura:lancette}}
         <p>Il metodo si chiama <strong>RoPE</strong>, da <i>rotary position embedding</i>, e fu pubblicato nel 2021 (<a href="{{fonte:arxiv2104_09864}}">Su e altri</a>). Con un passo di 30 gradi due frecce uguali, a tre posti di distanza, formano un angolo retto, ai posti 0 e 3 come ai posti 40 e 43. I modelli usano molte coppie di coordinate, ciascuna con la propria velocità. Una sola tornerebbe al punto di partenza dopo dodici posti.</p>
         {{trattazione:posizione}}
@@ -138,7 +138,7 @@
           {{confronto:quantizzazione}}
           <figcaption>Da quattro a due cifre per peso si risparmiano 208 byte e si spendono 0,418 bit in più per ogni token. Il lieve vantaggio a otto cifre riguarda soltanto queste quattro frasi.</figcaption>
         </figure>
-        <p>Il capo officina ripeté la prova arrotondando tutte e quindici le tabelle. A otto cifre il costo era quello di prima, 1,578 bit per token, e il lettore del faro occupava 18.620 byte. Sarebbe entrato nella memoria del 1946. A tre cifre costava 1,593, a due 2,511.</p>
+        <p>Il capo officina ripeté la prova arrotondando tutte e quindici le tabelle. A otto cifre il costo, arrotondato al millesimo, era quello di prima, 1,578 bit per token, e il lettore del faro occupava 18.620 byte. Sarebbe entrato nella memoria del 1946. A tre cifre costava 1,593, a due 2,511.</p>
         {{figura:precisioni}}
         <p>I due conti si misurano in bit, e il contabile fu tentato di sommarli. I bit di memoria si pagano una volta per ogni peso. Quelli di previsione si pagano a ogni parola letta o spedita. La spesa dipende da quanto la macchina lavorerà.</p>
         <p>La grande macchina fu costruita e lesse tutti i registri dell’anello. Sapeva continuare qualunque frase. Il primo giorno in cui la si mise a disposizione del pubblico, un visitatore le chiese a che ora aprisse la sala di lettura. Essa continuò la domanda con altre due domande, nello stile dei verbali del Consiglio.</p>

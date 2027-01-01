@@ -53,7 +53,7 @@
       </section>
       <section id="deposito">
         <h2>Le tre strisce del contabile</h2>
-        <p>Il contabile di Mneme aveva dedicato la vita ai totali. Una scheda per mese e per stazione gli era sempre parsa sufficiente, e su quel presupposto aveva fatto approvare la riduzione dei locali. La <a href="../inferenza/#fisher-rao">disposizione agli archivisti</a> gli imponeva ora di conservare le singole letture. Prima di chiedere indietro le scaffalature volle rendersi conto di quanto spazio occorresse, e si fece portare le strisce di tre lampade.</p>
+        <p>Il contabile di Mneme aveva dedicato la vita ai totali. Una scheda per mese e per stazione gli era sempre parsa sufficiente, e su quel presupposto aveva fatto approvare la riduzione dei locali. La <a href="../inferenza/#wald">disposizione agli archivisti</a> gli imponeva ora di conservare le singole letture. Prima di chiedere indietro le scaffalature volle rendersi conto di quanto spazio occorresse, e si fece portare le strisce di tre lampade.</p>
         <p>La grande ruota passava due volte al giorno sopra il porto. A ogni passaggio la vedetta puntava il cannocchiale sulle stazioni e segnava uno se la lampada era accesa, zero se era spenta. Ciascuna striscia copriva sei giorni e conteneva quindi dodici cifre. A Nereide-7 la lampada si accendeva con l’alta marea. Il mare saliva e scendeva una volta al giorno, sicché dei due passaggi quotidiani uno lo trovava basso e l’altro alto. A Helion-9 segnalava la paratoia aperta. La terza lampada era collegata al relè del banco di Vesper-3, dove gli apprendisti facevano le loro prove senza badare agli orari della ruota.</p>
         {{figura:marea}}
         <div class="sheet"><table>
@@ -79,14 +79,14 @@
           <tr><th scope="row">Due o più</th><td>0,036</td><td>32</td><td>1,157</td></tr>
         </tbody></table></div>
         <p>La somma dei prodotti, eseguita prima degli arrotondamenti, è di circa <strong>3,465 bit al mese</strong>, meno di due quinti della spesa precedente. L’entropia di trenta giorni indipendenti vale 2,424 bit e segna il limite inferiore. Le parole del nuovo codice hanno lunghezze assai diverse e si possono tuttavia scrivere di seguito, senza lasciare spazi. Nessuna di esse è infatti l’inizio di un’altra, sicché chi legge riconosce la fine di ogni parola appena la raggiunge. Un codice con questa proprietà si dice <strong>a prefisso</strong>.</p>
-        <p>Gran parte dell’eccedenza proviene proprio dai mesi sereni. La loro sorpresa è di 0,435 bit e per annunciarli occorre pur sempre una cifra. Finché a ogni mese spetta una parola separata, il conto si può chiudere soltanto su numeri interi. Il contabile provò a riunire i mesi in blocchi di due e di tre, e vide moltiplicarsi le voci della tabella. Per le lampade, della cui legge non sapeva nulla, una tabella non si poteva neppure cominciare.</p>
+        <p>Gran parte dell’eccedenza proviene proprio dai mesi sereni. La loro sorpresa è di 0,435 bit e per annunciarli occorre pur sempre una cifra. Finché a ogni mese spetta una parola separata, il conto si può chiudere soltanto su numeri interi. Il contabile provò a riunire i mesi in blocchi di due e di tre, e vide moltiplicarsi le voci della tabella. Per le lampade, poi, come avrebbe scelto le probabilità da scrivere in testa alle colonne?</p>
         {{trattazione:mesi}}
       </section>
       <section id="memoria">
         <h2>Il taccuino delle transizioni</h2>
         <p>Il guardiano del faro di Nereide-7, richiesto di un parere, rispose che la sua striscia si poteva dettare in quattro parole. Per le altre due non aveva suggerimenti. Occorreva un procedimento che scoprisse da sé la regolarità, quando ve ne fosse una, e che il destinatario potesse seguire passo per passo.</p>
         <p>Si leggano le cifre della prima striscia a coppie sovrapposte. A dodici letture corrispondono undici passaggi. Dopo uno zero si trova sempre un uno, sei volte su sei. Dopo un uno si trova sempre uno zero, cinque volte su cinque. L’ultima cifra non ha ancora un seguito. Come nello spoglio di Markov, basta tenere due conti separati, uno per ciascun simbolo precedente.</p>
-        <p>La vedetta e il contabile aprono dunque due taccuini ciascuno, in copie identiche. Sul primo si annota che cosa segue lo zero, sul secondo che cosa segue l’uno. Prima di ogni cifra si consulta il taccuino indicato da quella appena letta, se ne ricava una probabilità e soltanto dopo si registra il nuovo esito. Se la vedetta aggiornasse il conto prima di prevedere, si servirebbe di una notizia che al contabile non è ancora giunta.</p>
+        <p>La vedetta e il contabile aprono dunque due taccuini ciascuno, in copie identiche. Sul primo si annota che cosa segue lo zero, sul secondo che cosa segue l’uno. Per la prima cifra, che non ha precedenti, si assegna un mezzo a ciascun esito. Dalla seconda in poi si consulta il taccuino indicato dalla cifra appena letta, se ne ricava una probabilità e soltanto dopo si registra il nuovo esito. Se la vedetta aggiornasse il conto prima di prevedere, si servirebbe di una notizia che al contabile non è ancora giunta.</p>
         {{figura:taccuini}}
         <figure class="panel compare" data-demo="compressione">
           <div class="strip">Il taccuino delle transizioni</div>
@@ -101,7 +101,7 @@
         <p>All’inizio il segmento è tutto disponibile, da zero incluso a uno escluso. Lo si divide in due parti proporzionali alle probabilità del primo simbolo, a sinistra quella dello zero e a destra quella dell’uno. Letta la cifra, si conserva la parte che le corrisponde e la si divide di nuovo secondo la previsione successiva. Le strisce che i taccuini giudicano probabili terminano su un tratto ampio, per indicare il quale bastano poche cifre binarie. Il procedimento si chiama <strong>codifica aritmetica</strong>. La divisione successiva dell’intervallo era stata concepita da Peter Elias all’inizio degli anni Sessanta. Nel 1976 Jorma Rissanen e Richard Pasco indicarono il modo di eseguirla con numeri di lunghezza limitata.</p>
         {{figura:intervalli}}
         <div class="formula-box"><div class="eq"><button type="button" data-term="Costo ideale della striscia in bit secondo il modello concordato.">L</button> = <button type="button" data-term="Trasforma il prodotto delle previsioni nella somma dei loro costi.">−log₂</button> <button type="button" data-term="Probabilità assegnata a tutte le cifre nell’ordine osservato. È l’ampiezza del tratto finale.">Q(x₁,…,xₙ)</button></div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
-        <p>Una cifra prevista con probabilità del 90% lascia intatti nove decimi del tratto e costa 0,152 bit. Se arriva invece l’altra, ne rimane un decimo e il costo è di 3,322 bit. Per compensare una sola previsione sbagliata con quella sicurezza occorrono quasi ventidue previsioni esatte.</p>
+        <p>Una cifra prevista con probabilità del 90% lascia intatti nove decimi del tratto e costa 0,152 bit. Se arriva invece l’altra, ne rimane un decimo e il costo è di 3,322 bit. Un solo errore commesso con quella sicurezza costa dunque quanto quasi ventidue previsioni esatte.</p>
         {{trattazione:intervallo}}
       </section>
       <section id="laboratorio">
@@ -121,9 +121,9 @@
           <tr><th scope="row">Helion-9 · A blocchi</th><td>8,977 bit</td><td>10</td></tr>
           <tr><th scope="row">Vesper-3 · Mescolata</th><td>14,036 bit</td><td>15</td></tr>
         </tbody></table></div>
-        <p>La striscia di Vesper-3 era uscita dal codificatore più lunga di come vi era entrata. I taccuini avevano cercato una regola nelle prove degli apprendisti e a ogni passo l’avevano vista smentita. Il contabile, che non amava le sorprese, stabilì di premettere a ogni striscia una cifra. Lo zero avrebbe annunciato una striscia trascritta in chiaro, l’uno una striscia codificata. Le tre lunghezze divennero 8, 11 e 13. Il totale rimase di trentadue cifre, contro le trentasei originarie, e nessuna striscia poteva ormai superare di più di una cifra la propria trascrizione.</p>
+        <p>La striscia di Vesper-3 era uscita dal codificatore più lunga di come vi era entrata. I taccuini avevano cercato una regola nelle prove degli apprendisti e più volte l’avevano vista smentita. Il contabile, che non amava le sorprese, stabilì di premettere a ogni striscia una cifra. Lo zero avrebbe annunciato una striscia trascritta in chiaro, l’uno una striscia codificata. Le tre lunghezze divennero 8, 11 e 13. Il totale rimase di trentadue cifre, contro le trentasei originarie, e nessuna striscia poteva ormai superare di più di una cifra la propria trascrizione.</p>
         {{figura:incastro}}
-        <p>Ripartendo i 6,392 bit di Nereide-7 fra le dodici letture si trovano circa <strong>0,533 bit per lettura</strong>. Contando le cifre effettivamente spedite si ottengono 7/12, circa 0,583. Il primo numero giudica le previsioni su questa striscia, il secondo comprende l’arrotondamento necessario per chiudere il codice. Su una successione lunga i due valori si avvicinano. La medesima media delle sorprese servirà a misurare il <a href="../testo/#costo">costo di una frase</a>, quando al posto dei due taccuini vi sarà un modello del linguaggio.</p>
+        <p>Ripartendo i 6,392 bit di Nereide-7 fra le dodici letture si trovano circa <strong>0,533 bit per lettura</strong>. Il codice aritmetico richiede 7/12 di cifra per lettura, circa 0,583, prima dell’aggiunta della cifra di servizio. Il primo numero giudica le previsioni su questa striscia, il secondo comprende l’arrotondamento necessario per chiudere il codice. Su una successione lunga i due valori si avvicinano. La medesima media delle sorprese servirà a misurare il <a href="../testo/#costo">costo di una frase</a>, quando al posto dei due taccuini vi sarà un modello del linguaggio.</p>
       </section>
       <section id="conto">
         <h2>Il prezzo di un taccuino vuoto</h2>
@@ -134,9 +134,9 @@
         <div class="eq">½ · 1/7 · 1/6 = 1/84 &nbsp; ⇒ &nbsp; log₂ 84 ≈ 6,392 bit<br>½ · 1/140 · 1/60 = 1/16.800 &nbsp; ⇒ &nbsp; log₂ 16.800 ≈ 14,036 bit</div>
         <p>Per leggere il risultato conviene scomporre il logaritmo in due addendi.</p>
         <div class="eq">log₂ (n + 1) + log₂ { n! / [k! (n − k)!] }</div>
-        <p>Il primo è il costo di comunicare quale fra gli <i>n + 1</i> valori possibili di <i>k</i> si sia verificato, quando siano tutti ugualmente probabili. Il secondo individua la posizione degli uni una volta che se ne conosca il numero, come log₂ Ω individuava la fotografia dei magneti dopo la lettura del quadrante. Una striscia regolare annulla il secondo termine e paga per intero il primo. Le sei cifre mancanti erano il prezzo della regola, che i taccuini avevano dovuto imparare durante la trasmissione.</p>
+        <p>Il primo è il costo di comunicare quale fra gli <i>n + 1</i> valori possibili di <i>k</i> si sia verificato, quando siano tutti ugualmente probabili. Il secondo individua la posizione degli uni una volta che se ne conosca il numero, come log₂ Ω individuava la fotografia dei magneti dopo la lettura del quadrante. Nella striscia alternata ciascun taccuino contiene un solo genere di esito. Il secondo termine si annulla per entrambi. Delle sei cifre che il contabile chiedeva di giustificare, 5,392 bit servivano dunque a imparare la regola e i restanti 0,608 a chiudere il codice.</p>
         {{figura:conto}}
-        <p>Quel prezzo si versa quasi per intero all’inizio. Se la marea di Nereide-7 si mantiene regolare per 720 letture, corrispondenti a 360 giorni, il costo complessivo dell’alternanza sale appena a log₂(2 · 361 · 360) ≈ 17,988 bit, ossia 0,025 bit per lettura. Alla dodicesima lettura la spesa media era ventuno volte maggiore.</p>
+        <p>Le prime letture sono le più care. Se la marea di Nereide-7 si mantiene regolare per 720 letture, corrispondenti a 360 giorni, il costo complessivo dell’alternanza sale appena a log₂(2 · 361 · 360) ≈ 17,988 bit, ossia 0,025 bit per lettura. Alla dodicesima lettura la spesa media era ventuno volte maggiore.</p>
         {{trattazione:conto}}
       </section>
       <section id="regola">
@@ -163,8 +163,8 @@
         <p>Un solo quadro permette di confrontare due descrizioni. Per giudicare due previsioni occorrono quadri che non siano serviti a costruirle. Quando poi la stessa regola serve per molti mesi, il suo costo si versa una volta sola e si ripartisce fra tutti. Nella macchina del <a href="../informazione/#macchina">primo capitolo</a> avevamo visto il costo sul diario diminuire mentre cresceva quello atteso su nuove giornate. Qui il medesimo pericolo si presenta sotto forma di una trascrizione troppo fedele.</p>
         {{trattazione:prova}}
         <h3>Una cifra scambiata</h3>
-        <p>Prima della chiusura dell’anno tutte le letture avevano trovato posto nei locali ridotti, e il contabile ne diede notizia al Consiglio con una certa solennità. Pochi giorni dopo gli fu riportata una striscia di Nereide-7 nella quale la marea sembrava essersi fermata. Il codice spedito dal faro era 0101001. Sulla scheda si leggeva 0001001.</p>
-        <p>Lungo la linea si era alterata la seconda cifra. Decodificata secondo le regole, la scheda dava 000000100010, con otto letture errate su dodici. In una striscia trasmessa in chiaro lo stesso disturbo avrebbe guastato una sola lettura, e chiunque conoscesse la marea se ne sarebbe accorto. Il contabile aveva eliminato con tanta cura le ripetizioni da privarsi anche di quelle che gli avrebbero permesso di riconoscere l’errore. Quante convenga restituirne, e in quale forma, è il problema del <a href="../comunicazione/">prossimo capitolo</a>.</p>
+        <p>Prima della chiusura dell’anno tutte le letture avevano trovato posto nei locali ridotti, e il contabile ne diede notizia al Consiglio con una certa solennità. Pochi giorni dopo gli fu riportata una striscia di Nereide-7 nella quale la marea sembrava essersi fermata. La cifra di servizio era intatta. Per le sette cifre successive il faro aveva trasmesso 0101001 e sulla scheda si leggeva 0001001.</p>
+        <p>Lungo la linea si era alterata la seconda cifra del codice aritmetico. Decodificata secondo le regole, la scheda dava 000000100010, con otto letture errate su dodici. In una striscia trasmessa in chiaro lo stesso disturbo avrebbe guastato una sola lettura, e chiunque conoscesse la marea se ne sarebbe accorto. Il contabile aveva eliminato con tanta cura le ripetizioni da privarsi anche di quelle che gli avrebbero permesso di riconoscere l’errore. Quante convenga restituirne, e in quale forma, è il problema del <a href="../comunicazione/">prossimo capitolo</a>.</p>
       </section>
       {{teoria}}
       <section id="verifica">
@@ -181,7 +181,7 @@
           <p>Un codice comprende le parole 0, 10 e 11. Se ne può aggiungere una quarta conservando la proprietà di prefisso?</p>
           <div class="tools js"><button>Sì, 01</button><button>Sì, 110</button><button data-ok>No, nessuna</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Soluzione ragionata</summary><p>Le tre parole occupano ½ + ¼ + ¼ = 1. Ogni altra successione comincia con una di esse. La parola 01 comincia con 0, la parola 110 con 11. Nel codice dei <a href="#mesi">mesi</a> gli stessi inizi sono seguiti da altre cifre in numero prestabilito.</p></details>
+          <details><summary>Soluzione ragionata</summary><p>Le tre parole occupano ½ + ¼ + ¼ = 1. Ogni altra parola sarebbe l’inizio di una delle tre o comincerebbe con una di esse. La parola 01 comincia con 0, la parola 110 con 11. Nel codice dei <a href="#mesi">mesi</a> gli stessi inizi sono seguiti da altre cifre in numero prestabilito.</p></details>
         </div>
         <div class="quiz" data-hint="Conta anche la cifra del metodo e il gruppo di chiusura.">
           <h3>III. Tre strumenti fermi</h3>
@@ -203,8 +203,8 @@
         <h2>Un problema e le fonti</h2>
         <div class="bridge">
           <h3>Il codice di Helion-9 al porto</h3>
-          <p>A Nereide-7 piove un giorno su due. L’ufficio del porto adotta per i propri mesi di trenta giorni il codice preparato per Helion-9. Calcolare la spesa media e confrontarla con l’entropia del mese.</p>
-          <details><summary>Confronta il ragionamento</summary><p>Tutti i registri del mese hanno probabilità 2<sup>−30</sup>. Uno solo è sereno e trenta contengono una sola pioggia. Quasi tutti gli altri richiedono 32 cifre, sicché la media differisce da 32 per meno di un milionesimo. L’entropia vale 30 bit. L’eccedenza di circa due bit al mese è il prezzo di un codice adatto a un altro clima. La semplice trascrizione, senza cifre iniziali, raggiungerebbe il limite.</p></details>
+          <p>A Nereide-7 la probabilità di pioggia è un mezzo e le giornate sono indipendenti. L’ufficio del porto adotta per i propri mesi di trenta giorni il codice preparato per Helion-9. Calcolare la spesa media e confrontarla con l’entropia del mese.</p>
+          <details><summary>Confronta il ragionamento</summary><p>Tutti i registri del mese hanno probabilità 2<sup>−30</sup>. Uno solo è sereno e trenta contengono una sola pioggia. Tutti gli altri richiedono 32 cifre. Sul mese sereno se ne risparmiano 31 e su ciascun mese con una pioggia 25. La media è quindi 32 − (31 + 30 × 25)/2<sup>30</sup>, meno di un milionesimo sotto 32. L’entropia vale 30 bit. L’eccedenza di circa due bit al mese è il prezzo di un codice adatto a un altro clima. La semplice trascrizione, senza cifre iniziali, raggiungerebbe il limite.</p></details>
           <p><a href="../glossario/#incrociata">Termine nel glossario</a> · <a href="../visione/#autoencoder">Compressione con perdita</a></p>
         </div>
         <h3>Note storiche e letture</h3>

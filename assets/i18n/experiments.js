@@ -4,8 +4,8 @@ export const copy = {
   threshold: localize(' · soglia ', ' · threshold '),
   draw: localize('Estrazione ', 'Draw '),
   drawANumberBetween0And: localize(
-    '. Estrai un numero fra 0 e 1. Se è inferiore alla probabilità di 0 scrivi 0, altrimenti 1.',
-    '. Draw a number between 0 and 1. If it is below the probability of 0 write 0, otherwise 1.',
+    '. Estrai uniformemente un numero fra 0 e 1. Se è inferiore alla probabilità di 0 scrivi 0, altrimenti 1.',
+    '. Draw a number uniformly between 0 and 1. If it is below the probability of 0 write 0, otherwise 1.',
   ),
   theProbabilityOfZeroIs: localize('La probabilità di 0 è ', 'The probability of 0 is '),
   isFollowedBy: localize(' si scrive ', ' write '),
@@ -29,16 +29,16 @@ export const copy = {
   ),
   updateBothWeightsWithStep0: localize(
     'Correggi entrambi i pesi con tasso 0,8. La nuova probabilità di giorno è ',
-    'Correct both weights with rate 0.8. The new probability of day is ',
+    'Adjust both weights at a learning rate of 0.8. The new probability of daylight is ',
   ),
   adjustAndTryAgain: localize('Correggi e riprova', 'Adjust and try again'),
-  gradientOfW: localize('Gradiente di w = ', 'Gradient of w = '),
+  gradientOfW: localize('∂L/∂w = ', '∂L/∂w = '),
   theSignalGoesBackThroughV: localize(
     'Il segnale torna indietro attraverso v e la sigmoide intermedia. Moltiplicalo per v, per h(1 − h) e per x.',
     'The signal goes back through v and the intermediate sigmoid. Multiply it by v, by h(1 − h) and by x.',
   ),
   backToTheFirstWeight: localize('Torna al primo peso', 'Back to the first weight'),
-  gradientOfV: localize('Gradiente di v = ', 'Gradient of v = '),
+  gradientOfV: localize('∂L/∂v = ', '∂L/∂v = '),
   theDerivativeOfTheLossWith: localize(
     'La derivata della perdita rispetto al secondo prodotto è (q − 1)/ln 2. Moltiplicala per h.',
     'The derivative of the loss with respect to the second product is (q − 1)/ln 2. Multiply it by h.',
@@ -71,7 +71,7 @@ export const copy = {
     'The exceptions have moved to the other end. Before sending corrections, compare the predictions with the new block.',
   ),
   testBothPredictions: localize('Prova entrambe le previsioni', 'Test both predictions'),
-  theLookupTableIsShorter: localize('La memoria è più corta', 'The lookup table is shorter'),
+  theLookupTableIsShorter: localize('La memoria è più corta', 'The memory is shorter'),
   theRuleIsShorter: localize('La regola è più corta', 'The rule is shorter'),
   sameCost: localize('Stesso costo', 'Same cost'),
   value13Bits: localize('13 bit', '13 bits'),
@@ -100,18 +100,18 @@ export const copy = {
   inSunshine: localize(' · all’asciutto ', ' · in dry weather '),
   inRain: localize('Con pioggia ', 'In rain '),
   calculateTheProbabilityOfTheSignal: localize(
-    'Calcola la probabilità del segnale considerando sia la presenza sia l’assenza dell’ombrello, con pioggia e con sole.',
-    'For each weather condition, add the probabilities of a signal with and without an umbrella.',
+    'Calcola la probabilità del segnale considerando sia la presenza sia l’assenza dell’ombrello, sotto la pioggia e all’asciutto.',
+    'For each weather condition, weight the two signal probabilities by the chances of seeing an umbrella and of seeing none, then add.',
   ),
   sumTheTwoPossibilities: localize('Somma le due possibilità', 'Sum the two possibilities'),
   symmetricError: localize('Errore simmetrico = ', 'Symmetric error = '),
-  ofCases: localize(' dei casi.', ' of cases.'),
+  ofCases: localize('.', ' of cases.'),
   ofCasesWithoutAnUmbrellaIt: localize(
-    ' dei casi. Senza ombrello lo fa nel ',
+    ', senza ombrello vale ',
     ' of cases. Without an umbrella it says yes in ',
   ),
   withAnUmbrellaTheCameraSays: localize(
-    'Con un ombrello la telecamera segnala sì nel ',
+    'Con un ombrello la probabilità di un sì vale ',
     'With an umbrella the camera says yes in ',
   ),
   observeAPositiveSignal: localize('Osserva un segnale positivo', 'Observe a positive signal'),
@@ -193,8 +193,8 @@ export const copy = {
     'The two distributions almost coincide.',
   ),
   theGoldPartIsTheInevitable: localize(
-    'La parte verde è l’incertezza delle dieci schede. La parte azzurra è il costo aggiunto dalla previsione. ',
-    'The green part is the uncertainty of the ten cards. The blue part is the cost added by the prediction. ',
+    'La parte verde è l’incertezza media per scheda. La parte azzurra è il costo aggiunto dalla previsione. ',
+    'The green part is the average uncertainty per card. The blue part is the cost added by the prediction. ',
   ),
   theInitialPrediction: localize('La previsione iniziale', 'The initial prediction'),
   updates: localize(' aggiornamenti', ' updates'),
@@ -228,8 +228,8 @@ export const copy = {
   computeTheLoss: localize('Calcola la perdita', 'Compute the loss'),
   residual: localize('Scarto = ', 'Residual = '),
   theVerticalSegmentSeparatesThePrediction: localize(
-    'Il segmento verticale separa la previsione dal conteggio. Un valore negativo indica una sottostima.',
-    'The vertical segment separates the prediction from the count. A negative value means that the prediction was too low.',
+    'Il segmento verticale separa la previsione dal conteggio. Se la previsione meno il conteggio è negativa, la regola ha previsto troppo poco.',
+    'The vertical segment separates the prediction from the count. If the prediction minus the count is negative, the rule predicted too little.',
   ),
   compareWithTheCount: localize('Confronta con il conteggio', 'Compare with the count'),
   multiplyTheForceBy: localize(
@@ -243,7 +243,7 @@ export const copy = {
   ),
   theAlteredDigitsAre: localize(
     ' le cifre alterate su cento sono ',
-    ' the altered digits per hundred number ',
+    ', the number of altered digits per hundred is ',
   ),
   forWind: localize('Con vento di forza ', 'With wind of force '),
   readTheMeasurement: localize('Leggi la misura', 'Read the measurement'),
@@ -287,7 +287,7 @@ export const copy = {
     'The door is correctly identified as open.',
   ),
   takeAMajorityVote: localize('Vota a maggioranza', 'Take a majority vote'),
-  received: localize('Ricevuto  ', 'Received  '),
+  received: localize('Ricevuto ', 'Received '),
   eachCorruptedCopyFlipsTheOther: localize(
     'Le copie disturbate si capovolgono. Quelle arrivate intatte conservano il valore 1.',
     'Each corrupted copy flips. The other copies keep their original value.',
@@ -388,8 +388,8 @@ export const copy = {
     'Each drawer has probability 1/8',
   ),
   theKeyIsInOneOf: localize(
-    'La chiave è in uno solo degli otto cassetti. Una risposta sì vale 1 e una risposta no vale 0.',
-    'The key is in one of the eight drawers. A yes answer is worth 1 and a no answer is worth 0.',
+    'La chiave è in uno solo degli otto cassetti. Scriviamo 1 per «sì» e 0 per «no». Entrambe le risposte valgono un bit.',
+    'The key is in one of the eight drawers. Write 1 for “yes” and 0 for “no”. Either answer is worth one bit.',
   ),
   startWithEightPossibilities: localize(
     'Parti da otto possibilità',

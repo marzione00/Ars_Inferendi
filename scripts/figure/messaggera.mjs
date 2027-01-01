@@ -751,8 +751,8 @@ export const journeys = {
   ),
   regimi: figure(
     t(
-      'La sorpresa media è 1,596 bit con la stufa spenta, 0,754 se si accende quattro volte su sette, 0,544 se si accende sempre.',
-      'The mean surprise is 1.596 bits with the stove unlit, 0.754 if it is lit four times in seven, 0.544 if it is always lit.',
+      'La sorpresa media è 1,596 bit con la stufa spenta, 0,754 se la si accende una volta su due e l’aria si asciuga in quattro notti umide su sette, 0,544 se si accende sempre.',
+      'The mean surprise is 1.596 bits with the stove unlit, 0.754 if it is lit half the time and the air dries on four damp nights out of seven, 0.544 if it is always lit.',
     ),
     t(
       'La sorpresa media di una mattina nei tre casi, in bit. Quando la previsione è vera resta la sola entropia.',

@@ -23,7 +23,7 @@ export const copy = {
     'Which belief costs least once the lamp has been seen?',
   ),
   credenzaInstructions: localize(
-    'Porta la probabilità da 50% a 75%, poi a 100%.',
+    'Porta la probabilità dal 50% al 75%, poi al 100%.',
     'Bring the probability from 50% to 75%, then to 100%.',
   ),
   credenzaMath: localize(
@@ -44,8 +44,8 @@ export const copy = {
   ),
   readTheLamp: localize('Leggi la lampada', 'Read the lamp'),
   readTheLampBody: localize(
-    'La lampada si accende un giorno su due, e la sorpresa vale un bit. La regola di Bayes porta l’umido a tre quarti.',
-    'The lamp lights one day in two, and the surprise is worth one bit. The rule of Bayes brings damp to three quarters.',
+    'La lampada si accende un giorno su due, e la sorpresa vale un bit. La regola di Bayes porta la probabilità dell’umido a tre quarti.',
+    'The lamp lights one day in two, and the surprise is worth one bit. Bayes’s rule raises the probability of damp to three quarters.',
   ),
   afterBayes: localize('Probabilità secondo Bayes', 'Probability according to Bayes'),
   surpriseOneBit: localize('P(accesa) = 1/2 · sorpresa 1 bit', 'P(lit) = 1/2 · surprise 1 bit'),
@@ -58,8 +58,8 @@ export const copy = {
   distanceIs: localize('Distanza ', 'Distance '),
   addTheTwoCosts: localize('Somma i due costi', 'Add the two costs'),
   addTheTwoCostsBody: localize(
-    'Cambiando credenza si muove la distanza. La sorpresa resta un bit.',
-    'A change of belief moves the distance. The surprise stays at one bit.',
+    'Cambiando credenza cambia la distanza. La sorpresa resta un bit.',
+    'A change of belief changes the distance. The surprise stays at one bit.',
   ),
   costsInBits: localize('Costi in bit', 'Costs in bits'),
   changeTheObservation: localize('Cambia l’osservazione', 'Change the observation'),
@@ -83,7 +83,7 @@ export const copy = {
     'What does the notebook know of the air beyond the reading?',
   ),
   pareteInstructions: localize(
-    'Porta l’errore da 10% a 0%, poi a 50%.',
+    'Porta l’errore dal 10% allo 0%, poi al 50%.',
     'Bring the error from 10% to 0%, then to 50%.',
   ),
   pareteMath: localize(
@@ -97,7 +97,7 @@ export const copy = {
   pareteMiddle: localize('0,320', '0.320'),
   pareteExplanation: localize(
     'Il quaderno dipende soltanto dalla lettura. Tenendola ferma resta il caso della trascrizione, che dell’aria ignora tutto.',
-    'The notebook depends on the reading alone. When this is held still the chance of the transcription is left, which knows nothing of the air.',
+    'The notebook depends on the reading alone. For a given reading the only uncertainty is the copying error, which is independent of the air.',
   ),
   readTheHygrometer: localize('Leggi l’igrometro', 'Read the hygrometer'),
   readTheHygrometerBody: localize(
@@ -114,7 +114,7 @@ export const copy = {
   holdTheReading: localize('Tieni ferma la lettura', 'Hold the reading still'),
   holdTheReadingBody: localize(
     'Si guardano le sole mattine con lettura «umido». La probabilità di scrivere «umido» è la stessa con le due arie.',
-    'Only the mornings with the reading “damp” are looked at. The probability of writing “damp” is the same with either air.',
+    'Look only at mornings when the reading is “damp”. The probability of writing “damp” is the same whether the air is damp or dry.',
   ),
   writesDamp: localize('Scrive «umido» dopo «umido»', 'Writes “damp” after “damp”'),
   dampAir: localize('Aria umida', 'Damp air'),
@@ -130,20 +130,20 @@ export const copy = {
   omeostasiTitle: localize('La stufa e le settimane', 'The stove and the weeks'),
   omeostasiControl: localize('Stufa', 'Stove'),
   stoveChoices: localize(
-    ['Spenta', 'Accesa 4 volte su 7', 'Accesa sempre'],
-    ['Unlit', 'Lit 4 times in 7', 'Always lit'],
+    ['Spenta', 'Accesa una volta su due', 'Accesa sempre'],
+    ['Unlit', 'Lit half the time', 'Always lit'],
   ),
   omeostasiIntro: localize(
-    'L’umidità entra una notte su sette. La stufa decide quanto in fretta se ne vada.',
-    'The damp comes in one night in seven. The stove decides how quickly it leaves.',
+    'Se la stanza è asciutta, l’umidità entra una notte su sette. La stufa si usa nelle mattine umide.',
+    'If the room is dry, damp enters one night in seven. The stove is used on damp mornings.',
   ),
   omeostasiQuestion: localize(
     'Quanto costa in media una mattina?',
     'What does a morning cost on average?',
   ),
   omeostasiInstructions: localize(
-    'Confronta la stufa spenta con quella sempre accesa.',
-    'Compare the stove unlit with the stove always lit.',
+    'Confronta le tre regole. Accendendo la stufa una mattina umida su due la stanza si asciuga con probabilità 1/2 + (1/2)(1/7) = 4/7.',
+    'Compare the three rules. Lighting the stove on half the damp mornings gives a probability of drying of 1/2 + (1/2)(1/7) = 4/7.',
   ),
   omeostasiMath: localize(
     'Si parte da una stanza asciutta. La previsione della guardiana è 7/8 per «asciutto» e 1/8 per «umido».',
@@ -163,8 +163,8 @@ export const copy = {
   ),
   nightlyChanges: localize('Da una mattina alla successiva', 'From one morning to the next'),
   nightlyChangesBody: localize(
-    'La prima barra è l’umidità che entra, la seconda quella scacciata. Soltanto la seconda dipende dalla stufa.',
-    'The first bar is the damp that comes in, the second that driven out. Only the second depends on the stove.',
+    'La prima barra dà la probabilità di passare dall’asciutto all’umido, la seconda quella del passaggio inverso. Soltanto la seconda dipende dalla stufa.',
+    'The first bar gives the probability of going from dry to damp, the second that of the reverse change. Only the second depends on the stove.',
   ),
   becomesDamp: localize('Si inumidisce', 'Gets damp'),
   becomesDry: localize('Si asciuga', 'Dries'),
@@ -196,16 +196,16 @@ export const copy = {
     'When is it better to go to the register first?',
   ),
   indizioInstructions: localize(
-    'Aumenta la fiducia da 50% a 100% e fermati a 75%.',
-    'Raise the confidence from 50% to 100% and stop at 75%.',
+    'Porta la fiducia dal 50% al 75%, poi al 100%.',
+    'Raise confidence from 50% to 75%, then to 100%.',
   ),
   indizioMath: localize(
     'Una pagina copiata vale 3 bit, una tappa perduta −3, la casa del custode zero. H è l’entropia di una scelta fra due.',
     'A copied page is worth 3 bits, a lost stage −3, the custodian’s house zero. H is the entropy of a choice between two.',
   ),
   indizioPrompt: localize(
-    'Con fiducia 70% quale prima tappa conviene?',
-    'With confidence 70%, which first stage is better?',
+    'Con una fiducia del 70% quale prima tappa conviene?',
+    'At 70% confidence, which first stage is better?',
   ),
   indizioAnswers: localize(['Levante', 'Registro', 'Ponente'], ['East', 'Register', 'West']),
   indizioExplanation: localize(
@@ -227,8 +227,8 @@ export const copy = {
   meanPreference: localize('Preferenza media in bit', 'Mean preference in bits'),
   addTheTwo: localize('Somma le due parti', 'Add the two parts'),
   addTheTwoBody: localize(
-    'La barra più lunga indica la prima tappa. Togliendo a tutte l’informazione l’ordine non cambia.',
-    'The longest bar indicates the first stage. When the information is taken from them all the order does not change.',
+    'Confronta i valori delle tre prime tappe. Sottraendo a tutte l’informazione, l’ordine non cambia.',
+    'Compare the values of the three possible first stages. Subtracting the information from all three leaves the order unchanged.',
   ),
   informationAndPreference: localize('Informazione più preferenza', 'Information plus preference'),
   firstStage: localize('Prima tappa · ', 'First stage · '),
@@ -249,8 +249,8 @@ export const copy = {
     'Bring the value of a page from 3 to 5 bits.',
   ),
   almanaccoMath: localize(
-    'L’almanacco indica una data fra trenta, log₂ 30 ≈ 4,907 bit. Al termine della prima tappa resta tempo per un deposito solo.',
-    'The almanac gives one date out of thirty, log₂ 30 ≈ 4.907 bits. At the end of the first stage there is time for one depot only.',
+    'L’almanacco indica una data fra trenta equiprobabili, log₂ 30 ≈ 4,907 bit. Al termine della prima tappa resta tempo per un deposito solo.',
+    'The almanac gives one of thirty equally likely dates, log₂ 30 ≈ 4.907 bits. At the end of the first stage there is time for one depot only.',
   ),
   almanaccoPrompt: localize(
     'Un dado equo ha 2,585 bit di entropia. Quanti ne insegna sul nastro e sulla data?',
@@ -286,8 +286,8 @@ export const copy = {
   ),
   theOtherOne: localize('L’altra messaggera', 'The other messenger'),
   theOtherOneBody: localize(
-    'Conta soltanto le pagine attese, e passa dal registro qualunque sia il loro valore.',
-    'She counts only the pages expected, and goes to the register whatever their value.',
+    'Conta soltanto la preferenza media e passa dal registro qualunque sia il valore di una pagina.',
+    'She counts only the mean preference and goes to the register whatever a page is worth.',
   ),
   curiousShort: localize('Curiosa', 'Curious'),
   otherShort: localize('Altra', 'Other'),
@@ -297,7 +297,7 @@ export const copy = {
   abitudineTitle: localize('Il conto delle mattine', 'The count of the mornings'),
   abitudineControl: localize(
     'Mattine uguali prima del cambiamento',
-    'Equal mornings before the change',
+    'Mornings in the east before the change',
   ),
   abitudineIntro: localize(
     'La messaggera conta dove ha trovato i nastri e smette di leggere il registro quando la fiducia supera tre quarti.',
@@ -309,7 +309,7 @@ export const copy = {
   ),
   abitudineInstructions: localize(
     'Confronta 16, 32 e 48 mattine uguali.',
-    'Compare 16, 32 and 48 equal mornings.',
+    'Compare runs of 16, 32 and 48 mornings in the east.',
   ),
   abitudineMath: localize(
     'Si parte da 8 nastri immaginati per parte. A tre quarti esatti la messaggera consulta ancora il registro.',
@@ -317,7 +317,7 @@ export const copy = {
   ),
   abitudinePrompt: localize(
     'Dopo 40 mattine uguali quanti viaggi a vuoto seguono il cambiamento?',
-    'After 40 equal mornings how many wasted journeys follow the change?',
+    'After 40 mornings in the east, how many wasted journeys follow the change?',
   ),
   abitudineExplanation: localize(
     'Il conto è 48 a 8. Occorre che 48 sia al più tre quarti del totale, e il totale deve salire da 56 a 64.',
@@ -338,8 +338,8 @@ export const copy = {
   goesStraight: localize(' · va dritta a levante', ' · goes straight east'),
   tapesMove: localize('I nastri si spostano', 'The tapes move'),
   tapesMoveBody: localize(
-    'Da oggi sono tutti a ponente. La messaggera insiste finché la fiducia non ridiscende a tre quarti.',
-    'From today they are all to the west. The messenger persists until her confidence comes back down to three quarters.',
+    'Da oggi sono tutti a ponente. La messaggera insiste col levante soltanto finché la fiducia supera i tre quarti.',
+    'From today they are all to the west. The messenger persists with the east only while her confidence exceeds three quarters.',
   ),
   wastedJourneys: localize('Viaggi a vuoto ', 'Wasted journeys '),
   followTheConfidence: localize('Segui la fiducia', 'Follow the confidence'),

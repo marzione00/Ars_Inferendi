@@ -512,8 +512,8 @@ export const knobs = {
       'With scores 0, 0, 0 the probabilities are three equal thirds. With ln 2, 0, 0 they become 2/4, 1/4 and 1/4.',
     ),
     t(
-      'Dai punteggi alle probabilità. Alzando il solo punteggio di «abbaia» diminuiscono anche le altre due quote, perché il totale rimane uno.',
-      'From scores to probabilities. Raising only the score of “abbaia” also reduces the other two shares, since the total remains one.',
+      'Dai punteggi alle probabilità. Alzando il solo punteggio di «abbaia» diminuiscono le altre due probabilità, perché il totale rimane uno.',
+      'From scores to probabilities. Raising only the score of “abbaia” reduces the other two probabilities, since the total remains one.',
     ),
     verbs,
   ),

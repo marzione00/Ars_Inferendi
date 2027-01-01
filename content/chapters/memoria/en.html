@@ -58,7 +58,7 @@
         <h2>A note that is rewritten</h2>
         <p>The panel recalled what it had been taught. The dispatch called for a memory that would form during the reading. The workshop took the machine with the knobs and brought its output back to the input. At every word the middle stage received the new word and the value it had itself produced at the word before. A network made in this way is called recurrent, or <strong>RNN</strong>, and the note it carries is called the <strong>hidden state</strong>. A summary of this kind had already been kept by the keeper of <a href="../catena/#avanti">Vesper-3</a> and by whoever followed the <a href="../rotta/#navetta">shuttle</a>. There the meaning of every number had been decided beforehand, here it is settled by the training.</p>
         {{figura:appunto}}
-        <p>In the simplest case the note is a single number, <i>h</i>. It is +1 after “cani”, dogs, and −1 after “cane”, dog. Let the words that follow be indifferent for the moment, that is, let them bring a zero input. The machine multiplies the note by 0.8 and passes it through the hyperbolic tangent, an S-shaped curve that keeps the result between −1 and 1.</p>
+        <p>In the simplest case the note is a single number, <i>h</i>. It starts at +1 after “cani”, dogs, and −1 after “cane”, dog. Let the words that follow be indifferent for the moment, that is, let them bring a zero input. The machine multiplies the note by 0.8 and passes it through the hyperbolic tangent, an S-shaped curve that keeps the result between −1 and 1.</p>
         <div class="formula-box"><div class="eq"><button type="button" data-term="The note after word t.">hₜ</button> = tanh ( <button type="button" data-term="How much arrives from the previous note.">0.8 hₜ₋₁</button> + <button type="button" data-term="Signal of the new word. It is zero for indifferent words.">xₜ</button> )</div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
         {{trattazione:laboratorio}}
         <p class="prompt">Before starting, decide whether a positive note can become negative by reading only indifferent words. Then lengthen the sentence and compare the three curves.</p>
@@ -68,9 +68,9 @@
           <figcaption>After four words the note is 0.288 and the plural costs 0.507 bits. After twelve it is 0.046 and the cost is 0.904. <a href="../#rnn">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:rnn}}
-        <p>Exact arithmetic is a luxury that instruments do not have. The clerk supposed that at every copying a random disturbance of size 0.2 was added, and asked how many bits about the subject remained in the note. After four words half a bit is left, after eight a twentieth. Every word is a <a href="../comunicazione/#capacita">noisy channel</a>, and the note passes through them all in a row.</p>
+        <p>Exact arithmetic is a luxury that instruments do not have. The clerk supposed that each time the note was copied, an independent Gaussian disturbance with mean zero and standard deviation 0.2 was added before applying the hyperbolic tangent, and asked how many bits about the subject remained in the note. After four words half a bit is left, after eight a twentieth. Every word is a <a href="../comunicazione/#capacita">noisy channel</a>, and the note passes through them all in a row.</p>
         {{figura:eco}}
-        <p>With a weight of 1.5 things go differently. The curve then has two positions of rest, 0.86 and −0.86, and the disturbed note returns to them by itself. After forty words it keeps 0.993 bits. This is the stability of the panel of lamps, reduced to two memories. The same note, however, would not easily let itself be corrected when another sentence begins. Keeping and updating call for different weights.</p>
+        <p>With a weight of 1.5 things go differently. The curve then has two stable positions of rest, 0.86 and −0.86, and after a small disturbance the note returns to them by itself. After forty words it keeps 0.993 bits. This is the stability of the panel of lamps, reduced to two memories. The same note, however, would not easily let itself be corrected when another sentence begins. Keeping and updating call for different weights.</p>
       </section>
       <section id="ritorno">
         <h2>The signal that travels back</h2>
@@ -88,7 +88,7 @@
       </section>
       <section id="lstm">
         <h2>A memory with three gates</h2>
-        <p>The keeper had a habit that resolved the difficulty. He wrote the news to be kept on a sheet he never copied, and the calculations of the moment on another. The workshop gave the machine the same arrangement. A <strong>memory</strong> <i>c</i> crosses the sentence almost unaltered, and three <strong>gates</strong>, values between zero and one, decide how much of it to keep, how much to add and how much to show. Sepp Hochreiter and Jürgen Schmidhuber had proposed a cell of this kind in 1997, the <strong>LSTM</strong> (<a href="{{fonte:murphy1}}">Murphy, § 15.2.7.2</a>).</p>
+        <p>The keeper had a habit that resolved the difficulty. He wrote the news to be kept on a sheet he never copied, and the calculations of the moment on another. The workshop gave the machine the same arrangement. A <strong>memory</strong> <i>c</i> can travel through the sentence almost unaltered, and three <strong>gates</strong>, values between zero and one, decide how much of it to keep, how much to add and how much to show. This is the three-gate form of the <strong>LSTM</strong>, a cell that Sepp Hochreiter and Jürgen Schmidhuber had proposed in 1997 with only two gates (<a href="{{fonte:murphy1}}">Murphy, § 15.2.7.2</a>).</p>
         <div class="formula-box"><div class="eq"><button type="button" data-term="The updated memory.">cₜ</button> = <button type="button" data-term="Part of the previous memory that is kept.">fₜ cₜ₋₁</button> + <button type="button" data-term="Part of the new proposal that is written.">iₜ gₜ</button> <br> <button type="button" data-term="The note shown to the rest of the machine.">hₜ</button> = <button type="button" data-term="The output gate governs the reading of the memory.">oₜ tanh(cₜ)</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
         {{figura:celle}}
         {{trattazione:lstm}}
@@ -96,11 +96,11 @@
         <figure class="panel lab" data-lesson="lstm">
           <div class="strip">The three gates <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>When 95% is kept at every word, after four words the plural costs 0.218 bits, against 0.507 for the simple network. With the output closed it costs one bit, although the memory is intact. <a href="../#lstm">Open the standalone lab</a></figcaption>
+          <figcaption>When 95% is kept at every word, after four words the plural costs 0.218 bits, against 0.507 for the simple network. With the output closed it costs one bit, although the memory still holds over 80% of the original value. <a href="../#lstm">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:lstm}}
-        <p>In the lab the gates are held still. In a trained network the network itself decides them, word by word. Elman had shown that a simple recurrent network, with a lexicon of 23 entries, could learn to make the verb agree with the first noun across an intervening clause (<a href="{{fonte:elman1991}}">Elman, Machine Learning</a>). We have set small networks of four units a related task. They read a subject, then other nouns of random number, and must say whether the first was plural.</p>
-        <p>With eight nouns in between they all learn. With sixteen 85 simple networks out of a hundred succeed and only 63 LSTMs. The result is surprising until one looks at the gate that keeps. At the start of the training it is half open, and the memory is halved at every word. When the start is made with the gate more open, all hundred succeed. With thirty-two nouns the successful trials are 38, 1 and 56.</p>
+        <p>In the lab the gates are held still. A trained network sets its own gates, word by word. Elman had shown that a simple recurrent network, with a lexicon of 23 entries, could learn to make the verb agree with the first noun across an intervening clause (<a href="{{fonte:elman1991}}">Elman, Machine Learning</a>). We have set small networks of four units a related task. They read a subject, then other nouns chosen at random to be singular or plural, and must say whether the first was plural.</p>
+        <p>With eight nouns in between they all learn. With sixteen, 85 simple networks out of a hundred succeed and only 63 LSTMs. The result is surprising until one looks at the gate that keeps the memory. At the start of training it is about half open, and at each word about half the old memory survives. If the gate starts more open, all hundred succeed. With thirty-two nouns the successful trials are 38, 1 and 56.</p>
         {{figura:lontananza}}
       </section>
       <section id="gru">
@@ -118,7 +118,7 @@
       </section>
       <section id="riassunto">
         <h2>The black dog and the white dog</h2>
-        <p>Among the dispatches there was one to be translated for a foreign ship. It spoke of a black dog, “cane nero”. Italian puts the colour after the noun, English before it, and the translation cannot begin until the last word has been read. The workshop connected two machines. The first, the <strong>encoder</strong>, reads the whole sentence and hands over the final note. The second, the <strong>decoder</strong>, receives it and writes the translation.</p>
+        <p>Among the dispatches there was one to be translated for a foreign ship. It spoke of a black dog, “cane nero”. In “cane nero” the colour comes after the noun, in “black dog” before it, and the machine cannot tell which colour to begin with until the last word has been read. The workshop connected two machines. The first, the <strong>encoder</strong>, reads the whole sentence and hands over the final note. The second, the <strong>decoder</strong>, receives it and writes the translation.</p>
         {{trattazione:riassunto}}
         <p class="prompt">Try “cane nero” and “cane bianco”, with and without the trace of the colour. Find the step at which the two phrases become indistinguishable.</p>
         <figure class="panel lab" data-lesson="encoder">
@@ -128,11 +128,11 @@
         </figure>
         {{nota:encoder}}
         {{figura:valigia}}
-        <p>Two phrases that leave the same note receive the same translation. When the sentence is lengthened the note stays the same size, and sooner or later something is left out of it. In September 2014 Dzmitry Bahdanau, Kyunghyun Cho and Yoshua Bengio identified this bottleneck as the limit of the translating machines of the time (<a href="{{fonte:arxiv1409_0473}}">Bahdanau, Cho and Bengio</a>).</p>
+        <p>For two sentences that leave the same note the machine assigns the same probabilities to the possible translations. As the sentence grows longer the note stays the same size. With finite precision, if the details to be translated keep multiplying, sooner or later something is left out. In September 2014 Dzmitry Bahdanau, Kyunghyun Cho and Yoshua Bengio identified this bottleneck as the limit of the translating machines of the time (<a href="{{fonte:arxiv1409_0473}}">Bahdanau, Cho and Bengio</a>).</p>
       </section>
       <section id="attenzione">
         <h2>Rereading the notes</h2>
-        <p>The remedy was simple to state. The first machine leaves all its notes on the table, one for each word, and the second consults them before writing. To each it assigns a score according to what it needs at that moment, turns the scores into weights with <a href="../strati/#softmax">softmax</a> and reads the weighted mean of the notes. The operation is called <strong>attention</strong>. In this form, known as additive, the score is obtained by adding a signal that comes from the request and one that comes from the note.</p>
+        <p>The remedy was simple to state. The first machine leaves all its notes on the table, one for each word, and the second consults them before writing. To each it assigns a score according to what it needs at that moment, turns the scores into weights with <a href="../strati/#softmax">softmax</a> and reads the weighted mean of the notes. The operation is called <strong>attention</strong>. In this form, known as additive, a signal from the query is added to one from the note. The hyperbolic tangent followed by a weighted sum turns the result into a score.</p>
         {{trattazione:attenzione}}
         <p class="prompt">Return to the neighbour’s dogs. The first note indicates the plural, the third the singular. Remove the first and observe the weights of the other two.</p>
         <figure class="panel lab" data-lesson="additiva">
@@ -163,10 +163,10 @@
         </div>
         <div class="quiz" data-hint="Look for the gate that appears only in the formula of h.">
           <h3>III. The hidden memory</h3>
-          <p>Which gate can be closed without altering the memory already written?</p>
+          <p>Which gate can be closed to hide the note without altering the memory written at that step?</p>
           <div class="tools js"><button data-ok>The output gate</button><button>The gate that keeps</button><button>Both</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Worked solution</summary><p>With the output closed <i>h</i> is zero and <i>c</i> stays as it was. This can be checked in the <a href="#lstm">lab</a>.</p></details>
+          <details><summary>Worked solution</summary><p>With the output closed <i>h</i> is zero and the calculation of <i>c</i> at that step is unchanged. This can be checked in the <a href="#lstm">lab</a>.</p></details>
         </div>
         <div class="quiz" data-hint="The sum of the remaining weights must return to one.">
           <h3>IV. One note fewer</h3>

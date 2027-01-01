@@ -99,7 +99,7 @@
         <p>The following night the lamp went out. With the photocell at zero the device announced day with a probability of 86.3%. It had been corrected on a single morning, and it had been taught to announce day. There was, however, an internal reason as well. The value h is always positive, so the sign of v decides on which side of 50% every announcement falls. No position of the two knobs could tell day from night.</p>
         <p>It was the drawback of the <a href="../apprendimento/#calma">line through the origin</a>. The workshop added a constant term to the final stage, set by a third knob.</p>
         <div class="eq">q = σ(v h + c)</div>
-        <p>The correction of the new term is the error signal itself, as though its input were always one. They began again from the start, with c equal to zero, alternating a morning with light 0.8 and a moonlit night with light 0.1.</p>
+        <p>The slope of the loss with respect to the new term is the error signal itself, as though its input were always one. They began again from the start, with c equal to zero, alternating a morning with light 0.8 and a moonlit night with light 0.1.</p>
         <div class="sheet"><table>
           <thead><tr><th scope="col">Pairs of corrections</th><th scope="col">w</th><th scope="col">v</th><th scope="col">c</th><th scope="col">Announcement in the morning</th><th scope="col">Announcement at night</th></tr></thead><tbody>
           <tr><th scope="row">0</th><td>1</td><td>−1</td><td>0</td><td>33.4%</td><td>37.2%</td></tr>
@@ -112,7 +112,7 @@
       </section>
       <section id="gemelli">
         <h2>Two identical stages</h2>
-        <p>To recognise fog as well, the workshop designed a device with two intermediate stages side by side. An apprentice proposed starting with all the knobs in the same position. The head of the workshop refused. Two stages with equal weights produce the same value, receive the same error signal and undergo the same correction. They would remain equal for ever, and two equal units are worth no more than one.</p>
+        <p>To recognise fog as well, the workshop designed a device with two intermediate units side by side. An apprentice proposed starting with all the knobs in the same position. The head of the workshop refused. Two units with equal incoming and outgoing weights produce the same value, receive the same error signal and undergo the same correction. They would remain equal for ever, and two equal units are worth no more than one.</p>
         <p>The experiment on symmetric strips lets us measure the difference. We have repeated it two hundred times with the rules of 1986, from random weights between −0.3 and 0.3. In 193 cases the network placed all 64 strips on the right side of 50% within twenty thousand passes. Half of the successful trials needed fewer than 2,330. With the same initial weights given to the two units, none of the two hundred trials succeeded.</p>
         {{figura:pesi}}
         <p>Chance serves here to break a tie. In the strips composed soon afterwards for the lookouts it was to have a different task.</p>
@@ -144,10 +144,10 @@
         <h2>One digit of memory</h2>
         <p>The probability of a whole strip is found by multiplying the predictions met along the way. After an initial zero, the continuation 01 has probability 1/8 · 7/8 = 7/64 and costs 3.193 bits. The continuation 10 has probability 7/8 · 6/7 = 3/4 and costs 0.415 bits. The digits are the same. What has changed is the notebook consulted at the second step.</p>
         {{figura:bivio}}
-        <p>The director wanted a single pair of notebooks for all the stations. The clerk brought together in it the strip of Nereide-7 and that of Helion-9, 000000111111. After a one the first goes on five times with zero, the second five times with one. The notebook, which keeps only the last digit, could do no more than declare one half. With two digits of memory the ambiguity almost disappears. After 11 there is always a one, after 01 there is a zero five times in six. On the two strips together the mean uncertainty about the next digit falls from 0.989 to 0.375 bits.</p>
-        <p>Every digit of memory doubles the notebooks. With ten of them 1,024 are needed, and in an archive of a few strips almost all would stay blank. A network offers another way. It receives the last ten digits, combines them in two hidden stages and announces a probability. There are 25 knobs, constant terms included. Contexts never met before thus receive a prediction, drawn from those that activate the same stages. The price is that many tables can no longer be represented, and which distinctions to keep is decided by the final error.</p>
+        <p>The director wanted a single pair of notebooks for all the stations. The clerk brought together in it the strip of Nereide-7 and that of Helion-9, 000000111111. After a one the first goes on five times with zero, the second five times with one. The notebook, which keeps only the last digit, could do no more than declare one half. With two digits of memory the ambiguity almost disappears. After 11 there is always a one, after 01 there is a zero five times in six. For his comparison the clerk took the ten digits in each strip that had at least two others before them. On these twenty digits the mean uncertainty falls from 0.985 to 0.375 bits.</p>
+        <p>Every digit of memory doubles the notebooks. With ten of them 1,024 are needed, and in an archive of a few strips almost all would stay blank. A network offers another way. It receives the last ten digits, combines them in two hidden units and announces a probability. There are 25 knobs, constant terms included. Contexts never met before thus receive a prediction, drawn from those that activate the same units. The price is that many tables can no longer be represented, and which distinctions to keep is decided by the final error.</p>
         {{figura:contesti}}
-        <p>The director then showed the clerk the register of evening dispatches. It held words in place of digits, and half of them appeared there only once. The next day’s dispatch was sure to bring some never read before. Even before choosing between notebooks and networks, it had to be decided how much probability to hold in reserve for them.</p>
+        <p>The director then showed the clerk the register of evening dispatches. It held words in place of digits, and four of the ten entries appeared there only once. The next day’s dispatch might bring others never read before. Even before choosing between notebooks and networks, it had to be decided how much probability to hold in reserve for them.</p>
         {{trattazione:contesto}}
       </section>
       {{teoria}}
@@ -176,7 +176,7 @@
         </div>
         <div class="quiz" data-hint="Tell what has been learnt from what has just been written.">
           <h3>IV. During the composition</h3>
-          <p>While the machine is composing a strip, what changes from one digit to the next?</p>
+          <p>While the machine is composing a strip, what can change from one digit to the next?</p>
           <div class="tools js"><button>The counts in the notebooks</button><button>The weights of the device</button><button data-ok>The notebook consulted</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Worked solution</summary><p>The counts come from the archive strip and stay fixed. The digit just written settles which <a href="#contesto">row</a> to use for the next.</p></details>

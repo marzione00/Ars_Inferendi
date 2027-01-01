@@ -21,10 +21,10 @@ $$\gamma_k = \sigma^2 \sum_{j \ge 0} \psi_j\, \psi_{j+k}.$$ {#covarianze-lineari
 :::
 
 :::dimostrazione
-Nel prodotto $x_t\, x_{t+k}$ compaiono termini $\psi_i \psi_j\, e_{t-i}\, e_{t+k-j}$. La loro media è nulla quando i due scarti sono diversi, e vale $\sigma^2 \psi_i \psi_j$ quando coincidono, cioè per $j = i + k$. La somma converge perché ciascun prodotto non supera la semisomma dei quadrati, e non dipende da $t$.
+Nel prodotto $x_t\, x_{t+k}$ compaiono termini $\psi_i \psi_j\, e_{t-i}\, e_{t+k-j}$. La loro media è nulla quando gli indici dei due scarti sono diversi, e vale $\sigma^2 \psi_i \psi_j$ quando coincidono, cioè per $j = i + k$. La somma converge perché il valore assoluto di ciascun prodotto non supera la semisomma dei quadrati, e non dipende da $t$.
 :::
 
-I pesi $\psi_j$ si chiamano risposta all’impulso, e dicono che cosa rimanga dopo $j$ istanti di un colpo unitario. Tutti i modelli del capitolo si distinguono per il modo in cui questi pesi decrescono: esponenzialmente per la valvola, fino a interrompersi per il ritardo, come una potenza per la memoria lunga, per nulla nella cisterna bloccata. Un errore di lettura aggiunge invece alla serie un secondo rumore bianco, che accresce $\gamma_0$ e lascia inalterate le altre covarianze.
+I pesi $\psi_j$ si chiamano risposta all’impulso, e dicono che cosa rimanga dopo $j$ istanti di un colpo unitario. Per la valvola questi pesi decrescono esponenzialmente, per il ritardo si interrompono, per la memoria lunga diminuiscono come una potenza. Nella cisterna bloccata restano tutti uguali a uno e la somma dei quadrati diverge. Se l’errore di lettura è un rumore bianco indipendente dalla serie, accresce $\gamma_0$ e lascia inalterate le altre covarianze.
 
 # cisterna
 
@@ -37,11 +37,11 @@ $$\gamma_0 = \frac{\sigma^2}{1 - \varphi^2}, \quad \rho_k = \varphi^k.$$ {#ar-un
 :::
 
 :::dimostrazione
-Sostituendo $k$ volte la regola in sé stessa si ha $x_t = \varphi^k x_{t-k} + \sum_{j<k} \varphi^j e_{t-j}$. Se la varianza di $x_{t-k}$ è limitata, il primo termine tende a zero e resta la serie indicata. I pesi sono $\psi_j = \varphi^j$, e la (@covarianze-lineari) dà $\gamma_k = \sigma^2 \varphi^k \sum_j \varphi^{2j}$, che è la (@ar-uno).
+Sostituendo $k$ volte la regola in sé stessa si ha $x_t = \varphi^k x_{t-k} + \sum_{j<k} \varphi^j e_{t-j}$. Se la serie è stazionaria il momento secondo di $x_{t-k}$ è costante, il primo termine tende a zero in media quadratica e resta la serie indicata. I pesi sono $\psi_j = \varphi^j$, e la (@covarianze-lineari) dà $\gamma_k = \sigma^2 \varphi^k \sum_j \varphi^{2j}$, che è la (@ar-uno).
 :::
 
 :::esempio{#divisore-1-5625} Da dove viene 1,5625
-Per la varianza $v$ basta un argomento più breve. Lo scarto di ieri e i prelievi di oggi sono indipendenti, e le varianze si sommano. Se la serie dura da tempo $v$ non cambia più, dunque $v = 0{,}36\, v + 1$ e $v = 1/0{,}64 = 1{,}5625$.
+Per la varianza $v$ basta un argomento più breve. Lo scarto di ieri e quello dovuto ai prelievi di oggi sono indipendenti, e le varianze si sommano. A regime $v$ è costante, dunque $v = 0{,}36\, v + 1$ e $v = 1/0{,}64 = 1{,}5625$.
 :::
 
 ### Quanto vale il passato
@@ -49,7 +49,7 @@ Per la varianza $v$ basta un argomento più breve. Lo scarto di ieri e i preliev
 Se gli scarti sono gaussiani, il costo medio di una misura con errore di previsione di varianza $s^2$, scritta con una precisione fissata, è $\frac{1}{2} \log_2 (2\pi e\, s^2)$ più una costante che dipende dalla sola precisione. Le differenze fra due modi di prevedere dipendono perciò soltanto dal rapporto delle varianze.
 
 :::proposizione{#valore-ieri} L’informazione di ieri
-Per un’autoregressione gaussiana del primo ordine
+Per un’autoregressione gaussiana stazionaria del primo ordine con varianza positiva
 
 $$I(x_t; x_{t-1}) = \frac{1}{2} \log_2 \frac{1}{1 - \varphi^2}, \quad I(x_t; x_{t-2}, x_{t-3}, \ldots ∣ x_{t-1}) = 0.$$ {#risparmio-ieri}
 :::
@@ -58,9 +58,9 @@ $$I(x_t; x_{t-1}) = \frac{1}{2} \log_2 \frac{1}{1 - \varphi^2}, \quad I(x_t; x_{
 Senza il passato la varianza è $\sigma^2/(1 - \varphi^2)$, con la misura di ieri è $\sigma^2$, e la metà del logaritmo del rapporto è la prima formula. Data $x_{t-1}$, il valore $x_t$ è $\varphi x_{t-1}$ più uno scarto indipendente da tutto ciò che precede, e le misure anteriori non ne modificano la distribuzione.
 :::
 
-Per $\varphi = 0{,}6$ il risparmio è $\log_2 1{,}25 \approx 0{,}322$ bit. La seconda delle (@risparmio-ieri) è la proprietà di Markov. La correlazione fra oggi e l’altro ieri è 0,36, e si annulla quando il livello di ieri è fissato. Una correlazione segnala una dipendenza e non dice attraverso quali passaggi essa si trasmetta.
+Per $\varphi = 0{,}6$ il risparmio è $\log_2 1{,}25 \approx 0{,}322$ bit. La seconda delle (@risparmio-ieri) è la proprietà di Markov. La correlazione fra oggi e l’altro ieri è 0,36, e si annulla quando il livello di ieri è fissato. Una correlazione non nulla segnala una dipendenza e non dice attraverso quali passaggi essa si trasmetta.
 
-Per una serie gaussiana qualunque il risparmio consentito dall’intero passato è $\frac{1}{2} \log_2 (\gamma_0/s^2)$, dove $s^2$ è la varianza minima dell’errore di previsione a un passo. [Polyanskiy e Wu (§ 6.7)]({{fonte:polyanskiyWu}}) mostrano come ricavare questa varianza dalle sole covarianze, con un teorema di Szegő sul determinante delle loro matrici.
+Per una serie gaussiana stazionaria il risparmio consentito dall’intero passato è $\frac{1}{2} \log_2 (\gamma_0/s^2)$, dove $s^2$ è la varianza minima dell’errore di previsione a un passo. [Polyanskiy e Wu (§ 6.7)]({{fonte:polyanskiyWu}}) mostrano come ricavare questa varianza dalle sole covarianze, con un teorema di Szegő sul determinante delle loro matrici.
 
 # registro
 
@@ -71,7 +71,7 @@ Per $x_t = e_t + \theta\, e_{t-1}$ si ha $\gamma_0 = \sigma^2 (1 + \theta^2)$ e
 
 $$\rho_1 = \frac{\theta}{1 + \theta^2}, \quad \rho_k = 0 \text{ per } k > 1.$$ {#ma-uno}
 
-La correlazione $\rho_1$ non supera 1/2 in valore assoluto, ed è la stessa per $\theta$ e per $1/\theta$.
+La correlazione $\rho_1$ non supera 1/2 in valore assoluto, e per $\theta \ne 0$ è la stessa per $\theta$ e per $1/\theta$.
 :::
 
 :::dimostrazione
@@ -81,7 +81,7 @@ Nella (@covarianze-lineari) i soli pesi non nulli sono $\psi_0 = 1$ e $\psi_1 = 
 La limitazione ha un uso pratico. Una correlazione di 0,6 a un giorno esclude che la serie sia una media mobile del primo ordine, qualunque sia il peso. Il registro dei prelievi, con $\theta = 0{,}5$, ha $\rho_1 = 0{,}4$, e una media mobile con $\theta = 2$ avrebbe lo stesso correlogramma.
 
 :::proposizione{#ritrovare-prelievi} Ritrovare gli scarti
-Se $|\theta| < 1$ gli scarti si ricavano dalle misure passate,
+Se $|\theta| < 1$ gli scarti si ricavano dalle misure presenti e passate,
 
 $$e_t = \sum_{j \ge 0} (-\theta)^j\, x_{t-j}.$$ {#inversione}
 :::
@@ -90,7 +90,7 @@ $$e_t = \sum_{j \ge 0} (-\theta)^j\, x_{t-j}.$$ {#inversione}
 Dalla definizione $e_t = x_t - \theta e_{t-1}$. Iterando $k$ volte si ottengono i primi $k$ termini della (@inversione) e un resto $(-\theta)^k e_{t-k}$, che tende a zero.
 :::
 
-Per il registro i pesi sono 1, $-0{,}5$, 0,25, $-0{,}125$, e un registro cominciato tardi basta. Con $\theta = 2$ sarebbero 1, $-2$, 4, $-8$, e ogni ignoranza iniziale crescerebbe senza limite. Per questa ragione fra le due forme con lo stesso correlogramma si sceglie quella con $|\theta| < 1$, che si dice invertibile. La (@inversione) mostra inoltre che una media mobile equivale a un’autoregressione con infiniti termini, così come la (@ar-uno) proviene da una media mobile con infiniti termini. Un modello che riunisca le due forme descrive con pochi pesi ciò che l’una o l’altra, da sole, descriverebbero con molti.
+Per il registro i pesi sono 1, $-0{,}5$, 0,25, $-0{,}125$, e un registro cominciato tardi basta. Con $\theta = 2$ sarebbero 1, $-2$, 4, $-8$, e ogni ignoranza iniziale crescerebbe senza limite. Per questa ragione fra le due forme con lo stesso correlogramma si sceglie quella con $|\theta| < 1$, che si dice invertibile. La (@inversione) mostra inoltre che una media mobile invertibile equivale a un’autoregressione con infiniti termini, così come la (@ar-uno) proviene da una media mobile con infiniti termini. Un modello che riunisca le due forme descrive con pochi pesi ciò che l’una o l’altra, da sole, descriverebbero con molti.
 
 # bloccata
 
@@ -108,7 +108,7 @@ $$\frac{n^2 - 1}{6 n}\, \sigma^2.$$ {#varianza-finestra}
 La varianza di $n$ numeri rispetto alla loro media è $\frac{1}{2 n^2} \sum_{s,t} (x_s - x_t)^2$. Il valore medio di $(x_s - x_t)^2$ è $|s - t|\, \sigma^2$, perché fra i due istanti si sommano altrettanti scarti indipendenti. La somma di $|s - t|$ su tutte le coppie è $n(n^2 - 1)/3$.
 :::
 
-La varianza apparente cresce dunque con la durata, e per cento giorni vale 16,665. Da qui nasce il pericolo delle correlazioni fra livelli. Quando si confrontano due passeggiate indipendenti si divide una covarianza che cresce con $n$ per due scarti tipici il cui prodotto cresce allo stesso modo. Il rapporto conserva la stessa dispersione a ogni durata, e un registro più lungo non lo avvicina allo zero.
+La varianza apparente cresce dunque con la durata, e per cento giorni vale 16,665. Da qui nasce il pericolo delle correlazioni fra livelli. Quando si confrontano due passeggiate indipendenti la covarianza campionaria ha media nulla, ma le sue oscillazioni crescono con $n$ come il prodotto dei due scarti tipici. La correlazione può quindi restare lontana da zero anche su un registro molto lungo.
 
 ### Il modello integrato
 
@@ -118,10 +118,10 @@ Sia $B$ l’operatore che sostituisce a una misura la precedente, $B x_t = x_{t-
 $$&(1 - \varphi_1 B - \ldots - \varphi_p B^p)\, (1 - B)^d\, x_t \\ &\quad = (1 + \theta_1 B + \ldots + \theta_q B^q)\, e_t.$$ {#arima}
 :::
 
-Il fattore $(1 - B)^d$ sottrae $d$ volte la misura precedente e rende stazionaria la serie, gli altri descrivono ciò che rimane. La differenza elimina un livello che vaga. Applicata senza necessità, aggiunge un disturbo.
+Il fattore $(1 - B)^d$ applica $d$ volte di seguito l’operazione di differenza. Per ipotesi la serie così ottenuta è stazionaria, e gli altri fattori ne descrivono i legami. La differenza elimina un livello che vaga. Applicata senza necessità, aggiunge un disturbo.
 
 :::teorema{#costa-differenza-troppo} Il prezzo di una differenza
-Si preveda un’autoregressione del primo ordine con $0 \le \varphi < 1$. Chi usa sempre la media spende in più, rispetto a chi conosca il modello, $\frac{1}{2} \log_2 \frac{1}{1 - \varphi^2}$ bit per misura. Chi usa sempre la misura precedente spende
+Si preveda un’autoregressione gaussiana stazionaria del primo ordine con $0 \le \varphi < 1$. Ogni previsione usa la varianza effettiva del proprio errore. Chi usa sempre la media spende in più, rispetto a chi conosca il modello, $\frac{1}{2} \log_2 \frac{1}{1 - \varphi^2}$ bit per misura. Chi usa sempre la misura precedente spende
 
 $$\frac{1}{2} \log_2 \frac{2}{1 + \varphi}$$ {#spesa-differenza}
 
@@ -134,7 +134,7 @@ Nel primo caso l’errore ha varianza $\gamma_0 = \sigma^2/(1 - \varphi^2)$. Nel
 
 <div class="sheet"><table><thead><tr><th scope="col">Cisterna</th><th scope="col">Con la media</th><th scope="col">Con la differenza</th></tr></thead><tbody><tr><th scope="row">Pronta, φ = 0,2</th><td>0,029</td><td>0,368</td></tr><tr><th scope="row">Lenta, φ = 0,6</th><td>0,322</td><td>0,161</td></tr><tr><th scope="row">Bloccata, cento giorni</th><td>2,029</td><td>0</td></tr></tbody></table></div>
 
-L’ultima riga adopera la (@varianza-finestra) con $n = 100$. La prima spesa cresce senza limite quando $\varphi$ si avvicina a uno, la (@spesa-differenza) non supera mai mezzo bit. Nel dubbio la differenza è l’errore meno costoso, e il correlogramma dei residui, che per una differenza di troppo mostra una correlazione negativa a un passo, permette di accorgersene. Per $\varphi = 0$ quella correlazione vale $-1/2$, come nella (@ma-uno) con $\theta = -1$.
+Per la cisterna bloccata il teorema non si applica. L’ultima riga dà un termine di confronto su cento giorni, sostituendo alla varianza stazionaria la varianza apparente media della (@varianza-finestra). Quando $\varphi$ si avvicina a uno, la prima spesa cresce senza limite, mentre la (@spesa-differenza) non supera mai mezzo bit. Una differenza di troppo si riconosce qui dalla correlazione negativa dei residui a un passo. Per $\varphi = 0$ quella correlazione vale $-1/2$, come nella (@ma-uno) con $\theta = -1$.
 
 # ordine
 
@@ -143,7 +143,7 @@ L’ultima riga adopera la (@varianza-finestra) con $n = 100$. La prima spesa cr
 Un’autoregressione con $p$ termini ha correlazioni che si ricavano dai pesi senza passare per la risposta all’impulso.
 
 :::proposizione{#equazioni-yule} Equazioni di Yule e Walker
-Se $x_t = \varphi_1 x_{t-1} + \ldots + \varphi_p x_{t-p} + e_t$ è stazionaria, per ogni $k \ge 1$
+Se $x_t = \varphi_1 x_{t-1} + \ldots + \varphi_p x_{t-p} + e_t$ è stazionaria con varianza positiva e $e_t$ è indipendente dalle misure precedenti, per ogni $k \ge 1$
 
 $$\rho_k = \varphi_1 \rho_{k-1} + \ldots + \varphi_p \rho_{k-p}, \quad \rho_{-j} = \rho_j.$$ {#yule-walker}
 :::
@@ -171,7 +171,7 @@ Per le macchie solari il fattore è 0,806 e il periodo $2\pi/\omega$ è di 10,57
 Aggiungendo un termine l’errore sui dati usati per la stima non può aumentare. Il criterio della descrizione più breve chiede di pagare anche i pesi, e il prezzo si ricava dalla precisione con la quale conviene scriverli ([MacKay, § 28.3]({{fonte:mackay}})).
 
 :::proposizione{#prezzo-peso} Il prezzo di un peso
-Vicino al valore migliore la spesa per i dati aumenti di $n h (w - \hat{w})^2/(2 \ln 2)$ bit, dove $n$ è il numero delle misure. Arrotondando $w$ a passi di ampiezza $\delta$, la spesa complessiva è minima per $\delta = \sqrt{12/(n h)}$, e la parte che cresce con $n$ è $\frac{1}{2} \log_2 n$.
+Vicino al valore migliore la spesa per i dati aumenti di $n h (w - \hat{w})^2/(2 \ln 2)$ bit, dove $n$ è il numero delle misure. Si suppongano $h > 0$ costante e l’errore di arrotondamento uniforme su un intervallo centrato sullo zero. Arrotondando $w$ a passi di ampiezza $\delta$, la spesa complessiva è minima per $\delta = \sqrt{12/(n h)}$, e la parte che cresce con $n$ è $\frac{1}{2} \log_2 n$.
 :::
 
 :::dimostrazione
@@ -182,7 +182,7 @@ Per $k$ pesi e un errore di varianza $s_k^2$ la lunghezza da confrontare è dunq
 
 $$\frac{n}{2} \log_2 s_k^2 + \frac{k}{2} \log_2 n,$$ {#lunghezza-ordine}
 
-che a meno di un fattore è il criterio detto BIC ([Murphy I, § 5.2.5.1]({{fonte:murphy1}})). Con i 176 anni di Yule ogni peso costa 3,73 bit. Il secondo termine ripaga ampiamente il proprio prezzo, il terzo no. Il criterio stima quanto il modello risparmierebbe su altri dati della stessa natura. Se la natura cambia, come fece il Sole nel Novecento, la prova sugli anni successivi può dare un responso diverso.
+che a meno di un fattore è il criterio detto BIC ([Murphy I, § 5.2.5.1]({{fonte:murphy1}})). Dei 176 anni del registro di Yule, 171 servono per il confronto, perché i primi cinque forniscono i ritardi. Ogni peso costa quindi ½ log₂ 171 ≈ 3,71 bit. Il secondo termine ripaga ampiamente il proprio prezzo, il terzo no. Il criterio confronta le descrizioni del registro. La prova sugli anni successivi può dare un responso diverso.
 
 :::definizione{#conto-stagioni} Differenza stagionale
 Quando il legame più forte è con lo stesso periodo del ciclo precedente, si sottrae la misura distante un ciclo intero, $(1 - B^S)\, x_t = x_t - x_{t-S}$, con $S = 12$ per dati mensili. Il modello ARIMA stagionale moltiplica i fattori ordinari della (@arima) per fattori analoghi nella variabile $B^S$.
@@ -197,7 +197,7 @@ Una via alternativa, preferita da [Murphy II (§ 29.12)]({{fonte:murphy2}}), con
 Un serbatoio accumula, e la sua capienza dipende dalle somme delle portate. Il teorema che segue stabilisce quanto possano disperdersi le somme di una serie con memoria breve.
 
 :::teorema{#somme-memoria-breve} Somme di una serie con memoria breve
-Se $\sum_k |\gamma_k|$ è finita e $S_n = x_1 + \ldots + x_n$, allora
+Per una serie stazionaria, se $\sum_k |\gamma_k|$ è finita e $S_n = x_1 + \ldots + x_n$, allora
 
 $$\frac{\Var S_n}{n} \to \gamma_0 + 2 \sum_{k \ge 1} \gamma_k.$$ {#varianza-lunga}
 :::
@@ -206,9 +206,9 @@ $$\frac{\Var S_n}{n} \to \gamma_0 + 2 \sum_{k \ge 1} \gamma_k.$$ {#varianza-lung
 Nella varianza di $S_n$ la covarianza $\gamma_k$ compare per $n - |k|$ coppie ordinate, dunque $\Var S_n / n = \sum_{|k|<n} (1 - |k|/n)\, \gamma_k$. Ogni addendo tende a $\gamma_k$ e in valore assoluto non lo supera. Poiché la somma dei maggioranti è finita, il limite si può eseguire termine a termine.
 :::
 
-La dispersione delle somme cresce quindi come $\sqrt{n}$, la stessa potenza delle misure indipendenti, e la memoria ne cambia soltanto il coefficiente. Per l’autoregressione del primo ordine il limite è $\gamma_0 (1 + \varphi)/(1 - \varphi)$. Con $\varphi = 0{,}6$ il fattore è 4, e la media di cento misure ha la precisione di quella di venticinque misure indipendenti. Un serbatoio alimentato da una simile serie dovrebbe essere più grande, e l’esponente osservato su periodi lunghi resterebbe 0,5.
+Se il limite è positivo, lo scarto tipico delle somme cresce quindi come $\sqrt{n}$, la stessa potenza delle misure indipendenti. Se è nullo, la crescita è più lenta. Per l’autoregressione del primo ordine il limite è $\gamma_0 (1 + \varphi)/(1 - \varphi)$. Con $\varphi = 0{,}6$ il fattore è 4, e la media di cento misure ha circa la precisione di quella di venticinque misure indipendenti. Un serbatoio alimentato da una simile serie dovrebbe essere più grande, e l’esponente osservato su periodi lunghi resterebbe 0,5.
 
-La regola di Hurst con esponente 0,72 richiede che l’ipotesi della (@varianza-lunga) sia falsa, e cioè che le correlazioni decrescano tanto lentamente da avere somma infinita. Se $\gamma_k$ è proporzionale a $k^{-\beta}$ con $0 < \beta < 1$, la somma dei primi $n$ termini cresce come $n^{1 - \beta}$ e la varianza di $S_n$ come $n^{2 - \beta}$. Lo scarto tipico della somma cresce allora come $n^{H}$ con $H = 1 - \beta/2$, che è maggiore di un mezzo. È questo il significato preciso della memoria lunga.
+Perché lo scarto tipico delle somme cresca a lungo andare con esponente 0,72, le covarianze non possono avere somma assoluta finita, per la (@varianza-lunga). L’esponente misurato da Hurst su registri finiti non basta da solo a stabilirlo. Se $\gamma_k$ è proporzionale a $k^{-\beta}$ con $0 < \beta < 1$, la somma dei primi $n$ termini cresce come $n^{1 - \beta}$ e la varianza di $S_n$ come $n^{2 - \beta}$. Lo scarto tipico della somma cresce allora come $n^{H}$ con $H = 1 - \beta/2$, che è maggiore di un mezzo. È questo il significato preciso della memoria lunga.
 
 # frazione
 
@@ -229,7 +229,7 @@ Il coefficiente del binomio è $w_k = (-1)^k \binom{d}{k}$, e il rapporto fra du
 Con $d = 1$ il peso $w_1$ è $-1$ e tutti i seguenti sono nulli. Con $d = 0{,}4$ i pesi sono 1, $-0{,}4$, $-0{,}12$, $-0{,}064$, e non finiscono mai.
 
 :::teorema{#memoria-lunga} Memoria lunga
-Per $0 < d < 1/2$ la serie $x_t = (1 - B)^{-d} e_t$ è stazionaria, i pesi $\psi_k$ decrescono come $k^{d-1}$ e le correlazioni come $k^{2d-1}$. Per $d \ge 1/2$ la sua varianza è infinita.
+Per $0 < d < 1/2$ la serie $x_t = (1 - B)^{-d} e_t$ è stazionaria, i pesi $\psi_k$ decrescono come $k^{d-1}$ e le correlazioni come $k^{2d-1}$. Per $d \ge 1/2$ la somma dei quadrati dei pesi diverge e questa costruzione non dà una serie stazionaria di varianza finita.
 :::
 
 :::dimostrazione
@@ -239,7 +239,7 @@ Dalla (@pesi-frazionari), con $-d$ in luogo di $d$, $\ln \psi_k = \sum_{j \le k}
 L’esponente $\beta$ della sezione precedente è $1 - 2d$, e la regola di Hurst vale con $H = d + 1/2$. Per i valori esatti Hosking trovò una formula altrettanto semplice, $\rho_k = \rho_{k-1}\, (k - 1 + d)/(k - d)$ ([Hosking, 1981]({{fonte:hosking1981}})). Con $d = 0{,}4$ la correlazione è 0,667 dopo un passo e 0,267 dopo cento.
 
 :::proposizione{#misure-equivalenti} Quante misure indipendenti
-La media di $n$ misure di una serie stazionaria ha la varianza della media di
+Per una serie stazionaria con varianza positiva, se la media di $n$ misure ha varianza non nulla, questa è uguale alla varianza della media di
 
 $$n^{*} = \frac{n}{1 + 2 \sum_{k=1}^{n-1} (1 - k/n)\, \rho_k}$$ {#numero-efficace}
 
@@ -257,7 +257,7 @@ Con $d = 0{,}4$ e $n = 100$ la (@numero-efficace) dà 2,7. Per $n$ grande $n^{*}
 ### La previsione a più passi
 
 :::teorema{#previsione-passi} Previsione di un processo lineare
-Sia $x_t = \sum_{j \ge 0} \psi_j e_{t-j}$ con scarti indipendenti ricavabili dalle misure passate. La previsione di $x_{t+h}$ con il minimo errore quadratico medio è $\sum_{j \ge h} \psi_j e_{t+h-j}$, e la varianza del suo errore è
+Sia $x_t = \sum_{j \ge 0} \psi_j e_{t-j}$ con scarti indipendenti di media nulla e varianza $\sigma^2$, ricavabili dalle misure fino all’istante in cui intervengono, e con $\sum_j \psi_j^2$ finita. La previsione di $x_{t+h}$ con il minimo errore quadratico medio è $\sum_{j \ge h} \psi_j e_{t+h-j}$, e la varianza del suo errore è
 
 $$s_h^2 = \sigma^2 \sum_{j=0}^{h-1} \psi_j^2.$$ {#errore-passi}
 :::
@@ -291,7 +291,7 @@ Con $\varphi = 0{,}6$ la varianza è $1/1{,}36 \approx 0{,}735$, l’errore tipi
 ### Un gradino che imita una memoria
 
 :::teorema{#gradino-correlazioni} Correlazioni prodotte da un cambiamento di livello
-Una serie stazionaria di covarianze $\gamma_k$ abbia media $\mu_1$ per una frazione $p$ della durata e $\mu_2$ per il resto. Se si ignora il cambiamento, quando la durata è grande rispetto a $k$ la covarianza calcolata a distanza $k$ tende a
+A una serie stazionaria di media nulla e covarianze $\gamma_k$ si aggiunga un livello $\mu_1$ per una frazione $p$ del registro e $\mu_2$ per il resto. Si supponga che nei due tratti le medie temporali degli scarti e dei loro prodotti a distanza $k$ convergano alle rispettive medie di popolazione. Ignorando il cambiamento, per $k$ fissato e durata crescente la covarianza campionaria tende a
 
 $$\gamma_k + p\,(1 - p)\,(\mu_1 - \mu_2)^2.$$ {#covarianza-gradino}
 :::
@@ -300,7 +300,7 @@ $$\gamma_k + p\,(1 - p)\,(\mu_1 - \mu_2)^2.$$ {#covarianza-gradino}
 La media complessiva è $p \mu_1 + (1 - p)\mu_2$. Lo scarto del primo livello da essa è $(1 - p)(\mu_1 - \mu_2)$, quello del secondo $-p(\mu_1 - \mu_2)$. Tranne le $k$ coppie a cavallo del salto, una parte trascurabile, i due valori appartengono allo stesso periodo, e alla covarianza si aggiunge il quadrato dello scarto. La media dei due quadrati è $p(1 - p)^2 + (1 - p)p^2 = p(1 - p)$ volte $(\mu_1 - \mu_2)^2$.
 :::
 
-La (@covarianza-gradino) non tende a zero al crescere di $k$. Un solo cambiamento produce correlazioni che sembrano non finire mai, e un modello con memoria lunga le interpreta come tali. Per il Nilo $p = 0{,}28$, le medie sono 1.098 e 850, e il gradino spiega il 44% della varianza. Dalle correlazioni dei due periodi separati, 0,16, $-0{,}01$ e $-0{,}07$, si ricavano per la serie intera 0,53, 0,43 e 0,40. Quelle osservate sono 0,50, 0,38 e 0,33, e la differenza si deve alla brevità del registro.
+Se $\gamma_k$ tende a zero al crescere di $k$, nella (@covarianza-gradino) resta il contributo del salto. Un solo cambiamento produce correlazioni che sembrano non finire mai, e un modello con memoria lunga le interpreta come tali. Per il Nilo $p = 0{,}28$, le medie sono 1.098 e 850, e il gradino spiega il 44% della varianza. Dalle correlazioni dei due periodi separati, 0,16, $-0{,}01$ e $-0{,}07$, si ricavano per la serie intera 0,53, 0,43 e 0,40. Quelle osservate sono 0,50, 0,38 e 0,33, e la differenza si deve alla brevità del registro.
 
 :::esempio{#gradino-bit} Il gradino in bit
 Le cento portate costano 918,9 bit al modello FARIMA e 902,9 a chi conosca il gradino. L’uno e l’altro hanno tre numeri, che per la (@lunghezza-ordine) costano insieme circa 10 bit, e il gradino richiede in più la data, $\log_2 99 \approx 6{,}6$. I totali sono 928,9 e 919,5. Il gradino resta la spiegazione più breve, purché lo si sia visto.
@@ -312,7 +312,7 @@ Fra il livello che non cambia e quello che cambia una volta sola vi è il caso d
 
 $$y_t = \mu_t + r_t, \quad \mu_t = \mu_{t-1} + u_t,$$ {#livello-locale}
 
-con $r_t$ e $u_t$ rumori indipendenti di varianze $\sigma_r^2$ e $\sigma_u^2$.
+con $r_t$ e $u_t$ rumori bianchi indipendenti di varianze $\sigma_r^2$ e $\sigma_u^2$.
 
 :::proposizione{#livello-arima} Le covarianze delle differenze nel modello del livello locale
 Le variazioni $y_t - y_{t-1}$ hanno correlazione a un passo $-\sigma_r^2/(\sigma_u^2 + 2\sigma_r^2)$ e nulla a distanze maggiori, come una media mobile del primo ordine. Si suppone che almeno una delle due varianze sia positiva.
@@ -322,6 +322,6 @@ Le variazioni $y_t - y_{t-1}$ hanno correlazione a un passo $-\sigma_r^2/(\sigma
 Dalle (@livello-locale) si ha $y_t - y_{t-1} = u_t + r_t - r_{t-1}$, di varianza $\sigma_u^2 + 2\sigma_r^2$. Due variazioni consecutive hanno in comune il solo $r_t$, con segni opposti, e la covarianza è $-\sigma_r^2$. A distanza maggiore non hanno nulla in comune.
 :::
 
-La stessa serie si può dunque descrivere con la (@arima) di ordini 0, 1, 1, che parla soltanto di misure, oppure con uno stato che nessuno osserva. La seconda descrizione dice che cosa si vorrebbe conoscere, il livello, e chiede come stimarlo. Il [prossimo capitolo](../catena/#lettura) affronta il problema quando lo stato assume pochi valori, [quello seguente](../rotta/#lettura) quando è un numero qualunque.
+Al livello delle covarianze la stessa serie si può dunque descrivere con la (@arima) di ordini 0, 1, 1, che parla soltanto di misure, oppure con uno stato che nessuno osserva. La seconda descrizione dice che cosa si vorrebbe conoscere, il livello, e chiede come stimarlo. Il [prossimo capitolo](../catena/#lettura) affronta il problema quando lo stato assume pochi valori, [quello seguente](../rotta/#lettura) quando è un numero qualunque.
 
 Dalle covarianze abbiamo riconosciuto la forma della media mobile. Per trovarne il coefficiente seguiremo, sulla [rotta della navetta](../rotta/#muth), le correzioni che il filtro apporta a ogni nuova lettura.

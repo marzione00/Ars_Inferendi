@@ -61,7 +61,7 @@
         <p>Chi guarda soltanto alla prima consegna sceglie male. Chi conta il futuro per intero può aspettare all’infinito. Fra i due sta uno <strong>sconto</strong> γ, compreso fra zero e uno. Un premio che arriva al passo seguente vale γ volte uno immediato, e dopo k passi vale γᵏ. La seconda rotta vale 1 + 3γ e supera la prima quando γ è maggiore di un terzo.</p>
         {{figura:pazienza}}
         <div class="formula-box"><div class="eq">Q′(s, a) = Q(s, a) + <button type="button" data-term="La parte dello scarto che si corregge a ogni visita.">α</button> [ r + <button type="button" data-term="Lo sconto applicato a ciò che verrà dopo.">γ</button> <button type="button" data-term="Il valore della migliore scelta nello stato in cui si arriva, secondo la tabella attuale.">max Q(s′, a′)</button> − Q(s, a) ]</div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
-        <p>I numeri si correggono viaggiando. Dopo ogni tratto si confronta ciò che si attendeva con ciò che si è trovato, cioè il premio ricevuto più il valore scontato dell’approdo raggiunto. La regola si chiama <strong>Q-learning</strong> e fu proposta da Christopher Watkins nel 1989. Se ogni scelta viene provata all’infinito in ogni stato, e il passo si riduce come si deve, la tabella arriva ai valori giusti (<a href="{{fonte:q}}">Watkins e Dayan, 1992</a> · <a href="{{fonte:murphy2}}">Murphy, II, § 35.2.5</a>).</p>
+        <p>I numeri si correggono viaggiando. Dopo ogni tratto si confronta ciò che si attendeva con ciò che si è trovato, cioè il premio ricevuto più il valore scontato dell’approdo raggiunto. La regola si chiama <strong>Q-learning</strong> e fu proposta da Christopher Watkins nel 1989. Con stati e scelte in numero finito, leggi di transizione e dei premi fisse, premi limitati e γ &lt; 1, la tabella converge quasi certamente ai valori giusti se ogni coppia di stato e scelta è visitata infinite volte e, per ciascuna coppia, la somma dei passi diverge e quella dei loro quadrati converge (<a href="{{fonte:q}}">Watkins e Dayan, 1992</a> · <a href="{{fonte:murphy2}}">Murphy, II, § 35.2.5</a>).</p>
         <p class="prompt">Porta lo sconto a zero e poi a 0,9. Trova il valore di γ al di sotto del quale la prima rotta torna conveniente.</p>
         <figure class="panel lab" data-lesson="qlearning">
           <div class="strip">La seconda rotta, visita dopo visita <span class="position"></span></div>
@@ -94,20 +94,20 @@
       <section id="esplorare">
         <h2>Ciò che non si è provato</h2>
         <p>A Nereide-7 due banchine si contendevano il battello. Alla prima la consegna riusciva quattro volte su dieci, alla seconda sei. Il comandante non lo sapeva. Provò una volta ciascuna e poi tornò sempre a quella che gli sembrava migliore.</p>
-        <p>In duemila prove simulate, chi si comporta così finisce per scegliere la banchina giusta il 71% delle volte e non migliora più. Se la buona fallisce al primo tentativo, può non essere più visitata. Chi dedica a un sorteggio una mattina su dieci arriva al 90%. Chi ne dedica una su due si ferma al 75%, perché metà delle mattine le spende a caso.</p>
+        <p>In duemila prove simulate, chi si comporta così finisce per scegliere la banchina giusta il 71% delle volte. Se la buona fallisce al primo tentativo, può non essere più visitata. Chi dedica a un sorteggio una mattina su dieci arriva al 90%. Chi ne dedica una su due si ferma al 75%, perché metà delle mattine le spende a caso.</p>
         {{figura:banchine}}
-        <p>La quarta regola non sorteggia. A ogni banchina aggiunge un margine per ciò che ancora se ne ignora, √(ln k / 2n), dove n è il numero delle visite e k quello delle mattine trascorse. Una banchina poco visitata riceve credito e viene provata, una ben conosciuta deve meritarlo. In duecento viaggi consegna 57,3 pacchi su cento, contro 54,1 di chi non esplora e 60 di chi conoscesse la verità (<a href="{{fonte:murphy2}}">Murphy, II, §§ 34.4.3–34.4.5</a>).</p>
+        <p>La quarta regola non sorteggia. A ogni banchina aggiunge un margine per ciò che ancora se ne ignora, √(ln k / (2n)), dove n è il numero delle visite e k quello delle mattine trascorse. Una banchina poco visitata riceve credito e viene provata, una ben conosciuta deve meritarlo. In duecento viaggi consegna 57,3 pacchi su cento, contro 54,1 di chi non esplora e 60 di chi conoscesse la verità (<a href="{{fonte:murphy2}}">Murphy, II, §§ 34.4.3–34.4.5</a>).</p>
         <details data-depth="2" open><summary>Quanto vale una prova</summary>
           <p>Si supponga di sapere che le due banchine riescono con frequenza 0,4 e 0,6, e di ignorare quale sia l’una e quale l’altra. Ogni visita sposta il rapporto fra le due ipotesi di un fattore 3/2 o 2/3. In media, visitando la migliore, la testimonianza cresce di</p>
           <div class="eq">0,6 log₂ (3/2) + 0,4 log₂ (2/3) ≈ 0,117 bit</div>
-          <p>Per giungere a cento contro uno, cioè a 6,64 bit, occorrono in media circa 57 visite. Una differenza più piccola fra le banchine ne chiede molte di più, e conta anche di meno.</p>
+          <p>Partendo alla pari, dopo 57 visite la testimonianza media è circa 6,64 bit, quanto occorre per passare a cento contro uno. Il tempo per raggiungere la soglia la prima volta è un’altra cosa. Una differenza più piccola fra le banchine ne chiede molte di più, e conta anche di meno.</p>
         </details>
       </section>
       <section id="ottimismo">
         <h2>Il più alto dei numeri sbagliati</h2>
-        <p>Rileggendo la tabella il contabile trovò valori troppo alti. Nella correzione si usa il massimo fra le stime dell’approdo raggiunto, e le stime sono sbagliate, alcune per eccesso e altre per difetto. Il massimo sceglie quasi sempre una di quelle per eccesso.</p>
+        <p>Rileggendo la tabella il contabile trovò valori troppo alti. Nella correzione si usa il massimo fra le stime dell’approdo raggiunto, e le stime sono sbagliate, alcune per eccesso e altre per difetto. La scelta del massimo favorisce gli errori per eccesso.</p>
         {{figura:ottimismo}}
-        <p>Con dieci scelte tutte prive di valore e stime che sbagliano di uno, il massimo promette in media 1,54. La promessa risale la corrente come risalirebbe un premio vero. Si può tenere una seconda tabella, imparata da viaggi diversi. La prima indica la scelta e la seconda dice quanto vale. Un errore fortunato della prima non si ripete, di regola, nella seconda (<a href="{{fonte:murphy2}}">Murphy, II, § 35.2.5.2</a>).</p>
+        <p>Con dieci scelte tutte prive di valore e errori gaussiani indipendenti di media zero e scarto tipico uno, il massimo promette in media 1,54. La promessa risale la corrente come risalirebbe un premio vero. Si può tenere una seconda tabella, imparata da viaggi diversi. La prima indica la scelta e la seconda dice quanto vale. Un errore fortunato della prima non si ripete, di regola, nella seconda (<a href="{{fonte:murphy2}}">Murphy, II, § 35.2.5.2</a>).</p>
         <p>La stessa trappola attende chi sceglie il migliore fra molti <a href="../confini/#regole">rimedi</a> guardando soltanto le schede su cui li ha provati.</p>
       </section>
       <section id="policy">
@@ -123,24 +123,24 @@
         </figure>
         {{nota:policy}}
         <details data-depth="3"><summary>Perché compare un logaritmo</summary>
-          <p>Il guadagno medio è J = ∑ π(a) R(a). Derivando rispetto a θ e scrivendo dπ = π · d ln π si trova</p>
+          <p>Sia R(a) il guadagno medio di una scelta, che qui non dipende da θ. Allora J = ∑ π(a) R(a). Derivando rispetto a θ e scrivendo dπ = π · d ln π si trova</p>
           <div class="eq">dJ/dθ = ∑ₐ π(a) R(a) d ln π(a)/dθ</div>
-          <p>che è una media calcolata sulle scelte stesse della politica. Un viaggio ne dà una stima senza conoscere il canale, anche quando R dipende da molti approdi. Con due rotte d ln π(A)/dθ = 1 − σ(θ), che per θ = 0 vale 1/2. La regola è nota come REINFORCE (<a href="{{fonte:murphy2}}">Murphy, II, § 35.3.2</a>).</p>
+          <p>che è una media calcolata sulle scelte stesse della politica. Un viaggio ne dà una stima senza conoscere il canale. Per un’intera rotta si sommano le derivate dei logaritmi delle probabilità delle scelte lungo il viaggio. Con due rotte d ln π(A)/dθ = 1 − σ(θ), che per θ = 0 vale 1/2. La regola è nota come REINFORCE (<a href="{{fonte:murphy2}}">Murphy, II, § 35.3.2</a>).</p>
         </details>
       </section>
       <section id="riferimento">
         <h2>Il premio e l’attesa</h2>
-        <p>La rotta A rendeva undici pacchi, la B dieci. Il comandante premiò ogni viaggio in proporzione ai pacchi, e sedici battelli uguali presero sedici strade diverse. Dopo 150 viaggi quasi un terzo preferiva ancora la rotta peggiore. Ogni scelta riceveva un premio, e per qualche tempo la prima fatta per caso sembrava la migliore.</p>
+        <p>La rotta A rendeva undici pacchi, la B dieci. Il comandante premiò ogni viaggio in proporzione ai pacchi, e sedici battelli uguali ebbero sedici storie diverse. Dopo 150 viaggi due dei sedici preferivano ancora la rotta peggiore. Ogni scelta riceveva un premio, e per qualche tempo la prima fatta per caso sembrava la migliore.</p>
         {{figura:riferimenti}}
         <p>Il comandante sottrasse a ogni premio dieci pacchi e mezzo. La rotta A rendeva mezzo pacco più del riferimento e la B mezzo pacco meno. Alla partenza le due scelte erano equiprobabili e spostavano la manopola della stessa quantità. Più avanti gli spostamenti tornavano a differire, ma entrambi favorivano A. A parità di manopola il riferimento lasciava invariata la correzione media.</p>
         <details data-depth="2" open><summary>Il conto con e senza riferimento</summary>
-          <p>Con θ = 0 la derivata vale 1/2 per A e −1/2 per B. Senza riferimento le due correzioni possibili sono 5,5 e −5, equiprobabili. Con riferimento 10,5 sono entrambe 0,25.</p>
+          <p>Con θ = 0 la derivata di ln π rispetto a θ vale 1/2 per A e −1/2 per B. Prendiamo un passo unitario. Senza riferimento le due correzioni possibili sono 5,5 e −5, equiprobabili. Con riferimento 10,5 sono entrambe 0,25.</p>
           <div class="sheet"><table>
             <thead><tr><th scope="col">Riferimento</th><th scope="col">Media</th><th scope="col">Varianza</th></tr></thead><tbody>
             <tr><th scope="row">0</th><td>0,25</td><td>27,5625</td></tr>
             <tr><th scope="row">10,5</th><td>0,25</td><td>0</td></tr>
             </tbody></table></div>
-          <p>La media non cambia perché le derivate, pesate con le probabilità, hanno somma nulla, e una costante sottratta al premio non la sposta.</p>
+          <p>La media non cambia perché le derivate di ln π, pesate con le probabilità, hanno somma nulla, e una costante sottratta al premio non la sposta.</p>
         </details>
         <p>Le perline avevano lo stesso difetto. MENACE aggiungeva una perlina per ogni pareggio, anche quando l’avversario era così debole che pareggiare voleva dire giocare male.</p>
       </section>
@@ -148,7 +148,7 @@
         <h2>L’attore e il critico</h2>
         <p>Il riferimento migliore non è lo stesso ovunque. Una consegna di dieci pacchi è molto in un villaggio e poco in un porto. Conviene affidarlo a chi stima il valore di ogni approdo, cioè alla tabella di prima. Chi sceglie si chiama <strong>attore</strong>, chi stima si chiama <strong>critico</strong>.</p>
         {{figura:consiglieri}}
-        <p>Una sola quantità corregge tutti e due, l’<strong>errore di previsione</strong> δ = r + γV(s′) − V(s). Se è positivo le cose vanno meglio del previsto, e il critico alza la stima mentre l’attore ripete la scelta (<a href="{{fonte:floreano}}">Floreano e Mattiussi, § 3.9</a>).</p>
+        <p>Una sola quantità corregge tutti e due, l’<strong>errore di previsione</strong> δ = r + γV(s′) − V(s). Se è positivo le cose vanno meglio del previsto, e il critico alza la stima mentre l’attore rende più probabile la scelta appena fatta (<a href="{{fonte:floreano}}">Floreano e Mattiussi, § 3.9</a>).</p>
         <p>Il faro accendeva una luce dieci minuti prima che i pacchi fossero pronti. Il primo giorno l’errore si ebbe alla consegna. Dopo trecento giorni la consegna non sorprendeva più, e l’errore compariva all’accendersi della luce, che nessuno poteva prevedere. Una sera i pacchi non arrivarono. Al momento atteso l’errore fu negativo.</p>
         {{figura:anticipo}}
         <p>Un andamento analogo è stato registrato nel sistema della dopamina dei mammiferi. Un robot costruito su quel modello imparava in dieci minuti ad afferrare i cubi rossi, che gli davano un segnale positivo, e a evitare gli azzurri. Con il tempo i suoi neuroni di valore si attivavano alla vista del cubo e tacevano al momento del premio (<a href="{{fonte:floreano}}">Floreano e Mattiussi, § 6.6.1</a>).</p>
@@ -190,8 +190,8 @@
         <h2>Un problema e le fonti</h2>
         <div class="bridge">
           <h3>Il battello che torna ogni giorno</h3>
-          <p>Una rotta rende due pacchi e chiude la stagione. Un’altra ne rende uno al giorno e riporta ogni sera al punto di partenza, dove si può scegliere di nuovo. Trovare il valore della seconda in funzione di γ e lo sconto per il quale le due rotte si equivalgono.</p>
-          <details><summary>Confronta il ragionamento</summary><p>Se si sceglie sempre la seconda, il suo valore soddisfa Q = 1 + γQ, e dunque Q = 1/(1 − γ). È uguale a 2 per γ = 1/2. Sopra quello sconto conviene non finire mai la stagione. Sotto, conviene incassare subito i due pacchi. Prendere un pacco e poi i due vale 1 + 2γ, che per γ minore di 1/2 è ancora meno di 2.</p></details>
+          <p>Una rotta rende due pacchi e chiude la stagione. Un’altra ne rende uno al giorno e riporta ogni sera al punto di partenza, dove si può scegliere di nuovo. Per 0 ≤ γ &lt; 1 trovare il valore della seconda rotta se poi si sceglie al meglio, e lo sconto per il quale le due rotte si equivalgono.</p>
+          <details><summary>Confronta il ragionamento</summary><p>Detto V il valore della scelta migliore, si ha V = max(2, 1 + γV). Se γ ≤ 1/2, V = 2 e la seconda rotta vale 1 + 2γ. Se γ ≥ 1/2, V = 1/(1 − γ) e la seconda rotta vale altrettanto. Per γ = 1/2 le due rotte si equivalgono, e si può finire la stagione quando si vuole.</p></details>
           <p><a href="../glossario/#policy">Termine nel glossario</a> · <a href="../assistente/#preferenze">Il giudizio dei visitatori</a> · <a href="../inferenza/#officina">Quando fermarsi</a></p>
         </div>
         <h3>Note storiche e letture</h3>

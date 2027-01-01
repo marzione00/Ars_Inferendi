@@ -23,14 +23,14 @@ export const copy = {
   ),
   buildTheContext: localize('Componi il contesto', 'Build the context'),
   case: localize('Caso', 'Case'),
-  checkOpeningHoursFor: localize('Cerca il giorno ', 'Look for the day '),
+  checkOpeningHoursFor: localize('Cerca «', 'Look for “'),
   checkTheSource: localize('Controlla la fonte', 'Check the source'),
   closed: localize('Chiuso', 'Closed'),
   collectPreferences: localize('Raccogli preferenze', 'Collect preferences'),
   compareProbabilities: localize('Confronta le probabilità', 'Compare probabilities'),
   compareTheLogarithmOfTheCurrent: localize(
     'Dal logaritmo del rapporto attuale si sottrae quello del riferimento. Resta il vantaggio relativo.',
-    'From the logarithm of the present ratio that of the reference is subtracted. What is left is the relative advantage.',
+    'Subtract the logarithm of the reference ratio from that of the current ratio. What remains is the relative advantage.',
   ),
   context: localize('Contesto', 'Context'),
   correctness: localize('Correttezza', 'Correctness'),
@@ -52,7 +52,7 @@ export const copy = {
   ),
   dpoAnswers: localize(['0', '0,5', '1'], ['0', '0.5', '1']),
   dpoExplanation: localize(
-    'Il vantaggio relativo è zero, e la sigmoide di zero vale un mezzo.',
+    'Il vantaggio relativo è zero e la sigmoide di zero vale un mezzo.',
     'The relative advantage is zero, and the sigmoid of zero is one half.',
   ),
   dpoInstructions: localize(
@@ -88,8 +88,8 @@ export const copy = {
   freezeTheBase: localize('Tieni ferma la tabella', 'Hold the table still'),
   iHaveNoData: localize('Non ho dati.', 'I have no data.'),
   illustrativeRuleTheNumberOfThe: localize(
-    'Regola dell’esempio. L’ora letta sull’avviso riceve 7/8, senza avviso ciascuna riceve un mezzo. ',
-    'Rule of the example. The time read on the notice receives 7/8, without a notice each receives one half. ',
+    'L’ora letta sull’avviso riceve 7/8. Senza avviso le due ore ricevono un mezzo ciascuna. ',
+    'The time on the notice receives 7/8. Without a notice the two times receive one half each. ',
   ),
   inFourIllustrativeComparisonsThreePeople: localize(
     'Tre visitatori su quattro, interrogati sul martedì, scelgono «9».',
@@ -98,8 +98,8 @@ export const copy = {
   initialDistribution: localize('Distribuzione iniziale', 'Initial distribution'),
   initialModel: localize('Modello iniziale', 'Initial model'),
   inTheLibraryRegisterBeforeJudging: localize(
-    ' fra gli avvisi della sala prima di giudicare la frase.',
-    ' among the notices of the room before judging the sentence.',
+    '» fra gli avvisi della sala prima di giudicare la frase.',
+    '” in the reading room notices before judging the sentence.',
   ),
   inTheLogisticModelOfPreferences: localize(
     'Si pone a zero il premio di «10». Il vantaggio di «9» è il logaritmo naturale del rapporto fra i voti, tre a uno.',
@@ -116,7 +116,7 @@ export const copy = {
     'With only two answers the solution is exact. For the same rewards, a larger penalty keeps the machine closer to the reference.',
   ),
   localRecoveryLooksForTheName: localize(
-    'Il cercatore cerca il nome del giorno. Lo si può spegnere, o fargli consegnare un avviso fuori tema.',
+    'Il cercatore riconosce il nome del giorno. Lo si può spegnere, o fargli consegnare un avviso fuori tema.',
     'The searcher looks for the name of the day. It can be switched off, or made to hand over an irrelevant notice.',
   ),
   loraAnswers: localize(['100', '200', '10.000'], ['100', '200', '10,000']),
@@ -209,8 +209,8 @@ export const copy = {
     ['The highest reward', 'The reference'],
   ),
   rlhfExplanation: localize(
-    'Allontanarsi costa di più, e la macchina resta dov’era. I voti dei visitatori non dicono se l’orario sia vero.',
-    'Moving away costs more, and the machine stays where it was. The votes of the visitors do not say whether the time is true.',
+    'Allontanarsi costa di più e le probabilità si avvicinano a quelle di partenza. I voti dei visitatori non dicono se l’orario sia vero.',
+    'Moving away costs more and the probabilities approach their initial values. The visitors’ votes do not tell us whether the time is correct.',
   ),
   rlhfInstructions: localize('Confronta β = 0,25 con β = 4.', 'Compare β = 0.25 with β = 4.'),
   rlhfIntro: localize(
@@ -247,8 +247,8 @@ export const copy = {
     'A single answer is taught. The machine is reduced to the weight b, the advantage of “9” over “10”.',
   ),
   sftMath: localize(
-    'Si pone y = 1 se la risposta voluta è «9». Le parole della domanda non entrano nel costo.',
-    'y = 1 is set if the answer wanted is “9”. The words of the question do not enter into the cost.',
+    'Si pone y = 1 per «9» e y = 0 per «10». Le parole della domanda non entrano nel costo.',
+    'Set y = 1 for “9” and y = 0 for “10”. The words of the question do not enter into the cost.',
   ),
   sftPrompt: localize('Che cosa si corregge qui?', 'What is being corrected here?'),
   sftQuestion: localize(
@@ -277,8 +277,8 @@ export const copy = {
     'The question is always the same. The notice changes, and the weights stay fixed.',
   ),
   theThreeTokenOfTheRequest: localize(
-    'Le tre parole della domanda hanno peso zero nel costo. L’ultima, in verde, è la risposta voluta.',
-    'The three words of the question have weight zero in the cost. The last, in green, is the answer wanted.',
+    'Le prime tre caselle contengono la domanda, che ha peso zero nel costo. La quarta, in verde, contiene la risposta voluta.',
+    'The first three boxes contain the question, which has zero weight in the cost. The fourth, in green, contains the desired answer.',
   ),
   threePreferencesAgainstOne: localize('Tre voti contro uno', 'Three votes against one'),
   tuesday: localize('Martedì', 'Tuesday'),
@@ -335,13 +335,13 @@ export const copy = {
   when: localize('Quando', 'When'),
   whenDoesItOpenOnTuesday: localize('Quando apre martedì?', 'When does it open on Tuesday?'),
   withTheFirstInputTheAdditional: localize(
-    'Il martedì la correzione cambia l’uscita. Il mercoledì il numero intermedio è zero.',
-    'On Tuesday the correction changes the output. On Wednesday the intermediate number is zero.',
+    'Per s diverso da zero la correzione cambia l’uscita del martedì. Il mercoledì il numero intermedio è zero.',
+    'For non-zero s the update changes the output for Tuesday. On Wednesday the intermediate number is zero.',
   ),
   wrongDocument: localize('Documento errato', 'Wrong document'),
   yes: localize('Sì', 'Yes'),
   youHaveToAbstainInThe: localize(
-    'Senza prova conviene astenersi.',
-    'Without proof it is better to abstain.',
+    'Con le due ore alla pari e i costi della vedetta conviene astenersi.',
+    'With the two opening times equally likely and the lookout’s costs, it pays to abstain.',
   ),
 };

@@ -388,7 +388,7 @@ export const twins = {
   corpo: figure(
     t(
       'Una griglia di quattro soggetti per nove complementi. Quattro caselle sono riservate alla prova e quattro al controllo.',
-      'A grid of four subjects by nine complements. Four boxes are reserved for the test and four for checking.',
+      'A grid of four subjects by nine complements. Four boxes are set aside for testing and four for validation.',
     ),
     t(
       'Le trentasei frasi del registro didattico. Ogni riga è un soggetto, ogni colonna un complemento, la prima senza complemento. Le combinazioni in verde e in azzurro non entrano nelle correzioni.',
@@ -402,8 +402,8 @@ export const twins = {
       '832 weights for the words, 512 for the places, 8,192 for attention, 8,192 for the inner networks, 832 for the output.',
     ),
     t(
-      'Dove stanno i 18.560 pesi. Le tabelle legate alle parole e ai posti ne contengono poco più di un decimo.',
-      'Where the 18,560 weights are. The tables tied to words and places contain little more than a tenth of them.',
+      'Dove stanno i 18.560 pesi. Le due tabelle delle parole, in ingresso e in uscita, e quella dei posti contengono insieme 2.176 pesi, poco più di un decimo del totale.',
+      'Where the 18,560 weights are. The two word tables, at input and output, and the position table together hold 2,176 weights, just over a tenth of the total.',
     ),
     drawers,
   ),
@@ -435,8 +435,8 @@ export const twins = {
       'Five segments. In each the word chosen takes up a part equal to its own probability, which becomes the next segment.',
     ),
     t(
-      'Dalla frase a un intervallo. Ogni parola restringe il segmento in proporzione alla sua probabilità, e per indicare quello finale bastano tante cifre quanti sono i bit spesi, più una o due.',
-      'From the sentence to an interval. Every word narrows the segment in proportion to its probability, and indicating the last one takes as many digits as the bits spent, plus one or two.',
+      'Dalla frase a un intervallo. Ogni parola restringe il segmento in proporzione alla sua probabilità, e per indicare quello finale basta arrotondare il costo in bit per eccesso e aggiungere una cifra.',
+      'From the sentence to an interval. Every word narrows the segment in proportion to its probability, and to specify the final interval it suffices to round the cost in bits up to the nearest integer and add one digit.',
     ),
     interval,
   ),

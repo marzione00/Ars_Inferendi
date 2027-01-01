@@ -47,22 +47,22 @@ const notes = {
     [3, 2],
     [
       'Quanto vale un indizio?',
-      'Se un altro segnale è quattro volte più probabile sotto A che sotto B, moltiplica per quattro il rapporto A/B. Sulla scala log₂ aggiungi due bit di evidenza. Con rapporti iniziali 1 a 8 arrivi solo a 1 a 2.',
+      'Se, tenuto conto degli indizi già raccolti, un nuovo segnale è quattro volte più probabile sotto A che sotto B, moltiplica per quattro il rapporto A/B. Sulla scala log₂ aggiungi due bit di evidenza. Con rapporti iniziali 1 a 8 arrivi solo a 1 a 2.',
     ],
     [
       'How much is a clue worth?',
-      'If another signal is four times as likely under A as under B, multiply the odds A/B by four. On a log₂ scale add two bits of evidence. Starting at 1 to 8, you still only reach 1 to 2.',
+      'If, given the clues already collected, a new signal is four times as likely under A as under B, multiply the odds A/B by four. On a log₂ scale add two bits of evidence. Starting at 1 to 8, you still only reach 1 to 2.',
     ],
   ),
   compressione: note(
     ['5–6', 6],
     [
       'Un quarto di bit si può spedire?',
-      'Una previsione di 0,84 costa circa un quarto di bit quando si avvera. In un codice aritmetico restringi l’intervallo al suo 84%. Solo alla fine scegli abbastanza cifre binarie per identificare un punto al suo interno.',
+      'Una previsione di 0,84 costa circa un quarto di bit quando si avvera. In un codice aritmetico restringi l’intervallo al suo 84%. Solo alla fine scegli abbastanza cifre binarie per indicare un intervallo binario che vi stia tutto dentro.',
     ],
     [
       'Can you send a quarter bit?',
-      'A forecast of 0.84 costs about a quarter bit when it comes true. An arithmetic code narrows the interval to 84% of its width. Only at the end do you choose enough binary digits to identify a point inside it.',
+      'A forecast of 0.84 costs about a quarter bit when it comes true. An arithmetic code narrows the interval to 84% of its width. Only at the end do you choose enough binary digits to specify a binary interval that fits entirely inside it.',
     ],
   ),
   canale: note(
@@ -91,22 +91,22 @@ const notes = {
     [41, 11],
     [
       'Quando un quadrato diventa un costo in bit?',
-      'Supponi rumore gaussiano di deviazione σ costante. Rispetto al centro, un errore di una σ aggiunge 1/(2 ln 2) ≈ 0,72 bit di costo relativo. A due σ il sovraccosto quadruplica.',
+      'Supponi che il rumore segua una campana di Gauss con scarto tipico σ costante. Rispetto al centro, uno scarto di σ aggiunge 1/(2 ln 2) ≈ 0,72 bit. A due σ il sovraccosto quadruplica.',
     ],
     [
       'When does a square become a bit cost?',
-      'Assume Gaussian noise with fixed standard deviation σ. Relative to the centre, an error of one σ adds 1/(2 ln 2) ≈ 0.72 bits of relative cost. At two σ the extra cost quadruples.',
+      'Assume Gaussian noise with fixed standard deviation σ. Compared with the centre, an error of one σ adds 1/(2 ln 2) ≈ 0.72 bits. At two σ the extra cost quadruples.',
     ],
   ),
   classificazione: note(
     [2, 6],
     [
       'A parità di accuratezza, chi comprime meglio?',
-      'Se piove, sia 60% sia 90% superano la soglia del 50%. Paghi rispettivamente 0,74 e 0,15 bit. Se invece esce il sole, il secondo modello paga 3,32 bit. Valuta tutti i giorni.',
+      'Per una scheda salva le due previsioni del 60% e del 99% costano 0,737 e 0,014 bit. Per una scheda perduta salgono a 1,322 e 6,644 bit. Nel conto entrano tutte e dieci le schede.',
     ],
     [
       'At equal accuracy, who compresses better?',
-      'If it rains, both 60% and 90% beat a 50% threshold. You pay 0.74 and 0.15 bits respectively. On a sunny day the second pays 3.32 bits. Score all the days.',
+      'For a saved card the two predictions of 60% and 99% cost 0.737 and 0.014 bits. For a lost card the costs rise to 1.322 and 6.644 bits. All ten cards count.',
     ],
   ),
   alberi: note(
@@ -135,11 +135,11 @@ const notes = {
     [16, 3],
     [
       'Due indizi valgono il doppio?',
-      'Una copia esatta di un sensore S ha H(copia ∣ S) = 0. Contarla due volte come prova indipendente raddoppia artificialmente il logaritmo del rapporto di verosimiglianza. Cerca il genitore comune.',
+      'Una copia esatta della lettura S ha H(copia ∣ S) = 0. Contarla due volte come prova indipendente raddoppia artificialmente il logaritmo del rapporto di verosimiglianza. Cerca il genitore comune.',
     ],
     [
       'Do two clues count twice?',
-      'An exact copy of sensor S has H(copy ∣ S) = 0. Counting it twice as independent evidence artificially doubles the log likelihood ratio. Look for the common parent.',
+      'An exact copy of reading S has H(copy ∣ S) = 0. Counting it twice as independent evidence artificially doubles the log likelihood ratio. Look for the common parent.',
     ],
   ),
   complessita: note(
@@ -190,11 +190,11 @@ const notes = {
     [3, 4, 3],
     [
       'Quanto costa lasciare una porta aperta?',
-      'Assegnare l’1% a un esito mai visto limita la sua sorpresa a 6,64 bit. Se riduci tutte le vecchie probabilità di un fattore 0,99, ogni vecchio esito paga circa 0,0145 bit in più.',
+      'Assegnare l’1% a un esito mai visto porta la sua sorpresa a circa 6,64 bit. Se moltiplichi tutte le vecchie probabilità per 0,99, ogni vecchio esito paga circa 0,0145 bit in più.',
     ],
     [
       'What does leaving a door open cost?',
-      'Giving an unseen outcome 1% limits its surprise to 6.64 bits. Scaling all previous probabilities by 0.99 adds about 0.0145 bits to each old outcome.',
+      'Giving an unseen outcome 1% brings its surprise to about 6.64 bits. Scaling all previous probabilities by 0.99 adds about 0.0145 bits to each old outcome.',
     ],
   ),
   bpe: note(
@@ -223,11 +223,11 @@ const notes = {
     [8, 4],
     [
       'Quanti esempi nuovi hai davvero?',
-      'Due copie esatte di un documento casuale X hanno insieme entropia H(X), perché H(X ∣ X) = 0. Se una entra nel test, il punteggio può premiare il ricordo.',
+      'Due copie esatte di un documento casuale X hanno insieme entropia H(X), perché H(X ∣ X) = 0. Se una entra nel test e l’altra nell’addestramento, il punteggio può premiare il ricordo.',
     ],
     [
       'How many fresh examples do you really have?',
-      'Two exact copies of a random document X have joint entropy H(X), since H(X ∣ X) = 0. If one enters the test set, the score may reward recall.',
+      'Two exact copies of a random document X have joint entropy H(X), since H(X ∣ X) = 0. If one enters the test set and the other the training set, the score may reward recall.',
     ],
   ),
   perplessita: note(
@@ -355,11 +355,11 @@ const notes = {
     ['8', '15'],
     [
       'Quando un riassunto è sufficiente?',
-      'Se due colori equiprobabili condividono il nome, il nome da solo lascia un bit sul colore. Un codice che conserva anche il colore elimina quel bit. La sufficienza dipende dalla domanda.',
+      'Se al nome «cane» seguono «nero» e «bianco» con pari frequenza, il nome da solo lascia un bit d’incertezza sul colore. Un codice che conserva anche il colore elimina quel bit. La sufficienza dipende dalla domanda.',
     ],
     [
       'When is a summary sufficient?',
-      'If two equally likely colours share a name, the name alone leaves a bit about colour. A code retaining colour removes that bit. Sufficiency depends on the question.',
+      'If “cane” is followed equally often by “nero” and “bianco”, the noun alone leaves one bit of uncertainty about colour. A code retaining colour removes that bit. Sufficiency depends on the question.',
     ],
   ),
   additiva: note(
@@ -377,11 +377,11 @@ const notes = {
     ['8', '15'],
     [
       'Quattro indirizzi, un solo messaggio?',
-      'Se quattro posizioni hanno lo stesso valore V, qualsiasi media pesata restituisce V. Puoi cambiare l’entropia dei pesi da zero a due bit senza spostare l’uscita.',
+      'Se quattro posizioni hanno lo stesso valore V, qualsiasi media pesata restituisce V. Con punteggi finiti e senza maschera l’entropia dei pesi può variare da quasi zero a due bit senza spostare l’uscita.',
     ],
     [
       'Four addresses, one message?',
-      'If four positions share value V, any weighted average returns V. Weight entropy can move from zero to two bits without changing the output.',
+      'If four positions share value V, any weighted average returns V. With finite scores and no mask the entropy of the weights can vary from nearly zero to two bits without changing the output.',
     ],
   ),
   attenzione: note(
@@ -432,22 +432,22 @@ const notes = {
     ['8', '15'],
     [
       'Puoi confrontare due perdite con indizi diversi?',
-      'Un token equo costa un bit senza contesto. Se la parola seguente lo ripete, leggerla azzera il dubbio. Il completamento di un buco e la previsione causale rispondono a domande diverse.',
+      'Se sono possibili soltanto due token equiprobabili, senza contesto ciascuno costa un bit. Se la parola seguente lo ripete, leggerla azzera il dubbio. Il completamento di un buco e la previsione causale rispondono a domande diverse.',
     ],
     [
       'Can you compare losses with different clues?',
-      'A fair binary token costs one bit without context. If the next word repeats it, reading that word removes all doubt. Filling a gap and causal prediction answer different questions.',
+      'With only two equally likely tokens, each costs one bit without context. If the next word repeats it, reading that word removes all doubt. Filling a gap and causal prediction answer different questions.',
     ],
   ),
   lessico: note(
     ['5', '15'],
     [
       'Quanto costa un indice?',
-      'Per 26 simboli servono cinque bit a lunghezza fissa. Il modello uniforme costa log₂ 26 ≈ 4,70 bit per simbolo in media ideale. La differenza nasce anche dai sei codici binari inutilizzati.',
+      'Per 26 simboli servono cinque bit a lunghezza fissa. Il modello uniforme costa log₂ 26 ≈ 4,70 bit per simbolo in media ideale. La differenza è log₂(32/26), perché sei dei 32 codici binari restano inutilizzati.',
     ],
     [
       'How much does an index cost?',
-      'For 26 symbols a fixed field needs five bits. A uniform model costs an ideal log₂ 26 ≈ 4.70 bits per symbol. Six unused binary codes help explain the gap.',
+      'For 26 symbols a fixed field needs five bits. A uniform model costs an ideal log₂ 26 ≈ 4.70 bits per symbol. The gap is log₂(32/26), since six of the 32 binary codes go unused.',
     ],
   ),
   bersagli: note(
@@ -476,11 +476,11 @@ const notes = {
     ['41', '8'],
     [
       'Quanto ha imparato dopo cinque passi?',
-      'Sottrai la perdita finale da quella iniziale sugli stessi token di prova. Un guadagno di mezzo bit per token moltiplica per √2 la media geometrica delle probabilità assegnate alle risposte.',
+      'Sottrai il costo finale da quello iniziale sugli stessi token di controllo. Un guadagno di mezzo bit per token moltiplica per √2 la media geometrica delle probabilità assegnate alle risposte.',
     ],
     [
       'What changed after five steps?',
-      'Subtract final from initial loss on the same test tokens. Saving half a bit per token multiplies the geometric mean probability assigned to answers by √2.',
+      'Subtract the final cost from the initial cost on the same validation tokens. Saving half a bit per token multiplies the geometric mean probability assigned to answers by √2.',
     ],
   ),
   campionamento: note(
@@ -520,11 +520,11 @@ const notes = {
     ['8', '7'],
     [
       'Una rotazione cancella informazioni?',
-      'Se conosci l’angolo, ruotare di 90° si annulla con −90°. Su un insieme discreto e in aritmetica esatta le probabilità vengono solo riordinate. L’entropia resta uguale.',
+      'Una rotazione di 90° si annulla con una di −90°. Su un insieme discreto e in aritmetica esatta le probabilità vengono solo riordinate. L’entropia resta uguale.',
     ],
     [
       'Does a rotation erase information?',
-      'With a known angle, a 90° turn is undone by −90°. For a discrete set in exact arithmetic this merely rearranges probabilities. Entropy stays constant.',
+      'A 90° turn is undone by a turn of −90°. For a discrete set in exact arithmetic this merely rearranges probabilities. Entropy stays constant.',
     ],
   ),
   cache: note(
@@ -564,11 +564,11 @@ const notes = {
     ['28', '6'],
     [
       'Quando conviene comprimere i pesi?',
-      'Mille bit risparmiati una volta sono compensati da 0,1 bit di perdita aggiuntiva su diecimila token. Questo confronto richiede che entrambe le versioni codifichino lo stesso testo.',
+      'Mille bit risparmiati una volta sono compensati da 0,1 bit in più per token su un testo di diecimila token. Questo confronto richiede che entrambe le versioni codifichino lo stesso testo.',
     ],
     [
       'When is weight compression worth it?',
-      'A thousand bits saved once are offset by 0.1 extra bits on ten thousand tokens. Both versions must encode the same text.',
+      'A thousand bits saved once are offset by an extra 0.1 bits per token over ten thousand tokens. Both versions must encode the same text.',
     ],
   ),
   sft: note(
@@ -619,11 +619,11 @@ const notes = {
     ['8', '6'],
     [
       'Quanto vale una fonte?',
-      'Se la fonte porta la risposta vera da 1/5 a 4/5, risparmi due bit sul caso. Per parlare di informazione mutua condizionata occorrono le probabilità vere e la media sulle domande e fonti.',
+      'Se la fonte porta la probabilità della risposta vera da 1/5 a 4/5, su quel caso risparmi due bit. Per parlare di informazione mutua condizionata occorrono le probabilità vere e la media su domande, fonti e risposte.',
     ],
     [
       'What is a source worth?',
-      'A source lifting the true answer from 1/5 to 4/5 saves two bits on that case. Conditional mutual information needs true probabilities and an average over questions and sources.',
+      'If the source raises the probability of the right answer from 1/5 to 4/5, it saves two bits on that case. Conditional mutual information requires the true probabilities and an average over questions, sources and answers.',
     ],
   ),
   verifica: note(
@@ -641,22 +641,22 @@ const notes = {
     ['11', '3', '29'],
     [
       'Quanto si risparmia in un anno?',
-      'Con il 60% di scarto residuo la lettura precedente vale 0,322 bit, e in un anno se ne risparmiano 117,5. Con il 90% se ne risparmiano 437. Con la valvola bloccata il conto non ha limite, perché senza la lettura di ieri il livello potrebbe trovarsi ovunque.',
+      'Con il 60% di scarto residuo la lettura precedente vale 0,322 bit, e in un anno se ne risparmiano 117,5. Con il 90% se ne risparmiano 437. Con la valvola bloccata il livello non è più stazionario e questo conto non vale.',
     ],
     [
       'How much is saved in a year?',
-      'With 60% of the deviation left the previous reading is worth 0.322 bits, and in a year 117.5 are saved. With 90% the saving is 437. With the valve stuck the count has no limit, because without yesterday’s reading the level could be anywhere.',
+      'With 60% of the deviation left the previous reading is worth 0.322 bits, and in a year 117.5 are saved. With 90% the saving is 437. With the valve stuck the level is no longer stationary and this calculation no longer applies.',
     ],
   ),
   estranee: note(
     ['8', '3'],
     [
       'Quanti bit porta una somiglianza?',
-      'Se i giorni fossero indipendenti, una correlazione di 0,708 varrebbe 0,503 bit al giorno, 50 in cento giorni. Le variazioni, che indipendenti sono, ne mostrano 0,34 in tutto. Il primo numero conta molte volte lo stesso andamento.',
+      'Trattando le cento coppie di livelli come indipendenti e gaussiane, dalla correlazione osservata di 0,708 si stimerebbero 0,503 bit al giorno, 50 in tutto. Sulle 99 coppie di variazioni la stessa formula ne dà 0,34 in tutto. Le due cisterne sono indipendenti e l’informazione mutua vera è nulla.',
     ],
     [
       'How many bits does a likeness carry?',
-      'If the days were independent, a correlation of 0.708 would be worth 0.503 bits a day, 50 in a hundred days. The changes, which are independent, show 0.34 in all. The first number counts the same trend many times over.',
+      'Treating the hundred pairs of levels as independent Gaussian draws, the observed correlation of 0.708 would suggest 0.503 bits a day, 50 in all. For the 99 pairs of daily changes the same formula gives 0.34 bits in all. The two cisterns are independent and their true mutual information is zero.',
     ],
   ),
   frazione: note(
@@ -684,11 +684,11 @@ const notes = {
   avanti: note(
     ['25', '3', '9'],
     [
-      'Perché il terzo scatto sorprende meno?',
+      'Perché il terzo scatto di fila sorprende meno?',
       'A giorni indipendenti ogni scatto costa 2,737 bit. Nel nastro 0010111000 il quinto, il sesto e il settimo giorno ne costano 2,669, 2,431 e 2,301. Ogni scatto prepara il successivo, perché rende più probabile che piova ancora.',
     ],
     [
-      'Why does the third signal surprise less?',
+      'Why is the third signal in a row less surprising?',
       'With independent days every signal costs 2.737 bits. In the tape 0010111000 the fifth, sixth and seventh days cost 2.669, 2.431 and 2.301. Every signal prepares the next, because it makes it more probable that it is still raining.',
     ],
   ),
@@ -696,44 +696,44 @@ const notes = {
     ['25', '3', '9'],
     [
       'Quanto pesa ciò che venne dopo?',
-      'La sera del quarto giorno i segni ricevuti davano 1,155 bit a favore dell’asciutto. I sei giorni seguenti ne danno 1,811 a favore della pioggia. La differenza, 0,656 bit, corrisponde al 61,2%. I bit del passato e quelli del futuro si sommano.',
+      'La sera del quarto giorno, tenuto conto delle probabilità iniziali e dei segni ricevuti, il vantaggio dell’asciutto era di 1,155 bit. I sei giorni seguenti ne danno 1,811 a favore della pioggia. La differenza, 0,656 bit, corrisponde al 61,2%. I bit del passato e quelli del futuro si sommano.',
     ],
     [
       'How much does what came later weigh?',
-      'On the evening of the fourth day the marks received gave 1.155 bits in favour of dry weather. The six following days give 1.811 in favour of rain. The difference, 0.656 bits, corresponds to 61.2%. The bits of the past and those of the future add up.',
+      'On the fourth evening, taking into account the prior and the marks received, dry weather had an advantage of 1.155 bits. The six following days give 1.811 in favour of rain. The difference, 0.656 bits, corresponds to 61.2%. The bits of the past and those of the future add up.',
     ],
   ),
   cammino: note(
     ['25', '3', '9'],
     [
       'Perché vince la storia asciutta?',
-      'Quattro scatti e sei silenzi danno 4,164 bit a favore di dieci giorni di pioggia. Prima di leggere il nastro, però, una pioggia di dieci giorni era sfavorita di 4,848. La storia asciutta vince per 0,683 bit. Le storie intermedie pagano in più i passaggi.',
+      'Nel nastro 0010111000 quattro scatti e sei silenzi danno 4,164 bit a favore di dieci giorni di pioggia. Prima di leggere il nastro, però, una pioggia di dieci giorni era sfavorita di 4,848. La storia asciutta vince per 0,683 bit. Le storie intermedie pagano in più i passaggi.',
     ],
     [
       'Why does the dry story win?',
-      'Four signals and six silences give 4.164 bits in favour of ten days of rain. Before the tape was read, however, ten days of rain were at a disadvantage of 4.848. The dry story wins by 0.683 bits. The stories in between pay for the passages as well.',
+      'On tape 0010111000 four signals and six silences give 4.164 bits in favour of ten days of rain. Before the tape was read, however, ten days of rain were at a disadvantage of 4.848. The dry story wins by 0.683 bits. The stories in between pay for the passages as well.',
     ],
   ),
   regimi: note(
     ['22', '8', '29'],
     [
       'Quanto costa un solo cambiamento?',
-      'A regolazione compiuta la catena paga 4,798 bit per passare al livello basso e 1,426 per i ventisette anni in cui poteva farlo e non l’ha fatto, 6,224 in tutto. Indicare l’anno fra i 99 possibili ne costerebbe 6,629. La data è già contenuta nella descrizione.',
+      'A regolazione compiuta la catena paga 4,798 bit per passare al livello basso e 1,426 per i ventisette anni in cui poteva farlo e non l’ha fatto, 6,224 in tutto. Indicare l’anno fra i 99 possibili ne costerebbe 6,629. Il costo della data è dunque compreso in quello dei passaggi.',
     ],
     [
       'What does a single change cost?',
-      'When the tuning is complete the chain pays 4.798 bits to pass to the low level and 1.426 for the twenty-seven years in which it could have done so and did not, 6.224 in all. To name the year among the 99 possible ones would cost 6.629. The date is already contained in the description.',
+      'When the tuning is complete the chain pays 4.798 bits to pass to the low level and 1.426 for the twenty-seven years in which it could have done so and did not, 6.224 in all. To name the year among the 99 possible ones would cost 6.629. The cost of the date is thus included in the cost of the transitions.',
     ],
   ),
   fusione: note(
     ['11', '3', '8'],
     [
       'Quanto vale la centesima antenna?',
-      'Una lettura con errore di 1 km porta 1,161 bit, due letture 1,585, quattro 2,044 e cento 4,324. Raddoppiare le letture tende ad aggiungere sempre mezzo bit, e ogni nuova antenna insegna meno della precedente.',
+      'Con errori indipendenti di scarto tipico 1 km, una lettura porta 1,161 bit, due letture 1,585, quattro 2,044 e cento 4,324. La centesima ne aggiunge appena ½ log₂(401/397) ≈ 0,007. Raddoppiando il numero delle letture il guadagno tende a mezzo bit.',
     ],
     [
       'What is the hundredth antenna worth?',
-      'A reading with an error of 1 km brings 1.161 bits, two readings 1.585, four 2.044 and a hundred 4.324. To double the readings tends always to add half a bit, and every new antenna teaches less than the one before.',
+      'With independent errors of standard deviation 1 km, one reading brings 1.161 bits, two readings 1.585, four 2.044 and a hundred 4.324. The hundredth adds only ½ log₂(401/397) ≈ 0.007 bits. The gain from doubling the number of readings approaches half a bit.',
     ],
   ),
   guadagno: note(
@@ -784,22 +784,22 @@ const notes = {
     ['8', '6'],
     [
       'Quanto sa una copia della copia?',
-      'Con un errore del 10% a ogni passaggio, la lettura porta 0,531 bit, il quaderno 0,320 e una terza copia 0,198. Dopo dieci passaggi ne restano 0,008. Ciascuna copia basta a coprire la precedente, e nessuna può restituire ciò che la precedente ha perduto.',
+      'Con errori indipendenti di probabilità 10% a ogni passaggio, la lettura porta 0,531 bit, il quaderno 0,320 e una terza copia 0,198. Dopo dieci passaggi ne restano 0,008. Ciascuna copia basta a coprire la precedente, e nessuna può restituire ciò che la precedente ha perduto.',
     ],
     [
       'How much does a copy of the copy know?',
-      'With an error of 10% at every step, the reading carries 0.531 bits, the notebook 0.320 and a third copy 0.198. After ten steps 0.008 are left. Each copy is enough to cover the one before, and none can give back what the one before has lost.',
+      'With independent errors at a rate of 10% per step, the reading carries 0.531 bits, the notebook 0.320 and a third copy 0.198. After ten steps 0.008 are left. Each copy is enough to cover the one before, and none can give back what the one before has lost.',
     ],
   ),
   omeostasi: note(
     ['4', '6'],
     [
       'Quanto costa una settimana senza legna?',
-      'A regime ogni mattina con la stufa spenta costa in media 1,596 bit, contro 0,544 con la stufa sempre pronta. In sette mattine sono 7,369 bit di sorpresa in più. Il conto riguarda la stanza già tornata a metà mattine umide.',
+      'A regime ogni mattina con la stufa spenta costa in media 1,596 bit, contro 0,544 con la stufa sempre pronta. In sette mattine sono 7,369 bit di sorpresa in più. Il conto suppone che senza stufa le mattine umide siano già tornate a essere una su due.',
     ],
     [
       'What does a week without wood cost?',
-      'In the long run every morning with the stove unlit costs on average 1.596 bits, against 0.544 with the stove always ready. Over seven mornings that is 7.369 bits of extra surprise. The account concerns the room already back to one half damp mornings.',
+      'In the long run every morning with the stove unlit costs on average 1.596 bits, against 0.544 with the stove always ready. Over seven mornings that is 7.369 bits of extra surprise. The calculation assumes that, without the stove, half the mornings are damp again.',
     ],
   ),
   indizio: note(
@@ -828,33 +828,33 @@ const notes = {
     ['3', '4'],
     [
       'Quanto sorprende il primo viaggio a vuoto?',
-      'Dopo 16 mattine uguali la messaggera dava al ponente un quarto, e il primo viaggio a vuoto vale 2 bit. Dopo 32 gli dava un sesto, e ne vale 2,585. L’abitudine rende più rara la sorpresa e più grande quando arriva.',
+      'Dopo sedici mattine uguali la messaggera assegna al ponente un quarto. Un nastro trovato là vale 2 bit di sorpresa, ma la messaggera consulta ancora il registro e si risparmia il viaggio a vuoto. Dopo trentadue mattine assegna al ponente un sesto e il primo viaggio a vuoto vale 2,585 bit.',
     ],
     [
       'How surprising is the first wasted journey?',
-      'After 16 equal mornings the messenger gave the west one quarter, and the first wasted journey is worth 2 bits. After 32 she gave it one sixth, and it is worth 2.585. Habit makes surprise rarer and greater when it comes.',
+      'After sixteen mornings alike the messenger gives the west one chance in four. Finding the tape there is worth 2 bits of surprise, but she still consults the register and saves herself a wasted journey. After thirty-two mornings she gives the west one chance in six and the first wasted journey is worth 2.585 bits.',
     ],
   ),
   neuroni: note(
     ['44', '13'],
     [
       'Lo stesso cielo può dare due gradienti?',
-      'Con pioggia prevista al 75%, un giorno bagnato costa 0,415 bit e uno asciutto 2. Il segno della correzione cambia col diario. Il peso di ogni caso nella media dipende dalla frequenza vera.',
+      'Se alla pioggia si assegna il 75%, un giorno di pioggia costa 0,415 bit e uno asciutto 2. Il segno della correzione cambia col diario. Il peso di ogni caso nella media dipende dalla frequenza vera.',
     ],
     [
       'Can one sky yield two gradients?',
-      'At 75% predicted rain a wet day costs 0.415 bits and a dry one 2. The correction changes sign with the diary. The true frequency determines each case’s weight in the mean.',
+      'With a 75% forecast probability of rain, a rainy day costs 0.415 bits and a dry one 2. The correction changes sign with the diary. The true frequency determines each case’s weight in the mean.',
     ],
   ),
   probabilita: note(
     ['2', '2'],
     [
       'Che cosa perdi contando solo i successi?',
-      'Due lanci equi indipendenti danno due bit. Il numero di teste ha probabilità 1/4, 1/2, 1/4 ed entropia 1,5 bit. Quando c’è una sola testa hai dimenticato l’ordine.',
+      'Due lanci indipendenti di una moneta equa danno due bit. Il numero di teste ha probabilità 1/4, 1/2, 1/4 ed entropia 1,5 bit. Se c’è una sola testa, dal conteggio non sai a quale lancio sia uscita.',
     ],
     [
       'What is lost by counting successes alone?',
-      'Two fair independent tosses give two bits. Head count has probabilities 1/4, 1/2, 1/4 and entropy 1.5 bits. With exactly one head you forgot the order.',
+      'Two independent tosses of a fair coin give two bits. The number of heads has probabilities 1/4, 1/2, 1/4 and entropy 1.5 bits. With just one head the count cannot tell you on which toss it came up.',
     ],
   ),
   matrice: note(
@@ -875,7 +875,7 @@ const notes = {
       'Una perdita in nat divisa per ln 2 diventa una perdita in bit. Anche il gradiente si moltiplica per circa 1,443. Riduci il passo dello stesso fattore per ottenere lo stesso aggiornamento SGD.',
     ],
     [
-      'What if you change logarithm base?',
+      'What if you change the base of the logarithm?',
       'Dividing a loss in nats by ln 2 gives bits. The gradient also grows by a factor of about 1.443. Reduce the step by the same factor for the same SGD update.',
     ],
   ),
@@ -883,11 +883,11 @@ const notes = {
     ['44', '8'],
     [
       'Un passo grande migliora sempre il codice?',
-      'Se la parabola rappresenta un costo in eccesso di quattro bit, con η = 1/2 ne resta uno. Con η = 2 ne restano quattro. Osserva la distanza dal minimo dopo il salto.',
+      'Se misuri il costo della parabola in bit, partendo da 1 hai un eccesso di due bit. Con η = 1/2 ne resta mezzo. Con η = 2 ne restano due. Osserva la distanza dal minimo dopo il salto.',
     ],
     [
       'Does a big step always improve the code?',
-      'If the parabola represents an excess cost of four bits, η = 1/2 leaves one. With η = 2 all four remain. Watch the distance from the minimum after the jump.',
+      'If the cost on the parabola is measured in bits, starting at 1 gives an excess cost of two bits. A step size of 1/2 leaves half a bit. With η = 2 both bits remain. Watch the distance from the minimum after the jump.',
     ],
   ),
   logaritmi: note(
@@ -905,18 +905,18 @@ const notes = {
     ['3', '4'],
     [
       'Zero successi significa probabilità zero?',
-      'Dopo zero successi su otto con prior uniforme, la previsione per il prossimo è 1/10. Se arriva un successo paghi 3,32 bit. La frequenza grezza gli avrebbe dato costo infinito.',
+      'Con una distribuzione a priori uniforme, dopo otto insuccessi la probabilità di successo alla prova seguente è 1/10. Se arriva un successo paghi 3,32 bit. La frequenza grezza gli avrebbe dato costo infinito.',
     ],
     [
       'Do zero successes imply zero probability?',
-      'After zero successes out of eight with a uniform prior, the next success has probability 1/10. If it happens you pay 3.32 bits. Raw frequency would give infinite cost.',
+      'With a uniform prior, after eight failures the probability of success on the next trial is 1/10. If it happens you pay 3.32 bits. Raw frequency would give infinite cost.',
     ],
   ),
   svm: note(
     ['41', '17'],
     [
       'Un margine è una probabilità?',
-      'Raddoppiare tutti i punteggi non cambia il lato della frontiera. Per misurare sorpresa serve trasformarli in probabilità calibrate su dati separati. A 80% il costo di un successo è 0,322 bit.',
+      'Raddoppiare tutti i punteggi non cambia il lato della frontiera. Per misurare la sorpresa occorre trasformarli in probabilità calibrate su dati separati. Con una probabilità dell’80% un successo costa 0,322 bit.',
     ],
     [
       'Is a margin a probability?',
@@ -949,21 +949,21 @@ const notes = {
     ['8', '20'],
     [
       'La direzione più variabile è la più utile?',
-      'Un’asta guasta si riconosca soltanto dal segno della differenza fra le due letture, con segni ugualmente frequenti e indipendenti dal livello. La somma conserva il 90% della varianza e nemmeno un bit sul guasto. Il bit intero si trova nella direzione che si era scartata.',
+      'Un’asta guasta si riconosca soltanto dal segno della differenza fra le due letture, con segni ugualmente frequenti e indipendenti dal livello. La somma conserva il 90% della varianza e non dà alcuna informazione sul guasto. Il bit intero si trova nella direzione che si era scartata.',
     ],
     [
       'Is the most variable direction the most useful?',
-      'Let a faulty gauge be recognised only by the sign of the difference between the two readings, with signs equally frequent and independent of the level. The sum keeps 90% of the variance and not a single bit about the fault. The whole bit lies in the direction that was discarded.',
+      'Let a faulty gauge be recognised only by the sign of the difference between the two readings, with signs equally frequent and independent of the level. The sum keeps 90% of the variance and tells us nothing about the fault. The whole bit lies in the direction that was discarded.',
     ],
   ),
   oja: note(
     [null, '20'],
     [
-      'Quanti bit occorrono per dire l’asse?',
+      'Quanti bit occorrono per dire l’asse e il verso?',
       'L’ombra ha lo stesso significato per chi scrive e per chi legge soltanto se entrambi conoscono l’asse. Con 720 posizioni equiprobabili, una ogni mezzo grado sull’intero giro, costa 9,492 bit una volta per tutte. Se il neurone cambia direzione a ogni marea la spesa si ripete, a meno che il gemello non riceva le stesse maree.',
     ],
     [
-      'How many bits does it take to state the axis?',
+      'How many bits does it take to specify the axis and its orientation?',
       'The shadow means the same to writer and reader only if both know the axis. With 720 equally likely positions, half a degree apart over the full turn, it costs 9.492 bits once and for all. If the neuron changes direction at every tide the expense is repeated, unless its twin receives the same tides.',
     ],
   ),
@@ -1059,11 +1059,11 @@ const notes = {
     ['2', null, '35'],
     [
       'Quando arriva la notizia?',
-      'Fino al quarto viaggio il primo approdo vale zero, sia che il premio esista sia che non esista. La sua tabella non dà alcun bit sull’esistenza del premio. Al quinto viaggio il numero cambia, e una domanda che era in bilico fra due ipotesi equiprobabili riceve in un colpo il suo bit.',
+      'Per i primi quattro viaggi il primo approdo vale zero, sia che il premio esista sia che non esista. Quel numero non dà alcun bit sull’esistenza del premio. Al quinto viaggio, se γ è positivo, il numero cambia solo se il premio c’è. Una domanda in bilico fra due ipotesi equiprobabili riceve in un colpo il suo bit.',
     ],
     [
       'When does the news arrive?',
-      'Until the fourth voyage the first landing is worth zero, whether the prize exists or not. Its table gives no bits about the existence of the prize. On the fifth voyage the number changes, and a question poised between two equally likely hypotheses receives its bit at a stroke.',
+      'For the first four voyages the first landing is worth zero, whether the prize exists or not. That number gives no information about the existence of the prize. On the fifth voyage, if γ is positive, the number changes only if the prize is there. A question poised between two equally likely hypotheses receives its bit at a stroke.',
     ],
   ),
   policy: note(
@@ -1081,22 +1081,22 @@ const notes = {
     ['19'],
     [
       'Una popolazione di copie uguali quanti bit ha acquistato?',
-      'Senza errori i nastri diventano tutti copie del migliore, che ha 43 posizioni giuste, e la formula segna 27,3 bit. Essa suppone però che in ogni posizione la scelta buona sia ancora presente nella popolazione. Qui si è soltanto scelto un nastro fra 64, e questa scelta vale al più 6 bit.',
+      'Senza errori i nastri diventano tutti copie del migliore, che ha 43 posizioni giuste, e la formula segna 27,3 bit. Essa suppone però che la scelta buona abbia la stessa frequenza in ogni posizione. Qui in 43 posizioni la frequenza è uno, nelle altre è zero. Si è soltanto scelto un nastro fra 64, e questa scelta vale al più 6 bit.',
     ],
     [
       'How many bits has a population of equal copies acquired?',
-      'Without errors the tapes all become copies of the best, which has 43 right positions, and the formula shows 27.3 bits. It assumes, however, that at every position the good choice is still present in the population. Here a single tape among 64 has been chosen, and that choice is worth at most 6 bits.',
+      'Without errors the tapes all become copies of the best, which has 43 right positions, and the formula shows 27.3 bits. The formula assumes that the good choice has the same frequency at every position. Here the frequency is one at 43 positions and zero at the rest. A single tape among 64 has been chosen, and that choice is worth at most 6 bits.',
     ],
   ),
   incrocio: note(
     ['19'],
     [
       'Dove finisce la varietà?',
-      'Alla partenza ogni posizione vale quasi un bit di entropia, e le 64 posizioni ne danno 63,1. Alla fine l’entropia è zero e i bit acquisiti sono 64. Il dubbio su quale scelta fosse nei nastri è diventato certezza su quale scelta sia la buona. Un sorteggio avrebbe consumato la stessa varietà senza acquistare nulla.',
+      'Alla partenza ogni posizione vale quasi un bit di entropia, e le 64 posizioni ne danno 63,1. Con l’incrocio senza errori, alla fine l’entropia è zero e i bit acquisiti sono 64. Il dubbio su quale scelta fosse nei nastri è diventato certezza su quale scelta sia la buona. Un sorteggio avrebbe consumato la stessa varietà senza acquistare nulla.',
     ],
     [
       'Where does the variety go?',
-      'At the start every position is worth almost one bit of entropy, and the 64 positions give 63.1. At the end the entropy is zero and the bits acquired are 64. The doubt about which choice was on the tapes has become certainty about which choice is the good one. A draw by lot would have used up the same variety without acquiring anything.',
+      'At the start every position is worth almost one bit of entropy, and the 64 positions give 63.1. With crossing and no errors, the final entropy is zero and the bits acquired are 64. The doubt about which choice was on the tapes has become certainty about which choice is the good one. A draw by lot would have used up the same variety without acquiring anything.',
     ],
   ),
 };

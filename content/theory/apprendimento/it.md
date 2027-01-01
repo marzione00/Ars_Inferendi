@@ -9,7 +9,7 @@ Il vettore $w$ rende minima $|y - X w|^2$ se e soltanto se gli scarti sono ortog
 
 $$X^{\top} (X w - y) = 0.$$ {#equazioni-normali}
 
-Il minimo è unico quando nessuna colonna è combinazione delle altre.
+Il vettore dei coefficienti è unico se e soltanto se nessuna colonna è combinazione delle altre.
 :::
 
 :::dimostrazione
@@ -20,7 +20,7 @@ $$|y - X(w + d)|^2 = |y - X w|^2 + |X d|^2 + 2\, d^{\top} X^{\top} (X w - y),$$
 e l’ultimo termine è nullo. La somma non può quindi diminuire, e resta uguale soltanto se $X d = 0$, cioè $d = 0$ quando le colonne sono indipendenti. Viceversa, se $g = X^{\top} (X w - y)$ non è nullo, uno spostamento $d = -\varepsilon g$ con $\varepsilon$ piccolo e positivo fa diminuire la somma di circa $2 \varepsilon |g|^2$.
 :::
 
-Le equazioni sono tante quante le incognite, come aveva notato Legendre. Geometricamente $X w$ percorre un piano al variare di $w$, e la (@equazioni-normali) individua il piede della perpendicolare condotta da $y$ al piano ([Murphy I, § 11.2.2]({{fonte:murphy1}})). Quando la tabella ha una sola colonna di uno, l’unica equazione è $\sum_i (w - y_i) = 0$, e la soluzione è la media.
+Le equazioni sono tante quante le incognite, come aveva notato Legendre. Geometricamente $X w$ percorre il sottospazio generato dalle colonne di $X$, e la (@equazioni-normali) individua la proiezione ortogonale di $y$ su quel sottospazio ([Murphy I, § 11.2.2]({{fonte:murphy1}})). Quando la tabella ha una sola colonna di uno, l’unica equazione è $\sum_i (w - y_i) = 0$, e la soluzione è la media.
 
 # registro
 
@@ -96,14 +96,14 @@ Se $L$ è convessa, un punto in cui il gradiente è nullo rende minima $L$ su tu
 Per $v$ fissato si divida per $s$ la disuguaglianza $L(v + s(u - v)) - L(v) \le s (L(u) - L(v))$ e si faccia tendere $s$ a zero. Si ottiene $\nabla L(v) \cdot (u - v) \le L(u) - L(v)$, e se il gradiente in $v$ è nullo $L(u) \ge L(v)$ per ogni $u$. Le altre due proprietà seguono sommando le disuguaglianze, oppure sostituendo la funzione affine nella definizione.
 :::
 
-Per una regola lineare nei parametri la perdita quadratica è dunque convessa, qualunque siano i dati, e scendere conduce al minimo da ogni punto di partenza. Con uno strato intermedio la garanzia [viene meno](../generazione/#due-apparecchi-indistinguibili).
+Per una regola lineare nei parametri la perdita quadratica è dunque convessa, quali che siano i dati. Con un passo costante positivo e abbastanza piccolo, la discesa lungo il gradiente della perdita complessiva conduce al minimo da ogni punto di partenza. Con uno strato intermedio la garanzia [viene meno](../generazione/#due-apparecchi-indistinguibili).
 
 # laboratorio
 
 ### Quanto può essere lungo un passo
 
 :::teorema{#discesa-garantita} Un passo che riduce la perdita
-La pendenza di $L$ non cambi più di $M$ volte lo spostamento, $|\nabla L(u) - \nabla L(v)| \le M |u - v|$. Allora
+Sia $M > 0$. La pendenza di $L$ non cambi più di $M$ volte lo spostamento, $|\nabla L(u) - \nabla L(v)| \le M |u - v|$. Allora
 
 $$L(w - \eta\, \nabla L(w)) \le L(w) - \eta \left(1 - \frac{\eta M}{2}\right) |\nabla L(w)|^2,$$ {#diminuzione-passo}
 
@@ -114,24 +114,24 @@ e la perdita diminuisce per ogni $0 < \eta < 2/M$, finché il gradiente non è n
 Lungo lo spostamento $d = -\eta \nabla L(w)$ la perdita varia dell’integrale di $\nabla L(w + s d) \cdot d$ per $s$ da zero a uno. L’integrando differisce da $\nabla L(w) \cdot d$ al più di $M s |d|^2$, dunque la variazione non supera $\nabla L(w) \cdot d + M |d|^2/2$. Sostituendo $d$ si ha la (@diminuzione-passo).
 :::
 
-La garanzia migliore si ha con $\eta = 1/M$, quando la perdita diminuisce almeno di $|\nabla L|^2/(2M)$. Il teorema non richiede che la perdita sia convessa, e vale per le reti dei capitoli seguenti, dove però $M$ è ignoto e il tasso si trova per tentativi ([Murphy I, § 8.2.2]({{fonte:murphy1}})).
+La garanzia migliore si ha con $\eta = 1/M$, quando la perdita diminuisce almeno di $|\nabla L|^2/(2M)$. Il teorema non richiede che la perdita sia convessa, ma richiede il limite sulla variazione del gradiente. Nelle reti dei capitoli seguenti un tale limite può mancare o essere ignoto, e il tasso si cerca spesso per tentativi ([Murphy I, § 8.2.2]({{fonte:murphy1}})).
 
 :::esempio{#lunghezza-passo} La lunghezza del passo
-Per una sola sera la perdita è una parabola con $M = x^2$, e il conto si può fare per intero. Sostituendo il nuovo peso nella previsione si trova $w' x - y = (1 - \eta x^2)(w x - y)$. Lo scarto diminuisce se $0 < \eta < 2/x^2$. Con vento di forza 4 il limite è 0,125. Un tasso di 0,2, innocuo nelle sere di forza 1, moltiplicherebbe per $-2{,}2$ lo scarto di una sera di forza 4.
+Per una sola sera con $x \ne 0$ la perdita è una parabola con $M = x^2$, e il conto si può fare per intero. Sostituendo il nuovo peso nella previsione si trova $w' x - y = (1 - \eta x^2)(w x - y)$. Lo scarto non nullo diminuisce in valore assoluto se $0 < \eta < 2/x^2$. Con vento di forza 4 il limite è 0,125. Un tasso di 0,2, innocuo nelle sere di forza 1, moltiplicherebbe per $-2{,}2$ lo scarto di una sera di forza 4.
 :::
 
 :::esempio{#quattro-sere-equazione} Le quattro sere in una sola equazione
 Se le misure sono già tutte disponibili la (@equazioni-normali) si risolve subito. Con una sola colonna $2(2w - 6) + 4(4w - 8) + 3(3w - 5) + (w - 3) = 0$, cioè $30 w = 62$ e $w \approx 2{,}067$. La somma dei quadrati degli scarti vale 5,867. Con il peso di 2,2, che bilanciava i segni, era di 6,4. Dopo le quattro correzioni serali, con il peso a 1,8408, è ancora di 7,397.
 :::
 
-La correzione serale usa il gradiente di una sera alla volta. Ogni passo riduce la perdita di quella sera e può aumentare quella delle altre, sicché con un tasso costante il peso oscilla e non si ferma. Il vantaggio è di non dover conservare le misure e di seguire una linea che cambi nel tempo. La stessa regola fu applicata da Bernard Widrow e Marcian Hoff nel 1960 ai pesi di un neurone artificiale ([Floreano e Mattiussi, § 3.8]({{fonte:floreano}})), e il comportamento a regime della discesa con rumore è calcolato [più avanti](../strati/#regime-sgd).
+La correzione serale usa il gradiente di una sera alla volta. Con il tasso di 0,1 ogni passo riduce la perdita di quella sera se lo scarto non è nullo e può aumentare quella delle altre. Ripetendo le quattro sere nello stesso ordine il peso continua a oscillare. Il vantaggio è di non dover conservare le misure e di seguire una linea che cambi nel tempo. La stessa regola fu applicata da Bernard Widrow e Marcian Hoff nel 1960 ai pesi di un neurone artificiale ([Floreano e Mattiussi, § 3.8]({{fonte:floreano}})), e il comportamento a regime della discesa con rumore è calcolato [più avanti](../strati/#regime-sgd).
 
 # calma
 
 ### La retta con due parametri
 
 :::proposizione{#due-incognite-due} Due incognite e due equazioni
-Per la regola $\hat{y} = a + b x$ la (@equazioni-normali) equivale a
+Per la regola $\hat{y} = a + b x$, se le forze del vento non sono tutte uguali, la (@equazioni-normali) equivale a
 
 $$b = \frac{\sum_i (x_i - \bar{x})(y_i - \bar{y})}{\sum_i (x_i - \bar{x})^2}, \quad a = \bar{y} - b \bar{x}.$$ {#retta-centrata}
 :::
@@ -144,7 +144,7 @@ Per le quattro sere $\bar{x} = 2{,}5$ e $\bar{y} = 5{,}5$, da cui $b = 7/5 = 1{,
 
 ### Una valle stretta
 
-Con due parametri la perdita è una valle a due dimensioni, e la sua curvatura dipende dalla direzione. Nella direzione di curvatura $\lambda$ lo scarto dal fondo si moltiplica a ogni passo per $1 - \eta \lambda$. Il tasso deve essere inferiore a $2/\lambda_{\max}$, e la direzione meno curva procede allora con un fattore non migliore di $1 - 2 \lambda_{\min}/\lambda_{\max}$.
+Con due parametri la metà della somma dei quadrati è una valle a due dimensioni, e la sua curvatura dipende dalla direzione. Nella direzione di curvatura $\lambda$ lo scarto dal fondo si moltiplica a ogni passo per $1 - \eta \lambda$. Il tasso deve essere inferiore a $2/\lambda_{\max}$, e la direzione meno curva procede allora con un fattore non migliore di $1 - 2 \lambda_{\min}/\lambda_{\max}$.
 
 Per le quattro sere la tabella $X^{\top} X$ ha le righe 4, 10 e 10, 30, e le sue curvature sono 33,40 e 0,599. Il rapporto è 55,8, e la discesa si muove a zigzag in una valle stretta. Se il vento si misura a partire dalla sua media, 2,5, la tabella diventa diagonale con 4 e 5 e il rapporto scende a 1,25. Le previsioni raggiungibili sono le stesse, e il fondo si raggiunge in pochi passi. Sottrarre la media agli ingressi, e portarli a grandezze confrontabili, è uno degli accorgimenti più semplici e più efficaci dell’addestramento.
 
@@ -153,11 +153,11 @@ Per le quattro sere la tabella $X^{\top} X$ ha le righe 4, 10 e 10, 30, e le sue
 ### Perché l’errore sui dati usati inganna
 
 :::teorema{#scarto-atteso} Scarti sui dati usati e su dati nuovi
-Le misure siano $y = X w^{*} + e$, con errori indipendenti di media nulla e varianza $\sigma^2$, e $w$ sia stimato con i minimi quadrati su $n$ misure con $p$ parametri. La somma media dei quadrati degli scarti sulle misure usate è $(n - p)\, \sigma^2$. Su misure nuove, prese negli stessi punti, è $(n + p)\, \sigma^2$.
+La tabella $X$ sia fissata e abbia $p$ colonne indipendenti. Le misure siano $y = X w^{*} + e$, con errori indipendenti di media nulla e varianza $\sigma^2$, e $w$ sia stimato con i minimi quadrati su $n$ misure con $p$ parametri. La somma media dei quadrati degli scarti sulle misure usate è $(n - p)\, \sigma^2$. Su misure nuove, prese negli stessi punti, è $(n + p)\, \sigma^2$.
 :::
 
 :::dimostrazione
-Le previsioni $X w$ sono la proiezione di $y$ sul piano generato dalle colonne, che ha dimensione $p$. In un sistema di assi con i primi $p$ nel piano, gli errori hanno in ogni direzione varianza $\sigma^2$. Gli scarti sono la parte di $e$ perpendicolare al piano, che ha $n - p$ componenti. L’errore delle previsioni rispetto a $X w^{*}$ è la parte contenuta nel piano, con $p$ componenti, e su misure nuove si aggiunge ai loro $n$ errori, che ne sono indipendenti.
+Le previsioni $X w$ sono la proiezione ortogonale di $y$ sul sottospazio di dimensione $p$ generato dalle colonne. Si scelgano assi ortonormali, i primi $p$ nel sottospazio. In ogni direzione gli errori hanno varianza $\sigma^2$. Gli scarti $X w - y$ sono l’opposto della componente di $e$ perpendicolare al sottospazio, con $n-p$ coordinate. L’errore delle previsioni rispetto a $X w^{*}$ è la proiezione di $e$ sul sottospazio, con $p$ coordinate. Su nuove misure si sottraggono a questa proiezione i loro $n$ errori, indipendenti dai precedenti e di media nulla, sicché le varianze si sommano.
 :::
 
 La differenza media è $2 p\, \sigma^2$. Ogni parametro toglie agli scarti una parte di rumore e ne aggiunge altrettanta alle previsioni future. Con $p = n = 4$ gli scarti sono nulli qualunque cosa sia accaduta, e l’errore su sere nuove è doppio di quello inevitabile, anche nei punti già visitati. Fuori dal loro intervallo la curva di terzo grado sbaglia molto di più, come si è visto a vento zero.
@@ -165,7 +165,7 @@ La differenza media è $2 p\, \sigma^2$. Ogni parametro toglie agli scarti una p
 Il teorema suppone che la legge vera appartenga alla famiglia. Quando non vi appartiene l’errore medio ha una parte ulteriore.
 
 :::proposizione{#distorsione-varianza} Distorsione e varianza
-Sia $\hat{f}$ la regola ricavata da un insieme casuale di dati, $\bar{f}$ la sua media su tutti gli insiemi possibili e $m$ la media condizionata. In ogni punto
+Sia $\hat{f}$ la regola ricavata da un insieme casuale di dati, $\bar{f}$ la sua media su tutti gli insiemi possibili e $m$ la media condizionata. In ogni punto in cui la previsione abbia momento secondo finito
 
 $$\mathbb{E}\left[(\hat{f} - m)^2\right] = (\bar{f} - m)^2 + \mathbb{E}\left[(\hat{f} - \bar{f})^2\right].$$ {#distorsione-formula}
 :::
@@ -178,7 +178,7 @@ Una famiglia povera sbaglia sempre nello stesso modo, una ricca insegue i dati e
 
 ### La convalida
 
-Si lasci da parte una sera, si stimino i parametri sulle altre tre e si calcoli l’errore sulla sera esclusa. Ripetendo la prova per ciascuna sera e sommando i quadrati degli errori si ottiene 8,84 con un parametro, 9,43 con due e 142,2 con tre ([Murphy I, § 4.5.5]({{fonte:murphy1}})). Tre sere non bastano a determinare una curva con quattro parametri. La curva con tre parametri sbaglia molto in questa prova. Il confronto fra le due rette rimane incerto. La prima ha un lieve vantaggio sulle quattro sere prese a turno, la seconda prevede meglio la quinta e la sesta. Per scegliere fra le due sarebbe utile sapere che cosa accade alla linea nelle sere di calma.
+Si lasci da parte una sera, si stimino i parametri sulle altre tre e si calcoli l’errore sulla sera esclusa. Ripetendo la prova per ciascuna sera e sommando i quadrati degli errori si ottiene 8,84 con un parametro, 9,43 con due e 142,2 con la parabola a tre parametri ([Murphy I, § 4.5.5]({{fonte:murphy1}})). Tre sere non bastano a determinare una curva con quattro parametri. La curva con tre parametri sbaglia molto in questa prova. Il confronto fra le due rette rimane incerto. La prima ha un lieve vantaggio sulle quattro sere prese a turno, la seconda prevede meglio la quinta e la sesta. Per scegliere fra le due sarebbe utile sapere che cosa accade alla linea nelle sere di calma.
 
 :::esempio{#oscilla-sera} Quanto oscilla una sera
 Per cento cifre indipendenti con probabilità $p$ d’inversione lo scarto tipico del conteggio è $\sqrt{100\, p (1 - p)}$. Con $p = 0{,}055$ vale circa 2,28 cifre. Per il [@scarto-atteso] la retta con due parametri suggerisce $\sigma^2 \approx 3{,}2/2 = 1{,}6$, cioè 1,26 cifre. Quattro sere fortunate possono dare l’impressione di una regola più precisa di quanto la linea consenta. Per dimezzare l’oscillazione relativa occorre spedire quattrocento zeri in luogo di cento.
@@ -193,14 +193,14 @@ Un evento accada con probabilità $p$ e la previsione dichiarata sia $q$. Il cos
 
 $$L(q) = -p \log_2 q - (1 - p) \log_2 (1 - q) = H_2(p) + D(p \,\|\, q),$$ {#costo-previsione}
 
-dove $D$ è la divergenza fra le due distribuzioni. È minimo soltanto per $q = p$.
+dove $D$ è la divergenza fra le due distribuzioni. È minimo soltanto per $q = p$. Un esito impossibile sotto $p$ non contribuisce alla media. Se invece $q$ nega un esito possibile, il costo medio è infinito.
 :::
 
 :::dimostrazione
 Si aggiunga e si sottragga $H_2(p) = -p \log_2 p - (1 - p) \log_2 (1 - p)$. La differenza è $p \log_2 (p/q) + (1 - p) \log_2 ((1 - p)/(1 - q))$, che per la [disuguaglianza di Gibbs](../informazione/#disuguaglianza-gibbs-limite) è positiva se $q \ne p$.
 :::
 
-Con $p = 0{,}8$ il minimo è 0,722 bit. L’eccedenza è di 0,132 bit per chi dichiara il 60% e di 0,618 per chi dichiara il 99%. Un criterio il cui minimo si ottiene dichiarando la probabilità che si ritiene vera si dice proprio. Il numero delle risposte esatte non lo è, perché resta uguale per ogni fiducia superiore a un mezzo, e non distingue i due impiegati. Anche il quadrato dello scarto fra $q$ e l’esito è un criterio proprio, come segue dal [@media-condizionata], ma punisce una certezza sbagliata con una penalità finita. Il logaritmo la punisce senza limite, ed è il solo dei due che si possa leggere come lunghezza di un messaggio.
+Con $p = 0{,}8$ il minimo è 0,722 bit. L’eccedenza è di 0,132 bit per chi dichiara il 60% e di 0,618 per chi dichiara il 99%. Un criterio che premia in media la dichiarazione della probabilità vera si dice proprio, e strettamente proprio se solo quella dichiarazione rende minimo il costo. Il numero delle risposte esatte non distingue i due impiegati, perché resta uguale per ogni fiducia superiore a un mezzo. Anche il quadrato dello scarto fra $q$ e l’esito è un criterio proprio, come segue dal [@media-condizionata], ma punisce una certezza sbagliata con una penalità finita. Il logaritmo la punisce senza limite, ed è il solo dei due che si possa leggere come lunghezza di un messaggio.
 
 # fiducia
 
@@ -238,58 +238,58 @@ Per ciascuna scheda si applicano le (@derivate-fiducia) con $p = t$ e senza il f
 
 Il gradiente ha la forma $(\text{previsione} - \text{esito})\, x$ già trovata per la retta con la (@gradiente-sera), come osservano [MacKay (§ 39.3)]({{fonte:mackay}}) e [Murphy I (§ 10.2)]({{fonte:murphy1}}). L’uguaglianza delle somme si può controllare sulle ottanta schede: le probabilità 0,973, 0,945, 0,890 e 0,792, moltiplicate per venti, sommano a 72, quante sono le schede salve.
 
-Il minimo può anche non esistere. Se tutte le schede salve provengono da sere più calme di tutte le perdute, moltiplicando $a$ e $b$ per un fattore crescente la fiducia tende alla certezza dell’esito osservato e il costo a zero, senza mai raggiungerlo. I parametri crescono allora senza limite, e la regola diventa una soglia netta ricavata da pochi casi.
+Il minimo può anche non esistere. Se tutte le schede salve provengono da sere più calme di tutte le perdute, si scelgano $a$ e $b$ in modo che il punteggio sia positivo per le prime e negativo per le seconde. Moltiplicandoli per un fattore crescente la fiducia nell’esito osservato tende a uno e il costo a zero, senza mai raggiungerlo. I parametri crescono allora senza limite, e la regola diventa una soglia netta ricavata da pochi casi.
 
 :::proposizione{#pesi-preferiti} Un’opinione iniziale sui pesi
-Se prima dei dati i pesi si ritengono distribuiti come una campana di media nulla e varianza $s^2$, i pesi più probabili dopo i dati rendono minimo il costo, in logaritmi naturali, aumentato di
+Se a priori i pesi sono indipendenti e gaussiani, con media nulla e varianza $s^2 > 0$, la densità a posteriori è massima per i pesi che rendono minimo il costo in logaritmi naturali aumentato di
 
 $$\frac{1}{2 s^2} \sum_j w_j^2.$$ {#penalita-pesi}
 :::
 
 :::dimostrazione
-Per la regola di Bayes il logaritmo della probabilità finale è la somma di quello della verosimiglianza, che è il costo cambiato di segno, e di quello della distribuzione iniziale, che a meno di costanti è la (@penalita-pesi) cambiata di segno.
+Per la regola di Bayes, a meno di costanti, il logaritmo della densità a posteriori è la somma di quello della verosimiglianza, cioè il costo cambiato di segno, e di quello della densità a priori, cioè la (@penalita-pesi) cambiata di segno.
 :::
 
 Con questa aggiunta il minimo esiste sempre ed è unico. [MacKay (§ 41.1)]({{fonte:mackay}}) interpreta in tal modo l’addestramento come un’inferenza, nella quale la penalità esprime un’ipotesi dichiarata. Dal suo punto di vista un solo vettore di pesi è comunque un riassunto povero, poiché molti altri spiegano gli esiti quasi altrettanto bene.
 
 :::proposizione{#incertezza-pesi} Quanto sono incerti i parametri
-Vicino al minimo il costo è circa una parabola, con la tabella delle curvature $\sum_i q_i (1 - q_i)\, x_i x_i^{\top}$. L’inversa di questa tabella è la varianza della campana che approssima la distribuzione dei parametri dopo i dati.
+Vicino al minimo il costo in logaritmi naturali si approssima con una forma quadratica. Scrivendo $x_i$ per il vettore degli ingressi, compreso l’uno del termine costante, la matrice delle curvature è $\sum_i q_i (1 - q_i)\, x_i x_i^{\top}$. Con la (@penalita-pesi) vi si aggiunge $I/s^2$. Se la matrice risultante è definita positiva, la sua inversa è la covarianza della campana che approssima la distribuzione dei pesi dopo i dati.
 :::
 
 :::dimostrazione
-La tabella è la derivata seconda del costo, che si ricava dalla seconda delle (@derivate-fiducia) come nel teorema precedente. L’esponenziale di una parabola cambiata di segno è una campana, la cui precisione è la curvatura.
+La matrice senza penalità è la derivata seconda del costo, che si ricava dalla seconda delle (@derivate-fiducia) come nel teorema precedente. L’esponenziale di una parabola cambiata di segno è una campana, la cui precisione è la curvatura.
 :::
 
-Per le ottanta schede l’incertezza su $b \approx -0{,}754$ è 0,402, più della metà del suo valore. Per una sera di forza 5, mai osservata, il punteggio $a + 5b$ è 0,581 con un’incertezza di 0,826, e la fiducia del 64,1% va intesa come un valore compreso approssimativamente fra il 44% e l’80%. Il 74,0% ottenuto per l’altra via rientra nell’intervallo.
+Per le ottanta schede senza penalità l’incertezza su $b \approx -0{,}754$ è 0,402, più della metà del suo valore assoluto. Per una forza 5, assente dalle ottanta schede, il punteggio $a + 5b$ è 0,581 con un’incertezza di 0,826, e la fiducia del 64,1% va intesa come un valore compreso approssimativamente fra il 44% e l’80%. Il 74,0% ottenuto per l’altra via rientra nell’intervallo.
 
 # unita
 
 ### La legge che rende vera la media
 
 :::teorema{#gauss-media} Il teorema di Gauss
-La densità degli errori $f$ sia positiva, derivabile con continuità e simmetrica. Se per ogni insieme di osservazioni indipendenti il valore più probabile della grandezza è la media aritmetica, allora
+La densità degli errori $f$ sia positiva, derivabile con continuità e simmetrica. Se per ogni insieme di osservazioni indipendenti la media aritmetica rende massima la verosimiglianza del parametro di posizione, allora
 
 $$f(e) = \frac{1}{\sigma \sqrt{2\pi}}\, e^{-e^2/(2\sigma^2)}.$$ {#campana-gauss}
 :::
 
 :::dimostrazione
-Sia $\psi$ la derivata di $\ln f$. Il valore più probabile $m$ soddisfa $\sum_i \psi(x_i - m) = 0$, e per ipotesi ciò accade ogni volta che $\sum_i (x_i - m) = 0$. Per la simmetria $\psi$ è dispari. Con tre osservazioni di scarti $u$, $v$ e $-(u + v)$ si ha $\psi(u) + \psi(v) = \psi(u + v)$ per ogni $u$ e $v$. Una funzione continua con questa proprietà è proporzionale all’argomento, $\psi(e) = -e/\sigma^2$, dove il segno è negativo perché $f$ abbia integrale finito. Integrando si trova la (@campana-gauss).
+Sia $\psi$ la derivata di $\ln f$. La stima di massima verosimiglianza $m$ soddisfa $\sum_i \psi(x_i - m) = 0$, e per ipotesi ciò accade ogni volta che $\sum_i (x_i - m) = 0$. Per la simmetria $\psi$ è dispari. Con tre osservazioni di scarti $u$, $v$ e $-(u + v)$ si ha $\psi(u) + \psi(v) = \psi(u + v)$ per ogni $u$ e $v$. Una funzione continua con questa proprietà è proporzionale all’argomento, $\psi(e) = -e/\sigma^2$, dove il segno è negativo perché $f$ abbia integrale finito. Integrando si trova la (@campana-gauss).
 :::
 
 L’argomento di Gauss parte da ciò che gli astronomi già facevano e ne ricava l’ipotesi sugli errori che lo giustifica. Il collegamento con i quadrati è immediato.
 
 :::proposizione{#densita-costo-lettura} La densità e il costo di una lettura
-Con rumore gaussiano di larghezza $\sigma$ costante
+Con errori gaussiani indipendenti di media nulla e larghezza comune $\sigma > 0$
 
 $$-\log_2 f(y ∣ x) = \frac{(y - \hat{y})^2}{2 \sigma^2 \ln 2} + \log_2 (\sigma \sqrt{2\pi}).$$ {#costo-lettura}
 
-I parametri che rendono più probabili le misure sono quelli dei minimi quadrati, e la larghezza più probabile ha per quadrato la media dei quadrati degli scarti.
+A larghezza fissata i parametri di massima verosimiglianza sono quelli dei minimi quadrati. Se la somma dei quadrati è positiva, la stima di massima verosimiglianza di $\sigma^2$ è la media dei quadrati degli scarti.
 :::
 
 :::dimostrazione
-La (@costo-lettura) è il logaritmo della (@campana-gauss). Sommando sulle misure, il secondo termine non dipende dai parametri della regola. Per la larghezza, se $S$ è la somma dei quadrati, si deriva $S/(2\sigma^2) + n \ln \sigma$ e si trova $\sigma^2 = S/n$.
+La (@costo-lettura) è l’opposto del logaritmo in base due della (@campana-gauss). Sommando sulle misure, il secondo termine non dipende dai parametri della regola. Per la larghezza, se $S$ è la somma dei quadrati, si deriva $S/(2\sigma^2) + n \ln \sigma$ e si trova $\sigma^2 = S/n$.
 :::
 
-Un conteggio ammette soltanto numeri interi, e la sua probabilità si ottiene integrando la densità su un intervallo largo $\Delta$. Se $\Delta$ è piccolo rispetto a $\sigma$ il risultato è circa $f \Delta$, e nel costo compare anche $-\log_2 \Delta$. L’aggiunta è la stessa per tutte le regole. Con la larghezza più probabile il costo medio di una sera differisce fra le due rette di $\frac{1}{2} \log_2 (5{,}867/3{,}2) \approx 0{,}437$ bit, e in quattro sere il secondo parametro fa risparmiare 1,749 bit, che difficilmente ripagano la spesa di comunicarlo. Il giudizio coincide con quello della convalida.
+Se una misura continua si arrotonda a intervalli di ampiezza $\Delta$, la probabilità della lettura si ottiene integrando la densità sull’intervallo corrispondente. Se $\Delta$ è piccolo rispetto a $\sigma$ il risultato è circa $f \Delta$, e nel costo compare anche $-\log_2 \Delta$. L’aggiunta è la stessa per tutte le regole. Con la larghezza stimata per ciascuna retta e usando questa approssimazione il costo medio di una sera differisce fra le due rette di $\frac{1}{2} \log_2 (5{,}867/3{,}2) \approx 0{,}437$ bit, e in quattro sere il secondo parametro fa risparmiare 1,749 bit, che difficilmente ripagano la spesa di comunicarlo. Come nella convalida, è difficile scegliere fra le due rette.
 
 La (@costo-lettura) mostra anche che cosa cambi con altre ipotesi. Se gli errori seguono la legge $e^{-|e|/s}/(2s)$, che ha code più ampie, il costo cresce con il valore assoluto, e la stima più probabile è quella che segue la mediana. Scegliere una perdita equivale quindi a dichiarare quale genere di errori ci si aspetta.

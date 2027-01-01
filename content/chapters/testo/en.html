@@ -75,14 +75,14 @@
         <div class="formula-box"><div class="eq"><button type="button" data-term="Total probability that the next word has never been seen.">P₀</button> ≈ <button type="button" data-term="Number of entries that have appeared only once.">n₁</button> / <button type="button" data-term="Number of words in the register, repetitions included.">N</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
         <p>In the four dispatches the entries found once are the four verbs. The reserve is 4 words in 20, one fifth. For Good’s newspapers it was 2,976 in 43,989, about 6.8%.</p>
         {{figura:riserva}}
-        <p>We tried the rule on an earlier Italian edition of this book. To the first six chapters we added the one about the lighthouse lamp. The seven chapters contain 33,900 words and 4,435 distinct entries, of which 2,132 occur just once. We shuffled the words and counted the entries in the first half. On average, the rule predicted that 9.7% of the words in the second half would be new. We found just 9.7%. Both figures are averages over two hundred shuffles. In any one trial they differed by about 0.3 percentage points.</p>
+        <p>We tried the rule on an earlier Italian edition of this book. To the first six chapters we added the one about the lighthouse lamp. The seven chapters contain 33,900 words and 4,435 distinct entries, of which 2,132 occur just once. We shuffled the words and counted the entries in the first half. On average, the rule predicted that 9.7% of the words in the second half would be new. In the second half 9.7% of the words belonged to entries absent from the first. Both figures are averages over two hundred shuffles. In any one trial they differed by about 0.3 percentage points.</p>
         {{figura:crescita}}
         <p>When the order of the chapters is respected the result is worse. The first six announce 6.8% of new words, the last of the seven contains 8.5%. The rule supposes that the register and what follows it are drawn from the same urn, and a chapter on the lighthouse lamp opens another. The first dispatch of the storm season, too, would have caught the machine unprepared.</p>
         {{trattazione:riserva}}
       </section>
       <section id="ignoto">
         <h2>One tally for each</h2>
-        <p>The reserve says how much to set aside. It remains to establish whom it is for and from which rows to take it. The clerk first tried the method of the notebooks. He fixed a list of five verbs, the four already read and “corre”, and gave each the same amount α in advance. The operation is called <strong>smoothing</strong>.</p>
+        <p>The reserve says how much to set aside. It remains to establish whom it is for and from which rows to take it. The clerk first tried the method of the notebooks, which also settles for itself how much to set aside. He fixed a list of five verbs, the four already read and “corre”, and gave each the same amount α in advance. The operation is called <strong>smoothing</strong>.</p>
         <div class="formula-box"><div class="eq"><button type="button" data-term="Probability assigned to the word w after the context c.">Q(w ∣ c)</button> = [<button type="button" data-term="How many times w has appeared after c.">N(c,w)</button> + α] / [<button type="button" data-term="How many words have been read after c.">N(c)</button> + α<button type="button" data-term="Number of entries allowed. Here there are five.">V</button>]</div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
         {{trattazione:ignoto}}
         <p class="prompt">Start without initial tallies, then add one for each entry. Check that what “corre” gains exactly offsets what the other four lose.</p>
@@ -93,12 +93,12 @@
         </figure>
         {{nota:smoothing}}
         {{figura:quote}}
-        <p>The method treats every context alike, and this is its defect. After “del” the word “vicino” has been read four times, and nothing else. After “del vicino” four different words have been read on four evenings, and every evening brought a novelty. A reasonable reserve ought to be small in the first case and large in the second. With one tally for each of the ten entries of the vocabulary the opposite happens. The entries never seen at that point receive 9/14 after “del” and 6/14 after “del vicino”.</p>
+        <p>The method adds the same tallies after every context. Here we see its defect. After “del” the word “vicino” has been read four times, and nothing else. After “del vicino” four different words have been read on four evenings, and every evening brought a novelty. A reasonable reserve ought to be small in the first case and large in the second. With one tally for each of the ten entries of the vocabulary the opposite happens. The entries never seen at that point receive 9/14 after “del” and 6/14 after “del vicino”.</p>
       </section>
       <section id="token">
         <h2>The lead type</h2>
-        <p>The reserve announces that a new word is about to arrive. Which word it is still has to be said. The clerk had “corre” set letter by letter, with a closing sign. With 26 letters and a space, all equally likely, every sign costs log₂ 27, about 4.755 bits. The announcement costs 2.322 and the six signs 28.529. In all this makes 30.851 bits for a word of five letters.</p>
-        <p>The known words pay their share. Their probability is reduced to four fifths, and each costs 0.322 bits more.</p>
+        <p>The clerk went back to the register of twenty words. He set aside the fifth suggested by Turing’s rule to announce the arrival of a new entry. He still had to say which one. The clerk had “corre” set letter by letter, with a closing sign. With 26 letters and a space, all equally likely, every sign costs log₂ 27, about 4.755 bits. The announcement costs 2.322 and the six signs 28.529. In all this makes 30.851 bits for a word of five letters.</p>
+        <p>The known words pay their share. Their probability is reduced to four fifths of its former value, and each costs 0.322 bits more.</p>
         {{figura:annuncio}}
         <p>New words, however, are seldom new throughout. Anyone who has read “cane”, dog, recognises a good part of “cani”, dogs. The archive’s printing shop already kept the most frequent groups of letters cast in a single block, and the clerk adopted its method. The units handed to the model, whether letters, fragments or whole words, are called <strong>tokens</strong>. A procedure for choosing them, devised by Philip Gage in 1994 to compress data, merges at each step the most frequent pair of neighbouring signs. It is known as BPE, for <i>byte pair encoding</i> (<a href="{{fonte:murphy1}}">Murphy, § 1.5.4.4</a>). Rico Sennrich and his colleagues later adapted it to the translation of rare words (<a href="{{fonte:arxiv1508_07909}}">Sennrich, Haddow and Birch</a>).</p>
         {{trattazione:token}}
@@ -159,7 +159,7 @@
       {{teoria}}
       <section id="verifica">
         <h2>Exercises on the register</h2>
-        <div class="quiz" data-hint="Count the words from the subject to the verb, then add the one to be predicted.">
+        <div class="quiz" data-hint="Count the subject and all the words that follow it up to and including the verb.">
           <h3>I. As far as the subject</h3>
           <p>What is the smallest order of n-gram that includes “cani” when the verb after “i cani del vicino” is predicted?</p>
           <div class="tools js"><button>2</button><button>3</button><button data-ok>4</button></div>

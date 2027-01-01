@@ -37,8 +37,8 @@ function budget(b, { length = 60000 } = {}) {
       'readout',
       t('La previsione cambia?', 'Does prediction change?'),
       t(
-        'Confrontiamo il costo medio delle stesse quattro frasi con i due dizionari. La precisione che perde meno su questo campione può cambiare su un altro testo.',
-        'Measure the mean cost of the same four sentences with either dictionary. The precision that loses least on this sample might change on another text.',
+        'Confrontiamo il costo medio per token sulle stesse quattro frasi di prova con i due dizionari. La precisione più conveniente su questo campione può cambiare su un altro testo.',
+        'Compare the mean cost per token with the two dictionaries on the same four test sentences. A different precision may give the lowest cost on another text.',
       ),
       bars(names, [base, loss], 1, 'L · bit/token', (x) => fmt(x, 5)),
       'ΔL = ' + fmt(delta, 6) + ' bit/token',

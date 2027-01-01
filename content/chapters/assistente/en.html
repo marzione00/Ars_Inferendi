@@ -49,7 +49,7 @@
       </section>
       <section id="laboratorio">
         <h2>The right answer for Tuesday</h2>
-        <p>The first remedy was that of the schools. Questions were written with the desired answer beside them, and training continued on those sheets. The procedure is called <strong>supervised fine-tuning</strong>, or SFT. The machine reads the whole question, and the error is measured only on the words of the answer.</p>
+        <p>The first remedy came from the schools. Questions were written with the desired answer beside them, and training continued on those sheets. The procedure is called <strong>supervised fine-tuning</strong>, or SFT. The machine reads the whole question, and the error is measured only on the words of the answer.</p>
         <div class="formula-box"><div class="eq">L = −∑ᵢ <button type="button" data-term="Weight of the cost. It is zero on the words of the question and one on those of the answer.">mᵢ</button> · log₂ <button type="button" data-term="Probability given to the word observed after reading those before it.">Q(tᵢ ∣ prefix)</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
         {{figura:coperta}}
         <p>This mask decides which errors count. The <a href="../transformer/#ordine">causal</a> one decides which sheets can be read. A word of the question bears on the answer even if nobody checks how it had been predicted.</p>
@@ -62,7 +62,7 @@
         </figure>
         {{nota:sft}}
         {{figura:tiro}}
-        <p>Five corrections on Tuesday bring the cost of that answer from 1 to 0.351 bits. At the same time the right answer for Wednesday rises to 2.212. With a single weight, what is granted to one day is taken from the other. To learn both opening times the correction must depend on the question.</p>
+        <p>Five corrections on Tuesday bring the cost of that answer from 1 to 0.351 bits. At the same time the cost of the right answer for Wednesday rises to 2.212. With a single weight, what is granted to one day is taken from the other. To learn both opening times the correction must depend on the question.</p>
       </section>
       <section id="lora">
         <h2>Two thin strips</h2>
@@ -81,7 +81,7 @@
       </section>
       <section id="preferenze">
         <h2>The judgement of the visitors</h2>
-        <p>Writing perfect answers took time, and the director proposed something more economical. Visitors were shown two answers to the same question, and pointed to the better one. From the choices a score is derived, the <strong>reward model</strong>, and the machine is corrected so as to obtain a high one. The procedure is known by the letters <strong>RLHF</strong> (<a href="{{fonte:rl}}">Ouyang and others, 2022</a>).</p>
+        <p>Writing perfect answers took time, and the director proposed something more economical. Visitors were shown two answers to the same question, and pointed to the better one. Their choices are used to train a judge, the <strong>reward model</strong>. The judge assigns each answer a score and the machine is trained to score well. The procedure is known by the letters <strong>RLHF</strong> (<a href="{{fonte:rl}}">Ouyang and others, 2022</a>).</p>
         <p>To the question about Tuesday three visitors out of four preferred “9”. The judge derived from this an advantage of ln 3. To prevent the machine from chasing the score until it forgot the language, the distance from the starting probabilities was charged as well, with a weight β.</p>
         {{trattazione:preferenze}}
         <p class="prompt">Compare β = 4 with β = 0.25. Predict which of the two leaves the machine closer to the reference.</p>
@@ -148,7 +148,7 @@
         <p>It remained to decide when to keep silent. The lookout of the lighthouse took four hours to go to Mneme and back. Sending him to a closed door cost four hours. Answering “I do not know, ask the porter” cost one, the time to find the porter.</p>
         <div class="formula-box"><div class="eq"><button type="button" data-term="Mean cost of answering, in hours, if the answer is right with probability p.">4 (1 − p)</button> &lt; <button type="button" data-term="Cost of abstaining, in hours.">1</button> ⇔ p &gt; 3/4</div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
         {{figura:rifiuto}}
-        <p>With the notice for Tuesday <i>p</i> is 7/8 and answering costs half an hour on average. Without a notice <i>p</i> is one half and it costs two. It is better to answer in the first case and to keep silent in the second. The threshold depends on the two costs, and changes with whoever asks (<a href="{{fonte:murphy1}}">Murphy, § 5.1</a>).</p>
+        <p>If the machine’s probabilities are reliable, with the Tuesday notice <i>p</i> is 7/8 and answering costs half an hour on average. Without a notice <i>p</i> is one half and it costs two. It is better to answer in the first case and to keep silent in the second. At three quarters the costs are equal. The threshold depends on the two costs, and changes with whoever asks (<a href="{{fonte:murphy1}}">Murphy, § 5.1</a>).</p>
         {{trattazione:soglia}}
       </section>
       <section id="delegati">
@@ -157,7 +157,7 @@
         <p>The monthly summary recorded one day of rain. If all thirty dates are equally likely, the uncertainty is log₂ 30 ≈ 4.907 bits. The assistant directed the delegates to the office at Vesper-3, where the tapes from the date recorders were kept.</p>
         {{figura:delegati}}
         <p>“The tape reads 01011,” the assistant replied. “Eleven full days had passed when the relay tripped. I can give you the date it tripped. To estimate when it rained, we also need the <a href="../inferenza/#silenzi">test records</a>.”</p>
-        <p>The secretary found the director’s correction in the minutes. Given the eleven days of silence and the calibration results, the probability of rain on the twelfth was 27 in 266. It was the likeliest date. Even so, the Council would have been wrong nearly nine times out of ten had it given that date as certain.</p>
+        <p>The secretary found the director’s correction in the minutes. The tape and the test records alone gave the twelfth 27 chances in 266. That was where the director had stood before opening the <a href="../inferenza/#inchiesta">file on the walkway</a>. It was the likeliest date, yet anyone choosing it would have been wrong nearly nine times out of ten. Even the evidence of the umbrella brought the figure up to just 1,998 in 6,300. The Council had asked whether it had rained by then. The delegates wanted to know when.</p>
         {{trattazione:delegati}}
       </section>
       {{teoria}}

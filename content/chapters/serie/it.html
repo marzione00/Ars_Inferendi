@@ -52,8 +52,8 @@
         {{figura:galleggiante}}
         <p>Ogni mattina la stazione trasmetteva il livello a Mneme. Il contabile sospettò che una parte di quella spesa fosse inutile, perché chi conosce il livello di ieri sa già qualcosa di quello di oggi. Indichiamo con x lo scarto dal segno e con e quello dovuto ai prelievi.</p>
         <div class="formula-box"><div class="eq">xₜ = <button type="button" data-term="Parte dello scarto che resta dopo una notte. Qui 0,6.">φ</button> <button type="button" data-term="Scarto della mattina precedente.">xₜ₋₁</button> + <button type="button" data-term="Scarto dovuto ai prelievi del giorno. È indipendente da tutti i precedenti, con media zero e varianza 1.">eₜ</button></div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
-        <p>Il modello si chiama <strong>autoregressivo</strong>, perché la serie viene confrontata con sé stessa. Il livello varia più dei prelievi, dei quali conserva una parte. La sua varianza è 1/(1 − 0,36) = 1,5625, e lo scarto tipico 1,25 centimetri. Chi prevede con la lettura di ieri si trova invece davanti alla sola varianza dei prelievi.</p>
-        <p>Secondo la <a href="../apprendimento/#unita">campana di Gauss</a> il costo di una misura cresce come il logaritmo dello scarto tipico. Il risparmio è log₂ 1,25 ≈ 0,322 bit al giorno. È l’informazione che ieri porta su oggi, la stessa differenza incontrata nel <a href="../compressione/#memoria">taccuino delle transizioni</a>.</p>
+        <p>Il modello si chiama <strong>autoregressivo</strong>, perché la serie viene confrontata con sé stessa. Il livello conserva la traccia degli scarti dovuti ai prelievi. A regime la sua varianza è 1/(1 − 0,36) = 1,5625 cm², e lo scarto tipico 1,25 centimetri. Chi prevede con la lettura di ieri si trova invece davanti al solo scarto nuovo, di varianza 1 cm².</p>
+        <p>Per gli scarti del giorno si supponga la <a href="../apprendimento/#unita">campana di Gauss</a>. A parità di precisione, il costo medio di una misura cresce come il logaritmo dello scarto tipico. Il risparmio è log₂ 1,25 ≈ 0,322 bit al giorno. È l’informazione che ieri porta su oggi, la stessa differenza incontrata nel <a href="../compressione/#memoria">taccuino delle transizioni</a>.</p>
         {{trattazione:cisterna}}
         <p class="prompt">Aumenta la parte che resta. Prevedi quando la lettura di ieri vale più di un bit.</p>
         <figure class="panel lab" data-lesson="ieri">
@@ -66,7 +66,7 @@
       </section>
       <section id="registro">
         <h2>Un ritardo nel registro</h2>
-        <p>Il registro dei prelievi mostrava un legame di altra natura. Chi attingeva dopo il tramonto veniva segnato la mattina seguente, e ogni riga conteneva i prelievi del giorno più la metà di quelli del giorno prima. Il contabile calcolò le correlazioni. A un giorno di distanza trovò 0,4, a due giorni zero.</p>
+        <p>Il registro dei prelievi mostrava un legame di altra natura. Per tener conto di chi attingeva dopo il tramonto, allo scarto del giorno si aggiungeva metà di quello del giorno prima. Se gli scarti di partenza sono indipendenti e hanno la stessa varianza, la correlazione fra le righe del registro vale 0,4 a un giorno di distanza e zero a due.</p>
         {{figura:correlogrammi}}
         <p>Una serie composta con gli scarti di oggi e degli ultimi giorni si chiama <strong>media mobile</strong>. La sua memoria finisce di colpo quando finisce il ritardo. Il grafico delle correlazioni secondo la distanza, detto correlogramma, distingue i due casi. Se si attenua a poco a poco suggerisce una valvola, se si interrompe suggerisce un ritardo.</p>
         {{trattazione:registro}}
@@ -77,7 +77,7 @@
         <p>Nello stesso mese si era bloccata la cisterna di Vesper-3. Il contabile dispose i due registri sullo stesso foglio e trovò una correlazione di 0,71. Cercò una causa comune alle due stazioni, e non ne trovò alcuna.</p>
         {{figura:sorelle}}
         <p>Yule aveva descritto il fenomeno nel 1926. In Inghilterra e nel Galles, fra il 1866 e il 1911, la quota dei matrimoni celebrati nella Chiesa anglicana e la mortalità avevano avuto una correlazione di 0,9512 (<a href="{{fonte:yule1926}}">Yule, 1926</a>). Erano diminuite entrambe. Su diecimila coppie simulate di cisterne bloccate, circa quaranta su cento superano 0,5 in un senso o nell’altro.</p>
-        <p>Il rimedio consiste nel confrontare le variazioni. Se due livelli dipendono davvero l’uno dall’altro, anche i loro movimenti quotidiani si rispondono. Per le due cisterne la correlazione delle variazioni è 0,07.</p>
+        <p>Per sapere se le due cisterne risentano di colpi comuni conviene confrontare le variazioni. Un legame fra i livelli, da solo, non implica che i loro movimenti quotidiani si rispondano. Per le due cisterne la correlazione delle variazioni è 0,07.</p>
         {{trattazione:bloccata}}
         <p class="prompt">Scorri le coppie e cerca due livelli che sembrino legati. Prevedi la correlazione delle loro variazioni.</p>
         <figure class="panel lab" data-lesson="estranee">
@@ -106,7 +106,7 @@
         {{figura:serbatoio}}
         <p>Per attraversare il secolo senza vuotarsi dovrebbe contenere 4.995 unità da cento milioni di metri cubi, più di cinque anni di portata media. Se le stesse cento portate si fossero succedute in un ordine casuale ne sarebbero bastate in media poco più di 1900. Gli anni ricchi si erano presentati insieme, e così quelli poveri.</p>
         <p>Hurst confrontò 690 serie di 75 fenomeni diversi. Divise ogni volta la capienza per lo scarto tipico, e osservò con quale potenza della durata cresceva il risultato. Per misure indipendenti ci si attende l’esponente 0,5. Egli trovò in media 0,72. Per il nostro secolo del Nilo la stessa regola dà 0,87.</p>
-        <p>Nessun modello con pochi pesi produce questo effetto a lungo. La traccia della valvola si riduce ogni giorno del 40%, e dopo venti giorni non ne resta nulla che si possa misurare. Benoit Mandelbrot, che negli anni Sessanta riprese il problema con James Wallis, lo chiamò effetto Giuseppe, dai sette anni di abbondanza e i sette di carestia.</p>
+        <p>La valvola non conserva così a lungo la traccia di un colpo. Ogni giorno la riduce del 40% e dopo venti giorni ne resta meno di una parte su diecimila. Benoit Mandelbrot, che negli anni Sessanta riprese il problema con James Wallis, lo chiamò effetto Giuseppe, dai sette anni di abbondanza e i sette di carestia.</p>
         {{trattazione:serbatoio}}
       </section>
       <section id="frazione">
@@ -115,14 +115,14 @@
         {{figura:decimi}}
         <p>Con d = 0,4 si toglie il 40% del giorno prima, il 12% di quello precedente, il 6,4% del terzo, e i pesi non finiscono mai. Un modello ARIMA nel quale d è un numero frazionario si chiama <strong>FARIMA</strong>, o ARFIMA. Un solo parametro descrive un passato intero.</p>
         <div class="formula-box"><div class="eq">ρₖ ≈ c · <button type="button" data-term="Distanza fra le due misure.">k</button><sup> <button type="button" data-term="Ordine della differenza, fra 0 e ½. Con l’esponente H di Hurst vale d = H − ½.">2d − 1</button></sup></div><p class="gloss" aria-live="polite">Seleziona un termine per leggerne il significato.</p></div>
-        <p>Le correlazioni diminuiscono come una potenza della distanza. Con d = 0,4 valgono 0,667 dopo un passo e 0,267 dopo cento. Una valvola con la stessa correlazione iniziale a cento passi non lascia nulla. Si parla allora di <strong>memoria lunga</strong>.</p>
+        <p>Le correlazioni diminuiscono come una potenza della distanza. Con d = 0,4 valgono 0,667 dopo un passo e 0,267 dopo cento. Una valvola con la stessa correlazione iniziale a cento passi lascia meno di un miliardesimo della traccia iniziale. Si parla allora di <strong>memoria lunga</strong>.</p>
         {{figura:lontano}}
         {{trattazione:frazione}}
         <p class="prompt">Avvicina d a un mezzo. Prevedi a quanti valori indipendenti equivale la media di cento misure.</p>
         <figure class="panel lab" data-lesson="frazione">
           <div class="strip">Fra nulla e tutto <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>La linea della valvola parte sempre dallo stesso punto. L’ultimo passo misura quanto vale una media. <a href="../#frazione">Apri il laboratorio separato</a></figcaption>
+          <figcaption>Le due curve partono dalla stessa correlazione a un passo. Il suo valore dipende da d. L’ultimo passo misura quanto vale una media. <a href="../#frazione">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:frazione}}
         <p>L’ultimo passo del laboratorio ha una conseguenza pratica. Con d = 0,4 la media di cento misure è incerta quanto quella di 2,7 misure indipendenti. Chi dichiarasse l’errore consueto, diviso per la radice di cento, si attribuirebbe una precisione sei volte superiore a quella reale.</p>
@@ -146,7 +146,7 @@
       </section>
       <section id="salto">
         <h2>La fine del 1898</h2>
-        <p>Il contabile tornò alle portate del Nilo. Un modello FARIMA con d = 0,36 le descriveva meglio di una valvola, e la memoria lunga pareva accertata. Guardando la figura del serbatoio notò però che la curva saliva per ventotto anni e scendeva per settantadue, con un solo punto di svolta.</p>
+        <p>Il contabile tornò alle portate del Nilo. Un modello FARIMA con d = 0,36 le descriveva meglio di una valvola, e la memoria lunga pareva accertata. Guardando la figura del serbatoio notò però che la curva aveva raggiunto il massimo nel 1898, dopo ventotto anni. Nei settantadue successivi era scesa, con qualche risalita.</p>
         {{figura:portate}}
         <p>Fino al 1898 la portata media era stata di 1.098, in seguito fu di 850. Il cambiamento è noto da tempo, e George Cobb ne studiò la data in un articolo del 1978 (<a href="{{fonte:cobb1978}}">Cobb</a>). Se a ciascun periodo si sottrae la propria media, le correlazioni a uno, due e tre anni passano da 0,50, 0,38 e 0,33 a 0,16, −0,01 e −0,07. La capienza richiesta scende da 4.995 a 1.217, l’esponente da 0,87 a 0,58.</p>
         <p>Un solo gradino basta dunque a imitare una memoria di cento anni. L’avvertimento accompagna la scoperta di Hurst fin dagli anni Settanta, e per molte serie la questione rimane aperta. Una dipendenza che si estende per secoli e un livello che cambia di rado lasciano nei correlogrammi tracce quasi uguali.</p>
@@ -161,7 +161,7 @@
           <p>La valvola lascia ogni notte il 60% dello scarto. Oggi il livello è dieci centimetri sopra il segno. Quale scarto si prevede fra due mattine?</p>
           <div class="tools js"><button>6 cm</button><button data-ok>3,6 cm</button><button>Nessuno</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Soluzione ragionata</summary><p>10 · 0,6 · 0,6 = 3,6. I <a href="#cisterna">prelievi</a> futuri hanno media zero e non spostano la previsione.</p></details>
+          <details><summary>Soluzione ragionata</summary><p>10 · 0,6 · 0,6 = 3,6. Gli scarti dovuti ai <a href="#cisterna">prelievi</a> futuri hanno media zero e non spostano la previsione.</p></details>
         </div>
         <div class="quiz" data-hint="Guarda dove la correlazione si interrompe.">
           <h3>II. Un correlogramma</h3>
@@ -172,7 +172,7 @@
         </div>
         <div class="quiz" data-hint="Le varianze dei passi si sommano.">
           <h3>III. Una cisterna bloccata</h3>
-          <p>La valvola è bloccata e lo scarto tipico di ogni giorno è 1 cm. Quanto vale l’errore tipico della previsione a sedici giorni?</p>
+          <p>La valvola è bloccata. Gli scarti giornalieri sono indipendenti e ciascuno ha scarto tipico di 1 cm. Quanto vale l’errore tipico della previsione a sedici giorni?</p>
           <div class="tools js"><button data-ok>4 cm</button><button>16 cm</button><button>1,25 cm</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Soluzione ragionata</summary><p>La varianza è 16 e la sua radice 4. Il valore 1,25 vale per la valvola <a href="#orizzonte">funzionante</a>.</p></details>
@@ -182,7 +182,7 @@
           <p>Due serie sono cresciute insieme per trent’anni, con correlazione 0,95. Quale controllo conviene fare per primo?</p>
           <div class="tools js"><button>Aggiungere altri anni</button><button>Cercare una causa comune</button><button data-ok>Correlare le differenze</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Soluzione ragionata</summary><p>Due <a href="#bloccata">livelli</a> senza legame superano spesso 0,5, e aggiungere anni non aiuta. Le variazioni dicono se i movimenti si rispondono.</p></details>
+          <details><summary>Soluzione ragionata</summary><p>Fra due <a href="#bloccata">livelli</a> senza legame la correlazione può superare 0,5 anche su registri lunghi. Conviene verificare se si muovano insieme anche le variazioni.</p></details>
         </div>
         <div class="row js"><output id="score">0 di 4 risolti</output><button id="retry">Ripeti gli esercizi</button></div>
       </section>

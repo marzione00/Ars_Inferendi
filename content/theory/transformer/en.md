@@ -2,13 +2,13 @@
 
 ### The path of information
 
-Until 2014 machine translation based on neural networks employed two recurrent networks, the first charged with summarising the sentence in a vector, the second with deriving the translation from it. Dzmitry Bahdanau, Kyunghyun Cho and Yoshua Bengio observed that a vector of fixed length forces an amount of information that grows with the sentence to be compressed into a constant space, and they allowed the second network to consult, at every word it produced, all the states of the first. The paper of 2017 keeps the consultation and suppresses the recurrence. To judge what is gained, one must compare the path that information travels in the two architectures.
+In [the translator of Bahdanau and his colleagues](../memoria/#attenzione) the second network could consult all the states of the first. The paper of 2017 retains the consultation and dispenses with recurrence. To judge what is gained one must compare the paths that information travels in the two architectures.
 
-Consider a sequence of $n$ tokens and represent the one in place $i$ by a row vector $\mathbf{x}_i$ of $D$ coordinates. A recurrent network computes the states $\mathbf{h}_i = f(\mathbf{h}_{i-1}, \mathbf{x}_i)$ one after another. The contribution of token $j$ to state $i$ passes through $i - j$ applications of the same function, and by the chain rule the corresponding derivative is a product of as many matrices:
+Consider a sequence of $n$ tokens and represent the one in place $i$ by a row vector $\mathbf{x}_i$ of $D$ coordinates. A recurrent network computes the states $\mathbf{h}_i = f(\mathbf{h}_{i-1}, \mathbf{x}_i)$ one after another. The contribution of state $j$ to state $i$ passes through $i - j$ applications of the same function, and by the chain rule the corresponding derivative is a product of as many matrices, with the larger indices on the left:
 
 $$\frac{\partial \mathbf{h}_i}{\partial \mathbf{h}_j} = \prod_{l=j+1}^{i} \frac{\partial \mathbf{h}_l}{\partial \mathbf{h}_{l-1}}.$$ {#catena}
 
-The [previous chapter](../memoria/#attenuazione-esplosione-limite) showed that such a product tends to vanish or to grow without limit as the factors increase, and that training receives from it almost null corrections precisely for the most distant dependences. Attention establishes a direct connection between every pair of positions, so that the path has length one whatever the distance between the two words and the product (@catena) reduces to a single factor.
+As we saw in the [previous chapter](../memoria/#attenuazione-esplosione-limite), as the product (@catena) grows longer the returning signal may dwindle to nothing or grow without limit. When one position is allowed to read another, attention connects them in a single step, however far apart the two words may be.
 
 ### The cost of the direct connection
 
@@ -16,9 +16,9 @@ The price of the shorter path is measured by counting the pairs. If every positi
 
 $$\sum_{i=1}^{n} i = \frac{n(n+1)}{2}.$$ {#coppie}
 
-For the four scribes the sum is ten and for a thousand words 500,500. Each comparison is a scalar product between vectors of $d$ coordinates, and the work of a layer therefore grows as $n^2 d$. A recurrent network multiplies, at every step, a state of $d$ coordinates by a matrix of order $d$, and its work grows as $n d^2$. A convolutional network, which combines $k$ adjacent positions at a time, requires an amount proportional to $k n d^2$, and must stack layers until two distant words fall within the same window ([Murphy I, § 15.5.5]({{fonte:murphy1}}), which takes up table 1 of [Vaswani and others]({{fonte:arxiv1706_03762}})). Constants aside, the ratio between the work of attention and that of the recurrent network is $n/d$: attention requires fewer operations as long as the sequence is shorter than the dimension of the vectors, and more beyond that limit. With $d = 512$, the dimension adopted in the paper, the two are equal at 512 tokens.
+For the four scribes the sum is ten and for a thousand words 500,500. Each comparison is a scalar product between vectors of $d$ coordinates, and the work of the comparisons therefore grows as $n^2 d$. A recurrent network multiplies, at every step, a state of $d$ coordinates by a matrix of order $d$, and its work grows as $n d^2$. A convolutional network, which combines $k$ adjacent positions at a time, requires an amount proportional to $k n d^2$, and must stack layers until two distant words fall within the same window ([Murphy I, § 15.5.5]({{fonte:murphy1}}), which takes up table 1 of [Vaswani and others]({{fonte:arxiv1706_03762}})). For the same width, the ratio of the work of the comparisons to that of the recurrent network therefore grows as $n/d$. When $n$ is of the order of $d$ the two terms are comparable. To say where the balance tips one would also have to count the constants and the projections that prepare the comparison.
 
-The difference that matters most in practice concerns the order of the operations. In a recurrent network state $i$ can be computed only when state $i - 1$ is known, and $n$ successive steps are needed even with an unlimited number of processors. The products counted by (@coppie) are independent of one another and are carried out together, so that the number of successive steps of an attention layer is the same for a sentence of four words and for one of a thousand.
+The difference that matters most in practice concerns the order of the operations. In a recurrent network state $i$ can be computed only when state $i - 1$ is known, and $n$ successive steps are needed even with an unlimited number of processors. If the whole sentence is already on the table, the products counted by (@coppie) are independent of one another. All ten, or all 500,500, can be started together if there are enough hands.
 
 # laboratorio
 
@@ -62,13 +62,13 @@ By (@diagonale) at least one of the two positions assigns itself a score not sma
 
 ### Which quantities have a meaning
 
-Let $R$ be an invertible matrix of order $d$. Replacing $W_Q$ with $W_Q R$ and $W_K$ with $W_K (R^{-1})^\top$ leaves the product $B$ unchanged, and with it all the scores (@bilineare). Infinitely many pairs of tables therefore describe the same head, and training reaches one that depends on the initial weights. It follows that a single coordinate of a query has no meaning of its own, which belongs instead to the scores and to the quantities that depend on them. Whoever wishes to interpret what a head has learnt therefore examines the matrix $B$, following the approach of [Elhage and others (2021)]({{fonte:circuiti2021}}).
+Let $R$ be an invertible matrix of order $d$. Replacing $W_Q$ with $W_Q R$ and $W_K$ with $W_K (R^{-1})^\top$ leaves the product $B$ unchanged, and with it all the scores (@bilineare). Infinitely many pairs of tables therefore describe the same reading, and training reaches one that depends on the initial weights. It follows that a single coordinate of a query has no meaning of its own, which belongs instead to the scores and to the quantities that depend on them. Whoever wishes to interpret the rule of comparison learnt therefore examines the matrix $B$, following the approach of [Elhage and others (2021)]({{fonte:circuiti2021}}).
 
 # riga
 
 ### A dictionary consulted by degrees
 
-A dictionary associates a value with every key, and is consulted by looking for the key equal to one’s question. The operation cannot be differentiated, because a small variation of the question leaves the answer unchanged or changes it abruptly, and offers no slope along which to correct the weights. Attention is its gradual version: the question is compared with all the keys, and the answer is the mean of the values, with a weight that grows with similarity ([Murphy I, § 15.4.1]({{fonte:murphy1}})). The exact search is recovered as a limiting case, when one score far exceeds all the others.
+A dictionary associates a value with every key, and is consulted by looking for the key equal to one’s question. A small change in the question leaves the answer unchanged or makes it jump. In the first case the slope is zero. At a jump the derivative does not exist. Neither case helps us to correct the weights. Attention is its gradual version: the question is compared with all the keys, and the answer is the mean of the values, with a weight that grows with similarity ([Murphy I, § 15.4.1]({{fonte:murphy1}})). The exact search is recovered as a limiting case, when one score far exceeds all the others.
 
 Similarity can be measured in several ways. Additive attention, which in the [previous chapter](../memoria/#attenzione) served to reread the notes, computes the score with a small network,
 
@@ -95,7 +95,7 @@ The weights are positive and add up to one. Each coordinate of the mean therefor
 The choice of the exponential admits a justification that takes up [Jaynes’s principle](../informazione/#distribuzione-canonica-principio).
 
 :::proposizione{#variazionale} The softmax as the solution of a maximum problem
-Among all the distributions $a$ over $n$ sheets, the softmax of the scores $s_1, \ldots, s_n$ is the only one that maximises the sum of the mean score and the entropy,
+Among all the distributions $a$ over $n$ sheets, the softmax of the scores $s_1, \ldots, s_n$ is the only one that maximises the sum of the mean score and the entropy in natural units,
 
 $$F(a) = \sum_{j} a_j s_j - \sum_{j} a_j \ln a_j,$$ {#compromesso}
 
@@ -134,11 +134,11 @@ If the keys all have the same length, the estimator (@nadaraya) with $\tau = \sq
 We have $|\mathbf{q} - \mathbf{k}_j|^2 = |\mathbf{q}|^2 + |\mathbf{k}_j|^2 - 2\,\mathbf{q} \cdot \mathbf{k}_j$. By hypothesis the first two terms are the same for every $j$, and the factor that comes from them cancels between numerator and denominator. There remains $e^{\mathbf{q} \cdot \mathbf{k}_j / \tau}$, which for $\tau = \sqrt{d}$ is the exponential of the score.
 :::
 
-The hypothesis on the lengths is necessary. If the keys have different lengths, the score that reproduces the regression contains the additional term $-|\mathbf{k}_j|^2 / 2\tau$, and the plain scalar product favours the longer keys. The substantial difference between the two procedures lies in the origin of the space in which distances are measured, which in statistics is assigned with the data and in the Transformer is built by training through $W_Q$ and $W_K$ ([Murphy I, § 15.4.2]({{fonte:murphy1}}), and [Murphy II, § 16.2.7]({{fonte:murphy2}})). The parameter $\tau$ governs the width of the curve: if it is too small the regression reproduces every observation with its noise, if it is too large it confuses them all.
+For the weights to agree the keys must have equal lengths. If the keys have different lengths, the score that reproduces the regression contains the additional term $-|\mathbf{k}_j|^2 / 2\tau$, and the plain scalar product favours the longer keys. The substantial difference between the two procedures lies in the origin of the space in which distances are measured, which in statistics is assigned with the data and in the Transformer is built by training through $W_Q$ and $W_K$ ([Murphy I, § 15.4.2]({{fonte:murphy1}}), and [Murphy II, § 16.2.7]({{fonte:murphy2}})). The parameter $\tau$ governs the width of the curve: if it is too small the regression reproduces every observation with its noise, if it is too large it confuses them all.
 
 ### The slope of the weights
 
-Training acts on the scores through the derivatives of the weights. Fix a row and omit the index $i$. Differentiating (@attenzione-riga), and denoting by $\delta_{jl}$ the number that equals one if $j = l$ and zero otherwise, one finds
+Let us return to the [calculation in the previous chapter](../memoria/#derivata-attenzione), distinguishing this time between changes in the weights and changes in the mean. Fix a row and omit the index $i$. Differentiating (@attenzione-riga), and denoting by $\delta_{jl}$ the number that equals one if $j = l$ and zero otherwise, one finds
 
 $$\frac{\partial a_j}{\partial s_l} &= a_j(\delta_{jl} - a_l) \\
 \frac{\partial \mathbf{o}}{\partial s_l} &= \sum_j a_j(\delta_{jl} - a_l)\,\mathbf{v}_j = a_l(\mathbf{v}_l - \mathbf{o})$$ {#pendenza}
@@ -168,9 +168,9 @@ The typical deviation of the products grows as $\sqrt{d}$, and the division brin
 
 $$\sum_j \left|\frac{\partial a_j}{\partial s_l}\right| = 2 a_l (1 - a_l) \le 2(1 - m),$$ {#saturazione}
 
-because if $a_l = m$ the factor $a_l$ does not exceed one, and if $a_l$ is another weight it does not exceed $1 - m$. A row in which a single sheet gathers almost all the weight has almost null slopes with respect to every score. With random queries and keys of 256 coordinates and ten sheets the greatest weight is on average 0.93 in the absence of the divisor, and the mean value of the bound (@saturazione) is 0.14. With the divisor the greatest weight stays around 0.32 in every dimension.
+because if $a_l = m$ the factor $a_l$ does not exceed one, and if $a_l$ is another weight it does not exceed $1 - m$. A row in which a single sheet gathers almost all the weight has almost null slopes with respect to every score. In the workshop’s trial with 256 coordinates and no divisor the largest weight averaged 0.93. The bound (@saturazione) therefore averaged only 0.14.
 
-The independence of the coordinates is a reasonable hypothesis at the beginning of training, when the weights are drawn at random, and it fails later on, since the tables learnt introduce correlations and can enlarge the scores as much as required. [@radice-varianza] therefore ensures a favourable starting point and asserts nothing about the trained model. The authors of the paper of 2017 themselves present the explanation as a suspicion, confirmed by the behaviour observed; the calculation of the variance is taken up in [Murphy I, § 15.4.3]({{fonte:murphy1}}).
+Independence of the coordinates is an idealisation of the initial conditions, when the weights are drawn at random. The tables learnt may introduce correlations and enlarge the scores. [@radice-varianza] therefore suggests a scale to start from and says nothing about the trained model. The authors of the paper of 2017 themselves present the explanation as a suspicion, confirmed by the behaviour observed; the calculation of the variance is taken up in [Murphy I, § 15.4.3]({{fonte:murphy1}}).
 
 # ordine
 
@@ -207,9 +207,9 @@ The surprise of a text is decomposed by the [chain rule](../informazione/#regola
 $$-\log_2 &P(w_1, \ldots, w_n) = \\
 &-\sum_{i=1}^{n} \log_2 P(w_i ∣ w_1, \ldots, w_{i-1})$$ {#catena-testo}
 
-By [@protezione-vale-tutti] a single pass through the network supplies all the terms, since the output of each position has read only the words that precede the one to be predicted. A sentence of $n$ words offers in this way $n$ exercises in prediction carried out together.
+Feed the network the start sign followed by the first $n-1$ words. By [@protezione-vale-tutti] a single pass through the network supplies all the terms, since the output of each position has read only the words that precede the one to be predicted. A sentence of $n$ words offers in this way $n$ exercises in prediction carried out together.
 
-When the mask is missing, the output that must predict $w_i$ may depend on $w_i$, and the cost measured during the lessons loses the meaning that it has in (@catena-testo). The function that copies the next sheet minimises the loss, and gradient descent approaches it. The cost of 0.032 bits recorded in the archive and that of 3.689 recorded in the evening therefore belong to two different problems. The second is only one bit lower than $\log_2 26 \approx 4.700$, the cost paid by whoever assigns the same probability to all the 26 entries of the register. With the mask the two measurements coincide by construction, at 1.578 bits.
+When the mask is missing, the output that must predict $w_i$ may depend on $w_i$, and the cost measured during the lessons loses the meaning that it has in (@catena-testo). Copying the next sheet gives the right answer, and in this trial gradient descent approaches that solution. The cost of 0.032 bits recorded in the archive and that of 3.689 recorded in the evening therefore belong to two different problems. The second is about one bit lower than $\log_2 26 \approx 4.700$, the cost paid by whoever assigns the same probability to all the 26 entries of the register. With the mask the two measurements coincide by construction, at 1.578 bits.
 
 ### The order of the words
 
@@ -223,9 +223,9 @@ Replacing $X$ with $PX$, the matrices $Q$, $K$ and $V$ become $PQ$, $PK$ and $PV
 $$f(PX) = P A P^\top P V = P A V = P f(X).$$
 :::
 
-Functions applied to each position possess the same property, which thus extends to the whole network. Reordering the words reorders the outputs without changing any of them, and “il cane del vicino” and “il vicino del cane” produce the same four vectors. The causal mask breaks the symmetry partially. With a single layer the last position remains indifferent to the order of those before it; from the second layer onwards it no longer is, because the intermediate rows already depend on which words each has been able to read. [Haviv and others (2022)]({{fonte:arxiv2203_16634}}) observed that causal models trained without any indication of place nevertheless derive an implicit notion of it.
+Applying the same function to each position preserves this property, which thus extends to the whole network in the absence of a mask and of information about position. Reordering the words reorders the outputs without changing any of them, and “il cane del vicino” and “il vicino del cane” produce the same four vectors. The causal mask breaks the symmetry partially. With a single layer the last position remains indifferent to the order of those before it; from the second layer onwards it may distinguish the orders, because the intermediate rows already depend on which words each has been able to read. [Haviv and others (2022)]({{fonte:arxiv2203_16634}}) observed that causal models trained without any indication of place nevertheless derive an implicit notion of it.
 
-The simplest remedy consists in adding to the vector of each word a vector that depends on its place, setting $\mathbf{x}_i = \mathbf{e}(w_i) + \mathbf{p}_i$. One could write the number $i$ in base two and use its digits as coordinates: the last changes at every place, the last but one every two, the one before it every four ([Murphy I, § 15.5.3]({{fonte:murphy1}})). The paper of 2017 replaces the digits, which jump from zero to one, with functions that oscillate regularly, faster in the first coordinates and slower in the last. To each pair of coordinates there corresponds a frequency:
+The simplest remedy consists in adding to the vector of each word a vector that depends on its place, setting $\mathbf{x}_i = \mathbf{e}(w_i) + \mathbf{p}_i$. One could write the number $i$ in base two and use its digits as coordinates: the last changes at every place, the last but one every two, the one before it every four ([Murphy I, § 15.5.3]({{fonte:murphy1}})). The paper of 2017 replaces the digits, which jump from zero to one, with functions that oscillate regularly, faster in the first coordinates and slower in the last. For even $D$ each pair of coordinates, numbered from $k = 0$ to $D/2 - 1$, has its own frequency:
 
 $$p_{i,2k} &= \sin \omega_k i \\
 p_{i,2k+1} &= \cos \omega_k i \\
@@ -237,7 +237,7 @@ $$\pmatrix{\sin \omega(i + m) \\ \cos \omega(i + m)} = \pmatrix{\cos \omega m & 
 
 The matrix in (@rotazione) depends on $m$ and is independent of $i$, so that a linear map, such as $W_Q$ and $W_K$ are, can represent the relation “$m$ places before” in the same way at every point of the sentence. The authors report that the vectors (@seni) and those learnt together with the other weights give almost identical results. The model of this book adopts the second solution, with a table of sixteen places; the rotation returns, applied directly to queries and keys, in the [chapter on scale](../scala/#posizione).
 
-With the addition of positions the limitation set by [@equivarianza] disappears altogether. [Yun and others (2020)]({{fonte:arxiv1912_10077}}) proved that Transformers approximate every continuous function between sequences on a compact set, and that without positions they approximate all those equivariant under permutations. The theorem guarantees that suitable weights exist and leaves open the question of how many examples are needed to find them.
+Adding positions lifts the restriction of [@equivarianza]. For sequences of fixed length [Yun and others (2020)]({{fonte:arxiv1912_10077}}) proved that unmasked Transformers can approximate any continuous function between sequences on a compact set, in the $L^p$ norm with $1 \le p < \infty$. Without positions the result holds for functions equivariant under permutations. The theorem guarantees that suitable weights exist and leaves open the question of how many examples are needed to find them.
 
 # teste
 
@@ -246,7 +246,7 @@ With the addition of positions the limitation set by [@equivarianza] disappears 
 If an attention matrix is a measure of similarity between words, it is natural to want more than one, since two words may be close in grammar and distant in subject ([Murphy I, § 15.5.2]({{fonte:murphy1}})). In a single head the weights $a_{ij}$ are common to all the coordinates of the value. A position that must collect the number of the subject from one sheet and the identity of the last word from another is obliged to divide a single distribution between the two, and receives the two contents attenuated and summed in the same space. With several heads each search has a distribution of its own.
 
 :::definizione{#def-teste} Multi-head attention
-For $h = 1, \ldots, H$ let $O^{(h)} = A^{(h)} X W_V^{(h)}$ be the output of a head provided with tables of its own, with $n$ rows and $d$ columns. The output of the layer is the matrix $[O^{(1)}, \ldots, O^{(H)}]\, W_O$, in which $W_O$ has $Hd$ rows and $D$ columns.
+Take $d_v = d$. For $h = 1, \ldots, H$ let $O^{(h)} = A^{(h)} X W_V^{(h)}$ be the output of a head provided with tables of its own, with $n$ rows and $d$ columns. The output of the layer is the matrix $[O^{(1)}, \ldots, O^{(H)}]\, W_O$, in which $W_O$ has $Hd$ rows and $D$ columns.
 :::
 
 Dividing $W_O$ into $H$ blocks of $d$ rows, denoted by $W_O^{(h)}$, the product becomes a sum:
@@ -254,18 +254,18 @@ Dividing $W_O$ into $H$ blocks of $d$ rows, denoted by $W_O^{(h)}$, the product 
 $$[O^{(1)}, \ldots, &O^{(H)}]\, W_O \\
 &= \sum_{h=1}^{H} A^{(h)}\, X\, W_V^{(h)} W_O^{(h)}$$ {#somma-teste}
 
-The heads therefore contribute separately, and each is described by two matrices of rank not greater than $d$: $W_Q W_K^\top$ establishes which sheets to read, $W_V W_O$ what to transfer from them. Setting $d = D/H$, as is customary, the number of parameters is $3HDd + HdD = 4D^2$ for any number of heads. Increasing them leaves the count unchanged, which for $D = 32$ is 4,096 weights, and restricts the rank of each.
+The heads therefore contribute separately, and each is described by two matrices of rank not greater than $d$: $W_Q^{(h)} (W_K^{(h)})^\top$ establishes which sheets to read, $W_V^{(h)} W_O^{(h)}$ what to transfer from them. Setting $d = D/H$, as is customary, the number of parameters is $3HDd + HdD = 4D^2$ for any number of heads. Increasing them leaves the count unchanged, which for $D = 32$ is 4,096 weights, and lowers the bound on the rank of each.
 
 ### Weight and contribution
 
-The contribution of word $j$ to position $i$ through head $h$ is the vector $a_{ij}^{(h)} \mathbf{x}_j W_V^{(h)} W_O^{(h)}$. The weight is only one of its factors, and a word that is read a great deal may contribute little if its value is almost zero in the directions used by the following layers. The 96% assigned by “vicino” to “cane” establishes what the head reads; to know the effect on the prediction, one removes the corresponding term from (@somma-teste) and repeats the measurement.
+The contribution of word $j$ to position $i$ through head $h$ is the vector $a_{ij}^{(h)} \mathbf{x}_j W_V^{(h)} W_O^{(h)}$. The weight is only one of its factors, and a word that is read a great deal may contribute little if its value is almost zero in the directions used by the following layers. The 96% assigned by “vicino” to “cane” establishes what the head reads; to measure the effect of the whole head on the prediction, one removes its term from (@somma-teste) and repeats the measurement.
 
 Let $P$ be the distribution of the texts, $Q$ that of the whole model and $Q_h$ that of the model deprived of head $h$. Adding and subtracting $\log_2 P$ in the mean variation of the cost gives
 
 $$\Delta L &= \sum_w P(w) \log_2 \frac{Q(w)}{Q_h(w)} \\
 &= \KL(P \,\|\, Q_h) - \KL(P \,\|\, Q)$$ {#spegnimento}
 
-The difference of two non-negative quantities can have either sign. If the suppression brings the model closer to the distribution of the texts the cost decreases, as happens in the laboratory when only the first head is left on. That many heads can be removed from a trained model with little loss is a fact observed in large models too ([Murphy II, § 16.2.7]({{fonte:murphy2}})). The expression (@spegnimento) requires a mean over all texts, while the measurement uses four, and a variation of 0.041 bits is too small for an effect of the sample to be excluded. It must also be considered that the rest of the network was trained in the presence of the suppressed head, and that the test says nothing about a model that had lacked it from the beginning.
+The difference of two non-negative quantities can have either sign. If the suppression brings the model closer to the distribution of the texts the cost decreases. In the laboratory the two heads bearing the same number, one in each block, are switched off together. The test cost falls when both second heads are switched off. That many heads can be removed from a trained model with little loss is a fact observed in large models too ([Murphy II, § 16.2.7]({{fonte:murphy2}})). The expression (@spegnimento) requires a mean over all texts, while the measurement uses four, and a variation of 0.041 bits is too small for an effect of the sample to be excluded. It must also be considered that the rest of the network was trained in the presence of the suppressed head, and that the test says nothing about a model that had lacked it from the beginning.
 
 :::esempio{#differenza-bit} The difference in bits
 If the word observed had probability 0.80 with the whole machine and 0.25 after the intervention, its cost rises from 0.322 to 2 bits. The difference, 1.678 bits, concerns that word and that model. The mean over many new sentences may be very different, and even of the opposite sign.
@@ -288,10 +288,10 @@ Coordinate $i$ of $A\mathbf{z}$ is written
 
 $$\sum_j a_{ij} z_j = \varepsilon \sum_j z_j + \sum_j (a_{ij} - \varepsilon)\, z_j.$$
 
-The first term is common to all the rows. In the second the coefficients are non-negative and sum to $1 - n\varepsilon$, so that its value lies between $1 - n\varepsilon$ times the least coordinate of $\mathbf{z}$ and $1 - n\varepsilon$ times the greatest. Two rows therefore differ by at most $1 - n\varepsilon$ times their difference.
+The first term is common to all the rows. In the second the coefficients are non-negative and sum to $1 - n\varepsilon$, so that its value lies between $1 - n\varepsilon$ times the least coordinate of $\mathbf{z}$ and $1 - n\varepsilon$ times the greatest. Two means therefore differ by at most $1 - n\varepsilon$ times the difference between the greatest and the least coordinates of $\mathbf{z}$.
 :::
 
-Applying (@oscillazione) to $L$ successive means, the differences are reduced at least by the factor $(1 - n\varepsilon)^L$. With four positions and weights not smaller than 0.05 the factor is 0.8, and after twenty-four layers the differences have fallen below 0.5% of the initial value. All the positions tend to the same vector and the words become indistinguishable. For networks made of attention alone, including the tables learnt, [Dong, Cordonnier and Loukas (2021)]({{fonte:arxiv2103_03404}}) proved an even faster convergence, doubly exponential in the depth, and showed that the residual connection and the inner network prevent it. Information theory has long known this effect: for any channel the contraction coefficient of the total variation distance is the greatest distance between two rows of its matrix ([Polyanskiy and Wu, theorem 33.4]({{fonte:polyanskiyWu}})), and [@contrazione] gives an elementary estimate of it. The hypothesis $\varepsilon > 0$ excludes the causal mask, with which the first position reads only itself and stays fixed while the others approach it.
+Applying (@oscillazione) to $L$ successive means, we find that the final oscillation is at most the initial oscillation multiplied by $(1 - n\varepsilon)^L$. With four positions and weights not smaller than 0.05 the factor is 0.8, and after twenty-four layers the differences have fallen below 0.5% of the initial value. All the positions tend to the same vector and the words become indistinguishable. For networks made of attention alone, including the tables learnt, [Dong, Cordonnier and Loukas (2021)]({{fonte:arxiv2103_03404}}) proved, under suitable hypotheses on the weights, an even faster convergence, doubly exponential in the depth. The residual connection and the inner network can counteract it. Information theory has long known this effect: for any channel the contraction coefficient of the total variation distance is the greatest distance between two rows of its matrix ([Polyanskiy and Wu, theorem 33.4]({{fonte:polyanskiyWu}})), and [@contrazione] gives an elementary estimate of it. The hypothesis $\varepsilon > 0$ excludes the causal mask, which gives future words zero weight.
 
 ### The sum with the input
 
@@ -303,19 +303,19 @@ Denoting by $J_l$ the matrix of the derivatives of $F_l$ and by $I$ the identity
 
 $$\frac{\partial X_L}{\partial X_0} = (I + J_{L-1}) \cdots (I + J_1)(I + J_0).$$ {#cammini}
 
-Expanding the product gives $2^L$ terms, one for each set of branches traversed, and one of them is the identity. The derivative of the loss therefore reaches the first layer even when all the matrices $J_l$ are small, whatever the depth ([Murphy I, § 13.4.4]({{fonte:murphy1}})). In a single dimension, with $J_l = 0.1$ and twenty-four branches, the product (@cammini) is about 9.85, whereas without the sum it would be $10^{-24}$. The first of the two numbers also warns of the opposite danger, since the quantities summed grow with depth, and introduces the second operation of the block.
+Expanding the product gives $2^L$ terms, one for each set of branches traversed, and one of them is the identity. The derivative of the loss therefore has a direct path to the first layer even when all the matrices $J_l$ are small ([Murphy I, § 13.4.4]({{fonte:murphy1}})). In a single dimension, with $J_l = 0.1$ and twenty-four branches, the product (@cammini) is about 9.85, whereas without the sum it would be $10^{-24}$. With $J_l = -0.1$ the product falls to $0.9^{24} \approx 0.080$. The other terms may thus reinforce the direct path or offset its effect.
 
 ### Normalisation
 
 :::definizione{#def-layernorm} LayerNorm
-Let $\mathbf{x}$ be a vector of $D$ coordinates, and let $\mu$ and $\sigma$ be the mean and the standard deviation of its coordinates. One sets
+Let $\mathbf{x}$ be a vector of $D$ coordinates, and let $\mu$ and $\sigma$ be the mean and the standard deviation of its coordinates. For $\sigma > 0$ one sets
 
 $$\LN(\mathbf{x}) = \mathbf{g} \odot \frac{\mathbf{x} - \mu}{\sigma} + \mathbf{b},$$ {#layernorm}
 
 where the sign $\odot$ denotes the product coordinate by coordinate and the vectors $\mathbf{g}$ and $\mathbf{b}$ are parameters. In the model of this book the coordinates of $\mathbf{g}$ are one and those of $\mathbf{b}$ zero.
 :::
 
-For every $\alpha > 0$ and every $\beta$ we have $\LN(\alpha\mathbf{x} + \beta) = \LN(\mathbf{x})$, because the mean becomes $\alpha\mu + \beta$ and the standard deviation $\alpha\sigma$. The operation that follows a normalisation is therefore insensitive to the overall size of the vector, which the sums (@residua) tend to increase, and receives coordinates with zero mean and unit variance, close to the hypotheses of [@radice-varianza]. The quantities $\mu$ and $\sigma$ are computed on the coordinates of a single position, and (@layernorm) consequently satisfies the conditions of [@protezione-vale-tutti]. In the block described here the normalisation precedes each operation and is internal to the branch, so that the direct path of (@cammini) remains free of it; the paper of 2017 placed it after the sum ([Murphy I, §§ 14.2.4.2 and 15.5.4]({{fonte:murphy1}})).
+For every $\alpha > 0$ and every $\beta$ we have $\LN(\alpha\mathbf{x} + \beta) = \LN(\mathbf{x})$, because the mean becomes $\alpha\mu + \beta$ and the standard deviation $\alpha\sigma$. With the values of $\mathbf{g}$ and $\mathbf{b}$ just given, the mean of the coordinates is zero and their variance is one. This is a property of a single vector, distinct from the probabilistic hypotheses of [@radice-varianza]. To avoid division by zero the computer uses $\sqrt{\sigma^2 + 10^{-5}}$ in the denominator. The variance becomes $\sigma^2/(\sigma^2 + 10^{-5})$ and invariance to a change of scale is only approximate. The quantities $\mu$ and $\sigma$ are computed on the coordinates of a single position, and (@layernorm) consequently satisfies the conditions of [@protezione-vale-tutti]. In the block described here the normalisation precedes each operation and is internal to the branch, so that the direct path of (@cammini) remains free of it. The paper of 2017 placed it after the sum (@residua) ([Murphy I, §§ 14.2.4.2 and 15.5.4]({{fonte:murphy1}})).
 
 ### The inner network
 
@@ -324,13 +324,13 @@ Once the weights are fixed, the output of attention is a linear function of the 
 $$\text{FFN}(\mathbf{x}) &= \GELU(\mathbf{x} W_1)\, W_2 \\
 \GELU(t) &= t\, \Phi(t)$$ {#ffn}
 
-The function $\Phi$ is the probability that a Gaussian variable, with zero mean and unit variance, is smaller than $t$. For large positive values $\Phi$ is close to one and the GELU lets the number through, for large negative values it cancels it, and in between it joins the two behaviours; we have $\GELU(1) \approx 0.841$ and $\GELU(-1) \approx -0.159$. The two matrices of (@ffn) have $32 \cdot 64$ elements each. Adding them to the 4,096 weights of the four tables of attention gives the 8,192 parameters of a block, divided equally between the reading of the other sheets and the processing of one’s own.
+The function $\Phi$ is the probability that a Gaussian variable, with zero mean and unit variance, is smaller than $t$. For large positive values $\Phi$ is close to one and the GELU lets the number through, for large negative values it returns a number close to zero, and in between it joins the two behaviours; we have $\GELU(1) \approx 0.841$ and $\GELU(-1) \approx -0.159$. The little model uses an approximation to GELU based on the hyperbolic tangent. The two matrices of (@ffn) have $32 \cdot 64$ elements each. Adding them to the 4,096 weights of the four tables of attention gives the 8,192 parameters of a block, divided equally between the reading of the other sheets and the processing of one’s own.
 
 # famiglie
 
 ### Two ways of decomposing a sentence
 
-A causal model supplies the factors of (@catena-testo), and their product is a probability distribution over sentences. With it one can compute the cost of a text or generate one, drawing a word at a time. A model that completes deleted words is trained with another loss. If $M$ is the set of the hidden positions and $w_{\setminus M}$ the text that remains, the loss is
+A causal model supplies the factors of (@catena-testo), and their product is a probability distribution over sentences of length $n$. With it one can compute the cost of a text or generate one, drawing a word at a time. A model that completes deleted words is trained with another loss. If $M$ is the set of the hidden positions and $w_{\setminus M}$ the text that remains, the loss is
 
 $$\ell = -\frac{1}{|M|} \sum_{i \in M} \log_2 Q(w_i ∣ w_{\setminus M}).$$ {#mascherato}
 
@@ -348,9 +348,9 @@ $$\rho = \frac{P(1,1)\,P(0,0)}{P(0,1)\,P(1,0)}$$
 could be computed from either of the two families, because the marginal probabilities appear both in the numerator and in the denominator and cancel. Choose $Q(a = 1 ∣ b = 1) = 0.8$ and $Q(a = 1 ∣ b = 0) = 0.2$, which give $\rho = 16$. Then choose $Q(b = 1 ∣ a = 1) = 0.6$ and $Q(b = 1 ∣ a = 0) = 0.4$, which give $\rho = 2.25$. The two values ought to coincide, and the distribution $P$ does not exist.
 :::
 
-A network trained on (@mascherato) is free to learn incompatible conditionals, and no constraint in its structure prevents it. It is suited to restoring a word or to providing vectors for a later analysis, tasks in which the whole text is available, while to assign a probability to a sentence or to continue it one turns to the causal model.
+The loss (@mascherato) alone does not require the network to learn compatible conditionals. The network is suited to restoring a word or to providing vectors for a later analysis, tasks in which the whole text is available, while to assign a probability to a sentence or to continue it one turns to the causal model.
 
-### Cross-reading
+### Cross-attention
 
 The third family, to which T5 belongs, keeps the request, of $m$ words, separate from the answer, of $n$, and treats every task as the transformation of one text into another ([Murphy I, § 15.7.2.3]({{fonte:murphy1}})). If $X$ and $Y$ are the matrices that represent them, the answer consults the request with queries of its own and with the keys and values of the other:
 

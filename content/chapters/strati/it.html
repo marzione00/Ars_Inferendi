@@ -67,7 +67,7 @@
           <figcaption>In questo caso la pendenza misurata è −2 per qualunque distanza. Con altre perdite due misure lontane darebbero un valore diverso da quello locale. <a href="../#derivata">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:derivata}}
-        <p>La pendenza è −2, e la manopola va alzata. Correggendola ogni volta di metà della pendenza passa da 1 a 2, poi a 2,5 e a 2,75, e lo scarto si dimezza a ogni passo. Il motore funzionava. Quando le manopole sono molte si misura la pendenza di ciascuna lasciando ferme le altre, e l’elenco ordinato dei risultati si chiama <strong>gradiente</strong>. Il <a href="../generazione/#errore">calcolo a ritroso</a> lo fornisce senza ripetere le misure.</p>
+        <p>La pendenza è −2, e la manopola va alzata. Sottraendo ogni volta metà della pendenza si passa da 1 a 2, poi a 2,5 e a 2,75, e lo scarto si dimezza a ogni passo. Il motore funzionava. Quando le manopole sono molte si misura la pendenza di ciascuna lasciando ferme le altre, e l’elenco ordinato dei risultati si chiama <strong>gradiente</strong>. Il <a href="../generazione/#errore">calcolo a ritroso</a> lo fornisce senza ripetere le misure.</p>
         <p>Una spia, che è accesa oppure spenta, non offre una pendenza. Un piccolo giro della manopola quasi sempre lascia tutto com’era. Per questa ragione Rosenblatt correggeva di una quantità fissa, e per la stessa ragione lo stadio finale della lampada del faro annuncia una probabilità (<a href="{{fonte:murphy1}}">Murphy, §§ 10.2.5 e 13.2.2</a>).</p>
         {{trattazione:laboratorio}}
       </section>
@@ -99,7 +99,7 @@
         <figure class="panel lab" data-lesson="xor">
           <div class="strip">Una retta o due confronti <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>Le due regole con una retta sbagliano una scheda ciascuna. I due confronti della prossima sezione non ne sbagliano alcuna. <a href="../#xor">Apri il laboratorio separato</a></figcaption>
+          <figcaption>La regola «almeno uno» sbaglia una scheda, «entrambi» ne sbaglia tre. I due confronti della prossima sezione non ne sbagliano alcuna. <a href="../#xor">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:xor}}
         <p>Quattordici tabelle su sedici sembrano un buon risultato. Con tre leve le schede diventano otto, le tabelle 256, e una somma pesata ne realizza 104. Con quattro leve ne realizza 1.882 su 65.536, meno del 3%. Chi leggesse soltanto le risposte della macchina potrebbe distinguere quattordici assetti delle manopole, che valgono log₂ 14, circa 3,807 bit. Per una tabella qualsiasi di quattro schede ne servono quattro (<a href="{{fonte:mackay}}">MacKay, §§ 40.2–40.3</a>).</p>
@@ -169,7 +169,7 @@
         {{nota:vettori}}
         {{figura:mappa}}
         <p>Le righe di partenza erano arbitrarie, e «cucciolo» distava 0,361 da «gatto» e 0,400 da «cane». Dopo dieci correzioni le distanze sono 1,818 e 0,284. Nessuno aveva detto alla macchina che un cucciolo può essere un cane. Le due voci dovevano prevedere lo stesso verbo e hanno ricevuto correzioni nella stessa direzione.</p>
-        <p>Il direttore domandò che cosa se ne guadagnasse. Si supponga che il registro contenga «cane» quattro volte con «abbaia» e quattro con «corre», «gatto» quattro volte con «miagola» e quattro con «salta», e «cucciolo» soltanto due volte, sempre con «abbaia». Se ogni nome ha i propri punteggi, separati da quelli degli altri, i verbi mai letti dopo «cucciolo» restano pari. Con righe di due coordinate, dopo venticinque correzioni «corre» riceve in media il 34,5% e «salta» il 6,5%. Il cane ha fatto credito al cucciolo.</p>
+        <p>Il direttore domandò che cosa se ne guadagnasse. Si supponga che il registro contenga «cane» quattro volte con «abbaia» e quattro con «corre», «gatto» quattro volte con «miagola» e quattro con «salta», e «cucciolo» soltanto due volte, sempre con «abbaia». Se ogni nome ha i propri punteggi, separati da quelli degli altri e inizialmente uguali, i verbi mai letti dopo «cucciolo» restano pari. Con righe di due coordinate, dopo venticinque correzioni «corre» riceve in media il 34,5% e «salta» il 6,5%. Il cane ha fatto credito al cucciolo.</p>
         {{figura:prestito}}
         <p>Il credito ha una scadenza. Proseguendo sulle stesse diciotto coppie la macchina impara che il cucciolo, nel registro, abbaia e basta. Dopo duecento correzioni «corre» è allo 0,7%. Come per le <a href="../apprendimento/#prova">curve troppo fedeli</a>, sono le sere tenute da parte a dire quando fermarsi.</p>
         <p>La macchina leggeva ormai le ultime due parole di ogni dispaccio, con righe trovate da sé. Una sera il guardiano scrisse «i cani del vicino in fondo alla strada» e il telegrafo si interruppe. Nella finestra erano rimaste «alla» e «strada». Del soggetto, che avrebbe deciso il verbo, non vi era più traccia. Allargare la finestra significava aggiungere manopole per ogni parola in più. Il direttore chiese se la macchina non potesse invece tenere un appunto mentre leggeva.</p>

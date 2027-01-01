@@ -514,8 +514,8 @@ export const curtains = {
       'Columns with the probability of having from zero to ten days of rain.',
     ),
     t(
-      'Le 1.024 storie raccolte secondo il numero dei giorni di pioggia. La prima colonna contiene una sola storia, le altre ne contengono molte.',
-      'The 1,024 stories gathered by the number of days of rain. The first column holds a single story, the others hold many.',
+      'Le 1.024 storie raccolte secondo il numero dei giorni di pioggia. La prima e l’ultima colonna contengono una sola storia ciascuna. Le altre ne contengono molte.',
+      'The 1,024 stories gathered by the number of days of rain. The first and last columns each hold a single story. The others hold many.',
     ),
     counting,
   ),

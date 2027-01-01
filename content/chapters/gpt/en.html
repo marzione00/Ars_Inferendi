@@ -57,7 +57,7 @@
         <h2>Thirty-six sentences</h2>
         <p>The teaching register combines four subjects with nine complements, including their absence. The verb depends only on the subject. Twenty-eight sentences serve to correct the weights, four to watch over progress and four are kept aside for the final examination. Among the last are “il cane del vicino abbaia”, the neighbour’s dog barks, and “i cani del vicino abbaiano”, the neighbour’s dogs bark.</p>
         {{figura:corpo}}
-        <p>The words of the test are all known. The combination is new. A success would show that the machine has separated the subject from the complement. On the reading of a novel the test is silent.</p>
+        <p>The words of the test are all known. The combination is new. Success would suggest that the machine can find the subject beyond the complement. On the reading of a novel the test is silent.</p>
         <p>The text is put into lower case, divided into words and the full stop detached. Index 0 marks the beginning, index 1 the unknown words. The other entries are numbered in the order in which they appear in the twenty-eight sentences.</p>
         {{trattazione:laboratorio}}
         <p class="prompt">Follow the words to their indices and then back again. Try “lupo”, wolf, which the lexicon does not contain, and observe what is left of it.</p>
@@ -86,7 +86,7 @@
         <p>To every entry corresponds a row of 32 numbers, and another to each of the sixteen places. The machine adds the row of the word and that of the place, passes the result through the <a href="../transformer/#blocco">two blocks</a>, normalises it and compares it with a column of 32 weights for every entry. Out come 26 scores, and softmax converts them into probabilities.</p>
         {{figura:tabelle}}
         {{trattazione:calcolo}}
-        <p class="prompt">Follow the last position from one step to the next. At the seventh the 32 contributions to the most probable entry appear.</p>
+        <p class="prompt">Follow the last position from one step to the next. At the fifth the 32 contributions to the most probable entry appear.</p>
         <figure class="panel lab" data-lesson="forward">
           <div class="strip">The path of the last position <span class="position"></span></div>
           <div class="playground js"></div>
@@ -96,20 +96,20 @@
       </section>
       <section id="allenamento">
         <h2>A hundred and twenty corrections</h2>
-        <p>At the start the weights were random numbers and the machine spent 4.8 bits per word, a little more than choosing at random among 26 entries. A hundred and twenty times eight sentences were drawn from the twenty-eight, the error calculated, carried back as far as the tables and the weights corrected with <a href="../strati/#ottimizzatore">Adam</a>.</p>
+        <p>At the start the weights were random numbers and the machine spent 4.8 bits per token, a little more than it would have spent assigning equal probabilities to all 26 entries. At each of 120 steps we drew eight sentences from the twenty-eight, calculated the error, propagated it back to the tables and adjusted the weights with <a href="../strati/#ottimizzatore">Adam</a>.</p>
         {{figura:discesa}}
-        <p>The cost on the sentences read falls until the last step. That on the sentences for checking touches its minimum, 1.258, after a hundred steps and then rises to 1.285. We have kept the machine of step 120, fixed in advance. It is the same signal as that of the <a href="../apprendimento/#prova">curves that were too faithful</a>.</p>
+        <p>The cost on the training sentences falls until the last step. On the validation sentences the cost reaches its minimum, 1.258, after a hundred steps and then rises to 1.285. We kept the machine at step 120, as decided in advance. It is the same signal as that of the <a href="../apprendimento/#prova">curves that were too faithful</a>.</p>
         {{trattazione:allenamento}}
         <p class="prompt">Continue the training with a single sentence and observe the two curves. Repeat with four sentences.</p>
         <figure class="panel lab" data-lesson="addestramento">
           <div class="strip">Five more corrections <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>With a single sentence its cost falls from 1.275 to 0.227 bits per token, and that of checking rises from 1.285 to 1.508. <a href="../#addestramento">Open the standalone lab</a></figcaption>
+          <figcaption>With a single sentence the cost on that sentence falls from 1.275 to 0.227 bits per token, and the validation cost rises from 1.285 to 1.508. <a href="../#addestramento">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:addestramento}}
         <figure class="panel readings" id="confronto" data-study="addestramento">
-          <div class="strip">The sentences for checking</div>
-          <p>The start is from the same weights, and five corrections are made. The bar gives the cost of the four sentences for checking, which was 1.285 bits per token before.</p>
+          <div class="strip">The validation sentences</div>
+          <p>We start from the same weights and make five corrections. The bar gives the cost on the four validation sentences, initially 1.285 bits per token.</p>
           {{confronto:addestramento}}
           <figcaption>Four different sentences improve the prediction elsewhere too, by 0.116 bits per token. A single one makes it worse by 0.223.</figcaption>
         </figure>
@@ -120,9 +120,9 @@
         {{figura:classifica}}
         <p>The ranking, however, neglects the distances. A first place won with 97% counts as much as one won with 30%. The <a href="../compressione/#intervallo">interval code</a> uses the whole probabilities. One starts from the segment between zero and one, divides it among the 26 entries and keeps the part of the word observed. At the next word that part is divided, and so on as far as the full stop.</p>
         {{figura:intervallo}}
-        <p>The length of the last segment is the probability of the whole sentence. To indicate it one needs as many binary digits as the bits of its cost, rounded up, plus one. The first sentence costs 9.929 bits and is sent with 11 digits. The four together require 43. In characters of eight digits they took up 912, and 120 when five digits were written for each of the twenty-four words, full stops included.</p>
+        <p>The length of the last interval is the probability of the whole sentence. To identify it, it suffices to round the cost in bits up to the nearest integer and add one binary digit. The first sentence costs 9.929 bits and travels in 11 digits. Encoding the four sentences separately, the clerk spent 43 digits in all. At five digits per token, full stops included, he would have spent 120. At eight per character, counting the space before each full stop in the register, he would have spent 912.</p>
         {{figura:bolletta}}
-        <p>The better the machine predicts the less is sent, and the calculation of prediction is the same as that of compression. Lowering the mean cost of a word by one bit removes one digit from the line for every word of the dispatch.</p>
+        <p>The better the machine predicts the less is sent, and the calculation of prediction is the same as that of compression. Apart from rounding, lowering the mean cost per word by one bit saves one digit on the line for every word of the dispatch.</p>
         {{trattazione:gemello}}
       </section>
       <section id="scelta">
@@ -149,9 +149,9 @@
           <figcaption>After the long sentence “abbaia” has probability 0.00359 and costs 8.122 bits, more than the 4.807 of the trigrams. <a href="../#completa">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:completa}}
-        <p>The clerk suspected the place. In the twenty-eight sentences the verb never fell beyond the sixth position, and at the seventh a full stop had always been seen. To check this the place had to be changed without touching the words. The workshop gave the last word of the long sentence the row of place four, which is that of “vicino” in the short sentence, and left everything else intact. “Abbaia” rose to 96.6%.</p>
+        <p>The clerk suspected the place. In the twenty-eight sentences the verb never fell beyond the sixth position, and the only sentences with a seventh position had a full stop there. To check this the place had to be changed without touching the words. The workshop gave the last word of the long sentence the row of place four, which is that of “vicino” in the short sentence, and left everything else intact. “Abbaia” rose to 96.6%.</p>
         {{figura:posto}}
-        <p>The opposite trial succeeded too. When the short sentence was given the places of the long one, the full stop took 94.7%. The machine knew where to look for the subject and had learnt, at the same time, that at a certain distance sentences end. In the register the two rules had never contradicted each other, and no cost measured on those sentences could have told them apart.</p>
+        <p>The opposite trial succeeded too. When the short sentence was given the places of the long one, the full stop took 94.7%. The machine was clearly giving considerable weight to position in predicting the end of the sentence. In the register the two rules had never contradicted each other, and no cost measured on those sentences could have told them apart.</p>
         <p>The remedy was a larger register, with sentences of every length, and a machine capable of learning it. The Council asked how much room it would take in the vaults of the ring.</p>
       </section>
       {{misure}}
@@ -193,7 +193,7 @@
         <div class="bridge">
           <h3>An absent-minded twin</h3>
           <p>Two entries have probabilities 1/2 and 1/8 along the path of a sentence. How many bits do they cost together? What happens if the twin, through an error in copying the weights, gives the second entry 1/16?</p>
-          <details><summary>Compare your reasoning</summary><p>The joint probability is 1/16 and the cost four bits. With a different weight the stretches of the twin’s ruler no longer coincide with those of the sender. The same number may fall on another entry, and from that point on the two machines read different sentences. The twin must be identical down to the last digit.</p></details>
+          <details><summary>Compare your reasoning</summary><p>The joint probability is 1/16 and the cost four bits. With a different weight the stretches of the twin’s ruler no longer coincide with those of the sender. The same number may fall on another entry, and from that point on the two machines read different sentences. The two machines need the same subdivisions down to the last digit used by the code.</p></details>
           <p><a href="../glossario/#token">Glossary entry</a> · <a href="../generazione/#ritmo">Generating one step at a time</a></p>
         </div>
         <h3>Historical notes and further reading</h3>

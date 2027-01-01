@@ -80,7 +80,7 @@
       <section id="regola">
         <h2>Due letture della stessa casella</h2>
         <p>Per un apparecchio ancora da costruire mancherà la comoda tabella delle cento prove. Si potrà tuttavia specificare con quale frequenza lo si esporrà alla pioggia e prevedere, sulla scorta dei collaudi, la risposta che darà in ciascuna circostanza. Nel passare dal registro alla previsione faremo un’ipotesi precisa. Tratteremo i due tassi osservati, 1/10 e 3/10, come probabilità note e stabili. Verso la fine del capitolo toglieremo anche questa semplificazione.</p>
-        <p>La probabilità di pescare una scheda asciutta sulla quale sia annotato uno scatto vale 8/100. Possiamo arrivarvi scegliendo prima le prove asciutte, poi gli scatti fra queste, oppure invertendo le due operazioni. Il simbolo ∩ designa l’intersezione, vale a dire i casi che soddisfano insieme le due condizioni.</p>
+        <p>La probabilità di pescare una scheda asciutta sulla quale sia annotato uno scatto vale 8/100. Possiamo arrivarvi scegliendo prima le prove asciutte, poi gli scatti fra queste, oppure invertendo le due operazioni.</p>
         <div class="eq">P(A ∩ R) = P(A) P(R ∣ A) = P(R) P(A ∣ R)</div>
         {{figura:tree}}
         <p>Prima della lettura attribuiamo ad A la probabilità <strong>a priori</strong> 80/100. Tenuto fermo l’esito R, la funzione che a ciascuna ipotesi associa la probabilità di quello scatto prende il nome di <strong>verosimiglianza</strong>. Vale un decimo per A e tre decimi per B. I due numeri possono benissimo avere somma diversa da uno, poiché provengono da due righe diverse.</p>
@@ -214,7 +214,7 @@
         <h3>Dalle ipotesi alla previsione</h3>
         <p>In una successione di <i>n</i> prove indipendenti a <i>p</i> fissato, ogni scatto introduce nel prodotto un fattore <i>p</i> e ogni silenzio un fattore <i>1 − p</i>. Dopo <i>k</i> scatti la densità a posteriori ha dunque la forma seguente. La costante <i>C</i> ne rende unitaria l’area.</p>
         <div class="eq">f(p ∣ k, n) = C p<sup>k</sup> (1 − p)<sup>n−k</sup></div>
-        <p>Nell’esempio dei tre lanci della seconda palla il prodotto vale <i>p²(1 − p)</i>. L’area sotto questa curva è 1/12, onde la densità si ottiene moltiplicandola per dodici. Per tornare alla domanda originaria di Bayes basta misurare la parte di quest’area compresa fra i due limiti proposti. Per prevedere invece il prossimo lancio, ogni valore di <i>p</i> dà la propria previsione e concorre alla media secondo il peso che ha ricevuto dai dati.</p>
+        <p>Nell’esempio dei tre lanci della seconda palla il prodotto vale <i>p²(1 − p)</i>. L’area sotto questa curva è 1/12, onde la densità si ottiene moltiplicandola per dodici. Per tornare alla domanda originaria di Bayes basta misurare la parte dell’area unitaria sotto la curva così ottenuta compresa fra i due limiti proposti. Per prevedere invece il prossimo lancio, ogni valore di <i>p</i> dà la propria previsione e concorre alla media secondo il peso che ha ricevuto dai dati.</p>
         {{figura:density}}
         <div class="eq">P(R<sub>n+1</sub> ∣ k, n) = ∫₀¹ p f(p ∣ k, n) dp = (k + 1)/(n + 2)</div>
         <p>Nel caso dei tre lanci possiamo ora rispondere a due domande diverse. Per stabilire quanto sia probabile che la parte azzurra occupi almeno metà del tavolo si calcola l’area sotto la curva da 1/2 a 1. Si ottiene 11/16, ossia il 68,75%. Per prevedere il colore del prossimo lancio occorre invece tenere conto anche di tutte le linee che lasciano all’azzurro meno di metà del tavolo. La probabilità di ottenere azzurro vale 3/5, ossia il 60%.</p>
@@ -234,8 +234,8 @@
           </div>
           <figcaption>L’ascissa è la probabilità di scatto sotto la pioggia. La curva mostra la densità, il tratteggio la sua media. La zona azzurra misura la probabilità compresa fra i due limiti. La scala verticale si adatta alla curva. Con «Azzera» si torna alla distribuzione uniforme. Il quaderno contiene fino a cento prove.</figcaption>
         </figure>
-        <p>Per sei scatti su venti la previsione bayesiana con la distribuzione iniziale scelta è 7/22, circa il 31,82%. La stima che rende più probabile il registro osservato, detta di <strong>massima verosimiglianza</strong>, vale invece 6/20. È la stessa frequenza alla quale tendeva la macchina del <a href="../informazione/#macchina">primo capitolo</a>, quando cercava di ridurre il costo medio della descrizione dei dati. Con venti silenzi consecutivi le due regole darebbero rispettivamente 1/22 e zero. Al primo scatto successivo la seconda previsione comporterebbe un costo ideale infinito.</p>
-        <p>Il nuovo calcolo si riferisce a una prossima prova. Per rivedere la vicenda della chiusa tenendo conto anche dell’incertezza della taratura si dovrebbero considerare entrambi i tassi incogniti. Un solo apparecchio aveva attraversato quegli undici giorni, e una sua eventuale tendenza a scattare troppo spesso li avrebbe riguardati tutti. In tal caso si fa la media del prodotto delle verosimiglianze sull’incertezza dei parametri comuni. Sostituire in ogni fattore la rispettiva media potrebbe dare un altro risultato.</p>
+        <p>Per sei scatti su venti la previsione bayesiana con la distribuzione iniziale scelta è 7/22, circa il 31,82%. La stima che rende più probabile il registro osservato, detta di <strong>massima verosimiglianza</strong>, vale invece 6/20. È la regola che seguiva la macchina del <a href="../informazione/#macchina">primo capitolo</a>, quando cercava di ridurre il costo medio della descrizione dei dati. Con venti silenzi consecutivi le due regole darebbero rispettivamente 1/22 e zero. Al primo scatto successivo la seconda previsione comporterebbe un costo ideale infinito.</p>
+        <p>Il nuovo calcolo si riferisce a una prossima prova. Per rivedere la vicenda della chiusa tenendo conto anche dell’incertezza della taratura si dovrebbero considerare entrambi i tassi incogniti. Un solo apparecchio aveva attraversato le dodici prove, dagli undici silenzi allo scatto, e una sua eventuale tendenza a scattare troppo spesso li avrebbe riguardati tutti. In tal caso si fa la media del prodotto delle verosimiglianze sull’incertezza dei parametri comuni. Sostituire in ogni fattore la rispettiva media potrebbe dare un altro risultato.</p>
       </section>
       <section id="fisher-rao">
         <h2>La distanza fra due tarature</h2>
@@ -287,7 +287,7 @@
         <p>L’apprendista aveva ricevuto cento schede tutte insieme. Il tecnico gliele porse una alla volta, chiedendo un soldo per ciascuna. Le due tarature erano le stesse di prima. Conveniva ancora comprare la centesima scheda se alla sessantesima il conto pendeva già tutto da una parte?</p>
         {{trattazione:wald}}
         <h3>Una disposizione per gli archivisti</h3>
-        <p>Nella copia del patto che tornò a Vesper-3 la data del primo temporale rimase in bianco. Il Consiglio fece iscrivere accanto al giorno dodici la dicitura suggerita dalla direttrice. Per l’avvenire dispose che, insieme ai totali mensili, si conservassero le singole letture e l’ora in cui ogni apparecchio veniva posto fuori servizio. Al contabile di Mneme, che aveva appena ottenuto una riduzione dei locali di deposito, fu lasciata la cura di trovare il posto per le nuove carte. È il problema del <a href="../compressione/">prossimo capitolo</a>.</p>
+        <p>Nella copia del patto che tornò a Vesper-3 la data della prima pioggia rimase in bianco. Il Consiglio fece iscrivere accanto al giorno dodici la dicitura suggerita dalla direttrice. Per l’avvenire dispose che, insieme ai totali mensili, si conservassero le singole letture e l’ora in cui ogni apparecchio veniva posto fuori servizio. Al contabile di Mneme, che aveva appena ottenuto una riduzione dei locali di deposito, fu lasciata la cura di trovare il posto per le nuove carte. È il problema del <a href="../compressione/">prossimo capitolo</a>.</p>
       </section>
       {{teoria}}
       <section id="verifica">
@@ -326,7 +326,7 @@
         <h2>Un problema e le fonti</h2>
         <div class="bridge">
         <h3>Il custode e la seconda telecamera</h3>
-        <p>Due telecamere indipendenti, una volta fissata la presenza dell’ombrello, riprendono lo stesso passante. Entrambe segnalano un ombrello. Quanto vale la probabilità di questa doppia lettura in una giornata di pioggia?</p>
+        <p>Due telecamere riprendono lo stesso passante. Le letture sono indipendenti una volta stabilito se l’ombrello ci sia o no. Entrambe segnalano un ombrello. Quanto vale la probabilità di questa doppia lettura in una giornata di pioggia?</p>
           <details><summary>Confronta il ragionamento</summary>
         <p>L’ombrello è uno solo. Se c’è, entrambe le telecamere lo riconoscono con probabilità 0,9². Se manca, entrambe sbagliano con probabilità 0,1². La somma pesata vale 0,8 × 0,9² + 0,2 × 0,1² = 0,65. Il quadrato di 0,74 sarebbe appropriato per due scelte indipendenti dell’ombrello a tempo fissato, ciascuna seguita dalla propria rilevazione.</p>
           </details>

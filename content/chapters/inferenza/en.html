@@ -55,8 +55,8 @@
       </section>
       <section id="condizione">
         <h2>The test ledger</h2>
-        <p>The evening before, the clerk had enjoyed the satisfaction of settling, at the modest cost of three binary digits, a dispute going back to Eidra’s first year of home rule. The <a href="../informazione/#nastro">sluice tape</a> bore the number 01011. Eleven whole days had passed when the contact closed. Opening the canal on the morning of the thirteenth therefore seemed to comply with the rule requiring the keeper to wait until the day after the first rain.</p>
-        <p>The director of the testing office had returned her copy of the minutes with a single correction. Where the clerk had written “it rained on the twelfth day”, she had written “the relay tripped on the twelfth day”.</p>
+        <p>The evening before, the secretary had enjoyed the satisfaction of settling, at the modest cost of three binary digits, a dispute going back to Eidra’s first year of home rule. The <a href="../informazione/#nastro">sluice tape</a> bore the number 01011. Eleven whole days had passed when the contact closed. Opening the canal on the morning of the thirteenth therefore seemed to comply with the rule requiring the keeper to wait until the day after the first rain.</p>
+        <p>The director of the testing office had returned her copy of the minutes with a single correction. Where the secretary had written “it rained on the twelfth day”, she had written “the relay tripped on the twelfth day”.</p>
         {{figura:cabinet}}
         <p>Under the cover of the instrument were two metal strips close enough for a drop of water to make electrical contact. On cold nights at Helion-9 condensation could supply the drop. A brief shower driven by the wind might, on the other hand, leave the strips dry. At Vesper-3 the conditions produced by the technicians and the response of the instrument were entered separately in the ledger.</p>
         <p>Write <i>A</i> for a dry trial, <i>B</i> for a rainy trial and <i>R</i> for the relay tripping. Dry here means that no rain fell, even if condensation formed on the contacts. The instrument was reset at the beginning of each trial. The first hundred records were distributed as follows.</p>
@@ -80,7 +80,7 @@
       <section id="regola">
         <h2>Two readings of the same cell</h2>
         <p>For an instrument still on the drawing board we shall lack the convenient table of a hundred trials. We can nevertheless specify how often it will be exposed to rain and draw on the tests to predict its response in each circumstance. Passing from records to prediction involves an assumption. We shall treat the two observed rates, 1/10 and 3/10, as known and stable probabilities. Towards the end of the chapter we shall relax this assumption too.</p>
-        <p>The probability of drawing a dry record with a signal is 8/100. We may reach it by selecting dry records first and then signals among them, or by reversing the two operations. The sign ∩ denotes intersection, the cases that satisfy both conditions together.</p>
+        <p>The probability of drawing a dry record with a signal is 8/100. We may reach it by selecting dry records first and then signals among them, or by reversing the two operations.</p>
         <div class="eq">P(A ∩ R) = P(A) P(R ∣ A) = P(R) P(A ∣ R)</div>
         {{figura:tree}}
         <p>Before reading the record we assign A the <strong>prior probability</strong> 80/100. With the outcome R fixed, the function assigning to each hypothesis the probability of this signal is called the <strong>likelihood</strong>. Its values are one tenth for A and three tenths for B. There is no reason for them to add to one, since they come from different rows.</p>
@@ -92,7 +92,7 @@
       </section>
       <section id="laboratorio">
         <h2>The climate on the bench and in the city</h2>
-        <p>The clerk’s first possible mistake was to exchange the two conditional probabilities. A second, more insidious one was to carry the correct result from Vesper-3 straight over to Helion-9. A technician had chosen the proportion of eighty dry days in a hundred. An instruction to reduce them to seventy would reverse the conclusion without turning a single screw on the instrument.</p>
+        <p>The secretary’s first possible mistake was to exchange the two conditional probabilities. A second, more insidious one was to carry the correct result from Vesper-3 straight over to Helion-9. A technician had chosen the proportion of eighty dry days in a hundred. An instruction to reduce them to seventy would reverse the conclusion without turning a single screw on the instrument.</p>
         {{trattazione:laboratorio}}
         <figure class="panel lab" data-lesson="bayes">
           <div class="strip">Calibrating the relay <span class="position"></span></div>
@@ -146,7 +146,7 @@
       </section>
       <section id="silenzi">
         <h2>Eleven silences</h2>
-        <p>The clerk had obtained the monthly summary from the ring of Mneme. The director wanted to know who had compiled it. If the entry “one rainy day” had been obtained from the same relay, their whole argument would have rested twice on a single observation. The summary came from a collecting gauge read by hand by the glasshouse staff. We shall take its total to be exact and to refer to the same locality as the sluice.</p>
+        <p>The secretary had obtained the monthly summary from the ring of Mneme. The director wanted to know who had compiled it. If the entry “one rainy day” had been obtained from the same relay, their whole argument would have rested twice on a single observation. The summary came from a collecting gauge read by hand by the glasshouse staff. We shall take its total to be exact and to refer to the same locality as the sluice.</p>
         <p>Return to the thirty possible histories in the <a href="../informazione/#compressione">monthly record</a>. Given exactly one rainy day, and assuming independent days with the same rain probability before receiving the summary, the date <i>D</i> is uniform from 1 to 30. The prior probability that the keeper was entitled to open on the morning of the thirteenth is 12/30. We must now establish precisely what the tape records.</p>
         <p>The instrument stopped at the first signal and remained idle until the turn of the month. The inscription 01011 therefore stands for eleven days of silence followed by a signal. The instrument could have reported nothing about the afternoon of the thirteenth or the days that followed. Write <i>F</i> for the entire testimony of the tape.</p>
         {{figura:timeline}}
@@ -160,7 +160,7 @@
         </tbody></table></div>
         <p>¹ To simplify the arithmetic we divided each likelihood by 0.9¹⁰ × 0.01. The prior probability 1/30 is also common to all dates. Each weight belongs to one date and must be repeated as many times as there are dates in its row.</p>
         <div class="eq">11 × 7 + 27 + 18 × 9 = 266<br>P(D = 12 ∣ F) = 27/266 ≈ 10.15%<br>P(D ≤ 12 ∣ F) = (77 + 27)/266 ≈ 39.10%</div>
-        <p>It struck the clerk as curious that the twelfth had become the most probable date of all and yet the reservoir delegates’ case had grown slightly weaker. The explanation lies in the preceding eleven dates. Each has lost a little ground because, had it rained that day, silence would have been less likely. Together the eleven losses outweigh the gain on the twelfth. The Council was judging a sum while the clerk had been looking for a maximum.</p>
+        <p>It struck the secretary as curious that the twelfth had become the most probable date of all and yet the reservoir delegates’ case had grown slightly weaker. The explanation lies in the preceding eleven dates. Each has lost a little ground because, had it rained that day, silence would have been less likely. Together the eleven losses outweigh the gain on the twelfth. The Council was judging a sum while the secretary had been looking for a maximum.</p>
         {{trattazione:silenzi}}
       </section>
       <section id="grafo">
@@ -234,8 +234,8 @@
           </div>
           <figcaption>The horizontal axis is the probability of a signal in rain. The curve shows the density and the dashed line its mean. The blue area gives the probability between the two limits. The vertical scale adjusts to the curve. Use “Clear” to recover the uniform distribution. The notebook holds up to a hundred trials.</figcaption>
         </figure>
-        <p>With six signals in twenty trials the Bayesian prediction under the chosen prior is 7/22, about 31.82%. The estimate that makes the observed record most probable, the <strong>maximum likelihood</strong> estimate, is 6/20. This is the same frequency approached by the machine of the <a href="../informazione/#macchina">first chapter</a> when it sought to reduce the mean cost of describing the data. After twenty consecutive silences the two rules would give 1/22 and zero respectively. The first subsequent signal would have infinite ideal cost under the second prediction.</p>
-        <p>This new calculation concerns one further trial. To reopen the sluice inquiry allowing for uncertain calibration, both unknown rates would have to be considered. A single instrument had served throughout those eleven days. Any tendency it had to trip too often would have affected the entire period. In that case we average the product of likelihoods over the uncertainty in the shared parameters. Substituting the separate averages in each factor could give a different result.</p>
+        <p>With six signals in twenty trials the Bayesian prediction under the chosen prior is 7/22, about 31.82%. The estimate that makes the observed record most probable, the <strong>maximum likelihood</strong> estimate, is 6/20. This is the rule followed by the machine of the <a href="../informazione/#macchina">first chapter</a> when it sought to reduce the mean cost of describing the data. After twenty consecutive silences the two rules would give 1/22 and zero respectively. The first subsequent signal would have infinite ideal cost under the second prediction.</p>
+        <p>This new calculation concerns one further trial. To reopen the sluice inquiry allowing for uncertain calibration, both unknown rates would have to be considered. A single instrument had served for all twelve trials, from the eleven silences to the signal. Any tendency it had to trip too often would have affected the entire period. In that case we average the product of likelihoods over the uncertainty in the shared parameters. Substituting the separate averages in each factor could give a different result.</p>
       </section>
       <section id="fisher-rao">
         <h2>The distance between two settings</h2>
@@ -287,7 +287,7 @@
         <p>The apprentice had been given a hundred cards at once. This time the technician handed them over one at a time and charged a penny for each. The two settings were the same as before. Was it still worth buying the hundredth card if the evidence already pointed firmly one way by the sixtieth?</p>
         {{trattazione:wald}}
         <h3>An instruction to the archivists</h3>
-        <p>In the copy of the compact returned to Vesper-3 the date of the first shower was left blank. Against the twelfth the Council entered the wording suggested by the director. Henceforth the individual readings and the time each instrument went out of service were to be preserved along with the monthly totals. The clerk at Mneme, who had just secured a reduction in the size of the vaults, was left to find room for the additional records. This is the problem of the <a href="../compressione/">next chapter</a>.</p>
+        <p>In the copy of the compact returned to Vesper-3 the date of the first rain was left blank. Against the twelfth the Council entered the wording suggested by the director. Henceforth the individual readings and the time each instrument went out of service were to be preserved along with the monthly totals. The clerk at Mneme, who had just secured a reduction in the size of the vaults, was left to find room for the additional records. This is the problem of the <a href="../compressione/">next chapter</a>.</p>
       </section>
       {{teoria}}
       <section id="verifica">
@@ -326,9 +326,9 @@
         <h2>A problem and the sources</h2>
         <div class="bridge">
         <h3>The keeper and the second camera</h3>
-        <p>Two cameras, independent given the presence of the umbrella, photograph the same traveller. Both report an umbrella. What is the probability of this double observation on a rainy day?</p>
+        <p>Two cameras photograph the same traveller. Their readings are independent once we know whether the traveller carries an umbrella. Both report an umbrella. What is the probability of this double observation on a rainy day?</p>
           <details><summary>Compare your reasoning</summary>
-        <p>There is only one umbrella decision. When it is present both cameras recognise it with probability 0.9². When absent both err with probability 0.1². The weighted sum is 0.8 × 0.9² + 0.2 × 0.1² = 0.65. Squaring 0.74 would suit two independent choices of umbrella given the weather, each followed by a separate detection.</p>
+        <p>There is only one umbrella decision. When it is present both cameras recognise it with probability 0.9². When the umbrella is absent both cameras err with probability 0.1². The weighted sum is 0.8 × 0.9² + 0.2 × 0.1² = 0.65. Squaring 0.74 would suit two independent choices of umbrella given the weather, each followed by a separate detection.</p>
           </details>
           <p><a href="../glossario/#verosimiglianza">Glossary entry</a> · <a href="../macchina/#bayes">Bayes machine</a></p>
         </div>

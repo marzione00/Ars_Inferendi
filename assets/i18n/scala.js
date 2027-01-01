@@ -7,7 +7,7 @@ export const copy = {
     ' and normalises among those chosen. Weights ',
   ),
   append: localize('Aggiungi «', 'Append “'),
-  approximation6np: localize('Approssimazione · 6NP', 'Approximation · 6NP'),
+  approximation6np: localize('Approssimazione · 6NT', 'Approximation · 6NT'),
   architecture: localize('Architettura', 'Architecture'),
   attention: localize('Attenzione', 'Attention'),
   blocksDLexiconToken: localize('Blocchi · d · lessico · token', 'Blocks · d · lexicon · token'),
@@ -82,13 +82,13 @@ export const copy = {
     'Every block passes from d to 4d coordinates and back to d. Normalisations and constant terms are neglected.',
   ),
   eachQueryIsAssignedToA: localize(
-    'Ogni testa di domanda è assegnata a un registro. In evidenza quelle consultate finora.',
-    'Every query head is assigned to a register. Those consulted so far are highlighted.',
+    'Ogni testa di domanda è assegnata a un registro. In evidenza le teste che hanno già consultato il loro.',
+    'Each query head has a register. The highlighted heads have already consulted theirs.',
   ),
   espertiAnswers: ['2', '3', '4'],
   espertiExplanation: localize(
-    'Ai due esperti svegliati si aggiungono le parti comuni. Lo spazio serve per tutti e tre.',
-    'To the two experts woken are added the common parts. The space is needed for all three.',
+    'Ai due milioni dei due esperti svegliati si aggiunge il milione comune. Nella memoria restano tutti e tre gli esperti.',
+    'The two active experts account for two million weights and the shared part for another million. All three experts remain in memory.',
   ),
   espertiFormula: localize(
     'Attivi = comuni + k × pesi di un esperto',
@@ -99,8 +99,8 @@ export const copy = {
     'Follow the six tokens and compare the calls.',
   ),
   espertiIntro: localize(
-    'Tre esperti da un milione di pesi e un milione di pesi comuni. I punteggi del router sono scelti a mano.',
-    'Three experts of a million weights and a million weights in common. The scores of the router are chosen by hand.',
+    'Tre esperti da un milione di pesi ciascuno e un milione di pesi comuni. I punteggi del router sono scelti a mano.',
+    'Three experts with a million weights each and another million weights in common. The scores of the router are chosen by hand.',
   ),
   espertiMath: localize(
     'Il lavoro del router è trascurato.',
@@ -120,8 +120,8 @@ export const copy = {
   exampleScores: localize('Punteggi scelti a mano ', 'Scores chosen by hand '),
   feedForwardNetwork: localize('Rete interna', 'Feed-forward network'),
   first32CellsOfTheFinal: localize(
-    'Prime 32 celle dell’ultima tabella, con i colori relativi al suo massimo. Il calcolo usa tutti gli 832 pesi. Scala unica ',
-    'First 32 cells of the last table, with colours relative to its maximum. The calculation uses all 832 weights. Single scale ',
+    'Prime 32 celle dell’ultima tabella, con i colori relativi al massimo valore assoluto fra queste 32. Il calcolo usa tutti gli 832 pesi. Scala unica ',
+    'First 32 cells of the last table. Colours are relative to the largest absolute value among these 32. The calculation uses all 832 weights. Single scale ',
   ),
   firstCell: localize('Prima cella ', 'First cell '),
   fourSquareArraysPerBlockFor: localize(
@@ -216,8 +216,8 @@ export const copy = {
     'The bytes include a 32-bit scale. The trial does not measure time.',
   ),
   quantizzazionePrompt: localize(
-    'Quanti livelli ha una griglia simmetrica a 2 bit, zero compreso?',
-    'How many levels has a symmetrical 2-bit grid, zero included?',
+    'Quanti livelli usa qui la griglia simmetrica a 2 bit, zero compreso?',
+    'How many levels does this symmetric 2-bit grid use, including zero?',
   ),
   quantizzazioneQuestion: localize(
     'A quale precisione la tabella diventa inservibile?',
@@ -241,8 +241,8 @@ export const copy = {
     'Change the distance, then move the two arrows forward together.',
   ),
   ropeIntro: localize(
-    'Due frecce uguali ruotano di 30 gradi a ogni posto. Nei modelli le coppie di coordinate hanno velocità diverse.',
-    'Two equal arrows turn by 30 degrees at every place. In models the pairs of coordinates have different speeds.',
+    'Due frecce uguali di lunghezza uno ruotano di 30 gradi a ogni posto. Nei modelli le coppie di coordinate hanno velocità diverse.',
+    'Two identical unit arrows turn by 30 degrees at every place. In models the pairs of coordinates have different speeds.',
   ),
   ropeMath: localize(
     'Una rotazione comune conserva l’angolo, e con esso il prodotto.',
@@ -269,8 +269,8 @@ export const copy = {
     'Bits per token on the test sentences',
   ),
   theDecoderOnlyProjectsTheAdded: localize(
-    'Si calcola soltanto la posizione aggiunta. Chiavi risparmiate in ogni blocco: ',
-    'Only the position added is calculated. Keys saved in every block: ',
+    'Si calcola soltanto la posizione aggiunta. Chiavi riutilizzate per testa in ogni blocco: ',
+    'Only the position added is calculated. Keys reused per head in each block: ',
   ),
   theoreticalBytes: localize(' byte teorici', ' theoretical bytes'),
   theRouterSelects: localize('. Il router sveglia ', '. The router wakes '),
@@ -280,7 +280,7 @@ export const copy = {
   value4Bits: localize('4 bit', '4 bits'),
   value4MTotal: localize('4 M totali · ', '4 M total · '),
   value8Bits: localize('8 bit', '8 bits'),
-  value8QueryHeads: localize('8 teste query', '8 query heads'),
+  value8QueryHeads: localize('8 teste di domanda', '8 query heads'),
   weightEstimateInMibFp16: localize(
     'Stima dei pesi in MiB · FP16',
     'Weight estimate in MiB · FP16',

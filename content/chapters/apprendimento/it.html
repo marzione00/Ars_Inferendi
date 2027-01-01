@@ -79,7 +79,7 @@
           <tr><th scope="row">3</th><td>6</td><td>0</td><td>0</td></tr>
           <tr><th scope="row">4</th><td>8</td><td>+2</td><td>2</td></tr>
         </tbody></table></div>
-        <p>Dimezzando lo scarto la perdita si riduce a un quarto. Con questa misura il contabile avrebbe accettato volentieri quattro piccoli errori pur di evitarne uno grande, come i geodeti del meridiano. Una sirena che suona a vuoto e una che tace possono avere conseguenze assai diverse. In quel caso si adotterebbe una perdita che distingua i due versi.</p>
+        <p>Se si dimezza lo scarto, la perdita si riduce a un quarto. Al contabile, come ai geodeti del meridiano, conveniva dunque ripartire un errore di quattro unità in quattro errori di una sola. Una sirena che suona a vuoto e una che tace possono avere conseguenze assai diverse. In quel caso si adotterebbe una perdita che distingua i due versi.</p>
         {{figura:quadrati}}
         {{trattazione:perdita}}
       </section>
@@ -91,7 +91,7 @@
         <figure class="panel compare" data-demo="apprendimento">
           <div class="strip">Vento di forza 2, sei cifre alterate</div>
           <div class="interactive js"></div>
-          <figcaption>In orizzontale il peso, in verticale la perdita della prima sera. La tangente indica quanto rapidamente cambia la perdita nei dintorni del valore scelto. In tre la curva tocca lo zero e la tangente è orizzontale.</figcaption>
+          <figcaption>In orizzontale il peso, in verticale la perdita della prima sera. La tangente indica quanto rapidamente cambia la perdita nei dintorni del valore scelto. Per w = 3 la curva tocca lo zero e la tangente è orizzontale.</figcaption>
         </figure>
       </section>
       <section id="laboratorio">
@@ -151,7 +151,7 @@
       </section>
       <section id="fiducia">
         <h2>Il peso di una fiducia</h2>
-        <p>Applicata direttamente a una probabilità, la correzione serale potrebbe portarla sotto zero o sopra uno. Conviene spostare un’altra grandezza, il logaritmo del rapporto fra le probabilità dei due esiti. È il peso delle testimonianze incontrato a <a href="../inferenza/#bit">Vesper-3</a>, e può assumere qualunque valore. Lo chiamiamo <i>z</i> e usiamo per comodità il logaritmo naturale. Per tornare alla probabilità si applica la funzione <strong>sigmoide</strong>.</p>
+        <p>Applicata direttamente a una probabilità, la correzione serale potrebbe portarla sotto zero o sopra uno. Conviene spostare un’altra grandezza, il logaritmo del rapporto fra le probabilità dei due esiti. A <a href="../inferenza/#bit">Vesper-3</a> il peso di una testimonianza misurava la variazione di questo logaritmo, che può assumere qualunque valore. Lo chiamiamo <i>z</i> e usiamo per comodità il logaritmo naturale. Per tornare alla probabilità si applica la funzione <strong>sigmoide</strong>.</p>
         <div class="eq">z = ln [q / (1 − q)] &nbsp; ⇔ &nbsp; q = 1 / (1 + e<sup>−z</sup>)</div>
         <p>A <i>z</i> = 0 corrisponde una fiducia del 50%. I valori positivi favoriscono la scheda salva, i negativi la perdita.</p>
         {{trattazione:fiducia}}
@@ -159,7 +159,7 @@
         <figure class="panel lab" data-lesson="classificazione">
           <div class="strip">Dieci schede di forza quattro <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>La parte verde della barra è l’entropia delle dieci schede e rimane fissa. La parte azzurra è il costo dovuto alla previsione. Diminuisce a ogni passo e si annulla all’80%. <a href="../#classificazione">Apri il laboratorio separato</a></figcaption>
+          <figcaption>La parte verde della barra è l’entropia per scheda e rimane fissa. La parte azzurra è il sovraccosto della previsione. Diminuisce finché la fiducia si avvicina all’80% e a quel valore è nulla. <a href="../#classificazione">Apri il laboratorio separato</a></figcaption>
         </figure>
         {{nota:classificazione}}
       </section>
@@ -176,7 +176,7 @@
         </tbody></table></div>
         <p>I parametri che rendono minimo il costo totale sono <i>a</i> ≈ 4,353 e <i>b</i> ≈ −0,754. Diviso per ln 2, il secondo diventa −1,088 bit. Ogni grado di vento toglie dunque alla speranza di salvare la scheda poco più di un bit di peso, ossia riduce il rapporto fra salve e perdute a meno della metà. La regola si chiama <strong>regressione logistica</strong>.</p>
         {{figura:sigmoide}}
-        <p>Per una sera di forza 5 la regola annuncia una fiducia del 64,1%. Vi si poteva giungere per un’altra strada. La retta prevede nove cifre alterate su cento, e con quel rischio una scheda di undici cifre subisce al più un’inversione nel 74,0% dei casi. I due conti concordavano entro le forze osservate e si separavano appena fuori. Fra le ragioni possibili vi erano il piccolo numero delle schede e l’ipotesi che le inversioni fossero indipendenti. Il contabile segnò entrambe le cifre e pregò la vedetta di spedire più zeri nelle sere di burrasca.</p>
+        <p>Per una sera di forza 5 la regola annuncia una fiducia del 64,1%. La retta prevede nove cifre alterate su cento. Se le inversioni sono indipendenti, con quel rischio una scheda di undici cifre subisce al più un’inversione nel 74,0% dei casi. I due conti, vicini alle forze osservate, si separavano appena fuori. Le schede erano poche e l’indipendenza delle inversioni restava da provare. Il contabile segnò entrambe le cifre e pregò la vedetta di spedire più zeri nelle sere di burrasca.</p>
         {{trattazione:vento}}
       </section>
       <section id="unita">
@@ -184,12 +184,12 @@
         <p>I due problemi avevano dato perdite di natura diversa. Per le schede si contavano bit, per le cifre alterate quadrati di cifre. Il passaggio dagli uni agli altri si trova in un’opera sul moto dei corpi celesti che Carl Friedrich Gauss pubblicò nel 1809. Egli dichiarava di servirsi dei minimi quadrati fin dal 1795 e riconosceva che Legendre li aveva da poco dati alle stampe. La rivendicazione fu all’origine di una lunga controversia.</p>
         <p>Gauss affrontò la questione dal lato delle probabilità. Ammise come assioma che, fra più osservazioni eseguite con la stessa cura, la media aritmetica desse il valore più probabile, e cercò quale legge degli errori lo rendesse vero. Trovò una curva a campana. Il numero σ ne misura la larghezza.</p>
         {{figura:campana}}
-        <p>Assegnata una campana di larghezza fissa attorno alla previsione, la probabilità diminuisce con l’esponenziale del quadrato dello scarto. La sorpresa cresce quindi in proporzione al quadrato. Uno scarto pari a σ costa 0,721 bit in più di una previsione esatta, uno doppio ne costa 2,885. Rendere minima la somma dei quadrati equivale allora a scegliere la regola che rende più probabili i conteggi osservati.</p>
+        <p>Assegnata una campana di larghezza fissa attorno alla previsione, la densità diminuisce esponenzialmente al crescere del quadrato dello scarto. A parità di precisione, il costo in più cresce quindi in proporzione al quadrato. Uno scarto pari a σ costa 0,721 bit in più di una previsione esatta, uno doppio ne costa 2,885. Rendere minima la somma dei quadrati equivale allora a scegliere la regola che rende più probabili i conteggi osservati.</p>
         <p>Si potrebbe voler leggere la stessa grandezza con un decimale in più. A parità di oscillazioni, un intervallo dieci volte più stretto raccoglie circa un decimo della probabilità, e descrivere la lettura costa log₂ 10 ≈ 3,32 bit in più. L’aumento è lo stesso per tutte le rette e lascia immutata la loro graduatoria.</p>
         <p>L’interpretazione probabilistica indica anche quando diffidare dei quadrati. La campana giudica quasi impossibili gli scarti molto grandi, e un errore di trascrizione come quello del numero 30 la costringe a spostarsi. Chi si attende simili incidenti può adottare una legge con code più ampie.</p>
         {{trattazione:unita}}
         <h3>Le schede senza nome</h3>
-        <p>Alla fine dell’anno la previsione del vento venne affissa accanto al quadro delle lampade. Riordinando gli scaffali per farle posto, il contabile trovò un fascio di vecchie schede delle quali nessuno aveva registrato la provenienza. Vi si leggevano le misure e mancava il nome della stazione. Per le une si poteva ancora domandare ai guardiani più anziani, e trarne qualche esempio sicuro. Per le altre non rimaneva che cercare quali si somigliassero. Sono i due problemi del <a href="../strutture/">prossimo capitolo</a>.</p>
+        <p>Alla fine dell’anno la previsione delle cifre alterate secondo la forza del vento venne affissa accanto al quadro delle lampade. Riordinando gli scaffali per farle posto, il contabile trovò due fasci di vecchie schede delle quali nessuno aveva registrato la provenienza. Vi si leggevano le misure e mancava il nome della stazione. Per quelle del primo fascio si poteva ancora domandare ai guardiani più anziani, e trarne qualche esempio sicuro. Per le altre non rimaneva che cercare quali si somigliassero. Sono i due problemi del <a href="../strutture/">prossimo capitolo</a>.</p>
       </section>
       {{teoria}}
       <section id="verifica">
@@ -210,7 +210,7 @@
         </div>
         <div class="quiz" data-hint="Calcola il fattore 1 − ηx².">
           <h3>III. Un passo imprudente</h3>
-          <p>Il vento è di forza 3 e il tasso 0,3. Prima della correzione lo scarto è di una cifra. Quanto vale dopo, per la stessa sera?</p>
+          <p>Il vento è di forza 3 e il tasso 0,3. Prima della correzione lo scarto è di +1 cifra. Quanto vale dopo, per la stessa sera?</p>
           <div class="tools js"><button>0,1 cifre</button><button>−0,7 cifre</button><button data-ok>−1,7 cifre</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Soluzione ragionata</summary><p>Il fattore è 1 − 0,3 · 9 = −1,7. Lo scarto cambia segno e diventa più grande. Per forza 3 il <a href="#laboratorio">tasso</a> deve restare sotto 2/9, circa 0,222.</p></details>

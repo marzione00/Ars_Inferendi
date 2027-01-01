@@ -39,7 +39,7 @@
 
       <section id="lettura">
         <h2>The genie and the urns</h2>
-        <p>Behind a curtain stand some urns full of coloured balls. A genie chooses one according to a random rule, draws a ball and announces its colour. He then puts the ball back in its place, chooses another urn on the basis of the one just used, and begins again. Whoever stands before the curtain knows the colours. Which urn it is, he will never know.</p>
+        <p>Behind a curtain stand some urns full of coloured balls. A genie chooses one according to a random rule, draws a ball and announces its colour. He then puts the ball back in its place, chooses again on the basis of the urn just used, perhaps choosing that very urn, and begins again. Whoever stands before the curtain knows the colours. Which urn it is, he will never know.</p>
         {{figura:genio}}
         <p>The example is found in an article by Lawrence Rabiner of 1989, which credits it to the lectures of Jack Ferguson (<a href="{{fonte:rabiner1989}}">Rabiner</a>, p. 260). It describes a <strong>hidden Markov model</strong>. A chain passes from one state to another like the letters of <a href="../compressione/#memoria">Markov</a>, and leaves at every step a mark that depends on the state. The marks are kept, and the chain is sought.</p>
         <p>The problem of the Nile had the same form. A river in an unknown regime leaves a flow every year. Before going back to that century, the clerk wished to try with a shorter register, of which he knew all the probabilities.</p>
@@ -55,12 +55,12 @@
       </section>
       <section id="avanti">
         <h2>The forward table</h2>
-        <p>The sequences are many, the states only two. All the stories that reach rain on the evening of the fourth day have the same future, and their probabilities can be added at once. A table with two numbers a day is enough.</p>
+        <p>The sequences are many, the states only two. All the stories that reach rain on the evening of the fourth day give the same probabilities to all possible continuations, and their probabilities can be added at once. A table with two numbers a day is enough.</p>
         {{figura:traliccio}}
-        <p>Every number is obtained from the two before it. Each is multiplied by the probability of the passage, the two are added, and the sum is multiplied by the probability of the mark that was read.</p>
+        <p>On the first day the probabilities of dry weather and rain are multiplied by those of the observed mark in the two cases. From the second day on, each number is obtained from the two before it. Each is multiplied by the probability of the passage, the two are added, and the sum is multiplied by the probability of the mark that was read.</p>
         <div class="formula-box"><div class="eq"><button type="button" data-term="Probability of the marks read up to day t together with the state j on that day.">aₜ(j)</button> = <button type="button" data-term="Probability of the mark of day t, if the state is j.">P(oₜ ∣ j)</button> Σᵢ aₜ₋₁(i) <button type="button" data-term="Probability of passing from state i to state j.">P(j ∣ i)</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
-        <p>For ten days it is a matter of some forty products in place of about twenty thousand. The growth is proportional to the length, and this makes the procedure workable even on very long tapes.</p>
-        <p>Divided by their sum, the two numbers say how probable rain is that evening. Before the first reading it is one quarter. The silence of the first day brings it to 20.6%. During the night the chain may change state, and the probability becomes 0.206 · 0.7 + 0.794 · 0.1 ≈ 22.4%. In the morning another mark is read. Every day therefore comprises a prediction and a correction.</p>
+        <p>For ten days it is a matter of 56 products in place of about twenty thousand. The growth is proportional to the length, and this makes the procedure workable even on very long tapes.</p>
+        <p>Every evening divide the two numbers by their sum and start again next day from the numbers so obtained. The second gives the probability of rain. Before the first reading it is one quarter. The silence of the first day brings it to 20.6%. During the night the chain may change state, and the probability becomes 0.206 · 0.7 + 0.794 · 0.1 ≈ 22.4%. In the morning another mark is read. Every day therefore comprises a prediction and a correction.</p>
         {{figura:credenze}}
         {{trattazione:avanti}}
         <p class="prompt">Follow the tape day by day. Predict on which evening rain first exceeds one half.</p>
@@ -70,7 +70,7 @@
           <figcaption>There are four tapes. After the ten days the last step gives the count in bits. <a href="../#avanti">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:avanti}}
-        <p>The product of the sums is the probability of the tape. In bits it is 11.832. Had the days been independent, with a signal probability of 0.15, the tape would have cost 12.355. The three signals in a row become less surprising once it is admitted that weather lasts.</p>
+        <p>The product of the sums by which we divided gives the probability of the tape. Its cost is 11.832 bits. Had the days been independent, with a signal probability of 0.15, the tape would have cost 12.355. The three signals in a row become less surprising once it is admitted that weather lasts.</p>
       </section>
       <section id="indietro">
         <h2>The future corrects the past</h2>
@@ -78,7 +78,7 @@
         {{figura:ripensamento}}
         <p>The calculation uses a second table, filled in from the last day towards the first. It says how probable the later marks are starting from each state. For the fourth day the weight of the future is 1.811 bits in favour of rain, more than that of the day’s own silence. The probability rises to 61.2%.</p>
         <div class="formula-box"><div class="eq">P(sₜ ∣ whole tape) ∝ <button type="button" data-term="Forward table. It gathers the marks up to day t.">aₜ(s)</button> · <button type="button" data-term="Backward table. It gathers the marks after day t. On the last day it is one for every state.">bₜ(s)</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
-        <p>To use only the marks already received is called filtering. To use the whole tape is called <strong>smoothing</strong>, because the resulting curve is more regular. The keeper who must decide that same evening can only filter. The archivist, who reads years later, has both calculations at his disposal.</p>
+        <p>To use only the marks already received is called filtering. To use the whole tape is called <strong>smoothing</strong>, and often the resulting curve is more regular. The keeper who must decide that same evening can only filter. The archivist, who reads years later, has both calculations at his disposal.</p>
         {{trattazione:indietro}}
         <p class="prompt">Choose the fourth day, then the tenth. Explain why the second does not change.</p>
         <figure class="panel lab" data-lesson="indietro">
@@ -92,9 +92,9 @@
         <h2>The most probable story</h2>
         <p>The director wanted a diary, that is, a single sequence of ten days. The clerk proposed to write for each day the most probable state. The result was rain from the third day to the seventh. Then he sought among the 1,024 stories the most probable one, and found ten dry days.</p>
         {{figura:storie}}
-        <p>Both calculations were right. The dry story has a probability of 5.6%, and no other equals it. The stories with some days of rain are however very many and differ by little, one beginning on the second day, another on the third, another ending on the seventh. Each is worth less than the first, and together they are worth more than 94%. On average the days of rain are 5.2.</p>
+        <p>Both calculations were right. The dry story has a probability of 5.6%, and no other equals it. There are, however, very many stories with some days of rain. In one the rain begins on the second day, in another on the third, in yet another it ends on the seventh. Each is worth less than the first, and together they are worth more than 94%. On average the days of rain are 5.2.</p>
         {{figura:conteggio}}
-        <p>To find the best story it is not necessary to examine them all. If two stories reach the same state on the same evening, what follows is identical, and the dearer one can be dropped. One story is left for each state. The procedure bears the name of Andrew <strong>Viterbi</strong>, who published it in 1967 to decode messages sent over a <a href="../comunicazione/#capacita">noisy channel</a>.</p>
+        <p>To find the best story it is not necessary to examine them all. If two stories reach the same state on the same evening, any continuation costs as much for one as for the other, and the dearer one can be dropped. One story is left for each state. The procedure bears the name of Andrew <strong>Viterbi</strong>, who published it in 1967 to decode messages sent over a <a href="../comunicazione/#capacita">noisy channel</a>.</p>
         <p>Viterbi presented it as an instrument for a proof, and in the article he held it to fall short of the best. David Forney later showed that it reached that best, and drew the trellis that is still used to explain it (<a href="{{fonte:forney2005}}">Forney</a>).</p>
         {{trattazione:cammino}}
         <p class="prompt">Choose the tape 1001001001 and compare the two diaries. Find the one that the chain would hardly ever have produced.</p>
@@ -108,18 +108,18 @@
       </section>
       <section id="taratura">
         <h2>Tuning without seeing</h2>
-        <p>The third question remained. With a complete diary the probabilities are obtained by counting the passages. Without a diary there is nothing to count, and without probabilities the diary cannot be reconstructed.</p>
-        <p>At the end of the nineteen-sixties Leonard Baum and his colleagues left the circle by going round it several times (<a href="{{fonte:baum1970}}">Baum and others, 1970</a>). One starts from any probabilities. With the two tables one calculates how credible each passage is on each day, and counts it for that fraction. The fractional counts give new probabilities, with which one begins again.</p>
-        <div class="formula-box"><div class="eq">P(j ∣ i) ← <button type="button" data-term="Expected number of passages from i to j. It is a sum of probabilities, one for each day.">E[n(i → j)]</button> / <button type="button" data-term="Expected number of days spent in state i, the last excluded.">E[n(i)]</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
+        <p>The third question remained. With a complete diary one counts the transitions and the marks in each state. Without a diary one cannot tell to which state a mark belongs, and without probabilities the diary cannot be reconstructed.</p>
+        <p>At the end of the nineteen-sixties Leonard Baum and his colleagues left the circle by going round it several times (<a href="{{fonte:baum1970}}">Baum and others, 1970</a>). One starts with positive probabilities. With the two tables one calculates how credible each passage is on each day, and counts it for that fraction. The fractional counts give new probabilities, with which one begins again.</p>
+        <div class="formula-box"><div class="eq">P(j ∣ i) ← <button type="button" data-term="Expected number of passages from i to j. It is a sum of probabilities, one for each pair of consecutive days.">E[n(i → j)]</button> / <button type="button" data-term="Expected number of days spent in state i, the last excluded.">E[n(i)]</button></div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
         <p>It is the same method by which <a href="../proiezioni/#granchi">Pearson’s crabs</a> are divided between two bells, applied to measurements laid out in time. At every round the register costs less or as much. The point of arrival depends on the start, as happened to the centres of <a href="../strutture/#arresto">Lloyd</a>.</p>
-        <p>The clerk tried it on the hundred flows of the Nile. He supposed two levels, with the same spread, and so as not to help the calculation he set them at 1,000 and at 700, both wrong.</p>
+        <p>The clerk tried it on the hundred flows of the Nile. He supposed two levels, with the same spread, and so as not to help the calculation he started them at 1,000 and 700, both wrong.</p>
         {{figura:riprese}}
         {{trattazione:taratura}}
         <p class="prompt">Go forward one round at a time. Watch when the probability of the high level becomes a step.</p>
         <figure class="panel lab" data-lesson="regimi">
           <div class="strip">A hundred flows, two levels <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>At round zero the levels are those chosen by the clerk. After about ten rounds the numbers change no more. <a href="../#regimi">Open the standalone lab</a></figcaption>
+          <figcaption>At round zero the levels are those chosen by the clerk. After about ten rounds the levels hardly change. <a href="../#regimi">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:regimi}}
       </section>
@@ -127,15 +127,15 @@
         <h2>The two levels of the Nile</h2>
         <p>After about ten rounds the levels were 1,097 and 851, within one unit of the means calculated by someone who knows the date of the change. That date no one had supplied. The model assigned 1898 to the high level with probability 83%, 1899 with probability 4%.</p>
         {{figura:secolo}}
-        <p>Whoever had followed the river year by year would have needed more time. At the end of 1899, after a flow of 774, the two hypotheses would have been level. At the end of 1900 the high level would still have had 11%, at the end of 1901 2.5%. A lean year may occur in any regime, and only a run of lean years decides.</p>
+        <p>We can give the same numbers, obtained from the whole century, to the filter and let it read the flows one at a time. It takes longer to notice the change. At the end of 1899, after a flow of 774, the two hypotheses would have been level. At the end of 1900 the high level would still have had 11%, at the end of 1901 2.5%. A lean year may occur in any regime, and only a run of lean years decides.</p>
         {{figura:attesa}}
-        <p>The register costs 908.8 bits, against the 918.9 of the model with long memory. Adding the description, five numbers in one case and three in the other, one arrives at 925.4 and 928.9. The difference is a few bits over a century. It makes the step preferable, and leaves room for doubt.</p>
-        <p>Another number calls for caution. The probability of returning to the high level has fallen to zero, because in seventy-two years it had not happened. The count confuses a passage never seen with an impossible one, like the clerk’s notebooks before <a href="../compressione/#conto">a notch in advance</a> was written in them.</p>
+        <p>The register costs 908.8 bits, against the 918.9 of the model with long memory. Counting five numbers in the description for the levels and transitions and three for the preceding model, one arrives at 925.4 and 928.9. The difference is a few bits over a century. It makes the step preferable, and leaves room for doubt.</p>
+        <p>Another number calls for caution. The probability of returning to the high level has fallen almost to zero. In seventy-two years there is no sign of a return. The count risks confusing a passage never seen with an impossible one, like the clerk’s notebooks before <a href="../compressione/#conto">a notch in advance</a> was written in them.</p>
         {{trattazione:fiume}}
       </section>
       <section id="limiti">
         <h2>How long a rain lasts</h2>
-        <p>The chain forgets how long it has been in a state. A rain goes on every night with probability 0.7, whether it began yesterday or a week ago. Short durations are therefore always the most frequent, and the commonest is a single day. On average there are 3.3.</p>
+        <p>The chain forgets how long it has been in a state. Each night the rain continues with probability 0.7, whether it began yesterday or a week ago. Short durations are therefore always the most frequent, and the commonest is a single day. A spell of rain lasts 3.3 days on average.</p>
         {{figura:durate}}
         <p>Where durations have a measure of their own, as in the vowels of a word, one prefers models in which the state carries with it a time of stay. Rabiner discusses them in his article, written for those concerned with <strong>speech recognition</strong>. James Baker at Carnegie Mellon and Frederick Jelinek at IBM had adopted hidden chains in the nineteen-seventies, and for a long time almost every machine able to transcribe speech contained one.</p>
         <p>The hidden state gives the model something that a <a href="../testo/#lettura">count of the latest letters</a> does not possess. The probability of a new signal depends on all the earlier marks. It is 0.15 at the start, 0.18 after one signal, 0.20 after two, 0.21 after three. No window of fixed length reproduces it exactly, and yet the whole past is summed up in a single number, the probability of rain that evening.</p>
@@ -159,7 +159,7 @@
           <p>Every evening the keeper must decide whether to cover the depot. Which calculation does she need?</p>
           <div class="tools js"><button data-ok>The forward filter</button><button>Smoothing</button><button>The Viterbi story</button></div>
           <p class="feedback" role="status"></p>
-          <details><summary>Worked solution</summary><p>The marks of the <a href="#indietro">later</a> days have not yet arrived, and the only calculation available is the forward one.</p></details>
+          <details><summary>Worked solution</summary><p>The marks of the <a href="#indietro">later</a> days have not yet arrived, and the filter tells her how likely rain is that evening.</p></details>
         </div>
         <div class="quiz" data-hint="Apply the rule of Bayes starting from 1/4.">
           <h3>III. A signal on the first day</h3>
@@ -170,7 +170,7 @@
         </div>
         <div class="quiz" data-hint="What does the procedure count, if the passage is not seen?">
           <h3>IV. An uncertain passage</h3>
-          <p>The passage from dry to rain between the second and the third day has probability 0.2. How does Baum’s method count it?</p>
+          <p>On reading another tape through to the end, we assign probability 0.2 to the transition from dry to rain between the second and third days. How does Baum’s method count it?</p>
           <div class="tools js"><button>One</button><button>Zero</button><button data-ok>0.2</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Worked solution</summary><p>Every passage enters the <a href="#taratura">count</a> with its own probability. The sum over all the days is the expected number.</p></details>
@@ -181,7 +181,7 @@
         <h2>A problem and the sources</h2>
         <div class="bridge">
           <h3>A broken relay</h3>
-          <p>On the eleventh day the relay breaks, and for a long time it marks nothing more. What is the probability of rain after one, two and five days of failure, starting from the 25.3% of the last evening? And if the last evening had been at 76.1%, like the seventh day?</p>
+          <p>On the eleventh day the relay breaks, and for a long time there are no readings. What is the probability of rain after one, two and five days of failure, starting from the 25.3% of the last evening? And if the last evening had been at 76.1%, like the seventh day?</p>
           <details><summary>Compare your reasoning</summary><p>Without marks only the prediction is left. The deviation from one quarter shrinks every night to 60%, because 0.7 − 0.1 = 0.6. From 25.3% one passes to 25.2%, 25.1% and then to almost exactly 25%. From 76.1% one passes to 55.7%, 43.4% and, after five days, to 29.0%. It is the same fraction as that of the <a href="../serie/#cisterna">valve of Helion-9</a>. A chain with two states forgets like an autoregressive series.</p></details>
           <p><a href="../glossario/#hmm">Term in the glossary</a> · <a href="../proiezioni/#granchi">Two bells without a label</a> · <a href="../memoria/#laboratorio">A state that is learned</a></p>
         </div>

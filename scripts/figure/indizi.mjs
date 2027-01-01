@@ -375,7 +375,7 @@ export const evidencePlates = {
       'The uniform density becomes more concentrated after two successes in three and eight in twelve.',
     ),
     t(
-      'In ogni riquadro p va da zero a uno e l’area sotto la curva vale uno. Il tratteggio segna la probabilità prevista per il prossimo successo. La frequenza osservata è identica nelle ultime due prove, la precisione della stima cambia.',
+      'In ogni riquadro p va da zero a uno e l’area sotto la curva vale uno. Il tratteggio segna la probabilità prevista per il prossimo successo. La frequenza osservata è identica negli ultimi due campioni. Cambia la precisione della stima.',
       'In each panel p runs from zero to one and the area under the curve equals one. The dashed line marks the predicted probability of success. The last two samples have the same frequency and different precision.',
     ),
     density,

@@ -505,8 +505,8 @@ export const shades = {
       'The median direction of the neurons reaches 45 degrees, then falls towards 26.6 when the tides change.',
     ),
     t(
-      'La direzione di mille neuroni che leggono maree simulate, con passo 0,01. La fascia ne contiene otto su dieci. Il tratteggio è l’asse calcolato dalle varianze, che cambia dopo seicento maree.',
-      'The direction of a thousand neurons reading simulated tides, with step 0.01. The band contains eight out of ten. The dashes are the axis calculated from the variances, which changes after six hundred tides.',
+      'La direzione di mille neuroni che leggono maree simulate, con passo 0,01. A ogni marea la fascia ne contiene otto su dieci. Il tratteggio è l’asse calcolato dalle varianze, che cambia dopo seicento maree.',
+      'The direction of a thousand neurons reading simulated tides, with step 0.01. At each tide the band contains eight out of ten. The dashes are the axis calculated from the variances, which changes after six hundred tides.',
     ),
     compass,
   ),
@@ -527,8 +527,8 @@ export const shades = {
       'The histogram of the thousand crabs and the two bells found in alternation, with shares of 43.3% and 56.7%.',
     ),
     t(
-      'Mille granchi di Napoli secondo il rapporto fra la larghezza della fronte e la lunghezza del corpo, nelle classi pubblicate nel 1894. Il tratteggio è la somma delle due campane.',
-      'A thousand crabs from Naples by the ratio of forehead breadth to body length, in the classes published in 1894. The dashes are the sum of the two bells.',
+      'Mille granchi di Napoli secondo il rapporto fra la larghezza della fronte e la lunghezza del carapace, nelle classi pubblicate nel 1894. Il tratteggio è la somma delle due campane.',
+      'A thousand crabs from Naples by the ratio of forehead breadth to carapace length, in the classes published in 1894. The dashes are the sum of the two bells.',
     ),
     catchOf,
   ),

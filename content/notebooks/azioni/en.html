@@ -61,7 +61,7 @@
         <p>Whoever looks only at the first delivery chooses badly. Whoever counts the future in full may wait for ever. Between the two stands a <strong>discount</strong> γ, between zero and one. A prize that arrives at the next step is worth γ times an immediate one, and after k steps it is worth γᵏ. The second route is worth 1 + 3γ and exceeds the first when γ is greater than one third.</p>
         {{figura:pazienza}}
         <div class="formula-box"><div class="eq">Q′(s, a) = Q(s, a) + <button type="button" data-term="The part of the gap that is corrected at every visit.">α</button> [ r + <button type="button" data-term="The discount applied to what comes after.">γ</button> <button type="button" data-term="The value of the best choice in the state where one arrives, according to the present table.">max Q(s′, a′)</button> − Q(s, a) ]</div><p class="gloss" aria-live="polite">Select a term to read its meaning.</p></div>
-        <p>The numbers are corrected while travelling. After every stretch one compares what was expected with what has been found, that is the prize received plus the discounted value of the landing reached. The rule is called <strong>Q-learning</strong> and was proposed by Christopher Watkins in 1989. If every choice is tried infinitely often in every state, and the step decreases as it should, the table reaches the right values (<a href="{{fonte:q}}">Watkins and Dayan, 1992</a> · <a href="{{fonte:murphy2}}">Murphy, II, § 35.2.5</a>).</p>
+        <p>The numbers are corrected while travelling. After every stretch one compares what was expected with what has been found, that is the prize received plus the discounted value of the landing reached. The rule is called <strong>Q-learning</strong> and was proposed by Christopher Watkins in 1989. With finitely many states and choices, fixed transition and reward laws, bounded rewards and γ &lt; 1, the table converges almost surely to the right values if each state and choice pair is visited infinitely often and for each pair the step sizes have a divergent sum and a convergent sum of squares (<a href="{{fonte:q}}">Watkins and Dayan, 1992</a> · <a href="{{fonte:murphy2}}">Murphy, II, § 35.2.5</a>).</p>
         <p class="prompt">Set the discount to zero and then to 0.9. Find the value of γ below which the first route becomes better again.</p>
         <figure class="panel lab" data-lesson="qlearning">
           <div class="strip">The second route, visit after visit <span class="position"></span></div>
@@ -94,20 +94,20 @@
       <section id="esplorare">
         <h2>What has not been tried</h2>
         <p>At Nereide-7 two quays competed for the boat. At the first the delivery succeeded four times out of ten, at the second six. The captain did not know this. He tried each once and then always went back to the one that seemed better.</p>
-        <p>In two thousand simulated trials, those who behave in this way end by choosing the right quay 71% of the time and improve no further. If the good one fails at the first attempt, it may never be visited again. Those who devote one morning in ten to a draw reach 90%. Those who devote one in two stop at 75%, since they spend half the mornings at random.</p>
+        <p>In two thousand simulated trials, those who behave in this way end by choosing the right quay 71% of the time. If the good one fails at the first attempt, it may never be visited again. Those who devote one morning in ten to a draw reach 90%. Those who devote one in two stop at 75%, since they spend half the mornings at random.</p>
         {{figura:banchine}}
-        <p>The fourth rule draws no lots. To every quay it adds a margin for what is still unknown about it, √(ln k / 2n), where n is the number of visits and k that of the mornings passed. A quay seldom visited receives credit and is tried, a well-known one must deserve it. In two hundred voyages it delivers 57.3 parcels in a hundred, against 54.1 for those who do not explore and 60 for anyone who knew the truth (<a href="{{fonte:murphy2}}">Murphy, II, §§ 34.4.3–34.4.5</a>).</p>
+        <p>The fourth rule draws no lots. To every quay it adds a margin for what is still unknown about it, √(ln k / (2n)), where n is the number of visits and k that of the mornings passed. A quay seldom visited receives credit and is tried, a well-known one must deserve it. In two hundred voyages it delivers 57.3 parcels in a hundred, against 54.1 for those who do not explore and 60 for anyone who knew the truth (<a href="{{fonte:murphy2}}">Murphy, II, §§ 34.4.3–34.4.5</a>).</p>
         <details data-depth="2" open><summary>What a trial is worth</summary>
           <p>Suppose one knows that the two quays succeed with frequency 0.4 and 0.6, and does not know which is which. Every visit shifts the ratio between the two hypotheses by a factor 3/2 or 2/3. On average, when the better one is visited, the evidence grows by</p>
           <div class="eq">0.6 log₂ (3/2) + 0.4 log₂ (2/3) ≈ 0.117 bits</div>
-          <p>To reach a hundred to one, that is 6.64 bits, about 57 visits are needed on average. A smaller difference between the quays asks for many more, and also matters less.</p>
+          <p>Starting at even odds, after 57 visits the mean evidence is about 6.64 bits, enough for odds of a hundred to one. The time it takes to reach the threshold for the first time is another matter. A smaller difference between the quays asks for many more, and also matters less.</p>
         </details>
       </section>
       <section id="ottimismo">
         <h2>The highest of the wrong numbers</h2>
-        <p>Reading the table again the clerk found values that were too high. In the correction one uses the largest of the estimates for the landing reached, and the estimates are wrong, some above and some below. The maximum almost always picks one of those above.</p>
+        <p>Reading the table again the clerk found values that were too high. In the correction one uses the largest of the estimates for the landing reached, and the estimates are wrong, some above and some below. Taking the maximum favours overestimates.</p>
         {{figura:ottimismo}}
-        <p>With ten choices all worthless and estimates that miss by one, the maximum promises 1.54 on average. The promise climbs upstream as a real prize would. One can keep a second table, learnt from different voyages. The first points out the choice and the second says what it is worth. A lucky error of the first is not, as a rule, repeated in the second (<a href="{{fonte:murphy2}}">Murphy, II, § 35.2.5.2</a>).</p>
+        <p>With ten choices all worthless and independent Gaussian errors of mean zero and standard deviation one, the maximum promises 1.54 on average. The promise climbs upstream as a real prize would. One can keep a second table, learnt from different voyages. The first points out the choice and the second says what it is worth. A lucky error of the first is not, as a rule, repeated in the second (<a href="{{fonte:murphy2}}">Murphy, II, § 35.2.5.2</a>).</p>
         <p>The same trap awaits anyone who chooses the best among many <a href="../confini/#regole">remedies</a> by looking only at the cards on which they were tried.</p>
       </section>
       <section id="policy">
@@ -123,24 +123,24 @@
         </figure>
         {{nota:policy}}
         <details data-depth="3"><summary>Why a logarithm appears</summary>
-          <p>The mean gain is J = ∑ π(a) R(a). Differentiating with respect to θ and writing dπ = π · d ln π gives</p>
+          <p>Let R(a) be the mean gain from a choice, independent of θ here. Then J = ∑ π(a) R(a). Differentiating with respect to θ and writing dπ = π · d ln π gives</p>
           <div class="eq">dJ/dθ = ∑ₐ π(a) R(a) d ln π(a)/dθ</div>
-          <p>which is a mean calculated over the policy’s own choices. A voyage gives an estimate of it without knowing the canal, even when R depends on many landings. With two routes d ln π(A)/dθ = 1 − σ(θ), which for θ = 0 is 1/2. The rule is known as REINFORCE (<a href="{{fonte:murphy2}}">Murphy, II, § 35.3.2</a>).</p>
+          <p>which is a mean calculated over the policy’s own choices. One voyage gives an estimate without a map of the canal. For a whole route we sum the derivatives of the log probabilities of the choices made along the way. With two routes d ln π(A)/dθ = 1 − σ(θ), which for θ = 0 is 1/2. The rule is known as REINFORCE (<a href="{{fonte:murphy2}}">Murphy, II, § 35.3.2</a>).</p>
         </details>
       </section>
       <section id="riferimento">
         <h2>The prize and the expectation</h2>
-        <p>Route A yielded eleven parcels, B ten. The captain rewarded every voyage in proportion to the parcels, and sixteen equal boats took sixteen different ways. After 150 voyages almost a third still preferred the worse route. Every choice received a prize, and for some time the first one made by chance seemed the best.</p>
+        <p>Route A yielded eleven parcels, B ten. The captain rewarded every voyage in proportion to the parcels, and sixteen identical boats had sixteen different histories. After 150 voyages two of the sixteen still preferred the worse route. Every choice received a prize, and for some time the first one made by chance seemed the best.</p>
         {{figura:riferimenti}}
         <p>The captain subtracted ten and a half parcels from each reward. Route A paid half a parcel above this baseline and B half a parcel below. At first the routes were equally likely and either choice moved the dial by the same amount. Later the steps differed again, but both favoured A. At any given dial setting, subtracting the baseline left the expected update unchanged.</p>
         <details data-depth="2" open><summary>The account with and without a reference</summary>
-          <p>With θ = 0 the derivative is 1/2 for A and −1/2 for B. Without a reference the two possible corrections are 5.5 and −5, equally likely. With reference 10.5 they are both 0.25.</p>
+          <p>With θ = 0 the derivative of ln π with respect to θ is 1/2 for A and −1/2 for B. Take a unit step. Without a reference the two possible corrections are 5.5 and −5, equally likely. With reference 10.5 they are both 0.25.</p>
           <div class="sheet"><table>
             <thead><tr><th scope="col">Reference</th><th scope="col">Mean</th><th scope="col">Variance</th></tr></thead><tbody>
             <tr><th scope="row">0</th><td>0.25</td><td>27.5625</td></tr>
             <tr><th scope="row">10.5</th><td>0.25</td><td>0</td></tr>
             </tbody></table></div>
-          <p>The mean does not change because the derivatives, weighted by the probabilities, add up to zero, and a constant taken from the prize does not shift it.</p>
+          <p>The mean does not change because the derivatives of ln π, weighted by the probabilities, add up to zero, and a constant taken from the prize does not shift it.</p>
         </details>
         <p>The beads had the same defect. MENACE added a bead for every draw, even when the opponent was so weak that to draw meant to play badly.</p>
       </section>
@@ -148,7 +148,7 @@
         <h2>The actor and the critic</h2>
         <p>The best reference is not the same everywhere. A delivery of ten parcels is a great deal in a village and little in a port. It is better to entrust it to whoever estimates the value of each landing, that is to the earlier table. The one who chooses is called the <strong>actor</strong>, the one who estimates the <strong>critic</strong>.</p>
         {{figura:consiglieri}}
-        <p>A single quantity corrects both, the <strong>prediction error</strong> δ = r + γV(s′) − V(s). If it is positive things are going better than foreseen, and the critic raises the estimate while the actor repeats the choice (<a href="{{fonte:floreano}}">Floreano and Mattiussi, § 3.9</a>).</p>
+        <p>A single quantity corrects both, the <strong>prediction error</strong> δ = r + γV(s′) − V(s). If it is positive things are going better than foreseen, and the critic raises the estimate while the actor makes the choice just made more likely (<a href="{{fonte:floreano}}">Floreano and Mattiussi, § 3.9</a>).</p>
         <p>The lighthouse lit a lamp ten minutes before the parcels were ready. On the first day the error occurred at the delivery. After three hundred days the delivery no longer surprised, and the error appeared at the lighting of the lamp, which nobody could foresee. One evening the parcels did not arrive. At the expected moment the error was negative.</p>
         {{figura:anticipo}}
         <p>A similar course has been recorded in the dopamine system of mammals. A robot built on that model learnt in ten minutes to grasp the red cubes, which gave it a positive signal, and to avoid the blue ones. In time its value neurons became active at the sight of the cube and were silent at the moment of the prize (<a href="{{fonte:floreano}}">Floreano and Mattiussi, § 6.6.1</a>).</p>
@@ -190,8 +190,8 @@
         <h2>A problem and the sources</h2>
         <div class="bridge">
           <h3>The boat that returns every day</h3>
-          <p>One route yields two parcels and closes the season. Another yields one a day and brings the boat back every evening to the departure, where it can choose again. Find the value of the second as a function of γ and the discount for which the two routes are equivalent.</p>
-          <details><summary>Compare your reasoning</summary><p>If the second is always chosen, its value satisfies Q = 1 + γQ, and therefore Q = 1/(1 − γ). It equals 2 for γ = 1/2. Above that discount it is better never to end the season. Below it, it is better to collect the two parcels at once. To take one parcel and then the two is worth 1 + 2γ, which for γ less than 1/2 is still less than 2.</p></details>
+          <p>One route yields two parcels and closes the season. Another yields one a day and brings the boat back every evening to the departure, where it can choose again. For 0 ≤ γ &lt; 1 find the value of taking the second route and then choosing optimally, and the discount for which the two routes are equivalent.</p>
+          <details><summary>Compare your reasoning</summary><p>Let V be the value of the best choice. Then V = max(2, 1 + γV). If γ ≤ 1/2, V = 2 and the second route is worth 1 + 2γ. If γ ≥ 1/2, V = 1/(1 − γ) and the second route is worth as much. At γ = 1/2 the routes are equivalent and one may end the season at any time.</p></details>
           <p><a href="../glossario/#policy">Glossary entry</a> · <a href="../assistente/#preferenze">The judgement of the visitors</a> · <a href="../inferenza/#officina">When to stop</a></p>
         </div>
         <h3>Historical notes and further reading</h3>

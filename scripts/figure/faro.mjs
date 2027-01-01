@@ -277,7 +277,7 @@ function price() {
   ];
   return (
     label(292, 30, t('Cifre spedite', 'Digits sent'), paper, 18) +
-    label(620, 30, t('Schede errate', 'Wrong cards'), paper, 18) +
+    label(620, 30, t('Insuccessi', 'Failures'), paper, 18) +
     rows
       .map(([name, digits, risk, edge, fill], i) => {
         const y = 45 + 48 * i;
@@ -526,12 +526,12 @@ export const beacons = {
   ),
   prezzo: figure(
     t(
-      'Quattro spedizioni di 12, 7, 11 e 21 cifre con schede errate pari a 11,36%, 6,79%, 0,52% e 0,21%.',
-      'Four dispatches of 12, 7, 11 and 21 digits with wrong cards amounting to 11.36%, 6.79%, 0.52% and 0.21%.',
+      'Quattro spedizioni di 12, 7, 11 e 21 cifre con percentuali d’insuccesso del 11,36%, 6,79%, 0,52% e 0,21%.',
+      'Four dispatches of 12, 7, 11 and 21 digits with failure rates of 11.36%, 6.79%, 0.52% and 0.21%.',
     ),
     t(
-      'Il costo e il rischio delle quattro spedizioni con un’inversione ogni cento cifre. La scheda con i controlli è più corta della striscia in chiaro e arriva errata assai più di rado.',
-      'The cost and the risk of the four dispatches with one flip in every hundred digits. The card with the checks is shorter than the strip sent in full and arrives wrong far less often.',
+      'Il costo e il rischio delle quattro spedizioni con un’inversione ogni cento cifre. La scheda con i controlli è più corta della striscia in chiaro e si recupera intatta assai più spesso.',
+      'The cost and the risk of the four dispatches with one flip in every hundred digits. The card with the checks is shorter than the strip sent in full and is recovered intact far more often.',
     ),
     price,
   ),

@@ -79,7 +79,7 @@
           <tr><th scope="row">3</th><td>6</td><td>0</td><td>0</td></tr>
           <tr><th scope="row">4</th><td>8</td><td>+2</td><td>2</td></tr>
         </tbody></table></div>
-        <p>When the residual is halved the loss falls to a quarter. By this measure the clerk would gladly have accepted four small errors in order to avoid a large one, like the surveyors of the meridian. A siren that sounds for nothing and one that stays silent may have very different consequences. In such a case one would adopt a loss that distinguishes the two directions.</p>
+        <p>Halving the residual reduces the loss to a quarter. For the clerk as for the surveyors of the meridian, it paid to distribute an error of four units over four errors of one unit each. A siren that sounds for nothing and one that stays silent may have very different consequences. In such a case one would adopt a loss that distinguishes the two directions.</p>
         {{figura:quadrati}}
         {{trattazione:perdita}}
       </section>
@@ -91,7 +91,7 @@
         <figure class="panel compare" data-demo="apprendimento">
           <div class="strip">Wind of force 2, six altered digits</div>
           <div class="interactive js"></div>
-          <figcaption>The weight is shown horizontally, the loss of the first evening vertically. The tangent shows how quickly the loss changes in the neighbourhood of the chosen value. At three the curve touches zero and the tangent is horizontal.</figcaption>
+          <figcaption>The weight is shown horizontally, the loss of the first evening vertically. The tangent shows how quickly the loss changes in the neighbourhood of the chosen value. At w = 3 the curve touches zero and the tangent is horizontal.</figcaption>
         </figure>
       </section>
       <section id="laboratorio">
@@ -151,7 +151,7 @@
       </section>
       <section id="fiducia">
         <h2>The weight of a confidence</h2>
-        <p>Applied directly to a probability, the evening correction might take it below zero or above one. It is better to move another quantity, the logarithm of the ratio between the probabilities of the two outcomes. It is the weight of testimony met at <a href="../inferenza/#bit">Vesper-3</a>, and it can take any value. We call it <i>z</i> and use the natural logarithm for convenience. The <strong>sigmoid</strong> function brings us back to the probability.</p>
+        <p>Applied directly to a probability, the evening correction might take it below zero or above one. It is better to move another quantity, the logarithm of the ratio between the probabilities of the two outcomes. At <a href="../inferenza/#bit">Vesper-3</a> the weight of evidence measured the change in this logarithm, which can take any real value. We call it <i>z</i> and use the natural logarithm for convenience. The <strong>sigmoid</strong> function brings us back to the probability.</p>
         <div class="eq">z = ln [q / (1 − q)] &nbsp; ⇔ &nbsp; q = 1 / (1 + e<sup>−z</sup>)</div>
         <p>A confidence of 50% corresponds to <i>z</i> = 0. Positive values favour the card being saved, negative values its loss.</p>
         {{trattazione:fiducia}}
@@ -159,7 +159,7 @@
         <figure class="panel lab" data-lesson="classificazione">
           <div class="strip">Ten cards at force four <span class="position"></span></div>
           <div class="playground js"></div>
-          <figcaption>The green part of the bar is the entropy of the ten cards and stays fixed. The blue part is the cost due to the prediction. It shrinks at every step and vanishes at 80%. <a href="../#classificazione">Open the standalone lab</a></figcaption>
+          <figcaption>The green part of the bar is the entropy per card and stays fixed. The blue part is the extra cost of the prediction. It shrinks as confidence approaches 80% and vanishes at that value. <a href="../#classificazione">Open the standalone lab</a></figcaption>
         </figure>
         {{nota:classificazione}}
       </section>
@@ -176,7 +176,7 @@
         </tbody></table></div>
         <p>The parameters that minimise the total cost are <i>a</i> ≈ 4.353 and <i>b</i> ≈ −0.754. Divided by ln 2, the second becomes −1.088 bits. Each degree of wind thus takes a little more than one bit of weight away from the hope of saving the card, and reduces the ratio of saved to lost to less than half. The rule is called <strong>logistic regression</strong>.</p>
         {{figura:sigmoide}}
-        <p>For an evening of force 5 the rule announces a confidence of 64.1%. There was another road to an answer. The line predicts nine altered digits per hundred, and at that risk a card of eleven digits suffers at most one flip in 74.0% of cases. The two calculations agreed within the forces observed and parted company just outside them. Possible reasons included the small number of cards and the assumption that flips were independent. The clerk wrote down both figures and asked the lookout to send more zeros on stormy evenings.</p>
+        <p>For an evening of force 5 the rule announces a confidence of 64.1%. The line predicts nine altered digits per hundred. If the flips are independent, at that risk an eleven-digit card suffers at most one flip in 74.0% of cases. The two calculations, close at the wind strengths observed, parted company just outside that range. The cards were few and the independence of the flips remained to be established. The clerk wrote down both figures and asked the lookout to send more zeros on stormy evenings.</p>
         {{trattazione:vento}}
       </section>
       <section id="unita">
@@ -184,12 +184,12 @@
         <p>The two problems had yielded losses of different kinds. For the cards one counted bits, for the altered digits squares of digits. The passage from one to the other is found in a work on the motion of the heavenly bodies that Carl Friedrich Gauss published in 1809. He declared that he had been using least squares since 1795 and acknowledged that Legendre had lately put them into print. The claim gave rise to a long dispute.</p>
         <p>Gauss approached the question from the side of probability. He took it as an axiom that, among several observations made with equal care, the arithmetic mean gives the most probable value, and sought the law of errors that would make this true. He found a curve in the shape of a bell. The number σ measures its width.</p>
         {{figura:campana}}
-        <p>If a bell of fixed width is assigned around the prediction, the probability falls with the exponential of the squared residual. The surprise therefore grows in proportion to the square. A residual equal to σ costs 0.721 bits more than an exact prediction, one twice as large costs 2.885. To minimise the sum of squares is then the same as to choose the rule that makes the observed counts most probable.</p>
+        <p>With a bell of fixed width around the prediction, the density falls exponentially as the squared residual grows. At a fixed precision the extra cost therefore grows in proportion to the square. A residual equal to σ costs 0.721 bits more than an exact prediction, one twice as large costs 2.885. To minimise the sum of squares is then the same as to choose the rule that makes the observed counts most probable.</p>
         <p>We might wish to read the same quantity to one more decimal place. If the variation is unchanged, an interval ten times as narrow collects about a tenth of the probability, and describing the reading costs log₂ 10 ≈ 3.32 bits more. The increase is the same for every line and leaves their ranking as it was.</p>
         <p>The probabilistic reading also shows when to distrust squares. The bell judges very large residuals almost impossible, and an error of transcription like that of the number 30 forces it to shift. Anyone who expects such accidents may adopt a law with wider tails.</p>
         {{trattazione:unita}}
         <h3>The cards without a name</h3>
-        <p>At the end of the year the wind forecast was posted beside the board of lamps. While rearranging the shelves to make room for it, the clerk came across a bundle of old cards whose origin nobody had recorded. The measurements could be read and the name of the station was missing. For some of them it was still possible to ask the oldest keepers, and so obtain a few certain examples. For the others there was nothing to be done except look for those that resembled one another. These are the two problems of the <a href="../strutture/">next chapter</a>.</p>
+        <p>At the end of the year the predicted counts for each wind strength were posted beside the board of lamps. While rearranging the shelves to make room for it, the clerk came across two bundles of old cards whose origin nobody had recorded. The measurements could be read and the name of the station was missing. For those in the first bundle it was still possible to ask the oldest keepers, and so obtain a few certain examples. For the others there was nothing to be done except look for those that resembled one another. These are the two problems of the <a href="../strutture/">next chapter</a>.</p>
       </section>
       {{teoria}}
       <section id="verifica">
@@ -210,7 +210,7 @@
         </div>
         <div class="quiz" data-hint="Calculate the factor 1 − ηx².">
           <h3>III. A rash step</h3>
-          <p>The wind is of force 3 and the learning rate 0.3. Before the correction the residual is one digit. What is it afterwards, for the same evening?</p>
+          <p>The wind is of force 3 and the learning rate 0.3. Before the correction the residual is +1 digit. What is it afterwards, for the same evening?</p>
           <div class="tools js"><button>0.1 digits</button><button>−0.7 digits</button><button data-ok>−1.7 digits</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Worked solution</summary><p>The factor is 1 − 0.3 · 9 = −1.7. The residual changes sign and grows larger. For force 3 the <a href="#laboratorio">learning rate</a> must stay below 2/9, about 0.222.</p></details>

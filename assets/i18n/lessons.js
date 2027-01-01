@@ -14,8 +14,8 @@ export const copy = {
     'MacKay chs. 2–3 · Murphy I ch. 2 · Murphy II ch. 2',
   ),
   theModelSpecifiesProbabilities: localize(
-    'Il modello stabilisce le probabilità. Con estrazioni diverse si ottengono strisce diverse, a parità di modello.',
-    'The model sets the probabilities. Different draws give different strips, with the same model.',
+    'Il modello stabilisce le probabilità. Con estrazioni diverse si possono ottenere strisce diverse, a parità di modello.',
+    'The model sets the probabilities. Different draws can give different strips from the same model.',
   ),
   theRandomDrawsChange: localize('Cambiano le estrazioni casuali', 'The random draws change'),
   allCountsAreForgotten: localize('Dimentica tutti i conteggi', 'All counts are forgotten'),
@@ -30,15 +30,15 @@ export const copy = {
   ),
   theChainRuleBreaksDownThe: localize(
     'La regola della catena scompone la probabilità di una sequenza. Qui il passato è ridotto alla sola cifra precedente. Una tacca iniziale per ogni esito lascia possibile anche un passaggio mai visto.',
-    'The chain rule breaks down the probability of a sequence. Here the past is reduced to the preceding digit alone. One initial tally for each outcome keeps even a transition never seen possible.',
+    'The chain rule breaks down the probability of a sequence. Here the past is reduced to the preceding digit alone. One initial tally for each outcome keeps even an unseen transition possible.',
   ),
   changeTheStartingStripAndThen: localize(
     'Cambia la striscia di partenza e poi la serie di estrazioni. I numeri estratti si possono ripetere, così da confrontare due modelli con la stessa serie.',
     'Change the starting strip and then the series of draws. The numbers drawn can be repeated, so that two models may be compared on the same series.',
   ),
   theLookoutsNeedNewStrips: localize(
-    'Le vedette si esercitano su strisce di lampade accese e spente, uno e zero. Dalla striscia d’archivio si conta quale cifra segue ciascun’altra. Per comporre una striscia nuova si estrae ogni cifra secondo quelle probabilità.',
-    'The lookouts practise on strips of lamps lit and unlit, one and zero. From the archive strip we count which digit follows each of the others. To compose a new strip, every digit is drawn according to those probabilities.',
+    'Le vedette si esercitano su strisce di lampade accese e spente, uno e zero. Nella striscia d’archivio si conta quante volte dopo ciascuna cifra venga zero e quante volte uno. Per comporre una striscia nuova si parte da zero e si estrae ogni cifra successiva secondo le probabilità ricavate dai conteggi.',
+    'The lookouts practise on strips of lamps lit and unlit, one and zero. On the archive strip we count how often each digit is followed by zero and how often by one. To make a new strip we start from zero and draw each following digit with the probabilities derived from the counts.',
   ),
   howIsANewStripComposed: localize(
     'Come si compone una striscia nuova?',
@@ -98,8 +98,8 @@ export const copy = {
     'The two-part description is an example of MDL. To judge future predictions we separately measure errors on new data. In the Bayesian comparison the likelihood is averaged over all the parameters, weighted by the prior distribution.',
   ),
   weUseAPreciseTeachingCode: localize(
-    'Usiamo un codice didattico preciso. Un bit identifica il metodo. La memoria aggiunge i dodici stati. La regola elenca le posizioni spente con quattro bit per posizione e termina con 0000. La lunghezza del blocco è nota a entrambi. Altri codici darebbero costi differenti.',
-    'We use one particular code, chosen for teaching. One bit identifies the method. The memory adds the twelve states. The rule lists the unlit positions with four bits each and ends with 0000. The block length is known to both. Other codes would give different costs.',
+    'Usiamo un codice didattico preciso. Un bit identifica il metodo. La memoria aggiunge i dodici stati. La regola elenca le posizioni delle luci spente, numerate da 1 a 12, con quattro bit per posizione e termina con 0000. La lunghezza del blocco è nota a entrambi. Altri codici darebbero costi differenti.',
+    'We use one particular code, chosen for teaching. One bit identifies the method. The memory adds the twelve states. The rule lists the positions of the unlit bulbs, numbered from 1 to 12, with four bits each and ends with 0000. The block length is known to both. Other codes would give different costs.',
   ),
   totalDescriptionLengthModelBitsMessage: localize(
     'Descrizione totale = bit del modello + bit del messaggio dato il modello',
@@ -131,11 +131,11 @@ export const copy = {
     'If the camera reports at random, what is the probability of rain given a positive signal?',
   ),
   theModelArrowGoesFromRain: localize(
-    'La freccia del modello va dalla pioggia al segnale. Per inferire la causa, il messaggio viaggia nella direzione opposta. Su catene e alberi il metodo somma-prodotto permette di calcolare probabilità esatte.',
-    'The model arrow goes from rain to signal. To infer the cause, the message travels in the opposite direction. On chains and trees the sum-product method allows you to calculate exact probabilities.',
+    'Le frecce del modello vanno dalla pioggia all’ombrello e dall’ombrello al segnale. Per inferire la causa, il messaggio viaggia nella direzione opposta. Su catene e alberi il metodo somma-prodotto permette di calcolare probabilità esatte.',
+    'The arrows in the model run from rain to umbrella and from umbrella to signal. To infer the cause, the message travels in the opposite direction. On chains and trees the sum-product method allows you to calculate exact probabilities.',
   ),
   umbrellaPaths: localize(
-    'La lettera o indica i due casi, ombrello presente o assente. Moltiplica le probabilità lungo ogni percorso e somma i percorsi compatibili. Infine applica Bayes con i pesi iniziali di pioggia e sole.',
+    'La lettera o indica i due casi, ombrello presente o assente. Moltiplica le probabilità lungo ogni percorso e somma i contributi dei percorsi compatibili. Infine applica Bayes con le proporzioni iniziali dei passaggi sotto la pioggia e all’asciutto.',
     'The letter o takes two values, umbrella present or absent. Multiply the probabilities along each path and add the contributions. Then apply Bayes’s rule using the original proportions of wet and dry crossings.',
   ),
   pSignalRainSumOverO: localize(
@@ -184,8 +184,8 @@ export const copy = {
     'Choose the two starting values. Press Step to alternate between assigning the cards and moving the centres. Watch for a card that changes cluster.',
   ),
   sixTemperaturesOneDigit: localize(
-    'Sei temperature vanno spedite al faro con una cifra ciascuna. Ogni scheda usa il più vicino fra due valori concordati. I due valori si spostano nella media delle proprie schede, e dopo ogni spostamento le assegnazioni possono cambiare.',
-    'Six temperatures have to be sent to the lighthouse with one digit each. Every card uses the nearer of two agreed values. The two values move to the mean of their own cards, and after each move the assignments may change.',
+    'Sei temperature vanno spedite al faro con una cifra binaria ciascuna. La cifra indica il più vicino fra due valori concordati. Ciascun valore si sposta verso la media delle temperature del suo gruppo, e dopo ogni spostamento le assegnazioni possono cambiare.',
+    'Six temperatures have to be sent to the lighthouse with one binary digit each. The digit indicates the nearer of two agreed values. Each value moves to the mean temperature of its cluster, and after each move the assignments may change.',
   ),
   whichTwoValuesWouldYouAgreeOn: localize(
     'Quali due valori converrebbe concordare?',
@@ -248,20 +248,20 @@ export const copy = {
     'What confidence minimises the mean cost of the ten cards?',
   ),
   theModelLearnsOnlyOneParameter: localize(
-    'Il modello impara un solo parametro z. La sigmoide 1/(1+exp(−z)) lo trasforma in probabilità q. Il gradiente della perdita in bit è (q−p)/ln 2. Su dati reali, P di solito è ignota e stimiamo la perdita su nuovi esempi.',
-    'The model learns only one parameter z. The sigmoid 1/(1+exp(−z)) turns it into probability q. The gradient of the loss in bits is (q−p)/ln 2. On real data, P is usually unknown and we estimate the loss on new examples.',
+    'Il modello impara un solo parametro z. La sigmoide 1/(1+exp(−z)) lo trasforma nella probabilità q di salvare una scheda. Il gradiente della perdita media in bit rispetto a z è (q−p)/ln 2. Su dati reali, P di solito è ignota e stimiamo la perdita su nuovi esempi.',
+    'The model learns only one parameter z. The sigmoid 1/(1+exp(−z)) turns it into the probability q of saving a card. The gradient of the mean loss in bits with respect to z is (q−p)/ln 2. On real data, P is usually unknown and we estimate the loss on new examples.',
   ),
   pIsTheDistributionOfThe: localize(
-    'P è la frequenza delle schede salve e perdute, nota in questo esempio. Q è la previsione del modello. L’entropia incrociata è la sorpresa media calcolata con Q sugli esiti di P. La divergenza KL misura l’eccesso rispetto all’entropia di P. Con logaritmi in base due si misura in bit.',
-    'P is the frequency of saved and lost cards, known in this example. Q is the prediction of the model. Cross-entropy is the mean surprise calculated with Q on the outcomes of P. The KL divergence measures the excess over the entropy of P. With logarithms to base two it is measured in bits.',
+    'P dà le frequenze delle schede salve e perdute, qui p = 0,8 e 1 − p = 0,2. Q dà le probabilità previste dal modello. L’entropia incrociata è la sorpresa media calcolata con Q sugli esiti di P. La divergenza KL misura l’eccesso rispetto all’entropia di P. Con logaritmi in base due si misura in bit.',
+    'P gives the frequencies of saved and lost cards, here p = 0.8 and 1 − p = 0.2. Q gives the probabilities predicted by the model. Cross-entropy is the mean surprise calculated with Q on the outcomes of P. The KL divergence measures the excess over the entropy of P. With logarithms to base two it is measured in bits.',
   ),
   changeTheInitialConfidenceAndStart: localize(
     'Cambia la fiducia iniziale e avvia l’apprendimento. Guarda quale parte del costo rimane anche se il modello trova la probabilità giusta.',
     'Change the initial confidence and start learning. See what part of the cost remains even if the model finds the right probability.',
   ),
   ofTenCardsEightAreSaved: localize(
-    'Nelle sere di vento forte otto schede su dieci si possono riparare. Due impiegati annunciano sempre che la scheda si salverà, ma con fiducia diversa. Il 60% e il 99% portano alla stessa scelta. Quando una scheda si perde, la seconda previsione costa molto di più.',
-    'On evenings of strong wind eight cards in ten can be repaired. Two assistants always announce that the card will be saved, but with different confidence. 60% and 99% lead to the same choice. When a card is lost, the second prediction costs much more.',
+    'Nelle sere di vento di forza 4 si salvano otto schede su dieci. Due impiegati annunciano sempre che la scheda si salverà, ma con fiducia diversa. Il 60% e il 99% portano alla stessa scelta. Quando una scheda si perde, la seconda previsione costa molto di più.',
+    'On evenings with a force 4 wind, eight cards in ten are saved. Two assistants always announce that the card will be saved, but with different confidence. 60% and 99% lead to the same choice. When a card is lost, the second prediction costs much more.',
   ),
   areTwoCorrectPredictionsEquallyGood: localize(
     'Due previsioni giuste valgono lo stesso?',
@@ -284,15 +284,15 @@ export const copy = {
     'The estimate is too low and x is positive. With a small step, how does w change?',
   ),
   thisLossIsInSquareDigits: localize(
-    'Questa perdita è il quadrato di un numero di cifre. Per interpretarla come costo informativo occorre un modello del rumore e una precisione di lettura. La prossima lezione parte direttamente dalle probabilità.',
-    'This loss is the square of a number of digits. To interpret it as an information cost we need a noise model and a reading precision. The next lesson starts directly from probabilities.',
+    'Questa perdita è la metà del quadrato dello scarto fra la previsione e il conteggio. Per interpretarla come costo informativo occorre precisare il modello del rumore e la precisione di lettura.',
+    'This loss is half the square of the difference between the prediction and the count. To interpret it as an information cost we need to specify a noise model and the precision of the reading.',
   ),
   isThePredictionAndYThe: localize(
     'ŷ è la previsione e y il conteggio. Il quadrato rende costosi gli scarti grandi. Il gradiente è la pendenza della perdita rispetto al peso. η, il tasso di apprendimento, decide la lunghezza del passo. Qui usiamo un esempio alla volta.',
     'ŷ is the prediction and y the count. Squaring makes large errors expensive. The gradient measures the slope of the loss with respect to the weight. The learning rate η controls the length of the step. Here we use one example at a time.',
   ),
   wxLY2WW: localize(
-    'ŷ = wx     L = (ŷ − y)² / 2     w nuovo = w − η(ŷ − y)x',
+    'ŷ = wx     L = (ŷ − y)² / 2     w′ = w − η(ŷ − y)x',
     'ŷ = wx     L = (ŷ − y)² / 2     w′ = w − η(ŷ − y)x',
   ),
   followTheFirstExampleUntilThe: localize(
@@ -300,8 +300,8 @@ export const copy = {
     'Follow the first example until the weight changes. Then compare two learning rates on the same example.',
   ),
   aLineSendsAHundredZeros: localize(
-    'Ogni sera una linea telegrafica trasmette cento zeri e si contano le cifre arrivate alterate. La regola suppone che ogni grado x di vento ne guasti lo stesso numero w. Nella prima sera, con vento di forza 2, se ne contano sei. Con w uguale a uno se ne prevedevano due.',
-    'Every evening a telegraph line transmits a hundred zeros, and the digits that arrive altered are counted. The rule supposes that every degree x of wind spoils the same number w of them. On the first evening, with wind of force 2, six are counted. With w equal to one, two were predicted.',
+    'Ogni sera una linea telegrafica trasmette cento zeri e si contano le cifre arrivate alterate. La forza del vento è x. La regola prevede w cifre alterate per ogni grado di vento. Nella prima sera, con vento di forza 2, se ne contano sei. Con w uguale a uno se ne prevedevano due.',
+    'Every evening a telegraph line transmits a hundred zeros, and the digits that arrive altered are counted. The wind strength is x. The rule predicts w altered digits per unit of wind strength. On the first evening, with wind of force 2, six are counted. With w equal to one, two were predicted.',
   ),
   howDoYouCorrectANumerical: localize(
     'Come si corregge una previsione numerica?',
@@ -360,7 +360,7 @@ export const copy = {
   ),
   toProtectABitYouSent: localize(
     'Per proteggere un bit hai inviato tre bit. La compressione elimina ridondanza prevedibile, la protezione del canale ne introduce di controllata.',
-    'To protect one bit you sent three. Compression removes predictable redundancy, channel protection adds redundancy in a controlled way.',
+    'To protect one bit you sent three. Compression removes predictable redundancy. Channel protection adds redundancy in a controlled way.',
   ),
   ifTheThreeBitFlipsAre: localize(
     'Se le tre inversioni sono indipendenti e ciascuna ha probabilità p, gli errori decisivi sono due oppure tre. Due inversioni possono colpire tre coppie diverse. Tutte e tre insieme hanno probabilità p³.',
@@ -386,7 +386,7 @@ export const copy = {
   ),
   theEntropyOfTheSingleFrequencies: localize(
     'L’entropia delle frequenze singole è uguale. Cambiano le transizioni, quindi le previsioni del modello con memoria.',
-    'The entropy of the single frequencies is the same. The transitions differ, and with them the predictions of the model with memory.',
+    'The individual symbols have the same frequencies and hence the same entropy. The transitions differ, and with them the predictions of the model with memory.',
   ),
   theModelUsesThePreviousSymbol: localize(
     'Il modello usa il simbolo precedente',
@@ -403,8 +403,8 @@ export const copy = {
     'The recipient knows the length and the rule. For each prefix we show the code that closes it at that point. The whole number of bits can exceed the ideal cost, and an unsuitable prediction can lengthen the message.',
   ),
   qIsThePredictionMadeBefore: localize(
-    'q è la previsione fatta prima di leggere il simbolo. Dopo ciascun 0 o 1 contiamo separatamente gli esiti successivi. Partiamo con un conteggio virtuale per esito, la regola di Laplace. La codifica aritmetica restringe un intervallo in proporzione alla probabilità osservata. Un codice binario individua un intervallo ancora più piccolo al suo interno.',
-    'q is the prediction made before reading the symbol. After each 0 or 1 we count separately the outcomes that follow. We start with one virtual count per outcome, Laplace’s rule. Arithmetic coding narrows an interval in proportion to the probability of the symbol observed. A binary code picks out a still smaller interval inside it.',
+    'q è la previsione fatta prima di leggere il simbolo. Dopo ciascun 0 o 1 contiamo separatamente gli esiti successivi. Partiamo con un conteggio virtuale per esito, la regola di Laplace. La codifica aritmetica restringe un intervallo in proporzione alla probabilità assegnata al simbolo osservato. Un codice binario individua un intervallo binario che vi sta tutto dentro.',
+    'q is the prediction made before reading the symbol. After each 0 or 1 we count separately the outcomes that follow. We start with one virtual count per outcome, Laplace’s rule. Arithmetic coding narrows an interval in proportion to the probability of the symbol observed. A binary code picks out a binary interval that fits wholly inside it.',
   ),
   idealCostSumOfLogQ: localize(
     'Costo ideale = somma di −log₂ q(simbolo ∣ passato)',
@@ -439,8 +439,8 @@ export const copy = {
     'A probabilistic classifier uses observed clues to update the probability of each possible class.',
   ),
   relayRule: localize(
-    'La barra si legge «sapendo che». A indica una prova asciutta, R lo scatto del relè. Una volta osservato lo scatto, la verosimiglianza di A è la probabilità che il relè scatti in una prova asciutta. Per trovare la probabilità di A dopo la lettura, contiamo fra tutti gli scatti quelli avvenuti all’asciutto.',
-    'Read the bar as “given”. A denotes a dry trial, R a relay signal. For an observed signal, the likelihood of each weather hypothesis is the probability of a signal under that hypothesis. To infer the weather, count the dry trials among all the signals.',
+    'La barra si legge «sapendo che». A indica una prova asciutta, B una prova di pioggia e R lo scatto del relè. Una volta osservato lo scatto, la verosimiglianza di A è la probabilità che il relè scatti in una prova asciutta. Per trovare la probabilità di A dopo la lettura, contiamo fra tutti gli scatti quelli avvenuti all’asciutto.',
+    'Read the bar as “given”. A denotes a dry trial, B a rainy one and R a relay signal. For an observed signal, the likelihood of each weather hypothesis is the probability of a signal under that hypothesis. To infer the weather, count the dry trials among all the signals.',
   ),
   relayFormula: localize('P(A ∣ R) = P(R ∣ A) P(A) / P(R)', 'P(A ∣ R) = P(R ∣ A) P(A) / P(R)'),
   relayPrompt: localize(

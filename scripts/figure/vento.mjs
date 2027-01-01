@@ -568,8 +568,8 @@ export const winds = {
       'Squares built on the residuals for weights 2.2 and 2.067. The sums are 6.40 and 5.87.',
     ),
     t(
-      'Il lato di ogni quadrato è uno scarto. A sinistra gli scarti positivi e negativi si compensano. A destra l’area complessiva è la più piccola che si possa ottenere con una retta per l’origine.',
-      'The side of each square is a residual. On the left positive and negative residuals cancel. On the right the total area is the smallest that a line through the origin can give.',
+      'Il lato di ogni quadrato è il valore assoluto di uno scarto. A sinistra gli scarti positivi e negativi si compensano. A destra l’area complessiva è la più piccola che si possa ottenere con una retta per l’origine.',
+      'The side of each square is the absolute value of a residual. On the left positive and negative residuals cancel. On the right the total area is the smallest that a line through the origin can give.',
     ),
     squares,
   ),

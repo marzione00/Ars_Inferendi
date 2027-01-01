@@ -617,12 +617,12 @@ export const forgers = {
   ),
   nebbia: figure(
     t(
-      'Le due campane delle stazioni si allargano e si fondono in una sola dopo sessanta passi.',
-      'The two bells of the stations widen and merge into one after sixty steps.',
+      'Le due campane delle stazioni si allargano e dopo sessanta passi si distinguono a fatica.',
+      'The two bells of the stations widen and are hard to tell apart after sixty steps.',
     ),
     t(
-      'Le temperature delle due stazioni mentre vi si aggiunge rumore. Dopo sessanta passi restano indistinguibili da una sola campana, uguale per qualunque archivio.',
-      'The temperatures of the two stations as noise is added. After sixty steps they cannot be told from a single bell, the same for any archive.',
+      'Le temperature delle due stazioni mentre vi si aggiunge rumore. Dopo sessanta passi il profilo della miscela è ormai vicino alla campana del rumore.',
+      'The temperatures of the two stations as noise is added. After sixty steps the mixture comes close to the bell of the noise alone.',
     ),
     mist,
   ),
@@ -643,8 +643,8 @@ export const forgers = {
       'Twenty-six random values taken back through sixty steps end around 2 or around 8 degrees.',
     ),
     t(
-      'Ventisei valori presi dalla sola campana del rumore e riportati indietro in sessanta passi. Ogni passo toglie un poco di rumore e ne rimette di meno. Alla fine sono temperature di una delle due stazioni.',
-      'Twenty-six values taken from the noise bell alone and brought back in sixty steps. Every step removes a little noise and puts back less. At the end they are temperatures of one of the two stations.',
+      'Ventisei valori presi dalla sola campana del rumore e riportati indietro in sessanta passi. A ogni passo si stima un centro e gli si estrae attorno un nuovo valore. All’ultimo passo si conserva il centro.',
+      'Twenty-six values taken from the noise bell alone and brought back in sixty steps. At each step we estimate a centre and draw a fresh value around it. At the last step we keep the centre.',
     ),
     rewind,
   ),

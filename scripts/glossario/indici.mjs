@@ -204,7 +204,7 @@ const forms = {
   parametro: ['parametr[oi]', 'parameters?'],
   cache: ['cache', 'cache'],
   esperti: ['espert[oi]', 'experts?'],
-  quantizzazione: ['quantizzazione', 'quantization'],
+  quantizzazione: ['quantizzazione', 'quanti[sz]ation'],
   sft: ['SFT', 'SFT'],
   rag: ['RAG', 'RAG'],
   soglia: ['tacere|asten\\w+|astensione', 'abstain\\w*|abstention'],

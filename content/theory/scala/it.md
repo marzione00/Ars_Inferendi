@@ -2,11 +2,11 @@
 
 ### Due specie di memoria
 
-La memoria richiesta da un modello linguistico si divide in una parte fissa, che contiene i pesi, e in una parte proporzionale alle conversazioni aperte. Se il modello ha $N$ pesi scritti con $b$ cifre binarie ciascuno, e se ogni posizione letta lascia in deposito $m$ byte, con $c$ conversazioni di lunghezza $n$ occorrono
+Per rispondere, la macchina conserva i pesi e, per ogni conversazione aperta, le chiavi e i valori delle posizioni già lette. Se i pesi sono $N$, di $b$ cifre binarie ciascuno, e ogni posizione lascia in deposito $m$ byte, per $c$ conversazioni di lunghezza $n$ occorrono
 
 $$S = \frac{N b}{8} + c\, n\, m$$ {#memoria-totale}
 
-byte. Il capitolo esamina uno dopo l’altro i fattori della (@memoria-totale) e i mezzi per ridurli. Il numero $N$ è fissato dalla forma della rete, $m$ dal modo in cui si conservano chiavi e valori, $b$ dalla precisione con cui si scrivono i numeri.
+byte, escluse le scale e la memoria di lavoro. Nella (@memoria-totale) ogni fattore ha una sua origine. Il numero $N$ è fissato dalla forma della rete, $m$ dal modo in cui si conservano chiavi e valori, $b$ dalla precisione con cui si scrivono i numeri.
 
 ### Quanti modelli distinti
 
@@ -20,18 +20,18 @@ Sia $\mathcal{H}$ un insieme finito di regole che rispondono sì o no, e siano d
 Per una regola fissata la disuguaglianza di Hoeffding limita la probabilità di uno scarto superiore a $\varepsilon$ con $2 e^{-2M\varepsilon^2}$. L’evento che lo scarto si verifichi per almeno una regola è l’unione di $|\mathcal{H}|$ eventi, e la probabilità di un’unione non supera la somma delle probabilità ([Murphy I, § 5.4.4.1]({{fonte:murphy1}})).
 :::
 
-Ponendo $|\mathcal{H}| = 2^{Nb}$ si trova che, per contenere lo scarto entro $\varepsilon$ con probabilità almeno $1 - \delta$, bastano
+Usando $|\mathcal{H}| \le 2^{Nb}$ si trova che, per contenere lo scarto entro $\varepsilon$ con probabilità almeno $1 - \delta$, bastano
 
 $$M = \frac{N b \ln 2 + \ln(2/\delta)}{2 \varepsilon^2}$$ {#esempi-necessari}
 
-esempi. Il numero cresce in proporzione alla memoria occupata dai pesi. Per il piccolo GPT, con 18.560 pesi a sedici cifre, $\varepsilon = 0{,}1$ e $\delta = 0{,}05$, la (@esempi-necessari) ne richiede circa 10,3 milioni, mentre la macchina ha imparato da ventotto frasi. Il teorema fornisce una condizione sufficiente, che vale per ogni distribuzione e per la regola peggiore, e una macchina concreta può riuscire con molto meno se la struttura della rete si accorda con quella dei dati. La disuguaglianza spiega tuttavia perché ridurre le cifre di un peso, operazione con la quale il capitolo si conclude, abbia un effetto favorevole anche sulla fiducia nelle previsioni.
+esempi, arrotondando per eccesso. Si chieda al piccolo GPT una risposta sì o no, per esempio se il verbo più probabile sia «abbaia». Con 18.560 pesi a sedici cifre, scale fissate in anticipo, $\varepsilon = 0{,}1$ e $\delta = 0{,}05$, la (@esempi-necessari) dà circa 10,3 milioni di esempi. È una condizione sufficiente che vale per tutte le regole insieme. Ridurre le cifre per peso abbassa questo limite, ma può peggiorare le risposte della singola macchina. Il costo in bit, che può crescere senza limite, non è l’errore binario del teorema.
 
 # laboratorio
 
 ### Il numero dei pesi
 
 :::proposizione{#conto-pesi} Pesi di un modello causale
-Un modello con un lessico di $V$ voci, vettori di $d$ coordinate, $L$ blocchi e reti interne che allargano il vettore di $r$ volte ha, trascurando le normalizzazioni e i termini costanti,
+Un modello con un lessico di $V$ voci, vettori di $d$ coordinate, $L$ blocchi e reti interne che allargano il vettore di $r$ volte ha, con attenzione ordinaria e senza tabella dei posti, trascurando le normalizzazioni e i termini costanti,
 
 $$N = V d + L\,(4 + 2r)\, d^2$$ {#pesi-modello}
 
@@ -42,7 +42,7 @@ pesi, se la tabella delle parole serve anche all’uscita.
 La tabella ha $V$ righe e $d$ colonne. In ogni blocco le tabelle di query, chiavi, valori e uscita dell’attenzione hanno $d^2$ elementi ciascuna, qualunque sia il [numero delle teste](../transformer/#def-teste). La rete interna ha una matrice di $d$ righe e $rd$ colonne e una con le dimensioni scambiate, per un totale di $2r d^2$ elementi.
 :::
 
-Con $r = 4$, il valore più comune, il coefficiente della (@pesi-modello) è 12. Il secondo termine prevale sul primo quando $V < 12 L d$: a parità di pesi si può raddoppiare la larghezza riducendo a un quarto il numero dei blocchi. Due terzi dei pesi di ogni blocco appartengono alla rete interna.
+Con $r = 4$ il coefficiente della (@pesi-modello) è 12. Il secondo termine prevale sul primo quando $V < 12 L d$. Raddoppiando la larghezza e riducendo a un quarto il numero dei blocchi, i pesi dei blocchi restano altrettanti, ma quelli della tabella delle parole raddoppiano. Due terzi dei pesi di ogni blocco appartengono alla rete interna.
 
 ### Il numero delle operazioni
 
@@ -58,18 +58,18 @@ Per il modello del preventivo e cento milioni di token le operazioni sono circa 
 
 $$12\, L\, n\, d$$ {#confronti-token}
 
-operazioni. Confrontando la (@confronti-token) con il termine dei blocchi, $6 \cdot 12 L d^2$, si vede che i confronti uguagliano il resto del lavoro quando $n = 6d$. Per il modello del preventivo ciò accade a 1.536 posizioni; con testi più lunghi la spesa è dominata dal numero delle coppie. La maschera causale dimezza i confronti utili e raddoppia la lunghezza del pareggio, se il programma evita di calcolare quelli che saranno scartati.
+operazioni. Confrontando la (@confronti-token) con il termine dei blocchi, $6 \cdot 12 L d^2$, si trova il pareggio a $n = 6d$, cioè 1.536 posizioni nel preventivo. Se si include la tabella delle parole il pareggio cade a $6d + V/(2L)$, cioè 1.792 posizioni. Con la maschera causale, evitando i confronti vietati, si calcola circa metà delle coppie e le due lunghezze quasi raddoppiano.
 
 ### Come ripartire la spesa
 
-Un modello più grande prevede meglio, e così uno istruito su più testo. Poiché la spesa complessiva per $T$ token è $C = 6NT$, un aumento di $N$ si paga con una diminuzione di $T$. Gli stessi autori osservarono che la perdita diminuisce secondo leggi di potenza, e [Hoffmann e altri (2022)]({{fonte:arxiv2203_15556}}) la descrissero con la formula
+Nelle prove di Kaplan e colleghi la previsione migliorava aumentando le dimensioni del modello o la quantità di testo. Se si stima la spesa per $T$ token con $C = 6NT$, un aumento di $N$ si paga con una diminuzione di $T$. Gli stessi autori osservarono che la perdita diminuisce secondo leggi di potenza, e [Hoffmann e altri (2022)]({{fonte:arxiv2203_15556}}) la descrissero con la formula
 
 $$\ell(N, T) = E + \frac{A}{N^{\alpha}} + \frac{B}{T^{\beta}},$$ {#legge-scala}
 
 nella quale $E$ rappresenta l’incertezza propria del testo e gli altri due termini ciò che si perde perché il modello e il registro sono finiti.
 
 :::proposizione{#ripartizione} Ripartizione della spesa
-Se la perdita segue la (@legge-scala) e la spesa $C = 6NT$ è fissata, la perdita è minima quando
+Se la perdita segue la (@legge-scala) con $A,B,\alpha,\beta>0$ e la spesa $C = 6NT$ è fissata, la perdita è minima quando
 
 $$\frac{\alpha A}{N^{\alpha}} = \frac{\beta B}{T^{\beta}},$$ {#equilibrio-spesa}
 
@@ -105,7 +105,7 @@ Se $U_i = R^i$ con $R$ ortogonale, si ha $U_i^\top U_j = R^{-i} R^{j} = R^{j - i
 In una base adatta, una matrice ortogonale reale agisce per rotazioni su piani indipendenti e per eventuali cambi di segno su singoli assi. Una riflessione del piano, per esempio, soddisfa il teorema e inverte l’orientamento. Su e colleghi adottano il caso in cui tutte le coordinate si possono riunire a coppie e ciascuna coppia ruota con una propria velocità.
 
 :::proposizione{#conto-distanza} Il punteggio con le rotazioni
-Siano $\theta_1, \ldots, \theta_{d/2}$ le velocità delle $d/2$ coppie. Indicando con $\rho_t$ e $\varphi_t$ il prodotto delle lunghezze e l’angolo fra le componenti di $\mathbf{q}$ e $\mathbf{k}$ nella coppia $t$, il punteggio fra le posizioni $i$ e $j$ è
+Siano $\theta_1, \ldots, \theta_{d/2}$ le velocità delle $d/2$ coppie. Indicando con $\rho_t$ e $\varphi_t$ il prodotto delle lunghezze e l’angolo orientato dalla componente di $\mathbf{q}$ a quella di $\mathbf{k}$ nella coppia $t$, il punteggio fra le posizioni $i$ e $j$ è
 
 $$\sum_{t=1}^{d/2} \rho_t \cos\left(\varphi_t + (j - i)\theta_t\right).$$ {#somma-coseni}
 :::
@@ -120,7 +120,7 @@ Con una sola velocità di 30 gradi la (@somma-coseni) riprende lo stesso valore 
 
 ### Perché il deposito basta
 
-Il procedimento si fonda sulla [causalità della pila di strati](../transformer/#protezione-vale-tutti). Aggiungendo un token in fondo restano invariati, in ogni strato, i vettori delle posizioni precedenti, e con essi le loro chiavi e i loro valori. Per la nuova posizione occorrono la sua query, che si calcola, e tutte le chiavi e i valori, che sono in deposito. Il risultato coincide con quello di una lettura completa.
+Il procedimento si fonda sulla [causalità della pila di strati](../transformer/#protezione-vale-tutti). Aggiungendo un token in fondo restano invariati, in ogni strato, i vettori delle posizioni precedenti, e con essi le loro chiavi e i loro valori. Per la nuova posizione si calcolano query, chiave e valore. La nuova coppia si aggiunge a quelle in deposito. Il risultato coincide con quello di una lettura completa.
 
 :::proposizione{#pareggio-cache} Memoria di una conversazione
 Un modello con $L$ blocchi e vettori di $d$ coordinate, che scrive i numeri con $\beta$ byte, deposita $m = 2 L d \beta$ byte per posizione. Se i pesi, scritti con la stessa precisione, sono contati dalla (@pesi-modello) con $r = 4$, una conversazione occupa quanto i pesi alla lunghezza
@@ -132,7 +132,7 @@ $$n^{*} = \frac{V}{2L} + 6d.$$ {#lunghezza-pareggio}
 Ogni blocco deposita una chiave e un valore, e le coordinate delle teste sommate sono $d$ per ciascuno dei due. Uguagliando $2 L d \beta\, n$ a $\beta (V d + 12 L d^2)$ e dividendo per $2 L d \beta$ si ha la tesi.
 :::
 
-Per il modello del preventivo la (@lunghezza-pareggio) dà $4096/16 + 6 \cdot 256 = 1792$ posizioni. Il termine che prevale è $6d$, lo stesso valore al quale i confronti fra posizioni uguagliano il resto del calcolo: superate alcune migliaia di posizioni, sia il tempo sia lo spazio di un modello di questa larghezza sono spesi per il passato della conversazione.
+Per il modello del preventivo la (@lunghezza-pareggio) dà $4096/16 + 6 \cdot 256 = 1792$ posizioni. È anche la lunghezza alla quale, contando tutte le coppie, i confronti costano quanto i prodotti per tutte le tabelle dei pesi.
 
 ### Il prezzo di una memoria fissa
 
@@ -150,7 +150,7 @@ che si aggiornano con un’addizione a ogni nuovo token.
 Il numeratore dell’uscita è $\sum_{j \le i} (\phi(\mathbf{q}_i) \cdot \phi(\mathbf{k}_j))\, \mathbf{v}_j = \phi(\mathbf{q}_i)\, G_i$, e il denominatore è $\phi(\mathbf{q}_i) \cdot \mathbf{g}_i$. Entrambi dipendono dal passato attraverso le due somme.
 :::
 
-Lo stato (@stato-lineare) ha un’ampiezza indipendente dalla lunghezza del testo, e la perdita che ne deriva è inevitabile.
+Il numero delle coordinate dello stato (@stato-lineare) non cresce con la lunghezza del testo. Se ciascuna si scrive con un numero fisso di cifre, testi abbastanza lunghi finiranno per confondersi.
 
 :::proposizione{#memoria-finita} Capienza di uno stato
 Un procedimento che riassuma ogni testo di $n$ token in uno stato di $B$ cifre binarie può restituire esattamente il testo soltanto se $B \ge n \log_2 V$.
@@ -160,7 +160,7 @@ Un procedimento che riassuma ogni testo di $n$ token in uno stato di $B$ cifre b
 I testi possibili sono $V^n$ e gli stati al più $2^B$. Se $2^B < V^n$ due testi diversi hanno lo stesso stato, e nessuna regola può restituirli entrambi.
 :::
 
-Il deposito delle chiavi e dei valori, che cresce in proporzione a $n$, è dunque la condizione perché ogni parola del passato possa essere richiamata con esattezza. Il limite della [@memoria-finita] è però molto più basso di quanto la macchina occupi: nel modello del preventivo un token vale dodici cifre binarie, e il suo deposito ne contiene 65.536. Il divario misura quanto spazio si potrebbe risparmiare, e giustifica i tentativi descritti nella prossima sezione.
+Per restituire esattamente ogni testo occorre dunque una memoria che cresca almeno in proporzione a $n$. Nel preventivo basterebbero dodici cifre binarie per conservare l’indice di un token, mentre le sue chiavi e i suoi valori ne occupano 65.536. Conservando soltanto gli indici si raggiungerebbe il limite della [@memoria-finita], ma per rispondere bisognerebbe rifare i calcoli che il deposito ci risparmia.
 
 :::esempio{#byte-posizione} I byte di una posizione
 Ogni posizione lascia una chiave e un valore in ciascuna testa di ciascun blocco. Con 16 coordinate, due teste, due blocchi e due byte per numero si hanno $2 \cdot 16 \cdot 2 \cdot 2 \cdot 2 = 256$ byte. Per il modello del preventivo i byte sono $2 \cdot 256 \cdot 8 \cdot 2 = 8192$, cioè 8 KiB per posizione. Dopo 1.792 posizioni la conversazione occupa quanto i pesi.
@@ -195,27 +195,27 @@ Nei modelli linguistici la miscela (@mescolanza) si applica alle uscite delle re
 
 $$\mathbf{y} = \sum_{k \in S(\mathbf{x})} \frac{g_k(\mathbf{x})}{\sum_{l \in S(\mathbf{x})} g_l(\mathbf{x})}\, E_k(\mathbf{x}).$$ {#esperti-scelti}
 
-Se le parti comuni hanno $N_0$ pesi e ogni esperto ne ha $N_1$, lo spazio occupato è proporzionale a $N_0 + K N_1$ e il lavoro per token a $N_0 + m N_1$. Il vantaggio sta nel poter accrescere $K$ senza accrescere il lavoro.
+Se le parti comuni hanno $N_0$ pesi e ogni esperto ne ha $N_1$, lo spazio occupato è proporzionale a $N_0 + K N_1$ e il lavoro per token a $N_0 + m N_1$. In questo conto si trascura il lavoro del selettore e il trasferimento dei dati. A parità di $m$ si può accrescere $K$ senza accrescere il lavoro degli esperti.
 
 ### L’equilibrio dei turni
 
 La derivata della (@esperti-scelti) rispetto ai pesi di un esperto escluso è nulla, e un esperto poco chiamato riceve poche correzioni, migliora meno e viene chiamato ancora meno. Gli squilibri tendono quindi ad accentuarsi, se l’addestramento non li contrasta. Il loro effetto sul tempo si calcola facilmente quando gli esperti lavorano in parallelo.
 
 :::proposizione{#turni} Costo di uno squilibrio
-Se $n$ token richiedono $m$ esperti ciascuno e l’esperto $k$ riceve $c_k$ chiamate, con gli esperti in parallelo il tempo è proporzionale a $\max_k c_k$, che non è inferiore a $nm/K$. L’uguaglianza vale soltanto se tutti ricevono lo stesso numero di chiamate.
+Se $n$ token richiedono $m$ esperti ciascuno e l’esperto $k$ riceve $c_k$ chiamate, con gli esperti in parallelo e lo stesso tempo per ogni chiamata, il tempo è proporzionale a $\max_k c_k$, che non è inferiore a $nm/K$. L’uguaglianza vale soltanto se tutti ricevono lo stesso numero di chiamate.
 :::
 
 :::dimostrazione
 La somma dei $c_k$ è $nm$, e il massimo di $K$ numeri non è inferiore alla loro media, con uguaglianza soltanto quando i numeri sono uguali.
 :::
 
-Nei sei token del laboratorio le chiamate sono 4, 1 e 1. Il tempo è quello di quattro chiamate, il doppio delle due che un riparto uniforme avrebbe richiesto. L’entropia della distribuzione delle chiamate, 1,252 bit contro i $\log_2 3 \approx 1{,}585$ del riparto uniforme, riassume lo squilibrio in un solo numero, ed è una quantità che si può aggiungere alla perdita per correggerlo.
+Nei sei token del laboratorio le chiamate sono 4, 1 e 1. Il tempo è quello di quattro chiamate, il doppio delle due che un riparto uniforme avrebbe richiesto. L’entropia della distribuzione delle chiamate, 1,252 bit contro i $\log_2 3 \approx 1{,}585$ del riparto uniforme, riassume lo squilibrio in un solo numero, e per favorire l’equilibrio la si vorrebbe grande. Si può sottrarre alla perdita un multiplo positivo dell’entropia calcolata sulle quote medie che il selettore assegna prima della scelta.
 
 # precisione
 
 ### L’errore di arrotondamento
 
-Si vogliano scrivere con $b$ cifre binarie numeri compresi fra $-w$ e $w$. Con una scala simmetrica si dispone degli interi da $-(2^{b-1} - 1)$ a $2^{b-1} - 1$, e la distanza fra due tacche è
+Si vogliano scrivere con $b \ge 2$ cifre binarie numeri compresi fra $-w$ e $w$, con $w>0$. Con una scala simmetrica si dispone degli interi da $-(2^{b-1} - 1)$ a $2^{b-1} - 1$, e la distanza fra due tacche è
 
 $$\Delta = \frac{w}{2^{b-1} - 1}.$$ {#passo-scala}
 
@@ -243,7 +243,7 @@ Sia $z = \mathbf{h} \cdot \mathbf{u}$ un punteggio, e siano gli errori di arroto
 L’errore è $\sum_t h_t \epsilon_t$. Per l’indipendenza la sua varianza è $\sum_t h_t^2\, \Delta^2/12$.
 :::
 
-Il vettore $\mathbf{h}$ esce da una [normalizzazione](../transformer/#def-layernorm), e la sua lunghezza è esattamente $\sqrt{32}$. A quattro cifre lo scarto tipico di un punteggio è 0,118, e altera una probabilità di un fattore vicino a 1,12. A due cifre sale a 0,823, e il fattore tipico è 2,28. La perdita rimane quasi invariata finché l’errore sui punteggi è piccolo rispetto alle loro differenze, e cresce bruscamente quando diventa dello stesso ordine: da 1,578 bit per token si passa a 1,585 con quattro cifre e a 2,003 con due.
+All’uscita della [normalizzazione](../transformer/#def-layernorm) la lunghezza di $\mathbf{h}$ è prossima a $\sqrt{32}$. A quattro cifre lo scarto tipico stimato per un punteggio è 0,118. Se il punteggio aumenta di tanto, il suo esponenziale si moltiplica per $e^{0{,}118} \approx 1{,}12$. A due cifre lo scarto sale a 0,823 e il fattore a 2,28. Per conoscere la variazione della probabilità occorre rifare anche il denominatore della softmax. Arrotondando la sola tabella di uscita, il costo delle quattro frasi di prova passa da 1,578 bit per token a 1,585 con quattro cifre e a 2,003 con due.
 
 ### Tacche disuguali
 
@@ -255,10 +255,10 @@ I bit di memoria e quelli di previsione hanno la stessa unità e significati div
 
 $$N b + T\, \ell(b)$$ {#descrizione-totale}
 
-cifre, dove $\ell(b)$ è la perdita con pesi di $b$ cifre. È il criterio della descrizione più breve, e la precisione migliore è quella che rende minima la (@descrizione-totale) ([MacKay, § 28.3]({{fonte:mackay}})).
+cifre, dove $\ell(b)$ è la perdita in bit per token con pesi di $b$ cifre. Si conta il costo ideale del testo e si omette lo spazio delle scale, se è comune alle precisioni in esame. È il criterio della descrizione più breve, e la precisione migliore è quella che rende minima la (@descrizione-totale) ([MacKay, § 28.3]({{fonte:mackay}})).
 
 :::proposizione{#precisione-ottima} Precisione ottima
-Se per effetto dell’arrotondamento la perdita aumenta di $\kappa\, 4^{-b}$, la (@descrizione-totale) è minima per
+Trattando $b$ come una variabile reale e supponendo che l’arrotondamento aumenti la perdita di $\kappa\, 4^{-b}$, la (@descrizione-totale) è minima per
 
 $$b^{*} = \frac{1}{2} \log_2 \frac{2 \kappa \ln 2 \cdot T}{N}.$$ {#cifre-ottime}
 :::
@@ -267,7 +267,7 @@ $$b^{*} = \frac{1}{2} \log_2 \frac{2 \kappa \ln 2 \cdot T}{N}.$$ {#cifre-ottime}
 La derivata di $Nb + T\kappa\, 4^{-b}$ rispetto a $b$ è $N - T \kappa \ln 4 \cdot 4^{-b}$. Annullandola si ha $4^{b} = 2\kappa \ln 2 \cdot T/N$. La derivata seconda è positiva, e il punto è di minimo.
 :::
 
-L’ipotesi sulla perdita discende dalle proposizioni precedenti: vicino a un minimo la perdita cresce con il quadrato degli errori sui pesi, e questi hanno varianza proporzionale a $4^{-b}$. Secondo la (@cifre-ottime) ogni volta che l’uso del modello quadruplica conviene aggiungere una cifra a tutti i pesi. Per la sola tabella di uscita il confronto si può fare direttamente. Passando da quattro a due cifre si risparmiano 208 byte, cioè 1.664 bit, e si perdono 0,418 bit per token: la tabella più grossolana conviene per testi che non superino i 3.984 token.
+L’ipotesi è un’approssimazione per errori piccoli, quando la perdita intorno al minimo è pressoché quadratica e la varianza degli errori è proporzionale a $4^{-b}$. Per la (@cifre-ottime) se l’uso quadruplica, la precisione ottima cresce di una cifra. Fra le precisioni disponibili si confrontano quelle che racchiudono il minimo. Per la sola tabella di uscita, passando da quattro a due cifre, si risparmiano 1.664 bit e sulle quattro frasi si spendono circa 0,41767 bit in più per token. A quel prezzo il risparmio si esaurirebbe dopo circa 3.984 token.
 
 :::esempio{#griglia-quattro-cifre} Una griglia a quattro cifre
 Con quattro cifre binarie si usano i quindici interi da −7 a 7. Se il peso maggiore è 0,7, le tacche distano $0{,}7/7 = 0{,}1$, e il peso 0,23 diventa l’intero 2. Cento pesi occupano 400 bit, più i 32 della scala. Un solo peso molto grande allarga le tacche per tutti. Per questo si preferiscono molte scale, una per gruppo di pesi, e si paga lo spazio per scriverle.

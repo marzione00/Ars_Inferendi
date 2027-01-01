@@ -99,7 +99,7 @@
         <p>La notte seguente la lampada si spense. Con la fotocellula a zero l’apparecchio annunciava il giorno con una probabilità dell’86,3%. Lo si era corretto su una sola mattina, e gli era stato insegnato ad annunciare il giorno. Vi era però anche una ragione interna. Il valore h è sempre positivo, perciò il segno di v decide da quale parte del 50% cadano tutti gli annunci. Nessuna posizione delle due manopole poteva distinguere il giorno dalla notte.</p>
         <p>Era l’inconveniente della <a href="../apprendimento/#calma">retta per l’origine</a>. L’officina aggiunse allo stadio finale un termine costante, regolato da una terza manopola.</p>
         <div class="eq">q = σ(v h + c)</div>
-        <p>La correzione del nuovo termine è il segnale d’errore medesimo, come se il suo ingresso valesse sempre uno. Si ricominciò da capo, con c uguale a zero, alternando una mattina con luce 0,8 e una notte di luna con luce 0,1.</p>
+        <p>La pendenza della perdita rispetto al nuovo termine è il segnale d’errore medesimo, come se il suo ingresso valesse sempre uno. Si ricominciò da capo, con c uguale a zero, alternando una mattina con luce 0,8 e una notte di luna con luce 0,1.</p>
         <div class="sheet"><table>
           <thead><tr><th scope="col">Coppie di correzioni</th><th scope="col">w</th><th scope="col">v</th><th scope="col">c</th><th scope="col">Annuncio al mattino</th><th scope="col">Annuncio di notte</th></tr></thead><tbody>
           <tr><th scope="row">0</th><td>1</td><td>−1</td><td>0</td><td>33,4%</td><td>37,2%</td></tr>
@@ -112,7 +112,7 @@
       </section>
       <section id="gemelli">
         <h2>Due stadi uguali</h2>
-        <p>Per riconoscere anche la nebbia l’officina progettò un apparecchio con due stadi intermedi affiancati. Un apprendista propose di cominciare con tutte le manopole nella stessa posizione. Il capo officina rifiutò. Due stadi con pesi uguali producono lo stesso valore, ricevono lo stesso segnale d’errore e subiscono la stessa correzione. Resterebbero uguali per sempre, e due unità uguali valgono quanto una.</p>
+        <p>Per riconoscere anche la nebbia l’officina progettò un apparecchio con due unità intermedie affiancate. Un apprendista propose di cominciare con tutte le manopole nella stessa posizione. Il capo officina rifiutò. Due unità con pesi uguali in ingresso e in uscita producono lo stesso valore, ricevono lo stesso segnale d’errore e subiscono la stessa correzione. Resterebbero uguali per sempre, e due unità uguali valgono quanto una.</p>
         <p>L’esperimento delle strisce simmetriche permette di misurare la differenza. Lo abbiamo ripetuto duecento volte con le regole del 1986, da pesi casuali compresi fra −0,3 e 0,3. In 193 casi la rete ha collocato tutte le 64 strisce dalla parte giusta del 50% entro ventimila passaggi. La metà delle prove riuscite ne ha richiesti meno di 2.330. Assegnando alle due unità i medesimi pesi iniziali, nessuna delle duecento prove è riuscita.</p>
         {{figura:pesi}}
         <p>Il caso serve qui a rompere una parità. Nelle strisce composte poco dopo per le vedette avrebbe avuto un compito diverso.</p>
@@ -144,10 +144,10 @@
         <h2>Una cifra di memoria</h2>
         <p>La probabilità di un’intera striscia si ottiene moltiplicando le previsioni incontrate lungo il cammino. Dopo uno zero iniziale, la continuazione 01 ha probabilità 1/8 · 7/8 = 7/64 e costa 3,193 bit. La continuazione 10 ha probabilità 7/8 · 6/7 = 3/4 e costa 0,415 bit. Le cifre sono le stesse. È cambiato il taccuino consultato al secondo passo.</p>
         {{figura:bivio}}
-        <p>Il direttore volle un solo paio di taccuini per tutte le stazioni. Il contabile vi riunì la striscia di Nereide-7 e quella di Helion-9, 000000111111. Dopo un uno la prima prosegue cinque volte con zero, la seconda cinque volte con uno. Il taccuino, che conserva soltanto l’ultima cifra, non poteva che dichiarare un mezzo. Con due cifre di memoria l’ambiguità quasi scompare. Dopo 11 si trova sempre uno, dopo 01 si trova zero cinque volte su sei. Sulle due strisce riunite l’incertezza media della cifra seguente scende da 0,989 a 0,375 bit.</p>
-        <p>Ogni cifra di memoria raddoppia i taccuini. Con dieci ne occorrono 1.024, e in un archivio di poche strisce quasi tutti resterebbero bianchi. Una rete offre un’altra via. Riceve le ultime dieci cifre, le combina in due stadi nascosti e annuncia una probabilità. Le manopole sono 25, termini costanti compresi. Contesti mai incontrati ricevono così una previsione, ricavata da quelli che attivano gli stessi stadi. Il prezzo è che molte tabelle non si possono più rappresentare, e quali distinzioni conservare viene deciso dall’errore finale.</p>
+        <p>Il direttore volle un solo paio di taccuini per tutte le stazioni. Il contabile vi riunì la striscia di Nereide-7 e quella di Helion-9, 000000111111. Dopo un uno la prima prosegue cinque volte con zero, la seconda cinque volte con uno. Il taccuino, che conserva soltanto l’ultima cifra, non poteva che dichiarare un mezzo. Con due cifre di memoria l’ambiguità quasi scompare. Dopo 11 si trova sempre uno, dopo 01 si trova zero cinque volte su sei. Per fare il confronto il contabile prese, in ciascuna striscia, le dieci cifre precedute da almeno due altre. Su queste venti cifre l’incertezza media scende da 0,985 a 0,375 bit.</p>
+        <p>Ogni cifra di memoria raddoppia i taccuini. Con dieci ne occorrono 1.024, e in un archivio di poche strisce quasi tutti resterebbero bianchi. Una rete offre un’altra via. Riceve le ultime dieci cifre, le combina in due unità nascoste e annuncia una probabilità. Le manopole sono 25, termini costanti compresi. Contesti mai incontrati ricevono così una previsione, ricavata da quelli che attivano le stesse unità. Il prezzo è che molte tabelle non si possono più rappresentare, e quali distinzioni conservare viene deciso dall’errore finale.</p>
         {{figura:contesti}}
-        <p>Il direttore mostrò allora al contabile il registro dei dispacci serali. Conteneva parole al posto delle cifre, e la metà vi compariva una volta sola. Il dispaccio dell’indomani ne avrebbe certamente portate alcune mai lette prima. Prima ancora di scegliere fra taccuini e reti occorreva decidere quanta probabilità tenere in serbo per loro.</p>
+        <p>Il direttore mostrò allora al contabile il registro dei dispacci serali. Conteneva parole al posto delle cifre, e quattro delle dieci voci vi comparivano una volta sola. Il dispaccio dell’indomani avrebbe potuto portarne altre mai lette prima. Prima ancora di scegliere fra taccuini e reti occorreva decidere quanta probabilità tenere in serbo per loro.</p>
         {{trattazione:contesto}}
       </section>
       {{teoria}}
@@ -176,7 +176,7 @@
         </div>
         <div class="quiz" data-hint="Distingui ciò che si è imparato da ciò che si è appena scritto.">
           <h3>IV. Durante la composizione</h3>
-          <p>Mentre la macchina compone una striscia, che cosa cambia da una cifra all’altra?</p>
+          <p>Mentre la macchina compone una striscia, che cosa può cambiare da una cifra all’altra?</p>
           <div class="tools js"><button>I conteggi dei taccuini</button><button>I pesi dell’apparecchio</button><button data-ok>Il taccuino consultato</button></div>
           <p class="feedback" role="status"></p>
           <details><summary>Soluzione ragionata</summary><p>I conteggi vengono dalla striscia d’archivio e restano fermi. La cifra appena scritta stabilisce quale <a href="#contesto">riga</a> usare per la prossima.</p></details>
